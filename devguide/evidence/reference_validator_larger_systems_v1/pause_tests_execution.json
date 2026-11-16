@@ -1,0 +1,89 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "--receptor=llm",
+    "tests/test_reference_validator_extended_envelope.py",
+    "tests/test_reference_validator_power_cells.py",
+    "tests/test_reference_validator_hulls.py",
+    "tests/test_reference_validator_model.py",
+    "tests/test_reporting_protocol.py"
+  ],
+  "exit_code": 0,
+  "stop_reason": null,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_bytes": 2147483648,
+  "cpu_soft_seconds": 45,
+  "cpu_hard_seconds": 50,
+  "wall_seconds": 19.37866903899703,
+  "waited_cpu_seconds": 19.321124,
+  "peak_child_rss_kib": 161032,
+  "sampled_group_rss_peak_kib": 160124,
+  "rss_sampling_scope": "5-second process-group samples; summed RSS can double-count shared pages and miss short peaks",
+  "samples": [
+    {
+      "seconds": 0,
+      "host": {
+        "available_bytes": 40442724352,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      }
+    },
+    {
+      "seconds": 0.002262886962853372,
+      "host": {
+        "available_bytes": 40442724352,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      },
+      "group_rss_kib": 2256,
+      "group_pids": [
+        4
+      ]
+    },
+    {
+      "seconds": 5.003410947043449,
+      "host": {
+        "available_bytes": 40280997888,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      },
+      "group_rss_kib": 159748,
+      "group_pids": [
+        4
+      ]
+    },
+    {
+      "seconds": 10.004505262011662,
+      "host": {
+        "available_bytes": 40303648768,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      },
+      "group_rss_kib": 159892,
+      "group_pids": [
+        4
+      ]
+    },
+    {
+      "seconds": 15.005444510024972,
+      "host": {
+        "available_bytes": 40300552192,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      },
+      "group_rss_kib": 160124,
+      "group_pids": [
+        4
+      ]
+    }
+  ]
+}

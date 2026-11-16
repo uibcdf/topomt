@@ -1,5 +1,11 @@
 # DFND notebook laboratory checkpoint
 
+**Maintainer pause — 2026-11-16 UTC:** the
+[local restart checkpoint](../checkpoint_2026_11_16_github_pause.md) owns the
+exact unfinished larger-workload task. It selects no new native DFND notebook
+or protein phase. Preserve both new cell inventories and the earlier evidence;
+do not restart calculations or interact with GitHub/origin during the pause.
+
 ## Four-worker analytic assessment — 2026-11-16 UTC
 
 The [bounded pilot](../evidence/reference_validator_four_worker_v1/README.md)

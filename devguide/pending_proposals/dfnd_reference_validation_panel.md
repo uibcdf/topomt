@@ -15,6 +15,15 @@ supersedes: []
 
 # Independent DFND reference panel
 
+## Maintainer pause — 2026-11-16 UTC
+
+The [local restart checkpoint](../checkpoint_2026_11_16_github_pause.md) records
+the incomplete 172/209-atom workload extension, exact artifacts, local checks
+and next steps. Both cell inventories are saved; only the first complete
+reference is checked. No new matched worker benchmark has started. Existing
+#76 remains the owner; no remote update or issue closure is claimed. Development
+and GitHub/origin interaction are paused until the maintainer resumes them.
+
 ## Four-worker analytic assessment — 2026-11-16 UTC
 
 The [bounded pilot](../evidence/reference_validator_four_worker_v1/README.md)

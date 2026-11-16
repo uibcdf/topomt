@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "removed_owned_paths": [
+    "/tmp/topomt-larger-build.py",
+    "/tmp/topomt-larger-check-safe.py",
+    "/tmp/topomt-larger-freeze.py",
+    "/tmp/topomt-larger-package.py",
+    "/tmp/topomt-larger-run.py",
+    "/tmp/topomt-larger-safe.py",
+    "/tmp/topomt-larger-scout.py",
+    "/tmp/topomt-larger-worker.py"
+  ],
+  "retained_driver_archive": "execution_drivers.zip",
+  "archive_sha256": "13ec1fd3d405e8c103b1cae003552f056ce2daa3da50c7ac9192e59ec9673965",
+  "scope": "Only exact-byte matching helper files created by this task; no environment, user file or shared resource removed."
+}

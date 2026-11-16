@@ -1,5 +1,12 @@
 # Exact reference-validator foundation: source checkpoint
 
+**Maintainer pause — 2026-11-16 UTC:** read the
+[local restart checkpoint](../checkpoint_2026_11_16_github_pause.md).
+Both additional 172/209-atom cell inventories are saved; only the 172-atom
+complete reference has been checked. Their matched worker benchmark has not
+started. No GitHub/origin operation or calculation restart during the pause.
+All earlier receiving below retains its original source/evidence scope.
+
 Owner [#76](https://github.com/uibcdf/topomt/issues/76); first consumer #181.
 Initial proof producer: `3b75f595eb6f52d9e6ff66a8f02bdcb0efb4633a`.
 Operational continuation: `997f69b3d496333d7c89e2fc18dcd5a487ab38c1`.

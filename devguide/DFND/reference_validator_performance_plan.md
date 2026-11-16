@@ -1,5 +1,12 @@
 # Reference validator: performance implementation plan
 
+**Paused at the maintainer's request — 2026-11-16 UTC.** Follow the
+[local restart checkpoint](../checkpoint_2026_11_16_github_pause.md), including
+its no-origin instruction. The selected 172/209-atom extension has two complete
+local cell inventories and one checked full reference; no new matched worker
+benchmark or speedup result exists yet. The historical deliveries below remain
+qualified only at their recorded scopes.
+
 Date: 2026-11-15. Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).
 First native consumer: [#181](https://github.com/uibcdf/topomt/issues/181).
 Reviewed repository: `c972b13`; executable baseline:

@@ -1,5 +1,22 @@
 # TopoMT development status
 
+## Active pause and current receiving — 2026-11-16 UTC
+
+Development is paused at the maintainer's explicit request during GitHub account
+suspension. Read [the local restart checkpoint](checkpoint_2026_11_16_github_pause.md)
+before selecting work; do not contact `origin`/GitHub or restart calculations.
+All nineteen original validator profiles now have complete topology and
+certified total/per-region k=24 precision; the selected four-worker pilot is
+delivered at its recorded scope. The additional 172/209-atom benchmark remains
+incomplete: both local cell inventories are saved, only the first complete
+reference is checked, and no matched 1/2/4-worker run has started. Native
+qualification and broader public/installed gates remain open.
+
+The sections below are dated history. Their earlier unknown topology/precision
+statements describe those original runs; use the
+[current source checkpoint](DFND/reference_validator_checkpoint.md) for later
+receiving, and the pause checkpoint for the exact local restart state.
+
 ## Six-case validator report and measured resources — 2026-11-13 UTC
 
 Producer `2b21cb2` completes all nineteen original BenchLab profiles with the

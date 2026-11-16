@@ -1,0 +1,68 @@
+{
+  "owner": "uibcdf/topomt#76",
+  "status": "paused_at_maintainer_request",
+  "tests": {
+    "passed": 97,
+    "record": "pause_tests_execution.json",
+    "raw_log": "pause_tests.log",
+    "scope": "Seven expanded-envelope/legacy-receipt controls plus power-cell, hull, Model and report-protocol tests. No matched larger-system benchmark or full-suite execution."
+  },
+  "ruff": {
+    "status": "passed",
+    "record": "pause_ruff_execution.json",
+    "raw_log": "pause_ruff.log",
+    "formatted_files": 53
+  },
+  "mypy": {
+    "status": "passed",
+    "modules": 51,
+    "record": "pause_mypy_execution.json",
+    "raw_log": "pause_mypy.log"
+  },
+  "governance_checks": [
+    {
+      "command": "python devtools/devguide_index.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python devtools/devguide_index.py --check",
+      "exit_code": 0,
+      "stdout": "Generated report indexes are current."
+    },
+    {
+      "command": "python devtools/comparative_findings.py --check",
+      "exit_code": 0,
+      "stdout": "Comparative findings are consistent (offline only)."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "integrity": {
+    "record": "pause_inventory.json",
+    "sha256": "451c3885767b745aa216428a4bf1d9116ab5d141ae5e6a5ab31bba7ccdd6db2d",
+    "local_markdown_file_targets_checked": 419,
+    "original_frozen_files_unchanged": 355,
+    "source_modules_frozen": 51,
+    "driver_files_archived": 8,
+    "source_prefix_bundles_checked": 25,
+    "scope": "Checksum, Model/proposal binding and inventory integrity; does not promote the d12 prefix to a complete global proof.",
+    "case_archive_members_verified": 66,
+    "documented_restoration_test": "pass in an automatically removed temporary root, including a second identical restore; helpers not executed and original working tree not reconstructed"
+  },
+  "active_scientific_jobs": 0,
+  "origin_or_github_contact_during_closeout": false,
+  "deferred": {
+    "uibcdf/topomt#76": "D12 complete reference; frozen protocol; 18 matched solves plus 2 shared reads; packaging/fresh replay; evidence-test activation; source/native canonical qualification.",
+    "uibcdf/topomt#16": "Broader parallel/resume/storage selection, full suite, strict public docs build, installed/platform/Python matrix, remote CI and publication. Selected local checks do not replace these gates."
+  },
+  "native_findings_unchanged": [
+    "#181",
+    "#180",
+    "#184",
+    "#188"
+  ],
+  "shared_receiving_owner": "#60",
+  "temporary_cleanup": "complete; eight exact-byte matching owned helpers removed after verified retention; duplicate case working trees removed only after verifying all paused_work.zip members; original PDBs preserved in place. See temporary_cleanup.json and paused_work_manifest.json."
+}

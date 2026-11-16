@@ -18,6 +18,15 @@ Follow the common
 For work under `devguide/`, also read `devguide/AGENTS.md` and its local
 reporting protocol. Keep repository-specific instructions below.
 
+## Active maintainer pause — 2026-11-16 UTC
+
+Read [the local restart checkpoint](devguide/checkpoint_2026_11_16_github_pause.md)
+before selecting work. The maintainer paused development because of a GitHub
+account suspension. Do not contact `origin` or GitHub, retry remote operations
+or resume calculations until the maintainer confirms recovery and asks to
+continue. Preserve the local evidence and the maintainer-owned version edit.
+Remove this temporary pause entry only when that instruction is superseded.
+
 ## Local working context
 
 *A Python library for the hierarchical analysis of molecular surface topography.*

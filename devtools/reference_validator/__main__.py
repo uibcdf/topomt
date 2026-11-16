@@ -72,7 +72,7 @@ def main() -> int:
     hull_check.add_argument('source', type=Path)
     hull_check.add_argument('certificate', type=Path)
     for hull_command in (hull, clipped, hull_check):
-        hull_command.add_argument('--max-centers', type=int, default=128)
+        hull_command.add_argument('--max-centers', type=int, default=256)
         hull_command.add_argument('--max-facets', type=int, default=192)
         hull_command.add_argument('--max-plane-triples', type=int, default=1200000)
     start = commands.add_parser('start')

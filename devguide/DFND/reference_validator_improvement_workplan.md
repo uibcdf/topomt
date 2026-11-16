@@ -1,5 +1,11 @@
 # Reference validator: implementation workplan after the tube families
 
+**Maintainer pause — 2026-11-16 UTC:** see the
+[local restart checkpoint](../checkpoint_2026_11_16_github_pause.md).
+The larger-workload extension is incomplete and currently authorizes no
+calculation restart or GitHub/origin interaction. Its finite capacity expansion
+does not extend the scientific qualification of the earlier panel below.
+
 Date: 2026-11-14. Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).
 First native consumer: [#181](https://github.com/uibcdf/topomt/issues/181).
 Reviewed source/evidence baseline: `242f756712c3ee12b50c565459e75744542af6a9`.
@@ -152,12 +158,16 @@ precision remains unqualified. Analytic total-volume integration is already
 qualified for its [contained singleton/pair cluster scope](reference_validator_precision_feasibility.md),
 which does not cover general sphere clipping or region assignment.
 
-The current construction has a hard maximum of 128 atoms, 48 supporting planes
-per cell, 128 vertices per cell, 8192 total vertices, 32768 edges and 50000
+At the starting checkpoint the construction had a hard maximum of 128 atoms,
+48 supporting planes per cell, 128 vertices per cell, 8192 total vertices,
+32768 edges and 50000
 clipping/constraint steps. These are operational admission ceilings, not
 physical cutoffs. The bounded JSON reader also has a 16 MiB per-record limit.
 All six original atom counts fit, but other work/record limits may still stop
-a case. None of these facts qualifies general protein-scale execution.
+a case. The paused 2026-11-16 extension raises only atom/center capacity to 256
+and the constraint budget to 131072; other limits remain unchanged. See its
+restart checkpoint for actual tests and incomplete receiving. Neither set of
+limits qualifies general protein-scale execution.
 
 Keep the exact received numerical model, original atom/frame maps, radii, probe,
 strict contact exclusion and closed atomic-center hull. Do not substitute a
