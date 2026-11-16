@@ -1,0 +1,9 @@
+FAIL exit=1 | 1 failed | incomplete (maxfail): 1 of 6 executed | 0.25s | 1 root cause
+
+[1] ValueError | 1 test | call
+    devtools/reference_validator/power_cells.py:226
+    ValueError: Power-cell atom budget exceeded
+    frames: tests/test_reference_validator_extended_envelope.py:21 -> devtools/reference_validator/power_cells.py:226
+    rerun: pytest tests/test_reference_validator_extended_envelope.py::test_256_source_rows_keep_all_cells_and_an_independent_exact_exclusion -q
+
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!

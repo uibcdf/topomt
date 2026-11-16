@@ -1,0 +1,7 @@
+{"name": "blind_well_d12_r6", "completed_source_cells": 130, "total": 209, "global_topology_claim": false}
+{"name": "blind_well_d12_r6", "completed_source_cells": 146, "total": 209, "global_topology_claim": false}
+{"name": "blind_well_d12_r6", "completed_source_cells": 162, "total": 209, "global_topology_claim": false}
+{"name": "blind_well_d12_r6", "completed_source_cells": 178, "total": 209, "global_topology_claim": false}
+{"name": "blind_well_d12_r6", "completed_source_cells": 194, "total": 209, "global_topology_claim": false}
+{"name": "blind_well_d12_r6", "completed_source_cells": 209, "total": 209, "global_topology_claim": false}
+{"stage": "cells", "name": "blind_well_d12_r6", "status": "source_cells_complete", "atoms": 209, "wall_seconds": 201.53199733409565}
