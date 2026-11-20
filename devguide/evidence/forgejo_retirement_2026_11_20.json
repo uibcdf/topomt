@@ -1,0 +1,80 @@
+{
+  "schema": "topomt.forgejo-checkout-retirement/1",
+  "date": "2026-11-20",
+  "scope": "Authorized legacy checkout and redundant temporary cleanup; selected development continuity checks, without new scientific or release qualification.",
+  "retired_checkout": "/fast_data/home/liliana/repos@uibcdf/topomt",
+  "retired_checkout_absent": true,
+  "active_checkout": "/fast_data/home/liliana/repos@MolI/topomt",
+  "active_head_at_retirement": "f36d4bc684ff6f2aa885460c5a485ff68dfee943",
+  "retired_head": "7910022326c974a3aefcfc819a7dcb9978d4390b",
+  "reachable_legacy_commits_retained": 696,
+  "all_legacy_ref_objects_retained": true,
+  "retained_received_files_and_symlinks": 53065,
+  "retained_received_bytes": 6857762116,
+  "retained_manifest_sha256": "0c06706cbd19da6a4b1b741c2efb07791641869bf94c99676cfd9e34bc1406ee",
+  "retained_version_snapshot_sha256": "d76f39e77bb54929c2d4a02f55ec04d61534ec09df776d2fe89ef731626a88b5",
+  "removal_wall_seconds": 1.6604511360637844,
+  "removed_redundant_partial_manifest_count": 5,
+  "removed_redundant_partial_manifest_bytes": 47244988,
+  "research_assets_removed": false,
+  "historical_receiving_receipt_rewritten": false,
+  "legacy_environment_impact_explicitly_accepted": true,
+  "legacy_environment_removed": false,
+  "active_environment": {
+    "source_checkout_absent": true,
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "isolated_interpreter": true,
+    "topomt": "/fast_data/home/liliana/repos@MolI/topomt/topomt/__init__.py",
+    "molsysmt": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "pyunitwizard": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+    "runtime_version": "0.5.0+581.gf36d4bc.dirty",
+    "installed_version": "0.5.0+581.gf36d4bc.dirty",
+    "editable_metadata": {
+      "dir_info": {
+        "editable": true
+      },
+      "url": "file:///fast_data/home/liliana/repos%40MolI/topomt"
+    },
+    "pip_check_exit_code": 0,
+    "pip_check_output": "No broken requirements found.",
+    "loaded_mapping_or_sys_path_under_old_checkout": false
+  },
+  "selected_tests": {
+    "passed": 11,
+    "cases": "Seven extended-envelope controls and four native/public controls.",
+    "exit_code": 0,
+    "wall_seconds": 15.32273177895695,
+    "cpu_seconds": 15.287928,
+    "peak_child_rss_kib": 293396,
+    "cpu_count": 1,
+    "address_space_bytes": 2147483648,
+    "stop_reason": null
+  },
+  "private_receipt_sha256": {
+    "retirement_preflight.json": "f98d0f4a058161b66810ba6b1c7306f3ec1dcb7c048fda15e1475d753f08c0e5",
+    "retirement_path_audit.json": "0be646cd10027bd1f4cf3e8cb86980a28b3aa4164e362051fcf27a7a37cb7da8",
+    "retirement_symlink_and_process_audit.json": "b9462db2dea5a93b6fedf219ee49b7d715fab0decf930f3f1dcd7097f38418ea",
+    "retirement_environment_audit.json": "0860c19815f243eb248cc8f66b30093b2a1a128cfa2689c3e1bd81ada8d1334a",
+    "retirement_removal_result.json": "619e1eee8fccf59bcef77790bbc96218010cce0548e4cc43622ed7eb6e7078d3",
+    "retirement_temporary_cleanup.json": "e8c3840e53a2121b298b2914a05fda9445d48a25ea7e78eb41c69c765f2077c0",
+    "retirement_tests_execution.json": "60eefb9e68c6e2280567ed6dd252ee1a56a73c91a9ad308400c3ebbfa84bb063",
+    "retirement_tests.log": "ffa517d3906e762e3c104a330f46ebc6e0188e8553f4ababf90947a4f5c56bb4",
+    "retirement_postcheck.json": "25020edd5dd76c8fc26e7cd8e08c59b8ff0f4ce7adecf67970ecf5302dbe9ae4",
+    "retirement_postcheck_execution.json": "4504ce4fe9a18f3edf619e7e1f37ddb69b317736f7a270f3debe18713448e1a2",
+    "retirement_doccheck.json": "227296c8f358e646978d59d189a42d30813907e0145dd52d7e715d94c6358424",
+    "retirement_doccheck_execution.json": "3f44a14fff9dc03f8b333523c520ed60c86b7a80dd1300147493453a75a66f77",
+    "retirement_doccheck.log": "1d87b17f21244eb92653b176908e8f6be5e51196a9f308d67ee6fb18b43c42b5"
+  },
+  "github_contacted": false,
+  "scientific_behavior_changed": false,
+  "scientific_owner": "https://git.uibcdf.org/MolI/topomt/issues/41",
+  "deferred_scope": "Larger-system matched benchmark, complete d12 reference, native/public admission, original-provider requalification, full suite and delivery matrices remain as recorded at receiving.",
+  "documentation_checks": {
+    "local_markdown_file_targets_checked": 188,
+    "missing": [],
+    "remote_targets_not_queried": true,
+    "report_index_check": "passed",
+    "comparative_findings_check": "passed; offline only",
+    "whitespace_check": "passed"
+  }
+}

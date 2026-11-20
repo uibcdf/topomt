@@ -10,6 +10,8 @@ respective boundaries.
 [issue mapping](ISSUE_TRACKING.md). Internal development has resumed in the
 Forgejo checkout with `MolI_dev@3.14`. GitHub remains unavailable. The older
 pause is historical; the larger-workload benchmark remains incomplete.
+The old `repos@uibcdf/topomt` checkout has been removed after verified receiving;
+see [the retirement checkpoint](forgejo_retirement_2026_11_20.md).
 
 ## First reading
 

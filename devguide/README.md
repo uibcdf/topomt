@@ -4,6 +4,8 @@ Start with the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
 for the current checkout, recovered local work, private development assets and
 `MolI_dev@3.14` environment. Internal development has resumed through Forgejo;
 GitHub remains unavailable and must not be contacted.
+The [retirement checkpoint](forgejo_retirement_2026_11_20.md) records removal of
+the former `repos@uibcdf/topomt` checkout and the completed continuity checks.
 
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.

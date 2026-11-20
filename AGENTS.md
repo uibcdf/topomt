@@ -31,6 +31,8 @@ lifts its account-related restriction. The earlier blanket pause is superseded
 for this internal workflow. Use Forgejo for internal work and preserve original
 GitHub issue numbers, frozen evidence and historical references; use
 `devguide/ISSUE_TRACKING.md` to resolve their mapped counterparts.
+The former `~/repos@uibcdf/topomt` checkout has been removed after verified
+receiving; see [the retirement checkpoint](devguide/forgejo_retirement_2026_11_20.md).
 
 ## Local working context
 

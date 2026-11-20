@@ -5,6 +5,12 @@ Date: 2026-11-20. This is the current operational continuation of the
 The maintainer explicitly resumed internal development using Forgejo and
 `MolI_dev@3.14`; GitHub account recovery has not occurred.
 
+**Cleanup completed later on the same date:** the maintainer authorized
+retiring the old checkout after receiving. It has now been deleted; see
+[the retirement checkpoint](forgejo_retirement_2026_11_20.md) for preservation,
+temporary cleanup and post-removal checks. Historical receiving receipts retain
+their original state.
+
 ## Operating destination and authority
 
 Use the private [TopoMT Forgejo repository](https://git.uibcdf.org/MolI/topomt)
@@ -16,7 +22,8 @@ MolI-git operates the infrastructure; component scientific ownership and
 MolSysSuite governance retain their separate authorities.
 
 - Active checkout: `/fast_data/home/liliana/repos@MolI/topomt`.
-- Preserved source checkout: `/fast_data/home/liliana/repos@uibcdf/topomt`.
+- Source checkout at receiving: `/fast_data/home/liliana/repos@uibcdf/topomt`;
+  subsequently removed under the retirement checkpoint above.
 - Fetch and push `origin` were checked as the Forgejo SSH destination
   `192.168.0.100:2222/MolI/topomt.git`; neither is GitHub. Check the push URL
   again before future publication.
@@ -52,7 +59,8 @@ Local safety ref: `checkpoint/forgejo-before-local-receiving-2026-11-20`.
 
 No claim is made that Forgejo equals GitHub's current HEAD: GitHub was not
 queried. The old `gh-pages` remote-tracking ref is public-documentation history,
-not another unpublished development branch. The old clone remains untouched.
+not another unpublished development branch. Receiving left the old clone
+untouched; the subsequent authorized retirement is recorded separately.
 
 ## Exact scientific continuation
 
@@ -130,9 +138,10 @@ The sole old tracked edit is generated `topomt/_version.py`, SHA-256
 Its exact bytes and binary-capable Git patch are preserved in the private
 `legacy_worktree/` receipt directory. It is not silently substituted for the
 receiving checkout's generated SCM version or committed as a scientific change.
-The old checkout's edit remains in place.
+That snapshot and patch remain available after the old checkout's retirement.
 
-Partial transfer attempts and their stop receipts are preserved. Initial
+Partial transfer stop receipts and logs are preserved; redundant partial
+inventories were subsequently removed under the retirement checkpoint. Initial
 conservative stops responded to brief PSI signals; later combined-swap stops
 did not distinguish paging in from eviction. The final copier records both swap
 rates separately, retains the 20%/4 GiB RAM reserve, stops on heavy swap-out,
@@ -218,7 +227,8 @@ records, transfer manifests and receiving helpers remain in the ignored private
 receiving directory. The merge uses the ordinary non-force route to Forgejo;
 exact remote-head readback is retained locally after publication. There is no
 GitHub access, public deployment or new remote-CI qualification in this work.
-The source checkout remains unchanged and is not removed.
+Receiving left the source checkout unchanged. Its subsequent authorized removal
+and fresh continuity checks are recorded in the retirement checkpoint above.
 
 Resume the selected larger-system work with the archived inputs and helpers:
 first independently admit/check the complete d12 reference, then freeze the

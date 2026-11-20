@@ -7,6 +7,9 @@ The maintainer resumed internal development with Forgejo as `origin` and
 [receiving checkpoint](forgejo_receiving_2026_11_20.md) and
 [issue mapping](ISSUE_TRACKING.md). GitHub remains unavailable; its public
 services and inaccessible LMMV records have not been recovered by this transfer.
+The former `repos@uibcdf/topomt` checkout has subsequently been removed with
+maintainer authorization; [retirement and post-removal checks](forgejo_retirement_2026_11_20.md)
+retain the preservation and cleanup evidence.
 
 The previous local commits, frozen validator evidence and research assets are
 received and verified without changing their scientific interpretation. Both additional
