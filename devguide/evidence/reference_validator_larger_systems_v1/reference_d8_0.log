@@ -1,0 +1,4 @@
+{"name": "blind_well_d8_r6", "canonical_face_pieces": 1012, "atoms": 172}
+{"name": "blind_well_d8_r6", "completed_face_pieces": 512}
+{"name": "blind_well_d8_r6", "completed_face_pieces": 1012}
+{"stage": "reference", "name": "blind_well_d8_r6", "status": "reference_verified", "atoms": 172, "wall_seconds": 76.7790647650836}

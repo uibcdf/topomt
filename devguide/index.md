@@ -5,6 +5,12 @@ The guide separates current contracts and work from dated scientific evidence.
 Repository code, manifests and executed receipts remain authoritative for their
 respective boundaries.
 
+**Current continuation — 2026-11-20:** read the
+[Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md) and
+[issue mapping](ISSUE_TRACKING.md). Internal development has resumed in the
+Forgejo checkout with `MolI_dev@3.14`. GitHub remains unavailable. The older
+pause is historical; the larger-workload benchmark remains incomplete.
+
 ## First reading
 
 1. Read the [MolSysSuite guide](../MOLSYSSUITE_GUIDE.md),
@@ -22,7 +28,7 @@ respective boundaries.
 
 | Subject | Starting point |
 | --- | --- |
-| Current validator results and measured six-case resources | [Public BenchLab report](../docs/content/benchlab/synthetic/reference_validator_report.md), [current source checkpoint](DFND/reference_validator_checkpoint.md) and [original query-run checkpoint](DFND/reference_validator_six_case_checkpoint.md). Later power-cell receiving completes all nineteen original topology profiles, retaining separate construction/reprobe/check costs. Certified requested precision for nonempty original regions remains #76. |
+| Current validator results and measured six-case resources | [Public BenchLab report](../docs/content/benchlab/synthetic/reference_validator_report.md), [current source checkpoint](DFND/reference_validator_checkpoint.md) and [original query-run checkpoint](DFND/reference_validator_six_case_checkpoint.md). Later receiving completes all nineteen original topology and total/per-region k=24 precision profiles. Canonical native and broader public qualification remain #76/#60; [the pause checkpoint](checkpoint_2026_11_16_github_pause.md) records the incomplete larger-workload extension. |
 | Joint six-case DFND review and next qualification work | [Public 19-profile disposition](../docs/content/benchlab/synthetic/six_case_review.md), [source capture and protocol](../docs/content/benchlab/synthetic/artifacts/six_case_review_v1/README.md) and [local/all-atom diagnosis #181](pending_proposals/dfnd_tube_all_atom_receiving.md); boundary #180/#184 and five-domain #188 remain open. |
 | Independent connected-volume reference validator | [Active improvement workplan](DFND/reference_validator_improvement_workplan.md), [current checkpoint](DFND/reference_validator_checkpoint.md), [exact topology construction](DFND/reference_validator_power_cell_construction.md), [region-volume bounds](DFND/reference_validator_region_volume_construction.md), [boundary precision control](DFND/reference_validator_boundary_precision.md), [detailed specification](DFND/physical_reference_validator_implementation.md) and [critical design](DFND/physical_reference_validator_plan.md), owned by [reference panel #76](pending_proposals/dfnd_reference_validation_panel.md). Complete topology, valid bounds, requested precision and native qualification keep separate gates. |
 | Public system laboratory | [Topography BenchLab](../docs/content/benchlab/index.md), [synthetic cases](../docs/content/benchlab/synthetic/index.md), [planned molecular collection](../docs/content/benchlab/molecular/index.md), [three-case review / reader-route follow-up #175](archive/benchlab_three_case_reader_route.md) and [completed three-case execution](DFND/history/benchlab_improvement_plan_2026_11_10.md), [finite acceptance ledger](../docs/content/benchlab/synthetic/three_case_disposition.md) and [current laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md) |

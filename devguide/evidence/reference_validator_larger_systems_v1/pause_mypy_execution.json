@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/fast_data/home/liliana/miniconda3/envs/topomt-dev/bin/python",
+    "-m",
+    "mypy",
+    "--config-file",
+    "devtools/mypy_reference_validator.ini"
+  ],
+  "exit_code": 0,
+  "stop_reason": null,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_bytes": 2147483648,
+  "cpu_soft_seconds": 45,
+  "cpu_hard_seconds": 50,
+  "wall_seconds": 0.618309453013353,
+  "waited_cpu_seconds": 0.6023719999999999,
+  "peak_child_rss_kib": 80616,
+  "sampled_group_rss_peak_kib": 1996,
+  "rss_sampling_scope": "5-second process-group samples; summed RSS can double-count shared pages and miss short peaks",
+  "samples": [
+    {
+      "seconds": 0,
+      "host": {
+        "available_bytes": 40197763072,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      }
+    },
+    {
+      "seconds": 0.0020568700274452567,
+      "host": {
+        "available_bytes": 40197763072,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "safe": true
+      },
+      "group_rss_kib": 1996,
+      "group_pids": [
+        4
+      ]
+    }
+  ]
+}

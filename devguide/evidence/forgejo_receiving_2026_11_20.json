@@ -1,0 +1,158 @@
+{
+  "schema": "topomt.forgejo-receiving/1",
+  "date": "2026-11-20",
+  "scope": "Local Git/source/assets and selected new-environment receiving; not a new benchmark, release or public/platform qualification.",
+  "git": {
+    "source_head": "7910022326c974a3aefcfc819a7dcb9978d4390b",
+    "destination_before": "4b4d61421d4451ce4cc5e9ceee9865104a61dc7e",
+    "common_ancestor": "88c15de5b31fd2fb179915c91965f89a4fe7d304",
+    "merge_method": "two-parent merge; retain original histories; ordinary non-force push only to Forgejo main",
+    "origin_host": "192.168.0.100",
+    "origin_ssh_port": 2222,
+    "origin_repository": "MolI/topomt",
+    "github_contacted": false,
+    "source_clone_preserved": true,
+    "source_tracked_edit_preserved_privately": true,
+    "synchronized_guide_sha256": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+    "issue_map_sha256": "c2d7b6b3f8259c7709d8aa624621cc7cb66779a3d89dccb23e30b0dac4108f89",
+    "receiving_generated_version_excluded_from_commit": true
+  },
+  "private_assets": {
+    "files_and_symlinks": 53065,
+    "bytes": 6857762116,
+    "groups": {
+      ".cache": {
+        "files": 52486,
+        "bytes": 6841864012
+      },
+      ".molsyssuite": {
+        "files": 404,
+        "bytes": 9477938
+      },
+      ".molsyssuite-tools": {
+        "files": 174,
+        "bytes": 6387067
+      },
+      "docs": {
+        "files": 1,
+        "bytes": 33099
+      }
+    },
+    "conflicts": 0,
+    "all_destination_bytes_modes_symlinks_verified": true,
+    "manifest_sha256": "0c06706cbd19da6a4b1b741c2efb07791641869bf94c99676cfd9e34bc1406ee",
+    "receipt_sha256": "867a8692d3428798abd30fe4d5bd2c7b4a8d28e2c73ebcd4064c8f95eb69e818",
+    "legacy_version_sha256": "d76f39e77bb54929c2d4a02f55ec04d61534ec09df776d2fe89ef731626a88b5",
+    "source_ignored_roots_received": [
+      ".cache",
+      ".molsyssuite",
+      ".molsyssuite-tools"
+    ],
+    "active_environment_imports_copied_prefixes": false,
+    "storage": "Ignored .cache/forgejo_receiving_2026_11_20 and original relative asset paths; not staged or pushed."
+  },
+  "preservation": {
+    "earlier_frozen_files": 355,
+    "larger_case_artifact_files": 37,
+    "validator_source_modules": 51,
+    "all_hashes_equal": true
+  },
+  "environment": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "python_version": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "topomt_source": "/fast_data/home/liliana/repos@MolI/topomt/topomt/__init__.py",
+    "installed_version": "0.5.0+578.g4b4d614.dirty",
+    "runtime_version": "0.5.0+578.g4b4d614.dirty",
+    "editable": true,
+    "numba_version": "0.68.1",
+    "mypy_version": "2.4.1",
+    "empty_topography_control": "passed",
+    "receiving_stage": "Verified editable working-source candidate before the integration commit; version strings record this measured stage."
+  },
+  "checks": {
+    "import": {
+      "exit_code": 0,
+      "record_sha256": "ac8e290573d979fb7626beaf7e3790e5ba81ed10b7898e84773a05f97157083e",
+      "log_sha256": "dbbfea652735d0ed971000ba3b67d0158adbec11f9f590b27911fa4b900fa2ab",
+      "wall_seconds": 2.9762134039774537,
+      "peak_child_rss_kib": 138188,
+      "cpus": 1,
+      "address_space_bytes": 2147483648
+    },
+    "source_tests": {
+      "exit_code": 0,
+      "record_sha256": "0611a85294b0c37781931d4543ed482d64425840d23ea0e5bcf525539e7b8aa7",
+      "log_sha256": "14e4c909bde63dac634d058a64522f589406058a2c956baaa427e5e780f04f5c",
+      "wall_seconds": 22.581247007939965,
+      "peak_child_rss_kib": 159900,
+      "cpus": 1,
+      "address_space_bytes": 2147483648
+    },
+    "native_smoke": {
+      "exit_code": 0,
+      "record_sha256": "c3432cd9501672c562d1aed951b6aa4af775ceddf9b2ec50172dd52e98c7b38c",
+      "log_sha256": "51bb79a651c0a16e8bf15cb5bc20076d52b4dda12f27635ea664dd78b68d1aa9",
+      "wall_seconds": 4.478094820864499,
+      "peak_child_rss_kib": 292936,
+      "cpus": 1,
+      "address_space_bytes": 2147483648
+    },
+    "mypy_receiving": {
+      "exit_code": 0,
+      "record_sha256": "85976624ecb3f8c1d46d0f10122c29c389a8e56b6ef6b9b8059cfc289e2ddc7a",
+      "log_sha256": "918734ea957dd4753b8d4ca0aba97793773f2fcb1fa479a6e2953922f26612f8",
+      "wall_seconds": 0.5177850348409265,
+      "peak_child_rss_kib": 80912,
+      "cpus": 1,
+      "address_space_bytes": 2147483648
+    },
+    "ruff": {
+      "exit_code": 0,
+      "record_sha256": "8cbd1f1d402aafd1b9845fe2eaaba7aff47cf3b5536851f991f76cec680e1603",
+      "log_sha256": "2242e2a589934a3e48ed5ead8cb7e85571ec69e990a3aeed144df05d0caa18e3",
+      "wall_seconds": 0.2671026401221752,
+      "peak_child_rss_kib": 19548,
+      "cpus": 1,
+      "address_space_bytes": 2147483648
+    }
+  },
+  "tests_passed": 101,
+  "report_index": "pass",
+  "comparative_index": "pass; offline only",
+  "pip_check": "pass",
+  "mypy_provider_root": "/fast_data/home/liliana/repos@MolI/pyunitwizard",
+  "checker_module_count": 51,
+  "ruff_formatted_file_count": 53,
+  "initial_diagnostics": {
+    "historical_wrapper_preflight": "declined before import; preserved locally",
+    "mypy_editable_lookup": "five missing PyUnitWizard lookups; resolved using actual provider root in MYPYPATH; no source changes or import suppression",
+    "preexisting_syntax_warning": "topomt/_private/atom_label.py:11; unchanged; retained in import.log"
+  },
+  "scientific_continuation": {
+    "tracker": "https://git.uibcdf.org/MolI/topomt/issues/41",
+    "historical_owner": "uibcdf/topomt#76",
+    "d8_cells": 172,
+    "d12_cells": 209,
+    "d8_complete_reference": true,
+    "d12_complete_reference": false,
+    "new_matched_benchmark_started": false,
+    "new_native_geometry_or_protein_phase": false
+  },
+  "deferred": [
+    "New larger-system matched worker benchmark and complete d12 reference.",
+    "Full suite, isolated/public/installed/Python/platform matrix and original-provider requalification.",
+    "GitHub CI/publication and inaccessible account-authored record recovery.",
+    "Common Forgejo report-reference adoption under MolSysSuite #108 / PR #109."
+  ],
+  "publication_note": "Final exact Forgejo head readback is retained privately after the ordinary push; this record claims no GitHub publication.",
+  "local_markdown_file_targets_checked": 469,
+  "local_markdown_check_receipt_sha256": "a0b12e12ea74b20f845960e0a0c83ed2ded366604e604db80523f89c4589ed0c",
+  "whitespace_check": {
+    "authored_and_source_text": "pass; full staged check excludes only the two unchanged frozen logs below",
+    "unchanged_frozen_logs_with_original_terminal_blank_line": {
+      "devguide/evidence/reference_validator_larger_systems_v1/envelope_after.log": "349be758220114f9ca7566636e763adbc28cc6a3abf2d78f5fb7def73a0b5040",
+      "devguide/evidence/reference_validator_larger_systems_v1/pause_tests.log": "41d8bb98b588d4755c9169f098152e7c535c1b8b33d5f1c5490b4fc2ed5cb454"
+    },
+    "reason": "Retain original scientific/test evidence bytes and hashes instead of rewriting imported terminal logs for whitespace normalization."
+  }
+}

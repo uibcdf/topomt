@@ -1,8 +1,15 @@
 # TopoMT development documentation
 
+Start with the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
+for the current checkout, recovered local work, private development assets and
+`MolI_dev@3.14` environment. Internal development has resumed through Forgejo;
+GitHub remains unavailable and must not be contacted.
+
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
-Start with [the developer-guide index](index.md). New contributors can then read
-[onboarding](onboarding.md); developers moving this checkout to another machine
-should follow [the migration handoff](migration_handoff.md).
+Continue with [the developer-guide index](index.md) and [onboarding](onboarding.md).
+The [2026-11-16 pause checkpoint](checkpoint_2026_11_16_github_pause.md) retains
+historical source/evidence and unfinished validator work. For a future transfer,
+read [the migration handoff](migration_handoff.md) together with the current
+receiving checkpoint; its older GitHub commands are historical procedures.

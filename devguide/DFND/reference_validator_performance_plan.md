@@ -1,5 +1,13 @@
 # Reference validator: performance implementation plan
 
+**Forgejo continuation — 2026-11-20.** Follow the
+[receiving checkpoint](../forgejo_receiving_2026_11_20.md) with
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41) as the current tracker.
+The maintainer resumed internal work; GitHub remains unavailable. The selected
+172/209-atom extension has two recovered complete local cell inventories and
+one checked full reference; no matched worker benchmark or new speedup result
+exists yet. Historical deliveries retain their recorded source/evidence scopes.
+
 Date: 2026-11-15. Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).
 First native consumer: [#181](https://github.com/uibcdf/topomt/issues/181).
 Reviewed repository: `c972b13`; executable baseline:

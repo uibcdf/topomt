@@ -1,5 +1,14 @@
 # Exact reference-validator foundation: source checkpoint
 
+**Forgejo continuation — 2026-11-20:** read the
+[receiving checkpoint](../forgejo_receiving_2026_11_20.md) and
+[issue mapping](../ISSUE_TRACKING.md). Internal work resumes via Forgejo;
+GitHub remains unavailable. Both additional 172/209-atom cell inventories
+and the 172-atom complete reference are recovered. Their matched worker
+benchmark has not started. All earlier receiving below retains its original
+source/evidence scope; the current validator tracker is
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
 Owner [#76](https://github.com/uibcdf/topomt/issues/76); first consumer #181.
 Initial proof producer: `3b75f595eb6f52d9e6ff66a8f02bdcb0efb4633a`.
 Operational continuation: `997f69b3d496333d7c89e2fc18dcd5a487ab38c1`.

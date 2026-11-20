@@ -178,8 +178,15 @@ classified through checked supporting-root paths; they never declare a whole
 convex cell or face free. IDs are model/certificate-scoped.
 
 See the [derivation, trusted base and scope](../../devguide/DFND/reference_validator_power_cell_construction.md).
-The default work envelope admits at most 128 atoms, 48 supporting planes per
-cell, 128 vertices per cell, 8192 total vertices and 32768 total edges. Exceeding
+The default work envelope admits at most 256 atoms, 48 supporting planes per
+cell, 128 vertices per cell, 8192 total vertices, 32768 total edges and 131072
+clipping/constraint steps. Exact center-hull construction admits 256 source
+rows, retaining the 192-facet and 1,200,000-plane-triple ceilings. These larger
+finite limits support the two additional performance fixtures described in the
+[larger-workload record](../../devguide/evidence/reference_validator_larger_systems_v1/README.md).
+They do not change coordinate/radius/contact precision or grant more RAM/CPUs.
+An old certificate retains its explicitly recorded smaller limits; source-bound
+work still requires its recorded executable/runtime. Exceeding
 a budget fails without a physical answer. This is a developer Python/Fraction
 construction, with no native Rust or public API admission. This topology operation
 does not compute volumes; the separate analytic edge route qualifies the original

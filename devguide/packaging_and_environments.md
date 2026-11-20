@@ -1,5 +1,12 @@
 # Packaging and development environments
 
+**Current workspace — 2026-11-20:** the maintainer selected `MolI_dev@3.14`
+for this Forgejo checkout. Its editable import, dependency closure and selected
+native/reference controls are recorded in the
+[receiving checkpoint](forgejo_receiving_2026_11_20.md). Use that environment for
+current work. Earlier prefix names below identify their historical qualification;
+they do not rename installed environments or admit a new public/support matrix.
+
 Use Python **3.14** for routine development. The required supported range is
 **3.11–3.14**, expressed as `>=3.11,<3.15` in package metadata. Interpreter
 requirements, a successful environment solve and executed scientific support
@@ -48,9 +55,10 @@ tooling rather than package or production runtime.
 
 ## Daily source development
 
-The common Linux workspace uses `molsyssuite@uibcdf_3.14` for its qualified
-cohort. Read the current central profile before assuming TopoMT belongs to that
-cohort. The recorded TopoMT integration assessment remains tracked by #16;
+This checkout currently uses `MolI_dev@3.14` by the maintainer's explicit
+selection. The older `molsyssuite@uibcdf_3.14` prefix retains only its historical
+qualified scope. Read the current central profile before assuming TopoMT belongs
+to a centrally qualified cohort. The recorded TopoMT integration assessment remains tracked by #16;
 installing a local clone or using the named environment does not establish
 cohort admission. The suite's deliberate `reinstall` operation can include
 TopoMT without expanding that qualified cohort.

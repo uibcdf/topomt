@@ -1,0 +1,50 @@
+{
+  "command": [
+    "python",
+    "/tmp/topomt-larger-build.py",
+    "model",
+    "blind_well_d8_r6"
+  ],
+  "exit_code": 0,
+  "stop_reason": null,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_bytes": 2147483648,
+  "cpu_soft_seconds": 300,
+  "cpu_hard_seconds": 330,
+  "wall_seconds": 2.822980695986189,
+  "waited_cpu_seconds": 2.797486,
+  "peak_child_rss_kib": 22692,
+  "sampled_group_rss_peak_kib": 1648,
+  "rss_sampling_scope": "5-second process-group samples; summed RSS can double-count shared pages and miss short peaks",
+  "samples": [
+    {
+      "seconds": 0,
+      "host": {
+        "available_bytes": 40957964288,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155949\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009846\n",
+        "loadavg": "3.41 3.08 2.71 3/1191 3",
+        "safe": true
+      }
+    },
+    {
+      "seconds": 0.0021643779473379254,
+      "host": {
+        "available_bytes": 40957964288,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155949\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009846\n",
+        "loadavg": "3.41 3.08 2.71 6/1192 4",
+        "safe": true
+      },
+      "group_rss_kib": 1648,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    }
+  ]
+}

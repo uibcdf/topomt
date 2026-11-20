@@ -1,0 +1,730 @@
+{
+  "command": [
+    "python",
+    "/tmp/topomt-larger-build.py",
+    "cells",
+    "blind_well_d12_r6"
+  ],
+  "exit_code": 0,
+  "stop_reason": null,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_bytes": 2147483648,
+  "cpu_soft_seconds": 300,
+  "cpu_hard_seconds": 330,
+  "wall_seconds": 203.36583068489563,
+  "waited_cpu_seconds": 203.12052000000003,
+  "peak_child_rss_kib": 38140,
+  "sampled_group_rss_peak_kib": 38328,
+  "rss_sampling_scope": "5-second process-group samples; summed RSS can double-count shared pages and miss short peaks",
+  "samples": [
+    {
+      "seconds": 0,
+      "host": {
+        "available_bytes": 41285029888,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.26 2.66 2.65 2/1178 3",
+        "safe": true
+      }
+    },
+    {
+      "seconds": 0.002593909972347319,
+      "host": {
+        "available_bytes": 41284829184,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.26 2.66 2.65 3/1179 4",
+        "safe": true
+      },
+      "group_rss_kib": 1940,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 5.0037906559882686,
+      "host": {
+        "available_bytes": 41232273408,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.16 2.63 2.64 2/1185 4",
+        "safe": true
+      },
+      "group_rss_kib": 23600,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 10.00477622798644,
+      "host": {
+        "available_bytes": 41050497024,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.39 2.67 2.65 5/1195 4",
+        "safe": true
+      },
+      "group_rss_kib": 23604,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 15.006562598980963,
+      "host": {
+        "available_bytes": 41018294272,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.52 2.70 2.66 4/1192 4",
+        "safe": true
+      },
+      "group_rss_kib": 23616,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 20.007700567948632,
+      "host": {
+        "available_bytes": 41202839552,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.64 2.72 2.67 2/1184 4",
+        "safe": true
+      },
+      "group_rss_kib": 23980,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 25.0086725569563,
+      "host": {
+        "available_bytes": 41217626112,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.51 2.69 2.66 3/1188 4",
+        "safe": true
+      },
+      "group_rss_kib": 24952,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 30.009706248994917,
+      "host": {
+        "available_bytes": 41197441024,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.95 2.78 2.68 5/1189 4",
+        "safe": true
+      },
+      "group_rss_kib": 25332,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 35.010699781938456,
+      "host": {
+        "available_bytes": 41200832512,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.87 2.76 2.68 4/1188 4",
+        "safe": true
+      },
+      "group_rss_kib": 25704,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 40.01185081899166,
+      "host": {
+        "available_bytes": 41211133952,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.12 2.82 2.70 3/1187 4",
+        "safe": true
+      },
+      "group_rss_kib": 26404,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 45.012864206917584,
+      "host": {
+        "available_bytes": 41207443456,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.03 2.80 2.70 3/1181 4",
+        "safe": true
+      },
+      "group_rss_kib": 27676,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 50.013854630989954,
+      "host": {
+        "available_bytes": 41137049600,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.03 2.81 2.70 4/1181 4",
+        "safe": true
+      },
+      "group_rss_kib": 28024,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 55.01489807595499,
+      "host": {
+        "available_bytes": 41172635648,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.87 2.78 2.69 2/1186 4",
+        "safe": true
+      },
+      "group_rss_kib": 28504,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 60.01584887399804,
+      "host": {
+        "available_bytes": 41210630144,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.04 2.81 2.70 2/1184 4",
+        "safe": true
+      },
+      "group_rss_kib": 28812,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 65.01683621492703,
+      "host": {
+        "available_bytes": 41233383424,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.11 2.83 2.71 3/1171 4",
+        "safe": true
+      },
+      "group_rss_kib": 28876,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 70.01991086394992,
+      "host": {
+        "available_bytes": 41224028160,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.27 2.87 2.72 2/1174 4",
+        "safe": true
+      },
+      "group_rss_kib": 28924,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 75.02084795897827,
+      "host": {
+        "available_bytes": 41216385024,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.32 2.89 2.73 2/1177 4",
+        "safe": true
+      },
+      "group_rss_kib": 31240,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 80.02188343089074,
+      "host": {
+        "available_bytes": 40953413632,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.46 2.93 2.74 3/1180 4",
+        "safe": true
+      },
+      "group_rss_kib": 31304,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 85.02298508689273,
+      "host": {
+        "available_bytes": 40961540096,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.42 2.93 2.74 4/1182 4",
+        "safe": true
+      },
+      "group_rss_kib": 31340,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 90.02403387497179,
+      "host": {
+        "available_bytes": 40931610624,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.55 2.96 2.75 4/1182 4",
+        "safe": true
+      },
+      "group_rss_kib": 31388,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 95.02505198097788,
+      "host": {
+        "available_bytes": 40895250432,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.42 2.95 2.75 3/1173 4",
+        "safe": true
+      },
+      "group_rss_kib": 31424,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 100.0261258049868,
+      "host": {
+        "available_bytes": 40904503296,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.71 3.01 2.77 5/1169 4",
+        "safe": true
+      },
+      "group_rss_kib": 31496,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 105.0272163678892,
+      "host": {
+        "available_bytes": 40944791552,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.57 3.00 2.77 4/1170 4",
+        "safe": true
+      },
+      "group_rss_kib": 32156,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 110.02826428390108,
+      "host": {
+        "available_bytes": 41249153024,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.37 2.96 2.76 4/1169 4",
+        "safe": true
+      },
+      "group_rss_kib": 32156,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 115.02932352991775,
+      "host": {
+        "available_bytes": 41231667200,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.34 2.96 2.76 3/1181 4",
+        "safe": true
+      },
+      "group_rss_kib": 32156,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 120.03031504992396,
+      "host": {
+        "available_bytes": 41192730624,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.15 2.93 2.75 3/1180 4",
+        "safe": true
+      },
+      "group_rss_kib": 32172,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 125.03133817191701,
+      "host": {
+        "available_bytes": 41214894080,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "3.06 2.91 2.75 3/1176 4",
+        "safe": true
+      },
+      "group_rss_kib": 32232,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 130.03241071593948,
+      "host": {
+        "available_bytes": 41223143424,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.89 2.88 2.74 5/1179 4",
+        "safe": true
+      },
+      "group_rss_kib": 32280,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 135.0336317619076,
+      "host": {
+        "available_bytes": 41219776512,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.82 2.87 2.73 3/1176 4",
+        "safe": true
+      },
+      "group_rss_kib": 33768,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 140.0347084539244,
+      "host": {
+        "available_bytes": 41239560192,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.75 2.85 2.73 2/1178 4",
+        "safe": true
+      },
+      "group_rss_kib": 33768,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 145.0356562549714,
+      "host": {
+        "available_bytes": 41230598144,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.77 2.86 2.73 5/1181 4",
+        "safe": true
+      },
+      "group_rss_kib": 33768,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 150.03654522891156,
+      "host": {
+        "available_bytes": 41238155264,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.71 2.84 2.72 2/1181 4",
+        "safe": true
+      },
+      "group_rss_kib": 33784,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 155.03746586397756,
+      "host": {
+        "available_bytes": 41242992640,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.82 2.86 2.73 3/1178 4",
+        "safe": true
+      },
+      "group_rss_kib": 33828,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 160.03840031288564,
+      "host": {
+        "available_bytes": 41239916544,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.67 2.83 2.72 2/1178 4",
+        "safe": true
+      },
+      "group_rss_kib": 33868,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 165.0394023329718,
+      "host": {
+        "available_bytes": 41234001920,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.62 2.81 2.72 2/1172 4",
+        "safe": true
+      },
+      "group_rss_kib": 33936,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 170.040418395889,
+      "host": {
+        "available_bytes": 41244917760,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.49 2.78 2.71 2/1172 4",
+        "safe": true
+      },
+      "group_rss_kib": 36584,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 175.04137213795912,
+      "host": {
+        "available_bytes": 41251188736,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.37 2.75 2.70 3/1174 4",
+        "safe": true
+      },
+      "group_rss_kib": 36648,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 180.04239950398915,
+      "host": {
+        "available_bytes": 41254158336,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.26 2.73 2.69 2/1176 4",
+        "safe": true
+      },
+      "group_rss_kib": 36668,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 185.0433917719638,
+      "host": {
+        "available_bytes": 41061720064,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.24 2.71 2.69 3/1186 4",
+        "safe": true
+      },
+      "group_rss_kib": 36672,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 190.0444289649604,
+      "host": {
+        "available_bytes": 40957603840,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.30 2.72 2.69 4/1190 4",
+        "safe": true
+      },
+      "group_rss_kib": 36672,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 195.04540219693445,
+      "host": {
+        "available_bytes": 40854929408,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.43 2.74 2.70 5/1191 4",
+        "safe": true
+      },
+      "group_rss_kib": 35388,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    },
+    {
+      "seconds": 200.04639166488778,
+      "host": {
+        "available_bytes": 40570208256,
+        "physical_bytes": 64978440192,
+        "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6155950\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=6009848\n",
+        "loadavg": "2.64 2.78 2.71 7/1195 4",
+        "safe": true
+      },
+      "group_rss_kib": 38328,
+      "group_pids": [
+        4
+      ],
+      "process_niceness": {
+        "4": 10
+      }
+    }
+  ]
+}

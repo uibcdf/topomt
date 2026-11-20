@@ -123,13 +123,13 @@ class CenterSource:
 class HullLimits:
     """Finite pilot work ceilings, never geometric tolerances."""
 
-    max_centers: int = 128
+    max_centers: int = 256
     max_facets: int = 192
     max_plane_triples: int = 1200000
 
     def __post_init__(self) -> None:
         for value, maximum in [
-            (self.max_centers, 128),
+            (self.max_centers, 256),
             (self.max_facets, 192),
             (self.max_plane_triples, 1200000),
         ]:

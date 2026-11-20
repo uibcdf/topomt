@@ -1,5 +1,25 @@
 # TopoMT development status
 
+## Forgejo receiving and current continuation — 2026-11-20
+
+The maintainer resumed internal development with Forgejo as `origin` and
+`MolI_dev@3.14` as the selected environment. Read the
+[receiving checkpoint](forgejo_receiving_2026_11_20.md) and
+[issue mapping](ISSUE_TRACKING.md). GitHub remains unavailable; its public
+services and inaccessible LMMV records have not been recovered by this transfer.
+
+The previous local commits, frozen validator evidence and research assets are
+received and verified without changing their scientific interpretation. Both additional
+172/209-atom cell inventories are complete locally, only the first complete
+reference has been checked, and their matched worker benchmark has not started.
+All nineteen original profiles and the selected four-worker pilot retain their
+earlier qualified scopes. Native/public admission remains separate.
+
+The sections below are dated history. Earlier unknown topology/precision
+statements describe those original runs; use the
+[current source checkpoint](DFND/reference_validator_checkpoint.md) and receiving
+checkpoint for subsequent state.
+
 ## Six-case validator report and measured resources — 2026-11-13 UTC
 
 Producer `2b21cb2` completes all nineteen original BenchLab profiles with the

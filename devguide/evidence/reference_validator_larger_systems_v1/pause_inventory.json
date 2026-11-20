@@ -1,0 +1,344 @@
+{
+  "schema": "topomt.reference-validator.pause-inventory/1",
+  "status": "paused_at_maintainer_request",
+  "recorded_date_utc": "2026-11-16",
+  "base_revision": "88c15de5b31fd2fb179915c91965f89a4fe7d304",
+  "scope": "Integrity/source/local-inventory verification; no new whole-domain mathematical checking or worker benchmark executed at closeout.",
+  "source_files": {
+    "devtools/reference_validator/__init__.py": "1faa33c5c83901768107c9c7dc3da61b8877c2c540fcf599e699b9cc47866029",
+    "devtools/reference_validator/__main__.py": "64be8b8c7bb82dc8358029d04ce8c3b0d68d6b8a5659c498e2af280b822102cc",
+    "devtools/reference_validator/analytic_volume.py": "526911999550261bd518c306ddfa54bb2e85af19f37859bf1e0777f98ee1ca35",
+    "devtools/reference_validator/benchlab_panel.py": "83206ba216c4b908a888fc72b60f9f3afdc4dd5aaf69a3aafdd30a75edc4fe34",
+    "devtools/reference_validator/boundary_volume.py": "d30c93a55446e0211529fda94a37ebf3fd66932e3f47350235ce4e67c621595e",
+    "devtools/reference_validator/box_topology.py": "06ab6fa75ee587ce06976d9544ed2f40b4db54b1c28b9b48493c75b4b54cf91e",
+    "devtools/reference_validator/capture.py": "6b82217adb9239e60b5b0e3da592ea483ec68124e64af6968fb688a0034725ac",
+    "devtools/reference_validator/capture_box_topology.py": "da77941f9aa6eedb2e6ce77294e43681bf71f905b2e44db50ae0a9339186f6ac",
+    "devtools/reference_validator/capture_hull_sterics.py": "0621d794aac3358664e0d055db306d1f9cb0411d5510dbac24dea60dcb128375",
+    "devtools/reference_validator/capture_hulls.py": "fba7f2d34cec48017013f108b6609b864f3fcef68c038860ecc73af0b9893d7d",
+    "devtools/reference_validator/capture_power_cells.py": "2ba762dac5afe7510dd4e68fa7a73a878603b81d5bb1aa790e90dad7045c8a0c",
+    "devtools/reference_validator/capture_resume.py": "878371e30856f4bb21767b1c044819b7627c7e587c520c19c944267c361641c3",
+    "devtools/reference_validator/capture_volume.py": "47865960e965b2d974bbf4c0834b5e5049739dc6521e2d80e87fa3104da287fd",
+    "devtools/reference_validator/center_hull.py": "a67575ca843b74e1a24f0e50ca6b791358c28ba272d09996baeda9f82b23ff62",
+    "devtools/reference_validator/compare.py": "aa7399c9f3827116fe0595d34092c18f300a613f8112df1a87f032617ded5b11",
+    "devtools/reference_validator/contracts.py": "0130410ad41f1fb061b2ed61c988cff3faa4c5a299527867c7e4afdc522f8566",
+    "devtools/reference_validator/edge_tasks.py": "9c555bf84237dd4db4e46a6c3d3b2a39b4623f0221006f916aa4dd36cddf98de",
+    "devtools/reference_validator/edge_volume.py": "effdbaf061dbe85a9816682137eebd455a0395423b8fb2dde1532c106878e247",
+    "devtools/reference_validator/hull_model.py": "97689eba0b5d3871beb55fc6f0378e44b3ad9d2dbe5273615a44fc94da3a955a",
+    "devtools/reference_validator/model.py": "2f6eca8144a8a947216583c83534e86ee210bb2466864844afff766d024e74d0",
+    "devtools/reference_validator/parallel.py": "cce1af7307d5e5cd1b55a342900671f1b8a5a215d19f78f0331afdc0cbc5ba58",
+    "devtools/reference_validator/parallel_runs.py": "14d3296c0031b15ac695adfb3e1ef87a8d4ab69d967f2f824ef6278857e1d626",
+    "devtools/reference_validator/performance.py": "6ab57dba13d915379293c32300d9251cda8cf564f1acd2272ab8ce3df4910cb5",
+    "devtools/reference_validator/performance_receiving.py": "24d590640329ab5b5964662d66b5cd9b5cbe6998f3fddbadaa0e24daf2f6c1f0",
+    "devtools/reference_validator/power_cells.py": "b5c069c4c52d3f8c5c5f6eb2dd49c8066db4c42aa74c2f2287e3f07bf7e5e757",
+    "devtools/reference_validator/power_contracts.py": "1fe532252e39b8d2b27b15e85605eba25561307497e00bdd9fc6712e5b9f21f7",
+    "devtools/reference_validator/power_runs.py": "416bf17e91607d91f2eaf1e419764354a7fbbdd7f8cc847ffff0fe72301c4638",
+    "devtools/reference_validator/producer.py": "8c362618b0d69f92882f4c393ca0bddc91bec3a0c8a870f851920eaf6f134873",
+    "devtools/reference_validator/receiving.py": "53a60cc37f7104268e1bfd23d6a80ca84f463d0262cce33d41d489ffb465c4f3",
+    "devtools/reference_validator/region_volume.py": "0645cc6fd5169c2898598b6aa49301f1e1ab0de8935b50101a1c1f208de20d5d",
+    "devtools/reference_validator/runs.py": "b60187a2f3f5ebc07c80ee94c1cea3ab230022a2943f708fc4aafc3bb70d0934",
+    "devtools/reference_validator/storage.py": "e46ba8bc48041d2b12202098bdce2e2ff660911f7754868e087104142e60e7c1",
+    "devtools/reference_validator/verify/__init__.py": "6e26f3d19aaa65c392505b7033a667807bdef433a1f165884ebe55b3992e0cde",
+    "devtools/reference_validator/verify/_interval.py": "67455bb06132cf3f15084da8a13a241c854f1062b64a6420cd29ad8e8685daf0",
+    "devtools/reference_validator/verify/analytic_volume.py": "82e7b0a5341d0d140b4f003e79073275a7526415969b1b1392df59e15a009dbc",
+    "devtools/reference_validator/verify/boundary_volume.py": "00eca76095962c3441cd53fa5531615351ba82e628f0e7b8574b277ba9fd9957",
+    "devtools/reference_validator/verify/box_topology.py": "eefacfdaa9f704588bc57ae993a515d24eb85b631e63c9c1ecaf461ff2ee2067",
+    "devtools/reference_validator/verify/center_hull.py": "d8de02cb42b0e69e9eff92680066210db18daf45ed910ede656e49af84002d72",
+    "devtools/reference_validator/verify/context.py": "fb9e7db5dc7a0dc49f8e4a6bd94154068e805bfafbf7690120f818ed906c7be2",
+    "devtools/reference_validator/verify/corner_volume.py": "66e54f381047bda0270d1f048383a106615f0ab9a1f56bdf97b0ad537e638d01",
+    "devtools/reference_validator/verify/edge_math.py": "32f0ae20d3e9dce9bb315cbd989e3b350a79ab4b6666051006016813a9ec92b4",
+    "devtools/reference_validator/verify/edge_progress.py": "279a294900ebabad92852df4602138507cb4bfb938763fa1b220ac47b150d4c0",
+    "devtools/reference_validator/verify/edge_volume.py": "1fea261224d73e31db2909a71c59609afef567733d818e2d8b72f649f51e7ca0",
+    "devtools/reference_validator/verify/geometry.py": "3421e466af59299de7cb88bc15322f06f5b191f9a1d655985b5b8a62c145275f",
+    "devtools/reference_validator/verify/parallel_progress.py": "70c2ad44d8f8f459a233574fbd5f1e42789d1f9499c80b4c1f08f43de99dfb6c",
+    "devtools/reference_validator/verify/polytope.py": "44315369f818ee1cbeb39091785107982cb965f23498c6a4ef7eef7389036c9d",
+    "devtools/reference_validator/verify/power_cells.py": "34b3b050141d248de3497f6a7ee117579b3de8628c6391a52bbaef83ba99619b",
+    "devtools/reference_validator/verify/power_progress.py": "a78720d582b58228344bdc40c9e97850a0c8506dd3bb3342bbc1031955ae263a",
+    "devtools/reference_validator/verify/records.py": "3b612c96112960dad3412e91c62857216f5b7a6310186075f95e9fce2d377491",
+    "devtools/reference_validator/verify/region_volume.py": "7429dc7a765c6e2a9d13e84cd67e69e964fd8ec8ce0bc9639b6d6f42aeff2965",
+    "devtools/reference_validator/volume_request.py": "c261e4049c3de53c5bdfce7ad0702ab476f2b50133ac6341300709c53381c739"
+  },
+  "files": {
+    "devguide/evidence/reference_validator_larger_systems_v1/README.md": "0abd4d88b1653073dab3254c80a53e6f30c789ac7c51dfd6e35b46936c35ca5b",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_0.log": "d2bad6dd9e04ff4a598b4dfb2050350dab0028e733acf3363ba1f4256d7c8fc1",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_0_execution.json": "ac547300515d3421ecd7fd08d50d4e5d79f6e791aef0fa85bcf7bf316d27937d",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_1.log": "72805d9a0e823dcdf73868890a4dea08c164aa9ac5cf2d9b7133b6d812434637",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_1_execution.json": "4a356b4bfaff2d9f69ff2dc2b3622427b6ede0782049e5c4b6fa97c1bb264776",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_0.log": "f000d2a154bb585ca869a23d11d5e18b3c71c52db84d34626742dd1bcb3f38eb",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_0_execution.json": "1124e77ac7c3dca22c8e6b4d7a94d1aaf4790c92e5d068d24620762cd1210184",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_1.log": "0feeec62e86bde0bcfb9dc854b673d1d82f1892f16f9e1f70c5f89efd7c23d71",
+    "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_1_execution.json": "c12c1b0518f4152b1b8176b08fa9e019a1224981897df50899904edb8c0b3555",
+    "devguide/evidence/reference_validator_larger_systems_v1/construction_source.json": "982c08e3cb1877d14bfb29d7561f93503ffbcb7279e0c828b6e4de4ed0bb7492",
+    "devguide/evidence/reference_validator_larger_systems_v1/construction_source.zip": "330782e1348744cf886fc5e3a1c532b3a0ddc542f59a4e3a519599410612977d",
+    "devguide/evidence/reference_validator_larger_systems_v1/drafts/test_reference_validator_larger_systems.py.txt": "bc7882b68aaf9143a5743c92567d08f35cd94c4c46790e533931c4b1dfaf04d6",
+    "devguide/evidence/reference_validator_larger_systems_v1/envelope_after.log": "349be758220114f9ca7566636e763adbc28cc6a3abf2d78f5fb7def73a0b5040",
+    "devguide/evidence/reference_validator_larger_systems_v1/envelope_after_execution.json": "1f2ad2fe9195ca4f3a0031802f9516503c4060e3519f75ef3f7e140a8f140b80",
+    "devguide/evidence/reference_validator_larger_systems_v1/envelope_before.log": "b545b3d310c4b2dc1bf67a512e138650c80c23e6555b9742c5ffccdba3ba20d3",
+    "devguide/evidence/reference_validator_larger_systems_v1/envelope_before_execution.json": "38b9935b9dc610260ff4a63028755612c89b37e5327992863929a16035e9603b",
+    "devguide/evidence/reference_validator_larger_systems_v1/execution_drivers.json": "8483165e23114e0180e9c8b1f12d90dc565b527b019e4970ab98070eab039ceb",
+    "devguide/evidence/reference_validator_larger_systems_v1/execution_drivers.zip": "13ec1fd3d405e8c103b1cae003552f056ce2daa3da50c7ac9192e59ec9673965",
+    "devguide/evidence/reference_validator_larger_systems_v1/legacy_receipt_metadata_difference.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "devguide/evidence/reference_validator_larger_systems_v1/model_d12.log": "ff96f091a92a99c5f51e0ef4ff10a4767d8ff2c02d4d17f1cdebd86f28d52403",
+    "devguide/evidence/reference_validator_larger_systems_v1/model_d12_execution.json": "98649c2c7a1af1157449bf9dba2f9152aa8aa0c15cf685a639856add493828e7",
+    "devguide/evidence/reference_validator_larger_systems_v1/model_d8.log": "c11d0f0e5f1b8b7dced52253eb3f0b9dc0fc89e2f9b21eac01b84f390e73ec1f",
+    "devguide/evidence/reference_validator_larger_systems_v1/model_d8_execution.json": "90cc88e9c6fece9ac473cce5c7f7f4b543f0ac924733e9af76d81e18aa4735b3",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_mypy.log": "918734ea957dd4753b8d4ca0aba97793773f2fcb1fa479a6e2953922f26612f8",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_mypy_execution.json": "81e67cc7c6e44e6af1e070f883c6d01ff41f64182b7eb53e88c0b491c537b9ae",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_ruff.log": "2242e2a589934a3e48ed5ead8cb7e85571ec69e990a3aeed144df05d0caa18e3",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_ruff_execution.json": "da344711fc227f7f3d71df23a191f88ea5af068174ac6a35392f86c81612d07a",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_tests.log": "41d8bb98b588d4755c9169f098152e7c535c1b8b33d5f1c5490b4fc2ed5cb454",
+    "devguide/evidence/reference_validator_larger_systems_v1/pause_tests_execution.json": "1a7c1867254fb4dd0afbcd0e99a1433402c9209e8dd629e21bb2f778103f820a",
+    "devguide/evidence/reference_validator_larger_systems_v1/paused_work.zip": "5010ff2d6de8425777ea3cf2320866d20cfa33b7cd91de65bfb02b0369429d7e",
+    "devguide/evidence/reference_validator_larger_systems_v1/paused_work_manifest.json": "ab2922361a13e0aeb17ee34cb0859a76e6cfb04e76834f63dc6f2d9d6c231211",
+    "devguide/evidence/reference_validator_larger_systems_v1/reference_d8_0.log": "f69945ef29ff449f3e676172e1d9e2b1191c281dda061b14572063a0014d70db",
+    "devguide/evidence/reference_validator_larger_systems_v1/reference_d8_0_execution.json": "a8972726c06bcb17659ff1933f3793875d4f1bb5b8e7b5f54c11c3f0cfa7fde1",
+    "devguide/evidence/reference_validator_larger_systems_v1/scout.json": "c863965c4d2d4318eb72730bc96f9d9208c3c06e1ca45fe5601ece2727e03d4f",
+    "devguide/evidence/reference_validator_larger_systems_v1/scout.log": "81015fba71f118f29f44a94602f3969fa5805b4491a3cb83aee75400d0fc7668",
+    "devguide/evidence/reference_validator_larger_systems_v1/scout_execution.json": "305a4da096ad04e5e0e32892235f07f6265e3df2fff347dad96fe6e22e7f2391",
+    "devguide/evidence/reference_validator_larger_systems_v1/temporary_cleanup.json": "4b4369fda23fc8101c87dfce9b0a2e39e114a49a177f98126e52ac0050f1eddb"
+  },
+  "cases": {
+    "blind_well_d8_r6": {
+      "atoms": 172,
+      "model_sha256": "8c9ec58736f26d5818a17899f196592aea3ef85c1b833c0df5b42b9b29f5f2bd",
+      "all_local_cells_saved": true,
+      "prefixes": [
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0016",
+          "cells": 16,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0032",
+          "cells": 32,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0048",
+          "cells": 48,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0064",
+          "cells": 64,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0080",
+          "cells": 80,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0096",
+          "cells": 96,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0112",
+          "cells": 112,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0125",
+          "cells": 125,
+          "stop_reason": "cancelled"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0141",
+          "cells": 141,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0157",
+          "cells": 157,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0172",
+          "cells": 172,
+          "stop_reason": "cells_complete"
+        }
+      ],
+      "complete_reference_exists": true,
+      "benchmark_started": false,
+      "reference_summary": {
+        "n_components": 1,
+        "n_boundary_patches": 1,
+        "face_piece_count": 1012,
+        "precision_status": "resolved"
+      }
+    },
+    "blind_well_d12_r6": {
+      "atoms": 209,
+      "model_sha256": "81bac6c2f1160b305af79940a89b1cf2166e38b91f7f18b98301dad5efbcb174",
+      "all_local_cells_saved": true,
+      "prefixes": [
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0016",
+          "cells": 16,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0032",
+          "cells": 32,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0048",
+          "cells": 48,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0064",
+          "cells": 64,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0080",
+          "cells": 80,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0096",
+          "cells": 96,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0112",
+          "cells": 112,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0114",
+          "cells": 114,
+          "stop_reason": "cancelled"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0130",
+          "cells": 130,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0146",
+          "cells": 146,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0162",
+          "cells": 162,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0178",
+          "cells": 178,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0194",
+          "cells": 194,
+          "stop_reason": "cell_budget"
+        },
+        {
+          "path": "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0209",
+          "cells": 209,
+          "stop_reason": "cells_complete"
+        }
+      ],
+      "complete_reference_exists": false,
+      "benchmark_started": false,
+      "reference_summary": null
+    }
+  },
+  "local_markdown_file_targets_checked": 419,
+  "preserved_original_frozen_file_count": 355,
+  "preserved_earlier_evidence_manifests": {
+    "reference_validator_parallel_resume_v1/MANIFEST.json": "d1e4afda50227068a68ea7aff483e7bb3939e9882048aff5632065c41b82986d",
+    "reference_validator_parallel_edge_v1/MANIFEST.json": "1fd4839b5984d34b3d5769d52f22b5da476f199b4004394010eda151d5a60072",
+    "reference_validator_storage_v1/MANIFEST.json": "ac40eff9b0e4d7601b29c09c85b973119a0c363d734af6c1ed2135ee84d78e61",
+    "reference_validator_analytic_panel_v1/MANIFEST.json": "6dfbfe73f82640576e399e577e278728ac3cdda00412b1277510442d3de1868b"
+  },
+  "preserved_human_version_sha256": "d76f39e77bb54929c2d4a02f55ec04d61534ec09df776d2fe89ef731626a88b5",
+  "temporary_driver_files": {
+    "topomt-larger-build.py": "09382af5e9b384f5c4b944b66261cc931f29b56218f4d51e037116acf199efed",
+    "topomt-larger-check-safe.py": "4cbeee8284a73608cfe48e1cccf2240d44da50148146eea027f7d2ba4acb7482",
+    "topomt-larger-freeze.py": "c0e1369451b44a31c1381faf3eef2ea1a171d209982325c9947a39f17ee5c379",
+    "topomt-larger-package.py": "e69cf876a8ca7a7d3ec59893e3a53d021a0b24d8b35bd00927cbb82a8e33103a",
+    "topomt-larger-run.py": "bec6d7222be4d5d9464a39bd8eb22b4b5e7bf6aca6b5ba11a9ba43000006de39",
+    "topomt-larger-safe.py": "047ccd7b96a65ecdff905b8c7932053346ddde03a7957a87b5edfb89e477fb1c",
+    "topomt-larger-scout.py": "cb9d8ab4865cffb4de78e770155e7d4f383491d979cc548d3a376b6a722ac9a3",
+    "topomt-larger-worker.py": "92fe21d8ece5ea82516d534ae346b043e95ba598883d3a2000e90db58e6872fa"
+  },
+  "case_artifacts_archive": {
+    "path": "devguide/evidence/reference_validator_larger_systems_v1/paused_work.zip",
+    "sha256": "5010ff2d6de8425777ea3cf2320866d20cfa33b7cd91de65bfb02b0369429d7e",
+    "manifest": "devguide/evidence/reference_validator_larger_systems_v1/paused_work_manifest.json",
+    "members": {
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0016/MANIFEST.json": "3d70a013244be8fd52bd14e111974db9d53d644bc755629d2d71fe0b3df14b99",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0016/progress.json": "985ce6f0d7cead02cd5a9a90bbbcc3cc1ba59bc8abc8bec00e8c0d4e2dbb1ca2",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0032/MANIFEST.json": "e80385302554e22279989ddb5f018be2acfdb6aa9f404231d610de00d63c1b7d",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0032/progress.json": "37418178539a2d31d70dfcb94ddb1e3e624955d5645d228fb5b3e9c724f55c81",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0048/MANIFEST.json": "45185ba45c9e53b69701726b377432ba99a7870d996bdacf4db92a3c2c0906a0",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0048/progress.json": "bd56b03ecd3a2b0a2938a11950331b5145c48dfb33a031b4163ca6bd9b019364",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0064/MANIFEST.json": "df3e1de179834e9c3763076b1b0992fbfca97deaa531c5173369463158c90575",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0064/progress.json": "0c5118ea5aac2ec22fe6777df4a21bc70b127aff0eaa4cd91756b4b84cadb69a",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0080/MANIFEST.json": "f986b37580db993eb092fd28dacb8a6cfa74bc8df09fa0bea1ed7cb0b37be7b5",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0080/progress.json": "2c7886e4795c02c3ddb4a3fd98706a202a96d434e086ab0b58d651eec6d505f2",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0096/MANIFEST.json": "908850da8221f432eda2dd72397982a24b039354a604989cfbbb53cfd98c9efb",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0096/progress.json": "7ab2406fd62c40a4ecb514299bb459c0eb9255376d30cc719488494522701d75",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0112/MANIFEST.json": "c14463027e2d02bfdaa471a3c6809cd4f06fab833e5eb5b6e9ebdfece009af1d",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0112/progress.json": "459a8f7682c8c4f79e866046daab4a83b4f3316d58daf9d9458bfa17d17697d0",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0114/MANIFEST.json": "fbdc515b648eee716e3efa460297b552ae81747afae8ff9b25dcbeda1292e7d3",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0114/progress.json": "e1568a1d2a34b26dbca565f0b10b36ef4046ea03868955886e2adb55ab49388d",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0130/MANIFEST.json": "8116b11e9b790a9d3ccb2996e57d077bfd7960618fa8f2f7b69d9d491f0164a5",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0130/progress.json": "5c250f9f46dee5133088fa2af427b6f0dac7802542aa9f16aa8e80d4a634d7f2",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0146/MANIFEST.json": "324b1e5d4de92622187d273d459ea59f6cd8ab93f649bbece4b2273443394352",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0146/progress.json": "2b275998ae2e70d641886ece4959affc53e72cd6888857c173071dd583fd1b2f",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0162/MANIFEST.json": "6e099a86642e8bd441163e16a68bd6737ffcf0bfb4d24acc178b9aaac79b5fe6",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0162/progress.json": "00c7752d95134806c63358c72b9ea01ec624512fa4d191fc108639ed224a2c38",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0178/MANIFEST.json": "cfc4ab43ca275775e976d96f87ebba5671d06ee567d613e93c57ff462e48470c",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0178/progress.json": "4c7b8e8c309dc84f698980b57cbf481334264b61268e14209050b9f182553faa",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0194/MANIFEST.json": "d64df30c25913a21d656ca5e6e1592294983e34ccc6839567f31024d12c2264e",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0194/progress.json": "b9f656fa4fb8b50d0da9ca90d163b98062f37acd6188c3fd45444fb9cc0d908e",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0209/MANIFEST.json": "facb8db85871019ad886f0574f9feb804033d4e975ebe137a0d54b0352d0781a",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells/cells_0209/progress.json": "9034d5ffe7077f718a8f11fd96b5e55a3d6d0a289f3834a744b2207e4e7e9840",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells_1794803353894177499_receipt.json": "e8f85779ed46f7d7e486c78d916a2908cb8532128c3390bafa13898bc5a73895",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/cells_1794803559806867192_receipt.json": "eb2a2f61aec3b5db979f20d952b62090ce5c62d2a72a7772cd7c7b6cef71fd68",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/input.json": "935903794dd933e5c9c446d9dca86940a90da627ed3c582a35c840b85eafee4b",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/model.json": "e156c164ae03f97c89e34c218df3f749bd6d53b032b3581ba2d1f82a398624eb",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d12_r6/model_1794802600395259526_receipt.json": "b60d9efcb3c4bc5614113c74cc7704945635d9454a9fcd58d15631f479620105",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0016/MANIFEST.json": "213040b821ee255f449453f59921c23164ebc9ddc4d315d54bbff9c6f1f27b32",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0016/progress.json": "9cb6f018c157bcafe94c757d358be0859236b49e20a5db4767ef0acd6eb82c32",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0032/MANIFEST.json": "d535a3fc5bfb559cfc3cf2f94735dce2cbae45330ca1f27a1b3afab718bd2d7c",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0032/progress.json": "890c11aceaf71f36dfd6826fe4b006bb9da876431a02c24a2ba6cde015d215f1",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0048/MANIFEST.json": "4e747f43a9686bfe60cbb2cc2adf6b672ca66199a6f4edc25a8cbfa276a4e6c4",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0048/progress.json": "596c698d32fe658e2b4b50d992b4743d184072c208eac16eebbf9ee1f99d1eb5",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0064/MANIFEST.json": "1763c307b09c04eb7e6aa13e63537a74008568010ec8e89709d0dc35beb26d41",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0064/progress.json": "f22db8c4eac80e56bdd5ed1242cfc39e1a301756728608cc6627a9ccf306ea65",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0080/MANIFEST.json": "1c8178e5ae06edaab3c61b0821f0ecaadc082aa69f3f11bd88023b24b451e8ba",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0080/progress.json": "e17fafb80ce631e246a7bfe128fb5df0a8879ec3ae4a2f951a53c624d673c894",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0096/MANIFEST.json": "7f8d3c4f4bdfa93318c296031505de177b772484cbab89c8bf3cf5222734b26d",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0096/progress.json": "a298e2b198f0185e5a2e62eb86c7d57bde367385da67e78bd35d608baccb2232",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0112/MANIFEST.json": "bc21127569f05bd0e2501ab423538c6f7426fc235164fbd423b890472c863181",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0112/progress.json": "05d18e56af044d9e44ba71ce7ff2fba759434fefa480485a7fab8aaee84fa5d9",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0125/MANIFEST.json": "b1bf5c102c3fbebfbd6901c581290791ac0e339a1aea72d68b485d6e2e46b9b7",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0125/progress.json": "cdacf5632d0873b7a589a4588362b4cdad52dbf9e28280ad3838e698a643b13f",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0141/MANIFEST.json": "763a64242bf252eec276b64a3d25c1889d655d86edd670f67d9d3936e2cae5d1",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0141/progress.json": "8b87e91e5fe40caeb8d13c9f49db46be6c8f8db339b77a942d37e64d0b519b45",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0157/MANIFEST.json": "2187dd5a7159cc1a04ca930fa61915ed64e41eaa4041a198c2c8ceff277b8e9b",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0157/progress.json": "227fb074bd010a370c3bcb06d1a5315d4daf9177cbc52af88d21994da0ac5862",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0172/MANIFEST.json": "6daeeebe0be3d483cb2276f5020b38e738939d43829fb08984aa151a7d337284",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells/cells_0172/progress.json": "88be6d525176c4410949ed59bcc78f0f349faed30cc60eb241f961de24bc7c06",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells_1794802832088348444_receipt.json": "2ad461b140c39d22519bf3cdfb7e43a3597cfe9791d4791d8862ce94ebb8cdc0",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/cells_1794802983050953589_receipt.json": "b373acd8588e33ad3f7df80af89bf3598edeb1f2e16529db8e3aaff2e5b7e43d",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/certificate.json": "cd1706fe2daa0b01d5b3daba6b9fce58f4dc96ecf563f26ba3b6cc969fdc7301",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/input.json": "819f5420dcb5d612922142ad1553aef4155924161a1c2e313476f2c55e7f3e35",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/model.json": "0f187bf58416ed719339de152173addfd725ad53c0bd02972825614665f59462",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/model_1794802543454635472_receipt.json": "38f9157916dea0b89e4d10c518ea49556dae7d39c525729f0efbf00871d9706f",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/reference.json": "c7a82ab2f5266e253a9e5b21f0535bb0f76f99ffbd986c98b0c03e6df4ec4bf4",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/reference_1794803069667067453_receipt.json": "a6ee42da4aefb72416c827c801948f90fdfa507750a2fc750b06203b163d8259",
+      "devguide/evidence/reference_validator_larger_systems_v1/cases/blind_well_d8_r6/topology_proposal.json": "0c5cc5fea051da97d558df99771c7f9894f938f9318a6c08c6037759d90c1dab",
+      "topomt/data/synthetic/blind_well_d8_r6.pdb": "0cba799932c816500e4c63477a823cf179f8a4475f154c964e4182d04571f134",
+      "topomt/data/synthetic/blind_well_d12_r6.pdb": "fb54df05f1d3aac03bebe4ee1960c18e091db75fdc2feef6ea7bcd5786bdc670"
+    }
+  },
+  "case_paths_storage": "Original repository-relative members of paused_work.zip; restore before following case/prefix paths. Checksums were verified before removing duplicate working trees."
+}

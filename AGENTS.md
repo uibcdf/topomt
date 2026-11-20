@@ -18,6 +18,20 @@ Follow the common
 For work under `devguide/`, also read `devguide/AGENTS.md` and its local
 reporting protocol. Keep repository-specific instructions below.
 
+## Forgejo working direction — 2026-11-20
+
+The maintainer resumed internal development in `~/repos@MolI/topomt`, with
+Forgejo as `origin` and the development environment `MolI_dev@3.14`.
+Read [the receiving checkpoint](devguide/forgejo_receiving_2026_11_20.md),
+[issue tracking](devguide/ISSUE_TRACKING.md) and the canonical
+[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+(local source: `../MolI-git/MOLI_GIT_GUIDE.md`). Check the push destination before
+publishing and push only to Forgejo. Do not contact GitHub until the maintainer
+lifts its account-related restriction. The earlier blanket pause is superseded
+for this internal workflow. Use Forgejo for internal work and preserve original
+GitHub issue numbers, frozen evidence and historical references; use
+`devguide/ISSUE_TRACKING.md` to resolve their mapped counterparts.
+
 ## Local working context
 
 *A Python library for the hierarchical analysis of molecular surface topography.*

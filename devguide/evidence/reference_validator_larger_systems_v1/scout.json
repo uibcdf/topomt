@@ -1,0 +1,190 @@
+{
+  "owner": "uibcdf/topomt#76",
+  "purpose": "Unverified workload scouting only; floating SciPy hull/Voronoi counts are neither topology truth nor a certified integration frontier. Uniform expanded radius 3.28 A, source PDB coordinates unchanged. No DFND outputs used. Actual references must use the independent exact checker.",
+  "cases": [
+    {
+      "name": "blind_well_d12_r6",
+      "atoms": 209,
+      "pdb_sha256": "fb54df05f1d3aac03bebe4ee1960c18e091db75fdc2feef6ea7bcd5786bdc670",
+      "floating_hull_triangles": 96,
+      "unverified_finite_face_triangle_proxy": 5036,
+      "unverified_free_voronoi_vertices": 490
+    },
+    {
+      "name": "blind_well_d6_r6",
+      "atoms": 135,
+      "pdb_sha256": "7e644cf8a060cbb76675530d3bca0d153ee6ccef097fa8a581279f3cd8376e7a",
+      "floating_hull_triangles": 80,
+      "unverified_finite_face_triangle_proxy": 2878,
+      "unverified_free_voronoi_vertices": 279
+    },
+    {
+      "name": "blind_well_d8_r6",
+      "atoms": 172,
+      "pdb_sha256": "0cba799932c816500e4c63477a823cf179f8a4475f154c964e4182d04571f134",
+      "floating_hull_triangles": 72,
+      "unverified_finite_face_triangle_proxy": 4242,
+      "unverified_free_voronoi_vertices": 413
+    },
+    {
+      "name": "curved_tube_120",
+      "atoms": 144,
+      "pdb_sha256": "f32ae5dd8a588e1d5d217602e66ea9e63995e2cd5c9fab725075db486c2f76f2",
+      "floating_hull_triangles": 136,
+      "unverified_finite_face_triangle_proxy": 4592,
+      "unverified_free_voronoi_vertices": 609
+    },
+    {
+      "name": "dumbbell",
+      "atoms": 94,
+      "pdb_sha256": "600a9c2eea85ae8050e2445bb48bb4c8175b984bdae5f193727c996c01b0d20e",
+      "floating_hull_triangles": 128,
+      "unverified_finite_face_triangle_proxy": 1940,
+      "unverified_free_voronoi_vertices": 337
+    },
+    {
+      "name": "nested_spheres",
+      "atoms": 251,
+      "pdb_sha256": "cf4d65cd7eb0873e38d0e087af2ffa6846005137180607b600fde6ac9bd2d7b7",
+      "floating_hull_triangles": 398,
+      "unverified_finite_face_triangle_proxy": 4720,
+      "unverified_free_voronoi_vertices": 885
+    },
+    {
+      "name": "packed_blob_dense",
+      "atoms": 202,
+      "pdb_sha256": "f2295a5c8fb56800fe4f1cf2a1fe4f2184d00b5f12d90b4c364e6927a0ce3c04",
+      "floating_hull_triangles": 158,
+      "unverified_finite_face_triangle_proxy": 1540,
+      "unverified_free_voronoi_vertices": 159
+    },
+    {
+      "name": "pathological_deep_narrow_well",
+      "atoms": 200,
+      "pdb_sha256": "7bfc75658191c597b1515952f120d22a39e7113243b4d5607414db0759d4e6e7",
+      "floating_hull_triangles": 100,
+      "unverified_finite_face_triangle_proxy": 4432,
+      "unverified_free_voronoi_vertices": 423
+    },
+    {
+      "name": "pathological_edge_cavity",
+      "atoms": 208,
+      "pdb_sha256": "f3f72cf508e4e0b9c2dcb3283d96d8e1e93a76be4380d7e235d78127d42ab7d8",
+      "floating_hull_triangles": 98,
+      "unverified_finite_face_triangle_proxy": 3480,
+      "unverified_free_voronoi_vertices": 336
+    },
+    {
+      "name": "pathological_long_pore",
+      "atoms": 160,
+      "pdb_sha256": "3ab0d6f1a7a3b4dfb92dc81547ad637f67a4fdf3f5c10e4eec3493349c87e48a",
+      "floating_hull_triangles": 80,
+      "unverified_finite_face_triangle_proxy": 3904,
+      "unverified_free_voronoi_vertices": 374
+    },
+    {
+      "name": "pathological_oblate_void",
+      "atoms": 183,
+      "pdb_sha256": "1f66c7a519d18c448d4fa0d20736c07c81b2c0970616ca50fdfee140df0148f9",
+      "floating_hull_triangles": 80,
+      "unverified_finite_face_triangle_proxy": 4510,
+      "unverified_free_voronoi_vertices": 419
+    },
+    {
+      "name": "pathological_toroidal_void",
+      "atoms": 240,
+      "pdb_sha256": "eb02f33f53398ff841ae07b2c852e26c78c3752bcc06cac243d83043d73df888",
+      "floating_hull_triangles": 68,
+      "unverified_finite_face_triangle_proxy": 5986,
+      "unverified_free_voronoi_vertices": 528
+    },
+    {
+      "name": "pathological_u_channel",
+      "atoms": 178,
+      "pdb_sha256": "493e5d8e773d14d8e95ea035b3fee890d30905c7e85d5bf2bff479c6977f826f",
+      "floating_hull_triangles": 64,
+      "unverified_finite_face_triangle_proxy": 5024,
+      "unverified_free_voronoi_vertices": 472
+    },
+    {
+      "name": "surface_bowl_deep_d6",
+      "atoms": 220,
+      "pdb_sha256": "fd61fe9b09a89d2ee35021499c0a72eb57d4c7e3336a055a8ad44d7d8005cbf4",
+      "floating_hull_triangles": 88,
+      "unverified_finite_face_triangle_proxy": 5268,
+      "unverified_free_voronoi_vertices": 509
+    },
+    {
+      "name": "surface_groove",
+      "atoms": 240,
+      "pdb_sha256": "3ed2bb83a6b047b262c9f1d022547701e8b39b97657111bafd9bcb0b43530d91",
+      "floating_hull_triangles": 12,
+      "unverified_finite_face_triangle_proxy": 280,
+      "unverified_free_voronoi_vertices": 16
+    },
+    {
+      "name": "swiss_cheese_percolating",
+      "atoms": 152,
+      "pdb_sha256": "c8f695cc9c07b6fc466387ebaa3a62c97b357fdcfe1ec1279e9f0f907cb74368",
+      "floating_hull_triangles": 88,
+      "unverified_finite_face_triangle_proxy": 5222,
+      "unverified_free_voronoi_vertices": 790
+    },
+    {
+      "name": "three_blocks_interface",
+      "atoms": 192,
+      "pdb_sha256": "0c95528c2334b860eeb4a8a8b4b3c9abe9afb43aefb0f7a1d436b9a9070574a8",
+      "floating_hull_triangles": 78,
+      "unverified_finite_face_triangle_proxy": 4988,
+      "unverified_free_voronoi_vertices": 515
+    },
+    {
+      "name": "three_body_junction",
+      "atoms": 176,
+      "pdb_sha256": "af31360a60a06cfced0227ed830af7cc5f7c7665fe9af30f974b44493d81db12",
+      "floating_hull_triangles": 86,
+      "unverified_finite_face_triangle_proxy": 4424,
+      "unverified_free_voronoi_vertices": 449
+    },
+    {
+      "name": "two_blocks_fused",
+      "atoms": 250,
+      "pdb_sha256": "8801d6a874ea975d733210193aa8512e0327ef37db0da90a03c15ae11eb7a21f",
+      "floating_hull_triangles": 86,
+      "unverified_finite_face_triangle_proxy": 4740,
+      "unverified_free_voronoi_vertices": 443
+    },
+    {
+      "name": "two_blocks_interface",
+      "atoms": 250,
+      "pdb_sha256": "916be6a189de1e6037ed9815bfd02f190bfd3da12abfc26707e6543d054b50df",
+      "floating_hull_triangles": 92,
+      "unverified_finite_face_triangle_proxy": 5604,
+      "unverified_free_voronoi_vertices": 546
+    },
+    {
+      "name": "two_blocks_interface_wide_gap",
+      "atoms": 250,
+      "pdb_sha256": "6b536a3e14efd555eca27202bf3b6e9f5fa19882d9c1997778ff8ba255cdb7e1",
+      "floating_hull_triangles": 92,
+      "unverified_finite_face_triangle_proxy": 5574,
+      "unverified_free_voronoi_vertices": 542
+    },
+    {
+      "name": "two_voids_gap14",
+      "atoms": 132,
+      "pdb_sha256": "9a31fe277081e4c596c1b42006210b1d4851c0cea6a926918e7c9c1216fc0502",
+      "floating_hull_triangles": 170,
+      "unverified_finite_face_triangle_proxy": 3002,
+      "unverified_free_voronoi_vertices": 539
+    },
+    {
+      "name": "void_with_island",
+      "atoms": 131,
+      "pdb_sha256": "6faea2ddf20a103066e76598a11c0b0382bdd4d49366943a97cf837c40fa06c6",
+      "floating_hull_triangles": 244,
+      "unverified_finite_face_triangle_proxy": 1438,
+      "unverified_free_voronoi_vertices": 324
+    }
+  ]
+}

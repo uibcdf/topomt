@@ -12,15 +12,15 @@ from .verify.polytope import _canonical
 class PowerLimits:
     """Finite work ceilings, never geometric tolerances or size cutoffs."""
 
-    max_atoms: int = 128
+    max_atoms: int = 256
     max_support_planes: int = 48
     max_vertices_per_cell: int = 128
     max_total_vertices: int = 8192
     max_edges: int = 32768
-    max_clip_steps: int = 50000
+    max_clip_steps: int = 131072
 
     def __post_init__(self) -> None:
-        maxima = (128, 48, 128, 8192, 32768, 50000)
+        maxima = (256, 48, 128, 8192, 32768, 131072)
         for value, maximum in zip(vars(self).values(), maxima):
             if type(value) is not int or not 1 <= value <= maximum:
                 raise ValueError('Power-cell work limit exceeds its bounded envelope')

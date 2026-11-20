@@ -1,5 +1,12 @@
 # Reference validator: implementation workplan after the tube families
 
+**Forgejo continuation — 2026-11-20:** see the
+[receiving checkpoint](../forgejo_receiving_2026_11_20.md). Internal work resumes
+via Forgejo while GitHub remains unavailable. The larger-workload extension
+is recovered but incomplete; its finite capacity expansion does not extend
+scientific qualification of the earlier panel. Current tracking uses
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
 Date: 2026-11-14. Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).
 First native consumer: [#181](https://github.com/uibcdf/topomt/issues/181).
 Reviewed source/evidence baseline: `242f756712c3ee12b50c565459e75744542af6a9`.
@@ -152,12 +159,16 @@ precision remains unqualified. Analytic total-volume integration is already
 qualified for its [contained singleton/pair cluster scope](reference_validator_precision_feasibility.md),
 which does not cover general sphere clipping or region assignment.
 
-The current construction has a hard maximum of 128 atoms, 48 supporting planes
-per cell, 128 vertices per cell, 8192 total vertices, 32768 edges and 50000
+At the starting checkpoint the construction had a hard maximum of 128 atoms,
+48 supporting planes per cell, 128 vertices per cell, 8192 total vertices,
+32768 edges and 50000
 clipping/constraint steps. These are operational admission ceilings, not
 physical cutoffs. The bounded JSON reader also has a 16 MiB per-record limit.
 All six original atom counts fit, but other work/record limits may still stop
-a case. None of these facts qualifies general protein-scale execution.
+a case. The paused 2026-11-16 extension raises only atom/center capacity to 256
+and the constraint budget to 131072; other limits remain unchanged. See its
+restart checkpoint for actual tests and incomplete receiving. Neither set of
+limits qualifies general protein-scale execution.
 
 Keep the exact received numerical model, original atom/frame maps, radii, probe,
 strict contact exclusion and closed atomic-center hull. Do not substitute a

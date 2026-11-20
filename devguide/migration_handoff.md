@@ -1,5 +1,12 @@
 # Moving TopoMT development to another machine
 
+**Current internal destination — 2026-11-20:** use the
+[Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md),
+[issue mapping](ISSUE_TRACKING.md) and MolI-git's operational guide for current
+work. GitHub remains unavailable. The source-publication baseline and GitHub
+commands below describe an earlier transfer; they are not instructions to
+contact GitHub during the current restriction.
+
 This handoff preserves published development history, committed scientific
 evidence and a separate local-file backup. Read [onboarding](onboarding.md),
 [status](status.md) and [the environment guide](packaging_and_environments.md)
