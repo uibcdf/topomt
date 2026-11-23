@@ -89,100 +89,117 @@ shows the number copied and the count reported by GitHub.
 | [#202](https://github.com/uibcdf/topomt/issues/202) | [#52](https://git.uibcdf.org/MolI/topomt/issues/52) | open | 0 / 0 |
 | [#203](https://github.com/uibcdf/topomt/issues/203) | [#53](https://git.uibcdf.org/MolI/topomt/issues/53) | open | 1 / 1 |
 
-## Historical references awaiting recovery
+## Recovery from local evidence — 2026-11-23
 
-These references occur in versioned documents or commits and were absent
-from the authenticated GitHub listing. The evidence identifies the reference.
-Verify authorship and availability when the source becomes accessible.
+The full Forgejo inventory contained 73 issues before this recovery. It
+already included the continuation of historical
+[GitHub #199](https://github.com/uibcdf/topomt/issues/199) in
+[Forgejo #73](https://git.uibcdf.org/MolI/topomt/issues/73). The 78 rows below
+add every locally substantiated historical issue absent from that inventory.
+The matching key is the original repository and issue number. Authorship is
+recorded when the evidence identifies it.
 
-| GitHub | Type | Evidence |
-| --- | --- | --- |
-| [#16](https://github.com/uibcdf/topomt/issues/16) | Issue | [topomt, README.md:35](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/README.md#L35) |
-| [#18](https://github.com/uibcdf/topomt/issues/18) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:48](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L48) |
-| [#54](https://github.com/uibcdf/topomt/issues/54) | Issue | [topomt, README.md:11](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L11) |
-| [#55](https://github.com/uibcdf/topomt/issues/55) | Issue | [topomt, README.md:48](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L48) |
-| [#56](https://github.com/uibcdf/topomt/issues/56) | Issue | [topomt, attribution_checkpoint.md:98](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/attribution_checkpoint.md#L98) |
-| [#57](https://github.com/uibcdf/topomt/issues/57) | Issue | [topomt, README.md:67](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pending_proposals/README.md#L67) |
-| [#58](https://github.com/uibcdf/topomt/issues/58) | Issue | [topomt, development_plan_2026_11_06.md:350](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/development_plan_2026_11_06.md#L350) |
-| [#78](https://github.com/uibcdf/topomt/issues/78) | Issue | [topomt, README.md:36](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/README.md#L36) |
-| [#81](https://github.com/uibcdf/topomt/issues/81) | Issue | [topomt, installed_receiving_checkpoint.md:155](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/alphaspace2/installed_receiving_checkpoint.md#L155) |
-| [#90](https://github.com/uibcdf/topomt/issues/90) | Issue | [topomt, discussion_actions.md:137](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L137) |
-| [#95](https://github.com/uibcdf/topomt/issues/95) | Issue | [topomt, README.md:57](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L57) |
-| [#96](https://github.com/uibcdf/topomt/issues/96) | Issue | [molsyssuite, adopt_temporary_resource_lifecycle.md:1163](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/pending_proposals/adopt_temporary_resource_lifecycle.md#L1163) |
-| [#98](https://github.com/uibcdf/topomt/issues/98) | Issue | [molsyssuite, common_guide_150_20261027.json:648](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/common_guide_150_20261027.json#L648) |
-| [#99](https://github.com/uibcdf/topomt/issues/99) | Issue | [molsyssuite, common_guide_120_121_20261027.json:674](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/common_guide_120_121_20261027.json#L674) |
-| [#101](https://github.com/uibcdf/topomt/issues/101) | Issue | [topomt, handoff_checkpoint.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/alphaspace2/handoff_checkpoint.md#L3) |
-| [#103](https://github.com/uibcdf/topomt/issues/103) | Issue | [topomt, discussions.md:4](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussions.md#L4) |
-| [#133](https://github.com/uibcdf/topomt/issues/133) | Issue | [topomt, study_zone.md:60](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/study_zone.md#L60) |
-| [#134](https://github.com/uibcdf/topomt/issues/134) | Issue | [topomt, README.md:67](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L67) |
-| [#135](https://github.com/uibcdf/topomt/issues/135) | Issue | [topomt, external_provider_expansion_plan.md:16](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/external_provider_expansion_plan.md#L16) |
-| [#136](https://github.com/uibcdf/topomt/issues/136) | Issue | [topomt, external_provider_expansion_plan.md:48](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/external_provider_expansion_plan.md#L48) |
-| [#137](https://github.com/uibcdf/topomt/issues/137) | Issue | [topomt, external_provider_expansion_plan.md:49](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/external_provider_expansion_plan.md#L49) |
-| [#138](https://github.com/uibcdf/topomt/issues/138) | Issue | [topomt, overview.md:6](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/caver/overview.md#L6) |
-| [#139](https://github.com/uibcdf/topomt/issues/139) | Issue | [topomt, external_provider_expansion_plan.md:51](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/external_provider_expansion_plan.md#L51) |
-| [#140](https://github.com/uibcdf/topomt/issues/140) | Issue | [topomt, external_tools_catalog.md:53](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/external_tools_catalog.md#L53) |
-| [#141](https://github.com/uibcdf/topomt/issues/141) | Issue | [topomt, zero_cutoff_diagnostic.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pykvfinder/zero_cutoff_diagnostic.md#L3) |
-| [#142](https://github.com/uibcdf/topomt/issues/142) | Issue | [topomt, README.md:56](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L56) |
-| [#143](https://github.com/uibcdf/topomt/issues/143) | Issue | [topomt, atomic_models.md:5](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/docs/content/benchlab/synthetic/regular_tetrahedron/atomic_models.md#L5) |
-| [#144](https://github.com/uibcdf/topomt/issues/144) | Issue | [topomt, README.md:27](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L27) |
-| [#145](https://github.com/uibcdf/topomt/issues/145) | Issue | [topomt, README.md:61](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L61) |
-| [#146](https://github.com/uibcdf/topomt/issues/146) | Issue | [topomt, public_topography.md:153](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/docs/content/benchlab/synthetic/public_topography.md#L153) |
-| [#147](https://github.com/uibcdf/topomt/issues/147) | Issue | [topomt, README.md:32](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L32) |
-| [#148](https://github.com/uibcdf/topomt/issues/148) | Issue | [topomt, README.md:28](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L28) |
-| [#149](https://github.com/uibcdf/topomt/issues/149) | Issue | [topomt, README.md:49](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L49) |
-| [#150](https://github.com/uibcdf/topomt/issues/150) | Issue | [topomt, README.md:64](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L64) |
-| [#151](https://github.com/uibcdf/topomt/issues/151) | Issue | [topomt, boundary_connectivity_contract.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/boundary_connectivity_contract.md#L3) |
-| [#153](https://github.com/uibcdf/topomt/issues/153) | Issue | [topomt, comparative_findings.md:4](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/comparative_findings.md#L4) |
-| [#155](https://github.com/uibcdf/topomt/issues/155) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L55) |
-| [#156](https://github.com/uibcdf/topomt/issues/156) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L55) |
-| [#157](https://github.com/uibcdf/topomt/issues/157) | Issue | [topomt, attribution.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/attribution.md#L3) |
-| [#158](https://github.com/uibcdf/topomt/issues/158) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L55) |
-| [#159](https://github.com/uibcdf/topomt/issues/159) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L55) |
-| [#160](https://github.com/uibcdf/topomt/issues/160) | Issue | [topomt, discussion_actions.md:145](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L145) |
-| [#161](https://github.com/uibcdf/topomt/issues/161) | Issue | [topomt, discussion_actions.md:146](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L146) |
-| [#162](https://github.com/uibcdf/topomt/issues/162) | Issue | [topomt, discussion_actions.md:148](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L148) |
-| [#163](https://github.com/uibcdf/topomt/issues/163) | Issue | [topomt, discussion_actions.md:151](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L151) |
-| [#164](https://github.com/uibcdf/topomt/issues/164) | Issue | [topomt, discussion_actions.md:152](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L152) |
-| [#165](https://github.com/uibcdf/topomt/issues/165) | Issue | [topomt, binding_interface_native_catalogue_plan.md:480](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/binding_interface_native_catalogue_plan.md#L480) |
-| [#166](https://github.com/uibcdf/topomt/issues/166) | Issue | [topomt, discussion_actions.md:138](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L138) |
-| [#167](https://github.com/uibcdf/topomt/issues/167) | Issue | [topomt, discussion_actions.md:168](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L168) |
-| [#168](https://github.com/uibcdf/topomt/issues/168) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L55) |
-| [#169](https://github.com/uibcdf/topomt/issues/169) | Issue | [topomt, attribution_checkpoint.md:5](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/attribution_checkpoint.md#L5) |
-| [#170](https://github.com/uibcdf/topomt/issues/170) | Issue | [topomt, documentation_checkpoint.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/documentation_checkpoint.md#L3) |
-| [#171](https://github.com/uibcdf/topomt/issues/171) | Issue | [topomt, documentation_checkpoint.md:266](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/documentation_checkpoint.md#L266) |
-| [#172](https://github.com/uibcdf/topomt/issues/172) | Issue | [topomt, documentation_checkpoint.md:141](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/documentation_checkpoint.md#L141) |
-| [#173](https://github.com/uibcdf/topomt/issues/173) | Issue | [topomt, documentation_checkpoint.md:14](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/documentation_checkpoint.md#L14) |
-| [#175](https://github.com/uibcdf/topomt/issues/175) | Issue | [topomt, benchlab_improvement_plan_2026_11_10.md:50](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/history/benchlab_improvement_plan_2026_11_10.md#L50) |
-| [#176](https://github.com/uibcdf/topomt/issues/176) | Issue | [topomt, README.md:31](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L31) |
-| [#177](https://github.com/uibcdf/topomt/issues/177) | Issue | [topomt, README.md:70](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pending_proposals/README.md#L70) |
-| [#178](https://github.com/uibcdf/topomt/issues/178) | Issue | [topomt, notebook_laboratory_checkpoint.md:388](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/notebook_laboratory_checkpoint.md#L388) |
-| [#179](https://github.com/uibcdf/topomt/issues/179) | Issue | [topomt, README.md:46](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/docs/content/benchlab/synthetic/straight_tube_narrow_dense/artifacts/straight_tube_narrow_dense_v1/README.md#L46) |
-| [#180](https://github.com/uibcdf/topomt/issues/180) | Issue | [topomt, README.md:53](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pending_proposals/README.md#L53) |
-| [#181](https://github.com/uibcdf/topomt/issues/181) | Issue | [topomt, physical_reference_validator_implementation.md:5](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/physical_reference_validator_implementation.md#L5) |
-| [#182](https://github.com/uibcdf/topomt/issues/182) | Issue | [topomt, README.md:63](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L63) |
-| [#183](https://github.com/uibcdf/topomt/issues/183) | Issue | [topomt, README.md:19](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L19) |
-| [#184](https://github.com/uibcdf/topomt/issues/184) | Issue | [topomt, README.md:55](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pending_proposals/README.md#L55) |
-| [#185](https://github.com/uibcdf/topomt/issues/185) | Issue | [topomt, README.md:14](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L14) |
-| [#186](https://github.com/uibcdf/topomt/issues/186) | Issue | [topomt, README.md:13](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/archive/README.md#L13) |
-| [#187](https://github.com/uibcdf/topomt/issues/187) | Issue | [topomt, binding_interface_native_catalogue_plan.md:427](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/binding_interface_native_catalogue_plan.md#L427) |
-| [#188](https://github.com/uibcdf/topomt/issues/188) | Issue | [topomt, README.md:51](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/pending_proposals/README.md#L51) |
-| [#189](https://github.com/uibcdf/topomt/issues/189) | Issue | [topomt, audit_topography_2026_10_01.md:290](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/audit_topography_2026_10_01.md#L290) |
-| [#190](https://github.com/uibcdf/topomt/issues/190) | Issue | [topomt, overview.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/molovol/overview.md#L3) |
-| [#192](https://github.com/uibcdf/topomt/issues/192) | Issue | [topomt, discussion_actions.md:30](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L30) |
-| [#193](https://github.com/uibcdf/topomt/issues/193) | Issue | [topomt, discussion_actions.md:31](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L31) |
-| [#194](https://github.com/uibcdf/topomt/issues/194) | Issue | [topomt, binding_interface_native_catalogue_plan.md:478](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/binding_interface_native_catalogue_plan.md#L478) |
-| [#195](https://github.com/uibcdf/topomt/issues/195) | Issue | [topomt, discussion_actions.md:21](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/discussion_actions.md#L21) |
-| [#197](https://github.com/uibcdf/topomt/issues/197) | Issue | [topomt, binding_interface_native_catalogue_plan.md:17](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/binding_interface_native_catalogue_plan.md#L17) |
-| [#198](https://github.com/uibcdf/topomt/issues/198) | Issue | [topomt, chemistry_overlay_analysis.md:3](https://git.uibcdf.org/MolI/topomt/src/commit/f2d99b7e45f56833436af132b047e53448d45476/devguide/DFND/chemistry_overlay_analysis.md#L3) |
-| [#199](https://github.com/uibcdf/topomt/issues/199) | Issue | [bindingmt, MACHINE_HANDOFF.md:294](https://git.uibcdf.org/MolI/bindingmt/src/commit/0dd6ff61b6ec99619e92d3044f4bd7ad74ff1315/devguide/MACHINE_HANDOFF.md#L294) |
-| #17 | Unclassified | [molsyssuite, gh_run_receptor_dogfooding.md:49](https://git.uibcdf.org/MolI/molsyssuite/src/commit/76021d96a70cd9b3678e384b818cc6558c6be6a2/devguide/rollouts/gh_run_receptor_dogfooding.md#L49) |
-| #104 | Unclassified | [topomt@ecfbf8f](https://git.uibcdf.org/MolI/topomt/commit/ecfbf8f03a0d08db4e382670a30af883ee82e26d) |
+Use the [recovery plan](github_recovery_plan.md) for the remaining comments,
+Discussions and source reconciliation. The
+[original migration map](https://git.uibcdf.org/MolI/topomt/src/commit/f36d4bc684ff6f2aa885460c5a485ff68dfee943/devguide/ISSUE_TRACKING.md)
+preserves the evidence locations that supported the initial list of absences.
 
-Numbering gaps without a documented reference (42)
+| GitHub | Forgejo | State at recovery | Evidence | Original author |
+| --- | --- | --- | --- | --- |
+| [#16](https://github.com/uibcdf/topomt/issues/16) | [#74](https://git.uibcdf.org/MolI/topomt/issues/74) | open | Captured text · [report](pending_proposals/track_python_matrix_evidence.md) | LMMV |
+| [#17](https://github.com/uibcdf/topomt/issues/17) | [#75](https://git.uibcdf.org/MolI/topomt/issues/75) | closed | Captured text | Unconfirmed |
+| [#18](https://github.com/uibcdf/topomt/issues/18) | [#76](https://git.uibcdf.org/MolI/topomt/issues/76) | closed | Captured text · [report](archive/documentation_public_identity.md) | LMMV |
+| [#54](https://github.com/uibcdf/topomt/issues/54) | [#77](https://git.uibcdf.org/MolI/topomt/issues/77) | closed | Captured text · [report](archive/adopt_issue_backed_reporting_lifecycle.md) | Unconfirmed |
+| [#55](https://github.com/uibcdf/topomt/issues/55) | [#78](https://git.uibcdf.org/MolI/topomt/issues/78) | closed | Captured text · [report](archive/molsysviewer_topomt_init_exports.md) | Unconfirmed |
+| [#56](https://github.com/uibcdf/topomt/issues/56) | [#79](https://git.uibcdf.org/MolI/topomt/issues/79) | open | Captured text · [report](pending_proposals/review_python_ecosystem_policy_adoption.md) | Unconfirmed |
+| [#57](https://github.com/uibcdf/topomt/issues/57) | [#80](https://git.uibcdf.org/MolI/topomt/issues/80) | open | Captured text · [report](pending_proposals/annotation_future_import_policy.md) | Unconfirmed |
+| [#58](https://github.com/uibcdf/topomt/issues/58) | [#81](https://git.uibcdf.org/MolI/topomt/issues/81) | open | Captured text · [report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md) | LMMV |
+| [#78](https://github.com/uibcdf/topomt/issues/78) | [#82](https://git.uibcdf.org/MolI/topomt/issues/82) | open | Captured text · [report](pending_proposals/noarch_distribution_adoption.md) | Unconfirmed |
+| [#81](https://github.com/uibcdf/topomt/issues/81) | [#83](https://git.uibcdf.org/MolI/topomt/issues/83) | open | Captured text | Unconfirmed |
+| [#90](https://github.com/uibcdf/topomt/issues/90) | [#84](https://git.uibcdf.org/MolI/topomt/issues/84) | open | Captured text | LMMV |
+| [#95](https://github.com/uibcdf/topomt/issues/95) | [#85](https://git.uibcdf.org/MolI/topomt/issues/85) | closed | Captured text · [report](archive/profile_memory_resource_lifecycle.md) | LMMV |
+| [#96](https://github.com/uibcdf/topomt/issues/96) | [#86](https://git.uibcdf.org/MolI/topomt/issues/86) | open | Captured text | Unconfirmed |
+| [#98](https://github.com/uibcdf/topomt/issues/98) | [#87](https://git.uibcdf.org/MolI/topomt/issues/87) | closed | Captured text | Unconfirmed |
+| [#99](https://github.com/uibcdf/topomt/issues/99) | [#88](https://git.uibcdf.org/MolI/topomt/issues/88) | closed | Captured text | Unconfirmed |
+| [#101](https://github.com/uibcdf/topomt/issues/101) | [#89](https://git.uibcdf.org/MolI/topomt/issues/89) | open | Captured text | Unconfirmed |
+| [#103](https://github.com/uibcdf/topomt/issues/103) | [#90](https://git.uibcdf.org/MolI/topomt/issues/90) | closed | Captured text · [report](archive/discussions_resource_organization.md) | Unconfirmed |
+| [#133](https://github.com/uibcdf/topomt/issues/133) | [#91](https://git.uibcdf.org/MolI/topomt/issues/91) | closed | Captured text · [report](archive/benchlab_documentation_section.md) | Unconfirmed |
+| [#134](https://github.com/uibcdf/topomt/issues/134) | [#92](https://git.uibcdf.org/MolI/topomt/issues/92) | closed | Captured text · [report](archive/tetrahedron_split_study.md) | Unconfirmed |
+| [#135](https://github.com/uibcdf/topomt/issues/135) | [#93](https://git.uibcdf.org/MolI/topomt/issues/93) | closed | Captured text · [report](archive/expand_original_providers.md) | Unconfirmed |
+| [#136](https://github.com/uibcdf/topomt/issues/136) | [#94](https://git.uibcdf.org/MolI/topomt/issues/94) | closed | Captured text · [report](archive/original_pykvfinder_provider.md) | Unconfirmed |
+| [#137](https://github.com/uibcdf/topomt/issues/137) | [#95](https://git.uibcdf.org/MolI/topomt/issues/95) | closed | Captured text · [report](archive/original_ghecom_provider.md) | Unconfirmed |
+| [#138](https://github.com/uibcdf/topomt/issues/138) | [#96](https://git.uibcdf.org/MolI/topomt/issues/96) | closed | Captured text · [report](archive/original_caver_provider.md) | Unconfirmed |
+| [#139](https://github.com/uibcdf/topomt/issues/139) | [#97](https://git.uibcdf.org/MolI/topomt/issues/97) | closed | Captured text · [report](archive/original_p2rank_provider.md) | Unconfirmed |
+| [#140](https://github.com/uibcdf/topomt/issues/140) | [#98](https://git.uibcdf.org/MolI/topomt/issues/98) | closed | Captured text · [report](archive/original_mole_provider.md) | Unconfirmed |
+| [#141](https://github.com/uibcdf/topomt/issues/141) | [#99](https://git.uibcdf.org/MolI/topomt/issues/99) | closed | Captured text · [report](archive/tetrahedron_original_comparisons.md) | Unconfirmed |
+| [#142](https://github.com/uibcdf/topomt/issues/142) | [#100](https://git.uibcdf.org/MolI/topomt/issues/100) | closed | Captured text · [report](archive/original_result_validation_receipt.md) | Unconfirmed |
+| [#143](https://github.com/uibcdf/topomt/issues/143) | [#101](https://git.uibcdf.org/MolI/topomt/issues/101) | closed | Captured text · [report](archive/tetrahedron_effective_radii.md) | Unconfirmed |
+| [#144](https://github.com/uibcdf/topomt/issues/144) | [#102](https://git.uibcdf.org/MolI/topomt/issues/102) | closed | Captured text · [report](archive/closed_shell_split_study.md) | Unconfirmed |
+| [#145](https://github.com/uibcdf/topomt/issues/145) | [#103](https://git.uibcdf.org/MolI/topomt/issues/103) | closed | Captured text · [report](archive/shell_opening_study.md) | Unconfirmed |
+| [#146](https://github.com/uibcdf/topomt/issues/146) | [#104](https://git.uibcdf.org/MolI/topomt/issues/104) | closed | Captured text · [report](archive/benchlab_public_topography.md) | Unconfirmed |
+| [#147](https://github.com/uibcdf/topomt/issues/147) | [#105](https://git.uibcdf.org/MolI/topomt/issues/105) | closed | Captured text · [report](archive/dfnd_dispatch_lengths.md) | LMMV |
+| [#148](https://github.com/uibcdf/topomt/issues/148) | [#106](https://git.uibcdf.org/MolI/topomt/issues/106) | closed | Captured text · [report](archive/closed_shell_wall_cover.md) | Unconfirmed |
+| [#149](https://github.com/uibcdf/topomt/issues/149) | [#107](https://git.uibcdf.org/MolI/topomt/issues/107) | closed | Captured text · [report](archive/opening_boundary_connectivity.md) | Unconfirmed |
+| [#150](https://github.com/uibcdf/topomt/issues/150) | [#108](https://git.uibcdf.org/MolI/topomt/issues/108) | closed | Captured text · [report](archive/tetrahedron_boundary_connectivity.md) | Unconfirmed |
+| [#151](https://github.com/uibcdf/topomt/issues/151) | [#109](https://git.uibcdf.org/MolI/topomt/issues/109) | closed | Captured text · [report](archive/dfnd_physical_boundary_refinement.md) | LMMV |
+| [#153](https://github.com/uibcdf/topomt/issues/153) | [#110](https://git.uibcdf.org/MolI/topomt/issues/110) | closed | Captured text · [report](archive/comparative_findings_lifecycle.md) | Unconfirmed |
+| [#155](https://github.com/uibcdf/topomt/issues/155) | [#111](https://git.uibcdf.org/MolI/topomt/issues/111) | open | Captured text · [report](pending_proposals/caver_tetrahedron_applicability.md) | LMMV |
+| [#156](https://github.com/uibcdf/topomt/issues/156) | [#112](https://git.uibcdf.org/MolI/topomt/issues/112) | open | Captured text · [report](pending_proposals/mole_tetrahedron_applicability.md) | LMMV |
+| [#157](https://github.com/uibcdf/topomt/issues/157) | [#113](https://git.uibcdf.org/MolI/topomt/issues/113) | closed | Captured text · [report](archive/ackredit_third_party_attribution.md) | Unconfirmed |
+| [#158](https://github.com/uibcdf/topomt/issues/158) | [#114](https://git.uibcdf.org/MolI/topomt/issues/114) | open | Captured text · [report](pending_proposals/grid_comparison_review.md) | LMMV |
+| [#159](https://github.com/uibcdf/topomt/issues/159) | [#115](https://git.uibcdf.org/MolI/topomt/issues/115) | open | Captured text · [report](pending_proposals/volume_reference_review.md) | LMMV |
+| [#160](https://github.com/uibcdf/topomt/issues/160) | [#116](https://git.uibcdf.org/MolI/topomt/issues/116) | open | Reconstructed from devguide · [report](pending_proposals/dogsite_assessment.md) | Unconfirmed |
+| [#161](https://github.com/uibcdf/topomt/issues/161) | [#117](https://git.uibcdf.org/MolI/topomt/issues/117) | open | Reconstructed from devguide · [report](pending_proposals/specialist_pore_review.md) | Unconfirmed |
+| [#162](https://github.com/uibcdf/topomt/issues/162) | [#118](https://git.uibcdf.org/MolI/topomt/issues/118) | open | Reconstructed from devguide · [report](pending_proposals/fpocket_family_review.md) | Unconfirmed |
+| [#163](https://github.com/uibcdf/topomt/issues/163) | [#119](https://git.uibcdf.org/MolI/topomt/issues/119) | open | Reconstructed from devguide · [report](pending_proposals/historical_tool_triage.md) | Unconfirmed |
+| [#164](https://github.com/uibcdf/topomt/issues/164) | [#120](https://git.uibcdf.org/MolI/topomt/issues/120) | open | Reconstructed from devguide · [report](pending_proposals/related_application_review.md) | Unconfirmed |
+| [#165](https://github.com/uibcdf/topomt/issues/165) | [#121](https://git.uibcdf.org/MolI/topomt/issues/121) | open | Reconstructed from devguide · [report](pending_proposals/interface_reference_review.md) | Unconfirmed |
+| [#166](https://github.com/uibcdf/topomt/issues/166) | [#122](https://git.uibcdf.org/MolI/topomt/issues/122) | open | Reconstructed from devguide · [report](pending_proposals/molecular_dataset_review.md) | Unconfirmed |
+| [#167](https://github.com/uibcdf/topomt/issues/167) | [#123](https://git.uibcdf.org/MolI/topomt/issues/123) | open | Reconstructed from devguide · [report](pending_proposals/zeopp_assessment.md) | Unconfirmed |
+| [#168](https://github.com/uibcdf/topomt/issues/168) | [#124](https://git.uibcdf.org/MolI/topomt/issues/124) | open | Captured text · [report](pending_proposals/castpfold_pending_jobs.md) | LMMV |
+| [#169](https://github.com/uibcdf/topomt/issues/169) | [#125](https://git.uibcdf.org/MolI/topomt/issues/125) | closed | Reconstructed from devguide · [report](archive/original_provider_inventory_reconciliation.md) | Unconfirmed |
+| [#170](https://github.com/uibcdf/topomt/issues/170) | [#126](https://git.uibcdf.org/MolI/topomt/issues/126) | closed | Captured text · [report](archive/dfnd_scientific_documentation.md) | Unconfirmed |
+| [#171](https://github.com/uibcdf/topomt/issues/171) | [#127](https://git.uibcdf.org/MolI/topomt/issues/127) | closed | Captured text · [report](archive/dfnd_radius_model_dispatch.md) | Unconfirmed |
+| [#172](https://github.com/uibcdf/topomt/issues/172) | [#128](https://git.uibcdf.org/MolI/topomt/issues/128) | closed | Captured text · [report](archive/dfnd_documentation_review.md) | Unconfirmed |
+| [#173](https://github.com/uibcdf/topomt/issues/173) | [#129](https://git.uibcdf.org/MolI/topomt/issues/129) | closed | Reconstructed from devguide · [report](archive/dfnd_approach_and_presentation_audit_2026_11_09.md) | Unconfirmed |
+| [#175](https://github.com/uibcdf/topomt/issues/175) | [#130](https://git.uibcdf.org/MolI/topomt/issues/130) | closed | Captured text · [report](archive/benchlab_three_case_reader_route.md) | LMMV |
+| [#176](https://github.com/uibcdf/topomt/issues/176) | [#131](https://git.uibcdf.org/MolI/topomt/issues/131) | closed | Reconstructed from devguide · [report](archive/dfnd_component_side_neighbors.md) | Unconfirmed |
+| [#177](https://github.com/uibcdf/topomt/issues/177) | [#132](https://git.uibcdf.org/MolI/topomt/issues/132) | open | Reconstructed from devguide · [report](pending_proposals/docs_action_runtime_refresh.md) | Unconfirmed |
+| [#178](https://github.com/uibcdf/topomt/issues/178) | [#133](https://git.uibcdf.org/MolI/topomt/issues/133) | closed | Reconstructed from devguide · [report](archive/benchlab_straight_tube.md) | Unconfirmed |
+| [#179](https://github.com/uibcdf/topomt/issues/179) | [#134](https://git.uibcdf.org/MolI/topomt/issues/134) | closed | Reconstructed from devguide · [report](archive/dfnd_query_gateway.md) | Unconfirmed |
+| [#180](https://github.com/uibcdf/topomt/issues/180) | [#135](https://git.uibcdf.org/MolI/topomt/issues/135) | open | Captured text · [report](pending_proposals/dfnd_tube_boundary_budget.md) | LMMV |
+| [#181](https://github.com/uibcdf/topomt/issues/181) | [#136](https://git.uibcdf.org/MolI/topomt/issues/136) | open | Captured text · [report](pending_proposals/dfnd_tube_all_atom_receiving.md) | LMMV |
+| [#182](https://github.com/uibcdf/topomt/issues/182) | [#137](https://git.uibcdf.org/MolI/topomt/issues/137) | closed | Reconstructed from devguide · [report](archive/straight_tube_names.md) | Unconfirmed |
+| [#183](https://github.com/uibcdf/topomt/issues/183) | [#138](https://git.uibcdf.org/MolI/topomt/issues/138) | closed | Reconstructed from devguide · [report](archive/benchlab_wide_straight_tube.md) | Unconfirmed |
+| [#184](https://github.com/uibcdf/topomt/issues/184) | [#139](https://git.uibcdf.org/MolI/topomt/issues/139) | open | Captured text · [report](pending_proposals/wide_tube_boundary_numerics.md) | LMMV |
+| [#185](https://github.com/uibcdf/topomt/issues/185) | [#140](https://git.uibcdf.org/MolI/topomt/issues/140) | closed | Reconstructed from devguide · [report](archive/benchlab_metadata_encoding.md) | Unconfirmed |
+| [#186](https://github.com/uibcdf/topomt/issues/186) | [#141](https://git.uibcdf.org/MolI/topomt/issues/141) | closed | Reconstructed from devguide · [report](archive/benchlab_dumbbell.md) | Unconfirmed |
+| [#187](https://github.com/uibcdf/topomt/issues/187) | [#142](https://git.uibcdf.org/MolI/topomt/issues/142) | closed | Captured text · [report](archive/benchlab_six_case_review.md) | Unconfirmed |
+| [#188](https://github.com/uibcdf/topomt/issues/188) | [#143](https://git.uibcdf.org/MolI/topomt/issues/143) | open | Captured text · [report](pending_proposals/dfnd_component_count_diagnosis.md) | LMMV |
+| [#189](https://github.com/uibcdf/topomt/issues/189) | [#144](https://git.uibcdf.org/MolI/topomt/issues/144) | open | Reconstructed from devguide · [report](pending_bugs/native_dfnd_typing.md) | Unconfirmed |
+| [#190](https://github.com/uibcdf/topomt/issues/190) | [#145](https://git.uibcdf.org/MolI/topomt/issues/145) | closed | Reconstructed from devguide · [report](archive/integrate_molovol.md) | Unconfirmed |
+| [#192](https://github.com/uibcdf/topomt/issues/192) | [#146](https://git.uibcdf.org/MolI/topomt/issues/146) | closed | Reconstructed from devguide · [report](archive/integrate_hole.md) | Unconfirmed |
+| [#193](https://github.com/uibcdf/topomt/issues/193) | [#147](https://git.uibcdf.org/MolI/topomt/issues/147) | closed | Reconstructed from devguide · [report](archive/integrate_povme.md) | Unconfirmed |
+| [#194](https://github.com/uibcdf/topomt/issues/194) | [#148](https://git.uibcdf.org/MolI/topomt/issues/148) | closed | Reconstructed from devguide · [report](archive/integrate_pisa.md) | Unconfirmed |
+| [#195](https://github.com/uibcdf/topomt/issues/195) | [#149](https://git.uibcdf.org/MolI/topomt/issues/149) | open | Captured text · [report](pending_bugs/povme_empty_initial_roi.md) | LMMV |
+| [#197](https://github.com/uibcdf/topomt/issues/197) | [#150](https://git.uibcdf.org/MolI/topomt/issues/150) | open | Reconstructed from devguide · [report](pending_proposals/native_interface_catalogue_handoff.md) | Unconfirmed |
+| [#198](https://github.com/uibcdf/topomt/issues/198) | [#151](https://git.uibcdf.org/MolI/topomt/issues/151) | open | Reconstructed from devguide · [report](pending_proposals/topographic_physicochemistry.md) | Unconfirmed |
 
-#10–#13, #68–#73, #92, #105–#132, #152, #154, #191.
+## Remaining source gaps
 
-59 comments remain pending across 8 imported threads.
-Append recovered comments to the mapped thread using their original IDs and
-provenance. Extend the table with the source ID and Forgejo number when a
-missing issue is recovered.
+Top-level issue recovery covers all references originally classified as
+missing issues. The captured issue text also confirmed the type of the
+previously unclassified #17. One reference still needs classification:
+
+| Reference | Evidence |
+| --- | --- |
+| #104 | [topomt@ecfbf8f](https://git.uibcdf.org/MolI/topomt/commit/ecfbf8f03a0d08db4e382670a30af883ee82e26d) |
+
+The original 42 numbering gaps correspond to the Discussions identities in
+the [resource register](discussion_resources.md). The register also records
+Discussion #104, independently of the ambiguous commit reference above.
+
+At import, 59 reported comments remained absent across eight existing threads.
+The 2026-11-23 comparison located saved text for ten absent comments
+in historical #60, #75 and #76. The other gaps and the completeness of each
+recovered thread remain subject to source reconciliation.
