@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib import request as url_request
 
 import molsysmt as msm
+import numpy as np
 import pytest
 
 import topomt as tmt
@@ -188,3 +189,102 @@ def test_public_save_and_self_describing_load_preserve_original_output(
         for source, before in zip(sources, before_sources, strict=True):
             same(snapshot(source), before)
     assert all(path.read_bytes() == before for path, before in before_files.items())
+
+
+@pytest.mark.parametrize('policy', [['nm', 'ps'], ['pm', 'fs']])
+def test_saved_pocketeer_fixed_member_receiving(tmp_path, monkeypatch, policy):
+    """Check the frozen BindingMT input against its raw maps and source frame."""
+    case = _archived_pocketeer(tmp_path)
+    source, bundle = case['source'], case['bundle']
+    source_file = tmp_path / 'source.h5msm'
+    _forbid_execution(monkeypatch)
+
+    with puw.context(standard_units=[*policy, 'radians']):
+        output = tmt.load_provider_output(bundle, molecular_system=source_file)
+        assert output.run.provider == 'pocketeer' and output.run.backend == 'library'
+        metadata = output.run.metadata
+        assert (metadata['distribution_version'], metadata['version']) == (
+            '0.4.0',
+            '0.3.0',
+        )
+        assert msm.get(source, n_atoms=True, n_structures=True) == [745, 2]
+        frame = metadata['structure_indices']
+        assert frame == 1
+        state = metadata['chemical_state_context']
+        assert (state['index'], state['reference_index'], state['state_count']) == (
+            0,
+            0,
+            1,
+        )
+        selected = metadata['selected_atom_indices']
+        filtered = metadata['filtered_input_atom_indices']
+        assert (len(selected), len(filtered)) == (744, 638)
+
+        mask_records = json.loads(output.run.get_artifact('output/topomt_masks.json'))
+        raw_pockets = json.loads(
+            output.run.get_artifact('output/pocketeer_pockets.json')
+        )
+        mask = next(
+            item['mask'] for item in mask_records['pockets'] if item['pocket_id'] == 0
+        )
+        spheres = next(
+            item['spheres'] for item in raw_pockets if item['pocket_id'] == 0
+        )
+        members = tuple(
+            index for index, included in zip(selected, mask, strict=True) if included
+        )
+        defining = [
+            [selected[filtered[index]] for index in sphere['atom_indices']]
+            for sphere in spheres
+        ]
+        lining = sorted({index for sphere in defining for index in sphere})
+        assert (len(set(members)), len(lining), len(spheres)) == (84, 32, 44)
+
+        pocket = next(
+            item for item in output.pockets if item.source_id == 'pocketeer:0'
+        )
+        assert pocket.atom_role == 'pocket_residue_atoms'
+        assert pocket.atom_indices == members
+        assert pocket.fields['alpha_sphere_defining_atom_indices'] == defining
+        xyz = puw.get_value(
+            msm.get(source, structure_indices=frame, coordinates=True), to_unit='nm'
+        )[0]
+        geometry = pocket.geometries
+        np.testing.assert_allclose(
+            geometry['member_atoms'].points_nm, xyz[list(members)], rtol=0, atol=1e-12
+        )
+        np.testing.assert_allclose(
+            geometry['lining_atoms'].points_nm, xyz[lining], rtol=0, atol=1e-12
+        )
+        np.testing.assert_allclose(
+            geometry['alpha_spheres'].points_nm,
+            np.array([sphere['center'] for sphere in spheres]) / 10,
+            rtol=0,
+            atol=1e-12,
+        )
+        np.testing.assert_allclose(
+            geometry['alpha_spheres'].radii_nm,
+            np.array([sphere['radius'] for sphere in spheres]) / 10,
+            rtol=0,
+            atol=1e-12,
+        )
+
+        assert output.attribution is None
+        path = tmp_path / 'bindingmt-resave.zip'
+        output.save(path)
+        restored = tmt.load_provider_output(path, molecular_system=source_file)
+        assert restored.attribution is None
+        assert restored.run == output.run
+        same(restored.records, output.records)
+
+        # The reader checks detector input even outside the proposed enclosure.
+        assert 45 in selected and 45 not in members
+        changed = msm.copy(source)
+        msm.set(
+            changed,
+            selection=[45],
+            structure_indices=frame,
+            coordinates=puw.quantity(xyz[[45]][None, ...] + [0.1, 0, 0], 'nm'),
+        )
+        with pytest.raises(ValueError, match='coordinates'):
+            tmt.load_provider_output(bundle, molecular_system=changed)

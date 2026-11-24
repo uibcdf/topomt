@@ -94,8 +94,10 @@ shows the number copied and the count reported by GitHub.
 The full Forgejo inventory contained 73 issues before this recovery. It
 already included the continuation of historical
 [GitHub #199](https://github.com/uibcdf/topomt/issues/199) in
-[Forgejo #73](https://git.uibcdf.org/MolI/topomt/issues/73). The 78 rows below
-add every locally substantiated historical issue absent from that inventory.
+[Forgejo #73](https://git.uibcdf.org/MolI/topomt/issues/73), resolved in the
+[saved Pocketeer receiving report](archive/bindingmt_saved_pocketeer_receiving.md).
+The 78 rows below add every locally substantiated historical issue absent
+from that inventory.
 The matching key is the original repository and issue number. Authorship is
 recorded when the evidence identifies it.
 
