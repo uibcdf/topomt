@@ -1,22 +1,35 @@
 # Two larger reference-validator performance fixtures
 
-Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).
+Owner: [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41)
+(historical GitHub #76).
 Base: `88c15de5b31fd2fb179915c91965f89a4fe7d304`.
-Status: **paused at the maintainer's request — 2026-11-16 UTC**.
-Read the [local pause and restart checkpoint](../../checkpoint_2026_11_16_github_pause.md)
-before resuming. Do not contact `origin`/GitHub or restart calculations during
-the pause. No matched worker benchmark has been executed for these cases.
+On 2026-11-23, complete reference verification resumed in the Forgejo checkout
+with `MolI_dev@3.14`. The
+[pause checkpoint](../../checkpoint_2026_11_16_github_pause.md) records the
+original workload, source bindings and completed prefixes.
 
 | Case | Locally checked source cells | Complete reference | Worker benchmark |
 | --- | ---: | --- | --- |
-| `blind_well_d8_r6` | 172/172 | Accepted: one region, one free hull patch, 1012 signed face pieces, original total/per-region k=24 request resolved. | Not started. |
-| `blind_well_d12_r6` | 209/209 | Not started; cell completion alone gives no global count or volume. | Not started. |
+| `blind_well_d8_r6` | 172/172 | Accepted: one region, one free hull patch, 1012 signed face pieces, original total/per-region k=24 request resolved. | Pending matched receiving. |
+| `blind_well_d12_r6` | 209/209 | Accepted: one region, one free hull patch, 1433 signed face pieces, original total/per-region k=24 request resolved. | Pending matched receiving. |
 
-Both source-cell phases finished normally; no calculation remains running.
+Both source-cell phases finished normally before the pause.
 The d8 reference takes 76.935 s on one CPU, including 61.708 s geometric
 admission/frontier and 13.383 s integration. More atoms have not produced more
 parallel pieces than the older dumbbell Model's 2962. Retain this observation;
-the future matched benchmark must measure the actual phase split.
+the matched benchmark must measure the actual phase split.
+
+The d12 complete reference uses the archived 209-cell prefix and the same 51
+validator source modules. The independent checker accepts one connected region
+with one free hull patch. The certified total is approximately
+`0.6798033351424527 nm³`. The exact lower and upper bounds are in the
+[manifest](d12_complete_reference.json) and
+[reference capsule](d12_complete_reference.zip) with the Model, symbolic
+certificate, untrusted proposal and bounded execution receipt. The one-CPU
+reference takes 144.016 wall seconds, 122.128 waited CPU seconds and 48,764 KiB
+peak child RSS. Complete topology and frontier admission take 113.152 wall
+seconds and integration takes 25.784. These are reference construction
+measurements. The matched benchmark uses separate fresh processes.
 
 The maintainer selected two workloads larger than the 94-atom `dumbbell` to
 examine explicit 1/2/4-worker execution. Existing synthetic catalog inputs
@@ -71,9 +84,7 @@ scaling claim follows from a bounded observation.
 
 `construction_source.zip` freezes the initial construction source and drivers;
 `construction_source.json` binds those bytes. Historical source-bound checkpoints
-and all older evidence remain intact. GitHub issue publication is currently
-unavailable: the connector returned HTTP 403 with an account-suspended response.
-Local work and a concrete handoff remain possible; no issue update is claimed.
+and all older evidence remain intact.
 
 `paused_work.zip` / `paused_work_manifest.json` retain both exact Models/inputs,
 the original PDB bytes, all 25 source-cell checkpoint bundles and the complete
@@ -83,8 +94,8 @@ Restore this archive before continuing with the construction helpers; the pause
 checkpoint provides the verified, non-overwriting restoration sequence.
 
 `execution_drivers.zip` / `execution_drivers.json` retain all eight temporary
-helpers with verified hashes. Worker/freeze/run/package helpers are unexecuted
-drafts for this new panel; construction/scout/monitors were used. The future
+helpers with verified hashes. They preserve the original drafts for the matched
+benchmark and the construction, scout and monitoring scripts used at the pause. The future
 evidence test is retained as `drafts/test_reference_validator_larger_systems.py.txt`
 outside active test collection until its required plan/archive/results exist.
 `pause_inventory.json` binds the case archive, complete local prefixes and exact source;

@@ -4,9 +4,9 @@
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) and
 [issue mapping](../ISSUE_TRACKING.md). Internal work resumes via Forgejo;
 GitHub remains unavailable. Both additional 172/209-atom cell inventories
-and the 172-atom complete reference are recovered. Their matched worker
-benchmark has not started. All earlier receiving below retains its original
-source/evidence scope; the current validator tracker is
+were recovered. The [larger-system checkpoint](../evidence/reference_validator_larger_systems_v1/README.md)
+now records both independently checked complete references. Earlier receiving
+below retains its original source and evidence scope. The current validator tracker is
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 
 Owner [#76](https://github.com/uibcdf/topomt/issues/76); first consumer #181.
