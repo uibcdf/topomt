@@ -1,0 +1,1759 @@
+{
+  "owner": "uibcdf/topomt#76",
+  "scientific_benchmark_commands": 20,
+  "solves": 18,
+  "shared_serial_reads": 2,
+  "entries": [
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/serial/repeat_0/protocol.json",
+      "sha256": "fb58900de7377c49f2103fed0e33b754bea7a03584e157e44e0d3eaa024cfcfc",
+      "name": "blind_well_d8_r6",
+      "mode": "serial",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 116.72655893396586,
+      "waited_cpu_seconds": 79.434972,
+      "peak_child_rss_kib": 49328,
+      "sampled_group_rss_peak_kib": 41308,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 88.9175248220563,
+      "numerical_task_wall_seconds": 13.24489007005468,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 64.446687524,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 88.9175248220563
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.799193478999996,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.806949014076963
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.428802087000008,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.437941055977717
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.13487185000001034,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.1519920399878174
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.09228900099999748,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.11734418012201786
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.022179751000000136,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.22887758002616465
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.1979786479999999,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 12.509070553816855
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.038983572999995886,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.03897595009766519
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel2/repeat_0/protocol.json",
+      "sha256": "ecaf5a610aa2da9af7af4dcb3379fc7fe2674425c938373257471d545f72abf3",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel2",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 84.40432938211598,
+      "waited_cpu_seconds": 84.44261,
+      "peak_child_rss_kib": 43884,
+      "sampled_group_rss_peak_kib": 108996,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 67.00512862717733,
+      "numerical_task_wall_seconds": 15.573711639968678,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 66.876825317,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 67.00512862717733
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3734067930000009,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.791544999999999,
+          "wall_seconds": 8.060598681913689
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.35328427299999987,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.356486000000002,
+          "wall_seconds": 7.51311295805499
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.15603154700001198,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.938893903907228e-16,
+          "wall_seconds": 0.1715052709914744
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.09796258399998692,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.938893903907228e-16,
+          "wall_seconds": 0.10781465703621507
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.018999776000000024,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.01858812803402543
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.116111058,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.1175185891333967
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04000014099999305,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.938893903907228e-16,
+          "wall_seconds": 0.03979179309681058
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel4/repeat_0/protocol.json",
+      "sha256": "2232b37e4668692916e179609c149320df4b5f8a7f615002cb2a6a761fe5e435",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel4",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 73.38075746409595,
+      "waited_cpu_seconds": 82.886115,
+      "peak_child_rss_kib": 45436,
+      "sampled_group_rss_peak_kib": 158608,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 64.19934205990285,
+      "numerical_task_wall_seconds": 7.427147133974358,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 64.037460683,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 64.19934205990285
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3613668090000033,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.479616,
+          "wall_seconds": 3.8957241610623896
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.35693001999999296,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.956419999999999,
+          "wall_seconds": 3.531422972911969
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.1438362330000018,
+          "failed": false,
+          "waited_children_cpu_seconds": -9.992007221626409e-16,
+          "wall_seconds": 0.15713587310165167
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.09716737299999068,
+          "failed": false,
+          "waited_children_cpu_seconds": -9.992007221626409e-16,
+          "wall_seconds": 0.10684738191775978
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.018999341000000003,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.019274987978860736
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.116905098,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.1165006461087614
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.039896925000007855,
+          "failed": false,
+          "waited_children_cpu_seconds": -9.992007221626409e-16,
+          "wall_seconds": 0.0401462169829756
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel2/repeat_1/protocol.json",
+      "sha256": "4879fe22edb8759118338a95c6fe7ad7d84b22c34b47da6839e595646348830b",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel2",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 71.10852171410806,
+      "waited_cpu_seconds": 76.85874100000001,
+      "peak_child_rss_kib": 45368,
+      "sampled_group_rss_peak_kib": 109320,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 60.51053581899032,
+      "numerical_task_wall_seconds": 8.830109944799915,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 60.469729957,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 60.51053581899032
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.34863436299999506,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.109313,
+          "wall_seconds": 4.492234395816922
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3264373259999971,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.888631,
+          "wall_seconds": 4.337875548982993
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.12623925400000502,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.273559366969494e-16,
+          "wall_seconds": 0.13469169312156737
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.08612600800000081,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.273559366969494e-16,
+          "wall_seconds": 0.09709379589185119
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.020902560000000125,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.020737981889396906
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.182943571,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.189149040961638
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.03999964099999431,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.273559366969494e-16,
+          "wall_seconds": 0.039420471992343664
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel4/repeat_1/protocol.json",
+      "sha256": "017ab3375bc9705066905da3b72df45ecded7196150c1774908b40d6691cb108",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel4",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 66.65309347491711,
+      "waited_cpu_seconds": 77.605748,
+      "peak_child_rss_kib": 45292,
+      "sampled_group_rss_peak_kib": 160432,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 58.8517436820548,
+      "numerical_task_wall_seconds": 5.925118804909289,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 58.831683031999994,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 58.8517436820548
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3596060140000006,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.303422,
+          "wall_seconds": 2.9964878249447793
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3408853890000003,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.959229000000002,
+          "wall_seconds": 2.9286309799645096
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.13326454899999618,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.2212453270876722e-15,
+          "wall_seconds": 0.14266423298977315
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.09505610299999745,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.2212453270876722e-15,
+          "wall_seconds": 0.10467935097403824
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.021999467999999966,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.022173393052071333
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.258567787,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.2586657630745322
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.039000450000003184,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.2212453270876722e-15,
+          "wall_seconds": 0.03879222203977406
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/serial/repeat_1/protocol.json",
+      "sha256": "1b1686fac13e40b0840eba29c59e35da218811c307b089da9332d0d90eb00b22",
+      "name": "blind_well_d8_r6",
+      "mode": "serial",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 74.04086986393668,
+      "waited_cpu_seconds": 73.904406,
+      "peak_child_rss_kib": 49148,
+      "sampled_group_rss_peak_kib": 41128,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 59.92439577705227,
+      "numerical_task_wall_seconds": 12.409252239158377,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 59.869352909,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 59.92439577705227
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.351903410999995,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.357450774172321
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.047153784999992,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.051801464986056
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.12458003300000087,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.1346562800463289
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.08603048099999455,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.0952666241209954
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.018999686999999987,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.01925405696965754
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.1225430090000001,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.1232174769975245
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.034986154999998575,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.03438247204758227
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel4/repeat_2/protocol.json",
+      "sha256": "0573c2ffe9acc8ea2300f83f6eeba51e65d6759421dfe3823345df909e4dc942",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel4",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 65.35129697085358,
+      "waited_cpu_seconds": 75.793965,
+      "peak_child_rss_kib": 43960,
+      "sampled_group_rss_peak_kib": 159488,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 57.862049787072465,
+      "numerical_task_wall_seconds": 5.831139739835635,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 57.843567738000004,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 57.862049787072465
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.349132118,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.01887,
+          "wall_seconds": 2.961299324873835
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3328867799999955,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.658068,
+          "wall_seconds": 2.8698404149618
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.12197018500000212,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.1102230246251565e-16,
+          "wall_seconds": 0.13369489111937582
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.08641723799999568,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.1102230246251565e-16,
+          "wall_seconds": 0.09548203507438302
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.017999558999999943,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.01805996592156589
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.081681644,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.081787409959361
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.038020035000002395,
+          "failed": false,
+          "waited_children_cpu_seconds": 1.1102230246251565e-16,
+          "wall_seconds": 0.037904011784121394
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/serial/repeat_2/protocol.json",
+      "sha256": "c40ec8d5b1d02c6f98ff2bfcc20fec5536c5a5bb652e00346644812ea6bcb139",
+      "name": "blind_well_d8_r6",
+      "mode": "serial",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 71.08760085212998,
+      "waited_cpu_seconds": 70.96854,
+      "peak_child_rss_kib": 49332,
+      "sampled_group_rss_peak_kib": 41312,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 57.16614338499494,
+      "numerical_task_wall_seconds": 12.329303793143481,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 57.119247751,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 57.16614338499494
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.264681707000001,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.2704812861047685
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.052615799000009,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.0588225070387125
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.12382464800001003,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.1436767049599439
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.08429906499999618,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.09383424115367234
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.01699976400000014,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.017060115933418274
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.030332933,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.03120561898686
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.037023945999990815,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.03713480499573052
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/parallel2/repeat_2/protocol.json",
+      "sha256": "8244183ea3df3ea03defbd2b81453a461180cdeaf1e0558ee38fac06b2fa9681",
+      "name": "blind_well_d8_r6",
+      "mode": "parallel2",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 67.054738269886,
+      "waited_cpu_seconds": 72.78390900000001,
+      "peak_child_rss_kib": 43996,
+      "sampled_group_rss_peak_kib": 108460,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 56.701153645990416,
+      "numerical_task_wall_seconds": 8.686246562981978,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 56.680232779,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 56.701153645990416
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3332704150000012,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.094398,
+          "wall_seconds": 4.417789629893377
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3192249550000028,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.815261,
+          "wall_seconds": 4.268456933088601
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.12692271099999886,
+          "failed": false,
+          "waited_children_cpu_seconds": 4.996003610813204e-16,
+          "wall_seconds": 0.13691714010201395
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.08392299000000492,
+          "failed": false,
+          "waited_children_cpu_seconds": 4.996003610813204e-16,
+          "wall_seconds": 0.09395763906650245
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.01799995099999996,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.01763886888511479
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.036670773,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.0375061039812863
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.03498964799999982,
+          "failed": false,
+          "waited_children_cpu_seconds": 4.996003610813204e-16,
+          "wall_seconds": 0.034788810880854726
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d8_r6/saved_read/protocol.json",
+      "sha256": "5146952b3a24f567c0fc39656ed3501bf51a4666a4e7f5e9470eac9acd9d3c36",
+      "name": "blind_well_d8_r6",
+      "stage": "read",
+      "mode": "shared_serial_saved_read",
+      "bounded_wall_seconds": 71.38592263916507,
+      "waited_cpu_seconds": 71.27735799999999,
+      "peak_child_rss_kib": 36752,
+      "sampled_group_rss_peak_kib": 36912,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": null,
+      "numerical_task_wall_seconds": 0,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "independent_serial_saved_read": {
+          "calls": [],
+          "cpu_seconds": 69.82338004900001,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 69.88463236787356
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.017999761999999864,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.017397088930010796
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 1.049406776,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 1.0503506190143526
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/serial/repeat_0/protocol.json",
+      "sha256": "2797d8bdcc9c54b8e3080e4a9ba842bf7d90f38444b687bc7a828bfdb97a85d1",
+      "name": "blind_well_d12_r6",
+      "mode": "serial",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 107.09783088113181,
+      "waited_cpu_seconds": 106.956468,
+      "peak_child_rss_kib": 53572,
+      "sampled_group_rss_peak_kib": 45104,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 85.55450545717031,
+      "numerical_task_wall_seconds": 17.91429433808662,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 85.482852223,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 85.55450545717031
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.6620886420000005,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.668898361036554
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.184849341999993,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.190782000077888
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 5.050580414999999,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 5.054613976972178
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.1750953370000019,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.18455954804085195
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.1078944069999892,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.11786303203552961
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.02097990400000027,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.020606183912605047
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.892354364,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.894485824042931
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.047955590000000825,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.048802152974531054
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel2/repeat_0/protocol.json",
+      "sha256": "3ebb7d95bdfd3eaf4a45c4566924521cfaa4fc9b4884b4aacc9da359dbbe9a85",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel2",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 102.67558667808771,
+      "waited_cpu_seconds": 111.150023,
+      "peak_child_rss_kib": 51104,
+      "sampled_group_rss_peak_kib": 111088,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 86.72876379499212,
+      "numerical_task_wall_seconds": 12.188422752078623,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 86.699134381,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 86.72876379499212
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.33969323600000223,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.359943,
+          "wall_seconds": 4.420916423900053
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.33244982200000095,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.672064999999999,
+          "wall_seconds": 4.1647297060117126
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.2831849709999972,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.785767999999999,
+          "wall_seconds": 3.602776622166857
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.16448197100000073,
+          "failed": false,
+          "waited_children_cpu_seconds": -6.106226635438361e-16,
+          "wall_seconds": 0.17483528703451157
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.11249788799999294,
+          "failed": false,
+          "waited_children_cpu_seconds": -6.106226635438361e-16,
+          "wall_seconds": 0.1299902289174497
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.021999782999999606,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.021431814879179
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.9692839010000003,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.970268376870081
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04900052099999641,
+          "failed": false,
+          "waited_children_cpu_seconds": -6.106226635438361e-16,
+          "wall_seconds": 0.048841527896001935
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel4/repeat_0/protocol.json",
+      "sha256": "6dfa3b94481aa69e7b75d09cd2b72c74535a316c17aaf52362a225401cc07546",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel4",
+      "repeat": 0,
+      "stage": "solve",
+      "bounded_wall_seconds": 97.87775078206323,
+      "waited_cpu_seconds": 112.87910099999999,
+      "peak_child_rss_kib": 51116,
+      "sampled_group_rss_peak_kib": 162780,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 86.16429947200231,
+      "numerical_task_wall_seconds": 8.043601888930425,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 86.132654905,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 86.16429947200231
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3500444890000125,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.324620999999999,
+          "wall_seconds": 3.003989515826106
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3318984849999964,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.502050000000001,
+          "wall_seconds": 2.728433466050774
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.27838454300000137,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.363808,
+          "wall_seconds": 2.311178907053545
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.16072065400000213,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.6653345369377348e-15,
+          "wall_seconds": 0.1713645621202886
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.10558511600000031,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.6653345369377348e-15,
+          "wall_seconds": 0.11609576805494726
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.02199944899999995,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.02216182299889624
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.9251981999999996,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.9252269719727337
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04499208400000043,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.6653345369377348e-15,
+          "wall_seconds": 0.0451159009244293
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel2/repeat_1/protocol.json",
+      "sha256": "6c1b091927fe0cf68f5bc26285341e83da2941be917b89eff485f9554463e85f",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel2",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 103.7779596298933,
+      "waited_cpu_seconds": 112.679072,
+      "peak_child_rss_kib": 51132,
+      "sampled_group_rss_peak_kib": 112764,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 87.70396030484699,
+      "numerical_task_wall_seconds": 12.4815710040275,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 87.672449054,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 87.70396030484699
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.36771659000000056,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.893552,
+          "wall_seconds": 4.7076042329426855
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3419183210000085,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.936555,
+          "wall_seconds": 4.328212107066065
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.274990944999999,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.637589,
+          "wall_seconds": 3.44575466401875
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.15716759100000388,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.3877787807814457e-15,
+          "wall_seconds": 0.16778752394020557
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.10799048399999833,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.3877787807814457e-15,
+          "wall_seconds": 0.11857773782685399
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.0200005489999997,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.02069688611663878
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.879484314,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.879722474841401
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04799948599999482,
+          "failed": false,
+          "waited_children_cpu_seconds": -1.3877787807814457e-15,
+          "wall_seconds": 0.04732831893488765
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel4/repeat_1/protocol.json",
+      "sha256": "04c5f737738a73a125c415a97cac969a0ca889c549756af09a02dfaf3b4ae798",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel4",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 97.47555903019384,
+      "waited_cpu_seconds": 112.582022,
+      "peak_child_rss_kib": 50752,
+      "sampled_group_rss_peak_kib": 163304,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 85.77859877492301,
+      "numerical_task_wall_seconds": 8.083654406713322,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 85.749480151,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 85.77859877492301
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.34123799399999655,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.293109,
+          "wall_seconds": 2.9645353038795292
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.34738946000000226,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.573974000000001,
+          "wall_seconds": 2.786616203840822
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.2864141429999876,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.432466999999999,
+          "wall_seconds": 2.3325028989929706
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.15931721399999788,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.17017535213381052
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.11073327800001209,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.13102555694058537
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.020990019000000082,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.021167453145608306
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.877902195,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.8784705179277807
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.046988536000000636,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.04771536192856729
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/serial/repeat_1/protocol.json",
+      "sha256": "69004d6a6bda93d9c57b60bc6b35d144d9faeab2b94dc37e07b0d808cbdd46a9",
+      "name": "blind_well_d12_r6",
+      "mode": "serial",
+      "repeat": 1,
+      "stage": "solve",
+      "bounded_wall_seconds": 106.64449737407267,
+      "waited_cpu_seconds": 106.514316,
+      "peak_child_rss_kib": 53636,
+      "sampled_group_rss_peak_kib": 45156,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 85.17372006108053,
+      "numerical_task_wall_seconds": 17.755892443004996,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 85.10206360500001,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 85.17372006108053
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.649513273000011,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.65564964688383
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.015097033999993,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.021944897947833
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 5.0736565859999985,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 5.078297898173332
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.17119664700000214,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.1815443909727037
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.10934794299998885,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.12019888893701136
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.02097078500000027,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.02104772301390767
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.9912015309999997,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.99359521898441
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04897356400000774,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.0491468571126461
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel4/repeat_2/protocol.json",
+      "sha256": "4f3dc9fa573b3aecbcc723a2e56c09ea364a9d56c38bbe3058edfdf17703cd59",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel4",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 98.07426432310604,
+      "waited_cpu_seconds": 113.600691,
+      "peak_child_rss_kib": 50968,
+      "sampled_group_rss_peak_kib": 162252,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 85.99534875107929,
+      "numerical_task_wall_seconds": 8.43200649577193,
+      "actual_max_task_workers": 4,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 85.964365845,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 85.99534875107929
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.3592031009999914,
+          "failed": false,
+          "waited_children_cpu_seconds": 8.573996,
+          "wall_seconds": 3.044718117918819
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.3599366529999912,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.783491,
+          "wall_seconds": 2.948981396853924
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.298092920000002,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.670578000000003,
+          "wall_seconds": 2.4383069809991866
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.17233356100000208,
+          "failed": false,
+          "waited_children_cpu_seconds": 2.220446049250313e-16,
+          "wall_seconds": 0.18216053303331137
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.11230739399999834,
+          "failed": false,
+          "waited_children_cpu_seconds": 2.220446049250313e-16,
+          "wall_seconds": 0.12256293604150414
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.021837258000000137,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.022088926983997226
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.880126193,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.8812991031445563
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04900048199999674,
+          "failed": false,
+          "waited_children_cpu_seconds": 2.220446049250313e-16,
+          "wall_seconds": 0.0483754500746727
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/serial/repeat_2/protocol.json",
+      "sha256": "69980b473c1183643b72a8b3fa158bc7d100c40ac3616245b86c7d3f8e14126e",
+      "name": "blind_well_d12_r6",
+      "mode": "serial",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 107.7975234221667,
+      "waited_cpu_seconds": 107.660921,
+      "peak_child_rss_kib": 53512,
+      "sampled_group_rss_peak_kib": 44968,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 86.3325760641601,
+      "numerical_task_wall_seconds": 17.623545828042552,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 86.254502199,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 86.3325760641601
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 6.544279309000004,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.551167784957215
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 6.005872827000005,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 6.010786853032187
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 5.056751586000004,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 5.06159119005315
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.17142114399999286,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.18134421901777387
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.10788457200000323,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.11859565298072994
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.021982097999999617,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.02223519003018737
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 3.1097820580000004,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 3.111967889824882
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.0489832360000122,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.049310481175780296
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/parallel2/repeat_2/protocol.json",
+      "sha256": "071f70732e1378ddf8aee93736327c4f42f73b25d56a0ec8f1f0586900a64bbb",
+      "name": "blind_well_d12_r6",
+      "mode": "parallel2",
+      "repeat": 2,
+      "stage": "solve",
+      "bounded_wall_seconds": 99.27940150303766,
+      "waited_cpu_seconds": 107.708055,
+      "peak_child_rss_kib": 51212,
+      "sampled_group_rss_peak_kib": 112612,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": 83.76576903508976,
+      "numerical_task_wall_seconds": 11.85682932799682,
+      "actual_max_task_workers": 2,
+      "sampled_task_niceness_range": [
+        10,
+        10
+      ],
+      "phases": {
+        "admit_complete_topology_and_frontier": {
+          "calls": [],
+          "cpu_seconds": 83.740057643,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 83.76576903508976
+        },
+        "integrate_after_0000": {
+          "calls": [],
+          "cpu_seconds": 0.33061398400000996,
+          "failed": false,
+          "waited_children_cpu_seconds": 7.2530019999999995,
+          "wall_seconds": 4.334049026016146
+        },
+        "integrate_after_0512": {
+          "calls": [],
+          "cpu_seconds": 0.32518080799999893,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.589429,
+          "wall_seconds": 4.053725747857243
+        },
+        "integrate_after_1024": {
+          "calls": [],
+          "cpu_seconds": 0.27227598799998987,
+          "failed": false,
+          "waited_children_cpu_seconds": 5.600762000000001,
+          "wall_seconds": 3.4690545541234314
+        },
+        "persist_complete_work": {
+          "calls": [],
+          "cpu_seconds": 0.15702983399999937,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.16730293608270586
+        },
+        "publish_saved_scientific_records": {
+          "calls": [],
+          "cpu_seconds": 0.10347925199999963,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.11339471908286214
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.020999167000000263,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.020809405017644167
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.920177394,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.920812316937372
+        },
+        "reduce_complete_frontier_and_requests": {
+          "calls": [],
+          "cpu_seconds": 0.04498910600000272,
+          "failed": false,
+          "waited_children_cpu_seconds": 6.106226635438361e-16,
+          "wall_seconds": 0.04472126089967787
+        }
+      }
+    },
+    {
+      "protocol": "devguide/evidence/reference_validator_larger_systems_v1/benchmark/blind_well_d12_r6/saved_read/protocol.json",
+      "sha256": "09e4f782d5f24b4cd739fc53fe5988b4f3f6736d78f2bbfb1a55aa5c8e9e1b98",
+      "name": "blind_well_d12_r6",
+      "stage": "read",
+      "mode": "shared_serial_saved_read",
+      "bounded_wall_seconds": 104.74639387591742,
+      "waited_cpu_seconds": 104.62768700000001,
+      "peak_child_rss_kib": 39404,
+      "sampled_group_rss_peak_kib": 39452,
+      "niceness": 10,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "precision_status": "resolved",
+      "mathematical_fields_identical_reference": true,
+      "topology_and_frontier_wall_seconds": null,
+      "numerical_task_wall_seconds": 0,
+      "actual_max_task_workers": 0,
+      "sampled_task_niceness_range": null,
+      "phases": {
+        "independent_serial_saved_read": {
+          "calls": [],
+          "cpu_seconds": 101.273809089,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 101.35478008096106
+        },
+        "read_exact_certificate": {
+          "calls": [],
+          "cpu_seconds": 0.019998342000000058,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 0.02069196687079966
+        },
+        "read_exact_model": {
+          "calls": [],
+          "cpu_seconds": 2.873344863,
+          "failed": false,
+          "waited_children_cpu_seconds": 0.0,
+          "wall_seconds": 2.8748454661108553
+        }
+      }
+    }
+  ],
+  "cases": {
+    "blind_well_d8_r6": {
+      "serial": {
+        "wall_seconds": [
+          116.72655893396586,
+          74.04086986393668,
+          71.08760085212998
+        ],
+        "median_seconds": 74.04086986393668,
+        "median_waited_cpu_seconds": 73.904406,
+        "median_geometry_seconds": 59.92439577705227,
+        "median_integration_seconds": 12.409252239158377
+      },
+      "parallel2": {
+        "wall_seconds": [
+          84.40432938211598,
+          71.10852171410806,
+          67.054738269886
+        ],
+        "median_seconds": 71.10852171410806,
+        "median_waited_cpu_seconds": 76.85874100000001,
+        "median_geometry_seconds": 60.51053581899032,
+        "median_integration_seconds": 8.830109944799915
+      },
+      "parallel4": {
+        "wall_seconds": [
+          73.38075746409595,
+          66.65309347491711,
+          65.35129697085358
+        ],
+        "median_seconds": 66.65309347491711,
+        "median_waited_cpu_seconds": 77.605748,
+        "median_geometry_seconds": 58.8517436820548,
+        "median_integration_seconds": 5.925118804909289
+      },
+      "atoms": 172,
+      "n_components": 1,
+      "face_piece_count": 1012,
+      "four_vs_two_elapsed_reduction": 0.06265674115831021,
+      "serial_vs_four_speedup": 1.1108392124635555,
+      "shared_serial_read_seconds": 71.38592263916507
+    },
+    "blind_well_d12_r6": {
+      "serial": {
+        "wall_seconds": [
+          107.09783088113181,
+          106.64449737407267,
+          107.7975234221667
+        ],
+        "median_seconds": 107.09783088113181,
+        "median_waited_cpu_seconds": 106.956468,
+        "median_geometry_seconds": 85.55450545717031,
+        "median_integration_seconds": 17.755892443004996
+      },
+      "parallel2": {
+        "wall_seconds": [
+          102.67558667808771,
+          103.7779596298933,
+          99.27940150303766
+        ],
+        "median_seconds": 102.67558667808771,
+        "median_waited_cpu_seconds": 111.150023,
+        "median_geometry_seconds": 86.72876379499212,
+        "median_integration_seconds": 12.188422752078623
+      },
+      "parallel4": {
+        "wall_seconds": [
+          97.87775078206323,
+          97.47555903019384,
+          98.07426432310604
+        ],
+        "median_seconds": 97.87775078206323,
+        "median_waited_cpu_seconds": 112.87910099999999,
+        "median_geometry_seconds": 85.99534875107929,
+        "median_integration_seconds": 8.083654406713322
+      },
+      "atoms": 209,
+      "n_components": 1,
+      "face_piece_count": 1433,
+      "four_vs_two_elapsed_reduction": 0.04672810792955906,
+      "serial_vs_four_speedup": 1.0941999588813418,
+      "shared_serial_read_seconds": 104.74639387591742
+    }
+  },
+  "construction_commands": [
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_0_execution.json",
+      "wall_seconds": 203.36583068489563,
+      "waited_cpu_seconds": 203.12052000000003,
+      "peak_child_rss_kib": 38140
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/cells_d12_1_execution.json",
+      "wall_seconds": 201.65761252096854,
+      "waited_cpu_seconds": 201.425125,
+      "peak_child_rss_kib": 51340
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_0_execution.json",
+      "wall_seconds": 201.51318333204836,
+      "waited_cpu_seconds": 201.239227,
+      "peak_child_rss_kib": 38772
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/cells_d8_1_execution.json",
+      "wall_seconds": 113.44535600405652,
+      "waited_cpu_seconds": 113.05924800000001,
+      "peak_child_rss_kib": 45672
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/model_d12_execution.json",
+      "wall_seconds": 7.071806575986557,
+      "waited_cpu_seconds": 7.040122,
+      "peak_child_rss_kib": 23556
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/model_d8_execution.json",
+      "wall_seconds": 2.822980695986189,
+      "waited_cpu_seconds": 2.797486,
+      "peak_child_rss_kib": 22692
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/reference_d12_0_execution.json",
+      "wall_seconds": 144.0157691319473,
+      "waited_cpu_seconds": 122.12761099999999,
+      "peak_child_rss_kib": 48764
+    },
+    {
+      "path": "devguide/evidence/reference_validator_larger_systems_v1/reference_d8_0_execution.json",
+      "wall_seconds": 76.93481227802113,
+      "waited_cpu_seconds": 76.821978,
+      "peak_child_rss_kib": 45992
+    }
+  ],
+  "benchmark_elapsed_seconds": 1786.6404570648447,
+  "benchmark_waited_cpu_seconds": 1862.31472,
+  "peak_benchmark_sampled_group_rss_kib": 163304,
+  "construction_elapsed_seconds": 950.8273512239102,
+  "construction_waited_cpu_seconds": 927.6313170000001,
+  "default_mode": "serial",
+  "general_scaling_claim": false,
+  "zero_impact_guarantee": false,
+  "native_dfnd_characterization": false,
+  "remote_publication": "local scientific evidence; Forgejo internal delivery separate"
+}

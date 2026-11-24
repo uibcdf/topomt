@@ -12,11 +12,12 @@ maintainer authorization; [retirement and post-removal checks](forgejo_retiremen
 retain the preservation and cleanup evidence.
 
 The previous local commits, frozen validator evidence and research assets are
-received and verified without changing their scientific interpretation. Both additional
-172/209-atom cell inventories are complete locally, only the first complete
-reference has been checked, and their matched worker benchmark has not started.
-All nineteen original profiles and the selected four-worker pilot retain their
-earlier qualified scopes. Native/public admission remains separate.
+received and verified without changing their scientific interpretation. The
+[2026-11-23 larger-system results](evidence/reference_validator_larger_systems_v1/README.md)
+complete both 172/209-atom references and their matched verification with
+one, two and four workers. All nineteen original profiles and the selected
+four-worker pilot retain their earlier qualified scopes. Native and public
+admission remain separate.
 
 The sections below are dated history. Earlier unknown topology/precision
 statements describe those original runs; use the

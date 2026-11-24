@@ -2,9 +2,11 @@
 
 **Forgejo continuation — 2026-11-20:** see the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md). Internal work resumes
-via Forgejo while GitHub remains unavailable. The larger-workload extension
-is recovered but incomplete; its finite capacity expansion does not extend
-scientific qualification of the earlier panel. Current tracking uses
+via Forgejo while GitHub remains unavailable. The
+[larger-workload extension](../evidence/reference_validator_larger_systems_v1/README.md)
+now has both complete references and matched verification in all three worker
+modes. Its finite capacity and measured performance apply to the recorded
+models. Current tracking uses
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 
 Date: 2026-11-14. Owner: [TopoMT #76](https://github.com/uibcdf/topomt/issues/76).

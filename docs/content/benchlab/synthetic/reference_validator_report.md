@@ -323,6 +323,40 @@ source construction, four-worker failure/resume, broader S8/P6/P7 and native
 DFND/public qualification keep their gates. No input, request, earlier artifact
 or native scientific behavior changes.
 
+## Two larger synthetic systems — 2026-11-23
+
+We measured whether additional workers shorten the verification of two
+larger synthetic inputs. The convex hull of the atom centers defines the
+domain, with all atom radii set to 1.88 Å and a 1.4 Å probe.
+Both independent references certify one connected free region that reaches
+the hull through one boundary patch. Their total and per-region volume
+enclosures meet the original precision request.
+
+| System | Atoms | Signed integration pieces | Median elapsed in serial | Two workers | Four workers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `blind_well_d8_r6` | 172 | 1012 | 74.041 s | 71.109 s | 66.653 s |
+| `blind_well_d12_r6` | 209 | 1433 | 107.098 s | 102.676 s | 97.878 s |
+
+Three fresh runs per mode produce identical topology and certified volume
+bounds for each system. An additional fresh serial read verifies the saved
+results for each of the two systems. Four workers reduce median elapsed time
+relative to serial by 10.0% on d8 and 8.6% on d12. The observed time ranges
+overlap across modes on d8. Median CPU time rises by about 5% in four-worker
+mode and the highest sampled process-family memory is 159.48 MiB.
+
+The benefit comes from numerical integration. With four workers that phase
+takes roughly half its serial time on both inputs. Checking the complete
+geometry and frontier still takes approximately 60 or 86 seconds per system
+and dominates the elapsed time. The earlier 94-atom dumbbell produces 2962
+pieces, so atom count alone is a poor guide to the amount of work available
+for parallel integration. The measurements cover these two fixed reference
+proofs, with serial as the default verification mode.
+
+Download the {download}`verified benchmark and source capsule
+<../../../../devguide/evidence/reference_validator_larger_systems_v1/receiving.zip>`
+and the {download}`timing and resource index
+<../../../../devguide/evidence/reference_validator_larger_systems_v1/receiving_index.json>`.
+
 ## Earlier range-based face-integration feasibility — 2026-11-15
 
 The validator now reuses genuinely checked in-process topology and updates

@@ -1,0 +1,43 @@
+{
+  "schema": "topomt.reference-validator.larger-systems-closeout/1",
+  "benchmark_sha256": "f1644cf3cc153c8afad8e3c531331c3b280159f17deb61dbcb1506dfa9a94ea1",
+  "checks_archive_sha256": "c404af0c4f17e6eaba55636caed1f0709de9e73dd4c22e0219fb7771a9555c9e",
+  "check_members_sha256": {
+    "package.log": "8fe93e395eeeaeef6980d26c08179d53e309da1c98cd775ef80d7001b1ff690c",
+    "package_execution.json": "c0b806aa1d8b82f7018c3fb70ba84087bd0af2dc98cc21a1f8a825306420179d",
+    "validation_tests.log": "5367464cd8edc9acbcd489ebd801889c80833c458e7d496a6719eb09eddb26ef",
+    "validation_tests_execution.json": "3cdc942bd477b17d8523b2537fa817938c4d6d4eb6bb3db6e2838c7966c4c648",
+    "mypy_receiving.log": "918734ea957dd4753b8d4ca0aba97793773f2fcb1fa479a6e2953922f26612f8",
+    "mypy_receiving_execution.json": "d9e7d6a1800fd876b9b1f1cd4b9b47d840d46a22bcc63a470a5924ff3f484883",
+    "docs.log": "b70703c605a019528b6ef2af15862f00b8242ba4c45020dee30541efe1d2ed57",
+    "docs_execution.json": "20af1330159d0ce70d523096c0784a1f4ed952e3894148fd2922db7242b1c0a9",
+    "docs_retry.log": "02ad2e10707992183f8134ae21c5082e14fc993a4d265c5895c7d8ab8ec3b3e8",
+    "docs_retry_execution.json": "5e3c2902b6ebbb3b7681b779fff03bb527a6ffa05f949f7861104cc6bc104157",
+    "extracted_reader.log": "0ff82c3dd7b901b19c2b9900f14e85841da477a15f6a6ab52010720534fcb19a",
+    "extracted_reader_execution.json": "e332249ad5215f15294b5dd825daf563560ae277121c27294c7df4aa7e3ce344",
+    "extracted_reader/receipt.json": "8458965e3ae77c4c5689343583503539ef03a2a1f5288eeb5bdd77950f14c058",
+    "extracted_reader/verification.json": "e5972429896974cffebee971fa4ad02411fbed6cf6e4da8d87441efcd26e07bd"
+  },
+  "qualified_tests": 25,
+  "mypy_modules": 51,
+  "fresh_extracted_read": {
+    "case": "blind_well_d12_r6",
+    "matched_solves_checked": 9,
+    "wall_seconds": 105.59592708107084,
+    "waited_cpu_seconds": 105.48086599999999,
+    "peak_child_rss_kib": 40208,
+    "precision_status": "resolved"
+  },
+  "strict_sphinx": {
+    "environment": "topomt-dev",
+    "topomt_source": "current repos@MolI checkout",
+    "initial_outcome": "Conservative shared-host memory-pressure stop.",
+    "verified_outcome": "Successful fresh single-job HTML build with warnings treated as errors.",
+    "wall_seconds": 16.325612562010065,
+    "download_sha256": {
+      "receiving.zip": "f1644cf3cc153c8afad8e3c531331c3b280159f17deb61dbcb1506dfa9a94ea1",
+      "receiving_index.json": "24033fa32a89757a4c587b75f0d33614de56f65c74dab655c35ffc41eee1ff4a"
+    }
+  },
+  "unqualified": "Hosted documentation, full suite, installed/Python/platform matrix and native DFND admission."
+}

@@ -11,6 +11,11 @@ retiring the old checkout after receiving. It has now been deleted; see
 temporary cleanup and post-removal checks. Historical receiving receipts retain
 their original state.
 
+**Scientific continuation — 2026-11-23:** the
+[larger-system results](evidence/reference_validator_larger_systems_v1/README.md)
+complete the d12 reference and the matched worker benchmark identified below
+as pending at receiving.
+
 ## Operating destination and authority
 
 Use the private [TopoMT Forgejo repository](https://git.uibcdf.org/MolI/topomt)

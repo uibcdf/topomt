@@ -15,15 +15,16 @@ supersedes: []
 
 # Independent DFND reference panel
 
-## Forgejo continuation — 2026-11-20
+## Forgejo continuation — 2026-11-23
 
 The [receiving checkpoint](../forgejo_receiving_2026_11_20.md) records integration
 of the old clone's unpublished commits and local research assets. Internal work
 resumes with [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41), the mapped
-counterpart of historical GitHub #76. Both larger-case cell inventories and the
-single complete reference are retained; their matched benchmark remains pending.
-GitHub recovery is still unavailable. Preserve original issue identifiers and
-frozen evidence; the earlier pause below is historical.
+counterpart of historical GitHub #76. The
+[larger-system benchmark](../evidence/reference_validator_larger_systems_v1/README.md)
+verifies both complete references in 18 matched solves and two fresh serial
+reads. This qualifies verification on those exact models. The earlier pause
+below remains historical, with its original issue identities and evidence.
 
 ## Maintainer pause — 2026-11-16 UTC
 

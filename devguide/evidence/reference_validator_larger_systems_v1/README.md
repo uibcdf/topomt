@@ -10,14 +10,14 @@ original workload, source bindings and completed prefixes.
 
 | Case | Locally checked source cells | Complete reference | Worker benchmark |
 | --- | ---: | --- | --- |
-| `blind_well_d8_r6` | 172/172 | Accepted: one region, one free hull patch, 1012 signed face pieces, original total/per-region k=24 request resolved. | Pending matched receiving. |
-| `blind_well_d12_r6` | 209/209 | Accepted: one region, one free hull patch, 1433 signed face pieces, original total/per-region k=24 request resolved. | Pending matched receiving. |
+| `blind_well_d8_r6` | 172/172 | Accepted: one region, one free hull patch, 1012 signed face pieces, original total/per-region k=24 request resolved. | Nine matched solves and one fresh saved read accepted. |
+| `blind_well_d12_r6` | 209/209 | Accepted: one region, one free hull patch, 1433 signed face pieces, original total/per-region k=24 request resolved. | Nine matched solves and one fresh saved read accepted. |
 
 Both source-cell phases finished normally before the pause.
 The d8 reference takes 76.935 s on one CPU, including 61.708 s geometric
 admission/frontier and 13.383 s integration. More atoms have not produced more
 parallel pieces than the older dumbbell Model's 2962. Retain this observation;
-the matched benchmark must measure the actual phase split.
+the matched benchmark below measures the actual phase split.
 
 The d12 complete reference uses the archived 209-cell prefix and the same 51
 validator source modules. The independent checker accepts one connected region
@@ -30,6 +30,43 @@ reference takes 144.016 wall seconds, 122.128 waited CPU seconds and 48,764 KiB
 peak child RSS. Complete topology and frontier admission take 113.152 wall
 seconds and integration takes 25.784. These are reference construction
 measurements. The matched benchmark uses separate fresh processes.
+
+## Matched results
+
+The [frozen plan](plan.json) runs three fresh solves per worker count and one
+further independent serial read per system. All 20 commands accept every
+mathematical field and the original total and per-region precision requests.
+The 2- and 4-worker modes report the requested number of processes doing
+numerical tasks. The checksum-verified [capsule](receiving.zip) holds all input,
+source, protocol, arithmetic and resource records. The
+[manifest](capsule_manifest.json) lists the exact member digests and the
+[receiving index](receiving_index.json) records each phase and worker count.
+An additional fresh d12 read from the extracted capsule agrees with all
+nine saved configurations. The [closeout receipt](receiving_checks.json)
+and [raw checks](receiving_checks.zip) retain that replay, 25 passing tests,
+the static checks and the verified local BenchLab HTML downloads.
+
+The [full timing table](table.md) reports elapsed medians and observed ranges.
+Four workers reduce median total elapsed time relative to serial by 10.0%
+on d8 and 8.6% on d12. Relative to two workers the reductions are 6.27% and
+4.67% respectively. Elapsed ranges overlap across d8 modes. The d12 ranges
+are separated in this batch. The three repetitions per mode describe the
+observed behavior of these fixed models on this host.
+
+Geometry and frontier admission account for 58.9–60.5 s of the phase medians
+on d8 and 85.6–86.7 s on d12. Four workers reduce median integration from
+12.4 to 5.9 s on d8 and from 17.8 to 8.1 s on d12. The serial geometry cost
+limits the total improvement. Four workers use approximately 5.0% and 5.5%
+more median waited CPU than serial on d8 and d12 respectively. Serial remains
+the routine mode. These results qualify verification of the two fixed saved
+proofs. General scaling and source construction keep separate gates.
+
+The 20 benchmark commands take 1786.640 bounded wall seconds and
+1862.315 waited CPU seconds. The largest sampled aggregate RSS is 159.48 MiB
+and the least sampled available host RAM is 47.36 GiB. The run's monitor
+additionally records swap-out and available-RAM decline, with stop thresholds
+of 32 MiB/s and 256 MiB/s respectively. No sampled swap-out occurs during the
+benchmark. Resource observations describe this batch and can miss brief peaks.
 
 The maintainer selected two workloads larger than the 94-atom `dumbbell` to
 examine explicit 1/2/4-worker execution. Existing synthetic catalog inputs
@@ -95,9 +132,10 @@ checkpoint provides the verified, non-overwriting restoration sequence.
 
 `execution_drivers.zip` / `execution_drivers.json` retain all eight temporary
 helpers with verified hashes. They preserve the original drafts for the matched
-benchmark and the construction, scout and monitoring scripts used at the pause. The future
-evidence test is retained as `drafts/test_reference_validator_larger_systems.py.txt`
-outside active test collection until its required plan/archive/results exist.
+benchmark and the construction, scout and monitoring scripts used at the pause.
+The [active evidence test](../../../tests/test_reference_validator_larger_systems.py)
+checks the completed capsule, rotated order, exact inputs, mathematical fields
+and actual worker counts. The historical draft remains with the pause records.
 `pause_inventory.json` binds the case archive, complete local prefixes and exact source;
 `pause_qualification.json` records closeout checks and deferred evidence. These
 are preservation/checkpoint records, not a completed receiving capsule.

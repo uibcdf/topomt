@@ -5,8 +5,11 @@
 [issue mapping](../ISSUE_TRACKING.md). Internal work resumes via Forgejo;
 GitHub remains unavailable. Both additional 172/209-atom cell inventories
 were recovered. The [larger-system checkpoint](../evidence/reference_validator_larger_systems_v1/README.md)
-now records both independently checked complete references. Earlier receiving
-below retains its original source and evidence scope. The current validator tracker is
+now records both independently checked complete references and 20 accepted
+benchmark commands. Four workers reduce elapsed medians by about 9–10% over
+serial on these fixed inputs. Geometry and frontier admission still dominate
+the cost. Earlier receiving below retains its original source and evidence
+scope. The current validator tracker is
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 
 Owner [#76](https://github.com/uibcdf/topomt/issues/76); first consumer #181.
