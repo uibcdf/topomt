@@ -57,6 +57,10 @@ Native links, Mouth children and physical hull patches count different objects.
 An unknown count is never interpreted as zero. Additional local candidates do
 not establish side-wall openings or additional physical three-dimensional regions.
 
+The [comparison on the exact received DFND inputs](../tube_reference_comparison.md)
+checks the six tube profiles together. It shows which local groups have an
+independently checked witness and which require more evidence.
+
 ## What is independently established
 
 The entire axis has minimum all-atom clearance **3.906596981 Å**, including all

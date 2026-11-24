@@ -1,0 +1,22 @@
+{
+  "source_revision_at_execution": "893d147",
+  "tests_passed": 13,
+  "checks": {
+    "tests": {
+      "wall_seconds": 6.171259066089988,
+      "sha256": "df2151adb47595fcb376853832173ab3a7b0d2b032cee0dfb7e2d41762078d2e"
+    },
+    "strict_sphinx": {
+      "wall_seconds": 5.169855206971988,
+      "sha256": "af1bc0c3b157434aff7db6c8891e2be1ff14a52eb0a71165506618e5b1ae2cd4"
+    }
+  },
+  "verified_rendered_downloads": {
+    "receiving.zip": "b690610a128cab532f39341d74b88b84f56c43d38a2a55e4865df2b8c5959fdf",
+    "summary.json": "55d902b5e8af5aea48f7fb41ccc24656e6cd6307b6f464f7d0ed656fa2786dba"
+  },
+  "local_markdown_links_checked": 103,
+  "historical_tube_artifact_files_unchanged": 63,
+  "sphinx_environment": "topomt-dev, current source checkout",
+  "remote_hosted_validation": "pending"
+}

@@ -15,6 +15,26 @@ supersedes: []
 
 # Local candidates in the covered tube
 
+## Six-profile matched comparison — 2026-11-23
+
+The [BenchLab comparison](../../docs/content/benchlab/synthetic/tube_reference_comparison.md)
+replays all six original tube profiles with fresh public DFND results.
+The exact checker uses the actual vdW radii and canonical nm inputs from
+each execution. Four physical passages and two complete exclusions
+meet their total and per-region precision requests. Each positive
+profile has a public Channel with an exact free witness inside its
+carrier. Fifteen other positive-profile carriers remain unresolved.
+
+The narrow 1.4 Å selected skeleton has five blocked in-hull segments.
+Three selected skeletons are atom-clear. Each of the four selected
+skeletons has a tiny endpoint excess against an exact hull plane.
+At the two excluded probes, all four native wet groups remain physically
+empty inside their full carriers and the public local candidates persist.
+This is new scope-specific evidence under
+[Forgejo #136](https://git.uibcdf.org/MolI/topomt/issues/136).
+The issue stays active for explicit public qualification, with the
+original profiles and historical card retained.
+
 ## Current whole-carrier receiving — 2026-11-15 UTC
 
 The [qualified native panel](../evidence/reference_validator_native_comparison_v1/summary.json)

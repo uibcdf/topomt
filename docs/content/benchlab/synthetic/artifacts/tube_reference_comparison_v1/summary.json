@@ -1,0 +1,958 @@
+{
+  "schema": "topomt.benchlab.exact-matched-tubes/1",
+  "source_revision": "893d147fe3fe635e473a2b42f79389f6d52dd502",
+  "owner": "https://git.uibcdf.org/MolI/topomt/issues/136",
+  "archive_sha256": "b690610a128cab532f39341d74b88b84f56c43d38a2a55e4865df2b8c5959fdf",
+  "members": {
+    "execution_run/narrow_1_2-native.json": "313fac6ba36a499981f7ed64bd0403a4d9f9ee1a16e3e55e05a87ad668dfb8d5",
+    "execution_run/narrow_1_2-native.log": "e57d4f2fdb0c7232049200dd855810f6729e0b15bfdfb634bf630b8e60cea43b",
+    "execution_run/narrow_1_2-reference.json": "3838d087ddc91d3f09684d32740b4c900be6862cc58a748d57902e347471f77f",
+    "execution_run/narrow_1_2-reference.log": "171d382b2a4a80d1b5b44d2c09c9355f2f0f01eb9ec827a63bb1ba358ba2a972",
+    "execution_run/narrow_1_4-native.json": "3ce88af83a7bda6de02867ec500621d9864aeed73cdd0fe03730aa2fce554e64",
+    "execution_run/narrow_1_4-native.log": "d9b772f96af7645ecc1155aeb8f16eb7d77371891e1d78423cb1d78f34c01715",
+    "execution_run/narrow_1_4-reference.json": "4efa0a75df1c2dbcf6ce4724162c61566540ae64a0056f7488534f57d70c52d8",
+    "execution_run/narrow_1_4-reference.log": "a5c439606d853fc83774503bd1a8234893d7676855dfd69e087752aac06e3332",
+    "execution_run/narrow_2_5-native.json": "043e71e28ed40608e5a7b5cc52f05f6c35667d9833e41b2bd1486b21d0f9f8ee",
+    "execution_run/narrow_2_5-native.log": "4d1ac144acc96d969ad7304b5c454619dcefe07af3b860db122c42a3a65c5703",
+    "execution_run/narrow_2_5-reference.json": "c08686c4d6d364aa5c51728fdf29a13f26a8389d259756f676596042aa9e9801",
+    "execution_run/narrow_2_5-reference.log": "3e327e1aff9bd23b1306b07c9d0a641c3ec2c53d304d1bc8ac1e0307ccfed620",
+    "execution_run/wide_1_4-native.json": "bab50829093441c60cf0d439748fe414cb490f77c5d372a05cca61563b145e4e",
+    "execution_run/wide_1_4-native.log": "e62e905d77d3a51932000d152ce6ecaf6ab2183393b3a999c2a8a70ed55949a4",
+    "execution_run/wide_1_4-reference.json": "7cde4ddb7dea775c526be1fc98742fb05940ab89a76255c31f21f3f12d0868b7",
+    "execution_run/wide_1_4-reference.log": "66f5b15ee9d337a78819f414221b5584eff56f995a43d02e0cf16f87c1b18a83",
+    "execution_run/wide_2_5-native.json": "336bf6dbe30854ad54dce7a618c17ca53095cb358a055950cafa496128cbcf95",
+    "execution_run/wide_2_5-native.log": "e54c074c2e658e471c321003a54de7d0c54ddbad3dfe6603a09ed431ee08b6a7",
+    "execution_run/wide_2_5-reference.json": "a4cd1c17cd590b487ab824f941483de0a84d301918103ce5bbd687b20870f811",
+    "execution_run/wide_2_5-reference.log": "12178cbe626a5ce9698fb1e1637f9e60f88c674e17e7d1ef2bd4224300acf3e5",
+    "execution_run/wide_5_0-native.json": "5bc78e52ef3214ee8acb12b619e2e938a7041be328c207a3b469ed96bef96fa3",
+    "execution_run/wide_5_0-native.log": "b3ecac5efb441e917899cc8ac4ed9c5f7c4603a697d43bdc0d83381540eba05a",
+    "execution_run/wide_5_0-reference.json": "31a69fe4a2be21c94bc825add193fb7160665010d4e48053b7d22af10703feb1",
+    "execution_run/wide_5_0-reference.log": "b82b0690d707442f06caa84401dc7bcf207391fd3be0a9167717bd57746659c1",
+    "inputs/narrow_1_2/certificate.json": "d9fa58ae7771d9634afa752c0407a8cbe697b5e7741a17f8cb5e4d98c4e1653d",
+    "inputs/narrow_1_2/model.json": "68207dea251e6b54eccc3acddb83685a2c3e468c7dd33f8deaf9a21837e1ba09",
+    "inputs/narrow_1_2/reference.json": "2690e8783a1e2db9ba1abb7060295e3fc3114960ec7aebf19f0ba1cb20a24f3c",
+    "inputs/narrow_1_4/certificate.json": "62d4ebb4aa419084b7f40086a46abcd81c119ce6d245ebd649e1d9c0b1c59598",
+    "inputs/narrow_1_4/model.json": "1a86eb52531c99911a4b1ea5d58ea4bf9a4914bc65f362089fe8930f1bfa5530",
+    "inputs/narrow_1_4/reference.json": "764eee5461090f9b09d2a2a0277b7fe207143ef423f841f19a819fc963b109e0",
+    "inputs/narrow_2_5/certificate.json": "8d19d359348fb103cecdebc079d12139e9bc4426560cf85fcc8c84277aaf8e91",
+    "inputs/narrow_2_5/model.json": "297774182804e0915cc6be6d264fffe74c4f79c7488b366ea04a41c4edd5eb8c",
+    "inputs/narrow_2_5/reference.json": "4c5daa2766ce62e55fd18a35b3298543cd64d39a454321b238027d633ecbe777",
+    "inputs/wide_1_4/certificate.json": "37a0dc90d1b2c88434dd81ff7a610481e5c1742bc48c87cd26ee044d9919dd73",
+    "inputs/wide_1_4/model.json": "94e292f1d409247dfd784ece19431a81e89ad612537e4f53862a6ea4be8417e3",
+    "inputs/wide_1_4/reference.json": "8a0e13e6b21a3a679b6a0375ac867946bf6d7b3dd6d8d9a10eb3f02289057b74",
+    "inputs/wide_2_5/certificate.json": "de22f772fd8dba977be1f16b3152d3900318e95b88819ca9abd329ce02ad6df7",
+    "inputs/wide_2_5/model.json": "baa6935fc4f9cdf2ab0b38ed99374224dc0472f0ed12929511311e9592f2c688",
+    "inputs/wide_2_5/reference.json": "bd2d90cd97d77fb49d9cc970e4fe2f73239048f51fe2026700e508d5a83cbbc0",
+    "inputs/wide_5_0/certificate.json": "c6073ee582345769413674304e787dd1ac20f9a2431c0ebcc89288259b0efa63",
+    "inputs/wide_5_0/model.json": "2b6474a62cfafda0f38437e70b7a554778d3e1b9f60915d22a21319fdbc33313",
+    "inputs/wide_5_0/reference.json": "a881cd10720bd030e1f35118c7209ba8212e823b96805a6dcae6cae0d5bf5b15",
+    "monitor.py": "dda10523ef189b8b28f48a2b513dae912a5a954121baffe2f67936846c14904d",
+    "outputs/narrow_1_2/native/model.json": "3db6d6a44b63c564e67c8884cfa4bbb8bd6ca5921e3c8e7133813352a00791de",
+    "outputs/narrow_1_2/native/observation.json": "31b43d11013f53b94456de19cc591cc3638aa757e03eb6b1fab0dae4ed9be1d6",
+    "outputs/narrow_1_2/native/receipt.json": "ef225bcd05fe8c4f0f7769fcc1564a6c2a3db789167defb36f4de609f34aca16",
+    "outputs/narrow_1_2/reference/certificate.json": "2c68fe5211453b3b2d36235681d8c8a4615d20180cd8edf7eee7b517be122ff8",
+    "outputs/narrow_1_2/reference/comparison.json": "6725bc968b977f7413694980370c4e78d823560300e072ff7d440843f0e0da1d",
+    "outputs/narrow_1_2/reference/path_scope.json": "2a56fbb8d6f317ea2048fe5ef77f5962f97066e115c88d5dc0136b877abefd5d",
+    "outputs/narrow_1_2/reference/receipt.json": "e77a89b85308d1d57dc069e3ec861f23b5a5290eb9acb2105821873d3a28e18a",
+    "outputs/narrow_1_2/reference/topology.json": "7b52587365a4c4ac20b6bb4167c80230fd21fe704041bc2b5e9b24cbed079f5a",
+    "outputs/narrow_1_2/reference/volume.json": "2ad4f04acbf0a243078d745cf2dec5da906e18e16479302c93381bd99e1608a5",
+    "outputs/narrow_1_4/native/model.json": "adcb1b871e6d38e021a7b7dd3d8bff13e2b03273a126320529ebe24b3285a655",
+    "outputs/narrow_1_4/native/observation.json": "b7be528ed4dae7fa5eae628fb1c2d0e63d964f7ac4fbbc907d05ee0fc05fd18d",
+    "outputs/narrow_1_4/native/receipt.json": "09c7c9679657ea25ed649ba297a71838a4ed280e795d42002c14249b5a0671b7",
+    "outputs/narrow_1_4/reference/certificate.json": "de58a5cf0af5be4f60b0fb5e6a5aa4b65ad2f93ad3637dcb27b705f0437cd7b9",
+    "outputs/narrow_1_4/reference/comparison.json": "5fd62d83d89ef241ef23b32782bb95ac8ec6c59721f8e8f1bf798e656ee06a1b",
+    "outputs/narrow_1_4/reference/path_scope.json": "ba2c6b7b43d323ffc547e1d2e23e700a5a930b523eb1c5ef8aaec8f32f5fba04",
+    "outputs/narrow_1_4/reference/receipt.json": "95e44b36d6250e68bfa714080354efa301e0a176c629803a344601186bfc4aff",
+    "outputs/narrow_1_4/reference/topology.json": "f7dc7280388c7279ae01dfba0c2b7e890818bb24884034afb33fe52fde00012d",
+    "outputs/narrow_1_4/reference/volume.json": "9d80ff04aa46e390948337600c42f6c6d3f304dbedbd9ff3d76fde928a7fec08",
+    "outputs/narrow_2_5/native/model.json": "229eb6b253d5de6bfe0feb36afdca6b3d57b30eb6e6a80752034d39acd5b6d46",
+    "outputs/narrow_2_5/native/observation.json": "331aeadc05f6342e5165edb0e64b7635d7e8664e31b822e0f575950747f96a16",
+    "outputs/narrow_2_5/native/receipt.json": "009fbc13877906521b44340f6a438e2eac4eef1f1422963d6043ee1294831e8d",
+    "outputs/narrow_2_5/reference/certificate.json": "b187294bcd6e7966df3183c69dd1ef6e4f4595eaef06f149f16ad2a57cd99b01",
+    "outputs/narrow_2_5/reference/comparison.json": "4c60a690ebc4d93fe38d2ecf4cdb697d79d29db19566467197bc6e5cf4e384a3",
+    "outputs/narrow_2_5/reference/path_scope.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "outputs/narrow_2_5/reference/receipt.json": "1e4f4eca9f92ef9b6678219330e6dd9e61da43987d0e3495c44933bbab8f7695",
+    "outputs/narrow_2_5/reference/topology.json": "f96f86c97cec1c51009d5630e691a11565a345e7bbf29a393045a85a8ab5e69b",
+    "outputs/narrow_2_5/reference/volume.json": "eeb1db4fa23339112046e2027f3b6ea7628b24187770d2d0219ae3c768953833",
+    "outputs/wide_1_4/native/model.json": "2dd7c5634ec577887338fb0ee8df9ff0c0ed5c8643ee93266c4848074da0db61",
+    "outputs/wide_1_4/native/observation.json": "d20bfdb218c17b27e93325d679013e9c7c16cf9c7a79e16825b028218c193f80",
+    "outputs/wide_1_4/native/receipt.json": "8b13c11dfa39401f0985cac9d84ab868f8d2efdece3e5ea5b9772ccfe2d37d6e",
+    "outputs/wide_1_4/reference/certificate.json": "fe543572b3e0c8c3a9864f0daa3cdd3f8b4a6f387bb2f984b20c1ba9326d497d",
+    "outputs/wide_1_4/reference/comparison.json": "28dc12b516cdcd34a99a715c79333987c6ba187b0cab081e56922aaf2f703245",
+    "outputs/wide_1_4/reference/path_scope.json": "e5f8168a448f2203e819429e8804d9eb896e2c21797f48739b2a270efd4bf06f",
+    "outputs/wide_1_4/reference/receipt.json": "12cd6304fcfa1b3246b3fa48ca998320006debf2cfeada3d4d23b1a5464dd9ab",
+    "outputs/wide_1_4/reference/topology.json": "549e7e0f7bf1ab5395f3357fd4ae85c4c4c4fba01135093948d2c420c60a255f",
+    "outputs/wide_1_4/reference/volume.json": "fa79458da57f3a837fc5e2f0e57aab2459cfeb260fd0832146dbca0a2e341d97",
+    "outputs/wide_2_5/native/model.json": "e1c541b0eb74128beda87bf79441b2c5f1a42c5817695f51fe354bb1dc151183",
+    "outputs/wide_2_5/native/observation.json": "979a7d5628ab36ce52f5324fec39a4a1abd4081e2ad402ed6d28e0487c45b935",
+    "outputs/wide_2_5/native/receipt.json": "e1bc971e8b9c1dc3091dc65bc40cbee5a8977c9518d08d37029955f4359d1a63",
+    "outputs/wide_2_5/reference/certificate.json": "13acf6530c4464b541527de36989d06f22dd055d168791f514479243fe362431",
+    "outputs/wide_2_5/reference/comparison.json": "5b5151dcb2874a4f3aa4cee7909ae9c30a4f09c7e96bb9bfa37a489497a07e16",
+    "outputs/wide_2_5/reference/path_scope.json": "5df8a7d55d344174352ad31b6f2fffb1e7e7ecde8c777b6805e8ce61c5f5e5b5",
+    "outputs/wide_2_5/reference/receipt.json": "cd87a13d1f24e105b7d4395cf08eb3faed43d95e1221923adb894ae0e0a88eb2",
+    "outputs/wide_2_5/reference/topology.json": "806adc9f07cd9c5932f77eb7b1a4e0c819350bfd2ff63b09c6ca095f5b30431f",
+    "outputs/wide_2_5/reference/volume.json": "22ac38eb11ad838c527f67317474a8b2eff7b9626ffe7aab41a8d0fb2590d694",
+    "outputs/wide_5_0/native/model.json": "c44fe6f1baf0f13a84e07c974589ef5b8a4de2dc0c100a30cbef96f504aa8704",
+    "outputs/wide_5_0/native/observation.json": "8ed2106c6040b7dba4b2686dcd786dbaea693ebc01cd2635dd7136381dead345",
+    "outputs/wide_5_0/native/receipt.json": "3367df6384c727736bed1821701b48ac41ec1cfb9f6900a1c0c20f55ae97f696",
+    "outputs/wide_5_0/reference/certificate.json": "653ba9226aa76d0e7f8fa21480a3c6fcb7c94a62f528664f0c71e4eca66bc66d",
+    "outputs/wide_5_0/reference/comparison.json": "8e429a38be72eb778288b7f78900daa1239ee7971e7d1d16d47d2c68999d8b08",
+    "outputs/wide_5_0/reference/path_scope.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "outputs/wide_5_0/reference/receipt.json": "5e5fcea94ad9697e7699de40fadb16204a2826814e66bf332ff3e58ef3fd742d",
+    "outputs/wide_5_0/reference/topology.json": "a4855d9af09b3d92b514c7dbbc88748c23addd1ccef69a395aefdf74e2156a69",
+    "outputs/wide_5_0/reference/volume.json": "eeb1db4fa23339112046e2027f3b6ea7628b24187770d2d0219ae3c768953833",
+    "package.py": "de31ce44d6dcf86cd46c4bd31b07580b4da0ab36974626fc129ccbec2e85b3c8",
+    "path_scope.log": "29c4d159c0cc6b95614b0e7a9ea98cd258d6853cdb1f4856290900a9a5934163",
+    "path_scope.py": "6f094b62dcbca9bd77a24685d1f4aec385eadc744ede733e92dec330ed4a95ea",
+    "path_scope_execution.json": "84bb55945044bc722b22988cc6bf33bc1631335b2dff7c389527eb2ae11153f3",
+    "protocol.json": "4d21898ad0f6c28698246fe62fb1c5b61b38f6dc64df1d9bd1daf454a0328bb5",
+    "worker.py": "a2dcb62051b6a9fd6a59c022e5de16af4be0dff2a232826dc2d5017b715c378c"
+  },
+  "profiles": [
+    {
+      "id": "narrow_1_2",
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 1.2,
+      "reference_regions": 1,
+      "hull_patches": 2,
+      "reference_volume_nm3_approx": 0.015369802496842562,
+      "exact_bounds_nm3": {
+        "lower": [
+          "5230072772732936803056295106869821473",
+          "340282366920938463463374607431768211456"
+        ],
+        "upper": [
+          "5230072772732936803056295106870609493",
+          "340282366920938463463374607431768211456"
+        ]
+      },
+      "changed_radius_source_ids": 81,
+      "native_banks": 2,
+      "native_public_types": {
+        "OpenConcavity": 1,
+        "Mouth": 3,
+        "Channel": 1
+      },
+      "native_boundary_status": "unresolved",
+      "native_boundary_count": null,
+      "native_boundary_reason": "face 17: arrangement work budget exhausted",
+      "native_channel_paths": {
+        "CHA-1": "outside_domain"
+      },
+      "native_channel_carriers": {
+        "CHA-1": "nonempty_exact_point"
+      },
+      "carrier_counts": {
+        "nonempty_exact_point": 1,
+        "unresolved": 1
+      },
+      "native_path_scope": {
+        "CHA-1": {
+          "sterically_clear": true,
+          "inside_exact_hull": false,
+          "segments": 38,
+          "blocked_segments": 0,
+          "outside_vertices": 1,
+          "max_approx_excess_nm": 1.431914244836191e-16
+        }
+      },
+      "carrier_state_by_bank": {
+        "WET-1": "nonempty_exact_point",
+        "WET-2": "unresolved"
+      },
+      "reference_path_vertices": 33,
+      "public_opening_status": {
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        },
+        "CHA-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        }
+      }
+    },
+    {
+      "id": "narrow_1_4",
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 1.4,
+      "reference_regions": 1,
+      "hull_patches": 2,
+      "reference_volume_nm3_approx": 0.004667331546085281,
+      "exact_bounds_nm3": {
+        "lower": [
+          "397052656426665667797091512306301917",
+          "85070591730234615865843651857942052864"
+        ],
+        "upper": [
+          "1588210625706662671188366049226129221",
+          "340282366920938463463374607431768211456"
+        ]
+      },
+      "changed_radius_source_ids": 81,
+      "native_banks": 2,
+      "native_public_types": {
+        "OpenConcavity": 1,
+        "Mouth": 3,
+        "Channel": 1
+      },
+      "native_boundary_status": "unresolved",
+      "native_boundary_count": null,
+      "native_boundary_reason": "face 17: arrangement work budget exhausted",
+      "native_channel_paths": {
+        "CHA-1": "outside_domain"
+      },
+      "native_channel_carriers": {
+        "CHA-1": "nonempty_exact_point"
+      },
+      "carrier_counts": {
+        "unresolved": 1,
+        "nonempty_exact_point": 1
+      },
+      "native_path_scope": {
+        "CHA-1": {
+          "sterically_clear": false,
+          "inside_exact_hull": false,
+          "segments": 41,
+          "blocked_segments": 5,
+          "outside_vertices": 1,
+          "max_approx_excess_nm": 1.431914244836191e-16
+        }
+      },
+      "carrier_state_by_bank": {
+        "WET-1": "unresolved",
+        "WET-2": "nonempty_exact_point"
+      },
+      "reference_path_vertices": 34,
+      "public_opening_status": {
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        },
+        "CHA-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        }
+      }
+    },
+    {
+      "id": "narrow_2_5",
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 2.5,
+      "reference_regions": 0,
+      "hull_patches": 0,
+      "reference_volume_nm3_approx": 0.0,
+      "exact_bounds_nm3": {
+        "lower": [
+          "0",
+          "1"
+        ],
+        "upper": [
+          "0",
+          "1"
+        ]
+      },
+      "changed_radius_source_ids": 81,
+      "native_banks": 3,
+      "native_public_types": {
+        "OpenConcavity": 1,
+        "Mouth": 2,
+        "Groove": 1
+      },
+      "native_boundary_status": "unresolved",
+      "native_boundary_count": null,
+      "native_boundary_reason": "face 17: arrangement work budget exhausted",
+      "native_channel_paths": {},
+      "native_channel_carriers": {},
+      "carrier_counts": {
+        "empty_whole_domain": 3
+      },
+      "native_path_scope": {},
+      "carrier_state_by_bank": {
+        "WET-1": "empty_whole_domain",
+        "WET-2": "empty_whole_domain",
+        "WET-3": "empty_whole_domain"
+      },
+      "reference_path_vertices": 0,
+      "public_opening_status": {
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        },
+        "GRV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 17: arrangement work budget exhausted"
+        }
+      }
+    },
+    {
+      "id": "wide_1_4",
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 1.4,
+      "reference_regions": 1,
+      "hull_patches": 2,
+      "reference_volume_nm3_approx": 0.5493622459318728,
+      "exact_bounds_nm3": {
+        "lower": [
+          "46734571335675090397649197405251125799",
+          "85070591730234615865843651857942052864"
+        ],
+        "upper": [
+          "186938285342700361590596789621004906935",
+          "340282366920938463463374607431768211456"
+        ]
+      },
+      "changed_radius_source_ids": 77,
+      "native_banks": 6,
+      "native_public_types": {
+        "OpenConcavity": 4,
+        "Mouth": 7,
+        "Groove": 1,
+        "Channel": 1
+      },
+      "native_boundary_status": "resolved",
+      "native_boundary_count": 2,
+      "native_boundary_reason": null,
+      "native_channel_paths": {
+        "CHA-1": "outside_domain"
+      },
+      "native_channel_carriers": {
+        "CHA-1": "nonempty_exact_point"
+      },
+      "carrier_counts": {
+        "nonempty_exact_point": 1,
+        "unresolved": 5
+      },
+      "native_path_scope": {
+        "CHA-1": {
+          "sterically_clear": true,
+          "inside_exact_hull": false,
+          "segments": 26,
+          "blocked_segments": 0,
+          "outside_vertices": 1,
+          "max_approx_excess_nm": 2.8459265596842815e-16
+        }
+      },
+      "carrier_state_by_bank": {
+        "WET-1": "nonempty_exact_point",
+        "WET-2": "unresolved",
+        "WET-3": "unresolved",
+        "WET-4": "unresolved",
+        "WET-5": "unresolved",
+        "WET-6": "unresolved"
+      },
+      "reference_path_vertices": 26,
+      "public_opening_status": {
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "association_evidence": {
+            "status": "unresolved",
+            "records": [
+              {
+                "component_key": "component-89f6b89e6213a8b29b5d4ba370c58632aae9db932034ca13f3535a33bc6ff057",
+                "support_key": "support-d6bc0e758144247020dea1ecf1b0a488fb18f80d7cabf91a9e4ed2aac4d87bb8",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              },
+              {
+                "component_key": "component-89f6b89e6213a8b29b5d4ba370c58632aae9db932034ca13f3535a33bc6ff057",
+                "support_key": "support-d6bc0e758144247020dea1ecf1b0a488fb18f80d7cabf91a9e4ed2aac4d87bb8",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        },
+        "GRV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "association_evidence": {
+            "status": "unresolved",
+            "records": [
+              {
+                "component_key": "component-0f7d3eb37c4632843742776c7901b2334e7776a80a2e5cfb84adebfe4eeae827",
+                "support_key": "support-b08424d62500fffc6bb3ead9c0f5dfd930d2c8d148bda64290a810e737dc46cb",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              },
+              {
+                "component_key": "component-0f7d3eb37c4632843742776c7901b2334e7776a80a2e5cfb84adebfe4eeae827",
+                "support_key": "support-b08424d62500fffc6bb3ead9c0f5dfd930d2c8d148bda64290a810e737dc46cb",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        },
+        "OCV-2": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "association_evidence": {
+            "status": "unresolved",
+            "records": [
+              {
+                "component_key": "component-3656716ae2bf7564e551d631e45f2e7f70951565c8678a426848231bfe69021b",
+                "support_key": "support-31772b49db78d31950291bcc230ab7c0580cac4facbc05fe5f24a3a5f21cd9bf",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              },
+              {
+                "component_key": "component-3656716ae2bf7564e551d631e45f2e7f70951565c8678a426848231bfe69021b",
+                "support_key": "support-31772b49db78d31950291bcc230ab7c0580cac4facbc05fe5f24a3a5f21cd9bf",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        },
+        "OCV-3": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "association_evidence": {
+            "status": "unresolved",
+            "records": [
+              {
+                "component_key": "component-db12adfdd1954a11d96c2de0e791dd2cc5e026173ad437774cfec2428d37bdb1",
+                "support_key": "support-43c8960da8b9a5a3414428da5e4787743dc2ec19b9ff5720d008dde5eb11fa59",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              },
+              {
+                "component_key": "component-db12adfdd1954a11d96c2de0e791dd2cc5e026173ad437774cfec2428d37bdb1",
+                "support_key": "support-43c8960da8b9a5a3414428da5e4787743dc2ec19b9ff5720d008dde5eb11fa59",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        },
+        "OCV-4": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "association_evidence": {
+            "status": "unresolved",
+            "records": [
+              {
+                "component_key": "component-4e5253925246b30dc72de5e9d36040e82a6d62e39512147c1cb71131660a632f",
+                "support_key": "support-7b2e9d7dbc89bef2459b1895893eb03f00fa70ac9b481f8d4cae16035fcd8aa6",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              },
+              {
+                "component_key": "component-4e5253925246b30dc72de5e9d36040e82a6d62e39512147c1cb71131660a632f",
+                "support_key": "support-7b2e9d7dbc89bef2459b1895893eb03f00fa70ac9b481f8d4cae16035fcd8aa6",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "unresolved",
+                "reason": "no compatible straight path established; curved paths are not excluded"
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        },
+        "CHA-1": {
+          "status": "resolved",
+          "n_patches": 2,
+          "patch_ids": [
+            "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+            "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e"
+          ],
+          "association_evidence": {
+            "status": "resolved",
+            "records": [
+              {
+                "component_key": "component-17ebc12886a43cc557134b1cd6e615cbcf99e00c6cfe4e4f29bb09baa1d8484e",
+                "support_key": "support-dfe843367db416ece0f84ad58f98ea4a5345cbef8006b87feb2ec8ae4de594f2",
+                "patch_id": "physical-patch-18d75190c2ba5ca6eb2c644ae3fcbd8087c30eb7ed708ff29461c2e503c21918",
+                "status": "resolved",
+                "reason": null,
+                "path": {
+                  "start": [
+                    -0.003335739750838698,
+                    0.0018558326002424594,
+                    -0.0016797194536599192
+                  ],
+                  "attachment": [
+                    -0.012411209430478298,
+                    0.00941692262055116,
+                    -1.0081718252480378
+                  ],
+                  "surface_face_index": 11,
+                  "all_atom_clearance_margin": 0.24770340013089753,
+                  "carrier_cover": [
+                    {
+                      "t_interval": [
+                        0.0,
+                        0.07999436818908734
+                      ],
+                      "tetrahedron_id": 194
+                    },
+                    {
+                      "t_interval": [
+                        0.07999436818884488,
+                        0.14806464654831272
+                      ],
+                      "tetrahedron_id": 195
+                    },
+                    {
+                      "t_interval": [
+                        0.14806464654819404,
+                        0.22434626553344697
+                      ],
+                      "tetrahedron_id": 153
+                    },
+                    {
+                      "t_interval": [
+                        0.2243462655333413,
+                        0.32693742200313514
+                      ],
+                      "tetrahedron_id": 12
+                    },
+                    {
+                      "t_interval": [
+                        0.3269374220029819,
+                        0.4273865552035778
+                      ],
+                      "tetrahedron_id": 46
+                    },
+                    {
+                      "t_interval": [
+                        0.4273865552034415,
+                        0.5575224605884115
+                      ],
+                      "tetrahedron_id": 42
+                    },
+                    {
+                      "t_interval": [
+                        0.557522460588276,
+                        0.6589430463024288
+                      ],
+                      "tetrahedron_id": 40
+                    },
+                    {
+                      "t_interval": [
+                        0.6589430463022777,
+                        0.7847584191882768
+                      ],
+                      "tetrahedron_id": 44
+                    },
+                    {
+                      "t_interval": [
+                        0.7847584191881272,
+                        0.8306888550053498
+                      ],
+                      "tetrahedron_id": 48
+                    },
+                    {
+                      "t_interval": [
+                        0.8306888550052302,
+                        0.8587975109654609
+                      ],
+                      "tetrahedron_id": 67
+                    },
+                    {
+                      "t_interval": [
+                        0.8587975109653139,
+                        0.9927492470616096
+                      ],
+                      "tetrahedron_id": 68
+                    },
+                    {
+                      "t_interval": [
+                        0.9927492470615321,
+                        0.9947625145082579
+                      ],
+                      "tetrahedron_id": 71
+                    },
+                    {
+                      "t_interval": [
+                        0.9947625145082545,
+                        0.9993494328463295
+                      ],
+                      "tetrahedron_id": 70
+                    },
+                    {
+                      "t_interval": [
+                        0.9993494328463273,
+                        1.0
+                      ],
+                      "tetrahedron_id": 30
+                    }
+                  ],
+                  "carrier_roundoff_barycentric": 2.2737367544323206e-13,
+                  "exterior_ray_direction": [
+                    0.008313771590549643,
+                    -0.0021057054464725736,
+                    -0.9999632229269798
+                  ],
+                  "exterior_ray_clearance_margin": 0.2559101836606006,
+                  "exterior_rule": "convex-hull outward normal; every atom lies in inward halfspace"
+                }
+              },
+              {
+                "component_key": "component-17ebc12886a43cc557134b1cd6e615cbcf99e00c6cfe4e4f29bb09baa1d8484e",
+                "support_key": "support-dfe843367db416ece0f84ad58f98ea4a5345cbef8006b87feb2ec8ae4de594f2",
+                "patch_id": "physical-patch-428531695f37cd069e5b47ec6477253dc3df349cc276bd4c186b2760b377282e",
+                "status": "resolved",
+                "reason": null,
+                "path": {
+                  "start": [
+                    -0.003335739750838698,
+                    0.0018558326002424594,
+                    -0.0016797194536599192
+                  ],
+                  "attachment": [
+                    0.16682756624528344,
+                    0.030482943944974084,
+                    1.0057282374414733
+                  ],
+                  "surface_face_index": 25,
+                  "all_atom_clearance_margin": 0.10133137996213826,
+                  "carrier_cover": [
+                    {
+                      "t_interval": [
+                        0.0,
+                        0.005841425952894689
+                      ],
+                      "tetrahedron_id": 194
+                    },
+                    {
+                      "t_interval": [
+                        0.0058414259528153665,
+                        0.011873544073976137
+                      ],
+                      "tetrahedron_id": 193
+                    },
+                    {
+                      "t_interval": [
+                        0.011873544073971584,
+                        0.0130185852482266
+                      ],
+                      "tetrahedron_id": 154
+                    },
+                    {
+                      "t_interval": [
+                        0.013018585248151688,
+                        0.05631454009782545
+                      ],
+                      "tetrahedron_id": 321
+                    },
+                    {
+                      "t_interval": [
+                        0.05631454009768409,
+                        0.25195961507130055
+                      ],
+                      "tetrahedron_id": 322
+                    },
+                    {
+                      "t_interval": [
+                        0.25195961507113546,
+                        0.3266860598646985
+                      ],
+                      "tetrahedron_id": 330
+                    },
+                    {
+                      "t_interval": [
+                        0.3266860598645427,
+                        0.4173081521933625
+                      ],
+                      "tetrahedron_id": 340
+                    },
+                    {
+                      "t_interval": [
+                        0.41730815219325457,
+                        0.4931651524021782
+                      ],
+                      "tetrahedron_id": 338
+                    },
+                    {
+                      "t_interval": [
+                        0.4931651524020649,
+                        0.5602860869160912
+                      ],
+                      "tetrahedron_id": 342
+                    },
+                    {
+                      "t_interval": [
+                        0.560286086915963,
+                        0.6561323207977583
+                      ],
+                      "tetrahedron_id": 343
+                    },
+                    {
+                      "t_interval": [
+                        0.656132320797614,
+                        0.7224657697213392
+                      ],
+                      "tetrahedron_id": 291
+                    },
+                    {
+                      "t_interval": [
+                        0.7224657697211745,
+                        0.9847910219587216
+                      ],
+                      "tetrahedron_id": 134
+                    },
+                    {
+                      "t_interval": [
+                        0.9847910219585312,
+                        0.991537151981066
+                      ],
+                      "tetrahedron_id": 135
+                    },
+                    {
+                      "t_interval": [
+                        0.9915371519809864,
+                        0.9916858601185562
+                      ],
+                      "tetrahedron_id": 106
+                    },
+                    {
+                      "t_interval": [
+                        0.9916858601185496,
+                        0.9978123870480154
+                      ],
+                      "tetrahedron_id": 132
+                    },
+                    {
+                      "t_interval": [
+                        0.997812387048011,
+                        0.9986331712586294
+                      ],
+                      "tetrahedron_id": 133
+                    },
+                    {
+                      "t_interval": [
+                        0.9986331712586277,
+                        1.0
+                      ],
+                      "tetrahedron_id": 107
+                    }
+                  ],
+                  "carrier_roundoff_barycentric": 2.2737367544323206e-13,
+                  "exterior_ray_direction": [
+                    0.00525958352620476,
+                    -0.011913631186519056,
+                    0.9999151974908086
+                  ],
+                  "exterior_ray_clearance_margin": 0.10133137996213826,
+                  "exterior_rule": "convex-hull outward normal; every atom lies in inward halfspace"
+                }
+              }
+            ]
+          },
+          "surface_reference": "dfnd.dfn.boundary_connectivity.surface",
+          "patch_reference": "dfnd.dfn.boundary_connectivity.patches",
+          "meaning": "path-supported physical hull contacts; native class and Mouth promotion unchanged"
+        }
+      }
+    },
+    {
+      "id": "wide_2_5",
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 2.5,
+      "reference_regions": 1,
+      "hull_patches": 2,
+      "reference_volume_nm3_approx": 0.19463839144404863,
+      "exact_bounds_nm3": {
+        "lower": [
+          "66232012534265000926653215349582098023",
+          "340282366920938463463374607431768211456"
+        ],
+        "upper": [
+          "66232012534265000926653215349583018737",
+          "340282366920938463463374607431768211456"
+        ]
+      },
+      "changed_radius_source_ids": 77,
+      "native_banks": 9,
+      "native_public_types": {
+        "Groove": 2,
+        "Mouth": 8,
+        "OpenConcavity": 4,
+        "Channel": 1,
+        "Percolating": 1
+      },
+      "native_boundary_status": "unresolved",
+      "native_boundary_count": null,
+      "native_boundary_reason": "face 12: critical-section ordering within numerical margin",
+      "native_channel_paths": {
+        "CHA-1": "outside_domain"
+      },
+      "native_channel_carriers": {
+        "CHA-1": "nonempty_exact_point"
+      },
+      "carrier_counts": {
+        "nonempty_exact_point": 1,
+        "unresolved": 8
+      },
+      "native_path_scope": {
+        "CHA-1": {
+          "sterically_clear": true,
+          "inside_exact_hull": false,
+          "segments": 27,
+          "blocked_segments": 0,
+          "outside_vertices": 1,
+          "max_approx_excess_nm": 2.8459265596842815e-16
+        }
+      },
+      "carrier_state_by_bank": {
+        "WET-1": "nonempty_exact_point",
+        "WET-2": "unresolved",
+        "WET-3": "unresolved",
+        "WET-4": "unresolved",
+        "WET-5": "unresolved",
+        "WET-6": "unresolved",
+        "WET-7": "unresolved",
+        "WET-8": "unresolved",
+        "WET-9": "unresolved"
+      },
+      "reference_path_vertices": 26,
+      "public_opening_status": {
+        "GRV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "GRV-2": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "OCV-2": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "OCV-3": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "OCV-4": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "CHA-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        },
+        "PRC-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 12: critical-section ordering within numerical margin"
+        }
+      }
+    },
+    {
+      "id": "wide_5_0",
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 5.0,
+      "reference_regions": 0,
+      "hull_patches": 0,
+      "reference_volume_nm3_approx": 0.0,
+      "exact_bounds_nm3": {
+        "lower": [
+          "0",
+          "1"
+        ],
+        "upper": [
+          "0",
+          "1"
+        ]
+      },
+      "changed_radius_source_ids": 77,
+      "native_banks": 1,
+      "native_public_types": {
+        "OpenConcavity": 1,
+        "Mouth": 1
+      },
+      "native_boundary_status": "unresolved",
+      "native_boundary_count": null,
+      "native_boundary_reason": "face 10: arrangement work budget exhausted",
+      "native_channel_paths": {},
+      "native_channel_carriers": {},
+      "carrier_counts": {
+        "empty_whole_domain": 1
+      },
+      "native_path_scope": {},
+      "carrier_state_by_bank": {
+        "WET-1": "empty_whole_domain"
+      },
+      "reference_path_vertices": 0,
+      "public_opening_status": {
+        "OCV-1": {
+          "status": "unresolved",
+          "n_patches": null,
+          "patch_ids": [],
+          "reason": "face 10: arrangement work budget exhausted"
+        }
+      }
+    }
+  ],
+  "supplemental_path_diagnostics_seconds": 35.84344347077422,
+  "execution": {
+    "commands": 12,
+    "wall_seconds": 561.8082676988561,
+    "waited_cpu_seconds": 498.184248,
+    "peak_child_rss_kib": 292908,
+    "min_host_available_bytes": 53964984320,
+    "cpu_count": 1,
+    "address_space_bytes": 2147483648
+  }
+}

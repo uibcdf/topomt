@@ -57,6 +57,10 @@ An unresolved physical count is unknown, rather than zero. The large-probe
 discrepancy is not yet a diagnosed capacity-solver error: current local operators
 use three/four obstacle atoms and do not certify the all-atom free set.
 
+The [comparison on the exact received DFND inputs](../tube_reference_comparison.md)
+checks the six tube profiles together. It records the exact hull membership
+of the selected centerlines separately from their clearance against the atoms.
+
 ## What the references establish
 
 The independently checked bent polyline has minimum all-atom clearance

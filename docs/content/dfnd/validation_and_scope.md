@@ -106,8 +106,10 @@ Keep completed bounded deliveries distinct from their broader follow-up:
   physical arrangement and local-candidate/all-atom qualification questions.
   [#184](https://github.com/uibcdf/topomt/issues/184) separately owns the wide
   tube's numerical boundary ambiguity at 2.5 Å; its 1.4 Å Channel contacts resolve.
-  Independent references are established; initial source receiving is not fully
-  qualified. The case retains unresolved states and strict pending targets.
+  The [exact-input tube comparison](../benchlab/synthetic/tube_reference_comparison.md)
+  checks all six profiles, including volume precision, selected centerline
+  clearance and the complete exclusion of native groups in empty hulls.
+  Their physical qualification and strict pending targets remain open.
 
 - [#151](https://github.com/uibcdf/topomt/issues/151): the bounded source delivery
   of separate physical hull patches and compatible contact paths. The five

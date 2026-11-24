@@ -1,11 +1,15 @@
 # DFND notebook laboratory checkpoint
 
-**Forgejo continuation — 2026-11-20:** the
+**Forgejo continuation — 2026-11-23:** the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) supersedes the
-blanket pause for internal work. Both larger-case cell inventories and the
-single checked complete reference are preserved; the matched benchmark has
-not started. Its current tracker is [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41)
-(mapped from GitHub #76). No new native notebook or protein phase is selected;
+blanket pause for internal work. The
+[larger-model benchmark](../evidence/reference_validator_larger_systems_v1/README.md)
+is complete under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+The [matched tube comparison](../../docs/content/benchlab/synthetic/tube_reference_comparison.md)
+adds fresh received-input evidence for all six tube profiles. It gives a
+baseline for the maintainer's manual inspection of the early synthetic
+units. Public physical qualification remains open under
+[Forgejo #136](https://git.uibcdf.org/MolI/topomt/issues/136).
 GitHub remains unavailable.
 
 ## Four-worker analytic assessment — 2026-11-16 UTC

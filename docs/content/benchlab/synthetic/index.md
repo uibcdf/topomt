@@ -34,6 +34,7 @@ shell_with_opening/index
 straight_tube_narrow_dense/index
 straight_tube_wide_sparse/index
 dumbbell/index
+DFND and the independent reference on the tubes <tube_reference_comparison>
 Joint six-case review <six_case_review>
 Reference-validator results and resources <reference_validator_report>
 Public Topography receiving <public_topography>
