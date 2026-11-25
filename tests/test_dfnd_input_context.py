@@ -23,10 +23,10 @@ def trajectory():
     msm.set(system, element='atom', atom_name=[f'A{i}' for i in range(8)])
     second = msm.copy(system)
     msm.set(second, coordinates=puw.quantity(coords[None] * 0.1 + 1.0, 'nm'))
-    msm.append_structures(system, second)
+    msm.append_structures(system, second, in_place=True)
     third = msm.copy(second)
     msm.set(third, coordinates=puw.quantity(coords[None] * 0.1 + 2.0, 'nm'))
-    msm.append_structures(system, third)
+    msm.append_structures(system, third, in_place=True)
     msm.set(system, time=puw.quantity([0.0, 1.0, 2.0], 'ns'), structure_id=[10, 11, 12])
     return system, selected
 

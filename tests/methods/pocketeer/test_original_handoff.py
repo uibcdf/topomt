@@ -49,7 +49,9 @@ def source_profile(original):
             + puw.quantity([0.2, -0.1, 0.3], 'nm'),
         )
         msm.append_structures(
-            source, msm.convert(second, to_form='molsysmt.Structures')
+            source,
+            msm.convert(second, to_form='molsysmt.Structures'),
+            in_place=True,
         )
         # An explicit partial atom selection exercises source indices with a gap;
         # it is a structural control, not chemical or receptor qualification.

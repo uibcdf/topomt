@@ -103,7 +103,9 @@ def prepare_reference_source(molecular_system: Any) -> tuple[Any, list[int]]:
     )
     # Historical interaction analyses do not describe the newly declared frame.
     # Append only Structures; the sole state supplies its implicit association.
-    msm.append_structures(source, msm.convert(second, to_form='molsysmt.Structures'))
+    msm.append_structures(
+        source, msm.convert(second, to_form='molsysmt.Structures'), in_place=True
+    )
     return source, selection
 
 

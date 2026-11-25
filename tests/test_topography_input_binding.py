@@ -36,7 +36,7 @@ def test_empty_binding_respects_selection_frame_and_failed_conversion_is_atomic(
     second = msm.copy(source)
     expected = np.ones((1, 4, 3))
     msm.set(second, coordinates=puw.quantity(expected, 'nm'))
-    msm.append_structures(source, second)
+    msm.append_structures(source, second, in_place=True)
     topo = Topography(selection=[3, 1], structure_indices=1)
     topo.molecular_system = source
     assert msm.get(topo._molsys, n_atoms=True, n_structures=True) == [2, 1]
