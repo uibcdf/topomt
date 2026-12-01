@@ -52,7 +52,7 @@ original date/source. Wider model/support qualification remains #76.
 
 | Stage | What it explains | Current status |
 | --- | --- | --- |
-| [System and independent expectations](system.ipynb) | MolSysViewer inspection of the shared PDB, analytic clearances and predictions at the three probes. | Run in JupyterLab for interaction. The saved view shows the same centers and radii. |
+| [System and independent expectations](system.ipynb) | MolSysViewer inspection of the shared PDB, analytic clearances and predictions at the three probes. | Run in JupyterLab to rotate the tetrahedron and inspect its centers and radii. |
 | [DFND experiments and analysis](dfnd.ipynb) | Primitive errors, the three probes, raw versus reported results, exterior grouping, a probe sweep and volume limits. | Recomputes the analytic reference and DFND on the shared PDB. |
 | [Original-method comparisons](comparisons.ipynb) | Atomic-model audit, original results, diagnostics and spatial interpretation. | Reads original results and verifies the PDB they actually received. |
 

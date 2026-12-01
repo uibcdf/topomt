@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import sys
 from itertools import combinations
 from pathlib import Path
 
@@ -84,15 +83,6 @@ def test_interactive_system_view_uses_the_original_provider_pdb(
                 )
         finally:
             view.close()
-
-
-def test_system_view_draws_the_same_pdb_without_molsysviewer(monkeypatch):
-    monkeypatch.setitem(sys.modules, 'molsysviewer', None)
-    namespace, displayed = _execute_system_view(monkeypatch)
-    np.testing.assert_allclose(
-        namespace['coords'], _pdb_coordinates(), rtol=0, atol=1e-14
-    )
-    assert displayed[-1].data.startswith(b'\x89PNG\r\n\x1a\n')
 
 
 def test_public_topography_receives_the_original_provider_pdb(monkeypatch):
