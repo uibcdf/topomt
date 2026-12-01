@@ -19,7 +19,7 @@ CASE = (
 )
 STUDY = CASE / 'artifacts/native_study_v1'
 INPUT = CASE / 'artifacts/regular_tetrahedron_v1/input.json'
-SHARED_PDB = tpm.systems['regular_tetrahedron']
+SHARED_PDB = tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
 
 
 def _pdb_coordinates():

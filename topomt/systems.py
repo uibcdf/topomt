@@ -3,8 +3,8 @@
 from pathlib import Path
 
 
-class _Systems(dict[str, Path]):
-    """Mapping from stable system names to local paths, with descriptive metadata."""
+class _Systems(dict[str, dict[str, Path]]):
+    """Mapping from system names to their files, with descriptive metadata."""
 
     info: dict[str, dict[str, str]]
 
@@ -13,7 +13,9 @@ _DATA = Path(__file__).resolve().parent / 'data/systems'
 
 systems = _Systems(
     {
-        'regular_tetrahedron': _DATA / 'synthetic/regular_tetrahedron.pdb',
+        'regular_tetrahedron': {
+            'regular_tetrahedron.pdb': _DATA / 'synthetic/regular_tetrahedron.pdb',
+        },
     }
 )
 systems.info = {

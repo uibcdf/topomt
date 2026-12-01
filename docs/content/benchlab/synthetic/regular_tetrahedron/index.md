@@ -97,7 +97,7 @@ also changes what is displayed without changing the raw geometry.
 
 All four notebooks get the
 {download}`shared PDB <../../../../../topomt/data/systems/synthetic/regular_tetrahedron.pdb>`
-from `tpm.systems['regular_tetrahedron']`.
+from `tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']`.
 Its coordinates have three decimal places in Å. The system and DFND notebooks
 derive their analytic references from those coordinates. The public notebook
 runs `get_topography(method='dfnd')` and checks geometry and volume on the same

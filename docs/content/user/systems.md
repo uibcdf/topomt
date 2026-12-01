@@ -1,13 +1,14 @@
 # Bundled systems
 
-Use `topomt.systems` to get the coordinate file for a named example. Each
-entry is a local path in the installed package. The same file is available
-to notebooks, tests and engines that accept its format.
+Use `topomt.systems` to find the files for a named example. The first key
+selects the system, and the second selects a file by name. Each file entry
+is a local path in the installed package and can be passed to notebooks,
+tests and engines that accept its format.
 
 ```python
 import topomt as tpm
 
-pdb = tpm.systems['regular_tetrahedron']
+pdb = tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
 topography = tpm.get_topography(pdb, method='dfnd', probe_radius='1.4 angstroms')
 print(tpm.systems.info['regular_tetrahedron'])
 ```

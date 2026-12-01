@@ -134,7 +134,8 @@ def test_ghecom_audit_reads_provider_points_without_general_metadata_parsing(tmp
 
     # Analytical format control only; original detector evidence stays separate.
     text = 'REMARK  COMMENT NATOM_OF_RECEPTOR:4\nREMARK    Occupancy [55-60] : Radius of the atom\n'
-    for line in tpm.systems['regular_tetrahedron'].read_text().splitlines():
+    source = tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
+    for line in source.read_text().splitlines():
         if line.startswith('ATOM  '):
             text += line[:54] + '  1.87' + line[60:] + '\n'
     (tmp_path / 'assigned.pdb').write_text(text + 'END\n')

@@ -21,7 +21,7 @@ def resolve_study_artifact(path: Path) -> Path:
     ):
         import topomt as tpm
 
-        return tpm.systems['regular_tetrahedron']
+        return tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
     return path
 
 

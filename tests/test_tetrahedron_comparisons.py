@@ -189,7 +189,7 @@ def test_original_comparison_recovery_is_engine_free_and_retains_spatial_meaning
 
     monkeypatch.setattr(subprocess, 'run', forbidden)
     monkeypatch.setattr(subprocess, 'Popen', forbidden)
-    source = tpm.systems['regular_tetrahedron']
+    source = tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
     with puw.context(standard_units=[*policy, 'radians']):
         for folder in ('original_observations', 'positive_cutoff_observations'):
             report = json.loads((DIRECTORY / folder / 'observations.json').read_text())

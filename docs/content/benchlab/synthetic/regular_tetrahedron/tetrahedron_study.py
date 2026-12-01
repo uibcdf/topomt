@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from topomt import Topography
 
 
-PDB_PATH = tpm.systems['regular_tetrahedron']
+PDB_PATH = tpm.systems['regular_tetrahedron']['regular_tetrahedron.pdb']
 PROBES = (1.2, 1.4, 1.7)
 RADIUS = 1.7
 EPSILON = 1e-6

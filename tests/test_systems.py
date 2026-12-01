@@ -18,7 +18,9 @@ SHA256 = '17eeb38f00de48c0db1d2ae0e28027f96f8b4f12da120e1e3b3a1c54683a841d'
 
 def test_regular_tetrahedron_uses_a_bundled_pdb(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
-    source = tpm.systems['regular_tetrahedron']
+    files = tpm.systems['regular_tetrahedron']
+    assert isinstance(files, dict)
+    source = files['regular_tetrahedron.pdb']
     assert source.name == 'regular_tetrahedron.pdb'
     assert source.is_relative_to(Path(tpm.__file__).parent / 'data/systems')
     assert hashlib.sha256(source.read_bytes()).hexdigest() == SHA256
