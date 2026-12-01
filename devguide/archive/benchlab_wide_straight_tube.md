@@ -7,7 +7,7 @@ closed: 2026-11-11
 severity: medium
 verification: measured
 area: [dfnd, validation, docs]
-guard: tests/test_wide_tube_study.py::test_wide_complete_download_is_byte_identified_and_contains_shared_receiving
+guard: tests/test_wide_tube_study.py::test_wide_public_receiving_preserves_the_full_model_and_native_support
 normative:
 blocked_by: []
 supersedes: []
@@ -101,3 +101,8 @@ actual publication evidence and the distinct open scientific owners. Complete
 readback `devguide/evidence/wide_tube_findings_readback_v2.json` confirms all
 eight registered cards/issues and the two current scoped availability limits.
 No scientific finding was closed by the establishment task.
+
+## Notebook download retirement — 2026-11-30
+
+The working notebooks run from the checkout. Git retains the earlier notebook
+versions and distribution ZIPs. The guard checks the full input model and native support through public receiving.

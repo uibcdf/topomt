@@ -103,19 +103,14 @@ questions and the [version-scoped finding register](https://github.com/uibcdf/to
 The successful 6 Å empty native/public result here does not correct the tubes'
 local/all-atom qualification discrepancy under #181.
 
-## Download and reproduce
+## Run the study
 
-Download the {download}`complete dumbbell study <../../../../_static/benchlab/dumbbell_v1.zip>`,
-extract it and follow `README_STUDY.md`. It includes both notebooks, input,
-independent checkers, original observations, attribution, figures, environment
-inputs and a per-file SHA-256 manifest. Execute each notebook from its case
-directory in a fresh Python 3.14 kernel, using the pinned scientific source.
-Run All does not overwrite evidence or execute an original provider/server.
-Source/environment acquisition can need network access.
+Open [system.ipynb](system.ipynb) or [dfnd.ipynb](dfnd.ipynb) from this case
+directory in a fresh Python 3.14 kernel in the
+[TopoMT development environment](../index.md#run-a-case).
 
 This is a known, retrospective development input. No original third-party
 comparison has been executed here. Exact global region counts, physical volume,
 optimal bottlenecks, biological accuracy, installed-release and platform-matrix
-qualification do not follow. Previous study artifacts/notebooks/ZIPs remain
-unchanged. The [evidence guide](artifacts/dumbbell_v1/README.md) retains the
+qualification do not follow. The [evidence guide](artifacts/dumbbell_v1/README.md) retains the
 reference/capture/reader chronology and bounded resource receipts.

@@ -91,8 +91,8 @@ See the [reference-validator report](../reference_validator_report.md) for
 source/Model/proof identities, separate initialization and saved/reprobe costs,
 and resource bounds. This strengthens the physical reference while leaving
 native #184 numerical availability and #181 public qualification open. The
-notebooks, original native observations and downloads retain their source
-scopes and bytes; nonempty region-volume precision remains pending.
+original native observations record their source and scope. Nonempty
+region-volume precision for this checkpoint remained pending.
 
 ## Compare the two tubes
 
@@ -110,15 +110,11 @@ balls. Neither input is an ideal smooth cylinder. Later independent receiving
 now establishes all free-region counts for the six selected tube profiles;
 certified nonempty region volumes, aperture area and optimal paths remain open.
 
-## Download and reproduce
+## Run the study
 
-Download the {download}`complete wide-tube study <../../../../_static/benchlab/straight_tube_wide_sparse_v1.zip>`,
-extract it and follow `README_STUDY.md`. It includes both notebooks, full input,
-independent reference helpers, original observations, attribution, environment
-inputs and a per-file SHA-256 manifest. Run All uses the specified TopoMT source
-revision, writes no retained evidence and makes no original-provider/server call.
-Source/environment acquisition can need network access. This is source-bound
-receiving, rather than installed-release or platform-matrix qualification.
+Open [system.ipynb](system.ipynb) or [dfnd.ipynb](dfnd.ipynb) from this case
+directory in a fresh Python 3.14 kernel in the
+[TopoMT development environment](../index.md#run-a-case).
 
 The existing input was known during development. This is a retrospective,
 case-guided study, not a blind benchmark. No original third-party comparison has

@@ -8,8 +8,7 @@ while preserving the parent/child references and original notebook outputs.
 
 **Start here:** [current public study v2](public_topography_v2.ipynb), then use
 [the system](system.ipynb) and [original DFND study](dfnd.ipynb) for their
-frozen predictions and dated observations. The [complete v2 download](../index.md#download-and-run-the-current-reader-stage)
-includes the parent, independent checkers and declared source environment.
+frozen predictions and dated observations.
 
 ```{figure} artifacts/shell_with_opening_v1/system_geometry.png
 :alt: Atomic-ball geometry of the unchanged shell with opening input.
@@ -47,13 +46,6 @@ This unit keeps the remaining **66 atomic balls**, their **1.7 Å** radii and
 their parent atom identities unchanged. A strict **35° cap around +Y** defines
 the deletion. The geometry is nonperiodic and no coordinates are regenerated.
 
-The [earlier reader v1](public_topography.ipynb) is retained with its original
-source/date. The current v2 stage independently reruns public, physical,
-support and conditional-volume receiving without overwriting original evidence.
-
-Download the complete study bundle from the [synthetic collection](../index.md#download-and-run-the-current-reader-stage),
-including inputs, the parent shell, reference helpers and environment guidance.
-
 **Volume continuation — 2026-11-10:** [matched independent and public measurements](../volume_measurements.md)
 now distinguish carrier, bare empty and probe-center volumes, with conditional
 intervals, convergence/error states and recoverable support. The #75 source
@@ -71,7 +63,6 @@ original date/source. Wider model/support qualification remains #76.
 :maxdepth: 1
 
 Current public study v2 <public_topography_v2>
-Reader v1 (historical) <public_topography>
 system
 dfnd
 Public Topography receiving <topography>

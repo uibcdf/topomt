@@ -93,29 +93,7 @@ independently and do not execute original providers. The comparison stage
 verifies retained original bundles and reconstructs accepted results without
 external engines or requests; see its artifact guide to repeat original execution.
 The closed shell's and opening variant's `system.ipynb` and `dfnd.ipynb` also run
-independently without providers or server requests. The two earlier historical combined notebooks
-retain their earlier optional-provider code. Install original providers
-separately if deliberately rerunning those historical comparisons:
-
-```bash
-conda install -c conda-forge fpocket
-python -m pip install pocketeer==0.4.0 alphaspace2==0.1.2 pycasta==1.0.8
-```
-
-The versions above identify the reviewed runs, rather than promise the latest
-upstream release. Follow the requirements of
-[Pocketeer](https://github.com/cch1999/pocketeer),
-[AlphaSpace2](https://github.com/RedesignScience/AlphaSpace2) and
-[pyCASTA](https://github.com/giorgioluciano/pycasta). These remain optional.
-Set `RUN_PROVIDERS=False` to run native references alone. The tetrahedron's
-separate HETATM fpocket check can be disabled with `RUN_FPOCKET=False`.
-
-The historical combined notebooks compare original engines on a synthetic `ATOM` export;
-the canonical dummy `HETATM` encoding remains downloadable. Only the record type
-changes. Completed provider runs include original evidence bundles. Failures
-retain their causes and no invented pocket counts or geometry. CASTp server
-evidence is a recorded original attempt; ordinary notebook reruns do not submit
-another web job.
+independently without providers or server requests.
 
 The local provider comparisons are recorded. CASTp 3.0 failed during upload;
 CASTpFold accepted both aligned HETATM inputs, with results still pending at the
@@ -169,22 +147,10 @@ The opening variant derives from that same wall and retains parent atom IDs.
 Later cases enter the collection
 after their input assumptions and independent expectations have been reviewed.
 
-## Download and run the current reader stage
+## Run the public reader notebooks
 
-The current per-case **`public_topography_v2.ipynb`** notebooks independently
-receive public/physical results, inspect wet/dry supports, replay later reference
-certificates and recompute the declared conditional volume measurements.
-They run in separate fresh kernels and make no original-provider/server calls.
-The exact closed-shell parent is included for the opening subset.
-
-Download the {download}`recorded source-bound v2 study bundle <../../../_static/benchlab/three_cases_v2.zip>`,
-extract it, read `README_STUDY.md` and open a case's `public_topography_v2.ipynb`
-from its own directory. `MANIFEST.json` identifies every included byte and the
-TopoMT source revision. The tested Python 3.14 source route and supplied
-source/environment inputs are explicit; this is not installed-release or
-platform-matrix qualification. Run All does not overwrite retained evidence.
-
-The {download}`reader v1 bundle <../../../_static/benchlab/three_cases_v1.zip>`
-and the v2 bundle retain the notebook sources and outputs for their recorded
-runs. The notebooks in each case directory are maintained in place. Use the
-source revision in the receipt when repeating a dated capture.
+Open the case's `public_topography_v2.ipynb` from its directory in a fresh
+kernel using the TopoMT checkout and [development environment](#run-a-case).
+The readers inspect public features and their supports, replay independent
+certificates, and recompute the declared volume measurements. The opening
+study reads the parent system from the closed-shell case in the same checkout.

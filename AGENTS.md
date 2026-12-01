@@ -136,9 +136,9 @@ content for documentation integration and a future standalone study/benchmark
 site. Canonical public sources live in `docs/content/benchlab/`, with separate
 `synthetic/` and `molecular/` collections and one descriptive directory per case.
 See `devguide/DFND/study_zone.md` for the working design and its limits.
-Review and edit the working BenchLab notebooks in place. Use the recorded study
-bundles to verify historical notebook bytes and outputs, and use the identified
-inputs and references to check scientific changes in the working notebooks.
+Review and edit the BenchLab notebooks in place. Use Git to inspect earlier
+versions. Check the current notebooks against the relevant scientific inputs
+and references.
 
 Discussions maintenance: before creating, reorganizing or triaging resource
 conversations, read `devguide/discussions.md` and consult

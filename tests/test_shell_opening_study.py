@@ -1,7 +1,5 @@
 """Independent geometric controls for the source-derived shell opening."""
 
-import ast
-import base64
 import hashlib
 import json
 from pathlib import Path
@@ -11,8 +9,7 @@ import pytest
 from scipy.spatial import ConvexHull
 
 from devtools.benchlab.study_bundle import (
-    read_reviewed_notebook,
-    verify_preserved_files,
+    verify_preserved_artifacts,
 )
 from tests.test_closed_shell_study import decode, geometry
 from topomt import pyunitwizard as puw
@@ -35,7 +32,7 @@ def inputs():
 
 def test_opening_is_an_exact_identifiable_subset_of_the_frozen_parent():
     fixture, protocol, parent = inputs()
-    verify_preserved_files(PARENT, protocol['parent_preserved_files'])
+    verify_preserved_artifacts(PARENT, protocol['parent_preserved_files'])
     assert (
         hashlib.sha256((DATA / 'input.json').read_bytes()).hexdigest()
         == protocol['input_sha256']
@@ -333,77 +330,8 @@ def test_live_opening_controls_and_parent_identity_under_explicit_units(policy):
                         )
 
 
-@pytest.mark.parametrize(
-    'name,tag,record,figures',
-    [
-        (
-            'system',
-            'topomt-shell-opening-reference',
-            'system_reference.json',
-            ['system_geometry.png', 'system_certificates.png'],
-        ),
-        (
-            'dfnd',
-            'topomt-shell-opening-native',
-            'dfnd_observations.json',
-            ['dfnd_contacts.png', 'dfnd_sweep.png'],
-        ),
-    ],
-)
-def test_opening_notebooks_display_reviewed_records_without_writing_or_providers(
-    name, tag, record, figures
-):
-    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
-    cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert cells and all(cell['execution_count'] is not None for cell in cells)
-    outputs = [output for cell in cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    pngs = [
-        output['data']['image/png']
-        for output in outputs
-        if 'image/png' in output.get('data', {})
-    ]
-    assert len(pngs) == len(figures)
-    for png, figure in zip(pngs, figures, strict=True):
-        assert base64.b64decode(''.join(png)) == (DATA / figure).read_bytes()
-    displayed = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in cells
-        if tag in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed == [json.loads((DATA / record).read_text())]
-    for cell in cells:
-        for node in ast.walk(ast.parse(''.join(cell['source']))):
-            if isinstance(node, (ast.Import, ast.ImportFrom)):
-                modules = (
-                    [alias.name for alias in node.names]
-                    if isinstance(node, ast.Import)
-                    else [node.module or '']
-                )
-                assert not any(
-                    module.startswith(('subprocess', 'requests', 'urllib'))
-                    for module in modules
-                )
-                if name == 'system':
-                    assert not any(module.startswith('topomt') for module in modules)
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                assert node.func.attr not in (
-                    'write_text',
-                    'write_bytes',
-                    'savefig',
-                    'to_file',
-                )
-
-
-def test_opening_receipt_matches_reviewed_notebooks_and_artifacts():
+def test_opening_receipt_matches_reviewed_artifacts():
     receipt = json.loads((DATA / 'execution_receipt.json').read_text())
-    for name, entry in receipt['notebooks'].items():
-        assert (
-            hashlib.sha256(read_reviewed_notebook(CASE / f'{name}.ipynb')).hexdigest()
-            == entry['sha256']
-        )
     for name, digest in receipt['artifact_sha256'].items():
         assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest
     assert (

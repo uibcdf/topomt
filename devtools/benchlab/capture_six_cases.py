@@ -19,6 +19,8 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
+
 
 def _sha256(path: Path) -> str:
     with path.open('rb') as stream:
@@ -34,9 +36,7 @@ def _write(path: Path, value: dict) -> None:
 def _capture(protocol_path: Path, output: Path) -> None:
     root = Path(__file__).resolve().parents[2]
     protocol = json.loads(protocol_path.read_text())
-    for relative, digest in protocol['frozen_files'].items():
-        if _sha256(root / relative) != digest:
-            raise ValueError(f'Frozen evidence differs: {relative}')
+    verify_preserved_artifacts(root, protocol['frozen_files'])
     if len(os.sched_getaffinity(0)) != 1:
         raise ValueError('This small receiving selection requires one CPU affinity')
     start = time.monotonic()
@@ -148,10 +148,9 @@ def _capture(protocol_path: Path, output: Path) -> None:
             }
         )
         print(case['name'], len(observations), 'profiles captured', flush=True)
-    for relative, digest in protocol['frozen_files'].items():
-        if _sha256(root / relative) != digest:
-            raise ValueError(f'Original evidence changed during capture: {relative}')
-    receipt['frozen_files_unchanged'] = len(protocol['frozen_files'])
+    receipt['preserved_artifacts_checked'] = verify_preserved_artifacts(
+        root, protocol['frozen_files']
+    )
     receipt['loaded_molsysmt_native_modules'] = {}
     for name, module in tuple(sys.modules.items()):
         location = getattr(module, '__file__', None)

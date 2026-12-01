@@ -25,7 +25,7 @@ The original tetrahedron [comparison notebook](regular_tetrahedron/comparisons.i
 [effective atomic models](regular_tetrahedron/atomic_models.md) retain inputs,
 versions, output states and definitions. The closed shell's
 {download}`historical report <closed_shell/artifacts/closed_shell_v1/report.json>`
-and [historical notebook](closed_shell/historical.ipynb) retain its original
+retains its original
 Pocketeer/AlphaSpace2 observations and failed runs. These have not been rerun
 or requalified by the current DFND changes.
 

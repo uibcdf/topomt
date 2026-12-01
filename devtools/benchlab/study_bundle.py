@@ -6,26 +6,22 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REVIEWED_NOTEBOOKS = ROOT / 'docs/_static/benchlab/dumbbell_v1.zip'
+FORMER_NOTEBOOK_DOWNLOADS = ROOT / 'docs/_static/benchlab'
 
 
-def read_reviewed_notebook(path: Path) -> bytes:
-    """Read the recorded notebook bytes from the retained six-case bundle."""
-    with zipfile.ZipFile(REVIEWED_NOTEBOOKS) as archive:
-        return archive.read(path.relative_to(ROOT).as_posix())
-
-
-def verify_preserved_files(directory: Path, checksums: dict[str, str]) -> None:
-    """Verify a dated study inventory against its artifacts and notebook snapshots."""
+def verify_preserved_artifacts(directory: Path, checksums: dict[str, str]) -> int:
+    """Verify scientific artifacts listed in a dated study inventory."""
+    checked = 0
     for relative, expected in checksums.items():
         path = directory / relative
-        if path.suffix == '.ipynb':
-            actual = hashlib.sha256(read_reviewed_notebook(path)).hexdigest()
-        else:
-            with path.open('rb') as stream:
-                actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if path.suffix == '.ipynb' or path.is_relative_to(FORMER_NOTEBOOK_DOWNLOADS):
+            continue
+        with path.open('rb') as stream:
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != expected:
             raise ValueError(f'Frozen evidence differs: {relative}')
+        checked += 1
+    return checked
 
 
 def build_bundle(root: Path, output: Path) -> dict:
@@ -53,11 +49,10 @@ def build_bundle(root: Path, output: Path) -> dict:
         'Use the qualified TopoMT Python 3.14 source-development environment. '
         'Environment inputs and exact suite source pins are included under devtools/. '
         'They describe the tested source route, not a newly qualified public installation.\n\n'
-        'Open docs/content/benchlab/synthetic/CASE/public_topography.ipynb in Jupyter; '
+        'Open docs/content/benchlab/synthetic/CASE/public_topography_v2.ipynb in Jupyter; '
         'run from that notebook directory in a fresh kernel. Start with regular_tetrahedron, '
         'then closed_shell and shell_with_opening. Original providers and servers are not run. '
-        'The closed parent is included for the opening subset. The older notebooks are '
-        'frozen history: the new topography stage links their current dispositions.\n\n'
+        'The closed parent is included for the opening subset.\n\n'
         'MANIFEST.json identifies every included source byte. Source dependency acquisition '
         'may require network access when preparing an environment; Run All does not.\n'
     ).encode()

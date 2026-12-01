@@ -7,7 +7,7 @@ closed: 2026-11-10
 severity: medium
 verification: measured
 area: [docs, benchlab, dfnd]
-guard: tests/test_benchlab_reader.py::test_actual_reader_notebook_inspects_support_without_inventing_neutral_support
+guard: tests/test_benchlab_reader.py::test_public_reader_keeps_native_physical_and_reference_observations_separate
 normative:
 blocked_by: []
 supersedes: []
@@ -299,3 +299,8 @@ declarations pass. This resolves this record's bounded acceptance. Physical
 refinement #151, volume #75, broader science #76 and support #60/#61 remain open.
 Original frozen notebooks, input files, certificates and provider evidence were
 not rewritten. This is source-bound receiving, not a release/full-matrix claim.
+
+## Notebook download retirement — 2026-11-30
+
+The working notebooks run from the checkout. Git retains the earlier notebook
+versions and distribution ZIPs. The guard checks the reader’s native, physical and reference observations.

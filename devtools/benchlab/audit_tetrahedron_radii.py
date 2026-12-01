@@ -19,6 +19,7 @@ import molsysmt as msm
 import numpy as np
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 from topomt.third_party._protocol import pdb_points
@@ -100,9 +101,7 @@ def main() -> int:
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     protocol = json.loads((AUDIT / 'protocol.json').read_text())
-    for relative, expected in protocol['preserved_files'].items():
-        if _sha(CASE / relative) != expected:
-            raise ValueError(f'Previous evidence changed: {relative}')
+    verify_preserved_artifacts(CASE, protocol['preserved_files'])
     locations = json.loads(args.tools.read_text())
     if set(locations) != {'ghecom_cmd', 'caver_home', 'java_cmd', 'javac_cmd'}:
         raise ValueError(

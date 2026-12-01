@@ -424,7 +424,7 @@ conditional volume precision (#75) are source-resolved, with archived reports
 and fully reconciled finding history. The small shell has 13 independently
 verified origin-connected patches; both shells have 0.005 Å access/enclosure
 brackets. Actual public support/dry/coast/depth receiving covers 16 queries.
-The [current v2 readers](../../docs/content/benchlab/synthetic/index.md#download-and-run-the-current-reader-stage)
+The [current v2 readers](../../docs/content/benchlab/synthetic/index.md#run-the-public-reader-notebooks)
 run public receiving, reference replay and declared volumes in fresh kernels.
 
 These questions admit the next independently justified synthetic study when

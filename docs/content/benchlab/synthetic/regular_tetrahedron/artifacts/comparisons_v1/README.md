@@ -93,9 +93,9 @@ thread, one OS CPU and a conservative process memory/time limit, as declared in
 the protocol. From the repository root:
 
 ```bash
-python devtools/benchlab/run_regular_tetrahedron_comparisons.py \
+python -m devtools.benchlab.run_regular_tetrahedron_comparisons \
   --tools tools.json --output /tmp/tetrahedron-original-repeat
-python devtools/benchlab/run_regular_tetrahedron_comparisons.py \
+python -m devtools.benchlab.run_regular_tetrahedron_comparisons \
   --tools tools.json --positive-cutoff-diagnostic \
   --output /tmp/tetrahedron-positive-cutoff-repeat
 ```

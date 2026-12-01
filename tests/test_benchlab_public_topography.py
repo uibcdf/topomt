@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
-from devtools.benchlab.study_bundle import verify_preserved_files
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
 from topomt import Topography, get_topography
 from topomt import pyunitwizard as puw
 
@@ -234,7 +234,7 @@ def test_public_receiving_record_is_versioned_and_preserves_earlier_evidence(cas
     data = directory / 'artifacts/public_topography_v1'
     protocol = json.loads((data / 'protocol.json').read_text())
     report = json.loads((data / 'report.json').read_text())
-    verify_preserved_files(ROOT.parent, protocol['preserved_files'])
+    verify_preserved_artifacts(ROOT.parent, protocol['preserved_files'])
     assert (
         report['protocol_sha256']
         == hashlib.sha256((data / 'protocol.json').read_bytes()).hexdigest()

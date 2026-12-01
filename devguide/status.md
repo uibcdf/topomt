@@ -217,10 +217,10 @@ closed-shell reference gives 13 origin-connected patches, both shells have
 source supports, coast/depth context and availability. Explicit component-side
 neighbors #176 preserve the legacy residence filter.
 
-The current [v2 readers and download](../docs/content/benchlab/synthetic/index.md#download-and-run-the-current-reader-stage)
-pass three independent kernels inside and outside the checkout. The original
-200 non-Markdown BenchLab files, including 12 notebooks, and the v1 ZIP remain
-byte-identical. Current documentation is received in successful hosted run
+The current [v2 readers](../docs/content/benchlab/synthetic/index.md#run-the-public-reader-notebooks)
+passed three independent kernels inside and outside the checkout at this
+checkpoint. That delivery retained all 200 earlier non-Markdown files,
+including 12 notebooks, and the v1 ZIP. The documentation was verified in hosted run
 `42935688025`, source `63e0897`: 92 pages, 8,380 local targets, zero Sphinx
 warnings. Publication and served download checks have their separate receipt.
 

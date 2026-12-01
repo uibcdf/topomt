@@ -91,8 +91,7 @@ The 2.5 Å proof supplies exact zero probe-center volume in the finite hull.
 See the [reference-validator report](../reference_validator_report.md) for
 source-bound certificates, original-input identities and separate execution
 costs. Certified nonempty region volumes and native/public qualification remain
-open. The retained notebook observations and original download keep their
-original source scopes and bytes.
+open. The native observations record their original source and scope.
 
 ## Current development boundary
 
@@ -109,21 +108,14 @@ CAVER/MOLE four-atom investigations remain #155/#156. No superiority, general
 biological accuracy, optimal path, aperture area or volume-precision claim
 follows from this stage.
 
-## Download and reproduce
+## Run the study
 
-Download the {download}`complete narrow-tube study <../../../../_static/benchlab/straight_tube_narrow_dense_v1.zip>`,
-extract it and read `README_STUDY.md`. It includes both notebooks, full input,
-independent reference helpers, reviewed outputs, attribution, environment inputs
-and a SHA-256 manifest. The tested route uses Python 3.14 and the TopoMT source
-revision identified in the current download manifest. The original scientific
-observations remain bound to `b07a20ed0ee1533cc16a0b6e30ace73c2ab09ac4`.
-This is source receiving, not an
-installed-release or platform-matrix claim. Source acquisition can need network
-access; notebook Run All does not submit scientific inputs remotely.
+Open [system.ipynb](system.ipynb) or [dfnd.ipynb](dfnd.ipynb) from this case
+directory in a fresh Python 3.14 kernel in the
+[TopoMT development environment](../index.md#run-a-case).
 
 The [evidence guide](artifacts/straight_tube_narrow_dense_v1/README.md) explains the order of
-protocol commits, retained failed attempts and resource bounds. The previously
-published three-case downloads and scientific inputs remain unchanged.
+protocol commits, retained failed attempts and resource bounds.
 
 ## Input identity
 
@@ -133,5 +125,4 @@ original bytes and source identities; `identity.json` links the present name to
 the frozen model hash. The wider, sparsely sampled catalog input is
 [`straight_tube_wide_sparse`](../straight_tube_wide_sparse/index.md) (ring radius 6 Å,
 nominal spacing 3.5 Å). Its separate unit now has independent references and
-actual native/public observations under #183; the original narrow evidence
-and download remain unchanged.
+actual native/public observations under #183.

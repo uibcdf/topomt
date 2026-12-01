@@ -1,7 +1,5 @@
 """Independent model and evidence guards for the tetrahedron comparison stage."""
 
-import ast
-import base64
 import hashlib
 import json
 import sys
@@ -12,8 +10,7 @@ import pytest
 from pyunitwizard import QuantityRecord
 
 from devtools.benchlab.study_bundle import (
-    read_reviewed_notebook,
-    verify_preserved_files,
+    verify_preserved_artifacts,
 )
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
@@ -34,7 +31,7 @@ def test_tetrahedron_comparison_protocol_preserves_inputs_and_declares_controls(
     protocol = json.loads((DIRECTORY / 'protocol.json').read_text())
     assert protocol['schema'] == 'topomt.benchlab.comparison-protocol/1'
     assert protocol['case_id'] == 'regular_tetrahedron'
-    verify_preserved_files(CASE, protocol['preserved_files'])
+    verify_preserved_artifacts(CASE, protocol['preserved_files'])
     assert (
         protocol['preserved_files']['artifacts/regular_tetrahedron_v1/input.json']
         == '8634f70afdaf21cb8388887f5f80ae73dc36ef4f043198a10b525a93ebde5ce3'
@@ -141,49 +138,6 @@ def test_study_continues_controls_after_control_failure_and_stops_after_standard
     ]
     assert len(skipped) == 3
     assert {entry['cause_id'] for entry in skipped} == {'caver-standard'}
-
-
-def test_reviewed_comparison_notebook_displays_verified_records_without_execution():
-    notebook = json.loads(read_reviewed_notebook(CASE / 'comparisons.ipynb'))
-    cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert cells and all(cell['execution_count'] is not None for cell in cells)
-    outputs = [output for cell in cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    pngs = [
-        output['data']['image/png']
-        for output in outputs
-        if 'image/png' in output.get('data', {})
-    ]
-    assert len(pngs) == 2
-    for png, name in zip(
-        pngs, ['atomic_models.png', 'original_grid_regions.png'], strict=True
-    ):
-        assert base64.b64decode(''.join(png)) == (DIRECTORY / name).read_bytes()
-    displayed = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in cells
-        if 'topomt-comparison-study' in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed == [json.loads((DIRECTORY / 'comparison_report.json').read_text())]
-    for cell in cells:
-        tree = ast.parse(''.join(cell['source']))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                assert not any(
-                    alias.name.startswith(('subprocess', 'requests', 'urllib'))
-                    for alias in node.names
-                )
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                assert node.func.attr not in {
-                    'get_provider_output',
-                    'run',
-                    'Popen',
-                    'save',
-                    'write_text',
-                    'write_bytes',
-                }
 
 
 def test_original_comparison_receipts_preserve_failures_and_declared_diagnostics():

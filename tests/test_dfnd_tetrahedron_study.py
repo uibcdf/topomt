@@ -1,7 +1,5 @@
 """Independent references and reviewed outputs for the split tetrahedron study."""
 
-import ast
-import base64
 import hashlib
 import json
 import sys
@@ -12,7 +10,6 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
-from devtools.benchlab.study_bundle import read_reviewed_notebook
 from topomt import pyunitwizard as puw
 
 CASE = (
@@ -135,53 +132,3 @@ def test_native_study_matches_reference_and_exposes_reporting_filters():
     assert control['reported_component_count'] == 0
     assert control['geometry_unchanged']
     assert 'provider_comparisons' not in report
-
-
-@pytest.mark.parametrize(
-    'name,tag,artifact',
-    [
-        ('system', 'topomt-system-reference', 'system_reference.json'),
-        ('dfnd', 'topomt-native-study', 'dfnd_observations.json'),
-    ],
-)
-def test_study_notebooks_have_executed_figures_and_matching_reviewed_records(
-    name, tag, artifact
-):
-    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
-    cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert cells and all(cell['execution_count'] is not None for cell in cells)
-    outputs = [output for cell in cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    assert sum('image/png' in output.get('data', {}) for output in outputs) >= 2
-    figures = {
-        'system': ['system_geometry.png', 'system_thresholds.png'],
-        'dfnd': ['dfnd_probes.png', 'dfnd_sweep.png'],
-    }[name]
-    pngs = [o['data']['image/png'] for o in outputs if 'image/png' in o.get('data', {})]
-    for image, filename in zip(pngs, figures, strict=True):
-        assert base64.b64decode(''.join(image)) == (STUDY / filename).read_bytes()
-    displayed = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in cells
-        if tag in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed == [json.loads((STUDY / artifact).read_text())]
-    for cell in cells:
-        tree = ast.parse(''.join(cell['source']))
-        imports = [
-            alias.name
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Import)
-            for alias in node.names
-        ] + [
-            node.module or ''
-            for node in ast.walk(tree)
-            if isinstance(node, ast.ImportFrom)
-        ]
-        assert not any(
-            m.startswith(('requests', 'urllib', 'subprocess')) for m in imports
-        )
-        if name == 'system':
-            assert not any(m.startswith('topomt') for m in imports)

@@ -7,7 +7,7 @@ closed: 2026-11-10
 severity: medium
 verification: measured
 area: [dfnd, validation, docs]
-guard: tests/test_tube_notebook_delivery.py::test_downloaded_tube_references_replay_with_only_the_supplied_helper_tree
+guard: tests/test_tube_study.py::test_public_tube_keeps_full_precision_argon_radii_and_source_mapping
 normative:
 blocked_by: []
 supersedes: []
@@ -131,3 +131,9 @@ is `straight_tube_wide_sparse`. Earlier source/path references above retain
 their historical meaning. Use `devguide/archive/straight_tube_names.md` and the
 current case index for maintained paths and the replacement reader/download.
 This naming update preserves original bytes and does not resolve #180/#181.
+
+## Notebook download retirement — 2026-11-30
+
+The working notebooks run from the checkout. Git retains the earlier notebook
+versions and distribution ZIPs. The guard checks the full-precision public
+input model and source atom correspondence.

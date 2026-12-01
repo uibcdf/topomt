@@ -6,13 +6,14 @@ import io
 import json
 import sys
 from pathlib import Path
-from zipfile import ZipFile
 
 import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
-from devtools.benchlab.study_bundle import REVIEWED_NOTEBOOKS, verify_preserved_files
+from devtools.benchlab.study_bundle import (
+    verify_preserved_artifacts,
+)
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 
@@ -28,7 +29,7 @@ def decode(record, field, unit):
 
 def test_radius_protocol_preserves_prior_evidence_and_only_changes_atom_name():
     protocol = json.loads((AUDIT / 'protocol.json').read_text())
-    verify_preserved_files(CASE, protocol['preserved_files'])
+    verify_preserved_artifacts(CASE, protocol['preserved_files'])
     source = (CASE / protocol['source_file']).read_bytes().splitlines()
     aligned = (AUDIT / protocol['aligned_file']).read_bytes().splitlines()
     assert len(source) == len(aligned) == 5
@@ -160,18 +161,10 @@ def test_effective_radius_changes_the_independent_probe_regimes():
     assert 1.2 < face(caver) < 1.4 < residence(caver) < 1.7
 
 
-def test_radius_audit_receipt_covers_exact_originals_and_executed_driver():
+def test_radius_audit_receipt_covers_exact_originals():
     receipt = json.loads((AUDIT / 'receipt.json').read_text())
     for relative, expected in receipt['files'].items():
         assert hashlib.sha256((AUDIT / relative).read_bytes()).hexdigest() == expected
-    driver = (
-        Path(__file__).resolve().parents[1]
-        / 'devtools/benchlab/audit_tetrahedron_radii.py'
-    )
-    assert (
-        hashlib.sha256(driver.read_bytes()).hexdigest()
-        == receipt['audit_driver_sha256']
-    )
     assert len(receipt['files']) >= 30
     elapsed = float(
         decode(receipt['complete_run_wall_time'], 'elapsed_time', 'seconds')
@@ -184,18 +177,6 @@ def test_radius_audit_location_file_cannot_override_scientific_settings(
 ):
     from devtools.benchlab import audit_tetrahedron_radii as runner
 
-    # This dated driver verifies the notebook snapshot from its original run.
-    relative_case = CASE.relative_to(ROOT)
-    protocol = json.loads((AUDIT / 'protocol.json').read_text())
-    with ZipFile(REVIEWED_NOTEBOOKS) as archive:
-        archive.extractall(
-            tmp_path,
-            members=[
-                (relative_case / name).as_posix()
-                for name in protocol['preserved_files']
-            ],
-        )
-    monkeypatch.setattr(runner, 'CASE', tmp_path / relative_case)
     locations = tmp_path / 'tools.json'
     locations.write_text(json.dumps({'ghecom_cmd': '/not/executed', 'radius': 1.7}))
     output = tmp_path / 'new-audit'

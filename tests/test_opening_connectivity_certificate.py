@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from devtools.benchlab.study_bundle import verify_preserved_files
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
 from devtools.verify_closed_shell_wall_cover import verify_triangle_cover
 from devtools.verify_opening_connectivity import first_betti, verify_certificate
 from tests.test_benchlab_public_topography import public_result
@@ -246,7 +246,7 @@ def test_reference_matches_the_existing_public_mouth_on_the_declared_face():
 def test_reference_receipt_preserves_prior_evidence_and_versioned_artifacts():
     root = CASE.parents[1]
     protocol = json.loads((DATA / 'protocol.json').read_text())
-    verify_preserved_files(root, protocol['preserved_files'])
+    verify_preserved_artifacts(root, protocol['preserved_files'])
     receipt = json.loads((DATA / 'execution_receipt.json').read_text())
     for name, digest in receipt['artifact_sha256'].items():
         assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest

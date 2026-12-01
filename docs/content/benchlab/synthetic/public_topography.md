@@ -1,9 +1,9 @@
 # From DFND to the public Topography object
 
 **Current continuation:** the [support/robustness study](public_support_and_robustness.md)
-and [v2 reader notebooks](index.md#download-and-run-the-current-reader-stage)
+and [v2 reader notebooks](index.md#run-the-public-reader-notebooks)
 include later physical, numerical and support receiving. The original audit
-below and v1 notebooks retain their original source/date.
+below records its original execution scope.
 
 The first three units now have an actual public receiving check through
 `get_topography(method='dfnd')`. The native engine is not mocked. Coordinates
@@ -155,9 +155,8 @@ does not close those broader questions.
 
 ## Current executable reader stages
 
-The independently executed [tetrahedron](regular_tetrahedron/public_topography.ipynb),
-[closed shell](closed_shell/public_topography.ipynb) and
-[opened shell](shell_with_opening/public_topography.ipynb) stages replay later
+The independently executed [tetrahedron](regular_tetrahedron/public_topography_v2.ipynb),
+[closed shell](closed_shell/public_topography_v2.ipynb) and
+[opened shell](shell_with_opening/public_topography_v2.ipynb) stages replay later
 references and inspect actual public objects. Use the
-[complete download](index.md#download-and-run-the-current-reader-stage) for
-Jupyter; the retained Markdown receiving pages keep their existing addresses.
+[reader instructions](index.md#run-the-public-reader-notebooks) to run them in Jupyter.

@@ -8,8 +8,7 @@ references and adds current public/support and local-center receiving.
 
 **Start here:** [current public study v2](public_topography_v2.ipynb), then use
 [the system](system.ipynb) and [original DFND study](dfnd.ipynb) for their
-frozen predictions and dated observations. The [complete v2 download](../index.md#download-and-run-the-current-reader-stage)
-includes the parent, independent checkers and declared source environment.
+frozen predictions and dated observations.
 
 ```{figure} artifacts/native_study_v1/system_geometry.png
 :alt: Atomic-ball geometry of the unchanged closed shell input.
@@ -42,13 +41,6 @@ answer change with probe size? This unit retains the same **72 balls**, radii
 **1.7 Å**, fixed-seed coordinates near a **6 Å** sphere and no periodic boundary.
 The construction name is not an independent closure certificate.
 
-The [earlier reader v1](public_topography.ipynb) is retained with its original
-source/date. The current v2 stage independently reruns public, physical,
-support and conditional-volume receiving without overwriting original evidence.
-
-Download the complete study bundle from the [synthetic collection](../index.md#download-and-run-the-current-reader-stage),
-including inputs, the parent shell, reference helpers and environment guidance.
-
 **Volume continuation — 2026-11-10:** [matched independent and public measurements](../volume_measurements.md)
 now distinguish carrier, bare empty and probe-center volumes, with conditional
 intervals, convergence/error states and recoverable support. The #75 source
@@ -60,19 +52,16 @@ original date/source. Wider model/support qualification remains #76.
 | --- | --- | --- |
 | [System and independent references](system.ipynb) | Input geometry, an all-atom escape ray, a covered-wall certificate and a full-hull exclusion bound. | Executed in its own fresh kernel, without importing DFND. |
 | [DFND experiments](dfnd.ipynb) | Spatially selected raw supports, three justified controls, the original sweep, reporting policy and volume definitions. | Executed in another fresh kernel; declared controls pass. |
-| [Historical combined study](historical.ipynb) | Earlier reference, native and original-provider observations. | Preserved byte-for-byte, including its earlier execution code and dates. |
 
 ```{toctree}
 :maxdepth: 1
 
 Current public study v2 <public_topography_v2>
-Reader v1 (historical) <public_topography>
 system
 dfnd
 Public Topography receiving <topography>
 Stronger enclosure reference at 0.2 Å <closure_at_0p2>
 Thirteen small-probe openings <small_probe_connectivity>
-Historical combined record <historical>
 ```
 
 ## What the controls establish
@@ -133,8 +122,8 @@ hull have different volume definitions. The fast central stencil remains a provi
 integrals on frozen finite supports, rather than matching an unrelated volume
 or another detector.
 
-The historical notebook retains its original fpocket/Pocketeer/AlphaSpace2/
-pyCASTA and CASTp records. This split neither re-executes those providers nor
+The [earlier report](artifacts/closed_shell_v1/report.json) records
+fpocket, Pocketeer, AlphaSpace2, pyCASTA and CASTp observations. This split neither re-executes those providers nor
 polls/submits a server job. A new comparison stage can be prepared separately,
 with its own atomic-model audit. Earlier failure, empty and pending outcomes
 keep their original scope.

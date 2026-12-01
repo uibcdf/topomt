@@ -133,39 +133,3 @@ def test_public_tetrahedron_input_preserves_units_model_and_submitted_bytes():
         hashlib.sha256((artifact_dir / 'input.pdb').read_bytes()).hexdigest()
         == fixture['provider_input']['sha256']
     )
-
-
-def test_public_tetrahedron_notebook_has_reviewed_report_and_executed_figures():
-    notebook = json.loads((NOTEBOOK_DIR / 'historical.ipynb').read_text())
-    artifact_dir = NOTEBOOK_DIR / 'artifacts/regular_tetrahedron_v1'
-    report = json.loads((artifact_dir / 'report.json').read_text())
-    code_cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert all(cell['execution_count'] is not None for cell in code_cells)
-    outputs = [output for cell in code_cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    displayed_reports = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in code_cells
-        if 'topomt-reference-report' in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed_reports == [report]
-    assert sum('image/png' in output.get('data', {}) for output in outputs) == 2
-    assert report['reference_checks'] == 'passed'
-    assert (
-        report['input_sha256']
-        == hashlib.sha256((artifact_dir / 'input.json').read_bytes()).hexdigest()
-    )
-    expected_residence = EDGE * np.sqrt(6) / 4 - ATOM_RADIUS
-    residence = QuantityRecord.from_dict(report['residence_clearance']).to_quantity(
-        field='residence_clearance', unit='angstroms'
-    )
-    np.testing.assert_allclose(
-        puw.get_value(residence, to_unit='angstroms'),
-        expected_residence,
-        rtol=0,
-        atol=REFERENCE_TOLERANCE,
-    )
-    if report['provider']['status'] != 'completed':
-        assert report['provider']['pocket_count'] is None

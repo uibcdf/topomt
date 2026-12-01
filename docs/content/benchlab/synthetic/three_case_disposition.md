@@ -55,7 +55,5 @@ Start with each current notebook:
 
 They independently receive the public route, replay retained geometric
 certificates, inspect native/public support and recompute declared conditional
-volumes. Use the [complete source-bound v2 bundle](index.md#download-and-run-the-current-reader-stage)
-in a fresh kernel. Original system/native/comparison/v1 notebooks retain their
-bytes, paths, dates and earlier conclusions; they are linked history rather than
-a second current limitation list.
+volumes. Run the [public reader notebooks](index.md#run-the-public-reader-notebooks)
+from their case directories in fresh kernels.

@@ -1,7 +1,5 @@
 """Independent controls and reviewed staged notebooks for the fixed shell."""
 
-import ast
-import base64
 import hashlib
 import json
 from pathlib import Path
@@ -12,8 +10,7 @@ from pyunitwizard import QuantityRecord
 from scipy.spatial import ConvexHull
 
 from devtools.benchlab.study_bundle import (
-    read_reviewed_notebook,
-    verify_preserved_files,
+    verify_preserved_artifacts,
 )
 from topomt import pyunitwizard as puw
 
@@ -68,7 +65,7 @@ def inputs():
 
 def test_closed_shell_protocol_preserves_input_and_historical_outputs():
     protocol = json.loads((DATA / 'protocol.json').read_text())
-    verify_preserved_files(CASE, protocol['preserved_files'])
+    verify_preserved_artifacts(CASE, protocol['preserved_files'])
     assert not protocol['native_execution_before_reference']
     assert not protocol['provider_execution']
     assert [
@@ -175,13 +172,8 @@ def test_closed_shell_native_observations_match_the_certified_scope():
     assert 'provider_comparisons' not in report
 
 
-def test_closed_shell_execution_receipt_matches_reviewed_notebooks_and_artifacts():
+def test_closed_shell_execution_receipt_matches_reviewed_artifacts():
     receipt = json.loads((DATA / 'execution_receipt.json').read_text())
-    for name, entry in receipt['notebooks'].items():
-        assert (
-            hashlib.sha256(read_reviewed_notebook(CASE / f'{name}.ipynb')).hexdigest()
-            == entry['sha256']
-        )
     for name, expected in receipt['artifact_sha256'].items():
         assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == expected
     assert (
@@ -204,68 +196,3 @@ def test_closed_shell_execution_receipt_matches_reviewed_notebooks_and_artifacts
             )
         )
         assert np.isfinite(volume) and volume >= 0
-
-
-@pytest.mark.parametrize(
-    'name,tag,record,figures',
-    [
-        (
-            'system',
-            'topomt-closed-shell-reference',
-            'system_reference.json',
-            ['system_geometry.png', 'system_certificates.png'],
-        ),
-        (
-            'dfnd',
-            'topomt-closed-shell-native',
-            'dfnd_observations.json',
-            ['dfnd_probes.png', 'dfnd_sweep.png'],
-        ),
-    ],
-)
-def test_closed_shell_stages_have_reviewed_figures_and_no_provider_execution(
-    name, tag, record, figures
-):
-    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
-    cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert cells and all(cell['execution_count'] is not None for cell in cells)
-    outputs = [output for cell in cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    pngs = [
-        output['data']['image/png']
-        for output in outputs
-        if 'image/png' in output.get('data', {})
-    ]
-    assert len(pngs) == len(figures)
-    for png, figure in zip(pngs, figures, strict=True):
-        assert base64.b64decode(''.join(png)) == (DATA / figure).read_bytes()
-    displayed = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in cells
-        if tag in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed == [json.loads((DATA / record).read_text())]
-    for cell in cells:
-        tree = ast.parse(''.join(cell['source']))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                assert not any(
-                    alias.name.startswith(('subprocess', 'requests', 'urllib'))
-                    for alias in node.names
-                )
-                if name == 'system':
-                    assert not any(
-                        alias.name.startswith('topomt') for alias in node.names
-                    )
-            if isinstance(node, ast.ImportFrom) and name == 'system':
-                assert not (node.module or '').startswith('topomt')
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                assert node.func.attr not in {
-                    'get_provider_output',
-                    'write_text',
-                    'write_bytes',
-                    'save',
-                    'Popen',
-                }

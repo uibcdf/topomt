@@ -4,12 +4,12 @@ import importlib.util
 import zipfile
 from pathlib import Path
 
-from devtools.benchlab.study_bundle import read_reviewed_notebook, verify_manifest
+from devtools.benchlab.study_bundle import verify_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_current_bundle_retains_v1_and_supplies_current_reader_and_reference_tree(
+def test_bundle_supplies_current_reader_and_reference_tree(
     tmp_path,
 ):
     from devtools.benchlab.study_bundle_v2 import build_bundle
@@ -23,7 +23,6 @@ def test_current_bundle_retains_v1_and_supplies_current_reader_and_reference_tre
         for filename in (
             'system.ipynb',
             'dfnd.ipynb',
-            'public_topography.ipynb',
             'public_topography_v2.ipynb',
         ):
             assert f'{base}/{filename}' in manifest['files']
@@ -70,30 +69,3 @@ def test_volume_receiving_rejects_a_reference_from_another_protocol(tmp_path):
     )
     with pytest.raises(ValueError, match='protocol'):
         study.volumes(tmp_path)
-
-
-def test_archived_v2_notebooks_preserve_reviewed_sources_and_outputs():
-    import hashlib
-    import json
-
-    import nbformat
-
-    base = ROOT / 'docs/content/benchlab/synthetic'
-    for case in ('regular_tetrahedron', 'closed_shell', 'shell_with_opening'):
-        directory = base / case
-        notebook = nbformat.reads(
-            read_reviewed_notebook(directory / 'public_topography_v2.ipynb').decode(), 4
-        )
-        protocol = json.loads(
-            (directory / 'artifacts/reader_route_v2/protocol.json').read_text()
-        )
-        sources = [(cell.cell_type, cell.source) for cell in notebook.cells]
-        assert (
-            hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()
-            == protocol['code_and_markdown_sha256']
-        )
-        codes = [cell for cell in notebook.cells if cell.cell_type == 'code']
-        assert all(cell.execution_count is not None for cell in codes)
-        assert not any(
-            output.output_type == 'error' for cell in codes for output in cell.outputs
-        )

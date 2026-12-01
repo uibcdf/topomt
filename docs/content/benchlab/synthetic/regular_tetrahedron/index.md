@@ -9,8 +9,7 @@ and keeps physical patches, native links and public feature counts distinct.
 **Start here:** [current public study v2](public_topography_v2.ipynb), then use
 [the interactive system notebook](system.ipynb) for the input geometry and
 independent predictions, and the [original DFND study](dfnd.ipynb) for its dated
-observations. The [recorded v2 study download](../index.md#download-and-run-the-current-reader-stage)
-includes the parent, independent checkers and declared source environment.
+observations.
 
 ```{figure} artifacts/native_study_v1/system_geometry.png
 :alt: Atomic-ball geometry of the unchanged regular tetrahedron input.
@@ -42,13 +41,6 @@ The method section supplies a
 [complete input-to-Topography reading](../../../dfnd/worked_tetrahedron.md)
 of this same frozen system, with definitions and source-support inspection.
 
-The [earlier reader v1](public_topography.ipynb) is retained with its original
-source/date. The current v2 stage independently reruns public, physical,
-support and conditional-volume receiving without overwriting original evidence.
-
-Download the complete study bundle from the [synthetic collection](../index.md#download-and-run-the-current-reader-stage),
-including inputs, the parent shell, reference helpers and environment guidance.
-
 **Volume continuation — 2026-11-10:** [matched independent and public measurements](../volume_measurements.md)
 now distinguish carrier, bare empty and probe-center volumes, with conditional
 intervals, convergence/error states and recoverable support. The #75 source
@@ -66,7 +58,6 @@ original date/source. Wider model/support qualification remains #76.
 :maxdepth: 1
 
 Current public study v2 <public_topography_v2>
-Reader v1 (historical) <public_topography>
 System and independent expectations <system>
 dfnd
 comparisons
@@ -74,7 +65,6 @@ Public Topography receiving <topography>
 Four boundary openings <boundary_connectivity>
 Effective atomic models <atomic_models>
 Comparison evidence <artifacts/comparisons_v1/README>
-Historical combined record <historical>
 ```
 
 ## The three experiments
@@ -123,12 +113,6 @@ Standalone figures: {download}`system geometry <artifacts/native_study_v1/system
 {download}`independent regimes <artifacts/native_study_v1/system_thresholds.png>`,
 {download}`three DFND probes <artifacts/native_study_v1/dfnd_probes.png>` and
 {download}`DFND sweep <artifacts/native_study_v1/dfnd_sweep.png>`.
-
-The [historical combined notebook](historical.ipynb), its old report and original
-provider evidence retain their original bytes and dates. It includes optional
-provider execution code and is retained for reading earlier observations; it is
-not the execution route for the new system/native studies. Its comparisons have
-not been rerun or requalified by this split.
 
 The [comparison stage](comparisons.ipynb) adds a separately frozen protocol and
 new pyKVFinder/GHECOM/CAVER/MOLE observations. Atomic radii differ from the native

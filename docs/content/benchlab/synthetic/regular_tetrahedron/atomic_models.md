@@ -101,7 +101,7 @@ use the same pinned original tools. From the repository root:
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   taskset -c 0 prlimit --as=4294967296 --cpu=60 -- \
-  python devtools/benchlab/audit_tetrahedron_radii.py \
+  python -m devtools.benchlab.audit_tetrahedron_radii \
   --tools tools.json --output /tmp/tetrahedron-radius-repeat
 ```
 

@@ -18,6 +18,7 @@ import numpy as np
 from pyunitwizard import QuantityRecord
 
 import topomt as tmt
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 from topomt.third_party._execution import ProviderUnavailableError
@@ -190,9 +191,7 @@ def main() -> int:
     )
     protocol_file = CASE / 'artifacts/comparisons_v1' / filename
     protocol = json.loads(protocol_file.read_text())
-    for relative, expected in protocol['preserved_files'].items():
-        if _sha(CASE / relative) != expected:
-            raise ValueError(f'Frozen input or previous evidence changed: {relative}')
+    verify_preserved_artifacts(CASE, protocol['preserved_files'])
     if protocol['execute_services'] or protocol['workers'] != 1:
         raise ValueError('This protocol admits serial local execution only')
     locations = json.loads(args.tools.read_text())

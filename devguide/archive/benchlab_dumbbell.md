@@ -7,7 +7,7 @@ closed: 2026-11-11
 severity: medium
 verification: measured
 area: [dfnd, validation, docs]
-guard: tests/test_dumbbell_study.py::test_complete_dumbbell_download_preserves_manifest_and_executable_case
+guard: tests/test_dumbbell_study.py::test_dumbbell_hierarchy_retains_support_and_actual_public_parent
 normative:
 blocked_by: []
 supersedes: []
@@ -112,3 +112,8 @@ cards/owners and the two current scoped availability limits. No scientific
 finding was closed by this establishment task. The original monotonicity
 inference remains excluded from present-day claims while #188 diagnoses the
 five domains; original numerical observations remain preserved.
+
+## Notebook download retirement — 2026-11-30
+
+The working notebooks run from the checkout. Git retains the earlier notebook
+versions and distribution ZIPs. The guard checks the public hierarchy and recoverable support in the checkout.

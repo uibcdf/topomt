@@ -1,6 +1,5 @@
 """Independent wall coverage and central-cavity reference for a sampled shell."""
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -83,25 +82,3 @@ def test_dfnd_reports_a_sealed_component_containing_the_certified_center():
     assert len(central_components) == 1
     assert central_components[0]['family'] == 'void'
     assert central_components[0]['n_external_links'] == 0
-
-
-def test_public_closed_shell_notebook_has_executed_reference_report():
-    notebook = json.loads((NOTEBOOK_DIR / 'historical.ipynb').read_text())
-    report = json.loads((ARTIFACT_DIR / 'report.json').read_text())
-    assert report['reference_checks'] == 'passed'
-    assert (
-        report['input_sha256']
-        == hashlib.sha256((ARTIFACT_DIR / 'input.json').read_bytes()).hexdigest()
-    )
-    code_cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
-    assert all(cell['execution_count'] is not None for cell in code_cells)
-    outputs = [output for cell in code_cells for output in cell['outputs']]
-    assert not any(output['output_type'] == 'error' for output in outputs)
-    displayed = [
-        json.loads(''.join(output['data']['text/plain']))
-        for cell in code_cells
-        if 'topomt-reference-report' in cell.get('metadata', {}).get('tags', [])
-        for output in cell['outputs']
-        if 'text/plain' in output.get('data', {})
-    ]
-    assert displayed == [report]
