@@ -4,6 +4,8 @@ import ast
 import base64
 import hashlib
 import json
+import sys
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +25,61 @@ INPUT = CASE / 'artifacts/regular_tetrahedron_v1/input.json'
 def _scalar(record: dict, field: str, unit: str) -> float:
     quantity = QuantityRecord.from_dict(record).to_quantity(field=field, unit=unit)
     return float(puw.get_value(quantity, to_unit=unit))
+
+
+def _execute_system_view(monkeypatch):
+    pytest.importorskip('matplotlib')
+    ipython_display = pytest.importorskip('IPython.display')
+    notebook = json.loads((CASE / 'system_v2.ipynb').read_text())
+    cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
+    displayed = []
+    monkeypatch.chdir(CASE)
+    monkeypatch.setattr(ipython_display, 'display', displayed.append)
+    namespace = {}
+    for cell in cells[:2]:
+        exec(''.join(cell['source']), namespace)
+    return namespace, displayed
+
+
+@pytest.mark.parametrize('length_unit', ['nm', 'pm'])
+def test_interactive_system_view_uses_the_frozen_geometry(monkeypatch, length_unit):
+    pytest.importorskip('molsysviewer')
+    fixture = json.loads(INPUT.read_text())
+    coordinates = fixture['coordinates']['values']
+    with puw.context(standard_units=[length_unit, 'ps', 'radians']):
+        namespace, displayed = _execute_system_view(monkeypatch)
+        view = namespace['view']
+        try:
+            assert displayed[-1] is view.widget
+            received = puw.get_value(view.get_coordinates(), to_unit='angstroms')
+            np.testing.assert_allclose(received[0], coordinates, rtol=0, atol=1e-14)
+
+            shapes = {row['options']['tag']: row for row in view.shapes.records()}
+            for name, coordinate, radius in zip(
+                'ABCD', coordinates, fixture['atom_radii']['values'], strict=True
+            ):
+                ball = shapes[f'ball-{name}']
+                assert ball['op'] == 'add_sphere'
+                assert ball['options']['radius'] == pytest.approx(radius)
+                assert ball['options']['center'] == pytest.approx(coordinate)
+
+            edges = shapes['tetrahedron-edges']['options']['atom_pairs']
+            assert {tuple(pair) for pair in edges} == set(combinations(range(4), 2))
+            assert shapes['cell-center']['options']['center'] == pytest.approx([0] * 3)
+            for face in combinations(range(4), 3):
+                name = ''.join('ABCD'[index] for index in face)
+                expected = np.asarray(coordinates)[list(face)].mean(axis=0)
+                assert shapes[f'face-center-{name}']['options']['center'] == (
+                    pytest.approx(expected)
+                )
+        finally:
+            view.close()
+
+
+def test_system_view_keeps_the_static_figure_without_molsysviewer(monkeypatch):
+    monkeypatch.setitem(sys.modules, 'molsysviewer', None)
+    _, displayed = _execute_system_view(monkeypatch)
+    assert displayed[-1].data == (STUDY / 'system_geometry.png').read_bytes()
 
 
 def test_system_study_freezes_independent_expectations_for_the_same_input():
