@@ -5,6 +5,10 @@ TopoMT package data currently contains two kinds of assets:
 - canonical molecular structure inputs used by demos and tests;
 - reference outputs produced by external tools such as fpocket or CASTp.
 
+The `systems/` directory contains the coordinates exposed by `topomt.systems`.
+Its first entry, `regular_tetrahedron`, is the original BenchLab comparison
+PDB. File-based examples and tests retrieve that input from the catalog.
+
 ## Preferred canonical format
 
 When available, canonical structure inputs should be stored as original

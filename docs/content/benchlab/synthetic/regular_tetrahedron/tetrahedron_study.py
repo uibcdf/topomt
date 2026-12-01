@@ -1,12 +1,13 @@
 """Shared input and regular-tetrahedron geometry for the BenchLab notebooks."""
 
 from itertools import combinations
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
+
+import topomt as tpm
 
 if TYPE_CHECKING:
     from molsysmt.native.molsys import MolSys
@@ -14,9 +15,7 @@ if TYPE_CHECKING:
     from topomt import Topography
 
 
-PDB_PATH = (
-    Path(__file__).resolve().parent / 'artifacts/regular_tetrahedron_v1/input_atom.pdb'
-)
+PDB_PATH = tpm.systems['regular_tetrahedron']
 PROBES = (1.2, 1.4, 1.7)
 RADIUS = 1.7
 EPSILON = 1e-6
@@ -58,9 +57,7 @@ def reference_geometry(
 
 def receive_public(system: 'MolSys', probe: float, min_size: int = 0) -> 'Topography':
     """Compute public Topography on the loaded PDB with the study query."""
-    from topomt import get_topography
-
-    return get_topography(
+    return tpm.get_topography(
         system,
         method='dfnd',
         probe_radius=puw.quantity(probe, 'angstroms'),

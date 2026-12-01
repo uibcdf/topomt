@@ -17,8 +17,11 @@ import molsysmt as msm
 import numpy as np
 from pyunitwizard import QuantityRecord
 
-import topomt as tmt
-from devtools.benchlab.study_bundle import verify_preserved_artifacts
+import topomt as tpm
+from devtools.benchlab.study_bundle import (
+    resolve_study_artifact,
+    verify_preserved_artifacts,
+)
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 from topomt.third_party._execution import ProviderUnavailableError
@@ -110,8 +113,8 @@ def _execute(row: dict, locations: dict, protocol: dict, output: Path) -> dict:
     run = None
     started = time.monotonic()
     try:
-        result = tmt.get_provider_output(
-            str(CASE / protocol['source_file']),
+        result = tpm.get_provider_output(
+            str(resolve_study_artifact(CASE / protocol['source_file'])),
             method=row['method'],
             **_options(row, locations, protocol),
         )
@@ -205,7 +208,7 @@ def main() -> int:
         'protocol_sha256': _sha(protocol_file),
         'model_audit_sha256': protocol['model_audit_sha256'],
         'created_utc': datetime.now(UTC).isoformat(),
-        'topomt_version': str(tmt.__version__),
+        'topomt_version': str(tpm.__version__),
         'source_file': protocol['source_file'],
         'source_sha256': protocol['source_sha256'],
         'entries': [],

@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+import topomt as tpm
 from topomt import pyunitwizard as puw
 
 CASE = (
@@ -18,7 +19,7 @@ CASE = (
 )
 STUDY = CASE / 'artifacts/native_study_v1'
 INPUT = CASE / 'artifacts/regular_tetrahedron_v1/input.json'
-SHARED_PDB = CASE / 'artifacts/regular_tetrahedron_v1/input_atom.pdb'
+SHARED_PDB = tpm.systems['regular_tetrahedron']
 
 
 def _pdb_coordinates():

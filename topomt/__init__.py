@@ -22,6 +22,7 @@ from ._private.smonitor import PACKAGE_ROOT
 ensure_configured(PACKAGE_ROOT)
 
 from .demo import demo
+from .systems import systems
 
 from . import features
 from .topography.Topography import Topography
@@ -45,6 +46,7 @@ __all__ = [
     'pyunitwizard',
     'config',
     'demo',
+    'systems',
     'features',
     'Topography',
     'DelaunayMesh',

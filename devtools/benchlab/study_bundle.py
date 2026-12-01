@@ -7,13 +7,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FORMER_NOTEBOOK_DOWNLOADS = ROOT / 'docs/_static/benchlab'
+_MOVED_TETRAHEDRON = Path(
+    'docs/content/benchlab/synthetic/regular_tetrahedron/'
+    'artifacts/regular_tetrahedron_v1/input_atom.pdb'
+)
+
+
+def resolve_study_artifact(path: Path) -> Path:
+    """Find the bundled replacement for a retired path in a study protocol."""
+    if (
+        path.absolute().parts[-len(_MOVED_TETRAHEDRON.parts) :]
+        == _MOVED_TETRAHEDRON.parts
+    ):
+        import topomt as tpm
+
+        return tpm.systems['regular_tetrahedron']
+    return path
 
 
 def verify_preserved_artifacts(directory: Path, checksums: dict[str, str]) -> int:
     """Verify scientific artifacts listed in a dated study inventory."""
     checked = 0
     for relative, expected in checksums.items():
-        path = directory / relative
+        path = resolve_study_artifact(directory / relative)
         if path.suffix == '.ipynb' or path.is_relative_to(FORMER_NOTEBOOK_DOWNLOADS):
             continue
         with path.open('rb') as stream:

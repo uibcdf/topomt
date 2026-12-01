@@ -19,7 +19,10 @@ import molsysmt as msm
 import numpy as np
 from pyunitwizard import QuantityRecord
 
-from devtools.benchlab.study_bundle import verify_preserved_artifacts
+from devtools.benchlab.study_bundle import (
+    resolve_study_artifact,
+    verify_preserved_artifacts,
+)
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 from topomt.third_party._protocol import pdb_points
@@ -160,7 +163,7 @@ def main() -> int:
             output = directory / 'results'
             output.mkdir()
             source = (
-                CASE / protocol['source_file']
+                resolve_study_artifact(CASE / protocol['source_file'])
                 if row['input'] == 'original'
                 else AUDIT / protocol['aligned_file']
             )

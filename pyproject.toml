@@ -103,6 +103,7 @@ topomt = [
     "py.typed"
 ]
 "topomt.data" = ["**"]
+"topomt.data.systems" = ["synthetic/*.pdb"]
 "topomt._private.citation" = ["README.md"]
 "topomt.third_party.fpocket.testdata" = ["**"]
 

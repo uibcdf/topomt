@@ -38,7 +38,9 @@ analysis and original-method comparisons as those stages are prepared. A short
 case overview provides navigation and synthesis. Input versions and variants
 retain their separate identities.
 
-Use one coordinate file per comparison. Read it in the visualization, the
+Use one coordinate file per comparison. The
+[bundled systems catalog](../user/systems.md) provides that file for the
+regular tetrahedron. Read the same file in the visualization, the
 independent reference and DFND, and give the same file to the original engines
 where their input formats permit. If an engine requires a conversion, verify
 the coordinates of the actual input after conversion. Record the atomic radii

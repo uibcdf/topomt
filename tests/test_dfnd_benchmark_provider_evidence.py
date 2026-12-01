@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import resolve_study_artifact
 from topomt.provider_output import ProviderRun
 
 SYNTHETIC_ROOT = Path(__file__).resolve().parents[1] / 'docs/content/benchlab/synthetic'
@@ -26,14 +27,14 @@ def test_provider_panel_preserves_same_input_original_runs_and_failure_meaning(c
         'castpfold',
     ]
     original_lines = (directory / 'input.pdb').read_bytes().splitlines()
-    atom_lines = (directory / 'input_atom.pdb').read_bytes().splitlines()
+    atom_input = resolve_study_artifact(directory / 'input_atom.pdb')
+    atom_lines = atom_input.read_bytes().splitlines()
     assert [line[6:] for line in atom_lines] == [line[6:] for line in original_lines]
     assert all(line.startswith(b'ATOM  ') for line in atom_lines[:-1])
-    submitted_checksum = hashlib.sha256(
-        (directory / 'input_atom.pdb').read_bytes()
-    ).hexdigest()
+    submitted_checksum = hashlib.sha256(atom_input.read_bytes()).hexdigest()
     for entry in entries:
-        submitted_file = directory / entry.get('input_file', 'input_atom.pdb')
+        submitted_name = entry.get('input_file', 'input_atom.pdb')
+        submitted_file = resolve_study_artifact(directory / submitted_name)
         entry_checksum = hashlib.sha256(submitted_file.read_bytes()).hexdigest()
         assert entry['input_sha256'] == entry_checksum
         assert entry['backend'] in {'cli', 'library', 'server'}
@@ -69,7 +70,7 @@ def test_provider_panel_preserves_same_input_original_runs_and_failure_meaning(c
             'castp' if entry['backend'] == 'server' else entry['method']
         )
         assert (
-            hashlib.sha256(run.get_artifact(f'input/{submitted_file.name}')).hexdigest()
+            hashlib.sha256(run.get_artifact(f'input/{submitted_name}')).hexdigest()
             == entry_checksum
         )
         for pocket in entry['pockets']:

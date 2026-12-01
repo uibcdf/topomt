@@ -11,7 +11,9 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+import topomt as tpm
 from devtools.benchlab.study_bundle import (
+    resolve_study_artifact,
     verify_preserved_artifacts,
 )
 from topomt import pyunitwizard as puw
@@ -30,7 +32,9 @@ def decode(record, field, unit):
 def test_radius_protocol_preserves_prior_evidence_and_only_changes_atom_name():
     protocol = json.loads((AUDIT / 'protocol.json').read_text())
     verify_preserved_artifacts(CASE, protocol['preserved_files'])
-    source = (CASE / protocol['source_file']).read_bytes().splitlines()
+    source = (
+        resolve_study_artifact(CASE / protocol['source_file']).read_bytes().splitlines()
+    )
     aligned = (AUDIT / protocol['aligned_file']).read_bytes().splitlines()
     assert len(source) == len(aligned) == 5
     for original, variant in zip(source[:4], aligned[:4], strict=True):
@@ -130,11 +134,7 @@ def test_ghecom_audit_reads_provider_points_without_general_metadata_parsing(tmp
 
     # Analytical format control only; original detector evidence stays separate.
     text = 'REMARK  COMMENT NATOM_OF_RECEPTOR:4\nREMARK    Occupancy [55-60] : Radius of the atom\n'
-    for line in (
-        (CASE / 'artifacts/regular_tetrahedron_v1/input_atom.pdb')
-        .read_text()
-        .splitlines()
-    ):
+    for line in tpm.systems['regular_tetrahedron'].read_text().splitlines():
         if line.startswith('ATOM  '):
             text += line[:54] + '  1.87' + line[60:] + '\n'
     (tmp_path / 'assigned.pdb').write_text(text + 'END\n')

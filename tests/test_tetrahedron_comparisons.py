@@ -9,7 +9,9 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+import topomt as tpm
 from devtools.benchlab.study_bundle import (
+    resolve_study_artifact,
     verify_preserved_artifacts,
 )
 from topomt import pyunitwizard as puw
@@ -39,7 +41,9 @@ def test_tetrahedron_comparison_protocol_preserves_inputs_and_declares_controls(
     canonical = (
         (CASE / 'artifacts/regular_tetrahedron_v1/input.pdb').read_bytes().splitlines()
     )
-    exported = (CASE / protocol['source_file']).read_bytes().splitlines()
+    exported = (
+        resolve_study_artifact(CASE / protocol['source_file']).read_bytes().splitlines()
+    )
     assert [line[6:] for line in canonical] == [line[6:] for line in exported]
     assert protocol['execute_services'] is False
     assert protocol['workers'] == 1
@@ -180,14 +184,12 @@ def test_original_comparison_recovery_is_engine_free_and_retains_spatial_meaning
 ):
     import subprocess
 
-    import topomt as tmt
-
     def forbidden(*args, **kwargs):
         pytest.fail('Comparison replay attempted original execution')
 
     monkeypatch.setattr(subprocess, 'run', forbidden)
     monkeypatch.setattr(subprocess, 'Popen', forbidden)
-    source = CASE / 'artifacts/regular_tetrahedron_v1/input_atom.pdb'
+    source = tpm.systems['regular_tetrahedron']
     with puw.context(standard_units=[*policy, 'radians']):
         for folder in ('original_observations', 'positive_cutoff_observations'):
             report = json.loads((DIRECTORY / folder / 'observations.json').read_text())
@@ -197,9 +199,9 @@ def test_original_comparison_recovery_is_engine_free_and_retains_spatial_meaning
                 bundle = DIRECTORY / folder / entry['original_bundle']['file']
                 if entry['status'] != 'completed':
                     with pytest.raises(ValueError, match='protocol'):
-                        tmt.load_provider_output(bundle, molecular_system=source)
+                        tpm.load_provider_output(bundle, molecular_system=source)
                     continue
-                output = tmt.load_provider_output(bundle, molecular_system=source)
+                output = tpm.load_provider_output(bundle, molecular_system=source)
                 assert len(output.records) == entry['record_count']
                 if entry['id'] == 'ghecom-probe-1p2':
                     xyz = puw.get_value(

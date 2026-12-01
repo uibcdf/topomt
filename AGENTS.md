@@ -275,6 +275,7 @@ uses Python 3.14. Qualification remains tracked before an unqualified support cl
 
 - Keep PRs small and focused.  
 - Use English for all code, comments, PRs, issues, and docs.  
+- Use `import topomt as tpm` when aliasing TopoMT in new or revised code and examples.
 - Always include or update tests and documentation for user-visible changes.  
 - Follow existing patterns and maintain readability.  
 - Avoid unnecessary cleverness — clarity first.
