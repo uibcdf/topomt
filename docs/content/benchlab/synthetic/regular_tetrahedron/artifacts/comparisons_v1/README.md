@@ -2,13 +2,15 @@
 
 This is the evidence for the [comparison notebook](../../comparisons.ipynb),
 owned by [TopoMT #141](https://github.com/uibcdf/topomt/issues/141).
+The current notebook uses the original comparison PDB as the shared study input.
 
 - `protocol.json`: fourteen rows committed at `59bc96c` before new original
   topography execution. Frozen coordinates/radii and all previous case artifacts
   retain their hashes. This PDB export does not encode the native atomic radii.
 - `model_audit.json`: original pyKVFinder read_pdb radius 1.66 Å and maintained
   MOLE source default 1.61 Å versus native 1.7 Å; GHECOM/CAVER effective DUM
-  assignments remain unverified. Exact revisions and source links are included.
+  assignments were pending at this checkpoint. The
+  [original-reader follow-up](../../atomic_models.md) supplies those values.
 - `initial_attempt/`: unchanged first attempt. The study driver incorrectly
   stopped remaining pyKVFinder controls after one control failed. Its rejected
   files also exposed TopoMT #142's completed-metadata receipt defect. Retain this
@@ -27,8 +29,8 @@ owned by [TopoMT #141](https://github.com/uibcdf/topomt/issues/141).
   producer, resource limits and measurements. Drivers briefly overlapped on the
   same single CPU. These wall times are receipts, not a performance benchmark.
 - `comparison_report.json`, `atomic_models.png`, `original_grid_regions.png`:
-  executed notebook report and exact displayed figures. Rerunning the notebook
-  displays fresh verified observations without replacing any artifact.
+  report and figures from the original comparison checkpoint. The current
+  notebook derives the reference geometry from the shared PDB.
 
 ## Download the original files
 

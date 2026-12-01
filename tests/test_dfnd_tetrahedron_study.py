@@ -18,6 +18,17 @@ CASE = (
 )
 STUDY = CASE / 'artifacts/native_study_v1'
 INPUT = CASE / 'artifacts/regular_tetrahedron_v1/input.json'
+SHARED_PDB = CASE / 'artifacts/regular_tetrahedron_v1/input_atom.pdb'
+
+
+def _pdb_coordinates():
+    return np.array(
+        [
+            [float(line[start : start + 8]) for start in (30, 38, 46)]
+            for line in SHARED_PDB.read_text().splitlines()
+            if line.startswith('ATOM  ')
+        ]
+    )
 
 
 def _scalar(record: dict, field: str, unit: str) -> float:
@@ -32,6 +43,7 @@ def _execute_system_view(monkeypatch):
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     displayed = []
     monkeypatch.chdir(CASE)
+    monkeypatch.syspath_prepend(str(CASE))
     monkeypatch.setattr(ipython_display, 'display', displayed.append)
     namespace = {}
     for cell in cells[:2]:
@@ -40,10 +52,11 @@ def _execute_system_view(monkeypatch):
 
 
 @pytest.mark.parametrize('length_unit', ['nm', 'pm'])
-def test_interactive_system_view_uses_the_frozen_geometry(monkeypatch, length_unit):
+def test_interactive_system_view_uses_the_original_provider_pdb(
+    monkeypatch, length_unit
+):
     pytest.importorskip('molsysviewer')
-    fixture = json.loads(INPUT.read_text())
-    coordinates = fixture['coordinates']['values']
+    coordinates = _pdb_coordinates()
     with puw.context(standard_units=[length_unit, 'ps', 'radians']):
         namespace, displayed = _execute_system_view(monkeypatch)
         view = namespace['view']
@@ -53,12 +66,10 @@ def test_interactive_system_view_uses_the_frozen_geometry(monkeypatch, length_un
             np.testing.assert_allclose(received[0], coordinates, rtol=0, atol=1e-14)
 
             shapes = {row['options']['tag']: row for row in view.shapes.records()}
-            for name, coordinate, radius in zip(
-                'ABCD', coordinates, fixture['atom_radii']['values'], strict=True
-            ):
+            for name, coordinate in zip('ABCD', coordinates, strict=True):
                 ball = shapes[f'ball-{name}']
                 assert ball['op'] == 'add_sphere'
-                assert ball['options']['radius'] == pytest.approx(radius)
+                assert ball['options']['radius'] == pytest.approx(1.7)
                 assert ball['options']['center'] == pytest.approx(coordinate)
 
             edges = shapes['tetrahedron-edges']['options']['atom_pairs']
@@ -74,10 +85,32 @@ def test_interactive_system_view_uses_the_frozen_geometry(monkeypatch, length_un
             view.close()
 
 
-def test_system_view_keeps_the_static_figure_without_molsysviewer(monkeypatch):
+def test_system_view_draws_the_same_pdb_without_molsysviewer(monkeypatch):
     monkeypatch.setitem(sys.modules, 'molsysviewer', None)
-    _, displayed = _execute_system_view(monkeypatch)
-    assert displayed[-1].data == (STUDY / 'system_geometry.png').read_bytes()
+    namespace, displayed = _execute_system_view(monkeypatch)
+    np.testing.assert_allclose(
+        namespace['coords'], _pdb_coordinates(), rtol=0, atol=1e-14
+    )
+    assert displayed[-1].data.startswith(b'\x89PNG\r\n\x1a\n')
+
+
+def test_public_topography_receives_the_original_provider_pdb(monkeypatch):
+    monkeypatch.syspath_prepend(str(CASE))
+    from tetrahedron_study import load_input, receive_public
+
+    system, coordinates, radii = load_input()
+    np.testing.assert_allclose(coordinates, _pdb_coordinates(), rtol=0, atol=1e-14)
+    assert radii == pytest.approx([1.7] * 4)
+    for probe, feature_types, patches in [
+        (1.2, ['Percolating'], 4),
+        (1.4, ['Void'], 0),
+        (1.7, [], 0),
+    ]:
+        topo = receive_public(system, probe)
+        received = puw.get_value(topo.input_context.coordinates, to_unit='angstroms')
+        np.testing.assert_allclose(received, coordinates, rtol=0, atol=1e-14)
+        assert [type(feature).__name__ for feature in topo.values()] == feature_types
+        assert topo.dfnd.raw['boundary_connectivity']['n_patches'] == patches
 
 
 def test_system_study_freezes_independent_expectations_for_the_same_input():

@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import verify_preserved_artifacts
 from devtools.verify_tetrahedron_boundary import verify_certificate
 from tests.test_benchlab_public_topography import public_result
 from topomt import pyunitwizard as puw
@@ -132,10 +133,10 @@ def test_physical_patch_count_is_distinct_from_current_public_receiving():
 
 
 def test_prior_scientific_bytes_are_preserved():
-    for relative, digest in load('protocol.json')[
-        'preserved_scientific_sha256'
-    ].items():
-        assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == digest
+    checked = verify_preserved_artifacts(
+        ROOT, load('protocol.json')['preserved_scientific_sha256']
+    )
+    assert checked > 0
 
 
 @pytest.mark.parametrize('unit,scale', [('nm', 0.1), ('pm', 100.0)])

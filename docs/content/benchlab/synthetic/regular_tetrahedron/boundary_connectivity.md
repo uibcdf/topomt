@@ -1,5 +1,9 @@
 # Four openings on the tetrahedron boundary
 
+This page documents the idealized 5.3 Å model. The
+[current public notebook](public_topography_v2.ipynb) independently checks the
+patch count on the shared comparison PDB.
+
 **Source correction — 2026-11-10:** DFND's separate physical record now
 resolves four hull patches and four compatible component contacts for this
 frozen 1.2 Å control. Native clustering and Mouth promotion retain their

@@ -1,9 +1,10 @@
 # Regular tetrahedron: public Topography receiving
 
-This stage follows the frozen atomic model through the actual public
+This audit follows the earlier idealized 5.3 Å model through the public
 `get_topography(method='dfnd')` route. It verifies full-precision coordinates,
 received radii and source atom correspondence before inspecting the registry.
-The original system/native notebooks and scientific artifacts remain unchanged.
+The [current public notebook](public_topography_v2.ipynb) repeats the controls
+on the same PDB used by the original comparison engines.
 
 | Probe (Å) | Public objects | Native wet components | Native dry components |
 | --- | --- | --- | --- |

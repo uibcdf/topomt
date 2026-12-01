@@ -1,10 +1,9 @@
 # Effective atomic radii: original-reader follow-up
 
-The [comparison notebook](comparisons.ipynb) left two assignments explicitly
-unknown at its checkpoint. This follow-up, owned by
+The original model audit left two assignments unknown. This follow-up, owned by
 [TopoMT #143](https://github.com/uibcdf/topomt/issues/143), resolves the radii
-actually assigned by the retained GHECOM and CAVER input readers. Earlier inputs,
-notebooks, observations and figures remain byte-for-byte unchanged.
+actually assigned by the retained GHECOM and CAVER input readers. The
+[current comparison notebook](comparisons.ipynb) includes these assignments.
 
 ## What the original readers assign
 
@@ -39,7 +38,7 @@ selected for this audit. No tunnel calculation is run by that caller.
 
 ## Why this matters at our three probes
 
-For the **rounded PDB** coordinates, applying the independently justified regular
+For the **shared PDB** coordinates, applying the independently justified regular
 tetrahedron formulas to these equal-ball assignments gives:
 
 | Input ball model | Face clearance | Central residence clearance | At 1.2 Å | At 1.4 Å |
@@ -48,14 +47,14 @@ tetrahedron formulas to these equal-ball assignments gives:
 | CAVER-assigned radii, 1.70 Å | 1.360229 Å | 1.545863 Å | Room inside and through faces. | Room inside, faces sealed. |
 
 Both equal-ball models have no room in the finite cell for a 1.7 Å probe.
-The [native full-precision reference](system.ipynb) instead uses explicit 1.70 Å
-balls and edge 5.3 Å: face clearance 1.359956 Å, residence clearance 1.545574 Å.
-The small CAVER-model difference above is the disclosed PDB rounding effect.
+The [current native reference](system.ipynb) uses the same coordinates and
+the same 1.70 Å radius as the CAVER reader. The earlier idealized 5.3 Å model
+gave face clearance 1.359956 Å and residence clearance 1.545574 Å.
 
 These are **independent ball-model implications**, not new predictions or accepted
 topography outputs from either detector. They explain why GHECOM's empty 1.4 Å
 control cannot fairly be scored against DFND's sealed 1.4 Å reference as though
-the atomic geometry were identical. At 1.2 Å the implied face-transit regime also
+they had the same radii. At 1.2 Å the implied face-transit regime also
 differs before considering the methods' different geometric operators.
 
 Matching CAVER's atom radii to the reference does not remove its previously

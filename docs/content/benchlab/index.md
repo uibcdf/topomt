@@ -38,6 +38,12 @@ analysis and original-method comparisons as those stages are prepared. A short
 case overview provides navigation and synthesis. Input versions and variants
 retain their separate identities.
 
+Use one coordinate file per comparison. Read it in the visualization, the
+independent reference and DFND, and give the same file to the original engines
+where their input formats permit. If an engine requires a conversion, verify
+the coordinates of the actual input after conversion. Record the atomic radii
+and probe settings each engine applies.
+
 | Part | What the study should make clear |
 | --- | --- |
 | Question and system | What the case isolates; coordinates, radii, units, preparation and exact downloadable inputs. |
