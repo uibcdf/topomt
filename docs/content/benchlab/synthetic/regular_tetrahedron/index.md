@@ -7,9 +7,9 @@ The [joint six-case review](../six_case_review.md) adds current source receiving
 and keeps physical patches, native links and public feature counts distinct.
 
 **Start here:** [current public study v2](public_topography_v2.ipynb), then use
-[the interactive system notebook](system_v2.ipynb) for the input geometry and
+[the interactive system notebook](system.ipynb) for the input geometry and
 independent predictions, and the [original DFND study](dfnd.ipynb) for its dated
-observations. The [complete v2 download](../index.md#download-and-run-the-current-reader-stage)
+observations. The [recorded v2 study download](../index.md#download-and-run-the-current-reader-stage)
 includes the parent, independent checkers and declared source environment.
 
 ```{figure} artifacts/native_study_v1/system_geometry.png
@@ -58,7 +58,7 @@ original date/source. Wider model/support qualification remains #76.
 
 | Stage | What it explains | Current status |
 | --- | --- | --- |
-| [System and independent expectations](system_v2.ipynb) | Interactive MolSysViewer inspection of the frozen input, analytic clearance references and three predictions fixed before inspecting DFND. | Run in JupyterLab with MolSysViewer installed for interaction. The saved figure is also available. |
+| [System and independent expectations](system.ipynb) | Interactive MolSysViewer inspection of the frozen input, analytic clearance references and three predictions fixed before inspecting DFND. | Run in JupyterLab with MolSysViewer installed for interaction. The saved figure is also available. |
 | [DFND experiments and analysis](dfnd.ipynb) | Primitive errors, the three probes, raw versus reported results, exterior grouping, a probe sweep and volume limits. | Executed in another fresh kernel; declared checks pass. |
 | [Original-method comparisons](comparisons.ipynb) | Atomic-model audit, original results, diagnostics and spatial interpretation. | Executed independently from retained evidence; earlier observations remain historical. |
 
@@ -67,8 +67,7 @@ original date/source. Wider model/support qualification remains #76.
 
 Current public study v2 <public_topography_v2>
 Reader v1 (historical) <public_topography>
-System and independent expectations <system_v2>
-Original system notebook <system>
+System and independent expectations <system>
 dfnd
 comparisons
 Public Topography receiving <topography>

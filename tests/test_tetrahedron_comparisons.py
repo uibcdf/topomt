@@ -11,6 +11,10 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import (
+    read_reviewed_notebook,
+    verify_preserved_files,
+)
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 
@@ -30,8 +34,7 @@ def test_tetrahedron_comparison_protocol_preserves_inputs_and_declares_controls(
     protocol = json.loads((DIRECTORY / 'protocol.json').read_text())
     assert protocol['schema'] == 'topomt.benchlab.comparison-protocol/1'
     assert protocol['case_id'] == 'regular_tetrahedron'
-    for relative, checksum in protocol['preserved_files'].items():
-        assert hashlib.sha256((CASE / relative).read_bytes()).hexdigest() == checksum
+    verify_preserved_files(CASE, protocol['preserved_files'])
     assert (
         protocol['preserved_files']['artifacts/regular_tetrahedron_v1/input.json']
         == '8634f70afdaf21cb8388887f5f80ae73dc36ef4f043198a10b525a93ebde5ce3'
@@ -141,7 +144,7 @@ def test_study_continues_controls_after_control_failure_and_stops_after_standard
 
 
 def test_reviewed_comparison_notebook_displays_verified_records_without_execution():
-    notebook = json.loads((CASE / 'comparisons.ipynb').read_text())
+    notebook = json.loads(read_reviewed_notebook(CASE / 'comparisons.ipynb'))
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     assert cells and all(cell['execution_count'] is not None for cell in cells)
     outputs = [output for cell in cells for output in cell['outputs']]

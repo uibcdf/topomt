@@ -11,6 +11,10 @@ import pytest
 from pyunitwizard import QuantityRecord
 from scipy.spatial import ConvexHull
 
+from devtools.benchlab.study_bundle import (
+    read_reviewed_notebook,
+    verify_preserved_files,
+)
 from topomt import pyunitwizard as puw
 
 CASE = (
@@ -64,8 +68,7 @@ def inputs():
 
 def test_closed_shell_protocol_preserves_input_and_historical_outputs():
     protocol = json.loads((DATA / 'protocol.json').read_text())
-    for relative, expected in protocol['preserved_files'].items():
-        assert hashlib.sha256((CASE / relative).read_bytes()).hexdigest() == expected
+    verify_preserved_files(CASE, protocol['preserved_files'])
     assert not protocol['native_execution_before_reference']
     assert not protocol['provider_execution']
     assert [
@@ -176,7 +179,7 @@ def test_closed_shell_execution_receipt_matches_reviewed_notebooks_and_artifacts
     receipt = json.loads((DATA / 'execution_receipt.json').read_text())
     for name, entry in receipt['notebooks'].items():
         assert (
-            hashlib.sha256((CASE / f'{name}.ipynb').read_bytes()).hexdigest()
+            hashlib.sha256(read_reviewed_notebook(CASE / f'{name}.ipynb')).hexdigest()
             == entry['sha256']
         )
     for name, expected in receipt['artifact_sha256'].items():
@@ -223,7 +226,7 @@ def test_closed_shell_execution_receipt_matches_reviewed_notebooks_and_artifacts
 def test_closed_shell_stages_have_reviewed_figures_and_no_provider_execution(
     name, tag, record, figures
 ):
-    notebook = json.loads((CASE / f'{name}.ipynb').read_text())
+    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     assert cells and all(cell['execution_count'] is not None for cell in cells)
     outputs = [output for cell in cells for output in cell['outputs']]

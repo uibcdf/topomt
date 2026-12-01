@@ -6,18 +6,18 @@ import io
 import json
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import REVIEWED_NOTEBOOKS, verify_preserved_files
 from topomt import pyunitwizard as puw
 from topomt.provider_output import ProviderRun
 
-CASE = (
-    Path(__file__).resolve().parents[1]
-    / 'docs/content/benchlab/synthetic/regular_tetrahedron'
-)
+ROOT = Path(__file__).resolve().parents[1]
+CASE = ROOT / 'docs/content/benchlab/synthetic/regular_tetrahedron'
 AUDIT = CASE / 'artifacts/radius_audit_v1'
 
 
@@ -28,8 +28,7 @@ def decode(record, field, unit):
 
 def test_radius_protocol_preserves_prior_evidence_and_only_changes_atom_name():
     protocol = json.loads((AUDIT / 'protocol.json').read_text())
-    for relative, expected in protocol['preserved_files'].items():
-        assert hashlib.sha256((CASE / relative).read_bytes()).hexdigest() == expected
+    verify_preserved_files(CASE, protocol['preserved_files'])
     source = (CASE / protocol['source_file']).read_bytes().splitlines()
     aligned = (AUDIT / protocol['aligned_file']).read_bytes().splitlines()
     assert len(source) == len(aligned) == 5
@@ -185,6 +184,18 @@ def test_radius_audit_location_file_cannot_override_scientific_settings(
 ):
     from devtools.benchlab import audit_tetrahedron_radii as runner
 
+    # This dated driver verifies the notebook snapshot from its original run.
+    relative_case = CASE.relative_to(ROOT)
+    protocol = json.loads((AUDIT / 'protocol.json').read_text())
+    with ZipFile(REVIEWED_NOTEBOOKS) as archive:
+        archive.extractall(
+            tmp_path,
+            members=[
+                (relative_case / name).as_posix()
+                for name in protocol['preserved_files']
+            ],
+        )
+    monkeypatch.setattr(runner, 'CASE', tmp_path / relative_case)
     locations = tmp_path / 'tools.json'
     locations.write_text(json.dumps({'ghecom_cmd': '/not/executed', 'radius': 1.7}))
     output = tmp_path / 'new-audit'

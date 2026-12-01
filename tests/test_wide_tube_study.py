@@ -158,6 +158,8 @@ def test_wide_reviewed_readers_bind_frozen_sources_and_execute_without_errors():
 
     import nbformat
 
+    from devtools.benchlab.study_bundle import read_reviewed_notebook
+
     protocol = json.loads((ARTIFACTS / 'reader_protocol.json').read_text())
     assert (
         hashlib.sha256(
@@ -166,7 +168,9 @@ def test_wide_reviewed_readers_bind_frozen_sources_and_execute_without_errors():
         == protocol['native_observations_sha256']
     )
     for name in ('system', 'dfnd'):
-        notebook = nbformat.read(CASE / f'{name}.ipynb', 4)
+        notebook = nbformat.reads(
+            read_reviewed_notebook(CASE / f'{name}.ipynb').decode(), 4
+        )
         sources = [(cell.cell_type, cell.source) for cell in notebook.cells]
         assert (
             hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()

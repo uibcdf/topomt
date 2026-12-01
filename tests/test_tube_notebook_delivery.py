@@ -7,7 +7,7 @@ from pathlib import Path
 
 import nbformat
 
-from devtools.benchlab.study_bundle import verify_manifest
+from devtools.benchlab.study_bundle import read_reviewed_notebook, verify_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE = ROOT / 'docs/content/benchlab/synthetic/straight_tube_narrow_dense'
@@ -17,7 +17,9 @@ def test_tube_notebooks_retain_the_frozen_sources_and_successful_outputs():
     folder = CASE / 'artifacts/straight_tube_narrow_dense_v1'
     protocol = json.loads((folder / 'reader_naming_protocol.json').read_text())
     for name in ('system', 'dfnd'):
-        notebook = nbformat.read(CASE / f'{name}.ipynb', 4)
+        notebook = nbformat.reads(
+            read_reviewed_notebook(CASE / f'{name}.ipynb').decode(), 4
+        )
         sources = [(cell.cell_type, cell.source) for cell in notebook.cells]
         assert (
             hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()

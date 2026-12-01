@@ -150,6 +150,8 @@ def test_reviewed_dumbbell_readers_bind_sources_and_have_successful_outputs():
 
     import nbformat
 
+    from devtools.benchlab.study_bundle import read_reviewed_notebook
+
     protocol = study_module().read(ARTIFACTS / 'reader_protocol.json')
     assert protocol['reader_revision'] == 2
     assert (
@@ -159,7 +161,9 @@ def test_reviewed_dumbbell_readers_bind_sources_and_have_successful_outputs():
         == protocol['native_observations_sha256']
     )
     for name in ('system', 'dfnd'):
-        notebook = nbformat.read(CASE / f'{name}.ipynb', 4)
+        notebook = nbformat.reads(
+            read_reviewed_notebook(CASE / f'{name}.ipynb').decode(), 4
+        )
         source = [(cell.cell_type, cell.source) for cell in notebook.cells]
         assert (
             hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()

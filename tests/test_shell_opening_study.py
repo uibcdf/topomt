@@ -10,6 +10,10 @@ import numpy as np
 import pytest
 from scipy.spatial import ConvexHull
 
+from devtools.benchlab.study_bundle import (
+    read_reviewed_notebook,
+    verify_preserved_files,
+)
 from tests.test_closed_shell_study import decode, geometry
 from topomt import pyunitwizard as puw
 from topomt.dfnd import DelaunayFlowNetwork
@@ -31,8 +35,7 @@ def inputs():
 
 def test_opening_is_an_exact_identifiable_subset_of_the_frozen_parent():
     fixture, protocol, parent = inputs()
-    for relative, digest in protocol['parent_preserved_files'].items():
-        assert hashlib.sha256((PARENT / relative).read_bytes()).hexdigest() == digest
+    verify_preserved_files(PARENT, protocol['parent_preserved_files'])
     assert (
         hashlib.sha256((DATA / 'input.json').read_bytes()).hexdigest()
         == protocol['input_sha256']
@@ -350,7 +353,7 @@ def test_live_opening_controls_and_parent_identity_under_explicit_units(policy):
 def test_opening_notebooks_display_reviewed_records_without_writing_or_providers(
     name, tag, record, figures
 ):
-    notebook = json.loads((CASE / f'{name}.ipynb').read_text())
+    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     assert cells and all(cell['execution_count'] is not None for cell in cells)
     outputs = [output for cell in cells for output in cell['outputs']]
@@ -398,7 +401,7 @@ def test_opening_receipt_matches_reviewed_notebooks_and_artifacts():
     receipt = json.loads((DATA / 'execution_receipt.json').read_text())
     for name, entry in receipt['notebooks'].items():
         assert (
-            hashlib.sha256((CASE / f'{name}.ipynb').read_bytes()).hexdigest()
+            hashlib.sha256(read_reviewed_notebook(CASE / f'{name}.ipynb')).hexdigest()
             == entry['sha256']
         )
     for name, digest in receipt['artifact_sha256'].items():

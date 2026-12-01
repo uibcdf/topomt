@@ -5,6 +5,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from devtools.benchlab.study_bundle import verify_preserved_files
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / 'docs/content/benchlab/synthetic/artifacts/six_case_review_v1'
 
@@ -51,6 +53,4 @@ def test_review_receipt_retains_frozen_models_and_actual_public_profiles():
                 profiles += 1
         assert profiles == summary['profile_count'] == 19
         assert len(protocol['cases']) == len(summary['cases']) == 6
-    for relative, expected in protocol['frozen_files'].items():
-        with (ROOT / relative).open('rb') as stream:
-            assert hashlib.file_digest(stream, 'sha256').hexdigest() == expected
+    verify_preserved_files(ROOT, protocol['frozen_files'])

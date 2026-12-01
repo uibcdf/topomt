@@ -4,7 +4,7 @@ import importlib.util
 import zipfile
 from pathlib import Path
 
-from devtools.benchlab.study_bundle import verify_manifest
+from devtools.benchlab.study_bundle import read_reviewed_notebook, verify_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,7 +72,7 @@ def test_volume_receiving_rejects_a_reference_from_another_protocol(tmp_path):
         study.volumes(tmp_path)
 
 
-def test_current_notebooks_preserve_frozen_cell_sources_and_passed_outputs():
+def test_archived_v2_notebooks_preserve_reviewed_sources_and_outputs():
     import hashlib
     import json
 
@@ -81,7 +81,9 @@ def test_current_notebooks_preserve_frozen_cell_sources_and_passed_outputs():
     base = ROOT / 'docs/content/benchlab/synthetic'
     for case in ('regular_tetrahedron', 'closed_shell', 'shell_with_opening'):
         directory = base / case
-        notebook = nbformat.read(directory / 'public_topography_v2.ipynb', 4)
+        notebook = nbformat.reads(
+            read_reviewed_notebook(directory / 'public_topography_v2.ipynb').decode(), 4
+        )
         protocol = json.loads(
             (directory / 'artifacts/reader_route_v2/protocol.json').read_text()
         )

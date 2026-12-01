@@ -177,7 +177,7 @@ certificates and recompute the declared conditional volume measurements.
 They run in separate fresh kernels and make no original-provider/server calls.
 The exact closed-shell parent is included for the opening subset.
 
-Download the {download}`current source-bound v2 study bundle <../../../_static/benchlab/three_cases_v2.zip>`,
+Download the {download}`recorded source-bound v2 study bundle <../../../_static/benchlab/three_cases_v2.zip>`,
 extract it, read `README_STUDY.md` and open a case's `public_topography_v2.ipynb`
 from its own directory. `MANIFEST.json` identifies every included byte and the
 TopoMT source revision. The tested Python 3.14 source route and supplied
@@ -185,5 +185,6 @@ source/environment inputs are explicit; this is not installed-release or
 platform-matrix qualification. Run All does not overwrite retained evidence.
 
 The {download}`reader v1 bundle <../../../_static/benchlab/three_cases_v1.zip>`
-and original system/native/comparison/v1 notebook sources remain dated history.
-Their fixed bytes do not claim that later source capabilities were absent forever.
+and the v2 bundle retain the notebook sources and outputs for their recorded
+runs. The notebooks in each case directory are maintained in place. Use the
+source revision in the receipt when repeating a dated capture.

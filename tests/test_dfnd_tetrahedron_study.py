@@ -12,6 +12,7 @@ import numpy as np
 import pytest
 from pyunitwizard import QuantityRecord
 
+from devtools.benchlab.study_bundle import read_reviewed_notebook
 from topomt import pyunitwizard as puw
 
 CASE = (
@@ -30,7 +31,7 @@ def _scalar(record: dict, field: str, unit: str) -> float:
 def _execute_system_view(monkeypatch):
     pytest.importorskip('matplotlib')
     ipython_display = pytest.importorskip('IPython.display')
-    notebook = json.loads((CASE / 'system_v2.ipynb').read_text())
+    notebook = json.loads((CASE / 'system.ipynb').read_text())
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     displayed = []
     monkeypatch.chdir(CASE)
@@ -146,7 +147,7 @@ def test_native_study_matches_reference_and_exposes_reporting_filters():
 def test_study_notebooks_have_executed_figures_and_matching_reviewed_records(
     name, tag, artifact
 ):
-    notebook = json.loads((CASE / f'{name}.ipynb').read_text())
+    notebook = json.loads(read_reviewed_notebook(CASE / f'{name}.ipynb'))
     cells = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
     assert cells and all(cell['execution_count'] is not None for cell in cells)
     outputs = [output for cell in cells for output in cell['outputs']]
