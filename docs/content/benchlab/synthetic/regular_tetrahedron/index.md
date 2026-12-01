@@ -6,10 +6,10 @@ atomic balls separate residence from access as we change only the probe radius.
 The [joint six-case review](../six_case_review.md) adds current source receiving
 and keeps physical patches, native links and public feature counts distinct.
 
-**Start here:** [current public study v2](public_topography_v2.ipynb), then use
-[the interactive system notebook](system.ipynb) for the input geometry and
-independent predictions, and the [original DFND study](dfnd.ipynb) for its dated
-observations and a fresh run on the shared input.
+Start with [the system notebook](system.ipynb) for the input geometry and
+analytic predictions. The [DFND notebook](dfnd.ipynb) compares those predictions
+with a native run on the shared PDB. The [public study](public_topography_v2.ipynb)
+follows the same input through Topography.
 
 ```{figure} artifacts/native_study_v1/system_geometry.png
 :alt: Illustration of four equal balls at the vertices of a tetrahedron.
@@ -79,7 +79,6 @@ Comparison evidence <artifacts/comparisons_v1/README>
 
 The shared PDB gives native face and residence clearances of **1.360229 Å**
 and **1.545863 Å**. Their different values explain the intermediate sealed regime.
-The DFND notebook records the input checksum alongside its results.
 
 This control supports the declared symmetric clearances and nonmarginal query
 regimes. It does not certify solvent-volume precision, general continuous probe
