@@ -79,7 +79,7 @@ Comparison evidence <artifacts/comparisons_v1/README>
 
 The shared PDB gives native face and residence clearances of **1.360229 Å**
 and **1.545863 Å**. Their different values explain the intermediate sealed regime.
-The notebook reports record units, tolerances and the input checksum.
+The DFND notebook records the input checksum alongside its results.
 
 This control supports the declared symmetric clearances and nonmarginal query
 regimes. It does not certify solvent-volume precision, general continuous probe
