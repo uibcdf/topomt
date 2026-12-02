@@ -16,11 +16,18 @@ systems = _Systems(
         'regular_tetrahedron': {
             'regular_tetrahedron.pdb': _DATA / 'synthetic/regular_tetrahedron.pdb',
         },
+        'separated_gates': {
+            'separated_gates.pdb': _DATA / 'synthetic/separated_gates.pdb',
+        },
     }
 )
 systems.info = {
     'regular_tetrahedron': {
         'description': 'Four carbon atoms at the vertices of a regular tetrahedron.',
         'provenance': 'Original ATOM input of the BenchLab regular tetrahedron comparisons.',
+    },
+    'separated_gates': {
+        'description': 'Six carbon centers with two gates through a common tetrahedron.',
+        'provenance': 'Constructed for the BenchLab test of continuous probe passage.',
     },
 }

@@ -18,7 +18,7 @@ The collection has two sections:
 
 | Collection | What it investigates | Current scope |
 | --- | --- | --- |
-| [Synthetic systems](synthetic/index.md) | Controlled geometries that isolate residence, access, openings, constrictions, boundaries, surface relief and interfaces. | Regular tetrahedron, sampled closed shell, its exact opening variant, narrow/dense and wide/sparse straight tubes, and a two-chamber dumbbell. Scientific qualification remains profile-specific. |
+| [Synthetic systems](synthetic/index.md) | Controlled geometries that isolate residence, access, openings, constrictions, boundaries, surface relief and interfaces. | Regular tetrahedron, six-carbon separated gates, sampled closed shell, its opening variant, two straight tubes and a two-chamber dumbbell. |
 | [Molecular systems](molecular/index.md) | Real molecular structures and, later, ensembles or trajectories, with explicit preparation and biological context. | Planned. New molecular characterization follows the synthetic phase. |
 
 ```{toctree}
@@ -40,7 +40,7 @@ retain their separate identities.
 
 Use one coordinate file per comparison. The
 [bundled systems catalog](../user/systems.md) provides that file for the
-regular tetrahedron. Read the same file in the visualization, the
+regular tetrahedron and the six-carbon separated gates. Read the same file in the visualization, the
 independent reference and DFND, and give the same file to the original engines
 where their input formats permit. If an engine requires a conversion, verify
 the coordinates of the actual input after conversion. Record the atomic radii

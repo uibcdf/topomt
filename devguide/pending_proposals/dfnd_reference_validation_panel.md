@@ -15,6 +15,16 @@ supersedes: []
 
 # Independent DFND reference panel
 
+## Six-carbon gate-to-gate control — 2026-12-02
+
+The [separated gates unit](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+checks two named face points in the common tetrahedron and the entire center hull.
+All six obstacles enter every exact power-cell query. The 1.0 Å probe connects
+the gates and the 1.4 Å probe occupies two separate regions. DFND resolves the
+one/two physical hull patches at those probes and reports one graph component
+at each. The [case regression](../../tests/test_benchlab_separated_gates.py)
+guards this specific distinction under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
 ## Forgejo continuation — 2026-11-23
 
 The [receiving checkpoint](../forgejo_receiving_2026_11_20.md) records integration

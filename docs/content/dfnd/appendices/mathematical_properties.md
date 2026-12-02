@@ -55,6 +55,11 @@ does not count free connected subsets or establish which admitted ports belong
 to the same subset. Even all-atom maxima on a cell and its faces do not supply
 a path joining arbitrary face witnesses.
 
+The [six-carbon separated gates](../../benchlab/synthetic/separated_gates/index.md)
+give a constructive example. Both gates admit a 1.4 Å probe. A covered plane
+separates them inside the central tetrahedron and throughout the center hull.
+A 1.0 Å probe can follow an explicit bent path between the same two points.
+
 For a route certificate, establish compatible paths on the relevant supports
 with every selected obstacle and the declared clearance convention. A graph
 path or a line drawn between candidate centers is a different kind of evidence.

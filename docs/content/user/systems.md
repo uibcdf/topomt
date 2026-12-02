@@ -15,3 +15,7 @@ print(tpm.systems.info['regular_tetrahedron'])
 
 The [regular tetrahedron](../benchlab/synthetic/regular_tetrahedron/index.md)
 is the original four-carbon PDB used in the BenchLab comparisons.
+For the six-carbon passage experiment, use
+`tpm.systems['separated_gates']['separated_gates.pdb']`.
+The [separated gates study](../benchlab/synthetic/separated_gates/index.md)
+uses this file for the molecular view, reference, DFND and local comparators.

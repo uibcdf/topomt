@@ -13,10 +13,11 @@ Scientific groups and reading order can evolve as new systems are added.
 The publication target is a collection that can live inside the documentation
 or become a standalone study site using the same reviewed case sources.
 
-The collection is under development. Six study units are available: a regular
-tetrahedron, a sampled shell with an independently certified wall, and an exact
-subset with a certified opening, followed by two straight atomic tubes and a
-two-chamber dumbbell. The tubes have independent passage/wall/exclusion references and actual native/public
+The collection includes seven study units. The regular tetrahedron and the
+six-carbon separated gates isolate residence, face crossing and continuous passage.
+A sampled shell and its opening variant test access through a wall. Two straight
+atomic tubes and a two-chamber dumbbell test longer paths and constrictions.
+The tubes have independent passage/wall/exclusion references and actual native/public
 observations; their open physical/all-atom receiving questions remain #180/#181/#184.
 These studies do not
 establish general biological accuracy or uniform precision for every numerical
@@ -29,6 +30,7 @@ necessary variants. Protein studies follow completion of that synthetic phase.
 :maxdepth: 1
 
 regular_tetrahedron/index
+separated_gates/index
 closed_shell/index
 shell_with_opening/index
 straight_tube_narrow_dense/index
@@ -50,6 +52,7 @@ Volume definitions and precision <volume_measurements>
 | Case | Scientific question | Reference and study status |
 | --- | --- | --- |
 | [Regular tetrahedron](regular_tetrahedron/index.md) | How do residence and face transit differ as the probe grows? | Separate executed system, DFND and original-comparison notebooks; atomic-model audit and distinct failure states. |
+| [Separated gates](separated_gates/index.md) | Can a probe travel between two permeable faces of one tetrahedron? | Six carbons, an analytic passage threshold, exact gate-to-gate checks and local provider results. |
 | [Sampled closed shell](closed_shell/index.md) | How does access to the same sampled wall change with probe size? | Separate executed system/native notebooks; independent access, enclosure and finite-hull exclusion controls. Historical original-provider evidence is retained. |
 | [Shell with an opening](shell_with_opening/index.md) | Does deleting a cap change access at the same probe, and where are the exterior contacts? | Separate executed system/native notebooks; exact parent subset, independent ray/enclosure/exclusion controls and mapped contacts. Original comparisons remain planned. |
 | [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |

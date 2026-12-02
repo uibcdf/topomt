@@ -1,0 +1,441 @@
+{
+  "case": "separated_gates",
+  "case_version": 1,
+  "date": "2026-12-02",
+  "source": "tpm.systems['separated_gates']['separated_gates.pdb']",
+  "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+  "observations": {
+    "OpenCASTp": {
+      "status": "completed",
+      "versions": {
+        "opencastp": "0.1.0+339.gdcf3228.dirty",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pyunitwizard": "0.29.5+5.g4b68ca4"
+      },
+      "checkout_revision": "ced98cb0e6fba4835dad626eacc13d8ea3334d77",
+      "source_note": "Editable checkout with local changes. The execution reports its own package version.",
+      "backend": "python",
+      "workers": 1,
+      "carbon_A": 1.7000000000000002,
+      "length_unit": "angstrom",
+      "profiles": [
+        {
+          "probe_A": 1.0,
+          "pocket_definition": "literature",
+          "features": [
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:1",
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            },
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:2",
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            }
+          ]
+        },
+        {
+          "probe_A": 1.0,
+          "pocket_definition": "castp3",
+          "features": [
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:1",
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            },
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:2",
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            }
+          ]
+        },
+        {
+          "probe_A": 1.4,
+          "pocket_definition": "literature",
+          "features": [
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:1",
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            },
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:2",
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            }
+          ]
+        },
+        {
+          "probe_A": 1.4,
+          "pocket_definition": "castp3",
+          "features": [
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:1",
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            },
+            {
+              "type": "pocket",
+              "source_id": "opencastp:pocket:2",
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "mouths": 1,
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "polyhedral_volume_A3": 21.33333333333333
+            }
+          ]
+        }
+      ]
+    },
+    "fpocket": {
+      "version": "4.0",
+      "revision": "4bb0d8447f62fee77e2c3c29f54b5fcaf5e2c066",
+      "binary_sha256": "b45771a7e8545458df3667ab6398371a986e6dfa45fc3b4192277954cd62beef",
+      "command": "fpocket -f separated_gates.pdb",
+      "status": "clustering_diagnostic",
+      "exit_code": 0,
+      "stdout": "***** POCKET HUNTING BEGINS ***** \nno pockets found\n***** POCKET HUNTING ENDS *****",
+      "stderr": "Error in creating clustering tree, return NULL pointer...breaking up",
+      "result_directory_present": false,
+      "validated_pocket_count": null
+    },
+    "Pocketeer": {
+      "version": "0.4.0",
+      "revision": "d5fc4665923fc4c09c47ac3eb7a6a79ec2fe6bcb",
+      "status": "completed",
+      "settings": "find_pockets defaults",
+      "output": {
+        "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+        "atoms_read": 6,
+        "pockets": 0,
+        "numpy": "1.26.4",
+        "biotite": "1.0.1"
+      },
+      "original_message": "No buried spheres found. Returning empty pocket list.",
+      "other_environment": {
+        "numpy": "2.1.3",
+        "biotite": "2.0.0",
+        "status": "failed",
+        "stage": "compute_alpha_spheres / numpy.linalg.solve",
+        "pockets": null
+      }
+    },
+    "pyKVFinder": {
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "version": "0.9.7",
+      "profiles": [
+        {
+          "radii": "default",
+          "carbon_A": 1.66,
+          "probe_in_A": 1.0,
+          "cavities": 0,
+          "returned_none": true
+        },
+        {
+          "radii": "default",
+          "carbon_A": 1.66,
+          "probe_in_A": 1.4,
+          "cavities": 0,
+          "returned_none": true
+        },
+        {
+          "radii": "explicit DUM carbon",
+          "carbon_A": 1.7,
+          "probe_in_A": 1.0,
+          "cavities": 0,
+          "returned_none": true
+        },
+        {
+          "radii": "explicit DUM carbon",
+          "carbon_A": 1.7,
+          "probe_in_A": 1.4,
+          "cavities": 0,
+          "returned_none": true
+        }
+      ],
+      "status": "completed",
+      "probe_out_A": 4.0,
+      "step_A": 0.6,
+      "removal_distance_A": 2.4,
+      "volume_cutoff_A3": 5.0,
+      "surface": "SES",
+      "nthreads": 1
+    },
+    "pyCASTA": {
+      "status": "failed",
+      "exception": "AttributeError",
+      "message": "'tuple' object has no attribute 'get'",
+      "pockets": null,
+      "version": "1.0.8",
+      "manual_alpha": 2.0,
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "package": "PyPI wheel",
+      "original_warning": "Alpha shape filtered out all tetrahedra. No pockets detected."
+    },
+    "AlphaSpace2": {
+      "version": "0.1.2",
+      "revision": "1283f73db75743a0fe856d9e45707d5079b55503",
+      "status": "completed",
+      "route": "Original Snapshot.run and Snapshot.save through TopoMT library adapter, receptor only.",
+      "original_pockets": [
+        {
+          "index": 0,
+          "pdb_serials": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alpha_indices": [
+            0
+          ],
+          "beta_indices": [
+            0
+          ],
+          "alpha_space_A3": 21.33333396911621
+        },
+        {
+          "index": 1,
+          "pdb_serials": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "alpha_indices": [
+            1
+          ],
+          "beta_indices": [
+            1
+          ],
+          "alpha_space_A3": 21.33333396911621
+        }
+      ],
+      "topomt_visible_by_min_vertices": {
+        "20": 0,
+        "1": 2
+      }
+    },
+    "CAVER": {
+      "version": "3.02",
+      "status": "failed",
+      "jar_sha256": "6ed4d88fa1a364cc77934534a2917c6ec0089e5b413e235f4bad1a0b30c3609a",
+      "origin_A": [
+        -4,
+        0,
+        1
+      ],
+      "carbon_A": 1.7,
+      "radius_source": "Original PdbFileFactory and Atom.getRadius, verified for six serials with CaverRadiusAudit.java.",
+      "profiles": [
+        {
+          "probe_A": 1.0,
+          "config": [
+            "starting_point_coordinates -4.0 0.0 1.0",
+            "probe_radius 1.0",
+            "shell_radius 3.0",
+            "shell_depth 4.0",
+            "seed 1",
+            "generate_tunnel_profiles yes",
+            "generate_summary yes",
+            "generate_histograms no",
+            "generate_bottleneck_heat_map no",
+            "generate_profile_heat_map no",
+            "save_dynamics_visualization no"
+          ],
+          "origin_diagnostic": "WARNING: Starting point is out. Check starting point position ([-4.000161890449767, -0.0012963192560154393, 0.0013086795606721843]). If starting point is correct, increase shell_radius or decrease shell_depth.",
+          "tunnel_profiles_csv_present": false,
+          "tunnels": null
+        },
+        {
+          "probe_A": 1.4,
+          "config": [
+            "starting_point_coordinates -4.0 0.0 1.0",
+            "probe_radius 1.4",
+            "shell_radius 3.0",
+            "shell_depth 4.0",
+            "seed 1",
+            "generate_tunnel_profiles yes",
+            "generate_summary yes",
+            "generate_histograms no",
+            "generate_bottleneck_heat_map no",
+            "generate_profile_heat_map no",
+            "save_dynamics_visualization no"
+          ],
+          "origin_diagnostic": "WARNING: Starting point is out. Check starting point position ([-4.000161890449767, -0.0012963192560154393, 0.0013086795606721843]). If starting point is correct, increase shell_radius or decrease shell_depth.",
+          "tunnel_profiles_csv_present": false,
+          "tunnels": null
+        }
+      ]
+    },
+    "MOLE": {
+      "version": "2.5.24.6.8",
+      "binary_sha256": "72675696f3eb13b5438ca990c92b5f6c0d79a01340b7003b81aa3a2eca0c9a56",
+      "status": "completed_original",
+      "runtime": ".NET 10.0.15 with System.Security.Permissions 10.0.0",
+      "origin_A": [
+        -4,
+        0,
+        1
+      ],
+      "bottleneck_radius_A": 1.25,
+      "origin_radius_A": 5.0,
+      "adapter_status": "Unsupported original version (reader expects 2.5.26.10.26).",
+      "profiles": [
+        {
+          "cavity_probe_A": 1.0,
+          "FoundOrigin": false,
+          "Channels": {
+            "Tunnels": [],
+            "MergedPores": [],
+            "Pores": [],
+            "Paths": []
+          },
+          "Cavities": [],
+          "Voids": [],
+          "messages": [
+            "=> No origins found with OriginRadius.",
+            "Computing tunnels... 0 found."
+          ]
+        },
+        {
+          "cavity_probe_A": 1.4,
+          "FoundOrigin": false,
+          "Channels": {
+            "Tunnels": [],
+            "MergedPores": [],
+            "Pores": [],
+            "Paths": []
+          },
+          "Cavities": [],
+          "Voids": [],
+          "messages": [
+            "=> No origins found with OriginRadius.",
+            "Computing tunnels... 0 found."
+          ]
+        }
+      ]
+    },
+    "HOLE": {
+      "version": "2.3.1",
+      "binary_sha256": "02ff9371536f28075f7b112a32e6447ede9554a3f97178c607c71b5e9cfe1c3e",
+      "status": "completed_original",
+      "topomt_status": "Profile rejected because the minimum over sampled points differs from the printed minimum. The minimum is on a midpoint row.",
+      "carbon_A": 1.7,
+      "control": [
+        "COORD input.pdb",
+        "RADIUS radii.rad",
+        "SPHPDB profile.sph",
+        "CPOINT -4 0 1",
+        "CVECT 1 0 0",
+        "SAMPLE 0.5",
+        "ENDRAD 7.0",
+        "RASEED 12345",
+        "SHORTO 0"
+      ],
+      "radii_cards": [
+        "VDWR ???? ??? 1.70",
+        "BOND ???? 0.85"
+      ],
+      "profile": [
+        "cenxyz.cvec      radius  cen_line_D sum{s/(area point sourc",
+        "    -5.00000     3.17332    -3.83395     0.00790   (sampled)",
+        "    -4.75000     2.45036    -2.16697     0.02116 (mid-point)",
+        "    -4.50000     3.22498    -0.50000     0.02881   (sampled)",
+        "    -4.25000     2.54890    -0.25000     0.04106 (mid-point)",
+        "    -4.00000     2.77109     0.00000     0.05142   (sampled)",
+        "    -3.75000     2.62465     2.42843     0.06297 (mid-point)",
+        "    -3.50000     3.70454     4.85686     0.06877   (sampled)",
+        "",
+        " Minimum radius found:      2.450 angstroms."
+      ],
+      "completion": "HOLE: normal completion"
+    }
+  },
+  "not_executed": {
+    "CASTp 3.0 / CASTpFold": "Hosted services. The local comparison uses OpenCASTp.",
+    "GHECOM": "Original executable unavailable in the workspace.",
+    "P2Rank": "Protein ligand-binding site prediction on a six-carbon DUM fixture is outside this study.",
+    "PISA": "Only one synthetic chain, no inter-chain interface.",
+    "POVME / MoloVol": "ROI and probe-volume comparisons are outside this gate-to-gate query."
+  }
+}

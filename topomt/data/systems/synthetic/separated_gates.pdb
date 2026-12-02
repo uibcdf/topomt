@@ -1,0 +1,11 @@
+REMARK   Six synthetic carbon centers. Coordinates in angstroms.
+REMARK   BenchLab uses carbon radius 1.70 A and probes 1.00 and 1.40 A.
+REMARK   Delaunay cells by atom serial: A=1,2,3,4; B=1,2,3,5;
+REMARK   C=1,2,5,6; D=1,2,4,6. Shared faces AB=1,2,3; BC=1,2,5.
+ATOM      1 C    DUM A   1       0.000  -2.000   0.000  1.00  0.00           C
+ATOM      2 C    DUM A   2       0.000   2.000   0.000  1.00  0.00           C
+ATOM      3 C    DUM A   3      -8.000   0.000   2.000  1.00  0.00           C
+ATOM      4 C    DUM A   4      -8.000   0.000  -2.000  1.00  0.00           C
+ATOM      5 C    DUM A   5       8.000   0.000   2.000  1.00  0.00           C
+ATOM      6 C    DUM A   6       8.000   0.000  -2.000  1.00  0.00           C
+END

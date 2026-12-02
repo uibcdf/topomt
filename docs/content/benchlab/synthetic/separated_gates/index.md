@@ -1,0 +1,56 @@
+# Separated gates
+
+A spherical probe can cross from tetrahedron A into B and from B into C.
+Can it travel all the way from A to C? Six carbon atoms make this question
+solvable by hand. At 1.0 Å the probe can take a detour inside B. At 1.4 Å
+both gates are still open, but a covered plane separates them across the
+entire convex hull of the atomic centers.
+
+```{figure} artifacts/separated_gates_v1/gate_section.png
+:alt: Section through the middle tetrahedron showing a clear upper detour at 1.0 angstrom and a covered central barrier at 1.4 angstrom.
+
+The triangle is the section of B at $y=0$. The blue points belong to
+the two different triangular faces AB and BC. The dotted line collides at
+both radii. The [system notebook](system.ipynb) proves that the barrier in
+the lower panel extends across all values of $y$ in the hull.
+```
+
+| Probe radius | DFND resident cells / wet groups | DFND physical hull patches | Reference free regions in B / in hull | AB to BC within B |
+| --- | --- | --- | --- | --- |
+| 1.0 Å | 4 / 1 | 1 | 1 / 1 | Connected via a detour |
+| 1.4 Å | 4 / 1 | 2 | 2 / 2 | Disconnected |
+
+The common model uses carbon radius 1.70 Å, all six atoms as obstacles and
+strict clearance. The gate-to-gate passage closes at
+$p_* = \sqrt{8}-1.70 \simeq 1.128427$ Å. DFND reports a public
+`Percolating` feature at both probes. Its separate physical boundary
+calculation resolves the change from one to two free patches.
+
+## Explore the case
+
+1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.
+2. [DFND](dfnd.ipynb) — inspect the four cell capacities, both face capacities, the public feature and the physical hull patches.
+3. [Original methods](comparisons.ipynb) — inspect the two lateral OpenCASTp and AlphaSpace2 pockets, the fpocket clustering diagnostic and the other cavity and channel results.
+
+```{toctree}
+:hidden:
+
+system
+dfnd
+comparisons
+```
+
+## Shared coordinates
+
+```python
+import topomt as tpm
+
+pdb = tpm.systems['separated_gates']['separated_gates.pdb']
+```
+
+All stages use this {download}`six-carbon PDB <../../../../../topomt/data/systems/synthetic/separated_gates.pdb>`.
+The centers lie at integer coordinates in Å, so PDB precision preserves the
+construction. The {download}`original observations <artifacts/separated_gates_v1/original_runs.json>`
+retain the program versions, probe settings, output fields and diagnostics.
+The [tube comparison](../tube_reference_comparison.md) examines the related
+case of a colliding centerline in a tube that still admits a continuous path.
