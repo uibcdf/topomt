@@ -22,3 +22,6 @@ uses this file for the molecular view, reference, DFND and local comparators.
 The [parallel passages study](../benchlab/synthetic/parallel_passages/index.md)
 repeats that unit three times along the 1–2 edge. Its 16-carbon coordinates are
 available as `tpm.systems['parallel_passages']['parallel_passages.pdb']`.
+The [twin hexagonal pores](../benchlab/synthetic/twin_hexagonal_pores/index.md)
+enclose those same 16 carbons in two adjacent tubes. Use
+`tpm.systems['twin_hexagonal_pores']['twin_hexagonal_pores.pdb']` for the complete assembly.

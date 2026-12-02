@@ -64,6 +64,12 @@ both longitudinal paths traverse six of the same tetrahedra. At 1.4 Å their
 waypoints belong to different free components in every one of those cells and
 in the full center hull.
 
+The [twin hexagonal pores](../../benchlab/synthetic/twin_hexagonal_pores/index.md)
+retain all 16 carbons and enclose the passages in six-sided walls. New atoms
+on the common wall fall inside the old circumspheres of B and D. DFND then
+puts A and C in separate channels. The reference finds two free regions and
+two end patches per region at 1.4 Å.
+
 For a route certificate, establish compatible paths on the relevant supports
 with every selected obstacle and the declared clearance convention. A graph
 path or a line drawn between candidate centers is a different kind of evidence.

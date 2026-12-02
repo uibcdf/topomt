@@ -22,6 +22,9 @@ systems = _Systems(
         'parallel_passages': {
             'parallel_passages.pdb': _DATA / 'synthetic/parallel_passages.pdb',
         },
+        'twin_hexagonal_pores': {
+            'twin_hexagonal_pores.pdb': _DATA / 'synthetic/twin_hexagonal_pores.pdb',
+        },
     }
 )
 systems.info = {
@@ -36,5 +39,9 @@ systems.info = {
     'parallel_passages': {
         'description': 'Two probe paths traverse the same six Delaunay tetrahedra.',
         'provenance': 'Three finite repeats of separated_gates along the 1–2 edge.',
+    },
+    'twin_hexagonal_pores': {
+        'description': 'Two open-ended hexagonal pores with a shared wall and internal carbon sites.',
+        'provenance': 'The parallel_passages array enclosed by two six-sided carbon walls.',
     },
 }
