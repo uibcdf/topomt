@@ -19,3 +19,6 @@ For the six-carbon passage experiment, use
 `tpm.systems['separated_gates']['separated_gates.pdb']`.
 The [separated gates study](../benchlab/synthetic/separated_gates/index.md)
 uses this file for the molecular view, reference, DFND and local comparators.
+The [parallel passages study](../benchlab/synthetic/parallel_passages/index.md)
+repeats that unit three times along the 1–2 edge. Its 16-carbon coordinates are
+available as `tpm.systems['parallel_passages']['parallel_passages.pdb']`.

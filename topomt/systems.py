@@ -19,6 +19,9 @@ systems = _Systems(
         'separated_gates': {
             'separated_gates.pdb': _DATA / 'synthetic/separated_gates.pdb',
         },
+        'parallel_passages': {
+            'parallel_passages.pdb': _DATA / 'synthetic/parallel_passages.pdb',
+        },
     }
 )
 systems.info = {
@@ -29,5 +32,9 @@ systems.info = {
     'separated_gates': {
         'description': 'Six carbon centers with two gates through a common tetrahedron.',
         'provenance': 'Constructed for the BenchLab test of continuous probe passage.',
+    },
+    'parallel_passages': {
+        'description': 'Two probe paths traverse the same six Delaunay tetrahedra.',
+        'provenance': 'Three finite repeats of separated_gates along the 1–2 edge.',
     },
 }

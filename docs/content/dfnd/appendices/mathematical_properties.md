@@ -59,6 +59,10 @@ The [six-carbon separated gates](../../benchlab/synthetic/separated_gates/index.
 give a constructive example. Both gates admit a 1.4 Å probe. A covered plane
 separates them inside the central tetrahedron and throughout the center hull.
 A 1.0 Å probe can follow an explicit bent path between the same two points.
+In the [three-repeat parallel passages](../../benchlab/synthetic/parallel_passages/index.md),
+both longitudinal paths traverse six of the same tetrahedra. At 1.4 Å their
+waypoints belong to different free components in every one of those cells and
+in the full center hull.
 
 For a route certificate, establish compatible paths on the relevant supports
 with every selected obstacle and the declared clearance convention. A graph
