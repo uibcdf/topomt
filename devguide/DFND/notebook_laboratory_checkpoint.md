@@ -1,5 +1,11 @@
 # DFND notebook laboratory checkpoint
 
+**2026-12-02.** Resume the local connectivity work at the
+[DFND corrections checkpoint](corrections/README.md). It records the
+six- and 16-carbon cases, the region-to-face-patch evidence and the two
+distinct failure modes of the separator pilot. The [validation plan](corrections/validation.md)
+starts with `holdout_001` and `holdout_023`.
+
 **Forgejo continuation — 2026-11-23:** the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) supersedes the
 blanket pause for internal work. The

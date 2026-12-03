@@ -24,6 +24,9 @@ the gates and the 1.4 Å probe occupies two separate regions. DFND resolves the
 one/two physical hull patches at those probes and reports one graph component
 at each. The [case regression](../../tests/test_benchlab_separated_gates.py)
 guards this specific distinction under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+The [local connectivity checkpoint](../DFND/corrections/README.md) extends
+this reference to face-patch incidence and records the separator pilot's
+five missed splits on the mixed-radius holdout.
 
 ## Forgejo continuation — 2026-11-23
 

@@ -1,7 +1,10 @@
 """Local probe connectivity with molecular radii and all supplied obstacles."""
 
+import sqlite3
+from contextlib import closing
 from fractions import Fraction
 from itertools import combinations
+from pathlib import Path
 
 import pytest
 
@@ -110,3 +113,42 @@ def test_power_center_on_face_and_exact_closure(probe, expected):
     model = model_for(vertices, [200] * 4, probe)
     assert count_regions(model) == expected
     assert verify(model, topology_certificate(model))['n_components'] == expected[0]
+
+
+def test_separator_checkpoint_preserves_missed_splits_and_face_incidence():
+    catalog = (
+        Path(__file__).resolve().parents[1]
+        / 'devguide/DFND/corrections/tetrahedra.sqlite3'
+    )
+    with closing(sqlite3.connect(f'{catalog.as_uri()}?mode=ro', uri=True)) as db:
+        assert db.execute("""
+            SELECT cohort, count(*), sum(n_regions > 1),
+                   sum(pair_lower_bound > 1), sum(separator_lower_bound > 1)
+            FROM cohorts GROUP BY cohort ORDER BY cohort
+        """).fetchall() == [('benchlab', 83, 22, 14, 22), ('holdout', 100, 10, 4, 5)]
+        assert db.execute("""
+            SELECT face, patch, region_id FROM face_to_region
+            WHERE system = 'separated_gates' AND tetrahedron = '1-2-3-5'
+              AND probe_angstrom = 1.4 ORDER BY face, patch
+        """).fetchall() == [
+            ('1-2-3', 1, 1),
+            ('1-2-5', 1, 2),
+            ('1-3-5', 1, 1),
+            ('1-3-5', 2, 2),
+            ('2-3-5', 1, 1),
+            ('2-3-5', 2, 2),
+        ]
+        # Distinct reference sign vectors expose a missed witness. An empty
+        # vector on both regions exposes a case with no candidate separator.
+        assert db.execute("""
+            SELECT c.system, count(DISTINCT r.side_vector), min(r.side_vector = '[]')
+            FROM cohorts c JOIN region r ON r.cell_id = c.id
+            WHERE c.cohort = 'holdout' AND c.n_regions > 1 AND c.separator_lower_bound < 2
+            GROUP BY c.system ORDER BY c.system
+        """).fetchall() == [
+            ('holdout_001', 2, 0),
+            ('holdout_023', 1, 1),
+            ('holdout_085', 2, 0),
+            ('holdout_096', 2, 0),
+            ('holdout_098', 2, 0),
+        ]

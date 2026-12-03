@@ -10,6 +10,9 @@ the former `repos@uibcdf/topomt` checkout and the completed continuity checks.
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.
 
+The [DFND corrections checkpoint](DFND/corrections/README.md) explains the
+split-tetrahedron problem, the separator pilot and how to verify a native fix.
+
 Continue with [the developer-guide index](index.md) and [onboarding](onboarding.md).
 The [2026-11-16 pause checkpoint](checkpoint_2026_11_16_github_pause.md) retains
 historical source/evidence and unfinished validator work. For a future transfer,
