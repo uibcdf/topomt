@@ -77,8 +77,12 @@ observes a known closure during a five-step synthetic OpenMM integration.
 The [synchronous 1CRN pilot](../archive/dfnd_openmm_protein_reporter.md)
 qualifies exact live/offline receiving for three sampled protein frames
 and records the simulation cost of blocking for DFND every eight steps.
-Production queuing, periodic imaging and sustained performance across
-larger protein ensembles still need qualification.
+The [buffered pilot](../archive/dfnd_openmm_buffered_observer.md) compares
+blocking and skipping at a queue capacity of two. It records every requested
+step and verifies each accepted result against offline reconstruction.
+Timing covers both integration and queue drain. Production integration with
+periodic imaging, application-level attribution and larger trajectories
+still needs qualification.
 
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool

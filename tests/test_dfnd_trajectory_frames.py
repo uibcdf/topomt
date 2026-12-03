@@ -65,3 +65,107 @@ def test_openmm_source_rows_follow_atom_identity_across_hydrogen_insertion():
     hydrogenated.addAtom('H', app.element.hydrogen, residue)
     hydrogenated.addAtom('C', app.element.carbon, residue)
     np.testing.assert_array_equal(_source_atom_rows(original, hydrogenated), [2, 0])
+
+
+def test_openmm_queue_records_skipped_steps_and_drains_accepted_work():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    from devtools.benchlab.openmm_frames import _AnalysisQueue
+
+    release = Event()
+
+    def analyze(step):
+        assert release.wait(5.0)
+        return step
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        queue = _AnalysisQueue(executor, capacity=2, policy='skip')
+        try:
+            queue.submit(8, analyze, 8)
+            queue.submit(16, analyze, 16)
+            queue.submit(24, analyze, 24)
+            assert queue.skipped_steps == [24]
+            assert queue.high_water == 2
+        finally:
+            release.set()
+        queue.finish()
+    assert queue.completed == {8: 8, 16: 16}
+
+
+def test_openmm_queue_blocks_at_capacity_and_propagates_worker_failure():
+    from concurrent.futures import Future
+
+    from devtools.benchlab.openmm_frames import _AnalysisQueue
+
+    calls = []
+
+    class Deferred(Future):
+        def __init__(self, function, args):
+            super().__init__()
+            self.function = function
+            self.args = args
+
+        def result(self, timeout=None):
+            if not self.done():
+                try:
+                    self.set_result(self.function(*self.args))
+                except ValueError as error:
+                    self.set_exception(error)
+            return super().result(timeout)
+
+    class ControlledExecutor:
+        def submit(self, function, *args):
+            return Deferred(function, args)
+
+    def analyze(step):
+        calls.append(step)
+        if step == 24:
+            raise ValueError('analysis failed')
+        return step
+
+    queue = _AnalysisQueue(ControlledExecutor(), capacity=1, policy='block')
+    queue.submit(8, analyze, 8)
+    queue.submit(16, analyze, 16)
+    assert calls == [8]
+    queue.submit(24, analyze, 24)
+    with pytest.raises(ValueError, match='analysis failed'):
+        queue.finish()
+    assert queue.skipped_steps == []
+    assert queue.high_water == 1
+    assert queue.completed == {8: 8, 16: 16}
+
+
+def test_openmm_replay_accepts_runtime_dependent_skips_but_compares_their_input():
+    from devtools.benchlab.openmm_frames import _check_replay, _checkpoint
+
+    requested = [
+        {'step': step, 'coordinates_nm_sha256': str(step)} for step in (8, 16, 24)
+    ]
+    reference = dict(
+        input_sha256='input',
+        mapping_sha256='mapping',
+        steps=24,
+        interval=8,
+        requested=requested,
+        frames=[dict(**row, result=str(row['step']), seconds=1.0) for row in requested],
+    )
+    frozen = {
+        'checkpoints': {
+            '24:8': {'checkpoint': _checkpoint(reference), 'requested': requested}
+        }
+    }
+    observed = {**reference, 'frames': reference['frames'][::2], 'skipped_steps': [16]}
+    _check_replay(observed, frozen)
+    changed = {
+        **observed,
+        'requested': [
+            requested[0],
+            {**requested[1], 'coordinates_nm_sha256': 'changed'},
+            requested[2],
+        ],
+    }
+    with pytest.raises(
+        ValueError, match='requested snapshots differ|changed the requested snapshots'
+    ):
+        _check_replay(changed, frozen)

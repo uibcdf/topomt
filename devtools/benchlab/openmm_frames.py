@@ -1,8 +1,10 @@
-"""Measure a synchronous strict DFND reporter on a bounded crambin run."""
+"""Measure synchronous and buffered strict DFND on bounded crambin runs."""
 
 import argparse
 import json
 import random
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from hashlib import sha256
 from pathlib import Path
@@ -68,17 +70,17 @@ def _analyze(source, selection, step, positions):
 
 
 class _Reporter:
-    """Request positions only and optionally construct Topography synchronously."""
+    """Pass a frame's independently owned coordinates to the receiver."""
 
-    def __init__(self, unit, source_rows, analyze=None):
+    def __init__(self, unit, source_rows, interval, receive):
         self.unit = unit
         self.source_rows = source_rows
-        self.analyze = analyze
-        self.snapshots = []
+        self.interval = interval
+        self.receive = receive
 
     def describeNextReport(self, simulation):
         return {
-            'steps': _INTERVAL - simulation.currentStep % _INTERVAL,
+            'steps': self.interval - simulation.currentStep % self.interval,
             'periodic': False,
             'include': ['positions'],
         }
@@ -88,19 +90,139 @@ class _Reporter:
         step = simulation.currentStep
         time_ps = state.getTime().value_in_unit(self.unit.picosecond)
         xyz = state.getPositions(asNumpy=True).value_in_unit(self.unit.nanometer)
-        positions = xyz[self.source_rows]
-        result = self.analyze(step, positions) if self.analyze else None
-        seconds = perf_counter() - start
-        self.snapshots.append((step, time_ps, positions, result, seconds))
+        self.receive(step, time_ps, xyz[self.source_rows], start)
 
 
-def run(library=None, workers=1):
-    """Check synchronous results against the same saved molecular snapshots."""
+class _AnalysisQueue:
+    """Cap the total number of accepted but unconsumed jobs, including the active job."""
+
+    def __init__(self, executor, *, capacity, policy):
+        if capacity < 1 or policy not in ('block', 'skip'):
+            raise ValueError(
+                'Choose a positive queue capacity and a block or skip policy'
+            )
+        self._executor = executor
+        self._capacity = capacity
+        self._policy = policy
+        self._pending = deque()
+        self.completed = {}
+        self.skipped_steps = []
+        self.high_water = 0
+        self.blocked_seconds = 0.0
+
+    def _collect(self):
+        step, future = self._pending.popleft()
+        self.completed[step] = future.result()
+
+    def submit(self, step, function, *args):
+        while self._pending and self._pending[0][1].done():
+            self._collect()
+        if len(self._pending) == self._capacity:
+            if self._policy == 'skip':
+                self.skipped_steps.append(step)
+                return
+            start = perf_counter()
+            self._collect()
+            self.blocked_seconds += perf_counter() - start
+        self._pending.append((step, self._executor.submit(function, *args)))
+        self.high_water = max(self.high_water, len(self._pending))
+
+    def finish(self):
+        while self._pending:
+            self._collect()
+
+
+def _snapshot_metadata(step, time_ps, positions):
+    return dict(
+        step=step,
+        time_ps=time_ps,
+        coordinates_nm_sha256=sha256(positions.tobytes()).hexdigest(),
+    )
+
+
+def _synchronous(integrate, analyze):
+    observed = []
+
+    def receive(step, time_ps, positions, captured):
+        topography = analyze(step, positions)
+        elapsed = perf_counter() - captured
+        observed.append((step, time_ps, positions, topography, elapsed))
+
+    seconds = integrate(receive)
+    frames, requested = [], []
+    for step, time_ps, xyz, topography, elapsed in observed:
+        metadata = _snapshot_metadata(step, time_ps, xyz)
+        requested.append(metadata)
+        frames.append(
+            dict(**metadata, seconds=round(elapsed, 6), **frame_record(topography))
+        )
+    return frames, requested, dict(live_seconds=seconds, drained_seconds=seconds)
+
+
+def _buffered(integrate, analyze, *, capacity, policy):
+    requested = []
+
+    def process(metadata, positions, captured):
+        start = perf_counter()
+        topography = analyze(metadata['step'], positions)
+        end = perf_counter()
+        return dict(
+            **metadata,
+            seconds=round(end - captured, 6),
+            before_analysis_seconds=round(start - captured, 6),
+            analysis_seconds=round(end - start, 6),
+            **frame_record(topography),
+        )
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        queue = _AnalysisQueue(executor, capacity=capacity, policy=policy)
+
+        def receive(step, time_ps, positions, captured):
+            metadata = _snapshot_metadata(step, time_ps, positions)
+            requested.append(metadata)
+            queue.submit(step, process, metadata, positions, captured)
+
+        live_seconds = integrate(receive)
+        start = perf_counter()
+        queue.finish()
+        drain_seconds = perf_counter() - start
+
+    return (
+        list(queue.completed.values()),
+        requested,
+        dict(
+            live_seconds=live_seconds,
+            drained_seconds=live_seconds + drain_seconds,
+            drain_seconds=round(drain_seconds, 6),
+            queue_capacity=capacity,
+            queue_high_water=queue.high_water,
+            blocked_seconds=round(queue.blocked_seconds, 6),
+            skipped_steps=queue.skipped_steps,
+        ),
+    )
+
+
+def run(
+    library=None,
+    workers=1,
+    *,
+    steps=_STEPS,
+    interval=_INTERVAL,
+    policy=None,
+    capacity=1,
+):
+    """Check live results against the same saved molecular snapshots."""
     import openmm as mm
     from openmm import app, unit
 
     if workers < 1 or (workers > 1 and library is None):
         raise ValueError('Choose a native library to run DFND with multiple workers')
+    if not 1 <= interval <= steps:
+        raise ValueError(
+            'Choose a positive interval with at least one requested snapshot'
+        )
+    if policy is not None and (policy not in ('block', 'skip') or capacity < 1):
+        raise ValueError('Choose a positive queue capacity and a block or skip policy')
     with TemporaryDirectory() as directory:
         path, pdb_digest, selection, atoms = proteins._pinned_pdb('1crn', directory)
         pdb = app.PDBFile(str(path))
@@ -133,50 +255,58 @@ def run(library=None, workers=1):
     positions = relaxation.context.getState(getPositions=True).getPositions()
     del relaxation
 
-    def integrate(reporter):
+    def integrate(receive):
         simulation = _simulation(app, mm, unit, modeller.topology, system)
         simulation.context.setPositions(positions)
         simulation.context.setVelocitiesToTemperature(300 * unit.kelvin, 8456)
-        simulation.reporters.append(reporter)
+        simulation.reporters.append(_Reporter(unit, source_rows, interval, receive))
         start = perf_counter()
-        simulation.step(_STEPS)
+        simulation.step(steps)
         return perf_counter() - start
 
-    baseline = _Reporter(unit, source_rows)
-    baseline_seconds = integrate(baseline)
-    reporter = _Reporter(
-        unit, source_rows, lambda step, xyz: _analyze(source, selection, step, xyz)
-    )
+    baseline = {}
+
+    def capture(step, time_ps, positions, _captured):
+        baseline[step] = (time_ps, positions)
+
+    baseline_seconds = integrate(capture)
+
+    def analyze(step, positions):
+        return _analyze(source, selection, step, positions)
+
     with native_clipping(library, workers=workers) if library else nullcontext():
-        live_seconds = integrate(reporter)
-        actual = []
-        for original, observed in zip(
-            baseline.snapshots, reporter.snapshots, strict=True
-        ):
-            step, time_ps, xyz, topo, seconds = observed
-            if (step, time_ps) != original[:2] or not np.array_equal(xyz, original[2]):
-                raise ValueError(
-                    f'The baseline and live runs differ at OpenMM step {step}'
-                )
-            live_record = frame_record(topo)
-            rebuilt = frame_record(_analyze(source, selection, step, xyz))
-            if live_record != rebuilt or live_record['context']['structure_ids'] != [
-                str(step)
-            ]:
+        if policy is None:
+            frames, requested, timings = _synchronous(integrate, analyze)
+        else:
+            frames, requested, timings = _buffered(
+                integrate, analyze, capacity=capacity, policy=policy
+            )
+        expected_requests = [
+            _snapshot_metadata(step, time_ps, xyz)
+            for step, (time_ps, xyz) in baseline.items()
+        ]
+        if requested != expected_requests:
+            raise ValueError('The baseline and live requested snapshots differ')
+        for frame in frames:
+            step = frame['step']
+            rebuilt = frame_record(analyze(step, baseline[step][1]))
+            if any(frame[k] != value for k, value in rebuilt.items()) or rebuilt[
+                'context'
+            ]['structure_ids'] != [str(step)]:
                 raise ValueError(
                     f'Offline replay changed the live result for step {step}'
                 )
-            actual.append(
-                dict(
-                    step=step,
-                    time_ps=time_ps,
-                    coordinates_nm_sha256=sha256(xyz.tobytes()).hexdigest(),
-                    seconds=round(seconds, 6),
-                    **live_record,
-                )
-            )
-    if [row['step'] for row in actual] != list(range(_INTERVAL, _STEPS + 1, _INTERVAL)):
-        raise ValueError('A requested OpenMM snapshot was missed')
+    analyzed_steps = [row['step'] for row in frames]
+    skipped_steps = timings.pop('skipped_steps', [])
+    expected_steps = list(range(interval, steps + 1, interval))
+    if (
+        list(baseline) != expected_steps
+        or sorted(analyzed_steps + skipped_steps) != expected_steps
+    ):
+        raise ValueError('An OpenMM snapshot was duplicated or had no disposition')
+    duration_ns = steps * 1e-6
+    live_seconds = timings.pop('live_seconds')
+    drained_seconds = timings.pop('drained_seconds')
     return dict(
         input_sha256=pdb_digest,
         source_atom_count=atoms,
@@ -186,16 +316,22 @@ def run(library=None, workers=1):
         force_fields=_FORCE_FIELDS,
         periodic=system.usesPeriodicBoundaryConditions(),
         timestep_fs=1,
-        steps=_STEPS,
-        interval=_INTERVAL,
+        steps=steps,
+        interval=interval,
         engine='rust' if library else 'python',
         workers=workers,
+        policy=policy or 'synchronous',
         baseline_seconds=round(baseline_seconds, 6),
         live_seconds=round(live_seconds, 6),
-        no_analysis_ns_per_day=round((_STEPS * 1e-6) * 86400 / baseline_seconds, 6),
-        live_ns_per_day=round((_STEPS * 1e-6) * 86400 / live_seconds, 6),
+        drained_seconds=round(drained_seconds, 6),
+        no_analysis_ns_per_day=round(duration_ns * 86400 / baseline_seconds, 6),
+        live_ns_per_day=round(duration_ns * 86400 / live_seconds, 6),
+        drained_ns_per_day=round(duration_ns * 86400 / drained_seconds, 6),
         peak_rss_kib=getrusage(RUSAGE_SELF).ru_maxrss,
-        frames=actual,
+        requested=requested,
+        skipped_steps=skipped_steps,
+        frames=frames,
+        **timings,
     )
 
 
@@ -205,23 +341,73 @@ def _checkpoint(run_record):
         'input_sha256': run_record['input_sha256'],
         'mapping_sha256': run_record['mapping_sha256'],
         'frames': [
-            {name: value for name, value in frame.items() if name != 'seconds'}
+            {
+                name: value
+                for name, value in frame.items()
+                if name
+                not in ('seconds', 'before_analysis_seconds', 'analysis_seconds')
+            }
             for frame in run_record['frames']
         ],
     }
+
+
+def _check_replay(result, reference):
+    observed = _checkpoint(result)
+    if 'checkpoints' not in reference:
+        if observed != reference['checkpoint']:
+            raise ValueError('OpenMM replay differed from the saved result')
+        return
+    scope = f'{result["steps"]}:{result["interval"]}'
+    expected = reference['checkpoints'].get(scope)
+    if expected is None:
+        raise ValueError(
+            f'No saved OpenMM replay for {result["steps"]} steps at interval {result["interval"]}'
+        )
+    if result['requested'] != expected['requested']:
+        raise ValueError('OpenMM replay changed the requested snapshots')
+    accepted = {frame['step'] for frame in observed['frames']}
+    expected_subset = {
+        **expected['checkpoint'],
+        'frames': [
+            frame
+            for frame in expected['checkpoint']['frames']
+            if frame['step'] in accepted
+        ],
+    }
+    if observed != expected_subset:
+        raise ValueError('OpenMM replay changed an analyzed snapshot')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rust-library', type=Path)
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--steps', type=int, default=_STEPS)
+    parser.add_argument('--interval', type=int, default=_INTERVAL)
+    parser.add_argument(
+        '--policy',
+        choices=('block', 'skip'),
+        help='use one background consumer and block or skip the incoming frame at capacity',
+    )
+    parser.add_argument(
+        '--capacity',
+        type=int,
+        default=1,
+        help='maximum pending analyses, including the active frame',
+    )
     parser.add_argument(
         '--check', type=Path, help='check the saved snapshot and result fingerprints'
     )
     args = parser.parse_args()
-    result = run(args.rust_library, args.workers)
+    result = run(
+        args.rust_library,
+        args.workers,
+        steps=args.steps,
+        interval=args.interval,
+        policy=args.policy,
+        capacity=args.capacity,
+    )
     if args.check:
-        reference = json.loads(args.check.read_text())
-        if _checkpoint(result) != reference['checkpoint']:
-            raise ValueError('OpenMM replay differed from the saved result')
+        _check_replay(result, json.loads(args.check.read_text()))
     print(json.dumps(result, sort_keys=True))
