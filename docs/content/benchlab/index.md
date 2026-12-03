@@ -19,7 +19,7 @@ The collection has two sections:
 | Collection | What it investigates | Current scope |
 | --- | --- | --- |
 | [Synthetic systems](synthetic/index.md) | Controlled geometries that isolate residence, access, openings, constrictions, boundaries, surface relief and interfaces. | Regular tetrahedron, six-carbon separated gates, sampled closed shell, its opening variant, two straight tubes and a two-chamber dumbbell. |
-| [Molecular systems](molecular/index.md) | Real molecular structures and, later, ensembles or trajectories, with explicit preparation and biological context. | Planned. New molecular characterization follows the synthetic phase. |
+| [Molecular systems](molecular/index.md) | Real molecular structures and, later, ensembles or trajectories, with explicit preparation and biological context. | First strict DFND and local OpenCASTp comparison on crambin and hen egg-white lysozyme. |
 
 ```{toctree}
 :maxdepth: 2

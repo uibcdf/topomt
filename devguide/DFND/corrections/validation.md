@@ -171,13 +171,14 @@ high-water marks an unsuitable measure of physical allocation. The process
 group had two distinct CPU cores, one numerical-library thread per process,
 niceness 10 and a 3 GiB address-space ceiling per process. This is one cold
 and one warm measurement. A production scheduler, scaling to other worker
-counts and latency on proteins remain unqualified.
+counts and multiworker latency on proteins remain unqualified.
 
 A separate deterministic CPython profile restricted to serial region-graph
 construction measured 31.66 s under instrumentation. The 48,057 calls that
 clip convex supports accumulated 26.45 s, including arithmetic. The 108
 full spatial constructions accumulated 24.83 s; these times overlap. Integer
 GCD alone used 7.55 s of self time. Uninstrumented wall times appear above.
+
 ### Measured Rust clipping pilot
 
 The [development crate](../../../devtools/benchlab/rust_clipping/src/lib.rs)
@@ -210,12 +211,16 @@ serial Rust pilot took 2.4612, 2.3748 and 2.3653 s. The complete graph,
 including all coplanar seam records and the two Channel identities, matched.
 This second input gives a smaller speedup.
 
+The [subsequent protein pilot](protein_pilot.md) measures additional exact
+reductions in the atom search on 1CRN and 2LYZ and replays the public
+identities and complete molecular graphs against this implementation.
+
 All 183 archived region-to-face-patch profiles also passed when the Rust
 extension supplied the clipped cells. Tests exercise a just-closed interval,
 an external fifth atom, opposite triangulations, disjoint local exits, frame
 tracking and live synthetic OpenMM receiving. The performance numbers belong
-to one fixed 81-atom input. Installed-package delivery, protein timing and
-GPU performance remain unqualified.
+to one fixed 81-atom input. The subsequent molecular pilot measures serial
+protein latency. Installed Rust delivery and GPU performance remain unqualified.
 
 Build in the selected Python environment. The following Linux example uses
 an explicit target to make the extension location predictable. Limit the

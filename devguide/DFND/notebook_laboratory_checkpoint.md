@@ -6,6 +6,9 @@ covers the complete 183-profile replay, finite networks, the 445-cell mixed
 tube and a controlled temporal split/merge. The local-capacity query remains
 the historical baseline. New frames require a fresh mesh and checked geometry.
 Use the [DFND corrections checkpoint](corrections/README.md) when resuming.
+The maintainer selected [two whole proteins for a first molecular pilot](corrections/protein_pilot.md).
+It includes matched single-core timings and local OpenCASTp results on the
+same atom inventories. Synthetic independent references keep their own scope.
 
 **Forgejo continuation — 2026-11-23:** the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) supersedes the

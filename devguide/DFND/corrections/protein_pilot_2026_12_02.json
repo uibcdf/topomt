@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-02",
+  "optimized_topomt_commit": "2e1f2727e6b0cd9ce5988dfe7976b0623363415d",
+  "baseline_topomt_commit": "950fc54c44f13f2c97383cdcb29c74494cdbd5b5",
+  "baseline_probe_regions_sha256": "5c8ed9a38c64873255655509c5e2c59d555a6550a81ec79bca3becf04b0f16de",
+  "optimized_probe_regions_sha256": "db15ab4b209c15dc12085e4ccb454423e37a35a76bb601b5e0edd404962aa3c4",
+  "opencastp_source_commit": "dcf3228c9597351420cd6a3b58b7768f267d2e44",
+  "rust_extension_sha256": "44d004662df801ab45a27780e9619505543c09ede43616528cc56b0043208af6",
+  "python": "3.14.10",
+  "cpus": 1,
+  "workers": 1,
+  "numeric_library_threads": 1,
+  "address_space_limit_bytes": 4294967296,
+  "peak_rss_unit": "Linux KiB, process lifetime through the DFND query",
+  "systems": {
+    "1crn": {
+      "pdb_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "input_arrays_sha256": "92794748423c7829efae56bf446122c81d63a66706e317f7eb75b8430a0faa44",
+      "probe_nm": 0.13999999999999999,
+      "graph_sha256": "57d1a8c9d9509f4f7cd6f13aaf73e7610e668fad0f737b11d2618e52f4d32208",
+      "public_identities_sha256": "78f54450a711c90512347d9d38cc173addeab7e2db4d678076d43e595828d53d",
+      "atoms": 327,
+      "graph_counts": {
+        "cells": 1982,
+        "components": 10,
+        "nodes": 178,
+        "openings": 9,
+        "patches": 252,
+        "seams": 0
+      },
+      "cells_by_rule": {
+        "power_bound": 1571,
+        "spatial": 48,
+        "star": 3,
+        "visible_faces": 360
+      },
+      "public_features": {
+        "Mouth": 9,
+        "Pocket": 9,
+        "Void": 1
+      },
+      "openings_by_component": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 0
+      },
+      "opencastp": {
+        "backend": "python",
+        "definition": "literature",
+        "features": [
+          {
+            "feature": "opencastp:void:1",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "10": 1
+            },
+            "tetrahedra": 9
+          },
+          {
+            "feature": "opencastp:pocket:1",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "2": 2
+            },
+            "tetrahedra": 3
+          }
+        ],
+        "seconds": 0.7178959970042342
+      },
+      "dfnd_trials": [
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 12.90371,
+          "peak_rss_kib": 375092
+        },
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 8.12843,
+          "peak_rss_kib": 375400
+        },
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 8.228668,
+          "peak_rss_kib": 375132
+        },
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 12.872168,
+          "peak_rss_kib": 374940
+        },
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 12.772182,
+          "peak_rss_kib": 375396
+        },
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 7.968384,
+          "peak_rss_kib": 375120
+        },
+        {
+          "revision": "optimized",
+          "clipping": "python",
+          "seconds": 19.944772,
+          "peak_rss_kib": 374404
+        },
+        {
+          "revision": "baseline",
+          "clipping": "python",
+          "seconds": 24.672327,
+          "peak_rss_kib": 374728
+        },
+        {
+          "revision": "baseline",
+          "clipping": "python",
+          "seconds": 24.596002,
+          "peak_rss_kib": 374504
+        },
+        {
+          "revision": "optimized",
+          "clipping": "python",
+          "seconds": 19.707263,
+          "peak_rss_kib": 374488
+        },
+        {
+          "revision": "optimized",
+          "clipping": "python",
+          "seconds": 19.835777,
+          "peak_rss_kib": 374656
+        },
+        {
+          "revision": "baseline",
+          "clipping": "python",
+          "seconds": 24.600255,
+          "peak_rss_kib": 374728
+        }
+      ],
+      "archive_sha256": "f2e368d8d7630758f8d125b235fb00ae35289f864ae96da189f15f23bfbe96ed"
+    },
+    "2lyz": {
+      "pdb_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "input_arrays_sha256": "91a512f5718814572d6ce83a66037a8d4f14df06119af6d91b2efb16c5e048d0",
+      "probe_nm": 0.13999999999999999,
+      "graph_sha256": "664f90436b305b279df54d68fedeffbce54e836970d826bd188530eee07c45de",
+      "public_identities_sha256": "38660be63f0bd56f1c055b0e2f35ceeb80fdbdc282b7dd010ff9183d568b8377",
+      "atoms": 1001,
+      "graph_counts": {
+        "cells": 6466,
+        "components": 32,
+        "nodes": 769,
+        "openings": 22,
+        "patches": 1094,
+        "seams": 0
+      },
+      "cells_by_rule": {
+        "power_bound": 5167,
+        "spatial": 203,
+        "star": 24,
+        "visible_faces": 1072
+      },
+      "public_features": {
+        "Mouth": 22,
+        "Pocket": 22,
+        "Void": 10
+      },
+      "openings_by_component": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 0,
+        "14": 1,
+        "15": 0,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 0,
+        "20": 1,
+        "21": 1,
+        "22": 0,
+        "23": 1,
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 1,
+        "30": 1,
+        "31": 1,
+        "32": 0
+      },
+      "opencastp": {
+        "backend": "python",
+        "definition": "literature",
+        "features": [
+          {
+            "feature": "opencastp:pocket:1",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "1": 5
+            },
+            "tetrahedra": 38
+          },
+          {
+            "feature": "opencastp:void:1",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "13": 10
+            },
+            "tetrahedra": 21
+          },
+          {
+            "feature": "opencastp:channel:1",
+            "mouths": 2,
+            "shared_carriers_by_dfnd_component": {
+              "8": 6
+            },
+            "tetrahedra": 14
+          },
+          {
+            "feature": "opencastp:void:2",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "15": 3
+            },
+            "tetrahedra": 14
+          },
+          {
+            "feature": "opencastp:pocket:3",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "1": 7
+            },
+            "tetrahedra": 11
+          },
+          {
+            "feature": "opencastp:pocket:2",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "7": 2
+            },
+            "tetrahedra": 13
+          },
+          {
+            "feature": "opencastp:void:3",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "19": 4
+            },
+            "tetrahedra": 13
+          },
+          {
+            "feature": "opencastp:void:4",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "22": 2
+            },
+            "tetrahedra": 9
+          },
+          {
+            "feature": "opencastp:void:5",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {},
+            "tetrahedra": 8
+          },
+          {
+            "feature": "opencastp:pocket:4",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "6": 2
+            },
+            "tetrahedra": 6
+          },
+          {
+            "feature": "opencastp:void:7",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "28": 1
+            },
+            "tetrahedra": 4
+          },
+          {
+            "feature": "opencastp:void:10",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "24": 2
+            },
+            "tetrahedra": 2
+          },
+          {
+            "feature": "opencastp:void:6",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "32": 1
+            },
+            "tetrahedra": 5
+          },
+          {
+            "feature": "opencastp:void:8",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "27": 1
+            },
+            "tetrahedra": 3
+          },
+          {
+            "feature": "opencastp:pocket:6",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {
+              "6": 2
+            },
+            "tetrahedra": 2
+          },
+          {
+            "feature": "opencastp:void:9",
+            "mouths": 0,
+            "shared_carriers_by_dfnd_component": {
+              "26": 1
+            },
+            "tetrahedra": 2
+          },
+          {
+            "feature": "opencastp:pocket:5",
+            "mouths": 1,
+            "shared_carriers_by_dfnd_component": {},
+            "tetrahedra": 2
+          }
+        ],
+        "seconds": 2.2363617939990945
+      },
+      "dfnd_trials": [
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 28.220751,
+          "peak_rss_kib": 613156
+        },
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 73.894619,
+          "peak_rss_kib": 613020
+        },
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 74.051601,
+          "peak_rss_kib": 612884
+        },
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 27.642618,
+          "peak_rss_kib": 613004
+        },
+        {
+          "revision": "optimized",
+          "clipping": "rust",
+          "seconds": 27.516141,
+          "peak_rss_kib": 612556
+        },
+        {
+          "revision": "baseline",
+          "clipping": "rust",
+          "seconds": 73.512938,
+          "peak_rss_kib": 612996
+        }
+      ],
+      "archive_sha256": "8ce53d49eb2989d0df9cc95631663803185cac05850ca8464b7312270c1a105f"
+    }
+  }
+}
