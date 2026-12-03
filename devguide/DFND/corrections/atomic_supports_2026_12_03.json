@@ -1,0 +1,1012 @@
+{
+  "date": "2026-12-03",
+  "sources": {
+    "baseline": "ba54375c92c1f4750bacb45181c3aa3666bcb57c",
+    "intrinsic_clipping": "6b2d13e4d4c1145afd7029a3cc6662fa6ff914a3",
+    "baseline_library_sha256": "8b87cd18853d8f96535359b1f1f264a433a5bdfef8992f0049033cff533f78ad",
+    "intrinsic_clipping_library_sha256": "c7d2e4b0df7c31abae4576d891ec612c5bb8afcbbcb06ca6daaf2b5845fbfe8a",
+    "final_library_sha256": "17aa76575813267142830c7091c53c50a70855a680e06b2072217ace954cb96a",
+    "indexed_search": "3bf166c5e95642d6e4e721dfc16f48e0ec8cbf8d",
+    "exploratory_library_sha256": {
+      "deferred": "2b992d754dfc6509080e8ce98495f7f56053eee617b5fd3f82650d0961666d28",
+      "chart": "9dc555df6369c33d4e1bef91d4e509cdf712b679fbb8ad3ecfad4fb2e6193ea2",
+      "instrumented": "3f1317eb3807bd51faebb9390054c23c585317ff5e167e6c329f0ba595babf15"
+    }
+  },
+  "host": {
+    "processor": "2 x Xeon E5-2630 v4, 10 physical cores per socket, SMT off",
+    "python": "3.14.10",
+    "rustc": "1.100.0",
+    "environment": "MolI_dev@3.14",
+    "numeric_library_threads": 1,
+    "nice": 10,
+    "per_process_address_space_bytes": 4294967296,
+    "memory_unit": "Linux process-lifetime peak resident memory in KiB. Both workers are threads in the same process."
+  },
+  "protocol": {
+    "cases": "One frame per protein, native exact shared_faces, 1.4 angstrom probe, 327 or 1,001 selected atoms. frame_preparation_2026_12_03.json pins all public, dry, raw and substrate digests.",
+    "support_keys": "2, 3 and 4 denote corner counts of edges, triangular faces and spatial tetrahedra. Keys were collected once in serial public request order. Direct batches exclude edges/faces certified fully covered by the established vertex-ball filters.",
+    "public_supports": "The single-core instrumented baseline times all complete ProbeAtlas._build calls by key size, including Python handoff and boundary filters. Baseline/candidate results outside the timer.",
+    "direct": "One core, fresh process per method and protein. The clock covers construction in batches of 32 actual keys, including native returns. Geometry recovery is outside the timer. All timed versions were compared against raw homogeneous vertex arrays, per-owner vertex order, canonical labels and witnesses. Direct times are in seconds.",
+    "variants": "baseline is Cartesian clipping; deferred postpones common-divisor reduction with a 1,024-bit denominator ceiling; chart clips triangles in barycentric coordinates but reconstructs line coefficients from Cartesian planes and defers reduction on edges; planar uses stored corner powers for triangle lines and clips each edge as a 1-D interval. Only the selected route was incorporated. All use exact integers.",
+    "instrumentation": "Per corner count: upper bound, bounded candidate search, dominance pruning, construction of the cut planes and corners, complete free skeleton, individual owner-cell clipping nested inside that skeleton. Times in seconds from a separately instrumented baseline build.",
+    "sites": "Recorded exact points and comparison vertex in query order. Independent oracle compares squared distances minus the exact weight after clearing denominators, for every eligible site. The two algorithms each returned every ordered list three times. The timed Python generator in baseline_consumed_sites measures just the part consumed by cell planning.",
+    "public_queries": "Each timing row gives the first and a repeated query in a fresh process, rebuilding the same frame. Timed from the PDB-to-Topography call, excludes comparisons and archive extraction. Process high-water RSS in KiB. Pair order reversed by protein and trial. Isolated clipping baseline vs planar on CPU 14 (two processes each); combined and search-only single-worker comparisons on CPU 13 (three and two processes each); two native workers share cores 14 and 15 (three processes each). Shared host, one numerical library thread. Ratios in reports compare within the same matched series.",
+    "phase_profile": "Instrumented one-worker public queries on a single pinned core. Nested intervals are not additive.",
+    "prototypes": "Experimental binary digests identify the three study builds. The pinned baseline and adopted sources are reconstructible from their commits."
+  },
+  "systems": {
+    "1crn": {
+      "reference": {
+        "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+        "supports": {
+          "2": {
+            "constructed": 169,
+            "owners": 1843,
+            "vertex_incidences": 1974,
+            "raw_sha256": "70d4872b4c09befe5daf5410292293e392917881b632098da676acc13e63f766",
+            "geometry_sha256": "4c49fb9743d0ccac4d1f3062daf9f5135e040b4874028422f8db3b9fd0293745"
+          },
+          "3": {
+            "constructed": 621,
+            "owners": 8177,
+            "vertex_incidences": 21881,
+            "raw_sha256": "8d928d539977f49c9b0e1c95f772962574af6dca2861283106140bab0d9b10bd",
+            "geometry_sha256": "735f1937b5f78b45296d7cfb0dc48eb1089e64000f0a01bcbd11b795a1deb1d2"
+          },
+          "4": {
+            "constructed": 48,
+            "owners": 633,
+            "vertex_incidences": 3600,
+            "raw_sha256": "3d2b6c803eb85c102ade20066d0f107af7221e46725c455a8efe854ddf5226b2",
+            "geometry_sha256": "ca4b0818b1c411a03113e5b63fcba4e4963f92fef64047c63659e01e0e81d1e2"
+          }
+        },
+        "lower_power": {
+          "requests": 411,
+          "lower_sites": 67,
+          "request_sha256": "079b96c588280371668606fcb0316a5e11d3fca901f4ae0997358969f06392c8",
+          "ordered_lists_sha256": "54e59ed44317f7ebe4887ecd37c8842a222f5a5954e2cb43e3cc25212a5b6082"
+        }
+      },
+      "baseline_public_support_profile": {
+        "case": "1crn",
+        "tag": "baseline",
+        "elapsed": 4.384273014999053,
+        "supports": {
+          "2": {
+            "constructed": 195,
+            "passed_filter": 169,
+            "wet": 49,
+            "seconds": 0.183614
+          },
+          "3": {
+            "constructed": 1042,
+            "passed_filter": 621,
+            "wet": 205,
+            "seconds": 1.401991
+          },
+          "4": {
+            "constructed": 48,
+            "passed_filter": 48,
+            "wet": 8,
+            "seconds": 0.265552
+          }
+        }
+      },
+      "direct_native_supports": {
+        "baseline": {
+          "seconds": {
+            "2": [
+              0.198976,
+              0.17898,
+              0.173806
+            ],
+            "3": [
+              1.337386,
+              1.3304,
+              1.339529
+            ],
+            "4": [
+              0.256102,
+              0.259741,
+              0.263104
+            ]
+          },
+          "peak_rss_kib": 374852
+        },
+        "deferred": {
+          "seconds": {
+            "2": [
+              0.083343,
+              0.100749
+            ],
+            "3": [
+              1.000812,
+              1.035616
+            ],
+            "4": [
+              0.262847,
+              0.262355
+            ]
+          },
+          "peak_rss_kib": 375076
+        },
+        "chart": {
+          "seconds": {
+            "2": [
+              0.082469,
+              0.081975
+            ],
+            "3": [
+              0.668148,
+              0.672151
+            ],
+            "4": [
+              0.257929,
+              0.259641
+            ]
+          },
+          "peak_rss_kib": 375224
+        },
+        "planar": {
+          "seconds": {
+            "2": [
+              0.064798,
+              0.062928,
+              0.058628
+            ],
+            "3": [
+              0.56805,
+              0.58241,
+              0.564384
+            ],
+            "4": [
+              0.268735,
+              0.263066,
+              0.268705
+            ]
+          },
+          "peak_rss_kib": 375352
+        },
+        "instrumented": {
+          "seconds": {
+            "2": [
+              0.178464
+            ],
+            "3": [
+              1.419542
+            ],
+            "4": [
+              0.259864
+            ]
+          },
+          "peak_rss_kib": 375332
+        }
+      },
+      "instrumented_seconds": {
+        "2": [
+          0.000259311,
+          0.022761955,
+          0.00496887,
+          0.00651234,
+          0.142830898,
+          0.139751796
+        ],
+        "3": [
+          0.002034646,
+          0.094324402,
+          0.016095116,
+          0.039994814,
+          1.259333911,
+          1.220296395
+        ],
+        "4": [
+          0.000250365,
+          0.007912081,
+          0.001109687,
+          0.002717128,
+          0.247359721,
+          0.241528021
+        ]
+      },
+      "baseline_consumed_sites": {
+        "requests": 411,
+        "consumed_generator_seconds": 0.07870921108406037,
+        "public_seconds": 4.43649
+      },
+      "lower_site_search_seconds": {
+        "python": [
+          0.084637,
+          0.085566,
+          0.084061
+        ],
+        "native": [
+          0.01932,
+          0.017967,
+          0.017871
+        ]
+      },
+      "public_queries": {
+        "one_worker_planar_only": {
+          "baseline": {
+            "seconds": [
+              [
+                4.40204,
+                3.62235
+              ],
+              [
+                4.453,
+                3.57858
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379400,
+                408352
+              ],
+              [
+                379304,
+                408800
+              ]
+            ],
+            "median_first_seconds": 4.42752,
+            "median_repeated_seconds": 3.60046
+          },
+          "planar": {
+            "seconds": [
+              [
+                3.50228,
+                2.67191
+              ],
+              [
+                3.37227,
+                2.62251
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379324,
+                408756
+              ],
+              [
+                379344,
+                408940
+              ]
+            ],
+            "median_first_seconds": 3.43727,
+            "median_repeated_seconds": 2.64721
+          }
+        },
+        "one_worker_combined": {
+          "baseline": {
+            "seconds": [
+              [
+                5.06439,
+                3.73652
+              ],
+              [
+                4.59773,
+                3.75036
+              ],
+              [
+                4.54304,
+                3.67153
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379496,
+                408424
+              ],
+              [
+                379312,
+                408504
+              ],
+              [
+                379576,
+                408816
+              ]
+            ],
+            "median_first_seconds": 4.59773,
+            "median_repeated_seconds": 3.73652
+          },
+          "final": {
+            "seconds": [
+              [
+                3.57569,
+                2.63111
+              ],
+              [
+                3.55405,
+                2.70128
+              ],
+              [
+                3.51118,
+                2.67212
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379616,
+                408876
+              ],
+              [
+                379212,
+                409320
+              ],
+              [
+                379576,
+                408948
+              ]
+            ],
+            "median_first_seconds": 3.55405,
+            "median_repeated_seconds": 2.67212
+          }
+        },
+        "one_worker_search_only": {
+          "planar": {
+            "seconds": [
+              [
+                3.40935,
+                2.76806
+              ],
+              [
+                3.28075,
+                2.51642
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379512,
+                409032
+              ],
+              [
+                379380,
+                409340
+              ]
+            ],
+            "median_first_seconds": 3.34505,
+            "median_repeated_seconds": 2.64224
+          },
+          "final": {
+            "seconds": [
+              [
+                3.52591,
+                2.71138
+              ],
+              [
+                3.22472,
+                2.45966
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379432,
+                409056
+              ],
+              [
+                379284,
+                409364
+              ]
+            ],
+            "median_first_seconds": 3.37532,
+            "median_repeated_seconds": 2.58552
+          }
+        },
+        "two_workers_combined": {
+          "baseline": {
+            "seconds": [
+              [
+                4.21731,
+                2.93196
+              ],
+              [
+                3.87982,
+                3.04775
+              ],
+              [
+                3.85212,
+                2.94154
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379884,
+                421232
+              ],
+              [
+                379984,
+                420488
+              ],
+              [
+                379936,
+                416352
+              ]
+            ],
+            "median_first_seconds": 3.87982,
+            "median_repeated_seconds": 2.94154
+          },
+          "final": {
+            "seconds": [
+              [
+                3.23939,
+                2.27909
+              ],
+              [
+                3.25059,
+                2.46145
+              ],
+              [
+                3.17375,
+                2.33299
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                379940,
+                416380
+              ],
+              [
+                379692,
+                420328
+              ],
+              [
+                379784,
+                420732
+              ]
+            ],
+            "median_first_seconds": 3.23939,
+            "median_repeated_seconds": 2.33299
+          }
+        }
+      },
+      "final_query_support_seconds": {
+        "2": 0.06580469307664316,
+        "3": 0.6285960960012744,
+        "4": 0.28006747298059054
+      },
+      "final_direct_seconds": {
+        "2": [
+          0.059449
+        ],
+        "3": [
+          0.588303
+        ],
+        "4": [
+          0.276173
+        ]
+      },
+      "final_profile": {
+        "system": "1crn",
+        "public_seconds": 3.492,
+        "nested_seconds": {
+          "local_residence": 0.2117,
+          "local_solvent_estimates": 0.1745,
+          "local_face_gates": 0.0615,
+          "opposite_vertex_flags": 0.0249,
+          "initialize_geometry": 0.7442,
+          "receive_and_substrate": 1.5029,
+          "cell_plan": 0.0778,
+          "atomic_supports": 0.9693,
+          "strict_graph": 1.1932,
+          "raw_cell_and_face_records": 0.1536,
+          "raw_query": 1.6553
+        }
+      }
+    },
+    "2lyz": {
+      "reference": {
+        "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+        "supports": {
+          "2": {
+            "constructed": 469,
+            "owners": 4966,
+            "vertex_incidences": 5334,
+            "raw_sha256": "6aa51cc26df18e918cb3a2ccca223d26a94344bc105dcb7d653de9c6de494ca6",
+            "geometry_sha256": "176c81c8991f8dce6b0f55154356ddec0d5bae9395dd605d3bb90c7f6a6a8898"
+          },
+          "3": {
+            "constructed": 1959,
+            "owners": 25535,
+            "vertex_incidences": 66033,
+            "raw_sha256": "28aa9ffae037438bb6df35222f53e492da0b8ba2ffa5fecedee37d3493358b6b",
+            "geometry_sha256": "23654b282a21c558e3d8355192b90e531933fe4b1ffaeb4d7016d74bb3086e2e"
+          },
+          "4": {
+            "constructed": 203,
+            "owners": 2592,
+            "vertex_incidences": 14528,
+            "raw_sha256": "6ce03ad31a072d7acfad3a9b21a55b82b6860688a9a1e68113f246d89945f6ff",
+            "geometry_sha256": "939941ad4f170bba172afc35855e7a69f82c2cfe52e3b4e4b6dce5b78571f6cc"
+          }
+        },
+        "lower_power": {
+          "requests": 1299,
+          "lower_sites": 324,
+          "request_sha256": "bf47dd92e36c76b43a92a23adcc5015d4bc424b40698a74b2beedbc26b4b5883",
+          "ordered_lists_sha256": "d86b98bf5270d1afb9adb72787e122ee73052f1fc41153f87c630385eab028d9"
+        }
+      },
+      "baseline_public_support_profile": {
+        "case": "2lyz",
+        "tag": "baseline",
+        "elapsed": 12.981037632998778,
+        "supports": {
+          "2": {
+            "constructed": 525,
+            "passed_filter": 469,
+            "wet": 216,
+            "seconds": 0.539364
+          },
+          "3": {
+            "constructed": 3217,
+            "passed_filter": 1959,
+            "wet": 985,
+            "seconds": 4.456365
+          },
+          "4": {
+            "constructed": 203,
+            "passed_filter": 203,
+            "wet": 88,
+            "seconds": 1.142565
+          }
+        }
+      },
+      "direct_native_supports": {
+        "baseline": {
+          "seconds": {
+            "2": [
+              0.533443,
+              0.545301,
+              0.522773
+            ],
+            "3": [
+              4.331754,
+              4.287453,
+              4.221376
+            ],
+            "4": [
+              1.093055,
+              1.094643,
+              1.124126
+            ]
+          },
+          "peak_rss_kib": 613644
+        },
+        "deferred": {
+          "seconds": {
+            "2": [
+              0.269283,
+              0.273181,
+              0.272164
+            ],
+            "3": [
+              3.180379,
+              3.081452,
+              3.074847
+            ],
+            "4": [
+              1.119264,
+              1.141142,
+              1.133156
+            ]
+          },
+          "peak_rss_kib": 613676
+        },
+        "chart": {
+          "seconds": {
+            "2": [
+              0.269353,
+              0.278024,
+              0.274577
+            ],
+            "3": [
+              2.222635,
+              2.208786,
+              2.250251
+            ],
+            "4": [
+              1.112784,
+              1.110292,
+              1.122041
+            ]
+          },
+          "peak_rss_kib": 613976
+        },
+        "planar": {
+          "seconds": {
+            "2": [
+              0.205159,
+              0.208191,
+              0.21235
+            ],
+            "3": [
+              1.903701,
+              1.940415,
+              1.912202
+            ],
+            "4": [
+              1.127458,
+              1.117185,
+              1.128461
+            ]
+          },
+          "peak_rss_kib": 613452
+        },
+        "instrumented": {
+          "seconds": {
+            "2": [
+              0.519003
+            ],
+            "3": [
+              4.239253
+            ],
+            "4": [
+              1.129969
+            ]
+          },
+          "peak_rss_kib": 613904
+        }
+      },
+      "instrumented_seconds": {
+        "2": [
+          0.000714168,
+          0.103744213,
+          0.019262817,
+          0.018198176,
+          0.373941228,
+          0.36494871
+        ],
+        "3": [
+          0.007897102,
+          0.412862362,
+          0.060337343,
+          0.119024671,
+          3.620122329,
+          3.50344031
+        ],
+        "4": [
+          0.001242149,
+          0.037110159,
+          0.00411846,
+          0.011344167,
+          1.073996091,
+          1.048712291
+        ]
+      },
+      "baseline_consumed_sites": {
+        "requests": 1299,
+        "consumed_generator_seconds": 0.7936201881020679,
+        "public_seconds": 13.71056
+      },
+      "lower_site_search_seconds": {
+        "python": [
+          0.879559,
+          0.864172,
+          0.859793
+        ],
+        "native": [
+          0.071034,
+          0.068209,
+          0.06748
+        ]
+      },
+      "public_queries": {
+        "one_worker_planar_only": {
+          "baseline": {
+            "seconds": [
+              [
+                12.85916,
+                12.35575
+              ],
+              [
+                13.45579,
+                12.30332
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616724,
+                653640
+              ],
+              [
+                616940,
+                654664
+              ]
+            ],
+            "median_first_seconds": 13.15747,
+            "median_repeated_seconds": 12.32953
+          },
+          "planar": {
+            "seconds": [
+              [
+                10.77726,
+                10.01743
+              ],
+              [
+                10.08423,
+                9.39635
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616716,
+                651604
+              ],
+              [
+                616640,
+                652392
+              ]
+            ],
+            "median_first_seconds": 10.43074,
+            "median_repeated_seconds": 9.70689
+          }
+        },
+        "one_worker_combined": {
+          "baseline": {
+            "seconds": [
+              [
+                13.68221,
+                13.15294
+              ],
+              [
+                13.67945,
+                13.12485
+              ],
+              [
+                13.45016,
+                13.11027
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616736,
+                652476
+              ],
+              [
+                616776,
+                653648
+              ],
+              [
+                616836,
+                650992
+              ]
+            ],
+            "median_first_seconds": 13.67945,
+            "median_repeated_seconds": 13.12485
+          },
+          "final": {
+            "seconds": [
+              [
+                9.7331,
+                9.20624
+              ],
+              [
+                10.00224,
+                9.41495
+              ],
+              [
+                9.82963,
+                9.4668
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616940,
+                652556
+              ],
+              [
+                616816,
+                654036
+              ],
+              [
+                617032,
+                653164
+              ]
+            ],
+            "median_first_seconds": 9.82963,
+            "median_repeated_seconds": 9.41495
+          }
+        },
+        "one_worker_search_only": {
+          "planar": {
+            "seconds": [
+              [
+                10.05176,
+                9.39026
+              ],
+              [
+                9.87183,
+                9.43958
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616656,
+                651572
+              ],
+              [
+                616564,
+                651780
+              ]
+            ],
+            "median_first_seconds": 9.96179,
+            "median_repeated_seconds": 9.41492
+          },
+          "final": {
+            "seconds": [
+              [
+                9.31579,
+                8.8701
+              ],
+              [
+                9.52478,
+                9.10065
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                616932,
+                650320
+              ],
+              [
+                617100,
+                653012
+              ]
+            ],
+            "median_first_seconds": 9.42028,
+            "median_repeated_seconds": 8.98538
+          }
+        },
+        "two_workers_combined": {
+          "baseline": {
+            "seconds": [
+              [
+                11.17187,
+                10.46798
+              ],
+              [
+                11.18056,
+                10.45285
+              ],
+              [
+                10.97509,
+                10.24968
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                618232,
+                691212
+              ],
+              [
+                618048,
+                690968
+              ],
+              [
+                618552,
+                690188
+              ]
+            ],
+            "median_first_seconds": 11.17187,
+            "median_repeated_seconds": 10.45285
+          },
+          "final": {
+            "seconds": [
+              [
+                8.459,
+                7.82971
+              ],
+              [
+                8.48308,
+                7.98488
+              ],
+              [
+                8.35005,
+                7.8593
+              ]
+            ],
+            "peak_rss_kib": [
+              [
+                618232,
+                689844
+              ],
+              [
+                618064,
+                692012
+              ],
+              [
+                618356,
+                691252
+              ]
+            ],
+            "median_first_seconds": 8.459,
+            "median_repeated_seconds": 7.8593
+          }
+        }
+      },
+      "final_query_support_seconds": {
+        "2": 0.23046509095729562,
+        "3": 2.035834402908222,
+        "4": 1.2108585800306173
+      },
+      "final_direct_seconds": {
+        "2": [
+          0.214791
+        ],
+        "3": [
+          1.942656
+        ],
+        "4": [
+          1.129618
+        ]
+      },
+      "final_profile": {
+        "system": "2lyz",
+        "public_seconds": 10.0033,
+        "nested_seconds": {
+          "local_residence": 0.678,
+          "local_solvent_estimates": 0.6028,
+          "local_face_gates": 0.2106,
+          "opposite_vertex_flags": 0.0833,
+          "initialize_geometry": 2.5226,
+          "receive_and_substrate": 3.4193,
+          "cell_plan": 0.2876,
+          "atomic_supports": 3.5642,
+          "strict_graph": 4.4394,
+          "raw_cell_and_face_records": 0.5112,
+          "raw_query": 5.7549
+        }
+      }
+    }
+  },
+  "controls": {
+    "catalog": {
+      "catalog_sha256": "ac3eb94420923a97151bbd5a21b8537bd173adc90234e03781d103a8dcb0fdfc",
+      "matched_profiles": 183,
+      "rules": {
+        "power_bound": 1,
+        "star": 38,
+        "visible_faces": 144
+      }
+    },
+    "split": {
+      "checked_hull_face_witnesses": 12,
+      "checked_node_witnesses": 6,
+      "reference_openings": 2,
+      "reference_regions": 2,
+      "reference_seconds": 0.3386,
+      "system": "separated_gates"
+    },
+    "twin": {
+      "checked_hull_face_witnesses": 16,
+      "checked_node_witnesses": 274,
+      "reference_openings": 4,
+      "reference_regions": 2,
+      "reference_seconds": 84.3433,
+      "system": "twin_hexagonal_pores"
+    },
+    "tubes": [
+      "narrow_1_2",
+      "narrow_1_4",
+      "narrow_2_5",
+      "wide_1_4",
+      "wide_2_5",
+      "wide_5_0"
+    ],
+    "strict_tube_complete_public_fingerprints": [
+      "narrow_1_2",
+      "narrow_1_4",
+      "narrow_2_5",
+      "wide_1_4",
+      "wide_2_5",
+      "wide_5_0"
+    ],
+    "matched_protein_queries": 80,
+    "rust_unit_tests": 13,
+    "selected_public_tests": 141,
+    "selected_tests_inside_native_context": 59,
+    "sphinx_html_warnings_as_errors": true
+  }
+}

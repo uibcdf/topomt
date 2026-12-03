@@ -56,6 +56,17 @@ in lysozyme.
 [Face diagnostics](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_frame_geometry_preparation.md) ·
 [Exact intersections and whole-query timings](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_spatial_cut_intersections.md)
 
+Of the 6.14 s spent constructing exact supports in a subsequent lysozyme
+query, 4.46 s went to triangular faces. In a direct timing experiment,
+constructing the 1,959 faces that required clipping took
+4.29 s on one core. Expressing the cuts in the triangle's own coordinates
+reduced this to 1.91 s and recovered all 66,033 vertex occurrences across
+atom-owned polygons. With this change and an exact native search for nearby
+atoms, a repeated complete lysozyme query on two cores took 7.86 s, down
+from 10.45 s in the matched runs. Crambin took 2.33 s, down from 2.94 s.
+[Edge and face construction](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_native_atomic_supports.md) ·
+[Atom search and complete-query results](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_native_lower_power_search.md)
+
 ## Molecular study units
 
 The pilot covers one frame per structure. Each full molecular study unit

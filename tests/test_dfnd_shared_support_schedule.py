@@ -150,3 +150,22 @@ def test_homogeneous_center_preserves_equal_powers_for_both_orientations():
         assert den > 0 and all(isinstance(x, int) for x in numerator)
         q = tuple(Fraction(x, den) for x in numerator)
         assert len({atlas.power(q, i) for i in ids}) == 1
+
+
+def test_atomic_support_replay_distinguishes_vertex_numbering_and_owner_geometry():
+    from devtools.benchlab.atomic_supports import geometry_record
+
+    a, b = (0, 0, 0, 1), (1, 0, 0, 3)
+
+    def sample(points, cell, labels):
+        support = SimpleNamespace(
+            geometry=lambda: ([4], (points, [cell], labels)), witnesses=lambda: [a]
+        )
+        return geometry_record([((0, 1), support)])
+
+    original = sample([a, b], [0, 1], [(0, 0), (1, 0)])
+    reordered = sample([b, a], [1, 0], [(1, 1), (0, 1)])
+    assert original['geometry_sha256'] == reordered['geometry_sha256']
+    assert original['raw_sha256'] != reordered['raw_sha256']
+    changed = sample([a, (1, 0, 0, 4)], [0, 1], [(0, 0), (1, 0)])
+    assert original['geometry_sha256'] != changed['geometry_sha256']
