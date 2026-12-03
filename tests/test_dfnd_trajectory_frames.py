@@ -67,6 +67,29 @@ def test_openmm_source_rows_follow_atom_identity_across_hydrogen_insertion():
     np.testing.assert_array_equal(_source_atom_rows(original, hydrogenated), [2, 0])
 
 
+def test_openmm_source_rows_preserve_original_indices_after_excluding_water():
+    from devtools.benchlab.openmm_frames import _source_atom_rows
+
+    app = pytest.importorskip('openmm.app')
+    original, prepared = app.Topology(), app.Topology()
+    chain = original.addChain('A')
+    residue = original.addResidue('GLY', chain, id='14')
+    original.addAtom('C', app.element.carbon, residue)
+    water = original.addResidue('HOH', chain, id='15')
+    original.addAtom('O', app.element.oxygen, water)
+    residue = original.addResidue('GLY', chain, id='16')
+    original.addAtom('N', app.element.nitrogen, residue)
+    chain = prepared.addChain('A')
+    residue = prepared.addResidue('GLY', chain, id='14')
+    prepared.addAtom('C', app.element.carbon, residue)
+    prepared.addAtom('H', app.element.hydrogen, residue)
+    residue = prepared.addResidue('GLY', chain, id='16')
+    prepared.addAtom('N', app.element.nitrogen, residue)
+    np.testing.assert_array_equal(
+        _source_atom_rows(original, prepared, source_indices=[2, 0]), [2, 0]
+    )
+
+
 def test_periodic_image_certificate_excludes_exact_contact_and_skew():
     from fractions import Fraction
 
@@ -89,7 +112,7 @@ def test_periodic_image_certificate_excludes_exact_contact_and_skew():
 
 
 def test_openmm_images_a_bonded_selection_by_one_lattice_translation():
-    from devtools.benchlab.openmm_frames import _whole_image_shift
+    from devtools.benchlab.openmm_frames import _periodic_start, _whole_image_shift
 
     mm = pytest.importorskip('openmm')
     unit = pytest.importorskip('openmm.unit')
@@ -121,6 +144,9 @@ def test_openmm_images_a_bonded_selection_by_one_lattice_translation():
     imaged[1, 0] += 4.0
     with pytest.raises(ValueError, match='one lattice translation'):
         _whole_image_shift(original, imaged, box)
+    context.setPositions((original - [4.5, 0, 0]) * nm)
+    _, control = _periodic_start(context, unit, np.array([0, 1]))
+    assert control == {'protein_particles': 2, 'shift': [-1, 0, 0]}
 
 
 def test_openmm_queue_records_skipped_steps_and_drains_accepted_work():
@@ -255,3 +281,32 @@ def test_openmm_replay_accepts_runtime_dependent_skips_but_compares_their_input(
         ValueError, match='requested snapshots differ|changed the requested snapshots'
     ):
         _check_replay(changed, frozen)
+
+
+def test_periodic_openmm_replay_rejects_a_changed_original_atom_map():
+    from devtools.benchlab.openmm_frames import _check_replay, _checkpoint
+
+    result = dict(
+        case='2lyz',
+        periodic=True,
+        steps=128,
+        interval=128,
+        input_sha256='input',
+        mapping_sha256='prepared-rows',
+        requested=[{'step': 128}],
+        frames=[{'step': 128, 'result': 'fingerprint'}],
+        source_atom_mapping=[[1, 3], [2, 4]],
+    )
+    expected = {
+        'checkpoints': {
+            '2lyz:periodic:128:128': {
+                'checkpoint': _checkpoint(result),
+                'requested': result['requested'],
+                'source_atom_mapping': result['source_atom_mapping'],
+            }
+        }
+    }
+    _check_replay(result, expected)
+    changed = {**result, 'source_atom_mapping': [[0, 3], [2, 4]]}
+    with pytest.raises(ValueError, match='changed the source atom mapping'):
+        _check_replay(changed, expected)

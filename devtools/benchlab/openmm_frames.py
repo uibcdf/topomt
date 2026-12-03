@@ -1,4 +1,4 @@
-"""Measure synchronous and buffered strict DFND on bounded crambin runs."""
+"""Measure synchronous and buffered strict DFND on bounded protein runs."""
 
 import argparse
 import json
@@ -32,7 +32,7 @@ _STEPS = 24
 _INTERVAL = 8
 _FORCE_FIELDS = ('amber14-all.xml', 'implicit/obc2.xml')
 _PERIODIC_FORCE_FIELDS = ('amber14-all.xml', 'amber14/tip3p.xml')
-_BOX_EDGE_NM = 4.4
+_BOX_EDGE_NM = {'1crn': 4.4, '2lyz': 6.0}
 _PME_CUTOFF_NM = 0.9
 
 
@@ -47,9 +47,11 @@ def _atom_key(atom):
     )
 
 
-def _source_atom_rows(original, hydrogenated):
-    """Map the unchanged PDB atom identities into the OpenMM site order."""
+def _source_atom_rows(original, hydrogenated, *, source_indices=None):
+    """Map selected original PDB atom identities into the prepared OpenMM order."""
     keys = [_atom_key(atom) for atom in original.atoms()]
+    if source_indices is not None:
+        keys = [keys[i] for i in source_indices]
     lookup = {_atom_key(atom): atom.index for atom in hydrogenated.atoms()}
     if len(set(keys)) != len(keys) or len(lookup) != hydrogenated.getNumAtoms():
         raise ValueError('Expected a unique source identity for each atom')
@@ -127,15 +129,20 @@ def _periodic_start(context, unit, source_rows):
     nm = unit.nanometer
     state = context.getState(positions=True)
     box = state.getPeriodicBoxVectors(asNumpy=True).value_in_unit(nm)
-    original = state.getPositions(asNumpy=True).value_in_unit(nm) + box[0]
-    positions = original * nm
-    context.setPositions(positions)
-    imaged = context.getState(positions=True, enforcePeriodicBox=True)
-    imaged = imaged.getPositions(asNumpy=True).value_in_unit(nm)
-    shift = _whole_image_shift(original[source_rows], imaged[source_rows], box)
-    if not np.any(shift):
-        raise ValueError('The periodic start did not exercise an image change')
-    return positions, dict(protein_particles=len(molecule), shift=shift.tolist())
+    original = state.getPositions(asNumpy=True).value_in_unit(nm)
+    for _ in range(2):
+        original = original + box[0]
+        positions = original * nm
+        context.setPositions(positions)
+        imaged = context.getState(positions=True, enforcePeriodicBox=True)
+        imaged = imaged.getPositions(asNumpy=True).value_in_unit(nm)
+        shift = _whole_image_shift(original[source_rows], imaged[source_rows], box)
+        if np.any(shift):
+            return positions, dict(
+                protein_particles=len(molecule), shift=shift.tolist()
+            )
+        # The first displacement can move a starting image into the primary box.
+    raise ValueError('The periodic start did not exercise an image change')
 
 
 def _analyze(source, selection, step, positions, periodic_info=None):
@@ -315,6 +322,7 @@ def run(
     library=None,
     workers=1,
     *,
+    case='1crn',
     steps=_STEPS,
     interval=_INTERVAL,
     policy=None,
@@ -334,12 +342,29 @@ def run(
     if policy is not None and (policy not in ('block', 'skip') or capacity < 1):
         raise ValueError('Choose a positive queue capacity and a block or skip policy')
     with TemporaryDirectory() as directory:
-        path, pdb_digest, selection, atoms = proteins._pinned_pdb('1crn', directory)
+        path, pdb_digest, selection, atoms = proteins._pinned_pdb(case, directory)
         pdb = app.PDBFile(str(path))
         source = msm.convert(str(path), to_form='molsysmt.MolSys')
+    original_xyz = coordinates(source)[0]
+    original_pdb_xyz = np.asarray(pdb.positions.value_in_unit(unit.nanometer))
+    if original_pdb_xyz.shape != original_xyz.shape or not np.allclose(
+        original_pdb_xyz, original_xyz, rtol=0.0, atol=2e-15
+    ):
+        raise ValueError('The OpenMM and MolSysMT PDB atom inventories differ')
+    inventory = AtomInventory(source, selection)
+    source_indices = inventory.indices
+    if len(source_indices) != atoms:
+        raise ValueError('The molecular selection does not cover the pinned DFND atoms')
     force_fields = _PERIODIC_FORCE_FIELDS if periodic else _FORCE_FIELDS
     forcefield = app.ForceField(*force_fields)
     modeller = app.Modeller(pdb.topology, pdb.positions)
+    if len(source_indices) != len(original_xyz):
+        retained = set(source_indices)
+        modeller.delete(
+            atom for atom in pdb.topology.atoms() if atom.index not in retained
+        )
+        source = msm.extract(source, selection=source_indices)
+        selection = 'all'
     random_state = random.getstate()
     try:
         random.seed(265284)
@@ -347,19 +372,25 @@ def run(
             forcefield, pH=7.0, platform=mm.Platform.getPlatformByName('CPU')
         )
         if periodic:
+            edge = _BOX_EDGE_NM[case]
             modeller.addSolvent(
                 forcefield,
                 model='tip3p',
-                boxSize=mm.Vec3(*([_BOX_EDGE_NM] * 3)) * unit.nanometer,
+                boxSize=mm.Vec3(edge, edge, edge) * unit.nanometer,
             )
     finally:
         random.setstate(random_state)
-    source_rows = _source_atom_rows(pdb.topology, modeller.topology)
-    if len(source_rows) != atoms:
-        raise ValueError('The OpenMM mapping does not cover the pinned DFND atoms')
+    source_rows = _source_atom_rows(
+        pdb.topology, modeller.topology, source_indices=source_indices
+    )
     initial = modeller.positions.value_in_unit(unit.nanometer)
-    if not np.allclose(
-        np.asarray(initial)[source_rows], coordinates(source)[0], rtol=0, atol=2e-15
+    if not np.array_equal(
+        coordinates(source)[0], original_xyz[source_indices]
+    ) or not np.allclose(
+        np.asarray(initial)[source_rows],
+        original_xyz[source_indices],
+        rtol=0,
+        atol=2e-15,
     ):
         raise ValueError('The OpenMM mapping does not recover the source geometry')
 
@@ -369,7 +400,6 @@ def run(
         options.update(
             nonbondedMethod=app.PME, nonbondedCutoff=_PME_CUTOFF_NM * unit.nanometer
         )
-        inventory = AtomInventory(source, selection)
         radii = puw.get_value(inventory.radii, to_unit='nm')
         probe = DFNDQuery(probe_radius=QUERY['probe_radius']).probe_radius
         max_expanded_radius = Fraction(float(np.max(radii))) + Fraction(probe)
@@ -448,10 +478,12 @@ def run(
     live_seconds = timings.pop('live_seconds')
     drained_seconds = timings.pop('drained_seconds')
     return dict(
+        case=case,
         input_sha256=pdb_digest,
         source_atom_count=atoms,
         particle_count=system.getNumParticles(),
         mapping_sha256=sha256(source_rows.tobytes()).hexdigest(),
+        source_atom_mapping=np.column_stack((source_indices, source_rows)).tolist(),
         openmm_version=mm.__version__,
         force_fields=force_fields,
         periodic=system.usesPeriodicBoundaryConditions(),
@@ -503,6 +535,9 @@ def _check_replay(result, reference):
     scope = f'{result["steps"]}:{result["interval"]}'
     if result.get('periodic'):
         scope = f'periodic:{scope}'
+    case = result.get('case', '1crn')
+    if case != '1crn':
+        scope = f'{case}:{scope}'
     expected = reference['checkpoints'].get(scope)
     if expected is None:
         raise ValueError(
@@ -510,6 +545,11 @@ def _check_replay(result, reference):
         )
     if result['requested'] != expected['requested']:
         raise ValueError('OpenMM replay changed the requested snapshots')
+    if (
+        'source_atom_mapping' in expected
+        and result['source_atom_mapping'] != expected['source_atom_mapping']
+    ):
+        raise ValueError('OpenMM replay changed the source atom mapping')
     accepted = {frame['step'] for frame in observed['frames']}
     expected_subset = {
         **expected['checkpoint'],
@@ -525,6 +565,7 @@ def _check_replay(result, reference):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--system', choices=proteins.CASES, default='1crn')
     parser.add_argument('--rust-library', type=Path)
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument(
@@ -555,6 +596,7 @@ if __name__ == '__main__':
         policy=args.policy,
         capacity=args.capacity,
         periodic=args.periodic,
+        case=args.system,
     )
     if args.check:
         _check_replay(result, json.loads(args.check.read_text()))

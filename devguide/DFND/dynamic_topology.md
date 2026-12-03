@@ -84,8 +84,11 @@ Timing covers both integration and queue drain. A [periodic 1CRN pilot](../archi
 uses OpenMM's molecule-level imaging, saves the actual cubic box with each
 frame and certifies that expanded images of the selected protein cannot
 reach the finite hull. It compares one and two analysis workers at a fixed
-cadence. Intermolecular periodic topography, application-level attribution
-and broader trajectory performance still need qualification.
+cadence. The [periodic 2LYZ pilot](../archive/dfnd_periodic_lysozyme.md) extends
+the same contract to 1,001 heavy atoms, retains the original-to-prepared atom
+map and measures the queue through drain. Intermolecular periodic topography,
+application-level attribution and broader trajectory performance still need
+qualification.
 
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool
