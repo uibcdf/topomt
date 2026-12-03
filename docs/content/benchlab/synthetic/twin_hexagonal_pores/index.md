@@ -44,6 +44,13 @@ $\sqrt{260}-12 \simeq 4.12$ Å from the point. The 1.4 Å probe would fit
 there. Reflection gives the same result for D at $(0,0,-4)$ Å. Covering both
 points with the wall therefore requires changing these tetrahedra.
 
+The strict shared-face query returns two public Channels at 1.4 Å, each with
+two connected hull openings. The independent validator recovered the same
+assignments for all 274 local region witnesses and all 16 hull-face witnesses.
+The frozen notebooks below document the local-capacity query.
+[Inspect the strict comparison](../isolated_tetrahedron_connectivity.md#native-shared-face-results)
+
+
 ```{toctree}
 :hidden:
 

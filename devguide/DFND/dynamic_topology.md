@@ -8,9 +8,81 @@ rewrite the useful dynamic-topography ideas in the language of DFND: a
 Delaunay flow network whose nodes, faces, gates, and connected components can
 be followed over time.
 
+## Shared-face connectivity and trajectory cost
+
+The four source atoms remain a structural identifier under either query policy.
+In the strict query, keep this carrier, each local region, its incident face
+patches and the parent finite component distinct. A single-region tetrahedron
+retains its ordinary support key. Distinguishable siblings have an atom-defined
+exit signature. An ambiguous sibling retains a frame-local witness. Compare
+the actual finite component relations before interpreting a changed display
+ID as a birth or death. The fixed-probe regression in
+`tests/test_dfnd_shared_faces.py` exercises splitting, translation and merging.
+[Public temporal contract](../../docs/content/dfnd/scale_and_dynamics.md)
+
+For acceleration, measure complete public queries on matched frames as well as
+the geometry kernel. Record cells settled by the power bound, radial projection
+and 3D clipping. Use filtered predicates with rigorous error bounds or an exact
+integer kernel as candidate optimizations. Scale across frames only within
+the authorized resource budget. A reusable tetrahedron ID is a lookup key.
+Reusing its *answer* after motion needs a certificate for the current geometry,
+the incident face patches and every expanded ball that could now intersect it.
+A neighbor list with a displacement margin can certify which obstacles remain
+outside; by itself it does not certify unchanged connectivity. Recompute when
+the certificate fails. Compare each incremental result to a fresh strict
+construction and independently check opening, closing and Delaunay-flip
+controls. The full-trajectory cost and the ambiguity rate on molecular systems
+remain unmeasured.
+
+### Latency for live OpenMM analysis
+
+For on-the-fly analysis, time from snapshot availability to the returned DFN
+and separately measure simulation throughput with and without analysis.
+Between-frame parallelism improves throughput. Within-frame partitioning can
+also reduce the latency of a selected frame. The [single-frame CPU
+pilot](corrections/validation.md#one-frame-on-two-cpu-workers) compares both
+cold and persistent workers on identical public results.
+
+An OpenMM `Reporter` can request positions at a declared sampling interval.
+For an observing reporter, send detached coordinates, step, simulation time,
+atom mapping and box vectors to a bounded analysis queue. State explicitly
+whether queue saturation blocks the simulation or skips requested snapshots,
+and retain the affected step IDs. When simulation feedback must depend on
+this frame, wait for that result. Preserve periodic imaging and selection
+policies with every stream. On a representative trajectory measure p50/p95
+latency, queue depth, missed snapshots and simulation throughput in ns/day.
+A steady stream needs enough throughput for the wall time between reports;
+the synchronous feedback use case also needs the result by its individual
+deadline.
+[OpenMM Simulation reporters](https://docs.openmm.org/latest/api-python/generated/openmm.app.simulation.Simulation.html)
+
+The [Rust CPU pilot](corrections/validation.md#measured-rust-clipping-pilot)
+now implements batched exact clipping. One core took 4.67 s (median) and
+two persistent workers took 3.06 s on one 445-cell frame. A GPU pilot could test conservative geometric
+filters in batches, with certified uncertain signs delegated to exact CPU
+arithmetic. Include transfer and synchronization in timing, and measure
+whether sharing the simulation GPU costs more MD throughput than DFND gains.
+An executable positions-only reporter in `tests/test_dfnd_shared_faces.py`
+observes a known closure during a five-step synthetic OpenMM integration.
+A production reporter, live protein performance and GPU acceleration still
+need qualification.
+
+### Obstacle information needed by a local decision
+
+The current development direction is geometric. A fifth center outside the
+ordinary circumsphere can still change an enclosed region into an empty
+cell. The independent control in `tests/test_dfnd_shared_faces.py` fixes all
+five centers, the four vertex radii and the probe and changes only the
+fifth radius. The tetrahedron has zero free face patches in both cases.
+When a face really has a strictly free point, continuity gives a free
+neighborhood on both sides in the solid incident cells. The remaining
+question is which other face patches are reachable inside each cell.
+Use exact exclusions to discard irrelevant balls and retain the all-atom
+fallback for unresolved cases.
+
 ## 1. Core Idea
 
-DFND represents empty space as a graph:
+The historical local-capacity policy represents empty space as a graph:
 
 - nodes are Delaunay tetrahedra;
 - edges are shared triangular faces;

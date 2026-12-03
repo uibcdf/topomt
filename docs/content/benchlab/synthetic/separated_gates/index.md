@@ -26,6 +26,13 @@ $p_* = \sqrt{8}-1.70 \simeq 1.128427$ Å. DFND reports a public
 `Percolating` feature at both probes. Its separate physical boundary
 calculation resolves the change from one to two free patches.
 
+The frozen notebooks and native observations on this page use the local-capacity
+query. The shared-face query recovers one finite region at 1.0 Å and two
+at 1.4 Å. Each of the latter owns one connected hull opening. Its local region
+IDs survive promotion to public features.
+{ref}`Inspect the strict query <shared-face-dfn>`
+
+
 ## Explore the case
 
 1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.

@@ -1,0 +1,18 @@
+[package]
+name = "topomt-dfn-clipping-pilot"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "_dfn_clip"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+pyo3 = { version = "0.29", features = ["num-bigint"] }
+
+[features]
+extension-module = ["pyo3/extension-module"]

@@ -17,6 +17,13 @@ each free region meets the exterior in one connected boundary patch. The
 [DFND notebook](dfnd.ipynb) identifies the four new finite neighbors across
 the central faces and checks the graph walk from A through B to C.
 
+The frozen notebooks and native observations on this page use the local-capacity
+query. The shared-face query recovers one finite region at 1.0 Å and two
+at 1.4 Å. Each of the latter owns one connected hull opening. Its local region
+IDs survive promotion to public features.
+{ref}`Inspect the strict query <shared-face-dfn>`
+
+
 ```{toctree}
 :hidden:
 

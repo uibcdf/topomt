@@ -2,16 +2,17 @@
 
 **Research checkpoint, 2026-12-02.** In the six-carbon system, a 1.4 Å probe
 can cross from tetrahedron A into B and from B into C. Both crossings exist,
-yet a probe entering B from A cannot reach C while it stays inside B. DFND
+yet a probe entering B from A cannot reach C while it stays inside B. The default local-capacity query
 represents B with one graph node and admits the walk A–B–C. The geometric
 reference finds two disconnected sets of admissible probe centers inside B.
-The correction under study would give each set its own node and connect it to
+The strict shared-face query gives each set its own node and connects it to
 its neighbors through the part of the shared face it can actually reach.
 [Six-carbon BenchLab study](../../../docs/content/benchlab/synthetic/separated_gates/index.md)
 
-The current deliverable is a laboratory experiment. The [pilot catalog and replay](pilot.md)
-contain the evidence. The [validation plan](validation.md) gives the first two
-cases to inspect and the criteria for changing the native graph. Reference
+The source now implements `DFNDQuery(connectivity_policy='shared_faces')` through
+the public Topography result. The [qualification record](validation.md#native-query-receiving)
+covers the region graph, its cost and temporal identities. The [pilot catalog
+and replay](pilot.md) preserves the earlier experiments. Reference
 work belongs to [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 The existing [Forgejo #136](https://git.uibcdf.org/MolI/topomt/issues/136)
 tracks physical qualification of native candidates on the tubes.
@@ -111,7 +112,7 @@ construction.
 [Derivation and assumptions](../../../docs/content/benchlab/synthetic/isolated_tetrahedron_connectivity.md)
 · [BenchLab implementation](../../../devtools/benchlab/tetrahedron_connectivity.py)
 
-## Proposed change to the graph
+## Native shared-face graph
 
 Keep the existing triangulation. For each system, frame, radius assignment
 and probe, compute the free patches
@@ -123,13 +124,13 @@ which regions touch the finite hull. Check each atom that can obstruct the
 support, including atoms outside the four vertices.
 
 The pilot stores reference regions, edge intervals and face-patch incidence.
-To trace the current behavior, start at `DelaunayFlowNetwork._compute_query_states`,
-then follow `_build_transit_edges` and the connected-component calculation in
-`get_topography`. These operate on tetrahedron-level states. The first
-implementation target is to reproduce the local patch partition and the two
-hull regions at 1.4 Å. Then follow the raw result through `build_components`
-and `dfnd_to_topography` to verify the public features and their supports.
-[Native graph assembly](../../../topomt/dfnd/graph.py)
+The strict query enters through `DelaunayFlowNetwork.get_topography`.
+`ProbeAtlas` resolves each local partition, and `build_region_graph` assembles
+the finite graph. For source-level tracing, compare the result against the
+independent verifier and then follow the same component key through the
+registry and public features.
+[Geometric kernel](../../../topomt/dfnd/core/probe_regions.py)
+· [Shared-face assembly](../../../topomt/dfnd/region_graph.py)
 · [Component registry](../../../topomt/dfnd/components.py)
 · [Public conversion](../../../topomt/dfnd/api.py)
-· [Acceptance cases and order of work](validation.md)
+· [Qualification and replay](validation.md#native-query-receiving)

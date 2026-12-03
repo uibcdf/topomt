@@ -165,3 +165,42 @@ python -m pytest -q tests/test_benchlab_tetrahedron_connectivity.py
 python -m devtools.benchlab.tetrahedron_census --probe 1.4
 python -m devtools.benchlab.tetrahedron_census --probe 1.4 --mixed
 ```
+
+
+(native-shared-face-results)=
+## Native shared-face results
+
+The public `shared_faces` query reproduces all 183 checked local profiles in the
+corrections catalog, including each face-patch witness and its parent region.
+For complete systems the independent validator constructs its own power
+diagram over the hull of the input atom centers. It locates the native region
+witnesses and the patches on the hull, checks that they are strictly free,
+and compares both partitions and their incidence.
+
+| Input | Probe (Å) | Finite regions | Hull openings |
+| --- | ---: | ---: | ---: |
+| Regular tetrahedron | 1.2 / 1.4 / 1.7 | 1 / 1 / 0 | 4 / 0 / 0 |
+| Six-carbon separated gates | 1.0 / 1.4 | 1 / 2 | 1 / 2 |
+| 16-carbon parallel passages | 1.0 / 1.4 | 1 / 2 | 5 / 2 |
+| Narrow straight tube, original Ar | 1.4 | 1 | 2 |
+| Same tube, cyclic C/N/O/S radii | 1.4 | 1 | 2 |
+| Twin hexagonal pores | 1.4 | 2 | 4 (two per lumen) |
+
+In the mixed tube 388 of 445 solid tetrahedra are empty and 57 have one free
+region each. The independent whole-hull check assigned all 57 region witnesses
+and both hull-face witnesses to the expected component and openings. The
+native query used the power bound for 206 tetrahedra, visible faces for 131
+and complete 3D clipping for 108. It evaluated 624 of 913 distinct faces and
+87 edges. In a matched one-core run the full public query took 14.51 s with
+adaptive construction and 22.74 s with 3D clipping in every cell. The local
+region-to-patch, global component and opening partitions agreed. On the same model, three fresh public queries per policy gave median times
+of 0.80 s for local capacity and 14.55 s for strict shared faces. This fixed
+model measures query cost.
+
+A developer pilot moves exact clipping into Rust. On the same mixed tube the
+matched serial Python run took 14.87 s. Three complete queries with Rust
+clipping on one core gave a median of 4.67 s. A persistent pair of workers
+processed a single frame in 3.06 s. The complete finite network and public
+feature identities agreed. The ordinary installation uses the Python kernel.
+Protein trajectory throughput requires a separate benchmark.
+{ref}`Public query and records <shared-face-dfn>`.
