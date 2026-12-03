@@ -67,6 +67,36 @@ predicate, returning the required witnesses and incidences once per support.
 Time that change against the complete public query and compare all recorded
 scientific fields. These nested profile times do not predict its speedup.
 
+### Where a whole frame spends time
+
+We timed one complete 1.4 Å query per protein at revision `6c9948a`,
+on one core with the same Rust extension and the same inputs as the latency
+comparison. The received model, complete scientific graph and public feature
+identity digests matched the archived values for both frames.
+
+| Protein | Public query (s) | Constructing edges, faces and tetrahedron supports (s) | Of that, calls into the Rust clipping function (s) | Classifying cells eligible for the dry filter (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 1CRN | 8.10 | 4.95 | 2.26 | 0.13 |
+| 2LYZ | 27.17 | 18.01 | 7.20 | 0.41 |
+
+The [protein replay](../../../devtools/benchlab/protein_shared_faces.py) timed
+the public call. Within it, we accumulated wall time around `ProbeAtlas._build`
+and the extension's `clipped_skeletons` call. The latter includes PyO3's
+transfer of the arguments and returned values. Reconstructing Python fractions
+from the returned homogeneous coordinates happens afterward.
+We also timed each `ProbeAtlas.regions` call by
+tetrahedron ID. After the query we applied the two exact coverage tests from
+[the dry-filter proposal](../../pending_proposals/dfnd_dry_tetrahedron_prefilter.md)
+to identify 1,277 and 3,913 of those calls. The last column sums their time
+starting after face planes are available. These columns overlap.
+
+Local support construction accounts for 61% and 66% of the public query on
+these frames. This makes strict vertex and edge clearance and grouping the
+connected free vertices worth testing inside Rust, while the clipped coordinates
+are still available as exact integers. The eligible dry cells already take
+little time at the current classification stage. Any saving from moving their
+rejection earlier in mesh preparation still needs a filter-on/filter-off trial.
+
 ## Single-core latency
 
 The clock starts just before `get_topography` and stops when public

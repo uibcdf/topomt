@@ -52,7 +52,12 @@ rejected by the current exact power-center rule.
 
 The current all-atom classifier returned zero regions for every candidate.
 Most of the potential saving comes from reaching the same decision earlier.
-End-to-end speedup remains unmeasured.
+In one whole-frame timing per protein those candidates accounted for 0.13 s
+of an 8.10 s query on 1CRN and 0.41 s of a 27.17 s query on 2LYZ at the
+current interior classification stage. The placement of the filter matters
+when estimating how much earlier work it can avoid. End-to-end speedup with
+the filter enabled remains unmeasured.
+[Whole-frame timings and timer boundaries](../DFND/corrections/protein_pilot.md#where-a-whole-frame-spends-time)
 
 ## What was refuted
 
