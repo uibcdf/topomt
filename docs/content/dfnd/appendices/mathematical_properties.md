@@ -64,6 +64,11 @@ both longitudinal paths traverse six of the same tetrahedra. At 1.4 Å their
 waypoints belong to different free components in every one of those cells and
 in the full center hull.
 
+The BenchLab [edge and cell study](../../benchlab/synthetic/isolated_tetrahedron_connectivity.md)
+compares two tetrahedra with identical edge interval counts and different
+interior connectivity. It derives a fixed-probe reduction to visible faces
+that also accepts unequal atomic radii.
+
 The [twin hexagonal pores](../../benchlab/synthetic/twin_hexagonal_pores/index.md)
 retain all 16 carbons and enclose the passages in six-sided walls. New atoms
 on the common wall fall inside the old circumspheres of B and D. DFND then

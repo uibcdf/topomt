@@ -33,6 +33,7 @@ regular_tetrahedron/index
 separated_gates/index
 parallel_passages/index
 twin_hexagonal_pores/index
+Edge intervals and tetrahedron connectivity <isolated_tetrahedron_connectivity>
 closed_shell/index
 shell_with_opening/index
 straight_tube_narrow_dense/index
