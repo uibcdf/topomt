@@ -315,6 +315,11 @@ nonresident connectors. The native graph neighbor view exposes both meanings:
 | `component_side='wet'` | Wet carrier nodes, including nonresident connectors. |
 | `component_side='dry'` | Bank nodes outside the finite transit set. |
 
+On a `shared_faces` result, a tetrahedron with zero volume remains in the
+unfiltered mesh adjacency. Filtering by either component side skips it.
+Every full-dimensional tetrahedron classified as dry remains available through
+the [bank graph](dry_topography.md#bank-connectivity).
+
 ```python
 graph = shell_topography.dfnd.dfn.graph
 connector = shell_component.transit_connector_node_indices[0]

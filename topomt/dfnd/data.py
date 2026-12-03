@@ -173,6 +173,7 @@ class Graph:
             'transit_connector': 'wet',
             'terminal_contact': 'dry',
             'non_transit': 'dry',
+            'flat': 'flat',  # Known mesh incidence with no wet or dry volume.
         }
         # Freeze the query's native roles once. Repeated adjacency selections
         # then inspect only the at-most-four neighbors, rather than every node.
@@ -241,7 +242,8 @@ class Graph:
             dry selects nonresident neighbors, including transit connectors.
         component_side : {'wet', 'dry'}, optional
             Native membership filter: wet includes resident and connector nodes;
-            dry selects bank nodes outside the finite transit set. Both filters
+            dry selects bank nodes outside the finite transit set. Strict
+            zero-volume rows belong to neither component side. Both filters
             may be combined, selecting their intersection.
 
         Returns

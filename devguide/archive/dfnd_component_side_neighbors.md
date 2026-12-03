@@ -76,3 +76,10 @@ complete adjacency and preserve reciprocal membership; combined filters select
 the intersection. Invalid selections and absent role context are rejected.
 Repeated queries do not scan every node. Reconcile the method explanation and
 support receipt; archive this bounded report after its guards pass.
+
+## Strict shared-face follow-up, 2026-12-02
+
+Under `shared_faces`, exactly flat rows remain in the mesh and belong to
+neither volume-carrying component side. The
+[selector correction](dfnd_flat_component_neighbors.md) verifies this distinction
+on the same mesh at a dry probe and a wet probe.

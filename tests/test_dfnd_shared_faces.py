@@ -59,6 +59,37 @@ def test_symmetric_cell_can_have_a_region_without_an_exit(radius, regions, ports
         assert [c.family for c in topo.dfnd.dfn.components.wet] == ['void']
 
 
+def test_strict_dry_graph_keeps_solid_cells_and_their_shared_faces():
+    data = strict_result('parallel_passages', 20.0).dfnd
+    cells = data.dfn.region_graph['cells']
+    solid = {c['tetrahedron_id'] for c in cells if c['rule'] != 'flat'}
+    assert len(solid) == 28 and len(cells) == 31
+    assert all(not c['region_ids'] for c in cells)
+    banks = data.dfn.components.dry
+    assert Counter(i for bank in banks for i in bank.node_indices) == Counter(solid)
+    for bank in banks:
+        assert set(bank.tetrahedron_support) == {
+            tuple(cells[i]['atom_indices']) for i in bank.node_indices
+        }
+        assert bank.interface_ids
+    dry_edges = {
+        (edge['source_tetrahedron_id'], edge['target_tetrahedron_id'])
+        for bank in banks
+        for edge in bank.raw_record['dry_edges']
+    }
+    expected_edges = {
+        (i, j) for i in solid for j in data.mesh.neighbors(i) if j in solid and i < j
+    }
+    assert dry_edges == expected_edges and dry_edges
+    for cell in cells:
+        i = cell['tetrahedron_id']
+        neighbors = data.mesh.neighbors(i)
+        assert data.dfn.graph.neighbors(i) == neighbors
+        assert data.dfn.graph.neighbors(i, component_side='dry') == [
+            j for j in neighbors if j in solid
+        ]
+
+
 def test_strict_graph_has_reciprocal_patches_and_separate_component_supports():
     topo = strict_result('parallel_passages', 1.4)
     data = topo.dfnd
@@ -68,6 +99,13 @@ def test_strict_graph_has_reciprocal_patches_and_separate_component_supports():
         2: 14,
     }
     assert sum(c['rule'] == 'flat' for c in g['cells']) == 3
+    assert not data.dfn.components.dry
+    for cell in g['cells']:
+        tid = cell['tetrahedron_id']
+        assert data.dfn.graph.neighbors(tid, component_side='dry') == []
+        assert data.dfn.graph.neighbors(tid, component_side='wet') == [
+            n for n in data.mesh.neighbors(tid) if g['cells'][n]['region_ids']
+        ]
     for component in g['components']:
         start = component['region_ids'][0]
         reached, stack = {start}, [start]

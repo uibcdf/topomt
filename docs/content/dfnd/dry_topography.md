@@ -20,6 +20,12 @@ centers; it is not literally a piece of atomic material. Likewise, a wet carrier
 tetrahedron is not entirely solvent. Their complementary node sets do not prove
 a physical partition into molecular solid and accessible liquid.
 
+With `connectivity_policy='shared_faces'`, every full-dimensional tetrahedron
+with zero accessible probe-center regions belongs to a dry bank. Even when a
+short geometric test proves it dry, its mesh ID, four source atoms and shared
+faces remain available. Exactly flat mesh rows retain their geometric adjacency
+and carry no three-dimensional bank membership.
+
 ## Bank connectivity
 
 Under the default `dry_adjacency='face'`, two bank nodes connect only when
@@ -49,6 +55,12 @@ without requiring a public protrusion class.
 
 A single bank can carry several lobes, ridges, rims and buried regions. Its
 connected-component count therefore cannot be used as a protrusion count.
+
+For a strict result, inspect `topography.dfnd.dfn.components.dry`. Each bank's
+`node_indices` identifies its tetrahedra and `tetrahedron_support` records their
+atom quadruplets. The bank's `raw_record['dry_edges']` gives the shared faces
+linking dry cells. Use the recorded hull exposure and face depth to distinguish
+the outer layer from the core before measuring outward relief.
 
 ## From bank support to relief
 
