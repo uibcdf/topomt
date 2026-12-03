@@ -127,13 +127,40 @@ def _clipped_skeletons(corners, cuts, spatial):
         yield vertices, edges
 
 
+def _free_skeleton(atlas, corners, owners, cuts, spatial):
+    """Label free vertices by the smallest point of their connected component."""
+    cells = {}
+    partition = Partition()
+    for i, (vertices, edges) in zip(
+        owners, _clipped_skeletons(corners, cuts, spatial), strict=True
+    ):
+        if not vertices:
+            continue
+        cells[i] = vertices
+        free = {p for p in vertices if atlas.power(p, i) > 0}
+        for p in free:
+            partition.parent.setdefault(p, p)
+        for a, b in edges:
+            if a in free and b in free and partition.root(a) != partition.root(b):
+                if atlas.clear_segment(a, b, i):
+                    partition.join(a, b)
+    labels = {}
+    for group in partition.groups():
+        witness = min(group)
+        labels.update((v, witness) for v in group)
+    return cells, labels
+
+
 class PowerSupport:
     """Connected free pieces of a convex simplex, with strict point location."""
 
     def __init__(self, atlas, corners, values, spatial):
         self.atlas = atlas
-        self.cells = {}
-        partition = Partition()
+        # A closed ball that contains every corner contains the whole convex
+        # support, even when its atom is outside that support.
+        if not values or any(max(row) <= 0 for row in values.values()):
+            self.cells, self.labels, self.pieces = {}, {}, ()
+            return
         # Power differences are affine. Strict dominance at all corners removes
         # an owner throughout this simplex, including its entire boundary.
         owners = []
@@ -148,26 +175,24 @@ class PowerSupport:
                 if any(x > y for x, y in zip(values[i], values[j])):
                     yield atlas.bisector(i, j)
 
-        skeletons = _clipped_skeletons(corners, (planes(i) for i in owners), spatial)
-        for i, (vertices, edges) in zip(owners, skeletons, strict=True):
-            if not vertices:
-                continue
-            self.cells[i] = vertices
-            free = {p for p in vertices if atlas.power(p, i) > 0}
-            for p in free:
-                partition.parent.setdefault(p, p)
-            for a, b in edges:
-                if a in free and b in free and atlas.clear_segment(a, b, i):
-                    partition.join(a, b)
-        self.labels = {}
-        for group in partition.groups():
-            witness = min(group)
-            self.labels.update((v, witness) for v in group)
+        self.cells, self.labels = _free_skeleton(
+            atlas, corners, owners, (planes(i) for i in owners), spatial
+        )
         self.pieces = tuple(sorted(set(self.labels.values())))
+
+    def locate_free(self, point):
+        """Locate a witness already certified free on a contained support."""
+        if len(self.pieces) == 1:
+            return self.pieces[0]
+        return self.locate(point)
 
     def locate(self, point):
         if point in self.labels:
             return self.labels[point]
+        if not self.pieces:
+            raise ValueError(
+                'Point location requires a strictly free point on the support'
+            )
         atlas = self.atlas
         i = min(self.cells, key=lambda j: (atlas.power(point, j), j))
         if atlas.power(point, i) <= 0:
@@ -191,7 +216,9 @@ class ProbeAtlas:
             *(x.denominator for row in [*coordinates, expanded] for x in row)
         )
         self.xyz = [tuple(int(x * self.scale) for x in row) for row in coordinates]
-        self.weights = [int(r * self.scale) ** 2 for r in expanded]
+        self.radii = [int(r * self.scale) for r in expanded]
+        self.weights = [r * r for r in self.radii]
+        self.edge_lengths2 = {}
         # At coincident centers only the largest expanded obstacle matters.
         strongest = {}
         for i, center in enumerate(self.xyz):
@@ -250,8 +277,49 @@ class ProbeAtlas:
             self.corner_powers[v] = powers, ranked
         return self.corner_powers[v]
 
+    def _edge_length2(self, a, b):
+        key = (a, b) if a < b else (b, a)
+        if key not in self.edge_lengths2:
+            delta = sub(self.xyz[a], self.xyz[b])
+            self.edge_lengths2[key] = dot(delta, delta)
+        return self.edge_lengths2[key]
+
+    def _boundary_covered(self, ids):
+        """Certify an entire atomic edge or triangle using its vertex balls."""
+        a, b = ids[:2]
+        ab = self._edge_length2(a, b)
+        ra, rb = self.radii[a], self.radii[b]
+        if len(ids) == 2:
+            return ab <= (ra + rb) ** 2
+        c = ids[2]
+        ac, bc = self._edge_length2(a, c), self._edge_length2(b, c)
+        rc = self.radii[c]
+        wa, wb, wc = self.weights[a], self.weights[b], self.weights[c]
+        if max(ab, ac) <= wa or max(ab, bc) <= wb or max(ac, bc) <= wc:
+            return True
+        if ab > (ra + rb) ** 2 or ac > (ra + rc) ** 2 or bc > (rb + rc) ** 2:
+            return False
+        # The barycentric mean of the vertex powers is a concave quadratic
+        # bounding their minimum from above. Its maximum on each edge is
+        # nonpositive when the endpoint balls overlap. Only an interior
+        # equal-power point can then give a positive maximum on the triangle.
+        twice_dot = ab + ac - bc  # twice the scalar product AB · AC
+        determinant = 4 * ab * ac - twice_dot * twice_dot
+        x, y = ab + wa - wb, ac + wa - wc
+        bary_b, bary_c = 2 * ac * x - twice_dot * y, 2 * ab * y - twice_dot * x
+        if (
+            determinant == 0
+            or bary_b <= 0
+            or bary_c <= 0
+            or bary_b + bary_c >= determinant
+        ):
+            return True
+        return ac * x * x - twice_dot * x * y + ab * y * y <= determinant * wa
+
     def _build(self, ids):
         corners = tuple(self.xyz[v] for v in ids)
+        if len(ids) in (2, 3) and self._boundary_covered(ids):
+            return PowerSupport(self, corners, {}, False)
         rows = [self._corner_row(v) for v in ids]
         # One vertex atom has power <= upper at every corner. If a site's
         # power exceeds upper at all corners, their affine power difference
@@ -311,7 +379,7 @@ class ProbeAtlas:
         pieces = {p: [] for p in interior.pieces}
         for face in planes:
             for p in self.support(face).pieces:
-                pieces[interior.locate(p)].append((face, p))
+                pieces[interior.locate_free(p)].append((face, p))
         return 'spatial', list(pieces.items())
 
     def regions(self, ids, planes):
@@ -349,7 +417,9 @@ class ProbeAtlas:
         for a, b in combinations(visible, 2):
             edge = tuple(sorted(set(a) & set(b)))
             for p in self.support(edge).pieces:
-                groups.join((a, surfaces[a].locate(p)), (b, surfaces[b].locate(p)))
+                groups.join(
+                    (a, surfaces[a].locate_free(p)), (b, surfaces[b].locate_free(p))
+                )
         pieces = {groups.root(g[0]): sorted(g) for g in groups.groups()}
         for f, p in ports:
             if f in visible:

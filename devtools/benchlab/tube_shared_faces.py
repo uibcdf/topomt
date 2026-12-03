@@ -16,11 +16,13 @@ import pyunitwizard as puw
 import topomt as tpm
 from devtools.benchlab.ball_study import quantity, read
 from devtools.benchlab.check_shared_faces import check_witness_partitions
+from devtools.benchlab.dry_prefilter import geometry_record
 from devtools.benchlab.rust_clipping import native_clipping
 from devtools.reference_validator.model import Atom, Model, point, record_digest
 from devtools.reference_validator.verify.context import CheckedTopology
 
-LAB = Path(__file__).resolve().parents[2] / 'docs/content/benchlab/synthetic'
+ROOT = Path(__file__).resolve().parents[2]
+LAB = ROOT / 'docs/content/benchlab/synthetic'
 CAPSULE = LAB / 'artifacts/tube_reference_comparison_v1'
 
 
@@ -44,7 +46,36 @@ def _fixture(profile):
     return system, fixture, digest
 
 
-def _run(profile, archive, members, rust_library, check_reference):
+def _check_record(name, result):
+    wet = read(LAB / 'artifacts/tube_shared_faces_v1.json')['profiles'][name]
+    dry_record = (
+        ROOT / 'devguide/DFND/corrections/protein_dry_prefilter_2026_12_02.json'
+    )
+    dry = read(dry_record)['synthetic_checks']['tube_profiles'][name]
+    for expected, fields in (
+        (
+            wet,
+            (
+                'model_sha256',
+                'graph_sha256',
+                'public_ids_sha256',
+                'features',
+                'regions',
+                'openings',
+                'cells',
+                'atoms',
+            ),
+        ),
+        (dry, ('scientific_graph_sha256', 'dry_sha256', 'dry_counts')),
+    ):
+        for field in fields:
+            if result[field] != expected[field]:
+                raise ValueError(f'{name} differs from the recorded {field}')
+
+
+def _run(
+    profile, archive, members, rust_library, check_reference, *, check_record=False
+):
     name = profile['id']
 
     def member(relative):
@@ -131,6 +162,9 @@ def _run(profile, archive, members, rust_library, check_reference):
         result['reference'] = check_witness_partitions(
             graph, CheckedTopology(model, proof)
         )
+    if check_record:
+        result.update(geometry_record(topo))
+        _check_record(name, result)
     return result
 
 
@@ -141,6 +175,11 @@ if __name__ == '__main__':
     parser.add_argument('--profile', choices=profiles, action='append')
     parser.add_argument('--rust-library', type=Path)
     parser.add_argument('--check-reference', action='store_true')
+    parser.add_argument(
+        '--check-record',
+        action='store_true',
+        help='verify the complete archived wet and dry graphs and public features',
+    )
     args = parser.parse_args()
     path = CAPSULE / 'receiving.zip'
     if sha256(path.read_bytes()).hexdigest() != summary['archive_sha256']:
@@ -153,5 +192,6 @@ if __name__ == '__main__':
                 summary['members'],
                 args.rust_library,
                 args.check_reference,
+                check_record=args.check_record,
             )
             print(json.dumps(row, sort_keys=True), flush=True)

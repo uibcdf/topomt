@@ -1,4 +1,4 @@
-"""Load the explicit development-only Rust clipping experiment."""
+"""Load the development-only Rust kernel for exact power-cell supports."""
 
 from contextlib import contextmanager
 from fractions import Fraction
@@ -26,12 +26,26 @@ def _cartesian(h):
 
 @contextmanager
 def native_clipping(library: Path):
-    """Use one Rust call per simplex or overlap polygon, only inside the pilot."""
+    """Use the selected native support kernel inside a benchmark context."""
     spec = spec_from_file_location('_dfn_clip', library.resolve(strict=True))
     if spec is None or spec.loader is None:
         raise ValueError('Expected a compiled Rust Python extension')
     extension = module_from_spec(spec)
     spec.loader.exec_module(extension)
+
+    def partition(atlas, corners, owners, cuts, spatial):
+        planes = [[(*normal, offset) for normal, offset in group] for group in cuts]
+        sites = [(*atlas.xyz[i], atlas.weights[i]) for i in owners]
+        vertices, indices, labels = extension.free_skeleton(
+            [_homogeneous(p) for p in corners], planes, sites, spatial
+        )
+        points = [_cartesian(v) for v in vertices]
+        cells = {
+            owner: tuple(points[i] for i in ids)
+            for owner, ids in zip(owners, indices, strict=True)
+            if ids
+        }
+        return cells, {points[i]: points[witness] for i, witness in labels}
 
     def skeletons(corners, cuts, spatial):
         planes = [[(*normal, offset) for normal, offset in group] for group in cuts]
@@ -41,5 +55,11 @@ def native_clipping(library: Path):
             points = [_cartesian(v) for v in vertices]
             yield tuple(sorted(points)), [(points[a], points[b]) for a, b in edges]
 
-    with patch.object(probe_regions, '_clipped_skeletons', skeletons):
+    # Keep the older clipping-only library usable for matched comparisons.
+    target = (
+        patch.object(probe_regions, '_free_skeleton', partition)
+        if hasattr(extension, 'free_skeleton')
+        else patch.object(probe_regions, '_clipped_skeletons', skeletons)
+    )
+    with target:
         yield

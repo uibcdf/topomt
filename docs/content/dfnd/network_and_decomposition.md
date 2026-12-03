@@ -69,6 +69,16 @@ invalidates the radial argument, DFND clips the full three-dimensional
 power diagram to that tetrahedron and follows the strictly free vertices
 and edges in each clipped cell.
 
+A blocked face can often be identified before constructing its power cells.
+On an atomic edge, two expanded endpoint balls cover the segment as soon as
+their radii sum to its length. On a triangle, even three covered edges can
+surround a small free patch. DFND also bounds the minimum atom power throughout
+the triangle before declaring the whole face covered. An inconclusive test
+leads to the usual all-atom calculation, which can find several separate
+patches. A blocked face prevents crossing there. The tetrahedron on either
+side still receives an interior classification, including any enclosed free
+region, and every solid dry tetrahedron remains in the [bank graph](dry_topography.md#bank-connectivity).
+
 Two exact tests reduce the work on larger atom selections. At an equal-power
 point, subtracting two atom powers cancels the squared length of the point.
 DFND clears the common denominator once and compares the remaining integers

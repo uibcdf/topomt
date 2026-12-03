@@ -7,6 +7,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+mod support;
 
 // Cartesian coordinates are (X/W, Y/W, Z/W), with positive W and primitive
 // integer coefficients. A Cartesian plane is nx*x + ny*y + nz*z <= offset.
@@ -35,7 +36,11 @@ fn intersection(a: &Point, b: &Point, u: &BigInt, v: &BigInt) -> Point {
 }
 
 fn coord_cmp(a: &Point, b: &Point, i: usize) -> Ordering {
-    (&a[i] * &b[3]).cmp(&(&b[i] * &a[3]))
+    if a[3] == b[3] {
+        a[i].cmp(&b[i])
+    } else {
+        (&a[i] * &b[3]).cmp(&(&b[i] * &a[3]))
+    }
 }
 
 fn left_turn(a: &Point, b: &Point, c: &Point, i: usize, j: usize) -> bool {
@@ -76,7 +81,40 @@ fn append_distinct(polygon: &mut Vec<Point>, p: &Point) {
     }
 }
 
-fn cut(faces: &mut Faces, plane: &Plane, spatial: bool) {
+fn crosses(a: &BigInt, b: &BigInt) -> bool {
+    matches!(
+        (a.sign(), b.sign()),
+        (Sign::Minus, Sign::Plus) | (Sign::Plus, Sign::Minus)
+    )
+}
+
+fn cut_polygon(faces: &mut Faces, plane: &Plane) {
+    let polygon = &faces[0];
+    let values: Vec<_> = polygon.iter().map(|p| evaluate(plane, p)).collect();
+    if values.iter().all(|h| !h.is_positive()) {
+        return;
+    }
+    let mut retained = Vec::new();
+    let mut a = polygon.len() - 1;
+    for b in 0..polygon.len() {
+        if crosses(&values[a], &values[b]) {
+            append_distinct(
+                &mut retained,
+                &intersection(&polygon[a], &polygon[b], &values[a], &values[b]),
+            );
+        }
+        if !values[b].is_positive() {
+            append_distinct(&mut retained, &polygon[b]);
+        }
+        a = b;
+    }
+    faces.clear();
+    if !retained.is_empty() {
+        faces.push(retained);
+    }
+}
+
+fn cut_spatial(faces: &mut Faces, plane: &Plane) {
     let mut values = HashMap::new();
     for p in faces.iter().flatten() {
         values.entry(p).or_insert_with(|| evaluate(plane, p));
@@ -96,19 +134,14 @@ fn cut(faces: &mut Faces, plane: &Plane, spatial: bool) {
         for b in face {
             let u = &values[a];
             let v = &values[b];
-            if matches!(
-                (u.sign(), v.sign()),
-                (Sign::Minus, Sign::Plus) | (Sign::Plus, Sign::Minus)
-            ) {
+            if crosses(u, v) {
                 let p = intersection(a, b, u, v);
                 append_distinct(&mut polygon, &p);
-                if spatial {
-                    section.insert(p);
-                }
+                section.insert(p);
             }
             if !v.is_positive() {
                 append_distinct(&mut polygon, b);
-                if spatial && v.is_zero() {
+                if v.is_zero() {
                     section.insert(b.clone());
                 }
             }
@@ -143,7 +176,11 @@ fn facets(corners: &[Point], spatial: bool) -> Faces {
 fn clip_owner(domain: &[Vec<Point>], cuts: &[Plane], spatial: bool) -> Skeleton {
     let mut cell = domain.to_vec();
     for plane in cuts {
-        cut(&mut cell, plane, spatial);
+        if spatial {
+            cut_spatial(&mut cell, plane);
+        } else {
+            cut_polygon(&mut cell, plane);
+        }
         if cell.is_empty() {
             return (vec![], vec![]);
         }
@@ -173,6 +210,16 @@ fn clip_owner(domain: &[Vec<Point>], cuts: &[Plane], spatial: bool) -> Skeleton 
     (vertices, edges.into_iter().collect())
 }
 
+fn check_domain(corners: &[Point], spatial: bool) -> PyResult<()> {
+    if corners.is_empty()
+        || (spatial && corners.len() != 4)
+        || corners.iter().any(|p| !p[3].is_positive())
+    {
+        return Err(PyValueError::new_err("Expected homogeneous points with positive denominator and four corners for a spatial cell"));
+    }
+    Ok(())
+}
+
 #[pyfunction]
 fn clipped_skeletons(
     py: Python<'_>,
@@ -180,12 +227,7 @@ fn clipped_skeletons(
     cuts: Vec<Vec<Plane>>,
     spatial: bool,
 ) -> PyResult<Vec<Skeleton>> {
-    if corners.is_empty()
-        || (spatial && corners.len() != 4)
-        || corners.iter().any(|p| !p[3].is_positive())
-    {
-        return Err(PyValueError::new_err("Expected homogeneous points with positive denominator and four corners for a spatial cell"));
-    }
+    check_domain(&corners, spatial)?;
     Ok(py.detach(move || {
         let domain = facets(&corners, spatial);
         cuts.iter()
@@ -194,9 +236,27 @@ fn clipped_skeletons(
     }))
 }
 
+#[pyfunction]
+fn free_skeleton(
+    py: Python<'_>,
+    corners: Vec<Point>,
+    cuts: Vec<Vec<Plane>>,
+    sites: Vec<Point>,
+    spatial: bool,
+) -> PyResult<support::FreeSkeleton> {
+    check_domain(&corners, spatial)?;
+    if cuts.len() != sites.len() || sites.iter().any(|s| s[3].is_negative()) {
+        return Err(PyValueError::new_err(
+            "Expected one center and nonnegative squared radius per owner",
+        ));
+    }
+    Ok(py.detach(move || support::free_skeleton(&corners, &cuts, &sites, spatial)))
+}
+
 #[pymodule]
 fn _dfn_clip(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(clipped_skeletons, m)?)?;
+    m.add_function(wrap_pyfunction!(free_skeleton, m)?)?;
     Ok(())
 }
 
@@ -209,6 +269,33 @@ mod tests {
     }
 
     #[test]
+    fn free_segments_keep_tangency_blocked_and_merge_a_clear_edge() {
+        let site = point(0, 0, 0, 1); // center and squared radius
+        for (height, expected) in [(9, 2), (10, 2), (11, 1)] {
+            let corners = vec![point(-19, height, 0, 10), point(21, height, 0, 10)];
+            let (vertices, _, labels) =
+                support::free_skeleton(&corners, &[vec![]], std::slice::from_ref(&site), false);
+            let reps: BTreeSet<_> = labels.iter().map(|(_, r)| *r).collect();
+            assert_eq!(labels.len(), 2);
+            assert_eq!(reps.len(), expected);
+            if expected == 1 {
+                assert!(vertices[*reps.first().unwrap()][0].is_negative());
+            }
+        }
+    }
+
+    #[test]
+    fn free_skeleton_keeps_an_isolated_vertex_and_excludes_contact() {
+        let corners = vec![point(0, 0, 0, 1), point(3, 0, 0, 1)];
+        let (_, _, labels) =
+            support::free_skeleton(&corners, &[vec![]], &[point(0, 0, 0, 9)], false);
+        assert!(labels.is_empty());
+        let (_, _, labels) =
+            support::free_skeleton(&corners, &[vec![]], &[point(0, 0, 0, 4)], false);
+        assert_eq!(labels.len(), 1);
+    }
+
+    #[test]
     fn exact_edge_intersection_and_reversed_orientation() {
         let ends = vec![point(0, 0, 0, 1), point(1, 0, 0, 1)];
         let cut = point(3, 0, 0, 1);
@@ -218,6 +305,34 @@ mod tests {
             assert_eq!(vertices, vec![point(0, 0, 0, 1), point(1, 0, 0, 3)]);
             assert_eq!(edges.len(), 1);
         }
+    }
+
+    #[test]
+    fn two_owners_share_one_rational_vertex_and_use_cartesian_witness_order() {
+        // Along y=2, both atoms (at x=0 and x=2) are below the free interval.
+        // The left endpoint 4/5 has a larger raw numerator than the midpoint 1.
+        let corners = [point(4, 10, 0, 5), point(7, 8, 0, 4)];
+        let sites = [point(0, 0, 0, 1), point(2, 0, 0, 1)];
+        let cuts = [vec![point(1, 0, 0, 1)], vec![point(-1, 0, 0, -1)]];
+        let (points, cells, labels) = support::free_skeleton(&corners, &cuts, &sites, false);
+        assert_eq!(points.len(), 3);
+        assert_eq!(cells[0][1], cells[1][0]);
+        assert_eq!(points[cells[0][1]], point(1, 2, 0, 1));
+        assert_eq!(labels.len(), 3);
+        assert!(labels.iter().all(|(_, id)| points[*id] == corners[0]));
+    }
+
+    #[test]
+    fn planar_cuts_retain_tangent_edge_then_singleton() {
+        let corners = vec![point(0, 0, 0, 1), point(3, 0, 0, 1), point(0, 4, 0, 1)];
+        let domain = vec![corners];
+        let edge = point(0, 1, 0, 0);
+        let (vertices, edges) = clip_owner(&domain, std::slice::from_ref(&edge), false);
+        assert_eq!((vertices.len(), edges.len()), (2, 1));
+        assert_eq!(
+            clip_owner(&domain, &[edge, point(1, 0, 0, 0)], false),
+            (vec![point(0, 0, 0, 1)], vec![])
+        );
     }
 
     #[test]

@@ -1,0 +1,82 @@
+"""Exact shortcuts on DFND boundary supports."""
+
+from fractions import Fraction
+from itertools import permutations
+
+import pytest
+
+from topomt.dfnd.core import probe_regions as geometry
+
+
+def test_face_cover_meets_at_three_balls_and_retains_a_small_free_patch(monkeypatch):
+    corners = [(-3, 0, 0), (3, 0, 0), (0, 4, 0)]
+    critical = Fraction(25, 8)
+    below = geometry.ProbeAtlas(corners, [critical - Fraction(1, 2**75)] * 3, 0)
+    face = below.support((0, 1, 2))
+    assert len(face.pieces) == 1
+    assert face.locate((0, Fraction(7, 8) * below.scale, 0)) == face.pieces[0]
+    for radius in (critical, critical + Fraction(1, 2**75)):
+        atlas = geometry.ProbeAtlas(corners, [radius] * 3, 0)
+        monkeypatch.setattr(
+            atlas,
+            '_corner_row',
+            lambda *_: pytest.fail('covered triangle reached atom search'),
+        )
+        support = atlas.support((0, 1, 2))
+        assert support.pieces == ()
+        with pytest.raises(ValueError):
+            support.locate((0, 0, 0))
+
+
+def test_unequal_endpoint_balls_cover_edge_at_exact_contact(monkeypatch):
+    corners = [(0, 0, 0), (5, 0, 0)]
+    atlas = geometry.ProbeAtlas(corners, [1, 4], 0)
+    monkeypatch.setattr(
+        atlas, '_corner_row', lambda *_: pytest.fail('covered edge reached atom search')
+    )
+    assert atlas.support((0, 1)).pieces == ()
+    below = geometry.ProbeAtlas(corners, [1, 4 - Fraction(1, 2**70)], 0)
+    assert len(below.support((0, 1)).pieces) == 1
+
+
+def test_one_piece_receives_an_already_free_witness_without_point_location(monkeypatch):
+    atlas = geometry.ProbeAtlas([(-3, 0, 0), (3, 0, 0)], [1, 1], 0)
+    support = atlas.support((0, 1))
+    witness = support.locate((0, 0, 0))
+    with pytest.raises(ValueError):
+        support.locate(atlas.xyz[0])
+    monkeypatch.setattr(
+        support, 'locate', lambda *_: pytest.fail('repeated certified location')
+    )
+    assert support.locate_free((0, 0, 0)) == witness
+
+
+@pytest.mark.parametrize(
+    'triangle,radii',
+    [
+        ([(0, 0, 0), (6, 0, 0), (0, 3, 0)], [4, 3, 2]),
+        ([(0, 0, 0), (7, 0, 0), (2, 1, 0)], [3, 4, 2]),
+        ([(0, 0, 0), (7, 0, 0), (2, 0, 0)], [3, 4, 2]),
+        ([(0, 0, 0), (6, 0, 0), (0, 3, 0)], [1, 2, 1]),
+    ],
+)
+def test_face_certificate_agrees_with_exact_clipping_for_every_vertex_order(
+    triangle, radii
+):
+    atlas = geometry.ProbeAtlas(triangle, radii, 0)
+    for ids in permutations(range(3)):
+        corners = tuple(atlas.xyz[i] for i in ids)
+        values = {i: tuple(atlas.power(p, i) for p in corners) for i in ids}
+        reference = geometry.PowerSupport(atlas, corners, values, False)
+        assert atlas.support(ids).pieces == reference.pieces
+
+
+def test_single_covering_external_ball_skips_clipping_on_overlap_polygon(monkeypatch):
+    corners = [(0, 0, 0), (3, 0, 0), (0, 3, 0)]
+    atlas = geometry.ProbeAtlas([*corners, (0, 0, 4)], [1, 1, 1, 5], 0)
+    monkeypatch.setattr(
+        geometry,
+        '_free_skeleton',
+        lambda *_: pytest.fail('covered polygon reached clipping'),
+    )
+    assert atlas.polygon(tuple(corners)).pieces == ()

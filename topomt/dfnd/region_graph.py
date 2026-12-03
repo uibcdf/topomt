@@ -115,7 +115,7 @@ def build_region_graph(network, probe):
         if a not in free_faces or b not in free_faces:
             continue
         for p in atlas.polygon(polygon).pieces:
-            sides = [patch_ids[f, atlas.support(f).locate(p)] for f in (a, b)]
+            sides = [patch_ids[f, atlas.support(f).locate_free(p)] for f in (a, b)]
             members = [patches[pid]['region_ids'][0] for pid in sides]
             connected.join(*members)
             sid = len(seams)
@@ -156,8 +156,8 @@ def build_region_graph(network, probe):
             continue  # A free edge point would have a free neighborhood on both faces.
         for point in atlas.support(edge).pieces:
             opening_sets.join(
-                patch_ids[a, atlas.support(a).locate(point)],
-                patch_ids[b, atlas.support(b).locate(point)],
+                patch_ids[a, atlas.support(a).locate_free(point)],
+                patch_ids[b, atlas.support(b).locate_free(point)],
             )
 
     _region_supports(cells, nodes, patches)

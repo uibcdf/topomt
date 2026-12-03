@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+import pytest
+
 from devtools.reference_validator.model import decode_scalar, record_digest
 from devtools.reference_validator.volume_request import VolumeRequest
 
@@ -12,6 +14,28 @@ BASE = (
     Path(__file__).resolve().parents[1]
     / 'docs/content/benchlab/synthetic/artifacts/tube_reference_comparison_v1'
 )
+
+
+def test_tube_replay_requires_the_recorded_wet_and_dry_graphs():
+    from devtools.benchlab.tube_shared_faces import _check_record
+
+    name = 'narrow_1_4'
+    wet = json.loads((BASE.parent / 'tube_shared_faces_v1.json').read_text())[
+        'profiles'
+    ][name]
+    dry_file = (
+        Path(__file__).resolve().parents[1]
+        / 'devguide/DFND/corrections/protein_dry_prefilter_2026_12_02.json'
+    )
+    dry = json.loads(dry_file.read_text())['synthetic_checks']['tube_profiles'][name]
+    row = dict(
+        wet,
+        **{k: dry[k] for k in ('dry_sha256', 'dry_counts', 'scientific_graph_sha256')},
+    )
+    _check_record(name, row)
+    for field in ('graph_sha256', 'public_ids_sha256', 'dry_sha256'):
+        with pytest.raises(ValueError, match=field):
+            _check_record(name, dict(row, **{field: 'altered'}))
 
 
 def test_strict_tube_profiles_match_the_same_certified_models():
