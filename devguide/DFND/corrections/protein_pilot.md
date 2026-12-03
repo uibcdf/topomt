@@ -173,3 +173,9 @@ OpenCASTp feature locations against the dated record.
 python -m devtools.benchlab.protein_shared_faces --system 1crn --opencastp --check
 python -m devtools.benchlab.protein_shared_faces --system 2lyz --opencastp --check --rust-library "$dfn_clip"
 ```
+
+The December 3 replay checks the previously recorded strict graph, public
+identities and full dry-bank geometry on these same inputs. See the
+[ordinary Python implementation](../../archive/dfnd_python_planar_clipping.md)
+and the [native kernel and worker comparison](../../archive/dfnd_shared_supports_workers.md)
+for the subsequent timings and commands.

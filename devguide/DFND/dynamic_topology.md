@@ -70,6 +70,17 @@ observes a known closure during a five-step synthetic OpenMM integration.
 A production reporter, live protein performance and GPU acceleration still
 need qualification.
 
+On the two pinned protein structures the development Rust kernel now holds
+the exact power cells and answers point-location queries directly. A pool
+can partition work within a frame by assigning each requested edge, face
+or tetrahedron interior to one worker. Reusing that pool across queries
+rebuilds geometry from the current coordinates on every call. Mesh row IDs,
+atom-defined supports, dry adjacencies and canonical witnesses retain their
+usual meaning. Timings include molecular receiving and assembly. The
+comparison also measures contiguous and spatial splits into two processes
+and distinguishes pool startup from the first public query in a new
+interpreter. [Matched timings and controls](../archive/dfnd_shared_supports_workers.md)
+
 ### Obstacle information needed by a local decision
 
 The current development direction is geometric. A fifth center outside the

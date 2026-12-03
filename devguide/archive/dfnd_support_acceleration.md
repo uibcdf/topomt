@@ -243,3 +243,12 @@ Sphinx built HTML with one worker and warnings as errors using the installed
 documentation extensions from the auxiliary topomt-dev environment. The
 full project suite, wheel matrix and live protein MD timings remain outside
 this source checkpoint.
+
+### December 3 follow-up
+
+The [worker experiment](dfnd_shared_supports_workers.md) measured the cost
+of duplicate boundaries and the benefit of building each requested support
+once. Its Rust kernel retains the exact atom frame and uses coordinate
+windows for atomic supports. The [Python clipping study](dfnd_python_planar_clipping.md)
+records the separate improvement available in an ordinary installation.
+The timings above describe the earlier source revision.

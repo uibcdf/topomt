@@ -35,6 +35,15 @@ and a development Rust kernel for connected free regions. The comparison
 checks every rational witness, opening, public feature identity and dry bank
 against the same protein inputs. [Single-core study](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_support_acceleration.md)
 
+The ordinary Python implementation now carries planar intersections through
+successive cuts as exact integers with a common denominator. In a separate
+development experiment, two threads can also build different supports of
+the same frame in Rust. Each edge and face is built once, even when two
+tetrahedra in different batches need it. The measurements distinguish the
+first query in a process from later queries on the same coordinates.
+[Python timings](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_python_planar_clipping.md) ·
+[Single-frame worker comparison](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_shared_supports_workers.md)
+
 ## Molecular study units
 
 The pilot covers one frame per structure. Each full molecular study unit
