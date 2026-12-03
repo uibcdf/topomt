@@ -5,8 +5,12 @@ This repository implements the common issue-backed lifecycle defined by
 
 ## Identity and ownership
 
-Component-local work uses `uibcdf/topomt#<number>`. Suite-wide rules and coordinated
-changes use `uibcdf/molsyssuite`. Open the owning issue before creating a queued record.
+Open the owning issue before creating a queued record. For new TopoMT work, use
+its full `https://git.uibcdf.org/MolI/topomt/issues/<number>` URL in the report.
+Suite-wide rules and coordinated changes belong in MolSysSuite. Use full Forgejo
+URLs for new cross-repository dependencies. Preserve historical
+`uibcdf/topomt#<number>` references and use the [issue map](ISSUE_TRACKING.md)
+to find their Forgejo counterparts.
 Every queued document has an issue, although an incoming issue may await triage without
 a document.
 

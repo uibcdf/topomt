@@ -1,6 +1,6 @@
 ---
 summary: One line describing the independently closable theme.
-issue: uibcdf/topomt#1
+issue: https://git.uibcdf.org/MolI/topomt/issues/1
 status: open
 opened: 2026-01-01
 closed:

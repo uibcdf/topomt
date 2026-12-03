@@ -10,12 +10,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEVGUIDE = ROOT / 'devguide'
 REPOSITORY = 'uibcdf/topomt'
+FORGEJO = 'https://git.uibcdf.org'
 OPEN_STATUSES = ('active', 'partial', 'blocked', 'open')
 CLOSED_STATUSES = ('resolved', 'withdrawn', 'superseded')
 VERIFICATIONS = {'reproduced', 'measured', 'inspected', 'upstream', 'asserted'}
 SEVERITIES = {'critical', 'high', 'medium', 'low'}
-OWN_ISSUE = re.compile(rf'^{re.escape(REPOSITORY)}#[1-9]\d*$')
-ISSUE = re.compile(r'^[\w.-]+/[\w.-]+#[1-9]\d*$')
+OWN_ISSUE = re.compile(
+    rf'^(?:{re.escape(FORGEJO)}/MolI/topomt/issues/|{re.escape(REPOSITORY)}#)[1-9]\d*$'
+)
+ISSUE = re.compile(
+    rf'^(?:{re.escape(FORGEJO)}/[\w.-]+/[\w.-]+/issues/|[\w.-]+/[\w.-]+#)[1-9]\d*$'
+)
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 GUARD = re.compile(
     r'^(?:tests|devtools/tests)/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py'
@@ -133,7 +138,10 @@ def validate_report(report: Report) -> list[str]:
         if not fields.get(key)
     ]
     if not OWN_ISSUE.fullmatch(str(fields.get('issue', ''))):
-        errors.append(f'{prefix}: issue must be {REPOSITORY}#<positive integer>')
+        errors.append(
+            f'{prefix}: issue must be a full TopoMT Forgejo issue URL '
+            f'or a historical {REPOSITORY}#<number>'
+        )
     if not DATE.fullmatch(str(fields.get('opened', ''))):
         errors.append(f'{prefix}: opened must be an ISO date')
 
