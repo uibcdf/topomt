@@ -1,0 +1,222 @@
+{
+  "source_revision": "6c9948a53962dedba710bbe649deb7e0804443c4",
+  "rust_extension_sha256": "44d004662df801ab45a27780e9619505543c09ede43616528cc56b0043208af6",
+  "probe_angstroms": 1.4,
+  "connectivity_policy": "shared_faces",
+  "dry_adjacency": "face",
+  "timing": "One public PDB-to-Topography query per fresh process. One pinned logical CPU, one numerical-library thread, niceness 10, 4 GiB address-space ceiling. Verification happens after the clock stops. Runs within pairs were off/on, on/off, off/on. The prefilter precedes the interior classification, after face-plane construction.",
+  "systems": {
+    "1crn": {
+      "expected": {
+        "pdb_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+        "input_arrays_sha256": "92794748423c7829efae56bf446122c81d63a66706e317f7eb75b8430a0faa44",
+        "probe_nm": 0.13999999999999999,
+        "public_identities_sha256": "78f54450a711c90512347d9d38cc173addeab7e2db4d678076d43e595828d53d",
+        "scientific_graph_sha256": "0150386d27f4045124ff70b89ed666c54fc66e16f8738ea32b41db42adaf7afa",
+        "dry_sha256": "2240a267967cbb9981c3cdeda0e9d82acc3f0209014920341dbe7bf3ff871c65",
+        "dry_counts": {
+          "cells": 1839,
+          "edges": 3571,
+          "banks": 1,
+          "interfaces": 214,
+          "motifs": 3
+        }
+      },
+      "certified_cells": 1277,
+      "trials": [
+        {
+          "pair": 1,
+          "filtered": false,
+          "seconds": 8.073779,
+          "peak_rss_kib": 375460,
+          "dry_digest_checked": false
+        },
+        {
+          "pair": 1,
+          "filtered": true,
+          "seconds": 7.966183,
+          "peak_rss_kib": 375116,
+          "dry_digest_checked": false
+        },
+        {
+          "pair": 2,
+          "filtered": true,
+          "seconds": 7.855081,
+          "peak_rss_kib": 375432,
+          "dry_digest_checked": false
+        },
+        {
+          "pair": 2,
+          "filtered": false,
+          "seconds": 8.098748,
+          "peak_rss_kib": 375376,
+          "dry_digest_checked": true
+        },
+        {
+          "pair": 3,
+          "filtered": false,
+          "seconds": 8.040551,
+          "peak_rss_kib": 375696,
+          "dry_digest_checked": true
+        },
+        {
+          "pair": 3,
+          "filtered": true,
+          "seconds": 8.049153,
+          "peak_rss_kib": 375444,
+          "dry_digest_checked": true
+        }
+      ]
+    },
+    "2lyz": {
+      "expected": {
+        "pdb_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+        "input_arrays_sha256": "91a512f5718814572d6ce83a66037a8d4f14df06119af6d91b2efb16c5e048d0",
+        "probe_nm": 0.13999999999999999,
+        "public_identities_sha256": "38660be63f0bd56f1c055b0e2f35ceeb80fdbdc282b7dd010ff9183d568b8377",
+        "scientific_graph_sha256": "028b17fd6062b6cde2c4f7f153937a5d451696acbd71794583a354a5cd9ef47d",
+        "dry_sha256": "36b6b85ee3c896dcbbbede22b6d5f770630b071b26630f68bf9101c6c1dcb03e",
+        "dry_counts": {
+          "cells": 5781,
+          "edges": 11165,
+          "banks": 3,
+          "interfaces": 794,
+          "motifs": 7
+        }
+      },
+      "certified_cells": 3913,
+      "trials": [
+        {
+          "pair": 1,
+          "filtered": false,
+          "seconds": 27.514057,
+          "peak_rss_kib": 612884,
+          "dry_digest_checked": false
+        },
+        {
+          "pair": 1,
+          "filtered": true,
+          "seconds": 27.007551,
+          "peak_rss_kib": 613024,
+          "dry_digest_checked": false
+        },
+        {
+          "pair": 2,
+          "filtered": true,
+          "seconds": 27.100065,
+          "peak_rss_kib": 613264,
+          "dry_digest_checked": true
+        },
+        {
+          "pair": 2,
+          "filtered": false,
+          "seconds": 28.358842,
+          "peak_rss_kib": 612980,
+          "dry_digest_checked": true
+        },
+        {
+          "pair": 3,
+          "filtered": false,
+          "seconds": 28.296952,
+          "peak_rss_kib": 613340,
+          "dry_digest_checked": true
+        },
+        {
+          "pair": 3,
+          "filtered": true,
+          "seconds": 27.741225,
+          "peak_rss_kib": 612880,
+          "dry_digest_checked": true
+        }
+      ]
+    }
+  },
+  "synthetic_checks": {
+    "local_partitions": {
+      "source_sha256": "ac3eb94420923a97151bbd5a21b8537bd173adc90234e03781d103a8dcb0fdfc",
+      "checked": 183,
+      "dry_prefilter_hits": 1
+    },
+    "tube_control": "docs/content/benchlab/synthetic/artifacts/tube_shared_faces_v1.json",
+    "tube_profiles": {
+      "narrow_1_2": {
+        "scientific_graph_sha256": "37844aa8349b0ce7432653a4c3149c59b16d38f2bf7797c7b6ee2ff2a5ddade8",
+        "dry_sha256": "618fc6d1ec02011aca62cf2995b91c5d5206935d48ae33a84e630f64018cfcbd",
+        "dry_counts": {
+          "cells": 388,
+          "edges": 715,
+          "banks": 1,
+          "interfaces": 122,
+          "motifs": 3
+        },
+        "cells": 445,
+        "dry_prefilter_hits": 140
+      },
+      "narrow_1_4": {
+        "scientific_graph_sha256": "cfb514d61805238d9d2d4b3738e383b2e4f5953665656256bdee146f08ccaca1",
+        "dry_sha256": "77455184462c971eb0e4e6ba2a84f4cee98ebf8c7f1bf8b9ea9ab2c5c6b0dd67",
+        "dry_counts": {
+          "cells": 402,
+          "edges": 746,
+          "banks": 1,
+          "interfaces": 116,
+          "motifs": 3
+        },
+        "cells": 445,
+        "dry_prefilter_hits": 175
+      },
+      "narrow_2_5": {
+        "scientific_graph_sha256": "52855c080b321e83377287ef8ebeba319cd564c7c8f3f65661ee8bd40a3e0592",
+        "dry_sha256": "8c8fda16cc0d4183326b8602931d8b155cb45d3eba813d8cf633d2bbbf596769",
+        "dry_counts": {
+          "cells": 445,
+          "edges": 867,
+          "banks": 1,
+          "interfaces": 46,
+          "motifs": 2
+        },
+        "cells": 445,
+        "dry_prefilter_hits": 318
+      },
+      "wide_1_4": {
+        "scientific_graph_sha256": "29f7dc2dc0bb8b753e40f4d4def2915146f70d89e70a137fb7c9d6b30cce3c3b",
+        "dry_sha256": "54c4ca7aae09f288ae3da562078b9d941887985822bbb84704cd99abceeff191",
+        "dry_counts": {
+          "cells": 270,
+          "edges": 462,
+          "banks": 1,
+          "interfaces": 156,
+          "motifs": 3
+        },
+        "cells": 347,
+        "dry_prefilter_hits": 52
+      },
+      "wide_2_5": {
+        "scientific_graph_sha256": "a5c71779cefa2aec1d0168cf139650b7b1dcf936d58525182376f098f2653845",
+        "dry_sha256": "f514a89c2d6dc36ec4ad976b11039dc4235a5e77adcaeb965a9c4c2a39ee6b30",
+        "dry_counts": {
+          "cells": 295,
+          "edges": 517,
+          "banks": 1,
+          "interfaces": 146,
+          "motifs": 3
+        },
+        "cells": 347,
+        "dry_prefilter_hits": 118
+      },
+      "wide_5_0": {
+        "scientific_graph_sha256": "69ef361031bbe735e46e6bcbe5b9ee2e358c46ce131555fcea7b35eebd82f31c",
+        "dry_sha256": "b6971f1ce3f4f6de6fa9816f89344d27c1e6a8ea2d8eefbb376743c5722864a4",
+        "dry_counts": {
+          "cells": 347,
+          "edges": 651,
+          "banks": 1,
+          "interfaces": 86,
+          "motifs": 2
+        },
+        "cells": 347,
+        "dry_prefilter_hits": 270
+      }
+    }
+  }
+}

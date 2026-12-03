@@ -94,8 +94,9 @@ Local support construction accounts for 61% and 66% of the public query on
 these frames. This makes strict vertex and edge clearance and grouping the
 connected free vertices worth testing inside Rust, while the clipped coordinates
 are still available as exact integers. The eligible dry cells already take
-little time at the current classification stage. Any saving from moving their
-rejection earlier in mesh preparation still needs a filter-on/filter-off trial.
+little time at the current classification stage. The later
+[paired filter trial](../../pending_proposals/dfnd_dry_tetrahedron_prefilter.md#paired-protein-timings)
+measures the gain at this stage and checks that all dry banks survive.
 
 ## Single-core latency
 

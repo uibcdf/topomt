@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from contextlib import nullcontext
 from hashlib import sha256
 from pathlib import Path
@@ -87,7 +88,11 @@ def _opencastp_comparison(net, graph, probe_nm):
 
 
 def run(
-    system: str, rust_library: Path | None = None, compare_opencastp: bool = False
+    system: str,
+    rust_library: Path | None = None,
+    compare_opencastp: bool = False,
+    *,
+    inspect_topography: Callable[[tpm.Topography], dict] | None = None,
 ) -> dict:
     """Measure one whole protein and retain comparable scientific identities."""
     pdb_sha256, selection, atoms = CASES[system]
@@ -152,6 +157,8 @@ def run(
             c['id']: len(c['opening_ids']) for c in graph['components']
         },
     )
+    if inspect_topography is not None:
+        report.update(inspect_topography(topo))
     if compare_opencastp:
         report['opencastp'] = _opencastp_comparison(net, graph, probe_nm)
     return report

@@ -106,6 +106,10 @@ precision/exactness claims still require evidence.
 DFND method documentation lives in `docs/content/dfnd/`. Changes to operators,
 query policies, catalog promotion, units or physical interpretation must review
 the corresponding chapters, derivations and worked example in the same delivery.
+When accelerating the strict DFN, keep every full-dimensional dry tetrahedron
+in the dry graph with its source atoms, face neighbors and boundary evidence.
+Solid-side relief and convexity studies need these records. Verify the dry
+graph as well as the accessible regions when testing an optimization.
 Use `devguide/DFND/documentation_checkpoint.md` for the source/evidence map and
 the executable example guard. Keep mathematical reference objects, implemented
 approximations and tested observations distinct. Reconcile corrected limitations

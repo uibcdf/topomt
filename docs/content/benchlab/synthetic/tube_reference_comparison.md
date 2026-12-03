@@ -35,6 +35,14 @@ the narrow tube is closed and the wide one remains open.
 | Wide, 77 argon atoms | 1.4 Å and 2.5 Å | 1 | 2 | 1 Channel, 2 Mouths |
 | Wide | 5.0 Å | 0 | 0 | Empty |
 
+The dry graph is available at all six probes. At 1.4 Å, 402 tetrahedra in
+the narrow tube and 270 in the wide tube are dry while a channel passes
+through the remaining carriers. Once the probe is fully excluded, all 445
+tetrahedra of the narrow tube form one dry bank with 867 shared-face edges.
+All 347 tetrahedra of the wide tube likewise form one bank, with 651 edges.
+These banks retain the atom supports needed to study the wall and its
+[surface relief](../../dfnd/dry_topography.md).
+
 At 1.4 Å the narrow tube blocks the straight axis. The independently
 checked bent path joins the ends, and the strict graph recovers their
 connection. On the wide tube at 2.5 Å the strict query resolves both
