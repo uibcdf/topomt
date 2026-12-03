@@ -46,13 +46,17 @@ pub(super) fn free_skeleton(
     spatial: bool,
 ) -> FreeSkeleton {
     let domain = facets(corners, spatial);
+    assemble(sites, |i| clip_owner(&domain, &cuts[i], spatial))
+}
+
+pub(super) fn assemble(sites: &[Point], clip: impl Fn(usize) -> super::Skeleton) -> FreeSkeleton {
     let mut known = HashMap::new();
     let mut vertices = Vec::new();
     let mut powers = Vec::new();
     let mut parents = Vec::new();
     let mut cells = Vec::with_capacity(sites.len());
-    for (planes, site) in cuts.iter().zip(sites) {
-        let (points, edges) = clip_owner(&domain, planes, spatial);
+    for (i, site) in sites.iter().enumerate() {
+        let (points, edges) = clip(i);
         let ids: Vec<_> = points
             .into_iter()
             .map(|p| {

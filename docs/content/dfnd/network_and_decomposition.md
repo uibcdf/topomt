@@ -78,6 +78,16 @@ through successive cuts and reconstructs the exact coordinates of the
 surviving vertices. A face patch that shrinks to contact therefore closes
 at the same radius, however small the last positive gap was.
 
+The same intersections can be constructed in coordinates intrinsic to the
+support. On an edge, each power bisector bounds a single interval parameter.
+On a triangle, the difference of two atomic powers is affine, so its three
+corner values define the entire cutting line in barycentric coordinates.
+An edge of the clipped polygon lies on an original triangle side or a previous
+cut. Intersecting that line with the next bisector gives the new vertex
+exactly. Only the vertices of the surviving polygon need to be converted
+back to Cartesian coordinates. The molecular BenchLab study measures this
+construction in the development Rust kernel. [Protein study](../benchlab/molecular/index.md)
+
 A blocked face can often be identified before constructing its power cells.
 On an atomic edge, two expanded endpoint balls cover the segment as soon as
 their radii sum to its length. On a triangle, even three covered edges can

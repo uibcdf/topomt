@@ -8,6 +8,7 @@ use pyo3::prelude::*;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 mod atlas;
+mod planar;
 mod support;
 
 // Cartesian coordinates are (X/W, Y/W, Z/W), with positive W and primitive
@@ -23,7 +24,13 @@ fn evaluate(plane: &Plane, p: &Point) -> BigInt {
 
 fn intersection(a: &Point, b: &Point, u: &BigInt, v: &BigInt) -> Point {
     // u and v have opposite signs. The plane is exactly zero on u*B - v*A.
-    let mut p: Point = std::array::from_fn(|i| u * &b[i] - v * &a[i]);
+    primitive(std::array::from_fn(|i| u * &b[i] - v * &a[i]))
+}
+
+fn primitive(mut p: Point) -> Point {
+    if p[3].is_one() {
+        return p;
+    }
     let mut divisor = p.iter().fold(BigInt::zero(), |g, n| g.gcd(n));
     if p[3].is_negative() {
         divisor = -divisor;

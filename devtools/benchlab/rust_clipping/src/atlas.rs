@@ -1,6 +1,6 @@
 //! Exact atomic support preparation on one immutable integer-lattice frame.
 
-use super::{support, Plane, Point};
+use super::{clip_owner, facets, planar, support, Plane, Point};
 use num_bigint::BigInt;
 use num_traits::{One, Signed};
 use pyo3::{exceptions::PyValueError, prelude::*};
@@ -160,26 +160,6 @@ impl AtomFrame {
                 owners.push(c);
             }
         }
-        let cuts: Vec<Vec<Plane>> = owners
-            .iter()
-            .map(|a| {
-                owners
-                    .iter()
-                    .filter(|b| a.powers.iter().zip(&b.powers).any(|(x, y)| x > y))
-                    .map(|b| {
-                        let i = a.id;
-                        let j = b.id;
-                        std::array::from_fn(|d| {
-                            if d == 3 {
-                                &self.constants[j] - &self.constants[i]
-                            } else {
-                                (&self.atoms[j][d] - &self.atoms[i][d]) << 1
-                            }
-                        })
-                    })
-                    .collect()
-            })
-            .collect();
         let corners: Vec<_> = ids
             .iter()
             .map(|&i| {
@@ -190,7 +170,41 @@ impl AtomFrame {
             .collect();
         let ids: Vec<_> = owners.iter().map(|a| a.id).collect();
         let sites: Vec<_> = ids.iter().map(|&i| self.atoms[i].clone()).collect();
-        let skeleton = support::free_skeleton(&corners, &cuts, &sites, corners.len() == 4);
+        let spatial = corners.len() == 4;
+        let triangle = corners.len() == 3 && planar::has_area(&corners);
+        let interval = corners.len() == 2 && corners[0] != corners[1];
+        let domain = facets(&corners, spatial);
+        let skeleton = support::assemble(&sites, |owner| {
+            let a = &owners[owner];
+            let cutters = owners
+                .iter()
+                .filter(|b| a.powers.iter().zip(&b.powers).any(|(x, y)| x > y));
+            if triangle {
+                return planar::triangle(
+                    &corners,
+                    cutters.map(|b| std::array::from_fn(|k| &a.powers[k] - &b.powers[k])),
+                );
+            }
+            if interval {
+                return planar::interval(
+                    &corners,
+                    cutters.map(|b| std::array::from_fn(|k| &a.powers[k] - &b.powers[k])),
+                );
+            }
+            let cuts: Vec<Plane> = cutters
+                .map(|b| {
+                    let (i, j) = (a.id, b.id);
+                    std::array::from_fn(|d| {
+                        if d == 3 {
+                            &self.constants[j] - &self.constants[i]
+                        } else {
+                            (&self.atoms[j][d] - &self.atoms[i][d]) << 1
+                        }
+                    })
+                })
+                .collect();
+            clip_owner(&domain, &cuts, spatial)
+        });
         let mut representatives = vec![None; skeleton.0.len()];
         for &(id, witness) in &skeleton.2 {
             representatives[id] = Some(witness);
@@ -292,6 +306,62 @@ mod tests {
     }
 
     #[test]
+    fn planar_supports_match_cartesian_clipping_through_dimension_changes() {
+        use crate::{clip_owner, evaluate, facets, planar};
+        let shift = BigInt::one() << 83_u32;
+        let mut corners = [p(0, 0, 0, 1), p(8, 1, 0, 1), p(0, 7, 2, 1)];
+        let tiny = BigInt::one() << 129_u32;
+        for a in &mut corners {
+            a[0] += &shift;
+        }
+        let planes = [
+            p(1, 0, 0, 5),
+            p(-1, 0, 0, -1),
+            p(0, 1, 0, 4),
+            p(0, -1, 0, -1),
+            p(2, 0, 0, 10),
+            p(0, -1, 0, -4),
+            [tiny.clone(), 0.into(), 0.into(), &tiny * 2 - 1],
+            p(0, 1, 0, 1),
+        ]
+        .map(|mut plane| {
+            plane[3] += &plane[0] * &shift;
+            plane
+        });
+        for order in [[0, 1, 2], [2, 1, 0], [1, 2, 0]] {
+            let c = order.map(|i| corners[i].clone());
+            assert!(planar::has_area(&c));
+            for end in 0..=planes.len() {
+                let planes = &planes[..end];
+                let heights = planes
+                    .iter()
+                    .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
+                assert_eq!(
+                    planar::triangle(&c, heights),
+                    clip_owner(&facets(&c, false), planes, false)
+                );
+                let heights = planes
+                    .iter()
+                    .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
+                assert_eq!(
+                    planar::interval(&c[..2], heights),
+                    clip_owner(&facets(&c[..2], false), planes, false)
+                );
+            }
+        }
+        assert!(!planar::has_area(&[
+            p(0, 0, 0, 1),
+            p(2, 3, 4, 1),
+            p(4, 6, 8, 1)
+        ]));
+        assert!(!planar::has_area(&[
+            p(0, 0, 0, 1),
+            p(0, 0, 0, 1),
+            p(1, 0, 0, 1)
+        ]));
+    }
+
+    #[test]
     fn atomic_interval_has_one_witness_and_rejects_strict_contact() {
         let frame = AtomFrame::new(vec![p(0, 0, 0, 1), p(6, 0, 0, 1)], vec![0, 1]).unwrap();
         let support = frame.build_one(&[0, 1]);
@@ -309,6 +379,38 @@ mod tests {
         )
         .unwrap();
         assert!(frame.build_one(&[0, 1]).witnesses().is_empty());
+    }
+
+    #[test]
+    fn successive_planar_cuts_match_ordered_vertices_on_oblique_domains() {
+        use crate::{clip_owner, evaluate, facets, planar};
+        let c = [p(-3, 2, 1, 1), p(8, 1, 0, 1), p(0, 7, 2, 1)];
+        let domain = facets(&c, false);
+        let mut state = 31_u32;
+        let mut draw = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            i64::from(state >> 16) % 15 - 7
+        };
+        for _ in 0..160 {
+            let mut cuts = Vec::new();
+            for _ in 0..6 {
+                cuts.push(p(draw(), draw(), draw(), 3 * draw()));
+                let lines = cuts
+                    .iter()
+                    .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
+                assert_eq!(
+                    planar::triangle(&c, lines),
+                    clip_owner(&domain, &cuts, false)
+                );
+                let lines = cuts
+                    .iter()
+                    .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
+                assert_eq!(
+                    planar::interval(&c[..2], lines),
+                    clip_owner(&facets(&c[..2], false), &cuts, false)
+                );
+            }
+        }
     }
 
     #[test]

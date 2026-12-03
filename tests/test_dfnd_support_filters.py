@@ -82,6 +82,29 @@ def test_single_covering_external_ball_skips_clipping_on_overlap_polygon(monkeyp
     assert atlas.polygon(tuple(corners)).pieces == ()
 
 
+@pytest.mark.parametrize('shift', [0, -(2**77)])
+def test_atomic_faces_and_edges_recover_all_exact_owner_vertices(shift):
+    xyz = [(0, 0, 0), (8, 1, 0), (0, 7, 2), (2, 3, 1), (3, 0, 0), (2, 3, 1)]
+    radii = [1, 1, 1, Fraction(1, 2), Fraction(3, 4), 1]
+    atlas = geometry.ProbeAtlas([(x + shift, y, z) for x, y, z in xyz], radii, 0)
+    for ids in ((0, 1), (1, 0), (0, 1, 2), (2, 0, 1)):
+        actual = atlas.support(ids)
+        expected = {}
+        for owner in atlas.sites:
+            facets = [tuple(atlas.xyz[i] for i in ids)]
+            for other in atlas.sites:
+                if owner != other:
+                    facets = geometry._clip(facets, atlas.bisector(owner, other), False)
+                    if not facets:
+                        break
+            if facets:
+                expected[owner] = tuple(sorted(facets[0]))
+        assert len(expected) >= 3 and 4 in expected
+        assert actual.cells == expected
+        for vertex, witness in actual.labels.items():
+            assert actual.locate(vertex) == witness
+
+
 def test_planar_integer_clipping_matches_rational_cells_at_tangencies_and_tiny_offsets():
     from topomt.dfnd.core._homogeneous import planar_skeletons
 
