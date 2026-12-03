@@ -94,6 +94,13 @@ checks both graph views against the [timings and source identities](../DFND/corr
 The [dry topology chapter](../../docs/content/dfnd/dry_topography.md)
 describes how to inspect the retained banks.
 
+The [serial geometry study](../archive/dfnd_serial_geometry.md#effect-of-the-dry-cell-filter)
+checked which current diagnostics a prefilter would still need to compute.
+Of 1,277 certified dry cells in 1CRN, 807 report positive bare residence and
+957 report at least one positive local gate. The corresponding counts for
+2LYZ are 2,653 and 3,011 of 3,913. These probe-independent quantities must
+be computed wherever the complete raw and public result exposes them.
+
 ## What was refuted
 
 Four impermeable faces alone do not prove a dry interior. The regular

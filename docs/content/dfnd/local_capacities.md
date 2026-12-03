@@ -28,6 +28,8 @@ three-atom tangencies constrained to face planes, and two-atom tangencies
 constrained to edge lines. The gate solver works in the face plane, generating
 three-atom and edge-constrained two-atom candidates. Both retain admissible
 centers and recompute their actual minimum clearance to the relevant atom list.
+The batched residence calculation checks center containment before evaluating
+atom distances and keeps the original candidate order for ties.
 
 A large algebraic tangency root is insufficient: its center may lie outside
 the support or another atom in the local list may limit it. `R_apollonius4`

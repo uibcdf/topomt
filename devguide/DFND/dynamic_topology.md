@@ -74,8 +74,11 @@ arithmetic. Include transfer and synchronization in timing, and measure
 whether sharing the simulation GPU costs more MD throughput than DFND gains.
 An executable positions-only reporter in `tests/test_dfnd_shared_faces.py`
 observes a known closure during a five-step synthetic OpenMM integration.
-A production reporter, live protein performance and GPU acceleration still
-need qualification.
+The [synchronous 1CRN pilot](../archive/dfnd_openmm_protein_reporter.md)
+qualifies exact live/offline receiving for three sampled protein frames
+and records the simulation cost of blocking for DFND every eight steps.
+Production queuing, periodic imaging and sustained performance across
+larger protein ensembles still need qualification.
 
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool

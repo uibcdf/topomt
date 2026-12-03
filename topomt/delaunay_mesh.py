@@ -17,46 +17,46 @@ _SIMPLEX_FACE_LOCAL_INDICES = (
 )
 
 
+_DIAGNOSTIC_BATCH_SIZE = 256
+
+
+def _simplex_blocks(indices, points):
+    for start in range(0, len(indices), _DIAGNOSTIC_BATCH_SIZE):
+        block = slice(start, start + _DIAGNOSTIC_BATCH_SIZE)
+        yield block, points[indices[block]]
+
+
+def _squared_norm(vectors):
+    # Keep the scalar dot's contraction order for three-component vectors.
+    return (vectors[..., None, :] @ vectors[..., :, None])[..., 0, 0]
+
+
 def _tetrahedron_volumes(points_of_alpha_sphere, points):
     volumes = np.empty(len(points_of_alpha_sphere), dtype=float)
-    for index, tetrahedron_indices in enumerate(points_of_alpha_sphere):
-        tetrahedron_points = points[tetrahedron_indices]
-        tetrahedron_matrix = np.concatenate(
-            (tetrahedron_points, np.ones((4, 1))), axis=1
-        )
-        volumes[index] = abs(np.linalg.det(tetrahedron_matrix) / 6.0)
+    for block, tetrahedra in _simplex_blocks(points_of_alpha_sphere, points):
+        matrices = np.ones((len(tetrahedra), 4, 4), dtype=float)
+        matrices[..., :3] = tetrahedra
+        volumes[block] = np.abs(np.linalg.det(matrices) / 6.0)
     return volumes
 
 
 def _tetrahedron_edge_extrema(points_of_alpha_sphere, points):
     min_edges = np.empty(len(points_of_alpha_sphere), dtype=float)
-    max_edges = np.empty(len(points_of_alpha_sphere), dtype=float)
-
-    edge_pairs = ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))
-
-    for index, tetrahedron_indices in enumerate(points_of_alpha_sphere):
-        tetrahedron_points = points[tetrahedron_indices]
-        edge_lengths = [
-            np.linalg.norm(tetrahedron_points[ii] - tetrahedron_points[jj])
-            for ii, jj in edge_pairs
-        ]
-        min_edges[index] = min(edge_lengths)
-        max_edges[index] = max(edge_lengths)
-
+    max_edges = np.empty_like(min_edges)
+    sources, targets = (0, 0, 0, 1, 1, 2), (1, 2, 3, 2, 3, 3)
+    for block, tetrahedra in _simplex_blocks(points_of_alpha_sphere, points):
+        vectors = tetrahedra[:, sources] - tetrahedra[:, targets]
+        lengths = np.sqrt(_squared_norm(vectors))
+        min_edges[block] = lengths.min(axis=1)
+        max_edges[block] = lengths.max(axis=1)
     return min_edges, max_edges
 
 
 def _tetrahedron_condition_numbers(points_of_alpha_sphere, points):
     condition_numbers = np.empty(len(points_of_alpha_sphere), dtype=float)
-
-    for index, tetrahedron_indices in enumerate(points_of_alpha_sphere):
-        tetrahedron_points = points[tetrahedron_indices]
-        point_a, point_b, point_c, point_d = tetrahedron_points
-        matrix = 2.0 * np.vstack(
-            (point_b - point_a, point_c - point_a, point_d - point_a)
-        )
-        condition_numbers[index] = np.linalg.cond(matrix)
-
+    for block, tetrahedra in _simplex_blocks(points_of_alpha_sphere, points):
+        matrices = 2.0 * (tetrahedra[:, 1:] - tetrahedra[:, :1])
+        condition_numbers[block] = np.linalg.cond(matrices)
     return condition_numbers
 
 
@@ -64,28 +64,30 @@ def _circumsphere_centers_radii(points_of_alpha_sphere, points):
     centers = np.empty((len(points_of_alpha_sphere), 3), dtype=float)
     radii = np.zeros(len(points_of_alpha_sphere), dtype=float)
 
-    for index, tetrahedron_indices in enumerate(points_of_alpha_sphere):
-        tetrahedron_points = points[tetrahedron_indices]
-        point_a = tetrahedron_points[0]
-        point_b = tetrahedron_points[1] - point_a
-        point_c = tetrahedron_points[2] - point_a
-        point_d = tetrahedron_points[3] - point_a
-        matrix = 2.0 * np.array([point_b, point_c, point_d], dtype=float)
-        vector = np.array(
-            [
-                np.dot(point_b, point_b),
-                np.dot(point_c, point_c),
-                np.dot(point_d, point_d),
-            ],
-            dtype=float,
-        )
+    for block, tetrahedra in _simplex_blocks(points_of_alpha_sphere, points):
+        origins = tetrahedra[:, 0]
+        displacements = tetrahedra[:, 1:] - tetrahedra[:, :1]
+        matrices = 2.0 * displacements
+        vectors = _squared_norm(displacements)
         try:
-            relative_center = np.linalg.solve(matrix, vector)
-            centers[index] = relative_center + point_a
-            radii[index] = float(np.linalg.norm(relative_center))
+            relative = np.linalg.solve(matrices, vectors[..., None])[..., 0]
         except np.linalg.LinAlgError:
-            centers[index] = tetrahedron_points.mean(axis=0)
-            radii[index] = 0.0
+            # A singular row makes the batched solve fail. Retry only this
+            # block and keep the centroid and zero radius for singular cells.
+            for index, (matrix, vector) in enumerate(
+                zip(matrices, vectors, strict=True)
+            ):
+                row = block.start + index
+                try:
+                    relative_center = np.linalg.solve(matrix, vector)
+                except np.linalg.LinAlgError:
+                    centers[row] = tetrahedra[index].mean(axis=0)
+                else:
+                    centers[row] = relative_center + origins[index]
+                    radii[row] = np.linalg.norm(relative_center)
+        else:
+            centers[block] = relative + origins
+            radii[block] = np.sqrt(_squared_norm(relative))
 
     return centers, radii
 

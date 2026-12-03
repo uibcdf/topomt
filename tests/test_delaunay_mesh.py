@@ -5,6 +5,58 @@ import topomt as tmt
 from topomt.delaunay_mesh import DelaunayMesh
 
 
+def test_batched_mesh_diagnostics_match_scalar_at_singular_and_oblique_cells(
+    monkeypatch,
+):
+    from topomt import delaunay_mesh as geometry
+
+    rng = np.random.default_rng(630128)
+    cells = rng.normal(size=(271, 4, 3))
+    cells[::3] += (2**20, -(2**21), 2**19)
+    cells[16, 3] = cells[16, 2]
+    cells[256:, 3, 2] = cells[256:, 2, 2]
+    ids = np.arange(cells.size // 3).reshape(-1, 4)
+    points = cells.reshape(-1, 3)
+    edge_pairs = ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3))
+    volume, low, high, condition, centers, radii = [], [], [], [], [], []
+    for tet in cells:
+        volume.append(abs(np.linalg.det(np.column_stack((tet, np.ones(4)))) / 6.0))
+        lengths = [np.linalg.norm(tet[a] - tet[b]) for a, b in edge_pairs]
+        low.append(min(lengths))
+        high.append(max(lengths))
+        displacement = tet[1:] - tet[0]
+        matrix = 2 * displacement
+        condition.append(np.linalg.cond(matrix))
+        try:
+            point = np.linalg.solve(matrix, [np.dot(v, v) for v in displacement])
+        except np.linalg.LinAlgError:
+            centers.append(tet.mean(axis=0))
+            radii.append(0.0)
+        else:
+            centers.append(tet[0] + point)
+            radii.append(np.linalg.norm(point))
+
+    dimensions = []
+    solve = np.linalg.solve
+
+    def observe(matrix, rhs):
+        dimensions.append(matrix.ndim)
+        return solve(matrix, rhs)
+
+    monkeypatch.setattr(np.linalg, 'solve', observe)
+    actual = (
+        geometry._tetrahedron_volumes(ids, points),
+        *geometry._tetrahedron_edge_extrema(ids, points),
+        geometry._tetrahedron_condition_numbers(ids, points),
+        *geometry._circumsphere_centers_radii(ids, points),
+    )
+    assert 3 in dimensions
+    for observed, expected in zip(
+        actual, (volume, low, high, condition, centers, radii), strict=True
+    ):
+        assert observed.tobytes() == np.asarray(expected).tobytes()
+
+
 def test_frozen_mesh_keeps_owned_geometry_and_rejects_destructive_operations():
     points = np.array(
         [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]

@@ -438,6 +438,33 @@ def test_residence_batch_matches_scalar_reference():
     assert np.max(np.abs(radius_batch - radius_scalar)) < 1e-9
 
 
+def test_residence_clearance_visits_only_eligible_candidates(monkeypatch):
+    from topomt.dfnd.core.clearance import _inside_candidate_clearance
+
+    rng = np.random.default_rng(38195)
+    vertices = rng.normal(size=(10, 4, 3))
+    radii = rng.uniform(0.1, 1.5, size=(10, 4))
+    centers = rng.normal(size=(10, 27, 3))
+    centers[1, 2] = np.nan
+    inside = rng.uniform(size=(10, 27)) > 0.76
+    inside[1, 2] = True
+    inside[-1] = False
+    distances = np.linalg.norm(centers[:, :, None, :] - vertices[:, None, :, :], axis=3)
+    minima = (distances - radii[:, None, :]).min(axis=2)
+    expected = np.where(inside & np.isfinite(minima), minima, -np.inf)
+    norm = np.linalg.norm
+    evaluated = []
+
+    def observe(delta, *args, **kwargs):
+        evaluated.append(delta.shape[0])
+        return norm(delta, *args, **kwargs)
+
+    monkeypatch.setattr(np.linalg, 'norm', observe)
+    actual = _inside_candidate_clearance(centers, inside, vertices, radii)
+    assert sum(evaluated) == np.count_nonzero(inside)
+    assert actual.tobytes() == expected.tobytes()
+
+
 def test_tetrahedron_solvent_volume_estimate_is_full_for_zero_radii():
     vertices = np.array(
         [

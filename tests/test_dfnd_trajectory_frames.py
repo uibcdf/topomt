@@ -1,6 +1,7 @@
 """Independent correspondence and complete receiving controls for frame studies."""
 
 import numpy as np
+import pytest
 
 import topomt as tpm
 from devtools.benchlab import trajectory_frames as study
@@ -49,3 +50,18 @@ def test_preparing_atom_inventory_retains_current_coordinates_and_frame_context(
         != study.fingerprints(first_result)['substrate_key']
     )
     assert prepared.selected_calls == prepared.radius_calls == 1
+
+
+def test_openmm_source_rows_follow_atom_identity_across_hydrogen_insertion():
+    from devtools.benchlab.openmm_frames import _source_atom_rows
+
+    app = pytest.importorskip('openmm.app')
+    original, hydrogenated = app.Topology(), app.Topology()
+    residue = original.addResidue('GLY', original.addChain('A'), id='14')
+    original.addAtom('C', app.element.carbon, residue)
+    original.addAtom('N', app.element.nitrogen, residue)
+    residue = hydrogenated.addResidue('GLY', hydrogenated.addChain('A'), id='14')
+    hydrogenated.addAtom('N', app.element.nitrogen, residue)
+    hydrogenated.addAtom('H', app.element.hydrogen, residue)
+    hydrogenated.addAtom('C', app.element.carbon, residue)
+    np.testing.assert_array_equal(_source_atom_rows(original, hydrogenated), [2, 0])

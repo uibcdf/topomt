@@ -458,6 +458,23 @@ def _quad_roots_batch(a, b, c, epsilon):
     return np.stack([np.where(lin, r_lin, r1), np.where(lin, np.nan, r2)], axis=1)
 
 
+def _inside_candidate_clearance(centers, inside, vertices, radii):
+    """Evaluate local clearance only for centers admitted by the inside test."""
+    clearance = np.full(inside.shape, -np.inf)
+    rows, candidates = np.nonzero(inside)
+    for start in range(0, len(rows), 4096):
+        indices = rows[start : start + 4096]
+        columns = candidates[start : start + 4096]
+        points = centers[indices, columns]
+        distances = (
+            np.linalg.norm(points[:, None, :] - vertices[indices], axis=2)
+            - radii[indices]
+        )
+        minima = distances.min(axis=1)
+        clearance[indices, columns] = np.where(np.isfinite(minima), minima, -np.inf)
+    return clearance
+
+
 def tetrahedron_residence_radius_batch(coords, radii, epsilon=1e-9, inside_tol=1e-7):
     """Vectorized residence radius for many tetrahedra at once.
 
@@ -600,11 +617,7 @@ def tetrahedron_residence_radius_batch(coords, radii, epsilon=1e-9, inside_tol=1
         & ((1 - b0 - b1 - b2) >= -inside_tol)
         & (np.abs(vol)[:, None] > epsilon)
     )
-    dist = (
-        np.linalg.norm(C[:, :, None, :] - V[:, None, :, :], axis=3) - radii[:, None, :]
-    )
-    clearance_raw = dist.min(axis=2)
-    clearance = np.where(inside & np.isfinite(clearance_raw), clearance_raw, -np.inf)
+    clearance = _inside_candidate_clearance(C, inside, V, radii)
     best = np.argmax(clearance, axis=1)
     rows = np.arange(C.shape[0])
     radius = clearance[rows, best]
@@ -620,7 +633,7 @@ def tetrahedron_residence_radius_batch(coords, radii, epsilon=1e-9, inside_tol=1
     masked = np.where(pos, roots, -np.inf)
     r_apollonius4 = np.where(masked.max(axis=1) > 0, masked.max(axis=1), 0.0)
     apollonius4_valid = (
-        inside[:, :2] & (np.abs(clearance_raw[:, :2] - roots) <= 1e-6) & pos
+        inside[:, :2] & (np.abs(clearance[:, :2] - roots) <= 1e-6) & pos
     ).any(axis=1)
     return radius, center, kind_code, r_apollonius4, apollonius4_valid
 

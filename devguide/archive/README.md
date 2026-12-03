@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (73)
+### Resolved (75)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -38,12 +38,14 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_method_book_semantics.md`](dfnd_method_book_semantics.md) — [#173](https://github.com/uibcdf/topomt/issues/173) — Correct shared-face admission and complete the DFND method book's operator definitions. *(resolved, measured)*
 - [`dfnd_native_atomic_supports.md`](dfnd_native_atomic_supports.md) — [#165](https://git.uibcdf.org/MolI/topomt/issues/165) — Measure and reduce exact edge, face and interior construction on a DFND frame. *(resolved, measured)*
 - [`dfnd_native_lower_power_search.md`](dfnd_native_lower_power_search.md) — [#166](https://git.uibcdf.org/MolI/topomt/issues/166) — Use an exact spatial bound to find lower-power atoms during strict DFND cell planning. *(resolved, measured)*
+- [`dfnd_openmm_protein_reporter.md`](dfnd_openmm_protein_reporter.md) — [#170](https://git.uibcdf.org/MolI/topomt/issues/170) — Measure latency and verify a synchronous strict DFND reporter during a bounded OpenMM crambin run. *(resolved, measured)*
 - [`dfnd_physical_boundary_refinement.md`](dfnd_physical_boundary_refinement.md) — [#151](https://github.com/uibcdf/topomt/issues/151) — Refine physical boundary patches beyond native whole-face exterior clusters. *(resolved, measured)*
 - [`dfnd_python_planar_clipping.md`](dfnd_python_planar_clipping.md) — [#162](https://git.uibcdf.org/MolI/topomt/issues/162) — Reduce rational arithmetic in planar clipping for ordinary Python DFND queries. *(resolved, measured)*
 - [`dfnd_query_gateway.md`](dfnd_query_gateway.md) — [#179](https://github.com/uibcdf/topomt/issues/179) — Validate explicit DFNDQuery objects at the shared public dispatcher. *(resolved, measured)*
 - [`dfnd_radius_model_dispatch.md`](dfnd_radius_model_dispatch.md) — [#171](https://github.com/uibcdf/topomt/issues/171) — Register explicit DFND radius-model validation at the public dispatcher. *(resolved, reproduced)*
 - [`dfnd_repeated_geometry_work.md`](dfnd_repeated_geometry_work.md) — [#167](https://git.uibcdf.org/MolI/topomt/issues/167) — Reduce repeated geometric work in the public strict DFND query and the common substrate. *(resolved, measured)*
 - [`dfnd_scientific_documentation.md`](dfnd_scientific_documentation.md) — [#170](https://github.com/uibcdf/topomt/issues/170) — Present DFND theory and method in a dedicated public documentation section. *(resolved, measured)*
+- [`dfnd_serial_geometry.md`](dfnd_serial_geometry.md) — [#169](https://git.uibcdf.org/MolI/topomt/issues/169) — Batch mesh diagnostics and avoid clearance evaluation for excluded residence candidates. *(resolved, measured)*
 - [`dfnd_shared_supports_workers.md`](dfnd_shared_supports_workers.md) — [#161](https://git.uibcdf.org/MolI/topomt/issues/161) — Measure single ownership of shared face and edge calculations across DFND workers. *(resolved, measured)*
 - [`dfnd_spatial_cut_intersections.md`](dfnd_spatial_cut_intersections.md) — [#164](https://git.uibcdf.org/MolI/topomt/issues/164) — Reuse exact edge intersections across facets of a single spatial power-cell cut. *(resolved, measured)*
 - [`dfnd_support_acceleration.md`](dfnd_support_acceleration.md) — [#160](https://git.uibcdf.org/MolI/topomt/issues/160) — Reduce exact work on edges and faces of the strict DFN while preserving both graph views. *(resolved, measured)*
