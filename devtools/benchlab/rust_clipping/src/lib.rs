@@ -115,30 +115,42 @@ fn cut_polygon(faces: &mut Faces, plane: &Plane) {
     }
 }
 
-fn cut_spatial(faces: &mut Faces, plane: &Plane) {
+fn cut_spatial(
+    faces: &mut Faces,
+    plane: &Plane,
+    mut intersect: impl FnMut(&Point, &Point, &BigInt, &BigInt) -> Point,
+) {
     let mut values = HashMap::new();
     for p in faces.iter().flatten() {
-        values.entry(p).or_insert_with(|| evaluate(plane, p));
+        let id = values.len();
+        values.entry(p).or_insert_with(|| (id, evaluate(plane, p)));
     }
-    if values.values().all(|h| !h.is_positive()) {
+    if values.values().all(|(_, h)| !h.is_positive()) {
         return;
     }
-    if values.values().all(|h| h.is_positive()) {
+    if values.values().all(|(_, h)| h.is_positive()) {
         faces.clear();
         return;
     }
     let mut retained = Vec::new();
     let mut section = BTreeSet::new();
+    let mut intersections = HashMap::new();
     for face in faces.iter() {
         let mut polygon = Vec::new();
         let mut a = face.last().unwrap();
         for b in face {
-            let u = &values[a];
-            let v = &values[b];
+            let (a_id, u) = &values[a];
+            let (b_id, v) = &values[b];
             if crosses(u, v) {
-                let p = intersection(a, b, u, v);
-                append_distinct(&mut polygon, &p);
-                section.insert(p);
+                // Adjacent facets often traverse the same edge in reverse.
+                // A strict sign change gives one point for this edge and plane.
+                let edge = (*a_id.min(b_id), *a_id.max(b_id));
+                let p = intersections.entry(edge).or_insert_with(|| {
+                    let p = intersect(a, b, u, v);
+                    section.insert(p.clone());
+                    p
+                });
+                append_distinct(&mut polygon, p);
             }
             if !v.is_positive() {
                 append_distinct(&mut polygon, b);
@@ -178,7 +190,7 @@ fn clip_owner(domain: &[Vec<Point>], cuts: &[Plane], spatial: bool) -> Skeleton 
     let mut cell = domain.to_vec();
     for plane in cuts {
         if spatial {
-            cut_spatial(&mut cell, plane);
+            cut_spatial(&mut cell, plane, intersection);
         } else {
             cut_polygon(&mut cell, plane);
         }
@@ -335,6 +347,31 @@ mod tests {
             clip_owner(&domain, &[edge, point(1, 0, 0, 0)], false),
             (vec![point(0, 0, 0, 1)], vec![])
         );
+    }
+
+    #[test]
+    fn spatial_cut_constructs_each_crossed_edge_only_once() {
+        let corners = [
+            point(0, 0, 0, 1),
+            point(1, 0, 0, 1),
+            point(0, 1, 0, 1),
+            point(0, 0, 1, 1),
+        ];
+        let mut domain = facets(&corners, true);
+        let mut constructions = Vec::new();
+        cut_spatial(&mut domain, &point(2, 0, 0, 1), |a, b, u, v| {
+            let p = intersection(a, b, u, v);
+            constructions.push(p.clone());
+            p
+        });
+        constructions.sort();
+        assert_eq!(
+            constructions,
+            [point(1, 0, 0, 2), point(1, 0, 1, 2), point(1, 1, 0, 2)]
+        );
+        let mut cap = domain.last().unwrap().clone();
+        cap.sort();
+        assert_eq!(cap, constructions);
     }
 
     #[test]
