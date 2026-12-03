@@ -186,9 +186,7 @@ def test_lower_power_sites_preserve_exact_ties_and_near_ties(shift):
 
 
 @pytest.mark.parametrize('size', [2, 3, 4])
-def test_corner_filter_keeps_weighted_owners_and_matches_all_site_skeleton(
-    size, monkeypatch
-):
+def test_corner_filter_keeps_weighted_owners_and_matches_all_site_skeleton(size):
     from topomt.dfnd.core import probe_regions
 
     atlas = probe_regions.ProbeAtlas(
@@ -208,15 +206,8 @@ def test_corner_filter_keeps_weighted_owners_and_matches_all_site_skeleton(
     ids = tuple(range(size))
     corners = tuple(atlas.xyz[v] for v in ids)
     all_values = {i: tuple(atlas.power(p, i) for p in corners) for i in atlas.sites}
-    original = probe_regions.PowerSupport
-    reference = original(atlas, corners, all_values, size == 4)
-    received = []
-
-    def capture(atlas, points, values, spatial):
-        received.extend(values)
-        return original(atlas, points, values, spatial)
-
-    monkeypatch.setattr(probe_regions, 'PowerSupport', capture)
+    reference = probe_regions.PowerSupport(atlas, corners, all_values, size == 4)
+    received = atlas._corner_values(ids, corners)
     result = atlas.support(ids)
     assert {4, 5, 7} <= set(received)
     assert 6 not in received

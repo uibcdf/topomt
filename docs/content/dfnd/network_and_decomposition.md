@@ -69,6 +69,15 @@ invalidates the radial argument, DFND clips the full three-dimensional
 power diagram to that tetrahedron and follows the strictly free vertices
 and edges in each clipped cell.
 
+The empty-cell tests need only the signs of powers and plane distances.
+DFND can evaluate both from the integer numerators of the equal-power
+point because its common denominator is positive. On an edge or a face,
+an intersection created by clipping can have fractional coordinates even
+when all original corners are integers. DFND carries a common denominator
+through successive cuts and reconstructs the exact coordinates of the
+surviving vertices. A face patch that shrinks to contact therefore closes
+at the same radius, however small the last positive gap was.
+
 A blocked face can often be identified before constructing its power cells.
 On an atomic edge, two expanded endpoint balls cover the segment as soon as
 their radii sum to its length. On a triangle, even three covered edges can

@@ -80,3 +80,40 @@ def test_single_covering_external_ball_skips_clipping_on_overlap_polygon(monkeyp
         lambda *_: pytest.fail('covered polygon reached clipping'),
     )
     assert atlas.polygon(tuple(corners)).pieces == ()
+
+
+def test_planar_integer_clipping_matches_rational_cells_at_tangencies_and_tiny_offsets():
+    from topomt.dfnd.core._homogeneous import planar_skeletons
+
+    q = Fraction
+    polygon = (
+        (-3, q(1, 7), q(4, 3)),
+        (3, q(1, 7), q(4, 3)),
+        (3, q(22, 7), q(4, 3)),
+        (-3, q(22, 7), q(4, 3)),
+    )
+    # Rational domain, repeated and reversed cuts, a segment, a singleton and an empty cell.
+    groups = [
+        [],
+        [((1, 2, 0), 3), ((-2, 1, 0), 2)],
+        [((3, 0, 0), 9), ((-3, 0, 0), -9)],
+        [((1, 0, 0), -3), ((0, 7, 0), 1)],
+        [((1, 0, 0), -4)],
+    ]
+    groups.append([((2**90, 0, 0), 3 * 2**90 - 1), ((0, -7, 0), -1)])
+    for planes, (vertices, edges) in zip(
+        groups, planar_skeletons(polygon, groups), strict=True
+    ):
+        polygons = [polygon]
+        for plane in planes:
+            if polygons:
+                polygons = geometry._clip(polygons, plane, False)
+        expected_vertices = sorted({p for face in polygons for p in face})
+        expected_edges = {
+            frozenset((a, b))
+            for face in polygons
+            for a, b in zip(face[-1:] + face[:-1], face)
+            if a != b
+        }
+        assert list(vertices) == expected_vertices
+        assert {frozenset(edge) for edge in edges} == expected_edges

@@ -11,6 +11,8 @@ from fractions import Fraction
 from itertools import combinations
 from math import lcm
 
+from ._homogeneous import planar_skeletons
+
 
 def sub(a, b):
     return a[0] - b[0], a[1] - b[1], a[2] - b[2]
@@ -110,7 +112,10 @@ def _clip(facets, plane, spatial):
 
 def _clipped_skeletons(corners, cuts, spatial):
     """Yield vertices and edges of each convex power cell on a single support."""
-    facets = tuple(combinations(corners, 3)) if spatial else (corners,)
+    if not spatial:
+        yield from planar_skeletons(corners, cuts)
+        return
+    facets = tuple(combinations(corners, 3))
     for planes in cuts:
         cell = facets
         for plane in planes:
@@ -320,6 +325,11 @@ class ProbeAtlas:
         corners = tuple(self.xyz[v] for v in ids)
         if len(ids) in (2, 3) and self._boundary_covered(ids):
             return PowerSupport(self, corners, {}, False)
+        return PowerSupport(
+            self, corners, self._corner_values(ids, corners), len(ids) == 4
+        )
+
+    def _corner_values(self, ids, corners):
         rows = [self._corner_row(v) for v in ids]
         # One vertex atom has power <= upper at every corner. If a site's
         # power exceeds upper at all corners, their affine power difference
@@ -329,11 +339,10 @@ class ProbeAtlas:
         for _, ranked in rows:
             stop = bisect_right(ranked, (upper, len(self.xyz)))
             candidates.update(i for _, i in ranked[:stop])
-        values = {
+        return {
             i: tuple(row[i] for row, _ in rows)
             for i in sorted(candidates, key=self.site_order.__getitem__)
         }
-        return PowerSupport(self, corners, values, len(ids) == 4)
 
     def polygon(self, corners):
         """Strict pieces of a constructed planar overlap, with no new atomic sites."""
@@ -359,7 +368,7 @@ class ProbeAtlas:
             planes[face] = normal, dot(normal, a)
         return planes
 
-    def _center(self, ids):
+    def _center_numerators(self, ids):
         origin = self.xyz[ids[0]]
         u, v, w = directions = [sub(self.xyz[i], origin) for i in ids[1:]]
         cofactors = cross(v, w), cross(w, u), cross(u, v)
@@ -368,14 +377,19 @@ class ProbeAtlas:
             dot(d, d) + self.weights[ids[0]] - self.weights[i]
             for d, i in zip(directions, ids[1:])
         ]
-        return tuple(
-            origin[k] + Fraction(sum(r * n[k] for r, n in zip(rhs, cofactors)), 2 * det)
+        denominator = 2 * det
+        numerator = tuple(
+            origin[k] * denominator + sum(r * n[k] for r, n in zip(rhs, cofactors))
             for k in range(3)
         )
+        if denominator < 0:
+            return tuple(-v for v in numerator), -denominator
+        return numerator, denominator
 
-    def spatial_regions(self, ids, planes):
+    def spatial_regions(self, ids, planes, interior=None):
         """Resolve the entire clipped power partition when projection is unavailable."""
-        interior = self._build(ids)
+        if interior is None:
+            interior = self._build(ids)
         pieces = {p: [] for p in interior.pieces}
         for face in planes:
             for p in self.support(face).pieces:
@@ -384,17 +398,25 @@ class ProbeAtlas:
 
     def regions(self, ids, planes):
         """Return the applied rule and (free witness, incident face pieces) pairs."""
-        q = self._center(ids)
-        w = self.power(q, ids[0])
-        if w <= 0:
-            return 'power_bound', []
+        return self.resolve_plan(ids, planes, self.region_plan(ids, planes))
+
+    def region_plan(self, ids, planes):
+        """Determine which supports are needed before constructing any of them."""
+        numerator, den = self._center_numerators(ids)
+        delta = tuple(x - den * c for x, c in zip(numerator, self.xyz[ids[0]]))
+        power_num = dot(delta, delta) - self.weights[ids[0]] * den * den
+        if power_num <= 0:
+            return 'power_bound', None, ()
         visible = {}
         for face, plane in planes.items():
-            h = height(plane, q)
+            h = dot(plane[0], numerator) - den * plane[1]
             if h > 0:
-                if h * h >= w * dot(plane[0], plane[0]):
-                    return 'power_bound', []
-                visible[face] = (plane, h)
+                if h * h >= power_num * dot(plane[0], plane[0]):
+                    return 'power_bound', None, ()
+                visible[face] = (plane, Fraction(h, den))
+        # Dry predicates share a positive denominator. Construct the rational
+        # center only when the simplex survives both exact bounds.
+        q = tuple(Fraction(x, den) for x in numerator)
         # An intruder matters only if its expanded ball can meet the simplex.
         # Each plane rejection is strict, so an exact tangency stays in play.
         intrudes = any(
@@ -406,7 +428,16 @@ class ProbeAtlas:
             for i in self._lower_power_sites(q, ids[0])
         )
         if intrudes:
-            return self.spatial_regions(ids, planes)
+            return 'spatial', None, ()
+        return ('visible_faces' if visible else 'star'), q, visible
+
+    def resolve_plan(self, ids, planes, plan, interior=None):
+        """Connect the certified local regions using the requested supports."""
+        rule, q, visible = plan
+        if rule == 'power_bound':
+            return rule, []
+        if rule == 'spatial':
+            return self.spatial_regions(ids, planes, interior)
         surfaces = {face: self.support(face) for face in planes}
         ports = [
             (face, p) for face, surface in surfaces.items() for p in surface.pieces
