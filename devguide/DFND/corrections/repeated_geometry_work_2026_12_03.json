@@ -1,0 +1,1733 @@
+{
+  "baseline": "9244c8f90831591f8179ce410c78a3a92dfe62a0",
+  "date": "2026-12-03",
+  "forgejo_issue": 167,
+  "matched_protocol": "Python cases pinned to CPU 13. Native one-worker publication restricted to the sequential paired runs on CPU 14, with alternate source order. Two-worker comparisons pinned to CPUs 14 and 16. The pilot native library is shared by both revisions. Supplemental timings include earlier passes with the identical change to sampling, but varying host load.",
+  "options": {
+    "all_site_vs_indexed_seconds": {
+      "1crn": {
+        "all": [
+          0.09988,
+          0.0993
+        ],
+        "base": [
+          0.26616,
+          0.17758
+        ],
+        "box": [
+          0.71559
+        ],
+        "cached": [
+          0.24139,
+          0.23128
+        ],
+        "indexed": [
+          0.06333,
+          0.06323
+        ]
+      },
+      "2lyz": {
+        "all": [
+          0.93535,
+          0.94424
+        ],
+        "base": [
+          3.45296,
+          3.3016
+        ],
+        "box": [
+          3.70601
+        ],
+        "cached": [
+          1.01013,
+          1.00451
+        ],
+        "indexed": [
+          0.27299,
+          0.27582
+        ]
+      }
+    },
+    "denominator_first_normalization_native_2lyz_seconds": {
+      "2": {
+        "base": [
+          0.22803,
+          0.22159,
+          0.23435
+        ],
+        "pilot": [
+          0.23515,
+          0.23226,
+          0.22209
+        ]
+      },
+      "3": {
+        "base": [
+          2.13409,
+          2.12185,
+          2.11667
+        ],
+        "pilot": [
+          2.1456,
+          2.12592,
+          2.09728
+        ]
+      },
+      "4": {
+        "base": [
+          1.23775,
+          1.19146,
+          1.18542
+        ],
+        "pilot": [
+          1.19564,
+          1.19452,
+          1.20495
+        ]
+      }
+    },
+    "local_sampling_2lyz_seconds": {
+      "coords_128": [
+        0.077,
+        0.07862,
+        0.07752
+      ],
+      "coords_32": [
+        0.09046,
+        0.09231,
+        0.09212
+      ],
+      "coords_64": [
+        0.082,
+        0.08424,
+        0.08038
+      ],
+      "early_64": [
+        1.23472,
+        0.23896,
+        0.23821
+      ],
+      "full_32": [
+        0.25,
+        0.27518,
+        0.25775
+      ],
+      "scalar_1": [
+        0.62226,
+        0.61464,
+        0.61358
+      ]
+    },
+    "support_subdivision_counts": {
+      "1crn": {
+        "2": {
+          "certified": 22,
+          "dry": 120,
+          "dry_with_owner_ids": 120,
+          "python_filter_seconds": 0.1075,
+          "supports": 169
+        },
+        "3": {
+          "certified": 73,
+          "dry": 416,
+          "dry_with_owner_ids": 416,
+          "python_filter_seconds": 0.2786,
+          "supports": 621
+        },
+        "4": {
+          "certified": 7,
+          "dry": 40,
+          "dry_with_owner_ids": 40,
+          "python_filter_seconds": 0.023,
+          "supports": 48
+        }
+      },
+      "2lyz": {
+        "2": {
+          "certified": 74,
+          "dry": 253,
+          "dry_with_owner_ids": 253,
+          "python_filter_seconds": 0.9168,
+          "supports": 469
+        },
+        "3": {
+          "certified": 223,
+          "dry": 974,
+          "dry_with_owner_ids": 974,
+          "python_filter_seconds": 2.5553,
+          "supports": 1959
+        },
+        "4": {
+          "certified": 23,
+          "dry": 115,
+          "dry_with_owner_ids": 110,
+          "python_filter_seconds": 0.612,
+          "supports": 203
+        }
+      }
+    },
+    "support_subdivision_native_2lyz_seconds": {
+      "2": {
+        "base": [
+          0.21534,
+          0.21589,
+          0.21503
+        ],
+        "pilot": [
+          0.21103,
+          0.20822,
+          0.2088
+        ]
+      },
+      "3": {
+        "base": [
+          1.97863,
+          2.01866,
+          2.02293
+        ],
+        "pilot": [
+          1.9379,
+          2.00327,
+          1.93744
+        ]
+      },
+      "4": {
+        "base": [
+          1.25171,
+          1.26404,
+          1.23421
+        ],
+        "pilot": [
+          1.20322,
+          1.16025,
+          1.22431
+        ]
+      }
+    }
+  },
+  "process_address_space_limit_kib": 4194304,
+  "process_niceness": 10,
+  "profiling": {
+    "1crn": {
+      "case": "1crn",
+      "counts": {
+        "candidates2": 169,
+        "candidates3": 621,
+        "candidates4": 48,
+        "hit": 2219,
+        "lower": 411,
+        "miss": 174,
+        "row": 2393,
+        "support2": 195,
+        "support3": 1042,
+        "support4": 48,
+        "vertex_bound": 1237
+      },
+      "query": [
+        {
+          "peak_rss_kib": 378600,
+          "seconds": 9.40264
+        }
+      ],
+      "times": {
+        "candidates2": 0.0196,
+        "candidates3": 0.2351,
+        "candidates4": 0.0146,
+        "lower": 0.0845,
+        "row": 0.073,
+        "support2": 0.2994,
+        "support3": 2.7452,
+        "support4": 3.7624,
+        "vertex_bound": 0.0073
+      }
+    },
+    "2lyz": {
+      "case": "2lyz",
+      "counts": {
+        "candidates2": 469,
+        "candidates3": 1959,
+        "candidates4": 203,
+        "hit": 6234,
+        "lower": 1299,
+        "miss": 1393,
+        "row": 7627,
+        "support2": 525,
+        "support3": 3217,
+        "support4": 203,
+        "vertex_bound": 3742
+      },
+      "query": [
+        {
+          "peak_rss_kib": 616344,
+          "seconds": 34.8335
+        }
+      ],
+      "times": {
+        "candidates2": 0.099,
+        "candidates3": 1.6378,
+        "candidates4": 0.3028,
+        "lower": 0.853,
+        "row": 1.7134,
+        "support2": 0.9309,
+        "support3": 9.9296,
+        "support4": 16.3775,
+        "vertex_bound": 0.0244
+      }
+    }
+  },
+  "protocol": "Complete PDB-to-Topography with query only timed. First and repeated in each fresh process. Frozen input, substrate, raw graph, public features and dry checks outside timed region.",
+  "runs": {
+    "1crn": {
+      "native_1_worker": {
+        "before": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 379424,
+                "seconds": 3.40736
+              },
+              {
+                "peak_rss_kib": 408748,
+                "seconds": 2.58976
+              }
+            ],
+            "trial": "paired1",
+            "version": "before"
+          },
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 379792,
+                "seconds": 3.44795
+              },
+              {
+                "peak_rss_kib": 409216,
+                "seconds": 2.62885
+              }
+            ],
+            "trial": "paired2",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 379848,
+                "seconds": 3.41953
+              },
+              {
+                "peak_rss_kib": 409132,
+                "seconds": 2.5705
+              }
+            ],
+            "trial": "paired1",
+            "version": "final"
+          },
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 379212,
+                "seconds": 3.23189
+              },
+              {
+                "peak_rss_kib": 408668,
+                "seconds": 2.51355
+              }
+            ],
+            "trial": "paired2",
+            "version": "final"
+          }
+        ]
+      },
+      "native_2_workers": {
+        "before": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_2_workers",
+            "runs": [
+              {
+                "peak_rss_kib": 379660,
+                "seconds": 3.45237
+              },
+              {
+                "peak_rss_kib": 416416,
+                "seconds": 2.51321
+              }
+            ],
+            "trial": "1",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_2_workers",
+            "runs": [
+              {
+                "peak_rss_kib": 379504,
+                "seconds": 3.45995
+              },
+              {
+                "peak_rss_kib": 420228,
+                "seconds": 2.42601
+              }
+            ],
+            "trial": "1",
+            "version": "final"
+          }
+        ]
+      },
+      "python": {
+        "before": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 378936,
+                "seconds": 10.2705
+              },
+              {
+                "peak_rss_kib": 425656,
+                "seconds": 9.06704
+              }
+            ],
+            "trial": "1",
+            "version": "before"
+          },
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 378828,
+                "seconds": 10.82465
+              },
+              {
+                "peak_rss_kib": 425556,
+                "seconds": 9.91386
+              }
+            ],
+            "trial": "2",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 378636,
+                "seconds": 5.08616
+              },
+              {
+                "peak_rss_kib": 423564,
+                "seconds": 4.20584
+              }
+            ],
+            "trial": "1",
+            "version": "final"
+          },
+          {
+            "case": "1crn",
+            "fingerprints": {
+              "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+              "faces": 3998,
+              "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+              "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+              "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+              "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+              "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+              "suspect_incidences": 4744,
+              "tetrahedra": 1982
+            },
+            "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 378888,
+                "seconds": 4.84651
+              },
+              {
+                "peak_rss_kib": 423712,
+                "seconds": 4.19105
+              }
+            ],
+            "trial": "2",
+            "version": "final"
+          }
+        ]
+      }
+    },
+    "2lyz": {
+      "native_1_worker": {
+        "before": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 616984,
+                "seconds": 10.52862
+              },
+              {
+                "peak_rss_kib": 653464,
+                "seconds": 10.06536
+              }
+            ],
+            "trial": "paired1",
+            "version": "before"
+          },
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 616804,
+                "seconds": 10.68711
+              },
+              {
+                "peak_rss_kib": 654144,
+                "seconds": 10.04437
+              }
+            ],
+            "trial": "paired2",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 616936,
+                "seconds": 13.61244
+              },
+              {
+                "peak_rss_kib": 651496,
+                "seconds": 9.40564
+              }
+            ],
+            "trial": "paired1",
+            "version": "final"
+          },
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_1_worker",
+            "runs": [
+              {
+                "peak_rss_kib": 616892,
+                "seconds": 10.07993
+              },
+              {
+                "peak_rss_kib": 652676,
+                "seconds": 9.66433
+              }
+            ],
+            "trial": "paired2",
+            "version": "final"
+          }
+        ]
+      },
+      "native_2_workers": {
+        "before": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_2_workers",
+            "runs": [
+              {
+                "peak_rss_kib": 618496,
+                "seconds": 8.85343
+              },
+              {
+                "peak_rss_kib": 690496,
+                "seconds": 8.19945
+              }
+            ],
+            "trial": "1",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "native_2_workers",
+            "runs": [
+              {
+                "peak_rss_kib": 618332,
+                "seconds": 8.16212
+              },
+              {
+                "peak_rss_kib": 693632,
+                "seconds": 7.6238
+              }
+            ],
+            "trial": "1",
+            "version": "final"
+          }
+        ]
+      },
+      "python": {
+        "before": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 616484,
+                "seconds": 37.52091
+              },
+              {
+                "peak_rss_kib": 726720,
+                "seconds": 34.54872
+              }
+            ],
+            "trial": "1",
+            "version": "before"
+          },
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 616076,
+                "seconds": 38.31002
+              },
+              {
+                "peak_rss_kib": 726968,
+                "seconds": 37.48029
+              }
+            ],
+            "trial": "2",
+            "version": "before"
+          }
+        ],
+        "final": [
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 616388,
+                "seconds": 15.16645
+              },
+              {
+                "peak_rss_kib": 726692,
+                "seconds": 14.49254
+              }
+            ],
+            "trial": "1",
+            "version": "final"
+          },
+          {
+            "case": "2lyz",
+            "fingerprints": {
+              "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+              "faces": 12989,
+              "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+              "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+              "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+              "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+              "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+              "suspect_incidences": 14562,
+              "tetrahedra": 6466
+            },
+            "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+            "intrusion_policy": "flag_only",
+            "policy": "shared_faces",
+            "route": "python",
+            "runs": [
+              {
+                "peak_rss_kib": 616548,
+                "seconds": 15.97672
+              },
+              {
+                "peak_rss_kib": 726728,
+                "seconds": 16.07568
+              }
+            ],
+            "trial": "2",
+            "version": "final"
+          }
+        ]
+      }
+    }
+  },
+  "rust_library_sha256": "17aa76575813267142830c7091c53c50a70855a680e06b2072217ace954cb96a",
+  "spatial_clipping_only": {
+    "2lyz_checkpoint": {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "runs": [
+        {
+          "peak_rss_kib": 616248,
+          "seconds": 22.99432
+        },
+        {
+          "peak_rss_kib": 726960,
+          "seconds": 20.69893
+        }
+      ]
+    }
+  },
+  "summary": {
+    "1crn": {
+      "native_1_worker": {
+        "before": {
+          "first_seconds": 3.428,
+          "peak_rss_kib": 409216,
+          "repeated_seconds": 2.609
+        },
+        "final": {
+          "first_seconds": 3.326,
+          "peak_rss_kib": 409132,
+          "repeated_seconds": 2.542
+        }
+      },
+      "native_2_workers": {
+        "before": {
+          "first_seconds": 3.452,
+          "peak_rss_kib": 416416,
+          "repeated_seconds": 2.513
+        },
+        "final": {
+          "first_seconds": 3.46,
+          "peak_rss_kib": 420228,
+          "repeated_seconds": 2.426
+        }
+      },
+      "python": {
+        "before": {
+          "first_seconds": 10.548,
+          "peak_rss_kib": 425656,
+          "repeated_seconds": 9.49
+        },
+        "final": {
+          "first_seconds": 4.966,
+          "peak_rss_kib": 423712,
+          "repeated_seconds": 4.198
+        }
+      }
+    },
+    "2lyz": {
+      "native_1_worker": {
+        "before": {
+          "first_seconds": 10.608,
+          "peak_rss_kib": 654144,
+          "repeated_seconds": 10.055
+        },
+        "final": {
+          "first_seconds": 11.846,
+          "peak_rss_kib": 652676,
+          "repeated_seconds": 9.535
+        }
+      },
+      "native_2_workers": {
+        "before": {
+          "first_seconds": 8.853,
+          "peak_rss_kib": 690496,
+          "repeated_seconds": 8.199
+        },
+        "final": {
+          "first_seconds": 8.162,
+          "peak_rss_kib": 693632,
+          "repeated_seconds": 7.624
+        }
+      },
+      "python": {
+        "before": {
+          "first_seconds": 37.915,
+          "peak_rss_kib": 726968,
+          "repeated_seconds": 36.015
+        },
+        "final": {
+          "first_seconds": 15.572,
+          "peak_rss_kib": 726728,
+          "repeated_seconds": 15.284
+        }
+      }
+    }
+  },
+  "supplemental_runs": [
+    {
+      "case": "1crn",
+      "fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      },
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 379356,
+          "seconds": 3.73223
+        },
+        {
+          "peak_rss_kib": 408988,
+          "seconds": 2.67155
+        }
+      ],
+      "trial": "1",
+      "version": "after"
+    },
+    {
+      "case": "1crn",
+      "fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      },
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 379404,
+          "seconds": 4.81299
+        },
+        {
+          "peak_rss_kib": 409168,
+          "seconds": 2.92942
+        }
+      ],
+      "trial": "1",
+      "version": "before"
+    },
+    {
+      "case": "1crn",
+      "fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      },
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 379512,
+          "seconds": 3.8662
+        },
+        {
+          "peak_rss_kib": 409260,
+          "seconds": 2.93536
+        }
+      ],
+      "trial": "2",
+      "version": "before"
+    },
+    {
+      "case": "1crn",
+      "fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      },
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 379412,
+          "seconds": 5.66869
+        },
+        {
+          "peak_rss_kib": 409064,
+          "seconds": 2.94667
+        }
+      ],
+      "trial": "1",
+      "version": "final"
+    },
+    {
+      "case": "1crn",
+      "fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      },
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 379596,
+          "seconds": 3.26571
+        },
+        {
+          "peak_rss_kib": 408924,
+          "seconds": 2.45292
+        }
+      ],
+      "trial": "2",
+      "version": "final"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 616984,
+          "seconds": 9.86685
+        },
+        {
+          "peak_rss_kib": 654000,
+          "seconds": 9.45262
+        }
+      ],
+      "trial": "1",
+      "version": "after"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 616536,
+          "seconds": 10.14099
+        },
+        {
+          "peak_rss_kib": 652668,
+          "seconds": 9.30825
+        }
+      ],
+      "trial": "2",
+      "version": "after"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 616744,
+          "seconds": 10.90384
+        },
+        {
+          "peak_rss_kib": 653088,
+          "seconds": 10.17127
+        }
+      ],
+      "trial": "1",
+      "version": "before"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 617044,
+          "seconds": 10.1531
+        },
+        {
+          "peak_rss_kib": 654656,
+          "seconds": 9.27792
+        }
+      ],
+      "trial": "2",
+      "version": "before"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 616860,
+          "seconds": 10.06835
+        },
+        {
+          "peak_rss_kib": 651864,
+          "seconds": 9.63629
+        }
+      ],
+      "trial": "1",
+      "version": "final"
+    },
+    {
+      "case": "2lyz",
+      "fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      },
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "intrusion_policy": "flag_only",
+      "policy": "shared_faces",
+      "route": "native_1_worker",
+      "runs": [
+        {
+          "peak_rss_kib": 616912,
+          "seconds": 12.99461
+        },
+        {
+          "peak_rss_kib": 655260,
+          "seconds": 13.1951
+        }
+      ],
+      "trial": "2",
+      "version": "final"
+    }
+  ],
+  "support_geometry_python": {
+    "2lyz": {
+      "after": {
+        "2": {
+          "seconds": 1.10947,
+          "sha256": "8785d0c3eab609cb61132f08ec8ec701f23e02b2aed302bf83cda6d5c8c6bfef",
+          "supports": 469
+        },
+        "3": {
+          "seconds": 12.83523,
+          "sha256": "ab112e928cd4ce0c223d86cd1c39bd157e7245c3b5b47819e4400a5002e47ddb",
+          "supports": 1959
+        },
+        "4": {
+          "seconds": 1.51905,
+          "sha256": "0fe6d157c5d4ebb751023a3d0a9aabcf25caeca908ef07de94f3e7e302afc513",
+          "supports": 203
+        }
+      },
+      "baseline": "9244c8f",
+      "before": {
+        "2": {
+          "seconds": 1.99868,
+          "sha256": "8785d0c3eab609cb61132f08ec8ec701f23e02b2aed302bf83cda6d5c8c6bfef",
+          "supports": 469
+        },
+        "3": {
+          "seconds": 14.36748,
+          "sha256": "ab112e928cd4ce0c223d86cd1c39bd157e7245c3b5b47819e4400a5002e47ddb",
+          "supports": 1959
+        },
+        "4": {
+          "seconds": 20.8766,
+          "sha256": "0fe6d157c5d4ebb751023a3d0a9aabcf25caeca908ef07de94f3e7e302afc513",
+          "supports": 203
+        }
+      },
+      "case": "2lyz",
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1"
+    }
+  },
+  "thread_limit": 1,
+  "verified": {
+    "alternate_policy": [
+      {
+        "case": "2lyz",
+        "fingerprints": {
+          "dry_sha256": "b0fb1f2958e393ae4d53b2689bc552946a4b1f7ceecc2622724b125278983003",
+          "faces": 12989,
+          "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+          "public_sha256": "2093d52f38c878edc731aaf0f7bb558a1f6fc1aa977aa4f4e447706a716959c1",
+          "raw_sha256": "6458dd22abeb7095d411eda043e234177a4c49e2a0d68abf9b04c1ca930a679a",
+          "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+          "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+          "suspect_incidences": 14562,
+          "tetrahedra": 6466
+        },
+        "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+        "intrusion_policy": "block_suspect",
+        "policy": "local_capacity",
+        "runs": [
+          {
+            "peak_rss_kib": 616164,
+            "seconds": 7.459
+          }
+        ]
+      },
+      {
+        "case": "wide_1_4",
+        "fingerprints": {
+          "dry_sha256": "703461ea91c791feccec962406e1b51ec9509b2a5a30c7543eb6e4960e772d39",
+          "faces": 737,
+          "flags_sha256": "d80d1e7112499b37ca3f3fa7f3b5450f6ed51ca6f27c8af4c3254a95d79709be",
+          "public_sha256": "4cfd17e52468f7fcb0c7e8de9f2e96af28e5d15fe113f288e802a5847eba01c6",
+          "raw_sha256": "b31c92397654aa7ac247330b4fd3781837daac3488ec38062a3e6ebeb8127c3d",
+          "substrate_key": "substrate-c25afa2c73db5e1e80ad50203bde00329f0b7c8a6db194cd178215e2ce1880d2",
+          "substrate_sha256": "3a42c68e2fe0f84e930befbf855b15942f6dc1015d569e51adbb84ced5e6968d",
+          "suspect_incidences": 904,
+          "tetrahedra": 347
+        },
+        "input_sha256": "77fc6f703dac08084e75398202169c9f8e05fc07e75eec4faf400932a3f2a855",
+        "intrusion_policy": "flag_only",
+        "policy": "local_capacity",
+        "runs": [
+          {
+            "peak_rss_kib": 289276,
+            "seconds": 1.3817
+          }
+        ]
+      }
+    ],
+    "baseline_input_context_tests": "FAIL exit=1 | 9 failed, 7 passed | 13.92s | 1 root cause",
+    "baseline_raw_characterization_tests": "FAIL exit=1 | 4 failed | 6.01s | 1 root cause",
+    "context_with_explicit_molsysmt_append": "PASS exit=0 | 16 passed | 8.71s | 1 warnings",
+    "known_historical_raw_mismatches_issue": 74,
+    "known_molsysmt_incompatibility_issue": 153,
+    "open_shell_catalog": {
+      "catalog_sha256": "ac3eb94420923a97151bbd5a21b8537bd173adc90234e03781d103a8dcb0fdfc",
+      "matched_profiles": 183,
+      "rules": {
+        "power_bound": 1,
+        "star": 38,
+        "visible_faces": 144
+      }
+    },
+    "reporting_and_book_tests": "PASS exit=0 | 9 passed | 5.16s",
+    "separated_gates": [
+      {
+        "atoms": 6,
+        "cells_by_rule": {
+          "star": 2,
+          "visible_faces": 2
+        },
+        "coordinates_radii_nm_sha256": "acccfb6a7f35237944ce50091d9d7f8c9ecacd3d8b9397f7f871f7951d2081ed",
+        "coplanar_overlaps": 0,
+        "counts": {
+          "1": 2,
+          "2": 2
+        },
+        "edges_evaluated": 12,
+        "faces_evaluated": 12,
+        "families": [
+          "pocket",
+          "pocket"
+        ],
+        "full_public_seconds": 2.7576,
+        "openings": 2,
+        "peak_public_rss_kib": 273792,
+        "probe_nm": 0.13999999999999999,
+        "regions": 2,
+        "solid_mesh_faces": 12,
+        "system": "separated_gates",
+        "tetrahedra": 4
+      },
+      {
+        "checked_hull_face_witnesses": 12,
+        "checked_node_witnesses": 6,
+        "reference_openings": 2,
+        "reference_regions": 2,
+        "reference_seconds": 0.3776,
+        "system": "separated_gates"
+      }
+    ],
+    "six_tube_profiles": [
+      {
+        "atoms": 81,
+        "cells": 445,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 388,
+          "edges": 715,
+          "interfaces": 122,
+          "motifs": 3
+        },
+        "dry_sha256": "618fc6d1ec02011aca62cf2995b91c5d5206935d48ae33a84e630f64018cfcbd",
+        "features": {
+          "channel": 1,
+          "mouth": 2
+        },
+        "graph_sha256": "7f5543606d9cc8804b2dbc844c1c1b355b4a7d38c1ee340749424af02e744603",
+        "model_sha256": "a0f2b8e44a97ffe5f12fe1f8b6d118d0598346ae0b14ec6ae6b41fd8d18123e4",
+        "openings": 2,
+        "profile": "narrow_1_2",
+        "public_ids_sha256": "8b9af581a3c7f4dea2704494134047e60cd73fcb5c4b0bf784a55cf662516080",
+        "reference": {
+          "checked_hull_face_witnesses": 2,
+          "checked_node_witnesses": 57,
+          "reference_openings": 2,
+          "reference_regions": 1
+        },
+        "regions": 1,
+        "scientific_graph_sha256": "37844aa8349b0ce7432653a4c3149c59b16d38f2bf7797c7b6ee2ff2a5ddade8",
+        "seconds": 1.3838432619959349
+      },
+      {
+        "atoms": 81,
+        "cells": 445,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 402,
+          "edges": 746,
+          "interfaces": 116,
+          "motifs": 3
+        },
+        "dry_sha256": "77455184462c971eb0e4e6ba2a84f4cee98ebf8c7f1bf8b9ea9ab2c5c6b0dd67",
+        "features": {
+          "channel": 1,
+          "mouth": 2
+        },
+        "graph_sha256": "338d40dce3bf1f1440648555e3cc5830b16c6344347286f97468c98a9f171e2d",
+        "model_sha256": "7597f56f59e26b2cd7d771fedd84839009a9251e2637b7fc77600b8e14114916",
+        "openings": 2,
+        "profile": "narrow_1_4",
+        "public_ids_sha256": "1075003cc8e1320b0e51478476bea22d0a4a77edec98a838b0da77b9f1222576",
+        "reference": {
+          "checked_hull_face_witnesses": 2,
+          "checked_node_witnesses": 43,
+          "reference_openings": 2,
+          "reference_regions": 1
+        },
+        "regions": 1,
+        "scientific_graph_sha256": "cfb514d61805238d9d2d4b3738e383b2e4f5953665656256bdee146f08ccaca1",
+        "seconds": 1.3198902489966713
+      },
+      {
+        "atoms": 81,
+        "cells": 445,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 445,
+          "edges": 867,
+          "interfaces": 46,
+          "motifs": 2
+        },
+        "dry_sha256": "8c8fda16cc0d4183326b8602931d8b155cb45d3eba813d8cf633d2bbbf596769",
+        "features": {},
+        "graph_sha256": "be447af6815da508f6a7b45a8d07deba8fc12982ac06aab5e43e8736917593a5",
+        "model_sha256": "9152031515c9660f4e9cc7f981f908963cd028d164b992b13915915e19714239",
+        "openings": 0,
+        "profile": "narrow_2_5",
+        "public_ids_sha256": "6fa1fe1cd6debd64f7a9f93660a341684169fea401e63a3a11464b66d9de611a",
+        "reference": {
+          "checked_hull_face_witnesses": 0,
+          "checked_node_witnesses": 0,
+          "reference_openings": 0,
+          "reference_regions": 0
+        },
+        "regions": 0,
+        "scientific_graph_sha256": "52855c080b321e83377287ef8ebeba319cd564c7c8f3f65661ee8bd40a3e0592",
+        "seconds": 0.6981092350033578
+      },
+      {
+        "atoms": 77,
+        "cells": 347,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 270,
+          "edges": 462,
+          "interfaces": 156,
+          "motifs": 3
+        },
+        "dry_sha256": "54c4ca7aae09f288ae3da562078b9d941887985822bbb84704cd99abceeff191",
+        "features": {
+          "channel": 1,
+          "mouth": 2
+        },
+        "graph_sha256": "6dc10d06dc13bcb8447ce4ffcc41160c859ed8f86bf6d9912a294a5528d98698",
+        "model_sha256": "e939ab15ac364d458a416645a0f39491b1e6f8e03e90cc118cf2462acdeacc7c",
+        "openings": 2,
+        "profile": "wide_1_4",
+        "public_ids_sha256": "6254355e8098cd471124943ccdfb37b7002bab4fb15d33b6f07d98c660ba8163",
+        "reference": {
+          "checked_hull_face_witnesses": 6,
+          "checked_node_witnesses": 77,
+          "reference_openings": 2,
+          "reference_regions": 1
+        },
+        "regions": 1,
+        "scientific_graph_sha256": "29f7dc2dc0bb8b753e40f4d4def2915146f70d89e70a137fb7c9d6b30cce3c3b",
+        "seconds": 1.2664628259954043
+      },
+      {
+        "atoms": 77,
+        "cells": 347,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 295,
+          "edges": 517,
+          "interfaces": 146,
+          "motifs": 3
+        },
+        "dry_sha256": "f514a89c2d6dc36ec4ad976b11039dc4235a5e77adcaeb965a9c4c2a39ee6b30",
+        "features": {
+          "channel": 1,
+          "mouth": 2
+        },
+        "graph_sha256": "85b71fc6b98696fa7f422fd2e39b862589eb2565734a0c1e57d2f1ea39a8d1d4",
+        "model_sha256": "7382a1ac2d1db4566030d7725b325dcc40947df47cf819a0dcfa38b05b77f3c9",
+        "openings": 2,
+        "profile": "wide_2_5",
+        "public_ids_sha256": "ff0e3b027d8f5fe33b2aa192915185d4123ea60ef493ad8f05b8f2c3068dff1d",
+        "reference": {
+          "checked_hull_face_witnesses": 4,
+          "checked_node_witnesses": 52,
+          "reference_openings": 2,
+          "reference_regions": 1
+        },
+        "regions": 1,
+        "scientific_graph_sha256": "a5c71779cefa2aec1d0168cf139650b7b1dcf936d58525182376f098f2653845",
+        "seconds": 1.0001318080030615
+      },
+      {
+        "atoms": 77,
+        "cells": 347,
+        "dry_counts": {
+          "banks": 1,
+          "cells": 347,
+          "edges": 651,
+          "interfaces": 86,
+          "motifs": 2
+        },
+        "dry_sha256": "b6971f1ce3f4f6de6fa9816f89344d27c1e6a8ea2d8eefbb376743c5722864a4",
+        "features": {},
+        "graph_sha256": "641ab5bb9c5710afcb3dcc15bbc6d9cac8e0a673f0394587e79791024e80d6a6",
+        "model_sha256": "29f4221f2d78aa6e102f47447bf9f59b826c21e36e556921a91c13a0fd9e738b",
+        "openings": 0,
+        "profile": "wide_5_0",
+        "public_ids_sha256": "6fa1fe1cd6debd64f7a9f93660a341684169fea401e63a3a11464b66d9de611a",
+        "reference": {
+          "checked_hull_face_witnesses": 0,
+          "checked_node_witnesses": 0,
+          "reference_openings": 0,
+          "reference_regions": 0
+        },
+        "regions": 0,
+        "scientific_graph_sha256": "69ef361031bbe735e46e6bcbe5b9ee2e358c46ce131555fcea7b35eebd82f31c",
+        "seconds": 0.446396614992409
+      }
+    ],
+    "test_group_results": [
+      "PASS exit=0 | 60 passed | 27.86s",
+      "PASS exit=0 | 60 passed | 13.84s",
+      "PASS exit=0 | 60 passed | 15.18s",
+      "FAIL exit=1 | 7 failed, 52 passed, 1 skipped | 46.03s | 1 warnings | 1 root cause",
+      "FAIL exit=1 | 2 failed, 57 passed, 1 skipped | 130.42s | 1 root cause",
+      "PASS exit=0 | 60 passed | 22.16s",
+      "FAIL exit=1 | 4 failed, 56 passed | 49.66s | 1 root cause",
+      "PASS exit=0 | 60 passed | 49.73s",
+      "PASS exit=0 | 60 passed | 129.16s",
+      "PASS exit=0 | 26 passed | 14.31s"
+    ],
+    "twin_hexagonal_pores": [
+      {
+        "atoms": 128,
+        "cells_by_rule": {
+          "flat": 67,
+          "power_bound": 144,
+          "star": 108,
+          "visible_faces": 200
+        },
+        "coordinates_radii_nm_sha256": "4f663a9918a3f8076a16b41edb8ec2c55eeb702fa9617c53ee99306df2e83b6f",
+        "coplanar_overlaps": 176,
+        "counts": {
+          "0": 180,
+          "1": 270,
+          "2": 2
+        },
+        "edges_evaluated": 56,
+        "faces_evaluated": 722,
+        "families": [
+          "channel",
+          "channel"
+        ],
+        "full_public_seconds": 1.9827,
+        "openings": 4,
+        "peak_public_rss_kib": 296868,
+        "probe_nm": 0.13999999999999999,
+        "regions": 2,
+        "solid_mesh_faces": 1080,
+        "system": "twin_hexagonal_pores",
+        "tetrahedra": 519
+      },
+      {
+        "checked_hull_face_witnesses": 16,
+        "checked_node_witnesses": 274,
+        "reference_openings": 4,
+        "reference_regions": 2,
+        "reference_seconds": 88.1939,
+        "system": "twin_hexagonal_pores"
+      }
+    ]
+  }
+}

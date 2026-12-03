@@ -179,3 +179,8 @@ identities and full dry-bank geometry on these same inputs. See the
 [ordinary Python implementation](../../archive/dfnd_python_planar_clipping.md)
 and the [native kernel and worker comparison](../../archive/dfnd_shared_supports_workers.md)
 for the subsequent timings and commands.
+
+The December 3 [geometric work reduction study](../../archive/dfnd_repeated_geometry_work.md)
+compares later changes to the public Python path and the volume preparation
+shared with the Rust pilot. It includes matched timing with frozen binary
+geometry, full raw records, ordered public features and dry banks.
