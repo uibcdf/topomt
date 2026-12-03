@@ -100,6 +100,17 @@ def _public_identities(topo):
     )
 
 
+def _pinned_pdb(system, directory):
+    pdb_sha256, selection, atoms = CASES[system]
+    with ZipFile(ARCHIVES / f'{system}.zip') as archive:
+        source = archive.read(f'{system}.pdb')
+    if sha256(source).hexdigest() != pdb_sha256:
+        raise ValueError(f'The archived {system} PDB differs from the pilot input')
+    pdb = Path(directory) / f'{system}.pdb'
+    pdb.write_bytes(source)
+    return pdb, pdb_sha256, selection, atoms
+
+
 def run(
     system: str,
     rust_library: Path | None = None,
@@ -114,14 +125,8 @@ def run(
     """Measure one whole protein and retain comparable scientific identities."""
     if native_workers != 1 and (rust_library is None or compare_workers):
         raise ValueError('Choose a native library and a single scheduling mode')
-    pdb_sha256, selection, atoms = CASES[system]
-    with ZipFile(ARCHIVES / f'{system}.zip') as archive:
-        source = archive.read(f'{system}.pdb')
-    if sha256(source).hexdigest() != pdb_sha256:
-        raise ValueError(f'The archived {system} PDB differs from the pilot input')
     with TemporaryDirectory() as directory:
-        pdb = Path(directory) / f'{system}.pdb'
-        pdb.write_bytes(source)
+        pdb, pdb_sha256, selection, atoms = _pinned_pdb(system, directory)
         with (
             native_clipping(rust_library, workers=native_workers)
             if rust_library

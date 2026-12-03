@@ -629,6 +629,46 @@ def tetrahedron_residence_radius_batch(coords, radii, epsilon=1e-9, inside_tol=1
 _GATE_KIND_BY_CODE = ('face3', 'pair2')
 
 
+def _face_intrusion_flags(
+    coords, radii, epsilon, faces, inverse, opposite_atoms, *, batch_size=4096
+):
+    """Test each opposite atom against the shared plane in its own mesh slot."""
+    if batch_size <= 0:
+        raise ValueError('Face batch size must be positive')
+    apex = opposite_atoms.ravel()
+    flags = np.ones(apex.size, dtype=bool)
+    # Gather owners by unique face so both sides use the same plane, even across
+    # distant mesh rows. The full-length grouping arrays contain only indices.
+    order = np.argsort(inverse, kind='stable')
+    boundaries = np.searchsorted(inverse[order], np.arange(0, len(faces), batch_size))
+    for start, slots in zip(
+        range(0, len(faces), batch_size), np.split(order, boundaries[1:])
+    ):
+        face_batch = faces[start : start + batch_size]
+        # Preserve the original scalar vertex order. Reordering an oblique
+        # triangle can move the rounded distance across an inclusive cutoff.
+        indices = [tuple(set(face)) for face in face_batch]
+        triangles = coords[indices]
+        origin = triangles[:, 0]
+        normal = np.cross(triangles[:, 1] - origin, triangles[:, 2] - origin)
+        norm = np.fromiter(map(np.linalg.norm, normal), dtype=float, count=len(normal))
+        degenerate = norm <= epsilon
+        np.divide(normal, norm[:, None], out=normal, where=~degenerate[:, None])
+        local_faces = inverse[slots] - start
+        valid = ~degenerate[local_faces]
+        slots = slots[valid]
+        local_faces = local_faces[valid]
+        opposite = apex[slots]
+        delta = coords[opposite] - origin[local_faces]
+        # Use the same three-term reductions as the scalar diagnostic. A
+        # batched sum of products can round to the other side of tangency.
+        distance = np.fromiter(
+            map(np.dot, delta, normal[local_faces]), dtype=float, count=len(slots)
+        )
+        flags[slots] = np.abs(distance) <= radii[opposite] + epsilon
+    return flags.reshape(opposite_atoms.shape)
+
+
 def face_gate_radius_batch(coords, radii, epsilon=1e-6):
     """Vectorized face gate for many faces at once.
 

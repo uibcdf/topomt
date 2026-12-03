@@ -24,10 +24,9 @@ for each cell:
 for each unique face:
     generate/validate local gate candidates against its three atoms
     retain gate capacity and support correspondence
+    construct the plane once and test each incident cell's opposite apex
+    store the diagnostic in that cell's original face slot
 scatter shared-face capacities consistently to their cell-face occurrences
-for each cell-face incidence:
-    inspect that cell's opposite apex against the supporting face plane
-    retain its incidence-specific intrusion diagnostic
 retain substrate identity and recoverable atom-defined supports
 ```
 

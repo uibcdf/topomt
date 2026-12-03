@@ -20,6 +20,7 @@ from .classify import classify_topology, topology_family
 from .config import DFNDMeshConfig, DFNDQuery
 from .core.clearance import (
     _KIND_BY_CODE,
+    _face_intrusion_flags,
     face_gate_radius_batch,
     tetrahedron_residence_radius_batch,
 )
@@ -449,14 +450,14 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             )
             for r, c in zip(rows.tolist(), cols.tolist())
         ]
-        self.face_intrusion_suspect_per_tet_face = np.zeros(
-            (self.n_tetrahedra, 4), dtype=bool
+        self.face_intrusion_suspect_per_tet_face = _face_intrusion_flags(
+            self.atom_coords,
+            self.atom_radii,
+            self.epsilon,
+            unique_faces,
+            inverse,
+            self.mesh.oriented_simplices,
         )
-        for tetrahedron_index in range(self.n_tetrahedra):
-            for face_index in range(4):
-                self.face_intrusion_suspect_per_tet_face[
-                    tetrahedron_index, face_index
-                ] = self._gate_intrusion_suspect(tetrahedron_index, face_index)
         self._freeze_arrays()
 
     @staticmethod
@@ -1477,26 +1478,6 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             if gate_intrusion_policy == 'block_suspect':
                 flags.append('blocked_by_intrusion_policy')
         return flags
-
-    def _gate_intrusion_suspect(self, tetrahedron_index, face_index):
-        face_atoms = set(
-            self.face_atom_keys_per_tet_face[tetrahedron_index][face_index]
-        )
-        tetra_atoms = set(int(index) for index in self.tetra_atoms[tetrahedron_index])
-        opposite_atoms = list(tetra_atoms - face_atoms)
-        if not opposite_atoms:
-            return False
-        opposite_atom = opposite_atoms[0]
-        face_atom_indices = list(face_atoms)
-        p0, p1, p2 = self.atom_coords[face_atom_indices]
-        normal = np.cross(p1 - p0, p2 - p0)
-        norm = np.linalg.norm(normal)
-        if norm <= self.epsilon:
-            return True
-        distance = abs(
-            float(np.dot(self.atom_coords[opposite_atom] - p0, normal / norm))
-        )
-        return distance <= float(self.atom_radii[opposite_atom]) + self.epsilon
 
     def _build_dry_interfaces(self, dry_components, dry_mask, face_permeable):
         component_id_by_node = {}
