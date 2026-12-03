@@ -67,6 +67,62 @@ def test_openmm_source_rows_follow_atom_identity_across_hydrogen_insertion():
     np.testing.assert_array_equal(_source_atom_rows(original, hydrogenated), [2, 0])
 
 
+def test_periodic_image_certificate_excludes_exact_contact_and_skew():
+    from fractions import Fraction
+
+    from devtools.benchlab.openmm_frames import _isolated_image_margin
+
+    xyz = np.array([[0.0, 1.0, 1.0], [3.5, 1.0, 1.0]])
+    box = np.diag([4.0, 4.0, 4.0])
+    assert _isolated_image_margin(xyz, box, Fraction(1, 4)) == Fraction(1, 4)
+    increment = Fraction(1, 2**90)
+    assert _isolated_image_margin(xyz, box, Fraction(1, 2) - increment) == increment
+    assert _isolated_image_margin(xyz + (4, -8, 12), box, Fraction(1, 4)) == Fraction(
+        1, 4
+    )
+    with pytest.raises(ValueError, match='reach the finite hull'):
+        _isolated_image_margin(xyz, box, Fraction(1, 2))
+    with pytest.raises(ValueError, match='orthorhombic'):
+        _isolated_image_margin(
+            xyz, box + [[0, 0, 0], [0.1, 0, 0], [0, 0, 0]], Fraction(1, 4)
+        )
+
+
+def test_openmm_images_a_bonded_selection_by_one_lattice_translation():
+    from devtools.benchlab.openmm_frames import _whole_image_shift
+
+    mm = pytest.importorskip('openmm')
+    unit = pytest.importorskip('openmm.unit')
+    system = mm.System()
+    bonds = mm.HarmonicBondForce()
+    for _ in range(2):
+        system.addParticle(12)
+    bonds.addBond(0, 1, 0.5, 100.0)
+    system.addForce(bonds)
+    force = mm.NonbondedForce()
+    force.setNonbondedMethod(mm.NonbondedForce.CutoffPeriodic)
+    for _ in range(2):
+        force.addParticle(0, 0.1, 0.0)
+    system.addForce(force)
+    system.setDefaultPeriodicBoxVectors(
+        mm.Vec3(4, 0, 0), mm.Vec3(0, 4, 0), mm.Vec3(0, 0, 4)
+    )
+    integrator = mm.VerletIntegrator(0.001)
+    context = mm.Context(system, integrator, mm.Platform.getPlatformByName('Reference'))
+    nm = unit.nanometer
+    original = np.array([[3.875, 1, 1], [4.375, 1, 1]])
+    context.setPositions(original * nm)
+    state = context.getState(positions=True, enforcePeriodicBox=True)
+    box = state.getPeriodicBoxVectors(asNumpy=True).value_in_unit(nm)
+    imaged = state.getPositions(asNumpy=True).value_in_unit(nm)
+    assert context.getMolecules() == ((0, 1),)
+    np.testing.assert_array_equal(imaged[:, 0], [-0.125, 0.375])
+    np.testing.assert_array_equal(_whole_image_shift(original, imaged, box), [-1, 0, 0])
+    imaged[1, 0] += 4.0
+    with pytest.raises(ValueError, match='one lattice translation'):
+        _whole_image_shift(original, imaged, box)
+
+
 def test_openmm_queue_records_skipped_steps_and_drains_accepted_work():
     from concurrent.futures import ThreadPoolExecutor
     from threading import Event
@@ -91,6 +147,36 @@ def test_openmm_queue_records_skipped_steps_and_drains_accepted_work():
             release.set()
         queue.finish()
     assert queue.completed == {8: 8, 16: 16}
+
+
+def test_synchronous_openmm_receiving_releases_topography_between_frames(monkeypatch):
+    from time import perf_counter
+    from weakref import ref
+
+    from devtools.benchlab import openmm_frames
+
+    class Frame:
+        def __init__(self, step):
+            self.step = step
+
+    references = []
+
+    def analyze(step, _xyz, _periodic_info):
+        frame = Frame(step)
+        references.append(ref(frame))
+        return frame
+
+    def integrate(receive):
+        for step in (8, 16, 24):
+            assert not any(reference() for reference in references)
+            receive(step, step * 0.001, np.zeros((2, 3)), perf_counter(), None)
+        return 1.0
+
+    monkeypatch.setattr(
+        openmm_frames, '_result_record', lambda frame, _: {'marker': frame.step}
+    )
+    observed, _, _ = openmm_frames._synchronous(integrate, analyze)
+    assert [frame['marker'] for frame in observed] == [8, 16, 24]
 
 
 def test_openmm_queue_blocks_at_capacity_and_propagates_worker_failure():

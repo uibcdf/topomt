@@ -80,9 +80,12 @@ and records the simulation cost of blocking for DFND every eight steps.
 The [buffered pilot](../archive/dfnd_openmm_buffered_observer.md) compares
 blocking and skipping at a queue capacity of two. It records every requested
 step and verifies each accepted result against offline reconstruction.
-Timing covers both integration and queue drain. Production integration with
-periodic imaging, application-level attribution and larger trajectories
-still needs qualification.
+Timing covers both integration and queue drain. A [periodic 1CRN pilot](../archive/dfnd_periodic_openmm_frames.md)
+uses OpenMM's molecule-level imaging, saves the actual cubic box with each
+frame and certifies that expanded images of the selected protein cannot
+reach the finite hull. It compares one and two analysis workers at a fixed
+cadence. Intermolecular periodic topography, application-level attribution
+and broader trajectory performance still need qualification.
 
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool

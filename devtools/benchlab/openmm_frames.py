@@ -6,6 +6,7 @@ import random
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
@@ -18,12 +19,21 @@ import numpy as np
 import topomt as tpm
 from devtools.benchlab import protein_shared_faces as proteins
 from devtools.benchlab.rust_clipping import native_clipping
-from devtools.benchlab.trajectory_frames import QUERY, coordinates, frame_record
+from devtools.benchlab.trajectory_frames import (
+    QUERY,
+    AtomInventory,
+    coordinates,
+    frame_record,
+)
 from topomt import pyunitwizard as puw
+from topomt.dfnd import DFNDQuery
 
 _STEPS = 24
 _INTERVAL = 8
 _FORCE_FIELDS = ('amber14-all.xml', 'implicit/obc2.xml')
+_PERIODIC_FORCE_FIELDS = ('amber14-all.xml', 'amber14/tip3p.xml')
+_BOX_EDGE_NM = 4.4
+_PME_CUTOFF_NM = 0.9
 
 
 def _atom_key(atom):
@@ -60,11 +70,85 @@ def _simulation(app, mm, unit, topology, system):
     )
 
 
-def _analyze(source, selection, step, positions):
+def _orthorhombic_lengths(box):
+    if box.shape != (3, 3):
+        raise ValueError('The periodic pilot requires a positive orthorhombic box')
+    lengths = np.diag(box)
+    if (
+        not np.isfinite(lengths).all()
+        or np.any(lengths <= 0)
+        or not np.array_equal(box, np.diag(lengths))
+    ):
+        raise ValueError('The periodic pilot requires a positive orthorhombic box')
+    return lengths
+
+
+def _isolated_image_margin(positions, box, max_expanded_radius):
+    """Certify a positive margin from every translated atom ball to the hull."""
+    lengths = _orthorhombic_lengths(box)
+    lower, upper = positions.min(axis=0), positions.max(axis=0)
+    # At least one lattice coordinate is nonzero. On that axis a translated
+    # center is at least L - (max - min) from the protein's bounding box.
+    gap = (
+        min(
+            Fraction(float(length)) - Fraction(float(hi)) + Fraction(float(lo))
+            for length, lo, hi in zip(lengths, lower, upper, strict=True)
+        )
+        - max_expanded_radius
+    )
+    if gap <= 0:
+        raise ValueError(
+            'The geometric bound allows a protein image to reach the finite hull'
+        )
+    return gap
+
+
+def _whole_image_shift(original, imaged, box):
+    """Verify that all selected sites followed one lattice translation."""
+    lengths = _orthorhombic_lengths(box)
+    shift = np.rint((imaged[0] - original[0]) / lengths).astype(int)
+    if not np.allclose(imaged, original + shift * lengths, rtol=0.0, atol=1e-12):
+        raise ValueError(
+            'The selected coordinates did not follow one lattice translation'
+        )
+    return shift
+
+
+def _periodic_start(context, unit, source_rows):
+    """Force and verify a translated starting image outside the primary box."""
+    selected = set(source_rows)
+    molecule = next(
+        (group for group in context.getMolecules() if selected <= set(group)), None
+    )
+    if molecule is None:
+        raise ValueError(
+            'The periodic pilot selection must belong to one simulation molecule'
+        )
+    nm = unit.nanometer
+    state = context.getState(positions=True)
+    box = state.getPeriodicBoxVectors(asNumpy=True).value_in_unit(nm)
+    original = state.getPositions(asNumpy=True).value_in_unit(nm) + box[0]
+    positions = original * nm
+    context.setPositions(positions)
+    imaged = context.getState(positions=True, enforcePeriodicBox=True)
+    imaged = imaged.getPositions(asNumpy=True).value_in_unit(nm)
+    shift = _whole_image_shift(original[source_rows], imaged[source_rows], box)
+    if not np.any(shift):
+        raise ValueError('The periodic start did not exercise an image change')
+    return positions, dict(protein_particles=len(molecule), shift=shift.tolist())
+
+
+def _analyze(source, selection, step, positions, periodic_info=None):
+    periodic_box = (
+        {'box': puw.quantity(np.array([periodic_info['box_nm']]), 'nm')}
+        if periodic_info is not None
+        else {}
+    )
     msm.set(
         source,
         coordinates=puw.quantity(positions[None], 'nm'),
         structure_id=[str(step)],
+        **periodic_box,
     )
     return tpm.get_topography(source, selection=selection, **QUERY)
 
@@ -72,16 +156,19 @@ def _analyze(source, selection, step, positions):
 class _Reporter:
     """Pass a frame's independently owned coordinates to the receiver."""
 
-    def __init__(self, unit, source_rows, interval, receive):
+    def __init__(
+        self, unit, source_rows, interval, receive, *, max_expanded_radius=None
+    ):
         self.unit = unit
         self.source_rows = source_rows
         self.interval = interval
         self.receive = receive
+        self.max_expanded_radius = max_expanded_radius
 
     def describeNextReport(self, simulation):
         return {
             'steps': self.interval - simulation.currentStep % self.interval,
-            'periodic': False,
+            'periodic': self.max_expanded_radius is not None,
             'include': ['positions'],
         }
 
@@ -90,7 +177,17 @@ class _Reporter:
         step = simulation.currentStep
         time_ps = state.getTime().value_in_unit(self.unit.picosecond)
         xyz = state.getPositions(asNumpy=True).value_in_unit(self.unit.nanometer)
-        self.receive(step, time_ps, xyz[self.source_rows], start)
+        positions = xyz[self.source_rows]
+        periodic_info = None
+        if self.max_expanded_radius is not None:
+            box = state.getPeriodicBoxVectors(asNumpy=True).value_in_unit(
+                self.unit.nanometer
+            )
+            margin = _isolated_image_margin(positions, box, self.max_expanded_radius)
+            periodic_info = dict(
+                box_nm=box.tolist(), isolated_image_margin_nm=float(margin)
+            )
+        self.receive(step, time_ps, positions, start, periodic_info)
 
 
 class _AnalysisQueue:
@@ -132,55 +229,67 @@ class _AnalysisQueue:
             self._collect()
 
 
-def _snapshot_metadata(step, time_ps, positions):
+def _snapshot_metadata(step, time_ps, positions, periodic_info):
     return dict(
         step=step,
         time_ps=time_ps,
         coordinates_nm_sha256=sha256(positions.tobytes()).hexdigest(),
+        **(periodic_info or {}),
     )
 
 
+def _result_record(topography, periodic_info):
+    result = frame_record(topography)
+    if periodic_info is not None:
+        system = topography.input_context.recover_molecular_system()
+        box = puw.get_value(msm.get(system, box=True), to_unit='nm')
+        if not np.array_equal(box, [periodic_info['box_nm']]):
+            raise ValueError('The recovered input context lost the periodic box')
+    return result
+
+
 def _synchronous(integrate, analyze):
-    observed = []
-
-    def receive(step, time_ps, positions, captured):
-        topography = analyze(step, positions)
-        elapsed = perf_counter() - captured
-        observed.append((step, time_ps, positions, topography, elapsed))
-
-    seconds = integrate(receive)
     frames, requested = [], []
-    for step, time_ps, xyz, topography, elapsed in observed:
-        metadata = _snapshot_metadata(step, time_ps, xyz)
+
+    def receive(step, time_ps, positions, captured, periodic_info):
+        topography = analyze(step, positions, periodic_info)
+        elapsed = perf_counter() - captured
+        metadata = _snapshot_metadata(step, time_ps, positions, periodic_info)
         requested.append(metadata)
         frames.append(
-            dict(**metadata, seconds=round(elapsed, 6), **frame_record(topography))
+            dict(
+                **metadata,
+                seconds=round(elapsed, 6),
+                **_result_record(topography, periodic_info),
+            )
         )
+
+    seconds = integrate(receive)
     return frames, requested, dict(live_seconds=seconds, drained_seconds=seconds)
 
 
 def _buffered(integrate, analyze, *, capacity, policy):
     requested = []
 
-    def process(metadata, positions, captured):
+    def process(metadata, positions, captured, periodic_info):
         start = perf_counter()
-        topography = analyze(metadata['step'], positions)
+        topography = analyze(metadata['step'], positions, periodic_info)
         end = perf_counter()
         return dict(
             **metadata,
             seconds=round(end - captured, 6),
             before_analysis_seconds=round(start - captured, 6),
             analysis_seconds=round(end - start, 6),
-            **frame_record(topography),
+            **_result_record(topography, periodic_info),
         )
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         queue = _AnalysisQueue(executor, capacity=capacity, policy=policy)
 
-        def receive(step, time_ps, positions, captured):
-            metadata = _snapshot_metadata(step, time_ps, positions)
+        def receive(step, time_ps, positions, captured, periodic_info):
+            metadata = _snapshot_metadata(step, time_ps, positions, periodic_info)
             requested.append(metadata)
-            queue.submit(step, process, metadata, positions, captured)
+            queue.submit(step, process, metadata, positions, captured, periodic_info)
 
         live_seconds = integrate(receive)
         start = perf_counter()
@@ -210,6 +319,7 @@ def run(
     interval=_INTERVAL,
     policy=None,
     capacity=1,
+    periodic=False,
 ):
     """Check live results against the same saved molecular snapshots."""
     import openmm as mm
@@ -227,7 +337,8 @@ def run(
         path, pdb_digest, selection, atoms = proteins._pinned_pdb('1crn', directory)
         pdb = app.PDBFile(str(path))
         source = msm.convert(str(path), to_form='molsysmt.MolSys')
-    forcefield = app.ForceField(*_FORCE_FIELDS)
+    force_fields = _PERIODIC_FORCE_FIELDS if periodic else _FORCE_FIELDS
+    forcefield = app.ForceField(*force_fields)
     modeller = app.Modeller(pdb.topology, pdb.positions)
     random_state = random.getstate()
     try:
@@ -235,6 +346,12 @@ def run(
         modeller.addHydrogens(
             forcefield, pH=7.0, platform=mm.Platform.getPlatformByName('CPU')
         )
+        if periodic:
+            modeller.addSolvent(
+                forcefield,
+                model='tip3p',
+                boxSize=mm.Vec3(*([_BOX_EDGE_NM] * 3)) * unit.nanometer,
+            )
     finally:
         random.setstate(random_state)
     source_rows = _source_atom_rows(pdb.topology, modeller.topology)
@@ -246,33 +363,55 @@ def run(
     ):
         raise ValueError('The OpenMM mapping does not recover the source geometry')
 
-    system = forcefield.createSystem(
-        modeller.topology, nonbondedMethod=app.NoCutoff, constraints=app.HBonds
-    )
+    options = dict(nonbondedMethod=app.NoCutoff, constraints=app.HBonds)
+    max_expanded_radius = None
+    if periodic:
+        options.update(
+            nonbondedMethod=app.PME, nonbondedCutoff=_PME_CUTOFF_NM * unit.nanometer
+        )
+        inventory = AtomInventory(source, selection)
+        radii = puw.get_value(inventory.radii, to_unit='nm')
+        probe = DFNDQuery(probe_radius=QUERY['probe_radius']).probe_radius
+        max_expanded_radius = Fraction(float(np.max(radii))) + Fraction(probe)
+    system = forcefield.createSystem(modeller.topology, **options)
     relaxation = _simulation(app, mm, unit, modeller.topology, system)
     relaxation.context.setPositions(modeller.positions)
     relaxation.minimizeEnergy(maxIterations=25)
-    positions = relaxation.context.getState(getPositions=True).getPositions()
+    periodic_control = None
+    if periodic:
+        positions, periodic_control = _periodic_start(
+            relaxation.context, unit, source_rows
+        )
+    else:
+        positions = relaxation.context.getState(getPositions=True).getPositions()
     del relaxation
 
     def integrate(receive):
         simulation = _simulation(app, mm, unit, modeller.topology, system)
         simulation.context.setPositions(positions)
         simulation.context.setVelocitiesToTemperature(300 * unit.kelvin, 8456)
-        simulation.reporters.append(_Reporter(unit, source_rows, interval, receive))
+        simulation.reporters.append(
+            _Reporter(
+                unit,
+                source_rows,
+                interval,
+                receive,
+                max_expanded_radius=max_expanded_radius,
+            )
+        )
         start = perf_counter()
         simulation.step(steps)
         return perf_counter() - start
 
     baseline = {}
 
-    def capture(step, time_ps, positions, _captured):
-        baseline[step] = (time_ps, positions)
+    def capture(step, time_ps, positions, _captured, periodic_info):
+        baseline[step] = (time_ps, positions, periodic_info)
 
     baseline_seconds = integrate(capture)
 
-    def analyze(step, positions):
-        return _analyze(source, selection, step, positions)
+    def analyze(step, positions, periodic_info):
+        return _analyze(source, selection, step, positions, periodic_info)
 
     with native_clipping(library, workers=workers) if library else nullcontext():
         if policy is None:
@@ -282,14 +421,15 @@ def run(
                 integrate, analyze, capacity=capacity, policy=policy
             )
         expected_requests = [
-            _snapshot_metadata(step, time_ps, xyz)
-            for step, (time_ps, xyz) in baseline.items()
+            _snapshot_metadata(step, time_ps, xyz, periodic_info)
+            for step, (time_ps, xyz, periodic_info) in baseline.items()
         ]
         if requested != expected_requests:
             raise ValueError('The baseline and live requested snapshots differ')
         for frame in frames:
             step = frame['step']
-            rebuilt = frame_record(analyze(step, baseline[step][1]))
+            _, xyz, periodic_info = baseline[step]
+            rebuilt = _result_record(analyze(step, xyz, periodic_info), periodic_info)
             if any(frame[k] != value for k, value in rebuilt.items()) or rebuilt[
                 'context'
             ]['structure_ids'] != [str(step)]:
@@ -313,8 +453,10 @@ def run(
         particle_count=system.getNumParticles(),
         mapping_sha256=sha256(source_rows.tobytes()).hexdigest(),
         openmm_version=mm.__version__,
-        force_fields=_FORCE_FIELDS,
+        force_fields=force_fields,
         periodic=system.usesPeriodicBoundaryConditions(),
+        periodic_control=periodic_control,
+        nonbonded_cutoff_nm=_PME_CUTOFF_NM if periodic else None,
         timestep_fs=1,
         steps=steps,
         interval=interval,
@@ -359,6 +501,8 @@ def _check_replay(result, reference):
             raise ValueError('OpenMM replay differed from the saved result')
         return
     scope = f'{result["steps"]}:{result["interval"]}'
+    if result.get('periodic'):
+        scope = f'periodic:{scope}'
     expected = reference['checkpoints'].get(scope)
     if expected is None:
         raise ValueError(
@@ -383,6 +527,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rust-library', type=Path)
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument(
+        '--periodic', action='store_true', help='use a cubic water box with PME'
+    )
     parser.add_argument('--steps', type=int, default=_STEPS)
     parser.add_argument('--interval', type=int, default=_INTERVAL)
     parser.add_argument(
@@ -407,6 +554,7 @@ if __name__ == '__main__':
         interval=args.interval,
         policy=args.policy,
         capacity=args.capacity,
+        periodic=args.periodic,
     )
     if args.check:
         _check_replay(result, json.loads(args.check.read_text()))
