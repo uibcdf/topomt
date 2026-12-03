@@ -44,6 +44,18 @@ first query in a process from later queries on the same coordinates.
 [Python timings](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_python_planar_clipping.md) ·
 [Single-frame worker comparison](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_shared_supports_workers.md)
 
+The two sides of a triangular face can see different atoms. DFND now builds
+the supporting plane once while retaining the separate diagnostic for each
+side. The Rust kernel also reuses the exact point where a plane cuts an edge
+shared by two facets of the same polyhedron. Together these changes reduced
+the median time of a repeated strict query with two cores from 3.58 to 3.10 s
+for crambin and from 12.19 to 9.90 s for lysozyme. Each of the four repeated
+queries rebuilt the same frame. The comparisons preserved the complete wet and
+dry graphs, including the 5,781 dry tetrahedra and their 11,165 adjacencies
+in lysozyme.
+[Face diagnostics](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_frame_geometry_preparation.md) ·
+[Exact intersections and whole-query timings](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_spatial_cut_intersections.md)
+
 ## Molecular study units
 
 The pilot covers one frame per structure. Each full molecular study unit

@@ -139,7 +139,7 @@ supports and 4.99 s receiving the frame and preparing its substrate.
 The latter includes 1.57 s checking the opposite atom against its face.
 The receipt includes the nested times for both proteins. Reusing
 per-face geometry while preserving the two owner-specific flags is tracked
-in the [frame preparation study](../pending_proposals/dfnd_frame_geometry_preparation.md).
+in the [frame preparation study](dfnd_frame_geometry_preparation.md).
 
 ### Physical and numerical checks
 

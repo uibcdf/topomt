@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (67)
+### Resolved (69)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -33,6 +33,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_dispatch_lengths.md`](dfnd_dispatch_lengths.md) — [#147](https://github.com/uibcdf/topomt/issues/147) — Register the three missing native length digesters in the public dispatcher. *(resolved, reproduced)*
 - [`dfnd_documentation_review.md`](dfnd_documentation_review.md) — [#172](https://github.com/uibcdf/topomt/issues/172) — Strengthen the DFND method book after a reader and source audit. *(resolved, measured)*
 - [`dfnd_flat_component_neighbors.md`](dfnd_flat_component_neighbors.md) — [#159](https://git.uibcdf.org/MolI/topomt/issues/159) — Recognize strict zero-volume neighbors while preserving dry banks and mesh incidence. *(resolved, reproduced)*
+- [`dfnd_frame_geometry_preparation.md`](dfnd_frame_geometry_preparation.md) — [#163](https://git.uibcdf.org/MolI/topomt/issues/163) — Reduce frame geometry setup cost while preserving owner-specific face diagnostics. *(resolved, measured)*
 - [`dfnd_method_book_semantics.md`](dfnd_method_book_semantics.md) — [#173](https://github.com/uibcdf/topomt/issues/173) — Correct shared-face admission and complete the DFND method book's operator definitions. *(resolved, measured)*
 - [`dfnd_physical_boundary_refinement.md`](dfnd_physical_boundary_refinement.md) — [#151](https://github.com/uibcdf/topomt/issues/151) — Refine physical boundary patches beyond native whole-face exterior clusters. *(resolved, measured)*
 - [`dfnd_python_planar_clipping.md`](dfnd_python_planar_clipping.md) — [#162](https://git.uibcdf.org/MolI/topomt/issues/162) — Reduce rational arithmetic in planar clipping for ordinary Python DFND queries. *(resolved, measured)*
@@ -40,6 +41,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_radius_model_dispatch.md`](dfnd_radius_model_dispatch.md) — [#171](https://github.com/uibcdf/topomt/issues/171) — Register explicit DFND radius-model validation at the public dispatcher. *(resolved, reproduced)*
 - [`dfnd_scientific_documentation.md`](dfnd_scientific_documentation.md) — [#170](https://github.com/uibcdf/topomt/issues/170) — Present DFND theory and method in a dedicated public documentation section. *(resolved, measured)*
 - [`dfnd_shared_supports_workers.md`](dfnd_shared_supports_workers.md) — [#161](https://git.uibcdf.org/MolI/topomt/issues/161) — Measure single ownership of shared face and edge calculations across DFND workers. *(resolved, measured)*
+- [`dfnd_spatial_cut_intersections.md`](dfnd_spatial_cut_intersections.md) — [#164](https://git.uibcdf.org/MolI/topomt/issues/164) — Reuse exact edge intersections across facets of a single spatial power-cell cut. *(resolved, measured)*
 - [`dfnd_support_acceleration.md`](dfnd_support_acceleration.md) — [#160](https://git.uibcdf.org/MolI/topomt/issues/160) — Reduce exact work on edges and faces of the strict DFN while preserving both graph views. *(resolved, measured)*
 - [`dfnd_volume_precision_claims.md`](dfnd_volume_precision_claims.md) — [#75](https://github.com/uibcdf/topomt/issues/75) — DFND solvent-volume precision and finite-sample uncertainty are overstated. *(resolved, measured)*
 - [`discussions_resource_organization.md`](discussions_resource_organization.md) — [#103](https://github.com/uibcdf/topomt/issues/103) — Organize resource Discussions with preserved history, facets and maintained guidance. *(resolved, inspected)*
