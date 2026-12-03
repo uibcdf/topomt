@@ -1,1 +1,1 @@
-__version__ = "1.0.0+70.g303bd33.dirty"
+__version__ = "0.5.0+590.g8567b85.dirty"
