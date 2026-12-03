@@ -4,6 +4,12 @@ A complete method explanation must say which conclusions follow from its
 definitions, which are discrete implementation results and which have independent
 physical evidence. These are complementary forms of support.
 
+The strict shared-face query has been checked against the independent
+three-dimensional validator on fixed synthetic inputs. Checks include the
+assignment of individual face patches to local regions and of hull openings
+to public components. The [BenchLab comparison](../benchlab/synthetic/isolated_tetrahedron_connectivity.md#native-shared-face-results)
+records the models and observations.
+
 ## An evidence ladder
 
 | Evidence | Establishes | Does not establish by itself |

@@ -106,11 +106,20 @@ def _feature_from_component_record(
     feature.volume_topological_resident = puw.quantity(
         record['volume_topological_resident'], 'nm**3'
     )
-    feature.volume_solvent_estimate = puw.quantity(
-        record['volume_solvent_estimate'], 'nm**3'
+    if 'region_ids' in record:
+        feature.region_ids = list(record['region_ids'])
+        feature.carrier_support_key = record['carrier_support_key']
+    feature.volume_solvent_estimate = (
+        puw.quantity(record['volume_solvent_estimate'], 'nm**3')
+        if record['volume_solvent_estimate'] is not None
+        else None
     )
     feature.n_mouths = record['n_mouths']
-    feature.mouth_area = puw.quantity(record['mouth_area'], 'nm**2')
+    feature.mouth_area = (
+        puw.quantity(record['mouth_area'], 'nm**2')
+        if record['mouth_area'] is not None
+        else None
+    )
     feature.mouths = record['mouths']
     feature.mouth_face_clusters = record['mouth_face_clusters']
     feature.flags = record['flags']
@@ -163,9 +172,10 @@ def _run_dfnd(
     dry_adjacency: str,
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
+    connectivity_policy: str = 'local_capacity',
 ) -> tuple[DelaunayFlowNetwork, dict[str, Any]]:
     """Build the network and run the decomposition. Shared by the public entry points."""
-    mesh_values = {
+    mesh_values: dict[str, Any] = {
         'selection': selection,
         'structure_indices': structure_indices,
         'epsilon': _public_length_to_nm('epsilon', epsilon),
@@ -188,7 +198,7 @@ def _run_dfnd(
             'mesh_config', mesh_values, mesh_defaults, mesh_config.to_dict()
         )
 
-    query_values = {
+    query_values: dict[str, Any] = {
         'probe_radius': _public_length_to_nm('probe_radius', probe_radius),
         'residence_tolerance': _public_length_to_nm(
             'residence_tolerance', residence_tolerance
@@ -197,6 +207,7 @@ def _run_dfnd(
             'permeability_tolerance', permeability_tolerance
         ),
         'transit_policy': transit_policy,
+        'connectivity_policy': connectivity_policy,
         'gate_intrusion_policy': gate_intrusion_policy,
         'dry_adjacency': dry_adjacency,
     }
@@ -238,6 +249,7 @@ def dfnd_to_topography(
     dry_adjacency: str = 'face',
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
+    connectivity_policy: str = 'local_capacity',
 ) -> Topography:
     """Run DFND and promote compatibility components into a ``Topography`` object.
 
@@ -268,6 +280,7 @@ def dfnd_to_topography(
         dry_adjacency,
         mesh_config,
         query,
+        connectivity_policy,
     )
     topography = Topography(
         molecular_system=molecular_system,
@@ -346,7 +359,13 @@ def dfnd_to_topography(
                 mouth.tetrahedron_ids = list(link.get('tetrahedron_ids', []))
                 mouth.faces = [list(face) for face in link.get('faces', [])]
                 mouth.flags = list(link.get('flags', []))
-                mouth.area = puw.quantity(link['area_geometric'], 'nm**2')
+                if 'patch_ids' in link:
+                    mouth.patch_ids = list(link['patch_ids'])
+                mouth.area = (
+                    puw.quantity(link['area_geometric'], 'nm**2')
+                    if link['area_geometric'] is not None
+                    else None
+                )
                 mouth.R_gate_min = puw.quantity(link['R_gate_min'], 'nm')
                 mouth.R_gate_mean = puw.quantity(link['R_gate_mean'], 'nm')
                 mouth.R_gate_max = puw.quantity(link['R_gate_max'], 'nm')
@@ -373,6 +392,7 @@ def dfnd(
     dry_adjacency: str = 'face',
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
+    connectivity_policy: str = 'local_capacity',
 ) -> dict[str, dict[str, Any]]:
     """Run the DFND topography decomposition (raw-first dictionary)."""
     _warn_bare_length_args(
@@ -397,6 +417,7 @@ def dfnd(
         dry_adjacency,
         mesh_config,
         query,
+        connectivity_policy,
     )
 
     pockets = [

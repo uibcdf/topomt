@@ -4,6 +4,92 @@ A mesh says which cells touch. A DFND query determines which of those contacts
 are admitted for a probe, and which cells participate in the finite transit
 graph. Connectivity is calculated from that graph rather than from a family name.
 
+(shared-face-dfn)=
+## Follow the probe through a shared face
+
+Suppose the probe can cross from tetrahedron A to B and from B to C. Can
+it travel from A to C inside those three cells? The answer depends on where
+the probe enters B. In the six-carbon BenchLab control at 1.4 Å, two faces
+of B each have two separate openings. The AB and BC gates lead to different
+regions. At 1.0 Å a detour inside B connects them.
+[Six-carbon geometry and analytical threshold](../benchlab/synthetic/separated_gates/index.md)
+
+Use the shared-face query to ask this physical question. A node is one
+connected region of probe **centers** in a solid tetrahedron. An internal
+face patch gives an edge between the two local regions that meet there. A
+free region with no exit still has a node. On the hull, adjacent free patches
+form one opening when they meet along a free interval of their common edge.
+A point on a shared triangular patch has positive clearance to every atom.
+It therefore has a free neighborhood extending into both solid cells. Both
+can accommodate a probe center. The local partition determines which other
+patches the probe can reach after crossing. Hull openings retain their owning finite component. A path through the
+outside solvent never joins two finite components.
+
+```python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+system = str(tpm.systems['separated_gates']['separated_gates.pdb'])
+topo = tpm.get_topography(
+    system, method='dfnd', probe_radius=puw.quantity(1.4, 'angstroms'),
+    connectivity_policy='shared_faces',
+)
+dfn = topo.dfnd.dfn
+regions = dfn.region_graph
+print([(len(c['region_ids']), len(c['opening_ids'])) for c in regions['components']])
+# [(3, 1), (3, 1)]
+```
+
+The `cells` table retains every source tetrahedron and its local region IDs.
+Each `nodes` entry identifies its tetrahedron, a strictly free witness in
+rational nm, its incident patch IDs and its finite component. Each `patches`
+entry identifies the three source atoms, a witness, its incident regions
+and whether it lies on the hull. Use `dfn.graph.region_neighbors(region_id)`
+to walk this network. The existing `dfn.graph.neighbors(tetrahedron_id)`
+inspects mesh adjacency. Promoted public features carry `region_ids` and
+`component_key`; on a promoted Mouth, `patch_ids` recovers the contributing
+pieces of faces. Tetrahedron and source-atom support can overlap between
+separate public features.
+
+### When does the calculation need the interior?
+
+For each atom DFND uses its own expanded radius, $r_i+p$. Its closed ball
+excludes the probe center, including tangency. Input binary64 lengths in nm
+define the model exactly. DFND evaluates signs and constructs intersections
+with integer and rational arithmetic. The requested strict query uses zero
+residence and permeability tolerances.
+
+The four vertex atoms give an equal-power point and a bound that can certify
+an empty tetrahedron. Under a checked condition on every additional ball
+that could intersect the cell, an interior equal-power point connects the
+free region. For an exterior point, radial projection onto the visible
+faces determines which patches connect through the volume. These two cases
+account for interior detours and for enclosed regions. If a nearby atom
+invalidates the radial argument, DFND clips the full three-dimensional
+power diagram to that tetrahedron and follows the strictly free vertices
+and edges in each clipped cell. Power differences are affine, so an owner
+strictly dominated at every simplex vertex can be discarded throughout the
+simplex. Both routes reuse each computed face or edge across its incident
+cells. Exactly flat tetrahedra contribute no volume. When opposite solid cells
+triangulate a coplanar interface differently, DFND intersects the triangles,
+checks exact coverage on both sides and joins regions through free pieces
+of the overlap. These crossings live in the `seams` table. Incomplete
+coverage, a fold or inconsistent patch incidence stops assembly with an error.
+[Geometric derivation and controls](../benchlab/synthetic/isolated_tetrahedron_connectivity.md)
+
+This query classifies finite regions by the catalog's topological family.
+The number of openings and their ownership are physical results of the
+stated hard-sphere model. A one-opening family alone supplies no evidence
+of ligand binding. The strict query supplies witnesses and connectivity.
+Centerline coordinates, curved opening areas, intra-region solvent volumes
+and finer morphological descriptors need additional measurements. The gate-radius
+summaries of a Mouth describe the local triangular carriers of its patches.
+The whole-tetrahedron carrier volume can overlap between features that share
+a tetrahedron. For the inclusive local capacities, morphological descriptors
+and historical BenchLab comparisons, the default query is
+`connectivity_policy='local_capacity'`. The remainder of this chapter
+describes that default.
+
 ## Nodes and transit policy
 
 Let $r_T$ denote the resident predicate and $k_T$ the number of locally admitted

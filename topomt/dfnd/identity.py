@@ -52,6 +52,16 @@ def support_key(tetrahedra: Sequence[Sequence[int]]) -> str:
     return _digest('support', canonical_tetrahedron_support(tetrahedra))
 
 
+def region_support_key(support: Sequence) -> str:
+    """Identify a region by atom-defined supports and any required static witness."""
+    return _digest('region-support', support)
+
+
+def patch_support_key(support: Sequence) -> str:
+    """Identify constituent face patches, including disjoint pieces of one face."""
+    return _digest('patch-support', support)
+
+
 def canonical_face_support(
     faces: Sequence[Sequence[int]],
 ) -> tuple[tuple[int, ...], ...]:
@@ -71,6 +81,9 @@ def substrate_key(substrate: Mapping[str, Any]) -> str:
 
 def result_key(substrate: Mapping[str, Any], parameters: Mapping[str, Any]) -> str:
     """Return the exact contextual key for one DFND result."""
+    # Preserve the contextual keys in saved local-capacity results.
+    if parameters.get('connectivity_policy') == 'local_capacity':
+        parameters = {k: v for k, v in parameters.items() if k != 'connectivity_policy'}
     return _digest('result', {'substrate': substrate, 'parameters': parameters})
 
 

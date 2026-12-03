@@ -4,6 +4,13 @@ Reproducing a result requires both a physical model and a numerical contract.
 Changing one while calling the change "resolution" can conceal a different
 scientific question.
 
+The shared-face query evaluates strict positive clearance using exact rationals
+for the received binary64 nm values. It rejects nonzero physical tolerances.
+Input precision still matters near tangency. Source decimal coordinates,
+downstream unit conversion and binary64 rounding define the particular model
+being checked. The local-capacity threshold conventions below apply to the
+default query. {ref}`Shared-face construction <shared-face-dfn>`.
+
 ## Parameter roles
 
 | Role | Inputs/settings | What changes |

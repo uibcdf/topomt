@@ -4,6 +4,8 @@ from .Feature1D import Feature1D
 
 
 class Mouth(Feature1D):
+    patch_ids: list[int]  # Strict DFND hull patches when supplied by that query.
+
     def __init__(
         self,
         feature_id=None,

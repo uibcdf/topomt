@@ -15,6 +15,7 @@ from topomt.tools.tessellation import mouth_area_from_faces
 from topomt.topography.input_context import InputContext
 
 from . import families as fam
+from . import region_graph as shared
 from .classify import classify_topology, topology_family
 from .config import DFNDMeshConfig, DFNDQuery
 from .core.clearance import (
@@ -31,6 +32,7 @@ from .identity import (
     external_link_key,
     external_link_support_key,
     motif_key,
+    patch_support_key,
     result_key,
     substrate_key,
     support_key,
@@ -740,10 +742,12 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         permeability_tolerance=0.0,
         dry_adjacency='face',
         query=None,
+        connectivity_policy='local_capacity',
     ):
         """Return DFND raw records and compatibility feature dictionaries.
 
-        Residence and permeability use an inclusive ``>=`` threshold, with the
+        In shared_faces mode strict positive clearance defines local regions
+        and their face patches. In local_capacity mode residence and permeability use an inclusive ``>=`` threshold, with the
         numerical ``epsilon`` applied *in favour of* resident/permeable so the
         equality case is robust to floating-point error. Physical tolerances
         (default 0.0, user-controllable) widen the threshold further to absorb
@@ -761,6 +765,7 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 permeability_tolerance=_angstrom_or_quantity_to_nm(
                     permeability_tolerance
                 ),
+                connectivity_policy=connectivity_policy,
                 transit_policy=transit_policy,
                 gate_intrusion_policy=gate_intrusion_policy,
                 dry_adjacency=dry_adjacency,
@@ -774,6 +779,7 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 'permeability_tolerance': _angstrom_or_quantity_to_nm(
                     permeability_tolerance
                 ),
+                'connectivity_policy': connectivity_policy,
                 'transit_policy': transit_policy,
                 'gate_intrusion_policy': gate_intrusion_policy,
                 'dry_adjacency': dry_adjacency,
@@ -837,6 +843,10 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             transit_policy,
             gate_intrusion_policy,
         )
+        strict = None
+        if query.connectivity_policy == 'shared_faces':
+            strict = shared.build_region_graph(self, probe_radius)
+            states = shared.physical_states(self, states, strict)
         transit_edges = self._build_transit_edges(states)
 
         permeability_slack = states.permeability_slack
@@ -849,23 +859,28 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         valid_sources = transit_edges.valid_sources
         valid_targets = transit_edges.valid_targets
 
-        adjacency = scientific_call(
-            'scipy',
-            coo_matrix,
-            (
-                np.ones(valid_sources.shape[0], dtype=np.int8),
-                (valid_sources.astype(int), valid_targets.astype(int)),
-            ),
-            shape=(self.n_tetrahedra, self.n_tetrahedra),
-        )
-        _n_components, labels = scientific_call(
-            'scipy', connected_components, adjacency, directed=False
-        )
+        if strict is not None:
+            nodes_by_label = {
+                c['id']: c['tetrahedron_ids'] for c in strict['components']
+            }
+        else:
+            adjacency = scientific_call(
+                'scipy',
+                coo_matrix,
+                (
+                    np.ones(valid_sources.shape[0], dtype=np.int8),
+                    (valid_sources.astype(int), valid_targets.astype(int)),
+                ),
+                shape=(self.n_tetrahedra, self.n_tetrahedra),
+            )
+            _n_components, labels = scientific_call(
+                'scipy', connected_components, adjacency, directed=False
+            )
 
-        transit_nodes = np.where(finite_transit)[0]
-        nodes_by_label = {}
-        for node in transit_nodes:
-            nodes_by_label.setdefault(int(labels[node]), []).append(int(node))
+            transit_nodes = np.where(finite_transit)[0]
+            nodes_by_label = {}
+            for node in transit_nodes:
+                nodes_by_label.setdefault(int(labels[node]), []).append(int(node))
 
         tetrahedron_records, face_records = self._build_tetrahedron_and_face_records(
             states,
@@ -873,6 +888,24 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             probe_radius,
             gate_intrusion_policy,
         )
+
+        strict_openings = {}
+        if strict is not None:
+            strict_openings = shared.opening_faces(strict, face_records)
+            face_patches = {}
+            for patch in strict['patches']:
+                face_patches.setdefault(tuple(patch['atom_indices']), []).append(
+                    patch['id']
+                )
+            for face_record in face_records:
+                carrier = tuple(sorted(face_record['atom_indices']))
+                face_record['patch_ids'] = face_patches.get(carrier, [])
+            for cell, record in zip(strict['cells'], tetrahedron_records):
+                record['region_ids'] = cell['region_ids']
+                record['region_rule'] = cell['rule']
+                if cell['rule'] == 'flat':
+                    record['transit_role'] = 'flat'
+                    record['residence_state'] = 'no_volume'
 
         wet_components = []
         residence_regions = []
@@ -897,40 +930,47 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 node for node in resident_nodes if int(n_permeable_contacts[node]) == 4
             ]
 
-            external_face_records = []
-            seen_external_face_ids = set()
-            for node in nodes:
-                for face_index in range(4):
-                    if (
-                        int(self.simplex_neighbors[node, face_index]) == -1
-                        and face_permeable[node, face_index]
-                    ):
-                        face_id = int(self.face_ids_per_tet_face[node, face_index])
-                        if face_id in seen_external_face_ids:
-                            continue
-                        seen_external_face_ids.add(face_id)
-                        face_atoms_local = self.face_atom_keys_per_tet_face[node][
-                            face_index
-                        ]
-                        external_face_records.append(
-                            {
-                                'tetrahedron_id': int(node),
-                                'face_index': int(face_index),
-                                'face_id': face_id,
-                                'face_atoms_local': tuple(
-                                    int(index) for index in face_atoms_local
-                                ),
-                                'atom_indices': [
-                                    int(self.atom_indices_map[index])
-                                    for index in face_atoms_local
-                                ],
-                                'R_gate': float(
-                                    self.face_r_gates_per_tet_face[node, face_index]
-                                ),
-                            }
-                        )
+            strict_component = None
+            if strict is not None:
+                strict_component = strict['components'][graph_label - 1]
+                external_face_clusters = strict_openings.get(graph_label, [])
+            else:
+                external_face_records = []
+                seen_external_face_ids = set()
+                for node in nodes:
+                    for face_index in range(4):
+                        if (
+                            int(self.simplex_neighbors[node, face_index]) == -1
+                            and face_permeable[node, face_index]
+                        ):
+                            face_id = int(self.face_ids_per_tet_face[node, face_index])
+                            if face_id in seen_external_face_ids:
+                                continue
+                            seen_external_face_ids.add(face_id)
+                            face_atoms_local = self.face_atom_keys_per_tet_face[node][
+                                face_index
+                            ]
+                            external_face_records.append(
+                                {
+                                    'tetrahedron_id': int(node),
+                                    'face_index': int(face_index),
+                                    'face_id': face_id,
+                                    'face_atoms_local': tuple(
+                                        int(index) for index in face_atoms_local
+                                    ),
+                                    'atom_indices': [
+                                        int(self.atom_indices_map[index])
+                                        for index in face_atoms_local
+                                    ],
+                                    'R_gate': float(
+                                        self.face_r_gates_per_tet_face[node, face_index]
+                                    ),
+                                }
+                            )
 
-            external_face_clusters = self._cluster_external_faces(external_face_records)
+                external_face_clusters = self._cluster_external_faces(
+                    external_face_records
+                )
             component_external_link_ids = []
             for link_offset, cluster in enumerate(external_face_clusters, start=1):
                 link_id = len(external_links) + 1
@@ -974,17 +1014,64 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                     }
                 )
 
+                if strict_component is not None:
+                    link = external_links[-1]
+                    link['patch_ids'] = [face['patch_id'] for face in cluster]
+                    link['opening_id'] = cluster[0]['opening_id']
+                    link['external_link_support_key'] = patch_support_key(
+                        sorted(
+                            (sorted(f['atom_indices']), f['witness_nm'])
+                            for f in cluster
+                        )
+                    )
+                    # The triangle area is a carrier quantity. An area of the
+                    # curved free opening has not been integrated.
+                    link['area_geometric'] = None
+
             n_external_links = len(component_external_link_ids)
             # Walls = non-permeable boundary faces of the component (faces whose other
             # side is OCEAN or another component). A resident component with zero walls
             # has every boundary carrier face admitted -> percolating. Physical
             # hull patches and all-atom path evidence are separate observations.
             n_wall_faces = 0
+            component_ports = None
+            if strict_component is not None:
+                component_ports = {
+                    (
+                        strict['nodes'][i]['tetrahedron_id'],
+                        tuple(strict['patches'][p]['atom_indices']),
+                    )
+                    for i in strict_component['region_ids']
+                    for p in strict['nodes'][i]['patch_ids']
+                }
+                open_resident_nodes = [
+                    node
+                    for node in resident_nodes
+                    if all(
+                        (
+                            node,
+                            tuple(sorted(int(self.atom_indices_map[i]) for i in face)),
+                        )
+                        in component_ports
+                        for face in self.face_atom_keys_per_tet_face[node]
+                    )
+                ]
             for node in nodes:
                 for face_index in range(4):
                     neighbor = int(self.simplex_neighbors[node, face_index])
                     is_boundary = neighbor == -1 or neighbor not in node_set
-                    if is_boundary and not face_permeable[node, face_index]:
+                    admitted = face_permeable[node, face_index]
+                    if component_ports is not None:
+                        source_face = tuple(
+                            sorted(
+                                int(self.atom_indices_map[i])
+                                for i in self.face_atom_keys_per_tet_face[node][
+                                    face_index
+                                ]
+                            )
+                        )
+                        admitted = (node, source_face) in component_ports
+                    if is_boundary and not admitted:
                         n_wall_faces += 1
             # Single source of truth: the catalog classifier derives the family
             # from the grounded signature; the kernel no longer assigns it inline.
@@ -1001,7 +1088,11 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             tetrahedron_support = canonical_tetrahedron_support(
                 [self.atom_indices_map[self.tetra_atoms[node]] for node in nodes]
             )
-            component_support_key = support_key(tetrahedron_support)
+            component_support_key = (
+                strict_component['support_key']
+                if strict_component is not None
+                else support_key(tetrahedron_support)
+            )
             component_context_key = component_key(
                 parameters['result_key'], 'wet', component_support_key
             )
@@ -1082,6 +1173,19 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             if connector_nodes:
                 component_record['flags'].append('contains_transit_connector')
 
+            if strict_component is not None:
+                component_record.update(
+                    region_ids=strict_component['region_ids'],
+                    n_nodes=len(strict_component['region_ids']),
+                    n_resident_nodes=len(strict_component['region_ids']),
+                    n_carrier_tetrahedra=len(nodes),
+                    carrier_support_key=strict_component['carrier_support_key'],
+                    volume_solvent_estimate=None,
+                    path_capacity_min=None,
+                    path_gate_margin_min=None,
+                    path_effective_gate_margin_min=None,
+                )
+                strict_component['component_key'] = component_context_key
             wet_components.append(component_record)
 
             if resident_nodes:
@@ -1092,10 +1196,15 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                         'tetrahedron_ids': resident_nodes,
                         'transit_connector_tetrahedron_ids': connector_nodes,
                         'volume_topological_resident': volume_topological_resident,
-                        'volume_solvent_estimate': volume_solvent_estimate,
+                        'volume_solvent_estimate': component_record[
+                            'volume_solvent_estimate'
+                        ],
                         'flags': [],
                     }
                 )
+
+            if strict_component is not None:
+                residence_regions[-1]['region_ids'] = strict_component['region_ids']
 
             compatibility_record = {
                 'id': component_index,
@@ -1115,7 +1224,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 'volume_topological_resident': volume_topological_resident,
                 'volume_solvent_estimate': volume_solvent_estimate,
                 'n_mouths': n_external_links,
-                'mouth_area': float(
+                'mouth_area': None
+                if strict_component is not None
+                else float(
                     sum(
                         external_links[link_id - 1]['area_geometric']
                         for link_id in component_external_link_ids
@@ -1132,6 +1243,12 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 'flags': list(component_record['flags']),
             }
 
+            if strict_component is not None:
+                compatibility_record['region_ids'] = strict_component['region_ids']
+                compatibility_record['carrier_support_key'] = strict_component[
+                    'carrier_support_key'
+                ]
+                compatibility_record['volume_solvent_estimate'] = None
             compatibility_records.append(compatibility_record)
 
             include_in_compatibility_view = not min_size or len(nodes) >= min_size
@@ -1171,6 +1288,10 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             link['external_link_key'] = external_link_key(
                 link['component_key'], link['external_link_support_key']
             )
+            if strict is not None:
+                opening = strict['openings'][link['opening_id'] - 1]
+                opening['external_link_key'] = link['external_link_key']
+                opening['external_link_id'] = link['external_link_id']
         for region in residence_regions:
             region['component_id'] = wet_id_map[int(region['component_id'])]
             region['component_key'] = wet_key_by_id[region['component_id']]
@@ -1208,6 +1329,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             )
 
         dry_mask = ~finite_transit
+        if strict is not None:
+            dry_mask &= np.array([c['rule'] != 'flat' for c in strict['cells']])
         dry_components = self._build_dry_components(
             dry_mask, face_permeable, min_size, dry_adjacency=dry_adjacency
         )
@@ -1286,9 +1409,18 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
 
         return {
             'raw': {
-                'schema_version': 'dfnd.raw.nm.v2',
-                'boundary_connectivity': compute_boundary_connectivity(
-                    self, wet_components, query, parameters['result_key']
+                'schema_version': 'dfnd.raw.nm.v2'
+                if strict is None
+                else 'dfnd.raw.shared_faces.nm.v1',
+                **({'region_graph': strict} if strict is not None else {}),
+                'boundary_connectivity': (
+                    shared.physical_boundary(
+                        strict, external_links, parameters, query.physical_boundary
+                    )
+                    if strict is not None
+                    else compute_boundary_connectivity(
+                        self, wet_components, query, parameters['result_key']
+                    )
                 ),
                 'units': {
                     'length': 'nm',

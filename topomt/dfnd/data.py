@@ -66,6 +66,8 @@ _TETRA_STATE_KEYS = (
     'residence_margin',
     'residence_state',
     'transit_role',
+    'region_ids',
+    'region_rule',
     'n_permeable_contacts',
     'local_class',
     'combined_class',
@@ -88,6 +90,7 @@ _FACE_STATE_KEYS = (
     'gate_margin',
     'effective_gate_margin',
     'transit_edge',
+    'patch_ids',
     'permeability_state',
     'flags',
 )
@@ -157,6 +160,7 @@ class Graph:
     def __init__(self, raw: dict[str, Any], adjacency: Any = None) -> None:
         self.nodes = _project(raw['tetrahedra'], _TETRA_STATE_KEYS)
         self.faces = _project(raw['faces'], _FACE_STATE_KEYS)
+        self._regions = raw.get('region_graph')
         self.external_links = raw['external_links']  # component -> OCEAN contacts
         # Shared (N, 4) face-adjacency array (probe-independent), kept by reference
         # so the wet/dry-aware neighbor query does not duplicate the topology.
@@ -178,6 +182,46 @@ class Graph:
             self._component_side_by_id[node['tetrahedron_id']] = (
                 component_side_by_role.get(role) if isinstance(role, str) else None
             )
+
+    def region_neighbors(self, region_id: int) -> list[int]:
+        """Return finite neighbors of one local region through shared free patches.
+
+        Parameters
+        ----------
+        region_id : int
+            Zero-based local region identifier in the shared-face query.
+
+        Returns
+        -------
+        list of int
+            Distinct adjacent regions. Hull contacts belong to the openings table.
+
+        Raises
+        ------
+        ValueError
+            The query uses carrier connectivity or the identifier is invalid.
+
+        Examples
+        --------
+        >>> graph.region_neighbors(0)  # doctest: +SKIP
+        """
+        graph = self._regions
+        if graph is None:
+            raise ValueError(
+                'region_neighbors requires the shared_faces connectivity policy'
+            )
+        if type(region_id) is not int or not 0 <= region_id < len(graph['nodes']):
+            raise ValueError('Unknown local region identifier')
+        node = graph['nodes'][region_id]
+        adjacent = {
+            other
+            for pid in node['patch_ids']
+            for other in graph['patches'][pid]['region_ids']
+        }
+        for sid in node.get('seam_ids', []):
+            adjacent.update(graph['seams'][sid]['region_ids'])
+        adjacent.discard(region_id)
+        return sorted(adjacent)
 
     def neighbors(
         self,
@@ -255,6 +299,7 @@ class DFN:
             }
         self.query = DFNDQuery(**query_parameters)
         adjacency = getattr(network, 'simplex_neighbors', None)
+        self.region_graph = result['raw'].get('region_graph')
         self.graph = Graph(result['raw'], adjacency=adjacency)
         self.boundary_connectivity = result['raw'].get('boundary_connectivity')
         self.components = build_components(result, network)
@@ -370,6 +415,15 @@ class DFNDData:
         component = self.dfn.components[component_id]
         if not isinstance(component, WetComponent) or component.side != 'wet':
             raise ValueError('A wet component is required for this volume measurement')
+        graph = self.dfn.region_graph
+        if graph is not None and any(
+            i not in component.region_ids
+            for t in component.resident_node_indices
+            for i in graph['cells'][t]['region_ids']
+        ):
+            raise ValueError(
+                'This measurement integrates whole tetrahedra shared by distinct probe regions'
+            )
         node_indices = list(component.resident_node_indices)
         if region == 'transit':
             node_indices += list(component.transit_connector_node_indices)
@@ -492,7 +546,11 @@ class DFNDData:
             atol = float(puw.get_value(absolute_tolerance, to_unit='nm**3'))
         else:
             raise ValueError('absolute_tolerance requires explicit volume units')
-        geometry = self._region_geometry(component_id, region, probe_radius=probe)
+        geometry = (
+            None
+            if observable == 'carrier'
+            else self._region_geometry(component_id, region, probe_radius=probe)
+        )
         if geometry is None or observable == 'carrier':
             measured = VolumeMeasurement(
                 carrier,

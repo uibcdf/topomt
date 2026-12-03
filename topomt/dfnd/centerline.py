@@ -111,6 +111,10 @@ def channel_skeleton(raw, component) -> dict[str, Any] | None:
     """
     import networkx as nx
 
+    if 'region_graph' in raw:
+        # A carrier center can lie in another region or inside an obstacle.
+        # This routine has no segment witness on the strict graph.
+        return None
     resident_ids = set(component.get('resident_tetrahedron_ids', []))
     if len(resident_ids) < 2:
         return None

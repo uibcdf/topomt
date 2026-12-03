@@ -110,6 +110,8 @@ class WetComponent(Component):
     """A transit/concavity component (families void/pocket/channel/…)."""
 
     side = 'wet'
+    region_ids: list[int]
+    carrier_support_key: str
 
     @property
     def family(self) -> str:
@@ -186,7 +188,9 @@ class WetComponent(Component):
         return {
             'n_mouths': n_mouths,
             'resident': bool(self.has_residence),
-            'exposed': self.boundary.get('n_connected_walls') == 0,
+            'exposed': self.n_wall_faces == 0
+            if hasattr(self, 'region_ids')
+            else self.boundary.get('n_connected_walls') == 0,
             'n_septa': self.boundary.get('n_septa', 0),
             'branched': n_mouths >= 3,
         }
@@ -642,6 +646,9 @@ def build_components(result: dict[str, Any], network: Any = None) -> Components:
         component.volume_topological_resident = record['volume_topological_resident']
         component.volume_solvent_estimate = record['volume_solvent_estimate']
         component.raw_record = record
+        if 'region_ids' in record:
+            component.region_ids = list(record['region_ids'])
+            component.carrier_support_key = record['carrier_support_key']
         components.add(component)
 
     for record in dry['components']:
@@ -666,6 +673,26 @@ def build_components(result: dict[str, Any], network: Any = None) -> Components:
         component.face_depth_mean = record.get('face_depth_mean')
         component.raw_record = record
         components.add(component)
+
+    if 'region_graph' in raw:
+        # The remaining enrichers index at most one wet component per carrier.
+        # Only publish measurements that address the selected local regions.
+        boundary = raw['boundary_connectivity']
+        for wet in components.wet:
+            if not isinstance(wet, WetComponent):
+                raise TypeError('The wet registry contains a non-wet component')
+            wet.boundary['physical_openings'] = {
+                'status': boundary['status'],
+                'n_patches': wet.n_mouths if boundary['status'] == 'resolved' else None,
+                'patch_ids': wet.external_link_keys
+                if boundary['status'] == 'resolved'
+                else [],
+            }
+            wet.classification = {
+                'name': wet.family,
+                'scope': 'topological_family',
+            }
+        return components
 
     _attach_interface_labels(components, result)
     _attach_coast_and_lining(components, result, network)

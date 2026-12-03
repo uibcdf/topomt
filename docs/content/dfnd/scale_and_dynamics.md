@@ -66,6 +66,30 @@ same atom-index substrate. It is not equality of coordinates or proof of an
 unchanged physical shape. Lining overlap is an explicit correspondence heuristic
 and can be ambiguous when adjacent regions share many atoms.
 
+### What survives a change of frame in the shared-face query?
+
+Every solid cell keeps the four source atom indices, including a cell with
+two separate passages. A local region in an unsplit cell has the ordinary
+tetrahedral support key. In a split cell, its key also includes the three-atom
+faces of the exits it reaches, with multiplicity. When that signature
+distinguishes siblings, rigid translation preserves the key. If two siblings
+reach identical sets of face patches by carrier and multiplicity, DFND also
+uses a geometric witness to distinguish them in that frame. Such a node carries
+`support_basis='frame_witness'`. Its coordinates or integer ID alone cannot
+assign its successor.
+
+A public component retains `carrier_support_key`, `support_key` and its
+constituent `region_ids`. A controlled four-frame, fixed-probe sequence opens,
+closes and reopens a connection in the six-atom geometry. The physical component
+counts are 1, 2, 2 and 1. A rigid translation between the two middle frames
+preserves both region correspondences. The existing tracking helper records
+one split and one merge on this sequence. A separate six-particle OpenMM
+control evaluates the network from a positions reporter during integration
+and detects a gate closure at the fourth sampled step. Symmetric exit signatures and
+Delaunay flips still need independent checks before interpreting automatic
+assignments in a trajectory. The lining-atom overlap can suggest more than
+one successor.
+
 ## When atoms move
 
 Delaunay cells can flip under coordinate changes, especially near cospherical

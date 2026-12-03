@@ -54,6 +54,13 @@ at 1.4 and 1.7 Å. Their definitions explain the different counts without
 changing the compatibility class or promoting additional Mouth children.
 See [physical support and availability](exterior_and_boundaries.md#inspect-the-physical-observation).
 
+With `DFNDQuery(connectivity_policy='shared_faces', probe_radius=puw.quantity(1.2, 'angstroms'))`,
+the same four openings belong to one finite region. Its public family is
+`Percolating`. At 1.4 Å the strict graph retains one isolated node and reports
+a `Void`. At 1.7 Å it has no nodes. The four openings at 1.2 Å remain
+recoverable in `dfn.region_graph['openings']` regardless of the catalog's
+Mouth promotion policy. {ref}`Inspect the region and patch tables <shared-face-dfn>`.
+
 At 1.4 Å every hull face is covered, while the centroid remains free. At 1.7 Å
 the whole finite hull is covered. These are independently justified geometric
 controls, not just interpretations inferred from the returned class names.

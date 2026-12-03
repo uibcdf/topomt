@@ -1,0 +1,340 @@
+"""Strict probe-center regions on edges, triangles and atomic tetrahedra.
+
+Coordinates are lifted from binary64 nm to a common integer lattice. All
+constructed points and all signs are rational. The public result converts
+witnesses back to exact rational nm.
+"""
+
+from collections import OrderedDict, defaultdict
+from fractions import Fraction
+from itertools import combinations
+from math import lcm
+
+
+def sub(a, b):
+    return a[0] - b[0], a[1] - b[1], a[2] - b[2]
+
+
+def dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def cross(a, b):
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def along(a, b, t):
+    return tuple(x + t * (y - x) for x, y in zip(a, b))
+
+
+def height(plane, x):
+    return dot(plane[0], x) - plane[1]
+
+
+class Partition:
+    """Disjoint sets that also retain singletons."""
+
+    def __init__(self, keys=()):
+        self.parent = {key: key for key in keys}
+
+    def root(self, key):
+        while self.parent[key] != key:
+            self.parent[key] = self.parent[self.parent[key]]
+            key = self.parent[key]
+        return key
+
+    def join(self, a, b):
+        self.parent[self.root(a)] = self.root(b)
+
+    def groups(self):
+        groups = defaultdict(list)
+        for key in self.parent:
+            groups[self.root(key)].append(key)
+        return list(groups.values())
+
+
+def _cap(points, normal):
+    """Order the vertices of a plane section by its exact planar convex hull."""
+    if len(points) <= 2:
+        return tuple(sorted(points))
+    omit = max(range(3), key=lambda i: abs(normal[i]))
+    i, j = (k for k in range(3) if k != omit)
+    ordered = sorted(points, key=lambda p: (p[i], p[j]))
+
+    def half(chain):
+        result = []
+        for c in chain:
+            while len(result) >= 2:
+                a, b = result[-2:]
+                if (b[i] - a[i]) * (c[j] - a[j]) > (b[j] - a[j]) * (c[i] - a[i]):
+                    break
+                result.pop()
+            result.append(c)
+        return result[:-1]
+
+    return tuple(half(ordered) + half(reversed(ordered)))
+
+
+def _clip(facets, plane, spatial):
+    """Clip an interval, polygon or convex polyhedron, including tangent cuts."""
+    values = {p: height(plane, p) for face in facets for p in face}
+    if max(values.values()) <= 0:
+        return facets
+    if min(values.values()) > 0:
+        return ()
+    result = []
+    section = set()
+    for face in facets:
+        new = []
+        for a, b in zip(face[-1:] + face[:-1], face):
+            u, v = values[a], values[b]
+            if u * v < 0:
+                point = along(a, b, Fraction(u, u - v))
+                new.append(point)
+                section.add(point)
+            if v <= 0:
+                new.append(b)
+                if v == 0:
+                    section.add(b)
+        if new:
+            result.append(tuple(dict.fromkeys(new)))
+    if spatial and section:
+        result.append(_cap(section, plane[0]))
+    return result
+
+
+def _clipped_skeletons(corners, cuts, spatial):
+    """Yield vertices and edges of each convex power cell on a single support."""
+    facets = tuple(combinations(corners, 3)) if spatial else (corners,)
+    for planes in cuts:
+        cell = facets
+        for plane in planes:
+            cell = _clip(cell, plane, spatial)
+            if not cell:
+                break
+        vertices = tuple(sorted({p for face in cell for p in face}))
+        edges = {
+            tuple(sorted((a, b)))
+            for face in cell
+            for a, b in zip(face[-1:] + face[:-1], face)
+            if a != b
+        }
+        yield vertices, edges
+
+
+class PowerSupport:
+    """Connected free pieces of a convex simplex, with strict point location."""
+
+    def __init__(self, atlas, corners, values, spatial):
+        self.atlas = atlas
+        self.cells = {}
+        partition = Partition()
+        # Power differences are affine. Strict dominance at all corners removes
+        # an owner throughout this simplex, including its entire boundary.
+        owners = []
+        for i in sorted(values, key=lambda k: sum(values[k])):
+            if not any(
+                all(x < y for x, y in zip(values[j], values[i])) for j in owners
+            ):
+                owners.append(i)
+
+        def planes(i):
+            for j in owners:
+                if any(x > y for x, y in zip(values[i], values[j])):
+                    yield atlas.bisector(i, j)
+
+        skeletons = _clipped_skeletons(corners, (planes(i) for i in owners), spatial)
+        for i, (vertices, edges) in zip(owners, skeletons, strict=True):
+            if not vertices:
+                continue
+            self.cells[i] = vertices
+            free = {p for p in vertices if atlas.power(p, i) > 0}
+            for p in free:
+                partition.parent.setdefault(p, p)
+            for a, b in edges:
+                if a in free and b in free and atlas.clear_segment(a, b, i):
+                    partition.join(a, b)
+        self.labels = {}
+        for group in partition.groups():
+            witness = min(group)
+            self.labels.update((v, witness) for v in group)
+        self.pieces = tuple(sorted(set(self.labels.values())))
+
+    def locate(self, point):
+        if point in self.labels:
+            return self.labels[point]
+        atlas = self.atlas
+        i = min(self.cells, key=lambda j: (atlas.power(point, j), j))
+        if atlas.power(point, i) <= 0:
+            raise ValueError(
+                'Point location requires a strictly free point on the support'
+            )
+        # The segment to a vertex maximizing this radial functional stays
+        # outside the ball and inside the convex cell, even on a power bisector.
+        radial = sub(point, atlas.xyz[i])
+        vertex = max(self.cells[i], key=lambda p: dot(radial, p))
+        return self.labels[vertex]
+
+
+class ProbeAtlas:
+    """A single probe on one atomic selection. Shared supports are built once."""
+
+    def __init__(self, coordinates, radii, probe):
+        coordinates = [tuple(Fraction(x) for x in row) for row in coordinates]
+        expanded = [Fraction(r) + Fraction(probe) for r in radii]
+        self.scale = lcm(
+            *(x.denominator for row in [*coordinates, expanded] for x in row)
+        )
+        self.xyz = [tuple(int(x * self.scale) for x in row) for row in coordinates]
+        self.weights = [int(r * self.scale) ** 2 for r in expanded]
+        # At coincident centers only the largest expanded obstacle matters.
+        strongest = {}
+        for i, center in enumerate(self.xyz):
+            if (
+                center not in strongest
+                or self.weights[i] > self.weights[strongest[center]]
+            ):
+                strongest[center] = i
+        self.sites = tuple(strongest.values())
+        self.constants = [dot(c, c) - w for c, w in zip(self.xyz, self.weights)]
+        # Bound retained all-atom power vectors on larger selections. Eviction
+        # only repeats an exact evaluation and can never change a predicate.
+        self.corner_powers = OrderedDict()
+        self.max_corner_rows = max(4, 65_536 // len(self.sites))
+        self.supports = {}
+
+    def power(self, p, i):
+        d = sub(p, self.xyz[i])
+        return dot(d, d) - self.weights[i]
+
+    def bisector(self, i, j):
+        return tuple(2 * v for v in sub(self.xyz[j], self.xyz[i])), self.constants[
+            j
+        ] - self.constants[i]
+
+    def clear_segment(self, a, b, i):
+        d, radial = sub(b, a), sub(a, self.xyz[i])
+        length2, toward = dot(d, d), -dot(d, radial)
+        if toward <= 0 or toward >= length2:
+            return True  # Both endpoints are already strictly free.
+        return (dot(radial, radial) - self.weights[i]) * length2 > toward * toward
+
+    def witnesses_nm(self, point):
+        return [str(Fraction(x, self.scale)) for x in point]
+
+    def _build(self, ids):
+        for v in ids:
+            if v in self.corner_powers:
+                self.corner_powers.move_to_end(v)
+            else:
+                if len(self.corner_powers) >= self.max_corner_rows:
+                    self.corner_powers.popitem(last=False)
+                self.corner_powers[v] = {
+                    i: self.power(self.xyz[v], i) for i in self.sites
+                }
+        values = {i: tuple(self.corner_powers[v][i] for v in ids) for i in self.sites}
+        return PowerSupport(
+            self, tuple(self.xyz[i] for i in ids), values, len(ids) == 4
+        )
+
+    def polygon(self, corners):
+        """Strict pieces of a constructed planar overlap, with no new atomic sites."""
+        values = {i: tuple(self.power(p, i) for p in corners) for i in self.sites}
+        return PowerSupport(self, corners, values, False)
+
+    def support(self, ids):
+        if ids not in self.supports:
+            self.supports[ids] = self._build(ids)
+        return self.supports[ids]
+
+    def planes(self, ids):
+        planes = {}
+        for i in ids:
+            face = tuple(j for j in ids if j != i)
+            a, b, c = (self.xyz[j] for j in face)
+            normal = cross(sub(b, a), sub(c, a))
+            side = dot(normal, sub(self.xyz[i], a))
+            if side == 0:
+                return {}
+            if side > 0:
+                normal = tuple(-v for v in normal)
+            planes[face] = normal, dot(normal, a)
+        return planes
+
+    def _center(self, ids):
+        origin = self.xyz[ids[0]]
+        u, v, w = directions = [sub(self.xyz[i], origin) for i in ids[1:]]
+        cofactors = cross(v, w), cross(w, u), cross(u, v)
+        det = dot(u, cofactors[0])
+        rhs = [
+            dot(d, d) + self.weights[ids[0]] - self.weights[i]
+            for d, i in zip(directions, ids[1:])
+        ]
+        return tuple(
+            origin[k] + Fraction(sum(r * n[k] for r, n in zip(rhs, cofactors)), 2 * det)
+            for k in range(3)
+        )
+
+    def spatial_regions(self, ids, planes):
+        """Resolve the entire clipped power partition when projection is unavailable."""
+        interior = self._build(ids)
+        pieces = {p: [] for p in interior.pieces}
+        for face in planes:
+            for p in self.support(face).pieces:
+                pieces[interior.locate(p)].append((face, p))
+        return 'spatial', list(pieces.items())
+
+    def regions(self, ids, planes):
+        """Return the applied rule and (free witness, incident face pieces) pairs."""
+        q = self._center(ids)
+        w = self.power(q, ids[0])
+        if w <= 0:
+            return 'power_bound', []
+        visible = {}
+        for face, plane in planes.items():
+            h = height(plane, q)
+            if h > 0:
+                if h * h >= w * dot(plane[0], plane[0]):
+                    return 'power_bound', []
+                visible[face] = (plane, h)
+        # An intruder matters only if its expanded ball can meet the simplex.
+        # Each plane rejection is strict, so an exact tangency stays in play.
+        intrudes = any(
+            self.power(q, i) < w
+            and not any(
+                (h := height(plane, self.xyz[i])) > 0
+                and h * h > dot(plane[0], plane[0]) * self.weights[i]
+                for plane in planes.values()
+            )
+            for i in self.sites
+            if i not in ids
+        )
+        if intrudes:
+            return self.spatial_regions(ids, planes)
+        surfaces = {face: self.support(face) for face in planes}
+        ports = [
+            (face, p) for face, surface in surfaces.items() for p in surface.pieces
+        ]
+        if not visible:
+            return 'star', [(q, ports)]
+        groups = Partition((f, p) for f in visible for p in surfaces[f].pieces)
+        for a, b in combinations(visible, 2):
+            edge = tuple(sorted(set(a) & set(b)))
+            for p in self.support(edge).pieces:
+                groups.join((a, surfaces[a].locate(p)), (b, surfaces[b].locate(p)))
+        pieces = {groups.root(g[0]): sorted(g) for g in groups.groups()}
+        for f, p in ports:
+            if f in visible:
+                continue
+            t, face = max(
+                (Fraction(h, h - height(pl, p)), g) for g, (pl, h) in visible.items()
+            )
+            piece = surfaces[face].locate(along(q, p, t))
+            pieces[groups.root((face, piece))].append((f, p))
+        return 'visible_faces', [
+            (min(p for _, p in ports), ports) for ports in pieces.values()
+        ]

@@ -74,6 +74,7 @@ class DFNDQuery:
     boundary_max_events: int = 100_000
     boundary_max_path_tests: int = 4096
     boundary_max_associations: int = 4096
+    connectivity_policy: str = 'local_capacity'
 
     def __post_init__(self) -> None:
         for name in (
@@ -97,6 +98,18 @@ class DFNDQuery:
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
                 raise ValueError(f'{name} must be a positive integer')
+        if self.connectivity_policy not in {'local_capacity', 'shared_faces'}:
+            raise ValueError(
+                "connectivity_policy must be 'local_capacity' or 'shared_faces'"
+            )
+        if self.connectivity_policy == 'shared_faces' and (
+            self.residence_tolerance
+            or self.permeability_tolerance
+            or self.gate_intrusion_policy != 'flag_only'
+        ):
+            raise ValueError(
+                'shared_faces uses strict clearance for all atoms and requires zero tolerances and the default gate policy'
+            )
         if self.transit_policy not in {'resident_only', 'with_connectors'}:
             raise ValueError(
                 "transit_policy must be 'resident_only' or 'with_connectors'"

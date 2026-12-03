@@ -34,9 +34,10 @@ want to reproduce them.
 | Developing extensions | Complete physical boundary patches and their attachment; general relief features and localized molecular interface relations. | [Boundaries](exterior_and_boundaries.md), [interfaces](interfaces.md) |
 
 These are availability statements. A software output called canonical is not
-thereby a certified physical path or a validated biological detector. Current
-graph connectivity is a local construction; [validation and scope](validation_and_scope.md)
-explain the independent evidence and outstanding questions.
+thereby a certified physical path or a validated biological detector. The default query uses local capacities. A
+{ref}`shared-face query <shared-face-dfn>` resolves which openings a probe can
+reach through each cell and across the finite hull. The
+[validation chapter](validation_and_scope.md) explains the independent controls.
 
 ## Choose a reading route
 
