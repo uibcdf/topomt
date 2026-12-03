@@ -1,6 +1,12 @@
 # Straight tube: narrow, dense sampling
 
-The later {ref}`exact-model comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
+With `connectivity_policy='shared_faces'`, the 1.2 and 1.4 Å probes each
+give one Channel with two end Mouths. The 2.5 Å probe gives an empty
+Topography. At 1.4 Å the certified passage bends around the blocked axis.
+The notebook retains the original local-capacity results for comparison.
+{ref}`Strict results for both tubes <tube-shared-faces>`
+
+The {ref}`local-capacity comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
 fully excludes the three submitted native carrier unions at 2.5 Å on separately
 checked actual-vdW inputs. Canonical nm receiving, radius-bit differences and
 exact domain checks are explicit; earlier case observations remain unchanged.

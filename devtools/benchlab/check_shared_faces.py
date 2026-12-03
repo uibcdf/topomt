@@ -105,15 +105,25 @@ def reference_partition(topo, digest):
         digest,
         interpretation='received_binary64_nm',
     ).with_center_hull()
-    checked = CheckedTopology(model, topology_certificate(model))
-    tagged = [(('region', n['id']), n['witness_nm']) for n in g['nodes']]
+    return check_witness_partitions(
+        g, CheckedTopology(model, topology_certificate(model))
+    )
+
+
+def check_witness_partitions(graph: dict, checked: CheckedTopology) -> dict[str, int]:
+    """Compare all region and hull-patch incidences to a checked reference."""
+    tagged = [(('region', n['id']), n['witness_nm']) for n in graph['nodes']]
     tagged += [
-        (('boundary', p['id']), p['witness_nm']) for p in g['patches'] if p['on_hull']
+        (('boundary', p['id']), p['witness_nm'])
+        for p in graph['patches']
+        if p['on_hull']
     ]
     locations = {}
     for start in range(0, len(tagged), 32):
         batch = tagged[start : start + 32]
-        anchors = {str(i): tuple(map(Fraction, x)) for i, (_, x) in enumerate(batch)}
+        anchors = {
+            str(i): point([Fraction(v) for v in x]) for i, (_, x) in enumerate(batch)
+        }
         found = checked.query_anchors(anchors=anchors, pairs=[])['locations']
         for i, (key, _) in enumerate(batch):
             location = found[str(i)]
@@ -138,19 +148,19 @@ def reference_partition(topo, digest):
             None in expected
             or len(expected) != checked.result[ref_count]
             or {frozenset(g) for g in expected.values()}
-            != {frozenset(r[member_field]) for r in g[field]}
+            != {frozenset(r[member_field]) for r in graph[field]}
         ):
             raise ValueError(
                 f'Whole-hull {field} partition differs from the independent checker'
             )
-    for p in g['patches']:
+    for p in graph['patches']:
         if p['on_hull']:
             owner = locations['region', p['region_ids'][0]]['region_id']
             if owner != locations['boundary', p['id']]['region_id']:
                 raise ValueError('Hull patch belongs to a different reference region')
     return {
-        'checked_node_witnesses': len(g['nodes']),
-        'checked_hull_face_witnesses': len(tagged) - len(g['nodes']),
+        'checked_node_witnesses': len(graph['nodes']),
+        'checked_hull_face_witnesses': len(tagged) - len(graph['nodes']),
         'reference_regions': checked.result['n_components'],
         'reference_openings': checked.result['n_boundary_patches'],
     }

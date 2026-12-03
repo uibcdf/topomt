@@ -1,6 +1,12 @@
 # Straight tube: wide, sparse sampling
 
-The later {ref}`exact-model comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
+With `connectivity_policy='shared_faces'`, the 1.4 and 2.5 Å probes each
+give one Channel with two end Mouths. The 5 Å probe gives an empty
+Topography. The notebook retains the original local-capacity results,
+including its unresolved boundary count at 2.5 Å.
+{ref}`Strict results for both tubes <tube-shared-faces>`
+
+The {ref}`local-capacity comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
 fully excludes the submitted native carrier at 5 Å on separately checked
 actual-vdW inputs. Its stored center is outside the exact hull; full carrier
 exclusion follows independently from source-vertex containment and the complete

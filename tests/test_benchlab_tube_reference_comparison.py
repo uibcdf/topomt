@@ -14,6 +14,31 @@ BASE = (
 )
 
 
+def test_strict_tube_profiles_match_the_same_certified_models():
+    historical = json.loads((BASE / 'summary.json').read_text())
+    current = json.loads((BASE.parent / 'tube_shared_faces_v1.json').read_text())
+    assert current['reference_archive_sha256'] == historical['archive_sha256']
+    assert set(current['profiles']) == {r['id'] for r in historical['profiles']}
+    with ZipFile(BASE / 'receiving.zip') as archive:
+        for profile in historical['profiles']:
+            name = profile['id']
+            row = current['profiles'][name]
+            model = json.loads(archive.read(f'outputs/{name}/native/model.json'))
+            assert row['model_sha256'] == record_digest(model)
+            expected = profile['reference_regions'], profile['hull_patches']
+            assert (row['regions'], row['openings']) == expected
+            reference = row['reference']
+            assert (
+                reference['reference_regions'],
+                reference['reference_openings'],
+            ) == expected
+            assert row['features'] == (
+                {'channel': 1, 'mouth': 2} if row['regions'] else {}
+            )
+            assert bool(reference['checked_node_witnesses']) == bool(row['regions'])
+            assert reference['checked_hull_face_witnesses'] >= row['openings']
+
+
 def test_comparison_preserves_exact_model_binding_and_volume_requests():
     summary = json.loads((BASE / 'summary.json').read_text())
     archive = BASE / 'receiving.zip'

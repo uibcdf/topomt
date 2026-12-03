@@ -4,11 +4,9 @@ We asked two questions. Does the probe fit through either tube when the
 clearance is checked against every atom? What can we infer about the paths
 and features that DFND reports on those same inputs?
 
-We ran fresh DFND for all three probes on the
-[narrow tube](straight_tube_narrow_dense/index.md) and the
-[wide tube](straight_tube_wide_sparse/index.md). The rounded PDB supplies
-topology. DFND receives the stored full-precision coordinates directly in
-nanometers, retaining the original query settings. The independent verifier
+We ran both DFND connectivity policies for all three probes on each tube.
+The rounded PDB supplies topology. DFND receives the stored full-precision
+coordinates directly in nanometers. The independent verifier
 uses the exact binary values of DFND's received centers, assigned vdW radii
 and probe, with the closed convex hull of those centers as its observation
 domain. The radii differ at the binary64 level from the supplied-radius
@@ -20,6 +18,75 @@ free vertices, edges, region connectivity and boundary incidence. A fresh
 checker also integrates the target volume and checks the original precision
 request for the total and every region. Source identity, volume definition
 and exact bounds are retained in the comparison artifacts.
+
+(tube-shared-faces)=
+## Strict probe-center connectivity
+
+We used `connectivity_policy='shared_faces'` and `min_size=0` to inspect
+every component. The query returns one Channel with two Mouth children
+whenever the probe can pass, and an empty feature collection when it can no
+longer fit anywhere inside the finite hull. At the shared 2.5 Å probe,
+the narrow tube is closed and the wide one remains open.
+
+| Tube | Probe radius | Connected free regions | Hull openings | Public Topography |
+| --- | --- | ---: | ---: | --- |
+| Narrow, 81 argon atoms | 1.2 Å and 1.4 Å | 1 | 2 | 1 Channel, 2 Mouths |
+| Narrow | 2.5 Å | 0 | 0 | Empty |
+| Wide, 77 argon atoms | 1.4 Å and 2.5 Å | 1 | 2 | 1 Channel, 2 Mouths |
+| Wide | 5.0 Å | 0 | 0 | Empty |
+
+At 1.4 Å the narrow tube blocks the straight axis. The independently
+checked bent path joins the ends, and the strict graph recovers their
+connection. On the wide tube at 2.5 Å the strict query resolves both
+openings. The earlier local boundary calculation reported an ambiguous
+numerical ordering on that profile.
+
+For each probe we checked the exact atomic input against the archived model
+and reverified its independent topology certificate. Across the six profiles
+we located all 229 DFND node witnesses and all 14 hull-face patch witnesses
+in those certificates, and checked the ownership of the public Mouths. On
+the wide tube, six free face patches at 1.4 Å form two openings. At 2.5 Å,
+four free patches again form two openings. On the two exclusion controls the
+certificates establish that the complete finite hull has no free center.
+The strict query supplies connectivity. The independent verifier supplies
+the bent reference path and free-volume measurements. Generating a
+collision-free DFND centerline remains a separate task.
+
+The six profiles can be replayed locally with
+`python -m devtools.benchlab.tube_shared_faces --check-reference`.
+[Narrow tube](straight_tube_narrow_dense/index.md) · [Wide tube](straight_tube_wide_sparse/index.md)
+
+### Single-core timing
+
+Both revisions below use `shared_faces` on the original argon models. We
+compared the baseline `950fc54` with the optimized revision `2e1f272`. For
+each tube and probe, we timed the full `get_topography` call from a prepared molecular
+system to the public result. Mesh construction, graph assembly and feature
+promotion are included. Loading the fixture, loading the optional Rust
+extension and checking the independent certificate happen outside the timer.
+
+Each configuration ran in three fresh processes with the profile order
+varied between repetitions. All work ran sequentially on one pinned CPU
+with one numerical-library thread, niceness 10 and a 4 GiB process
+address-space ceiling. Python clipping is the public route. Rust clipping
+is the optional development build. The table gives median wall time in seconds.
+
+| Tube and probe | Python before → after | Rust clipping before → after |
+| --- | ---: | ---: |
+| Narrow, 1.2 Å | 5.71 → 5.00 | 2.93 → 2.27 |
+| Narrow, 1.4 Å | 5.54 → 4.88 | 2.78 → 2.17 |
+| Narrow, 2.5 Å | 2.84 → 2.57 | 1.48 → 1.21 |
+| Wide, 1.4 Å | 5.30 → 4.52 | 2.93 → 2.19 |
+| Wide, 2.5 Å | 4.44 → 3.95 | 2.24 → 1.90 |
+| Wide, 5.0 Å | 1.16 → 1.11 | 0.76 → 0.73 |
+
+The improvement at the common 1.4 Å probe was 12.0% and 14.7% with public
+Python clipping, and 22.0% and 25.3% with Rust clipping, for the narrow
+and wide tubes respectively. The smallest observed change was on the closed
+wide tube at 5 Å. All 72 timed queries preserved each profile's complete
+graph fingerprint, including rational witnesses and work counters, and the
+public feature identities. Individual times, execution order, revisions
+and reference results are in the {download}`six-profile record <artifacts/tube_shared_faces_v1.json>`.
 
 ## Reading the comparison
 
@@ -43,6 +110,10 @@ The control is the strict free set within the finite center hull. The
 calculation does not classify the unbounded exterior.
 
 ## Six retained profiles
+
+The following table records the original `local_capacity` query, which
+remains the default. Its wet groups, paths and public objects can be
+compared with the strict results above on the same received geometry.
 
 The reference returns one connected free region with a checked path between
 two hull patches at each of the four smaller probes. It certifies exact
@@ -94,7 +165,7 @@ to see why a channel can exist while the selected centerline collides.
 For an exclusion control, inspect which native features still appear
 and how clearly the interface communicates their local meaning.
 
-The public physical qualification remains open in
+The physical interpretation of the default `local_capacity` features is tracked in
 [Forgejo #136](https://git.uibcdf.org/MolI/topomt/issues/136).
 [Forgejo #135](https://git.uibcdf.org/MolI/topomt/issues/135) owns physical
 boundary work limits, and [Forgejo #139](https://git.uibcdf.org/MolI/topomt/issues/139)

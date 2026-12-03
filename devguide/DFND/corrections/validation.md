@@ -117,6 +117,12 @@ The native solver has no dependency on the checker or the frozen catalog.
   the scope of [Forgejo #136](https://git.uibcdf.org/MolI/topomt/issues/136)
   remain separate from this query qualification.
 
+The subsequent six-profile replay uses the original argon models for both
+straight tubes, including their two exclusion controls. It checks the native
+node and hull-patch partitions against the archived independent topology
+certificates and reports matched timings before and after the exact
+atom-search optimization. [Two-tube comparison](../../../docs/content/benchlab/synthetic/tube_reference_comparison.md#strict-probe-center-connectivity)
+
 The twin-pore control exercises two triangulations of the same interface. Its
 128-atom mesh has 519 rows, including 67 exactly flat rows. There are 176
 positive-area coplanar triangle overlaps. Native assembly checks exact

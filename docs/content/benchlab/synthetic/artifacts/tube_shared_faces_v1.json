@@ -1,0 +1,441 @@
+{
+  "revisions": {
+    "baseline": "950fc54c44f13f2c97383cdcb29c74494cdbd5b5",
+    "optimized": "2e1f2727e6b0cd9ce5988dfe7976b0623363415d"
+  },
+  "reference_archive_sha256": "b690610a128cab532f39341d74b88b84f56c43d38a2a55e4865df2b8c5959fdf",
+  "python": "3.14.10",
+  "rust_extension_sha256": "44d004662df801ab45a27780e9619505543c09ede43616528cc56b0043208af6",
+  "resources": {
+    "cpus": 1,
+    "workers": 1,
+    "numeric_library_threads": 1,
+    "nice": 10,
+    "process_address_space_bytes": 4294967296
+  },
+  "timing_scope": "Full public get_topography call on a prepared MolSysMT frame. Each trial uses a fresh process; its six profiles are run sequentially in the recorded order. Input restoration, reference validation, extension loading and fingerprinting are outside the timer.",
+  "trials": [
+    {
+      "revision": "baseline",
+      "clipping": "python",
+      "profiles": [
+        "narrow_1_2",
+        "narrow_1_4",
+        "narrow_2_5",
+        "wide_1_4",
+        "wide_2_5",
+        "wide_5_0"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "python",
+      "profiles": [
+        "narrow_1_2",
+        "narrow_1_4",
+        "narrow_2_5",
+        "wide_1_4",
+        "wide_2_5",
+        "wide_5_0"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "rust",
+      "profiles": [
+        "narrow_1_2",
+        "narrow_1_4",
+        "narrow_2_5",
+        "wide_1_4",
+        "wide_2_5",
+        "wide_5_0"
+      ]
+    },
+    {
+      "revision": "baseline",
+      "clipping": "rust",
+      "profiles": [
+        "narrow_1_2",
+        "narrow_1_4",
+        "narrow_2_5",
+        "wide_1_4",
+        "wide_2_5",
+        "wide_5_0"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "python",
+      "profiles": [
+        "wide_5_0",
+        "wide_2_5",
+        "wide_1_4",
+        "narrow_2_5",
+        "narrow_1_4",
+        "narrow_1_2"
+      ]
+    },
+    {
+      "revision": "baseline",
+      "clipping": "python",
+      "profiles": [
+        "wide_5_0",
+        "wide_2_5",
+        "wide_1_4",
+        "narrow_2_5",
+        "narrow_1_4",
+        "narrow_1_2"
+      ]
+    },
+    {
+      "revision": "baseline",
+      "clipping": "rust",
+      "profiles": [
+        "wide_5_0",
+        "wide_2_5",
+        "wide_1_4",
+        "narrow_2_5",
+        "narrow_1_4",
+        "narrow_1_2"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "rust",
+      "profiles": [
+        "wide_5_0",
+        "wide_2_5",
+        "wide_1_4",
+        "narrow_2_5",
+        "narrow_1_4",
+        "narrow_1_2"
+      ]
+    },
+    {
+      "revision": "baseline",
+      "clipping": "python",
+      "profiles": [
+        "wide_1_4",
+        "narrow_2_5",
+        "wide_2_5",
+        "narrow_1_2",
+        "wide_5_0",
+        "narrow_1_4"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "python",
+      "profiles": [
+        "wide_1_4",
+        "narrow_2_5",
+        "wide_2_5",
+        "narrow_1_2",
+        "wide_5_0",
+        "narrow_1_4"
+      ]
+    },
+    {
+      "revision": "optimized",
+      "clipping": "rust",
+      "profiles": [
+        "wide_1_4",
+        "narrow_2_5",
+        "wide_2_5",
+        "narrow_1_2",
+        "wide_5_0",
+        "narrow_1_4"
+      ]
+    },
+    {
+      "revision": "baseline",
+      "clipping": "rust",
+      "profiles": [
+        "wide_1_4",
+        "narrow_2_5",
+        "wide_2_5",
+        "narrow_1_2",
+        "wide_5_0",
+        "narrow_1_4"
+      ]
+    }
+  ],
+  "profiles": {
+    "narrow_1_2": {
+      "atoms": 81,
+      "cells": 445,
+      "features": {
+        "channel": 1,
+        "mouth": 2
+      },
+      "graph_sha256": "7f5543606d9cc8804b2dbc844c1c1b355b4a7d38c1ee340749424af02e744603",
+      "model_sha256": "a0f2b8e44a97ffe5f12fe1f8b6d118d0598346ae0b14ec6ae6b41fd8d18123e4",
+      "openings": 2,
+      "public_ids_sha256": "8b9af581a3c7f4dea2704494134047e60cd73fcb5c4b0bf784a55cf662516080",
+      "reference": {
+        "checked_hull_face_witnesses": 2,
+        "checked_node_witnesses": 57,
+        "reference_openings": 2,
+        "reference_regions": 1
+      },
+      "regions": 1,
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 1.2,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            5.701024,
+            5.73199,
+            5.710033
+          ],
+          "optimized": [
+            4.997353,
+            4.936883,
+            5.01329
+          ]
+        },
+        "rust": {
+          "baseline": [
+            3.050617,
+            2.93257,
+            2.924389
+          ],
+          "optimized": [
+            2.324226,
+            2.170976,
+            2.265397
+          ]
+        }
+      }
+    },
+    "narrow_1_4": {
+      "atoms": 81,
+      "cells": 445,
+      "features": {
+        "channel": 1,
+        "mouth": 2
+      },
+      "graph_sha256": "338d40dce3bf1f1440648555e3cc5830b16c6344347286f97468c98a9f171e2d",
+      "model_sha256": "7597f56f59e26b2cd7d771fedd84839009a9251e2637b7fc77600b8e14114916",
+      "openings": 2,
+      "public_ids_sha256": "1075003cc8e1320b0e51478476bea22d0a4a77edec98a838b0da77b9f1222576",
+      "reference": {
+        "checked_hull_face_witnesses": 2,
+        "checked_node_witnesses": 43,
+        "reference_openings": 2,
+        "reference_regions": 1
+      },
+      "regions": 1,
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 1.4,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            5.599009,
+            5.328212,
+            5.544853
+          ],
+          "optimized": [
+            4.895348,
+            4.877819,
+            4.860813
+          ]
+        },
+        "rust": {
+          "baseline": [
+            2.782165,
+            2.684661,
+            2.880013
+          ],
+          "optimized": [
+            2.170057,
+            2.251623,
+            2.142561
+          ]
+        }
+      }
+    },
+    "narrow_2_5": {
+      "atoms": 81,
+      "cells": 445,
+      "features": {},
+      "graph_sha256": "be447af6815da508f6a7b45a8d07deba8fc12982ac06aab5e43e8736917593a5",
+      "model_sha256": "9152031515c9660f4e9cc7f981f908963cd028d164b992b13915915e19714239",
+      "openings": 0,
+      "public_ids_sha256": "6fa1fe1cd6debd64f7a9f93660a341684169fea401e63a3a11464b66d9de611a",
+      "reference": {
+        "checked_hull_face_witnesses": 0,
+        "checked_node_witnesses": 0,
+        "reference_openings": 0,
+        "reference_regions": 0
+      },
+      "regions": 0,
+      "tube": "straight_tube_narrow_dense",
+      "probe_angstroms": 2.5,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            2.835577,
+            2.836936,
+            2.959014
+          ],
+          "optimized": [
+            2.568943,
+            2.522202,
+            2.614361
+          ]
+        },
+        "rust": {
+          "baseline": [
+            1.484561,
+            1.452988,
+            1.618597
+          ],
+          "optimized": [
+            1.199051,
+            1.205058,
+            1.319926
+          ]
+        }
+      }
+    },
+    "wide_1_4": {
+      "atoms": 77,
+      "cells": 347,
+      "features": {
+        "channel": 1,
+        "mouth": 2
+      },
+      "graph_sha256": "6dc10d06dc13bcb8447ce4ffcc41160c859ed8f86bf6d9912a294a5528d98698",
+      "model_sha256": "e939ab15ac364d458a416645a0f39491b1e6f8e03e90cc118cf2462acdeacc7c",
+      "openings": 2,
+      "public_ids_sha256": "6254355e8098cd471124943ccdfb37b7002bab4fb15d33b6f07d98c660ba8163",
+      "reference": {
+        "checked_hull_face_witnesses": 6,
+        "checked_node_witnesses": 77,
+        "reference_openings": 2,
+        "reference_regions": 1
+      },
+      "regions": 1,
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 1.4,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            5.299396,
+            5.257727,
+            5.342286
+          ],
+          "optimized": [
+            4.568476,
+            4.453834,
+            4.518154
+          ]
+        },
+        "rust": {
+          "baseline": [
+            2.926991,
+            2.838521,
+            3.061504
+          ],
+          "optimized": [
+            2.185767,
+            2.146045,
+            2.284612
+          ]
+        }
+      }
+    },
+    "wide_2_5": {
+      "atoms": 77,
+      "cells": 347,
+      "features": {
+        "channel": 1,
+        "mouth": 2
+      },
+      "graph_sha256": "85b71fc6b98696fa7f422fd2e39b862589eb2565734a0c1e57d2f1ea39a8d1d4",
+      "model_sha256": "7382a1ac2d1db4566030d7725b325dcc40947df47cf819a0dcfa38b05b77f3c9",
+      "openings": 2,
+      "public_ids_sha256": "ff0e3b027d8f5fe33b2aa192915185d4123ea60ef493ad8f05b8f2c3068dff1d",
+      "reference": {
+        "checked_hull_face_witnesses": 4,
+        "checked_node_witnesses": 52,
+        "reference_openings": 2,
+        "reference_regions": 1
+      },
+      "regions": 1,
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 2.5,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            4.554937,
+            4.400398,
+            4.436177
+          ],
+          "optimized": [
+            4.07008,
+            3.947696,
+            3.919734
+          ]
+        },
+        "rust": {
+          "baseline": [
+            2.419235,
+            2.223084,
+            2.236536
+          ],
+          "optimized": [
+            1.937959,
+            1.899564,
+            1.773919
+          ]
+        }
+      }
+    },
+    "wide_5_0": {
+      "atoms": 77,
+      "cells": 347,
+      "features": {},
+      "graph_sha256": "641ab5bb9c5710afcb3dcc15bbc6d9cac8e0a673f0394587e79791024e80d6a6",
+      "model_sha256": "29f4221f2d78aa6e102f47447bf9f59b826c21e36e556921a91c13a0fd9e738b",
+      "openings": 0,
+      "public_ids_sha256": "6fa1fe1cd6debd64f7a9f93660a341684169fea401e63a3a11464b66d9de611a",
+      "reference": {
+        "checked_hull_face_witnesses": 0,
+        "checked_node_witnesses": 0,
+        "reference_openings": 0,
+        "reference_regions": 0
+      },
+      "regions": 0,
+      "tube": "straight_tube_wide_sparse",
+      "probe_angstroms": 5.0,
+      "public_query_seconds": {
+        "python": {
+          "baseline": [
+            1.13938,
+            1.198412,
+            1.159737
+          ],
+          "optimized": [
+            1.055998,
+            1.107394,
+            1.230992
+          ]
+        },
+        "rust": {
+          "baseline": [
+            0.764534,
+            0.811252,
+            0.760769
+          ],
+          "optimized": [
+            0.666773,
+            0.726736,
+            0.823455
+          ]
+        }
+      }
+    }
+  }
+}
