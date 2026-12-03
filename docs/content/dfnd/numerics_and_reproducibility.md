@@ -11,6 +11,14 @@ downstream unit conversion and binary64 rounding define the particular model
 being checked. The local-capacity threshold conventions below apply to the
 default query. {ref}`Shared-face construction <shared-face-dfn>`.
 
+The strict query represents power-cell intersections by exact integer ratios.
+For spatial cells it reuses the intersection when adjacent facets share a
+crossed edge. For larger atom selections it caches nearby powers through an
+exact cutoff at each corner.
+Atoms outside that cutoff can still participate if they qualify at another
+corner. Ties remain eligible during candidate selection, and a point exactly at
+probe contact remains blocked.
+
 ## Parameter roles
 
 | Role | Inputs/settings | What changes |

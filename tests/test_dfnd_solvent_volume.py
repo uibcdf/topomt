@@ -91,3 +91,52 @@ def test_solvent_volume_batch_matches_scalar_estimator():
         assert empty[index] == pytest.approx(scalar.empty_fraction)
         assert occupied[index] == pytest.approx(scalar.occupied_fraction)
         assert n_samples[index] == scalar.n_samples
+
+
+def test_batch_preserves_scalar_bits_at_sample_contacts_and_degenerate_cells(
+    monkeypatch,
+):
+    from topomt.dfnd.core import solvent_volume as sv
+
+    rng = np.random.default_rng(8145)
+    vertices = rng.normal(size=(145, 4, 3))
+    vertices[1::3] += (2**21, -(2**20), 2**19)
+    vertices[5::7, 3] = vertices[5::7, 2]
+    vertices = np.asfortranarray(vertices)[::-1]
+    weights = sv._simplex_lattice_weights(6)
+    radii = rng.uniform(0, 1, size=vertices.shape[:2])
+    for i, tetra in enumerate(vertices):
+        points = weights @ tetra
+        distances = np.linalg.norm(points[:, None, :] - tetra[None, :, :], axis=2)
+        radius = distances[i % len(points), 1]
+        radii[i, 1] = (np.nextafter(radius, 0), radius, np.nextafter(radius, np.inf))[
+            i % 3
+        ]
+    expected = [
+        sv.tetrahedron_solvent_volume_estimate(tet, radii[i], resolution=6, epsilon=0.0)
+        for i, tet in enumerate(vertices)
+    ]
+    monkeypatch.setattr(
+        sv,
+        'tetrahedron_solvent_volume_estimate',
+        lambda *_a, **_k: pytest.fail('per-cell dispatch'),
+    )
+    actual = sv.tetrahedron_solvent_volume_estimate_batch(
+        vertices, radii, resolution=6, epsilon=0.0
+    )
+    for field, values in zip(actual, zip(*expected, strict=True), strict=True):
+        assert field.tobytes() == np.asarray(values).tobytes()
+
+
+def test_batch_requests_the_lattice_only_when_a_cell_needs_sampling():
+    vertices = np.zeros((2, 4, 3))
+    radii = np.ones((2, 4))
+    for size in (0, 2):
+        volumes, empty, occupied, samples = tetrahedron_solvent_volume_estimate_batch(
+            vertices[:size], radii[:size], resolution=0
+        )
+        assert volumes.tolist() == empty.tolist() == samples.tolist() == [0] * size
+        assert occupied.tolist() == [1] * size
+    vertices[-1] = _unit_tetrahedron()
+    with pytest.raises(ValueError, match='resolution'):
+        tetrahedron_solvent_volume_estimate_batch(vertices, radii, resolution=0)

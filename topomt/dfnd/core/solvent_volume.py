@@ -117,19 +117,43 @@ def tetrahedron_solvent_volume_estimate_batch(
 
     volumes = np.zeros(vertices.shape[0], dtype=float)
     empty_fractions = np.zeros(vertices.shape[0], dtype=float)
-    occupied_fractions = np.zeros(vertices.shape[0], dtype=float)
+    occupied_fractions = np.ones(vertices.shape[0], dtype=float)
     n_samples = np.zeros(vertices.shape[0], dtype=int)
-    for index in range(vertices.shape[0]):
-        result = tetrahedron_solvent_volume_estimate(
-            vertices[index],
-            radii[index],
-            resolution=resolution,
-            epsilon=epsilon,
-        )
-        volumes[index] = result.volume
-        empty_fractions[index] = result.empty_fraction
-        occupied_fractions[index] = result.occupied_fraction
-        n_samples[index] = result.n_samples
+    weights = None
+    for start in range(0, len(vertices), 128):
+        block = vertices[start : start + 128]
+        matrices = (block[:, 1:] - block[:, :1]).swapaxes(1, 2)
+        totals = np.abs(np.linalg.det(matrices)) / 6.0
+        active = np.flatnonzero(~(totals <= epsilon))
+        if not len(active):
+            continue
+        if weights is None:
+            weights = _WEIGHT_CACHE.get(resolution)
+            if weights is None:
+                weights = _simplex_lattice_weights(resolution)
+                _WEIGHT_CACHE[resolution] = weights
+        # Bound sample temporaries even for a caller's finer lattice.
+        chunk = max(1, 24576 // len(weights))
+        for offset in range(0, len(active), chunk):
+            ids = active[offset : offset + chunk]
+            tetra = block[ids]
+            indices = start + ids
+            limits = radii[indices] + epsilon
+            points = weights @ tetra
+            occupied = np.zeros(points.shape[:2], dtype=bool)
+            for atom in range(4):
+                # Keep the scalar norm's three products, addition order and
+                # inclusive comparison at contact. Stream one obstacle at a time.
+                dx = points[:, :, 0] - tetra[:, atom, 0, None]
+                dy = points[:, :, 1] - tetra[:, atom, 1, None]
+                dz = points[:, :, 2] - tetra[:, atom, 2, None]
+                distance = np.sqrt(dx * dx + dy * dy + dz * dz)
+                occupied |= distance <= limits[:, atom, None]
+            fractions = np.count_nonzero(occupied, axis=1) / float(len(weights))
+            occupied_fractions[indices] = fractions
+            empty_fractions[indices] = 1.0 - fractions
+            volumes[indices] = totals[ids] * empty_fractions[indices]
+            n_samples[indices] = len(weights)
     return volumes, empty_fractions, occupied_fractions, n_samples
 
 

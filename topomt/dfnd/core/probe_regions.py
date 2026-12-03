@@ -8,10 +8,18 @@ witnesses back to exact rational nm.
 from bisect import bisect_right
 from collections import OrderedDict, defaultdict
 from fractions import Fraction
-from itertools import combinations
-from math import lcm
+from itertools import combinations, product
+from math import isqrt, lcm
 
-from ._homogeneous import planar_skeletons
+from ._homogeneous import (
+    clear_between_free_ends,
+    homogeneous,
+    planar_skeletons,
+    power_numerator,
+    spatial_skeletons,
+)
+
+_SPATIAL_SEARCH_MIN_SITES = 512
 
 
 def sub(a, b):
@@ -112,47 +120,45 @@ def _clip(facets, plane, spatial):
 
 def _clipped_skeletons(corners, cuts, spatial):
     """Yield vertices and edges of each convex power cell on a single support."""
-    if not spatial:
+    if spatial:
+        yield from spatial_skeletons(corners, cuts)
+    else:
         yield from planar_skeletons(corners, cuts)
-        return
-    facets = tuple(combinations(corners, 3))
-    for planes in cuts:
-        cell = facets
-        for plane in planes:
-            cell = _clip(cell, plane, spatial)
-            if not cell:
-                break
-        vertices = tuple(sorted({p for face in cell for p in face}))
-        edges = {
-            tuple(sorted((a, b)))
-            for face in cell
-            for a, b in zip(face[-1:] + face[:-1], face)
-            if a != b
-        }
-        yield vertices, edges
 
 
 def _free_skeleton(atlas, corners, owners, cuts, spatial):
     """Label free vertices by the smallest point of their connected component."""
     cells = {}
     partition = Partition()
+    known = {}
+    points = []
     for i, (vertices, edges) in zip(
         owners, _clipped_skeletons(corners, cuts, spatial), strict=True
     ):
         if not vertices:
             continue
         cells[i] = vertices
-        free = {p for p in vertices if atlas.power(p, i) > 0}
-        for p in free:
-            partition.parent.setdefault(p, p)
+        center = atlas.xyz[i]
+        for p in vertices:
+            if p not in known:
+                # Adjacent owners have equal power at their common vertex.
+                h = homogeneous(p)
+                power = power_numerator(h, center, atlas.weights[i])
+                idx = len(points)
+                known[p] = idx, h, power
+                points.append(p)
+                if power > 0:
+                    partition.parent[idx] = idx
         for a, b in edges:
-            if a in free and b in free and partition.root(a) != partition.root(b):
-                if atlas.clear_segment(a, b, i):
-                    partition.join(a, b)
+            ia, ha, pa = known[a]
+            ib, hb, pb = known[b]
+            if pa > 0 and pb > 0 and partition.root(ia) != partition.root(ib):
+                if clear_between_free_ends(ha, hb, center, pa):
+                    partition.join(ia, ib)
     labels = {}
     for group in partition.groups():
-        witness = min(group)
-        labels.update((v, witness) for v in group)
+        witness = min(points[idx] for idx in group)
+        labels.update((points[idx], witness) for idx in group)
     return cells, labels
 
 
@@ -235,10 +241,16 @@ class ProbeAtlas:
         self.sites = tuple(strongest.values())
         self.site_order = {site: rank for rank, site in enumerate(self.sites)}
         self.constants = [dot(c, c) - w for c, w in zip(self.xyz, self.weights)]
-        # Bound retained all-atom power vectors on larger selections. Eviction
-        # only repeats an exact evaluation and can never change a predicate.
+        # Full rows are cheap on small selections. Larger selections cache
+        # only the powers within an exact cutoff at each requested corner.
         self.corner_powers = OrderedDict()
         self.max_corner_rows = max(4, 65_536 // len(self.sites))
+        self._largest_weight = max(self.weights[i] for i in self.sites)
+        self._bin_width = max(1, 2 * isqrt(self._largest_weight))
+        self._bins = None
+        self._nearby_powers = OrderedDict()
+        self._power_cache_budget = 65_536
+        self._cached_power_count = 0
         self.supports = {}
 
     def power(self, p, i):
@@ -260,16 +272,58 @@ class ProbeAtlas:
     def witnesses_nm(self, point):
         return [str(Fraction(x, self.scale)) for x in point]
 
+    def _box_sites(self, low, high):
+        """Yield a superset of the atoms in an integer box."""
+        width = self._bin_width
+        if self._bins is None:
+            bins = defaultdict(list)
+            for i in self.sites:
+                x, y, z = self.xyz[i]
+                bins[x // width, y // width, z // width].append(i)
+            self._bins = bins
+        x0, y0, z0 = (v // width for v in low)
+        x1, y1, z1 = (v // width for v in high)
+        # A broad query (e.g. an unusually long hull edge) should never
+        # enumerate a huge number of empty bins.
+        if (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > len(self._bins):
+            return self.sites
+        boxes = product(range(x0, x1 + 1), range(y0, y1 + 1), range(z0, z1 + 1))
+        return (i for box in boxes for i in self._bins.get(box, ()))
+
     def _lower_power_sites(self, point, vertex):
         """Yield sites strictly below the vertex power at a rational point."""
         # The common |point|² cancels. Clear the three denominators only once
         # so comparing any additional atom requires integer arithmetic alone.
         den = lcm(*(x.denominator for x in point))
-        twice_point = tuple(2 * x.numerator * (den // x.denominator) for x in point)
+        numerator = tuple(x.numerator * (den // x.denominator) for x in point)
+        twice_point = tuple(2 * n for n in numerator)
         threshold = dot(twice_point, self.xyz[vertex]) - den * self.constants[vertex]
-        for i in self.sites:
-            if dot(twice_point, self.xyz[i]) - den * self.constants[i] > threshold:
-                yield i
+        if len(self.sites) < _SPATIAL_SEARCH_MIN_SITES:
+            yield from (
+                i
+                for i in self.sites
+                if dot(twice_point, self.xyz[i]) - den * self.constants[i] > threshold
+            )
+            return
+        # A strictly lower-power site is within this radius in numerator units.
+        delta = tuple(n - den * c for n, c in zip(numerator, self.xyz[vertex]))
+        radius2 = (
+            dot(delta, delta)
+            + (self._largest_weight - self.weights[vertex]) * den * den
+        )
+        if radius2 <= 0:
+            return
+        radius = isqrt(radius2)
+        low = tuple(-((radius - n) // den) for n in numerator)
+        high = tuple((n + radius) // den for n in numerator)
+        yield from sorted(
+            (
+                i
+                for i in self._box_sites(low, high)
+                if dot(twice_point, self.xyz[i]) - den * self.constants[i] > threshold
+            ),
+            key=self.site_order.__getitem__,
+        )
 
     def _corner_row(self, v):
         if v in self.corner_powers:
@@ -281,6 +335,39 @@ class ProbeAtlas:
             ranked = sorted((value, i) for i, value in powers.items())
             self.corner_powers[v] = powers, ranked
         return self.corner_powers[v]
+
+    def _nearby_row(self, vertex, upper):
+        cached = self._nearby_powers.get(vertex)
+        if cached is not None:
+            if cached[0] >= upper:
+                self._nearby_powers.move_to_end(vertex)
+                return cached[1]
+            self._cached_power_count -= len(self._nearby_powers.pop(vertex)[1])
+        largest = self._largest_weight
+        radius2 = upper + largest
+        if radius2 < 0:
+            return {}
+        # Expand geometrically if a later simplex asks for a larger cutoff.
+        # Each row still contains every power through its recorded cutoff.
+        if cached is not None:
+            radius2 *= 2
+        cutoff = radius2 - largest
+        radius = isqrt(radius2)
+        point = self.xyz[vertex]
+        low, high = tuple(x - radius for x in point), tuple(x + radius for x in point)
+        powers = {
+            i: power
+            for i in self._box_sites(low, high)
+            if (power := self.power(point, i)) <= cutoff
+        }
+        if powers and len(powers) <= self._power_cache_budget:
+            while self._cached_power_count + len(powers) > self._power_cache_budget:
+                self._cached_power_count -= len(
+                    self._nearby_powers.popitem(last=False)[1][1]
+                )
+            self._nearby_powers[vertex] = cutoff, powers
+            self._cached_power_count += len(powers)
+        return powers
 
     def _edge_length2(self, a, b):
         key = (a, b) if a < b else (b, a)
@@ -330,11 +417,23 @@ class ProbeAtlas:
         )
 
     def _corner_values(self, ids, corners):
-        rows = [self._corner_row(v) for v in ids]
         # One vertex atom has power <= upper at every corner. If a site's
         # power exceeds upper at all corners, their affine power difference
         # is strictly positive throughout the simplex. Keep exact ties.
         upper = min(max(self.power(p, i) for p in corners) for i in ids)
+        if len(self.sites) >= _SPATIAL_SEARCH_MIN_SITES:
+            rows = [self._nearby_row(v, upper) for v in ids]
+            candidates = {
+                i for row in rows for i, value in row.items() if value <= upper
+            }
+            return {
+                i: tuple(
+                    row[i] if i in row else self.power(p, i)
+                    for row, p in zip(rows, corners)
+                )
+                for i in sorted(candidates, key=self.site_order.__getitem__)
+            }
+        rows = [self._corner_row(v) for v in ids]
         candidates = set()
         for _, ranked in rows:
             stop = bisect_right(ranked, (upper, len(self.xyz)))

@@ -140,3 +140,78 @@ def test_planar_integer_clipping_matches_rational_cells_at_tangencies_and_tiny_o
         }
         assert list(vertices) == expected_vertices
         assert {frozenset(edge) for edge in edges} == expected_edges
+
+
+def test_spatial_integer_clipping_matches_rational_faces_through_dimension_changes():
+    from itertools import combinations
+
+    from topomt.dfnd.core._homogeneous import spatial_skeletons
+
+    for shift in (0, -(2**81)):
+        corners = tuple(
+            (x + shift, y + Fraction(1, 7), z)
+            for x, y, z in ((0, 0, 0), (6, 0, 0), (0, 5, 0), (0, 0, 4))
+        )
+        near = 2**89
+        groups = [
+            [],
+            [((1, 1, 1), shift + 4), ((2, -1, 0), 2 * shift + 1)],
+            [((1, 0, 0), shift), ((-1, 0, 0), -shift)],
+            [((1, 0, 0), shift), ((0, 7, 0), 1)],
+            [((1, 0, 0), shift), ((0, 7, 0), 1), ((0, 0, 1), 0)],
+            [((near, 0, 0), near * shift + 1), ((-near, 0, 0), -near * shift - 1)],
+            [((1, 0, 0), shift - 1)],
+        ]
+        for planes, (vertices, edges) in zip(
+            groups, spatial_skeletons(corners, groups), strict=True
+        ):
+            faces = tuple(combinations(corners, 3))
+            for plane in planes:
+                if faces:
+                    faces = geometry._clip(faces, plane, True)
+            assert vertices == tuple(sorted({p for f in faces for p in f}))
+            assert edges == {
+                tuple(sorted((a, b)))
+                for f in faces
+                for a, b in zip(f[-1:] + f[:-1], f)
+                if a != b
+            }
+
+
+@pytest.mark.parametrize('shift', [0, 2**83])
+def test_integer_edge_clearance_agrees_with_rational_projection_near_contact(shift):
+    from topomt.dfnd.core._homogeneous import clear_between_free_ends, homogeneous
+
+    atlas = geometry.ProbeAtlas([(shift, -shift, 0)], [1], 0)
+    for height in (1, 1 + Fraction(1, 2**90), 1 - Fraction(1, 2**90)):
+        for left, right in ((-2, 3), (1, 3), (-3, -1)):
+            a = (shift + Fraction(left, 5), -shift + height, 0)
+            b = (shift + Fraction(right, 7), -shift + height, 0)
+            for first, last in ((a, b), (b, a)):
+                ha, hb = homogeneous(first), homogeneous(last)
+                power = atlas.power(first, 0)
+                assert power > 0
+                assert clear_between_free_ends(
+                    ha, hb, atlas.xyz[0], int(power * ha[3] ** 2)
+                ) == atlas.clear_segment(first, last, 0)
+
+
+def test_exact_neighborhood_rows_survive_growth_eviction_and_replaced_sites(
+    monkeypatch,
+):
+    shift = -(2**83)
+    xyz = [(shift + x, (x % 7) - 4, x % 3) for x in range(530)]
+    xyz.extend([xyz[0], (shift - 7, -4, 0)])
+    atlas = geometry.ProbeAtlas(xyz, [2] * 530 + [5, 4], Fraction(1, 7))
+    monkeypatch.setattr(atlas, '_power_cache_budget', 29)
+    for ids in ((0, 2), (0, 3, 7), (0, 527, 529, 250), (63, 71), (0, 2)):
+        corners = tuple(atlas.xyz[i] for i in ids)
+        upper = min(max(atlas.power(p, i) for p in corners) for i in ids)
+        all_rows = {i: tuple(atlas.power(p, i) for p in corners) for i in atlas.sites}
+        expected = [(i, row) for i, row in all_rows.items() if min(row) <= upper]
+        assert list(atlas._corner_values(ids, corners).items()) == expected
+        assert atlas._cached_power_count <= atlas._power_cache_budget
+    for dx in (0, Fraction(1, 2**97), -Fraction(1, 2**97), 10**36):
+        p = (atlas.xyz[0][0] + dx, Fraction(-8, 3), Fraction(2, 7))
+        expected = [i for i in atlas.sites if atlas.power(p, i) < atlas.power(p, 10)]
+        assert list(atlas._lower_power_sites(p, 10)) == expected

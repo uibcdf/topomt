@@ -40,6 +40,9 @@ avoids sampling directly on vertex atoms. This resolution is an internal fixed
 choice, not a public query control. Cells at or below the current numeric volume
 cutoff return zero samples; records retain the actual count rather than
 guaranteeing 165 evaluations for every cell.
+The bulk pass groups cells in bounded batches and checks one vertex sphere at a
+time over the samples. It uses the same sample locations and inclusive contact
+test as the single-cell estimator.
 It avoids statistical randomness but still has discretization error.
 Testing the four vertex balls can miss nonlocal intruders. Resident-only
 aggregation excludes connector support, intentionally keeping the two roles
