@@ -7,6 +7,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+mod atlas;
 mod support;
 
 // Cartesian coordinates are (X/W, Y/W, Z/W), with positive W and primitive
@@ -255,6 +256,7 @@ fn free_skeleton(
 
 #[pymodule]
 fn _dfn_clip(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<atlas::AtomFrame>()?;
     m.add_function(wrap_pyfunction!(clipped_skeletons, m)?)?;
     m.add_function(wrap_pyfunction!(free_skeleton, m)?)?;
     Ok(())

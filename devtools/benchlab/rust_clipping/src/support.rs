@@ -7,15 +7,15 @@ use std::collections::HashMap;
 
 pub(super) type FreeSkeleton = (Vec<Point>, Vec<Vec<usize>>, Vec<(usize, usize)>);
 
-fn radial(p: &Point, site: &Point) -> [BigInt; 3] {
+pub(super) fn radial(p: &Point, site: &Point) -> [BigInt; 3] {
     std::array::from_fn(|i| &p[i] - &p[3] * &site[i])
 }
 
-fn dot(a: &[BigInt; 3], b: &[BigInt; 3]) -> BigInt {
+pub(super) fn dot(a: &[BigInt; 3], b: &[BigInt; 3]) -> BigInt {
     &a[0] * &b[0] + &a[1] * &b[1] + &a[2] * &b[2]
 }
 
-fn power_numerator(p: &Point, site: &Point) -> BigInt {
+pub(super) fn power_numerator(p: &Point, site: &Point) -> BigInt {
     let u = radial(p, site);
     dot(&u, &u) - &site[3] * &p[3] * &p[3]
 }

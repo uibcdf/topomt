@@ -1,0 +1,324 @@
+//! Exact atomic support preparation on one immutable integer-lattice frame.
+
+use super::{support, Plane, Point};
+use num_bigint::BigInt;
+use num_traits::{One, Signed};
+use pyo3::{exceptions::PyValueError, prelude::*};
+use std::cmp::Ordering;
+
+type OwnerGeometry = (Vec<usize>, support::FreeSkeleton);
+
+#[pyclass(frozen)]
+pub(super) struct AtomFrame {
+    atoms: Vec<Point>, // x, y, z, squared expanded radius
+    constants: Vec<BigInt>,
+    largest_weight: BigInt,
+    axes: [Vec<usize>; 3],
+    rank: Vec<usize>,
+}
+
+fn corner_power(a: &Point, site: &Point) -> BigInt {
+    let delta: [BigInt; 3] = std::array::from_fn(|i| &a[i] - &site[i]);
+    support::dot(&delta, &delta) - &site[3]
+}
+
+#[pymethods]
+impl AtomFrame {
+    #[new]
+    fn new(atoms: Vec<Point>, sites: Vec<usize>) -> PyResult<Self> {
+        if sites.is_empty()
+            || sites.iter().any(|&i| i >= atoms.len())
+            || atoms.iter().any(|a| a[3].is_negative())
+        {
+            return Err(PyValueError::new_err(
+                "Expected valid site indices and nonnegative squared radii",
+            ));
+        }
+        let mut rank = vec![usize::MAX; atoms.len()];
+        for (k, &id) in sites.iter().enumerate() {
+            if rank[id] != usize::MAX {
+                return Err(PyValueError::new_err("Duplicate power site"));
+            }
+            rank[id] = k;
+        }
+        let largest_weight = sites.iter().map(|&i| &atoms[i][3]).max().unwrap().clone();
+        let axes = std::array::from_fn(|d| {
+            let mut ids = sites.clone();
+            ids.sort_unstable_by(|&a, &b| atoms[a][d].cmp(&atoms[b][d]).then_with(|| a.cmp(&b)));
+            ids
+        });
+        let constants = atoms
+            .iter()
+            .map(|a| &a[0] * &a[0] + &a[1] * &a[1] + &a[2] * &a[2] - &a[3])
+            .collect();
+        Ok(Self {
+            atoms,
+            constants,
+            largest_weight,
+            axes,
+            rank,
+        })
+    }
+
+    fn build(&self, py: Python<'_>, supports: Vec<Vec<usize>>) -> PyResult<Vec<AtomicSupport>> {
+        if supports
+            .iter()
+            .any(|ids| !(2..=4).contains(&ids.len()) || ids.iter().any(|&i| i >= self.atoms.len()))
+        {
+            return Err(PyValueError::new_err(
+                "Expected two to four in-range atomic corners per support",
+            ));
+        }
+        Ok(py.detach(|| supports.iter().map(|ids| self.build_one(ids)).collect()))
+    }
+}
+
+struct Candidate {
+    id: usize,
+    powers: Vec<BigInt>,
+    total: BigInt,
+}
+
+impl AtomFrame {
+    fn candidates(&self, ids: &[usize], upper: &BigInt) -> Vec<Candidate> {
+        // If power at a corner is <= upper, every coordinate differs by
+        // at most floor(sqrt(upper + largest_weight)) on this integer lattice.
+        let radius2 = upper + &self.largest_weight;
+        if radius2.is_negative() {
+            return Vec::new();
+        }
+        let radius = radius2.sqrt();
+        let mut span = &self.axes[0][..];
+        let bounds: [(BigInt, BigInt); 3] = std::array::from_fn(|d| {
+            (
+                ids.iter().map(|&i| &self.atoms[i][d]).min().unwrap() - &radius,
+                ids.iter().map(|&i| &self.atoms[i][d]).max().unwrap() + &radius,
+            )
+        });
+        for (d, (lo, hi)) in bounds.iter().enumerate() {
+            let axis = &self.axes[d];
+            let start = axis.partition_point(|&i| &self.atoms[i][d] < lo);
+            let end = axis.partition_point(|&i| &self.atoms[i][d] <= hi);
+            if end - start < span.len() {
+                span = &axis[start..end];
+            }
+        }
+        let mut candidates = Vec::new();
+        for &i in span {
+            if bounds
+                .iter()
+                .enumerate()
+                .any(|(d, (lo, hi))| &self.atoms[i][d] < lo || &self.atoms[i][d] > hi)
+            {
+                continue;
+            }
+            let powers: Vec<_> = ids
+                .iter()
+                .map(|&v| corner_power(&self.atoms[v], &self.atoms[i]))
+                .collect();
+            if powers.iter().any(|p| p <= upper) {
+                let total = powers.iter().sum();
+                candidates.push(Candidate {
+                    id: i,
+                    powers,
+                    total,
+                });
+            }
+        }
+        candidates
+    }
+
+    fn build_one(&self, ids: &[usize]) -> AtomicSupport {
+        let upper = ids
+            .iter()
+            .map(|&i| {
+                ids.iter()
+                    .map(|&v| corner_power(&self.atoms[v], &self.atoms[i]))
+                    .max()
+                    .unwrap()
+            })
+            .min()
+            .unwrap();
+        let mut candidates = self.candidates(ids, &upper);
+        if candidates
+            .iter()
+            .any(|c| c.powers.iter().all(|v| !v.is_positive()))
+        {
+            return AtomicSupport::empty();
+        }
+        candidates.sort_unstable_by(|a, b| {
+            a.total
+                .cmp(&b.total)
+                .then_with(|| self.rank[a.id].cmp(&self.rank[b.id]))
+        });
+        let mut owners: Vec<Candidate> = Vec::new();
+        for c in candidates {
+            if !owners
+                .iter()
+                .any(|b| b.powers.iter().zip(&c.powers).all(|(x, y)| x < y))
+            {
+                owners.push(c);
+            }
+        }
+        let cuts: Vec<Vec<Plane>> = owners
+            .iter()
+            .map(|a| {
+                owners
+                    .iter()
+                    .filter(|b| a.powers.iter().zip(&b.powers).any(|(x, y)| x > y))
+                    .map(|b| {
+                        let i = a.id;
+                        let j = b.id;
+                        std::array::from_fn(|d| {
+                            if d == 3 {
+                                &self.constants[j] - &self.constants[i]
+                            } else {
+                                (&self.atoms[j][d] - &self.atoms[i][d]) << 1
+                            }
+                        })
+                    })
+                    .collect()
+            })
+            .collect();
+        let corners: Vec<_> = ids
+            .iter()
+            .map(|&i| {
+                let mut p = self.atoms[i].clone();
+                p[3] = BigInt::one();
+                p
+            })
+            .collect();
+        let ids: Vec<_> = owners.iter().map(|a| a.id).collect();
+        let sites: Vec<_> = ids.iter().map(|&i| self.atoms[i].clone()).collect();
+        let skeleton = support::free_skeleton(&corners, &cuts, &sites, corners.len() == 4);
+        let mut representatives = vec![None; skeleton.0.len()];
+        for &(id, witness) in &skeleton.2 {
+            representatives[id] = Some(witness);
+        }
+        AtomicSupport {
+            ids,
+            sites,
+            skeleton,
+            representatives,
+        }
+    }
+}
+
+#[pyclass(frozen)]
+pub(super) struct AtomicSupport {
+    ids: Vec<usize>,
+    sites: Vec<Point>,
+    skeleton: support::FreeSkeleton,
+    representatives: Vec<Option<usize>>,
+}
+
+impl AtomicSupport {
+    fn empty() -> Self {
+        Self {
+            ids: Vec::new(),
+            sites: Vec::new(),
+            skeleton: (Vec::new(), Vec::new(), Vec::new()),
+            representatives: Vec::new(),
+        }
+    }
+}
+
+#[pymethods]
+impl AtomicSupport {
+    fn witnesses(&self) -> Vec<Point> {
+        self.skeleton
+            .2
+            .iter()
+            .filter(|(i, w)| i == w)
+            .map(|&(i, _)| self.skeleton.0[i].clone())
+            .collect()
+    }
+
+    fn geometry(&self) -> OwnerGeometry {
+        (self.ids.clone(), self.skeleton.clone())
+    }
+
+    fn locate(&self, point: Point) -> PyResult<Point> {
+        if !point[3].is_positive() {
+            return Err(PyValueError::new_err(
+                "Expected a positive homogeneous denominator",
+            ));
+        }
+        let (vertices, cells, _) = &self.skeleton;
+        // Compare powers with a common positive denominator at the query point.
+        let nearest = self
+            .sites
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| !cells[*i].is_empty())
+            .map(|(i, site)| (support::power_numerator(&point, site), self.ids[i], i))
+            .min();
+        let Some((power, _, i)) = nearest else {
+            return Err(PyValueError::new_err(
+                "Point location requires a strictly free point on the support",
+            ));
+        };
+        if !power.is_positive() {
+            return Err(PyValueError::new_err(
+                "Point location requires a strictly free point on the support",
+            ));
+        }
+        let radial = support::radial(&point, &self.sites[i]);
+        let projection = |p: &Point| &radial[0] * &p[0] + &radial[1] * &p[1] + &radial[2] * &p[2];
+        let mut cell = cells[i].iter().copied();
+        let mut best = cell.next().unwrap();
+        let mut value = projection(&vertices[best]);
+        // The cell is sorted in Cartesian lexicographic order. Keep the first tie.
+        for j in cell {
+            let other = projection(&vertices[j]);
+            if (&other * &vertices[best][3]).cmp(&(&value * &vertices[j][3])) == Ordering::Greater {
+                best = j;
+                value = other;
+            }
+        }
+        let witness = self.representatives[best].ok_or_else(|| {
+            PyValueError::new_err("The point has no free projection on this support")
+        })?;
+        Ok(vertices[witness].clone())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn p(x: i64, y: i64, z: i64, w: i64) -> Point {
+        [x, y, z, w].map(BigInt::from)
+    }
+
+    #[test]
+    fn atomic_interval_has_one_witness_and_rejects_strict_contact() {
+        let frame = AtomFrame::new(vec![p(0, 0, 0, 1), p(6, 0, 0, 1)], vec![0, 1]).unwrap();
+        let support = frame.build_one(&[0, 1]);
+        assert_eq!(support.witnesses(), vec![p(3, 0, 0, 1)]);
+        assert_eq!(support.locate(p(4, 0, 0, 1)).unwrap(), p(3, 0, 0, 1));
+        assert!(support.locate(p(1, 0, 0, 1)).is_err());
+        assert!(support.locate(p(5, 0, 0, 1)).is_err());
+    }
+
+    #[test]
+    fn an_external_ball_and_a_coincident_stronger_site_survive_pruning() {
+        let frame = AtomFrame::new(
+            vec![p(0, 0, 0, 1), p(6, 0, 0, 1), p(3, 0, 0, 1), p(3, 0, 0, 9)],
+            vec![0, 1, 3],
+        )
+        .unwrap();
+        assert!(frame.build_one(&[0, 1]).witnesses().is_empty());
+    }
+
+    #[test]
+    fn location_requires_a_positive_denominator_and_nonempty_frame_sites() {
+        assert!(AtomFrame::new(vec![p(0, 0, 0, 1)], vec![]).is_err());
+        assert!(AtomFrame::new(vec![p(0, 0, 0, 1)], vec![3]).is_err());
+        assert!(AtomFrame::new(vec![p(0, 0, 0, 1)], vec![0, 0]).is_err());
+        let frame = AtomFrame::new(vec![p(0, 0, 0, 1), p(6, 0, 0, 1)], vec![0, 1]).unwrap();
+        let interval = frame.build_one(&[0, 1]);
+        assert!(interval.locate(p(3, 0, 0, 0)).is_err());
+        assert!(interval.locate(p(-3, 0, 0, -1)).is_err());
+    }
+}

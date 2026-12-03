@@ -107,8 +107,13 @@ def run(
     *,
     inspect_topography: Callable[[tpm.Topography], dict] | None = None,
     compare_workers: bool = False,
+    worker_layout: str = 'contiguous',
+    warm_runs: int = 1,
+    native_workers: int = 1,
 ) -> dict:
     """Measure one whole protein and retain comparable scientific identities."""
+    if native_workers != 1 and (rust_library is None or compare_workers):
+        raise ValueError('Choose a native library and a single scheduling mode')
     pdb_sha256, selection, atoms = CASES[system]
     with ZipFile(ARCHIVES / f'{system}.zip') as archive:
         source = archive.read(f'{system}.pdb')
@@ -117,7 +122,11 @@ def run(
     with TemporaryDirectory() as directory:
         pdb = Path(directory) / f'{system}.pdb'
         pdb.write_bytes(source)
-        with native_clipping(rust_library) if rust_library else nullcontext():
+        with (
+            native_clipping(rust_library, workers=native_workers)
+            if rust_library
+            else nullcontext()
+        ):
             start = perf_counter()
             topo = tpm.get_topography(
                 str(pdb),
@@ -148,6 +157,8 @@ def run(
                 rust_library,
                 selection=selection,
                 verify_topography=verify,
+                layout=worker_layout,
+                warm_runs=warm_runs,
             )
     net, graph = topo.dfnd.network, topo.dfnd.dfn.region_graph
     if len(net.atom_coords) != atoms:
@@ -183,6 +194,8 @@ def run(
         },
     )
     report.update(inspection)
+    if native_workers > 1:
+        report['native_workers'] = native_workers
     if compare_workers:
         report['frame_workers'] = frame_workers
     if compare_opencastp:
@@ -202,6 +215,16 @@ def _check_record(report):
     ):
         if report[field] != expected[field]:
             raise ValueError(f'{report["system"]} differs from the recorded {field}')
+    if 'dry_sha256' in report:
+        dry_record = record.with_name('protein_dry_prefilter_2026_12_02.json')
+        dry = json.loads(dry_record.read_text())['systems'][report['system']][
+            'expected'
+        ]
+        for field in ('dry_sha256', 'dry_counts', 'scientific_graph_sha256'):
+            if report[field] != dry[field]:
+                raise ValueError(
+                    f'{report["system"]} differs from the recorded {field}'
+                )
     if (
         'opencastp' in report
         and report['opencastp']['features'] != expected['opencastp']['features']
@@ -213,6 +236,18 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--system', choices=CASES, default='1crn')
     parser.add_argument('--rust-library', type=Path)
+    parser.add_argument(
+        '--worker-layout',
+        choices=('contiguous', 'spatial', 'shared'),
+        default='contiguous',
+    )
+    parser.add_argument('--warm-runs', type=int, default=1)
+    parser.add_argument(
+        '--native-workers',
+        type=int,
+        default=1,
+        help='run one native query with this many shared workers',
+    )
     parser.add_argument('--opencastp', action='store_true')
     parser.add_argument(
         '--compare-workers',
@@ -226,7 +261,7 @@ if __name__ == '__main__':
     )
     args = parser.parse_args()
     inspect = None
-    if args.compare_workers:
+    if args.compare_workers or args.native_workers != 1:
         from devtools.benchlab.dry_prefilter import geometry_record
 
         inspect = geometry_record
@@ -236,6 +271,9 @@ if __name__ == '__main__':
         args.opencastp,
         compare_workers=args.compare_workers,
         inspect_topography=inspect,
+        worker_layout=args.worker_layout,
+        warm_runs=args.warm_runs,
+        native_workers=args.native_workers,
     )
     if args.check:
         _check_record(report)

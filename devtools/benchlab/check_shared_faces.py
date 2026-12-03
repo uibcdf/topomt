@@ -200,6 +200,7 @@ def check_system(
     compare_local=False,
     compare_workers=False,
     rust_library=None,
+    worker_layout='contiguous',
 ):
     import molsysmt as msm
 
@@ -284,7 +285,9 @@ def check_system(
             json.dumps(
                 dict(
                     system=name,
-                    frame_workers=measure(system, query, graph, rust_library),
+                    frame_workers=measure(
+                        system, query, graph, rust_library, layout=worker_layout
+                    ),
                 )
             ),
             flush=True,
@@ -389,6 +392,11 @@ if __name__ == '__main__':
         type=Path,
         help='compare the explicit experimental Rust clipping extension',
     )
+    parser.add_argument(
+        '--worker-layout',
+        choices=('contiguous', 'spatial', 'shared'),
+        default='contiguous',
+    )
     args = parser.parse_args()
     if args.system == 'catalog':
         if args.rust_library:
@@ -407,4 +415,5 @@ if __name__ == '__main__':
             args.compare_local,
             args.compare_workers,
             args.rust_library,
+            args.worker_layout,
         )
