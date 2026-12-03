@@ -2,6 +2,7 @@
 
 use super::{clip_owner, facets, planar, support, Plane, Point};
 use num_bigint::BigInt;
+use num_integer::Integer;
 use num_traits::{One, Signed};
 use pyo3::{exceptions::PyValueError, prelude::*};
 use std::cmp::Ordering;
@@ -71,6 +72,15 @@ impl AtomFrame {
         }
         Ok(py.detach(|| supports.iter().map(|ids| self.build_one(ids)).collect()))
     }
+
+    fn lower_power_sites(
+        &self,
+        py: Python<'_>,
+        point: Point,
+        vertex: usize,
+    ) -> PyResult<Vec<usize>> {
+        py.detach(|| self.lower_sites(&point, vertex))
+    }
 }
 
 struct Candidate {
@@ -80,6 +90,69 @@ struct Candidate {
 }
 
 impl AtomFrame {
+    fn box_sites<'a>(
+        &'a self,
+        bounds: &'a [(BigInt, BigInt); 3],
+    ) -> impl Iterator<Item = usize> + 'a {
+        let mut span = &self.axes[0][..];
+        for (d, (lo, hi)) in bounds.iter().enumerate() {
+            if lo > hi {
+                span = &[];
+                break;
+            }
+            let axis = &self.axes[d];
+            let start = axis.partition_point(|&i| &self.atoms[i][d] < lo);
+            let end = axis.partition_point(|&i| &self.atoms[i][d] <= hi);
+            if end - start < span.len() {
+                span = &axis[start..end];
+            }
+        }
+        span.iter().copied().filter(move |&i| {
+            bounds
+                .iter()
+                .enumerate()
+                .all(|(d, (lo, hi))| lo <= &self.atoms[i][d] && &self.atoms[i][d] <= hi)
+        })
+    }
+
+    fn lower_sites(&self, q: &Point, vertex: usize) -> PyResult<Vec<usize>> {
+        let den = &q[3];
+        if !den.is_positive() || vertex >= self.atoms.len() {
+            return Err(PyValueError::new_err(
+                "Expected a positive denominator and an in-range comparison atom",
+            ));
+        }
+        // A strictly lower-power site lies inside this sphere about q.
+        // Distances are in integer numerator units. The ceiling and floor
+        // select every lattice coordinate in the closed bounding box.
+        let radius2 =
+            support::power_numerator(q, &self.atoms[vertex]) + den * den * &self.largest_weight;
+        if !radius2.is_positive() {
+            return Ok(Vec::new());
+        }
+        let radius = radius2.sqrt();
+        let bounds = std::array::from_fn(|d| {
+            (
+                (&q[d] - &radius).div_ceil(den),
+                (&q[d] + &radius).div_floor(den),
+            )
+        });
+        let twice: [BigInt; 3] = std::array::from_fn(|d| &q[d] << 1);
+        let score = |i: usize| {
+            (&twice[0] * &self.atoms[i][0]
+                + &twice[1] * &self.atoms[i][1]
+                + &twice[2] * &self.atoms[i][2])
+                - den * &self.constants[i]
+        };
+        let threshold = score(vertex);
+        let mut hits: Vec<_> = self
+            .box_sites(&bounds)
+            .filter(|&i| score(i) > threshold)
+            .collect();
+        hits.sort_unstable_by_key(|&i| self.rank[i]);
+        Ok(hits)
+    }
+
     fn candidates(&self, ids: &[usize], upper: &BigInt) -> Vec<Candidate> {
         // If power at a corner is <= upper, every coordinate differs by
         // at most floor(sqrt(upper + largest_weight)) on this integer lattice.
@@ -88,30 +161,14 @@ impl AtomFrame {
             return Vec::new();
         }
         let radius = radius2.sqrt();
-        let mut span = &self.axes[0][..];
-        let bounds: [(BigInt, BigInt); 3] = std::array::from_fn(|d| {
+        let bounds = std::array::from_fn(|d| {
             (
                 ids.iter().map(|&i| &self.atoms[i][d]).min().unwrap() - &radius,
                 ids.iter().map(|&i| &self.atoms[i][d]).max().unwrap() + &radius,
             )
         });
-        for (d, (lo, hi)) in bounds.iter().enumerate() {
-            let axis = &self.axes[d];
-            let start = axis.partition_point(|&i| &self.atoms[i][d] < lo);
-            let end = axis.partition_point(|&i| &self.atoms[i][d] <= hi);
-            if end - start < span.len() {
-                span = &axis[start..end];
-            }
-        }
         let mut candidates = Vec::new();
-        for &i in span {
-            if bounds
-                .iter()
-                .enumerate()
-                .any(|(d, (lo, hi))| &self.atoms[i][d] < lo || &self.atoms[i][d] > hi)
-            {
-                continue;
-            }
+        for i in self.box_sites(&bounds) {
             let powers: Vec<_> = ids
                 .iter()
                 .map(|&v| corner_power(&self.atoms[v], &self.atoms[i]))
@@ -422,5 +479,48 @@ mod tests {
         let interval = frame.build_one(&[0, 1]);
         assert!(interval.locate(p(3, 0, 0, 0)).is_err());
         assert!(interval.locate(p(-3, 0, 0, -1)).is_err());
+    }
+
+    #[test]
+    fn bounded_lower_power_search_matches_a_full_scan_in_original_site_order() {
+        let shift = -(BigInt::one() << 81_u32);
+        let mut atoms = vec![
+            p(0, 0, 0, 4),
+            p(2, 0, 0, 4),
+            p(-3, 4, 0, 2),
+            p(0, 0, 0, 9),
+            p(-5, -3, 1, 50),
+            p(43, 28, 0, 16),
+        ];
+        for atom in &mut atoms {
+            atom[0] += &shift;
+        }
+        let sites = [4, 3, 1, 5, 2];
+        let frame = AtomFrame::new(atoms, sites.to_vec()).unwrap();
+        let den = BigInt::one() << 101_u32;
+        for x in [-17, -1, 0, 1, 3, 21] {
+            for step in [-1, 0, 1] {
+                let q = [
+                    (&shift + x) * &den + step,
+                    (-5).into(),
+                    7.into(),
+                    den.clone(),
+                ];
+                for vertex in 0..frame.atoms.len() {
+                    let reference = support::power_numerator(&q, &frame.atoms[vertex]);
+                    let expected: Vec<_> = sites
+                        .iter()
+                        .copied()
+                        .filter(|&i| support::power_numerator(&q, &frame.atoms[i]) < reference)
+                        .collect();
+                    assert_eq!(frame.lower_sites(&q, vertex).unwrap(), expected);
+                }
+            }
+        }
+        assert!(frame.lower_sites(&p(0, 0, 0, 0), 0).is_err());
+        assert!(frame.lower_sites(&p(0, 0, 0, -1), 0).is_err());
+        assert!(frame
+            .lower_sites(&p(0, 0, 0, 1), frame.atoms.len())
+            .is_err());
     }
 }

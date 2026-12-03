@@ -48,6 +48,15 @@ def _decode(owners, vertices, indices, labels):
     return cells, {points[i]: points[witness] for i, witness in labels}
 
 
+def _load_extension(library):
+    spec = spec_from_file_location('_dfn_clip', library.resolve(strict=True))
+    if spec is None or spec.loader is None:
+        raise ValueError('Expected a compiled Rust Python extension')
+    extension = module_from_spec(spec)
+    spec.loader.exec_module(extension)
+    return extension
+
+
 @contextmanager
 def native_clipping(library: Path, *, workers: int = 1):
     """Use a native kernel and optionally share supports within successive frames.
@@ -57,11 +66,7 @@ def native_clipping(library: Path, *, workers: int = 1):
     """
     if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
         raise ValueError('Expected a positive integer number of workers')
-    spec = spec_from_file_location('_dfn_clip', library.resolve(strict=True))
-    if spec is None or spec.loader is None:
-        raise ValueError('Expected a compiled Rust Python extension')
-    extension = module_from_spec(spec)
-    spec.loader.exec_module(extension)
+    extension = _load_extension(library)
 
     def partition(atlas, corners, owners, cuts, spatial):
         planes = [[(*normal, offset) for normal, offset in group] for group in cuts]
@@ -98,6 +103,23 @@ def native_clipping(library: Path, *, workers: int = 1):
         frames: WeakKeyDictionary[probe_regions.ProbeAtlas, Any] = WeakKeyDictionary()
         original = probe_regions.ProbeAtlas._build
 
+        def frame_for(atlas):
+            if atlas not in frames:
+                atoms = [(*p, w) for p, w in zip(atlas.xyz, atlas.weights, strict=True)]
+                frames[atlas] = extension.AtomFrame(atoms, atlas.sites)
+            return frames[atlas]
+
+        if hasattr(extension.AtomFrame, 'lower_power_sites'):
+
+            def lower_power_sites(atlas, point, vertex):
+                return frame_for(atlas).lower_power_sites(_homogeneous(point), vertex)
+
+            stack.enter_context(
+                patch.object(
+                    probe_regions.ProbeAtlas, '_lower_power_sites', lower_power_sites
+                )
+            )
+
         def build_batch(atlas, keys, pool=None):
             result, pending = {}, []
             for key in keys:
@@ -107,10 +129,7 @@ def native_clipping(library: Path, *, workers: int = 1):
                     pending.append(key)
             if not pending:
                 return result
-            if atlas not in frames:
-                atoms = [(*p, w) for p, w in zip(atlas.xyz, atlas.weights, strict=True)]
-                frames[atlas] = extension.AtomFrame(atoms, atlas.sites)
-            frame = frames[atlas]
+            frame = frame_for(atlas)
             batches = [pending[i : i + 8] for i in range(0, len(pending), 8)]
             groups = (
                 map(frame.build, batches)

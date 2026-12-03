@@ -69,6 +69,15 @@ invalidates the radial argument, DFND clips the full three-dimensional
 power diagram to that tetrahedron and follows the strictly free vertices
 and edges in each clipped cell.
 
+The external-atom check also admits an exact search bound. Let $q$ be the
+equal-power point, $P$ the common power of the four vertex atoms there, and
+$R_{\max}$ the largest expanded atomic radius in the selection. Every atom
+with strictly lower power has its centre within squared distance
+$P+R_{\max}^2$ of $q$. The development Rust kernel searches the integer
+coordinate ranges enclosing that sphere and checks the strict power inequality
+on each candidate. The subsequent face-plane tests determine which candidates
+can affect the tetrahedron. An exact power tie remains a tie.
+
 The empty-cell tests need only the signs of powers and plane distances.
 DFND can evaluate both from the integer numerators of the equal-power
 point because its common denominator is positive. On an edge or a face,
