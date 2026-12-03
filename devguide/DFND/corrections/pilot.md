@@ -31,8 +31,8 @@ of C, N, O and S (1.70, 1.55, 1.52, 1.80 Å), and draws a 1.0, 1.4 or
 
 - `model_nm` records all atomic centers and radii, probe, domain, source and
   contact convention. Numerator/denominator strings encode the exact values
-  in nm. For the PDB cases these are the values actually received by DFND
-  interpreted as binary64; the isolated controls use exact decimal rationals.
+  in nm. For the PDB cases these preserve the binary64 values received by
+  DFND. The isolated controls use exact decimal rationals.
   `probe_angstrom` is the human-readable query value.
 - `n_regions` and `region.representative_nm` come from the checked all-atom
   3D power-cell topology. Restricting its checked graph to each individual
@@ -107,13 +107,18 @@ python -m devguide.DFND.corrections.replay "$scratch/tetrahedra.sqlite3"
 sha256sum devguide/DFND/corrections/tetrahedra.sqlite3 "$scratch/tetrahedra.sqlite3"
 ```
 
-The original pilot and a fresh replay at this checkpoint had the same SHA-256,
+In a clean checkout of `bb6383c6f5ceaf0412791f9c4d385e7125c72611`, Python
+3.14.10 and SQLite 3.54.1 rebuilt the catalog byte for byte. Its SHA-256 is
 `ac3eb94420923a97151bbd5a21b8537bd173adc90234e03781d103a8dcb0fdfc`.
-Both passed SQLite integrity and foreign-key checks. The digest identifies
-this file. The physical checks use counts, patch membership and verified
-witnesses. [Next experiments and acceptance criteria](validation.md)
+The three queries above returned six face-patch rows, five missed splits and
+two input models from both copies. Both passed SQLite integrity and
+foreign-key checks. The physical checks use counts, patch membership and
+verified witnesses. [Next experiments and acceptance criteria](validation.md)
 
 The [figure source](plot_sections.py) draws the two analytic sections in
 the checkpoint from their coordinates in Å. To render a fresh copy in the
 same scratch directory, run
 `python -m devguide.DFND.corrections.plot_sections "$scratch/sections.png"`.
+The clean checkout also reproduced the PNG byte for byte. All 51 tests passed
+across the four BenchLab modules listed in the validation plan and the
+reporting-protocol and comparative-findings test modules.
