@@ -465,6 +465,56 @@ def test_residence_clearance_visits_only_eligible_candidates(monkeypatch):
     assert actual.tobytes() == expected.tobytes()
 
 
+def test_residence_batch_bounds_candidate_memory_and_preserves_all_outputs(monkeypatch):
+    from topomt.dfnd.core import clearance as geometry
+
+    rng = np.random.default_rng(49736)
+    coords = rng.normal(size=(131, 4, 3))
+    coords[63, 3] = coords[63, 2]
+    radii = rng.uniform(0.05, 0.2, size=(len(coords), 4))
+    block = geometry._tetrahedron_residence_radius_block
+    expected = block(coords, radii, 1e-9, 1e-7)
+    sizes = []
+
+    def observe(vertices, sizes_of_atoms, epsilon, inside_tol):
+        sizes.append(len(vertices))
+        return block(vertices, sizes_of_atoms, epsilon, inside_tol)
+
+    monkeypatch.setattr(geometry, '_RESIDENCE_BLOCK_SIZE', 64)
+    monkeypatch.setattr(geometry, '_tetrahedron_residence_radius_block', observe)
+    actual = geometry.tetrahedron_residence_radius_batch(coords, radii)
+    assert sizes == [64, 64, 3]
+    for actual_field, expected_field in zip(actual, expected, strict=True):
+        assert actual_field.shape == expected_field.shape
+        assert actual_field.dtype == expected_field.dtype
+        assert actual_field.tobytes() == expected_field.tobytes()
+
+
+def test_gate_batch_bounds_candidate_memory_and_preserves_all_outputs(monkeypatch):
+    from topomt.dfnd.core import clearance as geometry
+
+    rng = np.random.default_rng(28943)
+    coords = rng.normal(size=(131, 3, 3))
+    coords[64, 2] = coords[64, 1]
+    radii = rng.uniform(0.05, 0.2, size=(len(coords), 3))
+    block = geometry._face_gate_radius_block
+    expected = block(coords, radii, 1e-6)
+    sizes = []
+
+    def observe(vertices, radii, epsilon):
+        sizes.append(len(vertices))
+        return block(vertices, radii, epsilon)
+
+    monkeypatch.setattr(geometry, '_FACE_GATE_BLOCK_SIZE', 64)
+    monkeypatch.setattr(geometry, '_face_gate_radius_block', observe)
+    actual = geometry.face_gate_radius_batch(coords, radii)
+    assert sizes == [64, 64, 3]
+    for actual_field, expected_field in zip(actual, expected, strict=True):
+        assert actual_field.shape == expected_field.shape
+        assert actual_field.dtype == expected_field.dtype
+        assert actual_field.tobytes() == expected_field.tobytes()
+
+
 def test_tetrahedron_solvent_volume_estimate_is_full_for_zero_radii():
     vertices = np.array(
         [

@@ -26,10 +26,11 @@ tetrahedron would define a different operator.
 The residence solver generates four-atom interior tangency candidates,
 three-atom tangencies constrained to face planes, and two-atom tangencies
 constrained to edge lines. The gate solver works in the face plane, generating
-three-atom and edge-constrained two-atom candidates. Both retain admissible
-centers and recompute their actual minimum clearance to the relevant atom list.
-The batched residence calculation checks center containment before evaluating
-atom distances and keeps the original candidate order for ties.
+three-atom and edge-constrained two-atom candidates. Both check center
+containment before evaluating distances, then recompute the minimum clearance
+to the relevant atoms. They process large meshes in blocks to bound the memory
+used by intermediate candidates. Candidate order determines ties within each
+tetrahedron or face.
 
 A large algebraic tangency root is insufficient: its center may lie outside
 the support or another atom in the local list may limit it. `R_apollonius4`

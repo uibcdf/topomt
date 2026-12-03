@@ -475,15 +475,39 @@ def _inside_candidate_clearance(centers, inside, vertices, radii):
     return clearance
 
 
+_RESIDENCE_BLOCK_SIZE = 2048
+
+
 def tetrahedron_residence_radius_batch(coords, radii, epsilon=1e-9, inside_tol=1e-7):
-    """Vectorized residence radius for many tetrahedra at once.
+    """Vectorized residence radii with bounded candidate buffers per block.
 
     coords: (T, 4, 3), radii: (T, 4). Returns (radius (T,), center (T, 3),
     kind_code (T,), r_apollonius4 (T,), apollonius4_valid (T,)) where kind_code
     indexes _KIND_BY_CODE, or -1 for 'none'.
     """
-    V = np.asarray(coords, dtype=float)
+    vertices = np.asarray(coords, dtype=float)
     radii = np.asarray(radii, dtype=float)
+    size = len(vertices)
+    if size <= _RESIDENCE_BLOCK_SIZE:
+        return _tetrahedron_residence_radius_block(vertices, radii, epsilon, inside_tol)
+    results = (
+        np.empty(size, dtype=float),
+        np.empty((size, 3), dtype=float),
+        np.empty(size, dtype=int),
+        np.empty(size, dtype=float),
+        np.empty(size, dtype=bool),
+    )
+    for start in range(0, size, _RESIDENCE_BLOCK_SIZE):
+        block = slice(start, start + _RESIDENCE_BLOCK_SIZE)
+        values = _tetrahedron_residence_radius_block(
+            vertices[block], radii[block], epsilon, inside_tol
+        )
+        for output, value in zip(results, values, strict=True):
+            output[block] = value
+    return results
+
+
+def _tetrahedron_residence_radius_block(V, radii, epsilon, inside_tol):
     candidates = []
     kinds = []
 
@@ -682,8 +706,11 @@ def _face_intrusion_flags(
     return flags.reshape(opposite_atoms.shape)
 
 
+_FACE_GATE_BLOCK_SIZE = 1024
+
+
 def face_gate_radius_batch(coords, radii, epsilon=1e-6):
-    """Vectorized face gate for many faces at once.
+    """Vectorized face gates with bounded candidate buffers per block.
 
     coords: (P, 3, 3), radii: (P, 3). Returns (radius (P,), center2d (P, 2),
     kind_code (P,)) where kind_code indexes _GATE_KIND_BY_CODE, or -1 for 'none'.
@@ -691,6 +718,23 @@ def face_gate_radius_batch(coords, radii, epsilon=1e-6):
     """
     coords = np.asarray(coords, dtype=float)
     radii = np.asarray(radii, dtype=float)
+    size = len(coords)
+    if size <= _FACE_GATE_BLOCK_SIZE:
+        return _face_gate_radius_block(coords, radii, epsilon)
+    results = (
+        np.empty(size, dtype=float),
+        np.empty((size, 2), dtype=float),
+        np.empty(size, dtype=int),
+    )
+    for start in range(0, size, _FACE_GATE_BLOCK_SIZE):
+        block = slice(start, start + _FACE_GATE_BLOCK_SIZE)
+        values = _face_gate_radius_block(coords[block], radii[block], epsilon)
+        for output, value in zip(results, values, strict=True):
+            output[block] = value
+    return results
+
+
+def _face_gate_radius_block(coords, radii, epsilon):
     P = coords.shape[0]
     p1, p2, p3 = coords[:, 0], coords[:, 1], coords[:, 2]
 
@@ -822,11 +866,7 @@ def face_gate_radius_batch(coords, radii, epsilon=1e-6):
         & (bu + bv <= 1.0 + epsilon)
         & (np.abs(bary_den) >= epsilon)
     )
-    dist = np.linalg.norm(C[:, :, None, :] - pts[:, None, :, :], axis=3) - r[:, None, :]
-    clearance = dist.min(axis=2)
-    clearance = np.where(
-        inside & np.isfinite(clearance) & ~degenerate[:, None], clearance, -np.inf
-    )
+    clearance = _inside_candidate_clearance(C, inside & ~degenerate[:, None], pts, r)
     best = np.argmax(clearance, axis=1)
     rows = np.arange(P)
     radius = clearance[rows, best]
