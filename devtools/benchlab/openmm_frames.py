@@ -211,6 +211,7 @@ class _AnalysisQueue:
         self._pending = deque()
         self.completed = {}
         self.skipped_steps = []
+        self.blocked_steps = []
         self.high_water = 0
         self.blocked_seconds = 0.0
 
@@ -228,6 +229,7 @@ class _AnalysisQueue:
             start = perf_counter()
             self._collect()
             self.blocked_seconds += perf_counter() - start
+            self.blocked_steps.append(step)
         self._pending.append((step, self._executor.submit(function, *args)))
         self.high_water = max(self.high_water, len(self._pending))
 
@@ -282,12 +284,15 @@ def _buffered(integrate, analyze, *, capacity, policy):
         start = perf_counter()
         topography = analyze(metadata['step'], positions, periodic_info)
         end = perf_counter()
+        result = _result_record(topography, periodic_info)
+        service_seconds = perf_counter() - start
         return dict(
             **metadata,
             seconds=round(end - captured, 6),
             before_analysis_seconds=round(start - captured, 6),
             analysis_seconds=round(end - start, 6),
-            **_result_record(topography, periodic_info),
+            service_seconds=round(service_seconds, 6),
+            **result,
         )
 
     with ThreadPoolExecutor(max_workers=1) as executor:
@@ -313,6 +318,7 @@ def _buffered(integrate, analyze, *, capacity, policy):
             queue_capacity=capacity,
             queue_high_water=queue.high_water,
             blocked_seconds=round(queue.blocked_seconds, 6),
+            blocked_steps=queue.blocked_steps,
             skipped_steps=queue.skipped_steps,
         ),
     )
@@ -519,7 +525,12 @@ def _checkpoint(run_record):
                 name: value
                 for name, value in frame.items()
                 if name
-                not in ('seconds', 'before_analysis_seconds', 'analysis_seconds')
+                not in (
+                    'seconds',
+                    'before_analysis_seconds',
+                    'analysis_seconds',
+                    'service_seconds',
+                )
             }
             for frame in run_record['frames']
         ],

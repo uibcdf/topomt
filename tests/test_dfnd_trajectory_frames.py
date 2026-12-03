@@ -244,6 +244,7 @@ def test_openmm_queue_blocks_at_capacity_and_propagates_worker_failure():
     with pytest.raises(ValueError, match='analysis failed'):
         queue.finish()
     assert queue.skipped_steps == []
+    assert queue.blocked_steps == [16, 24]
     assert queue.high_water == 1
     assert queue.completed == {8: 8, 16: 16}
 
@@ -310,3 +311,55 @@ def test_periodic_openmm_replay_rejects_a_changed_original_atom_map():
     changed = {**result, 'source_atom_mapping': [[0, 3], [2, 4]]}
     with pytest.raises(ValueError, match='changed the source atom mapping'):
         _check_replay(changed, expected)
+
+
+def test_buffered_openmm_service_time_includes_fingerprinting(monkeypatch):
+    from devtools.benchlab import openmm_frames
+
+    clock = 2.0
+    monkeypatch.setattr(openmm_frames, 'perf_counter', lambda: clock)
+
+    class InlineExecutor:
+        def __init__(self, max_workers):
+            assert max_workers == 1
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def submit(self, function, *args):
+            from concurrent.futures import Future
+
+            future = Future()
+            future.set_result(function(*args))
+            return future
+
+    def analyze(step, *_):
+        nonlocal clock
+        clock = 5.0
+        return step
+
+    def fingerprint(step, _):
+        nonlocal clock
+        clock = 6.0
+        return {'id': step}
+
+    monkeypatch.setattr(openmm_frames, 'ThreadPoolExecutor', InlineExecutor)
+    monkeypatch.setattr(openmm_frames, '_result_record', fingerprint)
+
+    def integrate(receive):
+        receive(8, 0.008, np.zeros((2, 3)), 1.0, None)
+        return 7.0
+
+    frames, requested, timings = openmm_frames._buffered(
+        integrate, analyze, capacity=2, policy='block'
+    )
+    assert frames[0]['seconds'] == 4.0
+    assert frames[0]['analysis_seconds'] == 3.0
+    assert frames[0]['service_seconds'] == 4.0
+    assert timings['blocked_steps'] == []
+    assert timings['live_seconds'] == 7.0
+    record = dict(frames=frames, input_sha256='input', mapping_sha256='map')
+    assert openmm_frames._checkpoint(record)['frames'] == [{**requested[0], 'id': 8}]
