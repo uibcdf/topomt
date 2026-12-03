@@ -126,6 +126,66 @@ def test_strict_cell_fallback_uses_the_nonvertex_atom_and_locates_each_exit():
         seen.add(region)
 
 
+@pytest.mark.parametrize('shift', [0, -(2**69)])
+def test_lower_power_sites_preserve_exact_ties_and_near_ties(shift):
+    from fractions import Fraction
+
+    from topomt.dfnd.core.probe_regions import ProbeAtlas
+
+    atlas = ProbeAtlas(
+        [
+            (shift + x, -shift + y, z)
+            for x, y, z in [(0, 0, 0), (2, 0, 0), (1, 2, 0), (3, 1, 1)]
+        ],
+        [2, 2, 3, 1],
+        0,
+    )
+    for dx in (0, Fraction(1, 2**90), -Fraction(1, 2**90)):
+        q = (shift + 1 + dx, -shift + Fraction(3, 7), Fraction(-5, 11))
+        exact = [i for i in atlas.sites if atlas.power(q, i) < atlas.power(q, 0)]
+        assert list(atlas._lower_power_sites(q, 0)) == exact
+        assert (1 in exact) == (dx > 0)
+
+
+@pytest.mark.parametrize('size', [2, 3, 4])
+def test_corner_filter_keeps_weighted_owners_and_matches_all_site_skeleton(
+    size, monkeypatch
+):
+    from topomt.dfnd.core import probe_regions
+
+    atlas = probe_regions.ProbeAtlas(
+        [
+            (0, 0, 0),
+            (6, 0, 0),
+            (0, 5, 0),
+            (0, 0, 4),
+            (0, 0, 0),
+            (10, 0, 0),
+            (50, 50, 50),
+            (0, 0, -6),  # Its power at the origin equals the corner bound.
+        ],
+        [1, 1, 1, 1, 2, 8, 1, 1],
+        0,
+    )
+    ids = tuple(range(size))
+    corners = tuple(atlas.xyz[v] for v in ids)
+    all_values = {i: tuple(atlas.power(p, i) for p in corners) for i in atlas.sites}
+    original = probe_regions.PowerSupport
+    reference = original(atlas, corners, all_values, size == 4)
+    received = []
+
+    def capture(atlas, points, values, spatial):
+        received.extend(values)
+        return original(atlas, points, values, spatial)
+
+    monkeypatch.setattr(probe_regions, 'PowerSupport', capture)
+    result = atlas.support(ids)
+    assert {4, 5, 7} <= set(received)
+    assert 6 not in received
+    assert result.cells == reference.cells
+    assert result.labels == reference.labels
+
+
 def test_atom_contact_closes_a_free_interval_exactly():
     from fractions import Fraction
 

@@ -5,6 +5,7 @@ constructed points and all signs are rational. The public result converts
 witnesses back to exact rational nm.
 """
 
+from bisect import bisect_right
 from collections import OrderedDict, defaultdict
 from fractions import Fraction
 from itertools import combinations
@@ -200,6 +201,7 @@ class ProbeAtlas:
             ):
                 strongest[center] = i
         self.sites = tuple(strongest.values())
+        self.site_order = {site: rank for rank, site in enumerate(self.sites)}
         self.constants = [dot(c, c) - w for c, w in zip(self.xyz, self.weights)]
         # Bound retained all-atom power vectors on larger selections. Eviction
         # only repeats an exact evaluation and can never change a predicate.
@@ -226,20 +228,44 @@ class ProbeAtlas:
     def witnesses_nm(self, point):
         return [str(Fraction(x, self.scale)) for x in point]
 
+    def _lower_power_sites(self, point, vertex):
+        """Yield sites strictly below the vertex power at a rational point."""
+        # The common |point|² cancels. Clear the three denominators only once
+        # so comparing any additional atom requires integer arithmetic alone.
+        den = lcm(*(x.denominator for x in point))
+        twice_point = tuple(2 * x.numerator * (den // x.denominator) for x in point)
+        threshold = dot(twice_point, self.xyz[vertex]) - den * self.constants[vertex]
+        for i in self.sites:
+            if dot(twice_point, self.xyz[i]) - den * self.constants[i] > threshold:
+                yield i
+
+    def _corner_row(self, v):
+        if v in self.corner_powers:
+            self.corner_powers.move_to_end(v)
+        else:
+            if len(self.corner_powers) >= self.max_corner_rows:
+                self.corner_powers.popitem(last=False)
+            powers = {i: self.power(self.xyz[v], i) for i in self.sites}
+            ranked = sorted((value, i) for i, value in powers.items())
+            self.corner_powers[v] = powers, ranked
+        return self.corner_powers[v]
+
     def _build(self, ids):
-        for v in ids:
-            if v in self.corner_powers:
-                self.corner_powers.move_to_end(v)
-            else:
-                if len(self.corner_powers) >= self.max_corner_rows:
-                    self.corner_powers.popitem(last=False)
-                self.corner_powers[v] = {
-                    i: self.power(self.xyz[v], i) for i in self.sites
-                }
-        values = {i: tuple(self.corner_powers[v][i] for v in ids) for i in self.sites}
-        return PowerSupport(
-            self, tuple(self.xyz[i] for i in ids), values, len(ids) == 4
-        )
+        corners = tuple(self.xyz[v] for v in ids)
+        rows = [self._corner_row(v) for v in ids]
+        # One vertex atom has power <= upper at every corner. If a site's
+        # power exceeds upper at all corners, their affine power difference
+        # is strictly positive throughout the simplex. Keep exact ties.
+        upper = min(max(self.power(p, i) for p in corners) for i in ids)
+        candidates = set()
+        for _, ranked in rows:
+            stop = bisect_right(ranked, (upper, len(self.xyz)))
+            candidates.update(i for _, i in ranked[:stop])
+        values = {
+            i: tuple(row[i] for row, _ in rows)
+            for i in sorted(candidates, key=self.site_order.__getitem__)
+        }
+        return PowerSupport(self, corners, values, len(ids) == 4)
 
     def polygon(self, corners):
         """Strict pieces of a constructed planar overlap, with no new atomic sites."""
@@ -304,14 +330,12 @@ class ProbeAtlas:
         # An intruder matters only if its expanded ball can meet the simplex.
         # Each plane rejection is strict, so an exact tangency stays in play.
         intrudes = any(
-            self.power(q, i) < w
-            and not any(
+            not any(
                 (h := height(plane, self.xyz[i])) > 0
                 and h * h > dot(plane[0], plane[0]) * self.weights[i]
                 for plane in planes.values()
             )
-            for i in self.sites
-            if i not in ids
+            for i in self._lower_power_sites(q, ids[0])
         )
         if intrudes:
             return self.spatial_regions(ids, planes)

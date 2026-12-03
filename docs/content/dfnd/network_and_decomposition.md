@@ -67,10 +67,22 @@ faces determines which patches connect through the volume. These two cases
 account for interior detours and for enclosed regions. If a nearby atom
 invalidates the radial argument, DFND clips the full three-dimensional
 power diagram to that tetrahedron and follows the strictly free vertices
-and edges in each clipped cell. Power differences are affine, so an owner
-strictly dominated at every simplex vertex can be discarded throughout the
-simplex. Both routes reuse each computed face or edge across its incident
-cells. Exactly flat tetrahedra contribute no volume. When opposite solid cells
+and edges in each clipped cell.
+
+Two exact tests reduce the work on larger atom selections. At an equal-power
+point, subtracting two atom powers cancels the squared length of the point.
+DFND clears the common denominator once and compares the remaining integers
+for every candidate atom. On an atomic edge, triangle or tetrahedron, DFND
+chooses one vertex atom and bounds its power from above at **all** corners.
+It discards any atom whose power exceeds that bound at **every** corner.
+The difference of their powers is affine, so the discarded atom loses
+everywhere on the simplex. Ties remain candidates. This works for unequal
+radii and includes atoms outside the tetrahedron.
+The [molecular pilot](../benchlab/molecular/index.md) applies these tests
+to crambin and lysozyme.
+
+Both routes reuse each computed face or edge across its incident cells.
+Exactly flat tetrahedra contribute no volume. When opposite solid cells
 triangulate a coplanar interface differently, DFND intersects the triangles,
 checks exact coverage on both sides and joins regions through free pieces
 of the overlap. These crossings live in the `seams` table. Incomplete
