@@ -64,8 +64,9 @@ was spent building atomic supports. The Rust clipping wrapper took 0.81 s,
 including 0.44 s inside the compiled function. A next experiment can keep
 clipped vertices in their exact native representation through the free-edge
 predicate, returning the required witnesses and incidences once per support.
-Time that change against the complete public query and compare all recorded
-scientific fields. These nested profile times do not predict its speedup.
+The [subsequent support study](../../archive/dfnd_support_acceleration.md)
+implements this native calculation, tests which clipped supports can be skipped
+entirely and checks the complete wet and dry graphs on both structures.
 
 ### Where a whole frame spends time
 

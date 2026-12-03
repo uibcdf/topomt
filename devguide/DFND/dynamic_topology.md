@@ -56,9 +56,12 @@ the synchronous feedback use case also needs the result by its individual
 deadline.
 [OpenMM Simulation reporters](https://docs.openmm.org/latest/api-python/generated/openmm.app.simulation.Simulation.html)
 
-The [Rust CPU pilot](corrections/validation.md#measured-rust-clipping-pilot)
-now implements batched exact clipping. One core took 4.67 s (median) and
-two persistent workers took 3.06 s on one 445-cell frame. A GPU pilot could test conservative geometric
+The first [Rust CPU pilot](corrections/validation.md#measured-rust-clipping-pilot)
+batched exact clipping. One core took 4.67 s (median) and
+two persistent workers took 3.06 s on one 445-cell frame. The subsequent
+[support study](../archive/dfnd_support_acceleration.md) measures exact
+clearance and connectivity in the native kernel and compares one frame of
+each of two proteins with a cold and a persistent pool. A GPU pilot could test conservative geometric
 filters in batches, with certified uncertain signs delegated to exact CPU
 arithmetic. Include transfer and synchronization in timing, and measure
 whether sharing the simulation GPU costs more MD throughput than DFND gains.

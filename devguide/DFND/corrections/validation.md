@@ -192,8 +192,11 @@ clips the candidate power cells together for each interval, triangle,
 tetrahedron or planar overlap polygon. The native kernel uses homogeneous
 coordinates with arbitrary-precision integers, including exact intersection,
 side tests and the cap polygon. PyO3 transfers one batch per support and
-releases the GIL for clipping. Python retains the obstacle inventory, free
-skeleton, local regions, hull assembly and public promotion. The extension is
+releases the GIL for clipping. In this first pilot Python retained the
+obstacle inventory, free skeleton, local regions, hull assembly and public promotion.
+The [later support study](../../archive/dfnd_support_acceleration.md) measures
+the extension that also classifies the free skeleton and the public Python
+filters that can certify a covered face before clipping. The extension is
 loaded explicitly by the developer benchmark from a compiled library; it adds
 no compiled dependency to the public installation.
 

@@ -87,12 +87,26 @@ def _opencastp_comparison(net, graph, probe_nm):
     )
 
 
+def _public_identities(topo):
+    return sorted(
+        (
+            type(f).__name__,
+            f.source_id,
+            getattr(f, 'component_key', None),
+            getattr(f, 'external_link_key', None),
+            getattr(f, 'support_key', None),
+        )
+        for f in topo.features.values()
+    )
+
+
 def run(
     system: str,
     rust_library: Path | None = None,
     compare_opencastp: bool = False,
     *,
     inspect_topography: Callable[[tpm.Topography], dict] | None = None,
+    compare_workers: bool = False,
 ) -> dict:
     """Measure one whole protein and retain comparable scientific identities."""
     pdb_sha256, selection, atoms = CASES[system]
@@ -113,7 +127,28 @@ def run(
                 connectivity_policy='shared_faces',
             )
             elapsed = perf_counter() - start
+        serial_rss = getrusage(RUSAGE_SELF).ru_maxrss
+        identities = _public_identities(topo)
+        inspection = inspect_topography(topo) if inspect_topography else {}
+        if compare_workers:
+            from devtools.benchlab.dfn_frame_workers import measure
 
+            def verify(candidate):
+                if _public_identities(candidate) != identities:
+                    raise ValueError(
+                        'Worker partition changed a public feature identity'
+                    )
+                if inspect_topography and inspect_topography(candidate) != inspection:
+                    raise ValueError('Worker partition changed the inspected geometry')
+
+            frame_workers = measure(
+                str(pdb),
+                topo.dfnd.dfn.query,
+                topo.dfnd.dfn.region_graph,
+                rust_library,
+                selection=selection,
+                verify_topography=verify,
+            )
     net, graph = topo.dfnd.network, topo.dfnd.dfn.region_graph
     if len(net.atom_coords) != atoms:
         raise ValueError(f'Expected {atoms} heavy protein atoms from {system}')
@@ -125,16 +160,6 @@ def run(
         (net.atom_radii, '<f8'),
     ):
         model.update(np.ascontiguousarray(array, dtype=dtype).tobytes())
-    identities = sorted(
-        (
-            type(f).__name__,
-            f.source_id,
-            getattr(f, 'component_key', None),
-            getattr(f, 'external_link_key', None),
-            getattr(f, 'support_key', None),
-        )
-        for f in topo.features.values()
-    )
     report = dict(
         system=system,
         selection=selection,
@@ -144,7 +169,7 @@ def run(
         probe_nm=probe_nm,
         clipping='rust' if rust_library else 'python',
         dfnd_seconds=elapsed,
-        dfnd_peak_rss_kib=getrusage(RUSAGE_SELF).ru_maxrss,
+        dfnd_peak_rss_kib=serial_rss,
         graph_sha256=_digest(graph),
         public_identities_sha256=_digest(identities),
         graph_counts={
@@ -157,8 +182,9 @@ def run(
             c['id']: len(c['opening_ids']) for c in graph['components']
         },
     )
-    if inspect_topography is not None:
-        report.update(inspect_topography(topo))
+    report.update(inspection)
+    if compare_workers:
+        report['frame_workers'] = frame_workers
     if compare_opencastp:
         report['opencastp'] = _opencastp_comparison(net, graph, probe_nm)
     return report
@@ -189,12 +215,28 @@ if __name__ == '__main__':
     parser.add_argument('--rust-library', type=Path)
     parser.add_argument('--opencastp', action='store_true')
     parser.add_argument(
+        '--compare-workers',
+        action='store_true',
+        help='verify full wet/dry geometry and time two workers on the same protein frame',
+    )
+    parser.add_argument(
         '--check',
         action='store_true',
         help='check scientific fields against the dated pilot',
     )
     args = parser.parse_args()
-    report = run(args.system, args.rust_library, args.opencastp)
+    inspect = None
+    if args.compare_workers:
+        from devtools.benchlab.dry_prefilter import geometry_record
+
+        inspect = geometry_record
+    report = run(
+        args.system,
+        args.rust_library,
+        args.opencastp,
+        compare_workers=args.compare_workers,
+        inspect_topography=inspect,
+    )
     if args.check:
         _check_record(report)
     print(json.dumps(report, indent=2, sort_keys=True))

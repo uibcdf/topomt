@@ -30,6 +30,11 @@ identities and replay instructions.
 [Replay driver](https://git.uibcdf.org/MolI/topomt/src/branch/main/devtools/benchlab/protein_shared_faces.py) ·
 [Development record](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/DFND/corrections/protein_pilot.md)
 
+A follow-up timed the full query after introducing exact face-coverage tests
+and a development Rust kernel for connected free regions. The comparison
+checks every rational witness, opening, public feature identity and dry bank
+against the same protein inputs. [Single-core study](https://git.uibcdf.org/MolI/topomt/src/branch/main/devguide/archive/dfnd_support_acceleration.md)
+
 ## Molecular study units
 
 The pilot covers one frame per structure. Each full molecular study unit
