@@ -34,6 +34,13 @@ construction and independently check opening, closing and Delaunay-flip
 controls. The full-trajectory cost and the ambiguity rate on molecular systems
 remain unmeasured.
 
+An [eight-frame crambin control](../archive/dfnd_changing_frames.md) measures
+changing coordinates, fixed atom metadata and exact reconstruction on each
+frame. Preparing the atom selection and radii once saves a few milliseconds
+per frame in this control. Geometry and graph construction dominate.
+The same study independently checks a five-atom Delaunay flip that retains
+one connected region and one lineage track.
+
 ### Latency for live OpenMM analysis
 
 For on-the-fly analysis, time from snapshot availability to the returned DFN

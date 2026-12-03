@@ -83,12 +83,15 @@ constituent `region_ids`. A controlled four-frame, fixed-probe sequence opens,
 closes and reopens a connection in the six-atom geometry. The physical component
 counts are 1, 2, 2 and 1. A rigid translation between the two middle frames
 preserves both region correspondences. The existing tracking helper records
-one split and one merge on this sequence. A separate six-particle OpenMM
-control evaluates the network from a positions reporter during integration
-and detects a gate closure at the fourth sampled step. Symmetric exit signatures and
-Delaunay flips still need independent checks before interpreting automatic
-assignments in a trajectory. The lining-atom overlap can suggest more than
-one successor.
+one split and one merge on this sequence. A five-atom bipyramid also tests a
+change from three Delaunay tetrahedra to two. The independent whole-hull
+reference finds one region and one opening on either side of the change.
+Matching the five supporting atoms preserves the track. A separate six-particle
+OpenMM control evaluates the network from a positions reporter during
+integration and detects a gate closure at the fourth sampled step. Symmetric
+exit signatures and more complex Delaunay flips still need independent checks
+before interpreting automatic assignments in a trajectory. Lining-atom overlap
+can suggest more than one successor.
 
 ## When atoms move
 
