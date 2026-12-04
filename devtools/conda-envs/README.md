@@ -4,14 +4,18 @@ The owner CLI delegates to optional shared operations at immutable MolSysSuite
 `8f00e6d9de943b6e4710ea62936e2ebea00fad24` (406 hosted central tests).
 Set `TOPOMT_SUITE_ROOT` to that clean SDK checkout, or put it at `.molsyssuite`.
 The loader verifies the actual SDK commit and administrative import origin.
+On Ixtlilton, daily development uses `MolI_dev@3.14`. Create a separate
+environment for a defined qualification or reproduction and follow the
+[development resource lifecycle](../../devguide/development_resource_lifecycle.md)
+for retention and retirement.
 
 ```bash
 python devtools/broadcast_requirements.py --check
 python devtools/broadcast_requirements.py
 python devtools/conda_env_manager.py create \
   devtools/conda-envs/development_env.yaml --python-minor 3.14 \
-  --manager mamba --name topomt-dev
-conda activate topomt-dev
+  --manager mamba --name topomt-qualification-314
+conda activate topomt-qualification-314
 python devtools/conda_env_manager.py update \
   devtools/conda-envs/development_env.yaml --python-minor 3.14 \
   --manager conda --prefix "$CONDA_PREFIX"
@@ -38,7 +42,6 @@ explicit commands above, activate, then install the intended local source with
 `python -m pip install --no-deps --editable .`. Optional kernels are separate
 user actions. No scientific package API has changed.
 
-This workspace still uses the qualified `molsyssuite@uibcdf_3.14` environment.
 After a real owner environment operation, check `pip check`, import origins,
 installed dependency bounds and the actual selected context with
 `devtools/check_dependency_routes.py --context NAME`, then run the owner's

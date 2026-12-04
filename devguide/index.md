@@ -56,7 +56,7 @@ see [the retirement checkpoint](forgejo_retirement_2026_11_20.md).
 | Public DFND theory and method | [Reader section](../docs/content/dfnd/index.md), [source/evidence checkpoint](DFND/documentation_checkpoint.md) and [retained proposal/review](DFND/documentation_section_plan.md); first delivery [#170](https://github.com/uibcdf/topomt/issues/170), reader/source refinement [#172](https://github.com/uibcdf/topomt/issues/172) |
 | DFND approach and presentation audit — resolved | [Archived assessment and F1–F7 disposition](archive/dfnd_approach_and_presentation_audit_2026_11_09.md); [closed correction #173](archive/dfnd_method_book_semantics.md), separate scientific gates retained |
 | Viewer boundary | [TopoMT addon checkpoint](molsysviewer_topomt_checkpoint.md) and [provider output viewer checkpoint](provider_output_viewer_checkpoint.md) |
-| Tests, environments and package delivery | [Validation](validation_and_tests.md), [environments](packaging_and_environments.md) and [release titles](release_titles.md) |
+| Tests, environments and package delivery | [Validation](validation_and_tests.md), [environments](packaging_and_environments.md), [temporary resource lifecycle](development_resource_lifecycle.md) and [release titles](release_titles.md) |
 | Detailed investigations and earlier decisions | [Reference catalogue](reference_catalog.md) |
 
 ## Work records

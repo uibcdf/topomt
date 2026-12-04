@@ -51,6 +51,14 @@ retention and migration. Keep per-user state and restricted provider installs
 in the private `/fast_data_2/users/<account>/` area. Use the approved site
 scratch for transient runs.
 
+### Temporary development resources
+
+Follow the [development resource lifecycle](devguide/development_resource_lifecycle.md)
+for caches, task directories, builds and auxiliary environments. Prefer the
+existing development environment and managed scratch. At task closeout verify
+retirement of disposable resources, and record the owner, continued use and
+next review for resources kept beyond the task.
+
 ### DFND development
 
 DFND working direction (2026-11-07): develop the native method one synthetic

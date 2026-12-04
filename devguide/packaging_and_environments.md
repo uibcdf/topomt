@@ -127,14 +127,15 @@ administrative overlay compatible with the Python interpreter invoking it;
 recreate it when changing Python. Do not overwrite an existing SDK or change a
 colleague's working MolSysSuite clone to satisfy this pin.
 
-For a component-owned environment, the reviewed manager supports an explicit
-creation operation; it requires the named Conda executable to be available:
+For an isolated qualification or reproduction, follow the
+[development resource lifecycle](development_resource_lifecycle.md) before
+creating a component-owned environment with the reviewed manager:
 
 ```bash
 python devtools/conda_env_manager.py create \
   devtools/conda-envs/development_env.yaml --python-minor 3.14 \
-  --manager conda --name topomt-dev
-conda activate topomt-dev
+  --manager conda --name topomt-qualification-314
+conda activate topomt-qualification-314
 ```
 
 The name must be unused. Follow the environment guide for an update to an

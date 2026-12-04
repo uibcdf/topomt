@@ -7,6 +7,8 @@ The checkout carries the code, portable fixtures and reviewed study data that
 are versioned in Git. Site scratch is for temporary jobs and regenerable output.
 Keep personal state and credentials in private storage. Follow the evidence
 and distribution terms of each original tool.
+Use the [development resource lifecycle](development_resource_lifecycle.md) to
+review what should be kept and retire temporary outputs after their last use.
 
 ## Access and retention
 
