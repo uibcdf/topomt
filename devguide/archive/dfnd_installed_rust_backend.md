@@ -120,3 +120,61 @@ The selection tests exercise the stock strict and raw entry points and
 tests with the companion and 174 with four companion-only skips without it.
 The legacy separated-gates benchmark also matched its Python and development
 Rust results with the installed backend available.
+
+## Native candidate selection after profiling
+
+A stage profile on `1cb8423` split native support construction into finding
+candidate atoms, pruning dominated candidates, clipping power cells and
+assembling their free connectivity. Each instrumented query used one worker
+and the same pinned protein cases and 1.4 Å probe as the installed pilot.
+
+| System | Complete query | Find candidates | Prune candidates | Clip cells | Assemble connectivity |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1CRN | 2.65 s | 0.15 s | 0.03 s | 0.82 s | 0.06 s |
+| 2LYZ | 8.77 s | 0.69 s | 0.11 s | 2.78 s | 0.18 s |
+
+The lysozyme profile spent 1.46 s clipping faces and 1.24 s clipping
+tetrahedra. For faces alone, 211,687 candidates became 25,535 retained
+owners. A trial using Euclidean remainders to normalize rational points
+increased query times on both structures. A separate trial that specialized
+triangle corners and sides produced small gains in 2LYZ and overlapping
+timings in 1CRN. Both trials preserved the saved fingerprints.
+
+The adopted change keeps exact signed 128-bit values through candidate
+selection and dominance pruning. It converts the retained owners to
+arbitrary-precision values for clipping. Every subtraction, square and sum
+in the fixed-width search checks for overflow. An out-of-range cutoff or a
+candidate admitted by the cutoff whose powers or sum exceed the range triggers
+the arbitrary-precision search. An overflowing site that fails all the original
+corner cutoffs can still be discarded using exact arithmetic. The two paths share
+the same ordering by power sum and site rank, the inclusive candidate cutoff
+and strict dominance. If a covering ball was dominated, its dominator also
+covers every corner, so the covering-ball shortcut can use the retained owners.
+
+Four fresh processes per variant warmed up on `separated_gates`, then called
+`get_topography` once per protein. The order was baseline, candidate,
+candidate, baseline, then its reverse. One logical CPU and one numeric-library
+thread were used throughout. The baseline and candidate shared the same
+Python checkout and Rust release build settings.
+
+| System | Baseline wall trials (s) | Candidate wall trials (s) | Median wall before → after | Median CPU before → after |
+| --- | --- | --- | ---: | ---: |
+| 1CRN | 2.557, 2.700, 2.546, 2.566 | 2.429, 2.533, 2.472, 2.348 | 2.561 → 2.451 s | 2.561 → 2.450 s |
+| 2LYZ | 8.702, 8.629, 8.284, 8.198 | 8.156, 10.398, 8.011, 8.074 | 8.457 → 8.115 s | 8.456 → 8.114 s |
+
+The slower 2LYZ wall trial used 8.524 s of process CPU time. Median wall
+time fell by 4.3% and 4.0%, respectively. The measurements describe one
+conformation per protein on the shared Linux host.
+
+The focused native test exercises both representations on the same lattice,
+including exact contact and overflowing corner powers. The saved fingerprints
+cover the mesh and substrate, raw graph, public features and dry banks. They
+matched on all timed protein trials. The 14 Rust and 59 selected Python tests
+passed, including one- and two-worker comparisons of the native and Python
+routes. All six tube profiles matched the archived wet and dry graphs and
+public features. The independent witness check also passed for the 1.2 and
+1.4 Å narrow-tube profiles before the replay reached its 90 s CPU limit.
+
+The performance comparison uses the checkout and release-mode native binaries
+staged in separate import paths. Wheel delivery and the full platform matrix
+retain their separate qualification. [Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74)

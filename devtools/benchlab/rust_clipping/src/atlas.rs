@@ -3,7 +3,7 @@
 use super::{clip_owner, facets, planar, support, Plane, Point};
 use num_bigint::BigInt;
 use num_integer::Integer;
-use num_traits::{One, Signed};
+use num_traits::{One, Signed, ToPrimitive};
 use pyo3::{exceptions::PyValueError, prelude::*};
 use std::cmp::Ordering;
 
@@ -12,6 +12,7 @@ type OwnerGeometry = (Vec<usize>, support::FreeSkeleton);
 #[pyclass(frozen)]
 pub(super) struct AtomFrame {
     atoms: Vec<Point>, // x, y, z, squared expanded radius
+    machine_atoms: Option<Vec<[i128; 4]>>,
     constants: Vec<BigInt>,
     largest_weight: BigInt,
     axes: [Vec<usize>; 3],
@@ -21,6 +22,22 @@ pub(super) struct AtomFrame {
 fn corner_power(a: &Point, site: &Point) -> BigInt {
     let delta: [BigInt; 3] = std::array::from_fn(|i| &a[i] - &site[i]);
     support::dot(&delta, &delta) - &site[3]
+}
+
+fn checked_power(a: &[i128; 4], site: &[i128; 4]) -> Option<i128> {
+    let distance = (0..3).try_fold(0_i128, |sum, i| {
+        let delta = a[i].checked_sub(site[i])?;
+        sum.checked_add(delta.checked_mul(delta)?)
+    })?;
+    distance.checked_sub(site[3])
+}
+
+fn checked_powers(atoms: &[[i128; 4]], ids: &[usize], site: usize) -> Option<[i128; 4]> {
+    let mut powers = [0; 4];
+    for (&corner, power) in ids.iter().zip(&mut powers) {
+        *power = checked_power(&atoms[corner], &atoms[site])?;
+    }
+    Some(powers)
 }
 
 #[pymethods]
@@ -52,8 +69,20 @@ impl AtomFrame {
             .iter()
             .map(|a| &a[0] * &a[0] + &a[1] * &a[1] + &a[2] * &a[2] - &a[3])
             .collect();
+        let machine_atoms = atoms
+            .iter()
+            .map(|a| {
+                Some([
+                    a[0].to_i128()?,
+                    a[1].to_i128()?,
+                    a[2].to_i128()?,
+                    a[3].to_i128()?,
+                ])
+            })
+            .collect();
         Ok(Self {
             atoms,
+            machine_atoms,
             constants,
             largest_weight,
             axes,
@@ -83,10 +112,10 @@ impl AtomFrame {
     }
 }
 
-struct Candidate {
+struct Candidate<T> {
     id: usize,
-    powers: Vec<BigInt>,
-    total: BigInt,
+    powers: Vec<T>,
+    total: T,
 }
 
 impl AtomFrame {
@@ -153,7 +182,7 @@ impl AtomFrame {
         Ok(hits)
     }
 
-    fn candidates(&self, ids: &[usize], upper: &BigInt) -> Vec<Candidate> {
+    fn owners(&self, ids: &[usize], upper: &BigInt) -> Vec<Candidate<BigInt>> {
         // If power at a corner is <= upper, every coordinate differs by
         // at most floor(sqrt(upper + largest_weight)) on this integer lattice.
         let radius2 = upper + &self.largest_weight;
@@ -167,22 +196,88 @@ impl AtomFrame {
                 ids.iter().map(|&i| &self.atoms[i][d]).max().unwrap() + &radius,
             )
         });
+        if let Some(owners) = self.machine_owners(ids, upper, &bounds) {
+            return owners;
+        }
+        let candidates = self
+            .box_sites(&bounds)
+            .filter_map(|i| {
+                let powers: Vec<_> = ids
+                    .iter()
+                    .map(|&v| corner_power(&self.atoms[v], &self.atoms[i]))
+                    .collect();
+                powers.iter().any(|p| p <= upper).then(|| Candidate {
+                    id: i,
+                    total: powers.iter().sum(),
+                    powers,
+                })
+            })
+            .collect();
+        self.undominated(candidates)
+    }
+
+    fn machine_owners(
+        &self,
+        ids: &[usize],
+        upper: &BigInt,
+        bounds: &[(BigInt, BigInt); 3],
+    ) -> Option<Vec<Candidate<BigInt>>> {
+        let atoms = self.machine_atoms.as_deref()?;
+        let limit = upper.to_i128()?;
         let mut candidates = Vec::new();
-        for i in self.box_sites(&bounds) {
-            let powers: Vec<_> = ids
-                .iter()
-                .map(|&v| corner_power(&self.atoms[v], &self.atoms[i]))
-                .collect();
-            if powers.iter().any(|p| p <= upper) {
-                let total = powers.iter().sum();
+        for i in self.box_sites(bounds) {
+            let Some(powers) = checked_powers(atoms, ids, i) else {
+                // An overflowing candidate can still be rejected by the exact
+                // cutoff. Use the wide owner search if it must participate.
+                if ids
+                    .iter()
+                    .all(|&v| corner_power(&self.atoms[v], &self.atoms[i]) > *upper)
+                {
+                    continue;
+                }
+                return None;
+            };
+            let powers = &powers[..ids.len()];
+            if powers.iter().any(|&p| p <= limit) {
+                let total = powers
+                    .iter()
+                    .try_fold(0_i128, |sum, &p| sum.checked_add(p))?;
                 candidates.push(Candidate {
                     id: i,
-                    powers,
+                    powers: powers.to_vec(),
                     total,
                 });
             }
         }
-        candidates
+        // Only the retained owners need arbitrary-precision values for clipping.
+        Some(
+            self.undominated(candidates)
+                .into_iter()
+                .map(|c| Candidate {
+                    id: c.id,
+                    powers: c.powers.into_iter().map(BigInt::from).collect(),
+                    total: BigInt::from(c.total),
+                })
+                .collect(),
+        )
+    }
+
+    fn undominated<T: Ord>(&self, mut candidates: Vec<Candidate<T>>) -> Vec<Candidate<T>> {
+        candidates.sort_unstable_by(|a, b| {
+            a.total
+                .cmp(&b.total)
+                .then_with(|| self.rank[a.id].cmp(&self.rank[b.id]))
+        });
+        let mut owners: Vec<Candidate<T>> = Vec::new();
+        for c in candidates {
+            if !owners
+                .iter()
+                .any(|b| b.powers.iter().zip(&c.powers).all(|(x, y)| x < y))
+            {
+                owners.push(c);
+            }
+        }
+        owners
     }
 
     fn build_one(&self, ids: &[usize]) -> AtomicSupport {
@@ -196,26 +291,13 @@ impl AtomFrame {
             })
             .min()
             .unwrap();
-        let mut candidates = self.candidates(ids, &upper);
-        if candidates
+        let owners = self.owners(ids, &upper);
+        // A strict dominator of a covering ball also covers every corner.
+        if owners
             .iter()
             .any(|c| c.powers.iter().all(|v| !v.is_positive()))
         {
             return AtomicSupport::empty();
-        }
-        candidates.sort_unstable_by(|a, b| {
-            a.total
-                .cmp(&b.total)
-                .then_with(|| self.rank[a.id].cmp(&self.rank[b.id]))
-        });
-        let mut owners: Vec<Candidate> = Vec::new();
-        for c in candidates {
-            if !owners
-                .iter()
-                .any(|b| b.powers.iter().zip(&c.powers).all(|(x, y)| x < y))
-            {
-                owners.push(c);
-            }
         }
         let corners: Vec<_> = ids
             .iter()
@@ -360,6 +442,26 @@ mod tests {
 
     fn p(x: i64, y: i64, z: i64, w: i64) -> Point {
         [x, y, z, w].map(BigInt::from)
+    }
+
+    #[test]
+    fn machine_width_powers_match_bigint_at_contacts_and_on_overflow() {
+        let far = (1_i128 << 63) - 1;
+        let atoms = [[0, 0, 0, 4], [2, 0, 0, 1], [far, far, far, far * far]];
+        assert_eq!(checked_power(&atoms[1], &atoms[0]), Some(0));
+        assert_eq!(checked_power(&atoms[0], &atoms[1]), Some(3));
+        assert_eq!(checked_power(&atoms[0], &atoms[2]), None);
+
+        let lattice: Vec<_> = atoms.map(|a| a.map(BigInt::from)).into();
+        let machine = AtomFrame::new(lattice.clone(), vec![0, 1, 2]).unwrap();
+        let mut exact = AtomFrame::new(lattice, vec![0, 1, 2]).unwrap();
+        exact.machine_atoms = None;
+        for ids in [[0, 1], [0, 2], [1, 2]] {
+            assert_eq!(
+                machine.build_one(&ids).geometry(),
+                exact.build_one(&ids).geometry(),
+            );
+        }
     }
 
     #[test]
