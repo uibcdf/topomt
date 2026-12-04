@@ -46,7 +46,7 @@ def load_case(case):
     return directory, fixture, observations
 
 
-def molecular_input(case):
+def molecular_input(case, *, coordinate_unit='angstroms'):
     directory, fixture, observations = load_case(case)
     if case == 'shell_with_opening':
         source_directory, source_fixture, _ = load_case('closed_shell')
@@ -58,8 +58,8 @@ def molecular_input(case):
     pdb = source_directory / 'artifacts' / f'{source_case}_v1' / 'input.pdb'
     system = msm.convert(str(pdb), to_form='molsysmt.MolSys')
     # PDB supplies dummy topology only; do not qualify its rounded coordinates.
-    coords = values(source_fixture['coordinates'], 'coordinates', 'angstroms')
-    msm.set(system, coordinates=puw.quantity(coords[None], 'angstroms'))
+    coords = values(source_fixture['coordinates'], 'coordinates', coordinate_unit)
+    msm.set(system, coordinates=puw.quantity(coords[None], coordinate_unit))
     received = msm.physchem.get_atomic_radius(
         system, element='atom', selection=selection, definition='vdw'
     )

@@ -1,0 +1,59 @@
+# Checking concavities with DFND's strict graph
+
+These controls follow the free space for a probe center from an independent
+geometric certificate to the regions and openings DFND exposes in
+`Topography`. Use `connectivity_policy='shared_faces'` with `min_size=0` to
+inspect every region in the finite hull of the atomic centers.
+
+| System | Probe (Å) | Independent free regions | Independent hull openings | Public DFND result |
+| --- | ---: | ---: | ---: | --- |
+| [Closed shell](closed_shell/index.md) | 0.05 | 1 | 13 | `Channel` with 13 `Mouth` children |
+| Closed shell | 1.4 | 1 | 0 | `Void` |
+| [Shell with an opening](shell_with_opening/index.md) | 1.4 | 1 | 1 | `Pocket` with one `Mouth` |
+| Shell with an opening | 3.0 | 1 | 0 | `Void` |
+| [Narrow tube](straight_tube_narrow_dense/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children |
+| Narrow tube | 2.5 | 0 | 0 | Empty |
+| [Wide tube](straight_tube_wide_sparse/index.md) | 2.5 | 1 | 2 | `Channel` with two `Mouth` children |
+| Wide tube | 5.0 | 0 | 0 | Empty |
+
+Each positive control retains the same region in the strict graph and its
+public feature. Each `Mouth` has one parent and retains the face patches that
+form its opening. In the two exclusion controls, the wet result is empty
+and the dry graph retains every solid tetrahedron.
+
+The closed shell and its cap-deleted variant use the same 1.4 Å probe. The
+change from `Void` to `Pocket` follows a new opening on the face supported by
+parent atom IDs 6, 7 and 8. On the two tubes, the independently checked
+passages connect opposite ends. The thirteen openings of the small-probe
+shell also belong to the `Channel` family under the current topological
+rule. Shape descriptors and continuous paths between particular positions
+have their own geometric evidence.
+[Classification rules](../../dfnd/classification.md) ·
+[Independent tube passages](tube_reference_comparison.md)
+
+## Exact receiving and robustness
+
+The tube controls use the already certified models with the radii assigned
+by MolSysMT. On the shells, the assigned carbon radius is one binary64 step
+larger than the supplied radius in the archived reference. Both models have
+equal radii across their atoms, so increasing them equally preserves the
+power-cell geometry. Availability can only shrink. The checks verify exact
+clearance for every originally free vertex and edge of the archived checked
+skeleton. Their survival preserves the region and hull-opening partitions
+for the received radii.
+
+A proper rotation of the opened shell, implemented with axis permutations
+and sign changes, preserves the `Pocket` and the source face of its `Mouth`.
+Reversing the input rows of the [dumbbell](dumbbell/index.md) at 1.4 Å keeps
+the identity of its atoms. Its three independently certified representatives
+still belong to three distinct DFND regions, an enclosed one and two with
+one opening each. This check uses the original supplied radii directly.
+
+These cases qualify the listed classifications and ownership on their
+declared finite supports. Probe-center volumes, aperture areas and explicit
+centerlines require comparisons for those observables. The
+[reference report](reference_validator_report.md) keeps the certified volume
+evidence for each original model.
+
+From the checkout root, replay the panel with
+`python -m pytest tests/test_benchlab_strict_concavities.py`.

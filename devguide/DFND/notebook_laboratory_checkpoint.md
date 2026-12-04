@@ -1,5 +1,11 @@
 # DFND notebook laboratory checkpoint
 
+**Strict concavity checks.** The [BenchLab receiving panel](../../docs/content/benchlab/synthetic/strict_concavities.md)
+now follows independently checked regions into `Void`, `Pocket` and `Channel`
+objects and checks their `Mouth` children. It includes a proper rotation of the
+opened shell and an atom-order reversal of the dumbbell. The Python and Rust
+backends exercise the same controls in `tests/test_benchlab_strict_concavities.py`.
+
 ## Return to the synthetic notebooks — 2026-12-03
 
 On `603711a`, the strict `shared_faces` graph and the archived independent
