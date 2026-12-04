@@ -1,5 +1,35 @@
 # DFND notebook laboratory checkpoint
 
+## Return to the synthetic notebooks — 2026-12-03
+
+On `603711a`, the strict `shared_faces` graph and the archived independent
+reference agree on the counts of finite free regions and hull openings for
+all 19 frozen probe profiles across the six original study units. DFND used
+one Rust worker and received the exact coordinates, radii, source atom IDs and
+probe from each archived model. The comparison uses the already checked
+topology receipts. The counts and their exact model identities are in the
+[replay record](corrections/synthetic_topology_return_2026_12_03.json).
+
+The catalog replay also matched the local region-to-face-patch partition in
+all 183 profiles. Fresh independent checks matched the whole-hull witness
+partitions on seven public profiles from the regular tetrahedron, separated
+gates and parallel passages.
+In separated gates at 1.4 Å the two sides of B connect to different neighbors,
+giving two finite regions where the local-capacity graph joins them.
+[Independent checks](corrections/validation.md#native-query-receiving)
+
+Start the notebook review with the
+[regular tetrahedron](../../docs/content/benchlab/synthetic/regular_tetrahedron/index.md).
+Read its input and the three independent probe controls, then request
+`connectivity_policy='shared_faces'` explicitly. The strict query gives one
+region with four openings at 1.2 Å, one enclosed region at 1.4 Å and an empty
+finite hull at 1.7 Å. Read the openings from
+`topography.dfnd.dfn.region_graph['openings']`. The existing DFND notebook
+reports exterior links using the `local_capacity` default. The next
+comparisons concern the correspondence of individual regions and openings on
+the shell and dumbbell cases, followed by independent validation of any
+reported volumes or explicit paths on their declared supports.
+
 **2026-12-02.** The strict shared-face query now reaches public Topography.
 The [qualification record](corrections/validation.md#native-query-receiving)
 covers the complete 183-profile replay, finite networks, the 445-cell mixed

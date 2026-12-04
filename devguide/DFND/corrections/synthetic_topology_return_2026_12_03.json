@@ -1,0 +1,382 @@
+{
+  "source_revision": "603711a62e4e52af9c3ba998ff4f91ee9a8ad6df",
+  "rust_extension_sha256": "98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2",
+  "connectivity_policy": "shared_faces",
+  "workers": 1,
+  "reference_archive_path": "docs/content/benchlab/synthetic/artifacts/reference_validator_edge_v1/receiving.zip",
+  "reference_archive_sha256": "6b6a9761b8adcd6711a94465091a51fd1654abfa3a537bddb6a12f1972fa1b49",
+  "scope": "Native finite-region and hull-opening counts on the exact original binary64 nm models. DFND uses DelaunayFlowNetwork.from_coordinates_and_radii and get_topography with backend=rust and min_size=0. Each native atom ID, coordinate, radius and probe matches its archived model exactly. The archived member hashes and accepted topology receipt model hashes agree. This count replay uses the saved independent reference outcomes.",
+  "preliminary_hull_recheck": {
+    "status": "stopped_at_cpu_limit",
+    "matched_profiles_before_stop": 6,
+    "disposition": "Completed the full count replay with the archived verified model and topology records."
+  },
+  "matched_count_profiles": 19,
+  "profiles": [
+    {
+      "case": "closed_shell",
+      "profile": "profile_0",
+      "probe_angstroms": 0.05,
+      "model_sha256": "3c37acab6497774b75afd03041ad332b030d9e3ac9368494eb911cf5c70abcf8",
+      "native_components": 1,
+      "native_openings": 13,
+      "reference_regions": 1,
+      "reference_hull_patches": 13,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        13
+      ]
+    },
+    {
+      "case": "closed_shell",
+      "profile": "profile_1",
+      "probe_angstroms": 0.2,
+      "model_sha256": "a8c2e9cd760a3b7d5eeb62f123668891b23cec7fa194de0adcd2cfc8fe976488",
+      "native_components": 1,
+      "native_openings": 0,
+      "reference_regions": 1,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0
+      ]
+    },
+    {
+      "case": "closed_shell",
+      "profile": "profile_2",
+      "probe_angstroms": 1.4,
+      "model_sha256": "e5af397289bda4fb93d034ec8ff7d48930d1ca0518751fdbd46b4789e9a88fed",
+      "native_components": 1,
+      "native_openings": 0,
+      "reference_regions": 1,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0
+      ]
+    },
+    {
+      "case": "closed_shell",
+      "profile": "profile_3",
+      "probe_angstroms": 5.0,
+      "model_sha256": "ae9928dde59adc7533d964b5e9dc4bdc7dc114edeab5f6fce1fe0856dfe3f7f2",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    },
+    {
+      "case": "dumbbell",
+      "profile": "profile_0",
+      "probe_angstroms": 1.4,
+      "model_sha256": "e329cdc630bd7133cd48092e04285ef8565e82a9e720bf1035d87d8e8d0d7c30",
+      "native_components": 3,
+      "native_openings": 2,
+      "reference_regions": 3,
+      "reference_hull_patches": 2,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "dumbbell",
+      "profile": "profile_1",
+      "probe_angstroms": 2.2,
+      "model_sha256": "dcb43b8b4deed59402599f559f244e6510b399606ed93b23c711e8bb1666161e",
+      "native_components": 2,
+      "native_openings": 0,
+      "reference_regions": 2,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "dumbbell",
+      "profile": "profile_2",
+      "probe_angstroms": 6.0,
+      "model_sha256": "a557e3c7618e3416cf5c54397dba57ad42e5d6876353a074b19c5fbe831fbe2c",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    },
+    {
+      "case": "regular_tetrahedron",
+      "profile": "profile_0",
+      "probe_angstroms": 1.2,
+      "model_sha256": "c09bf42d90f1609887a54fa4790d3074c39f7161a0e00028ad0ba1665429452e",
+      "native_components": 1,
+      "native_openings": 4,
+      "reference_regions": 1,
+      "reference_hull_patches": 4,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        4
+      ]
+    },
+    {
+      "case": "regular_tetrahedron",
+      "profile": "profile_1",
+      "probe_angstroms": 1.4,
+      "model_sha256": "471cda6236f2047e0e39125d4d7153d3ac8ef39091df89546b79b65837a56ab3",
+      "native_components": 1,
+      "native_openings": 0,
+      "reference_regions": 1,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0
+      ]
+    },
+    {
+      "case": "regular_tetrahedron",
+      "profile": "profile_2",
+      "probe_angstroms": 1.6999999999999997,
+      "model_sha256": "d4f7a65441c38620ba281234c8faafd6d8d135122e5d487d6e2e0d60c68251f5",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    },
+    {
+      "case": "shell_with_opening",
+      "profile": "profile_0",
+      "probe_angstroms": 1.4,
+      "model_sha256": "0d3af6fd8ace1d2b6f04d25328d54a802d1f9d3c351558a328e68a91692ed493",
+      "native_components": 1,
+      "native_openings": 1,
+      "reference_regions": 1,
+      "reference_hull_patches": 1,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        1
+      ]
+    },
+    {
+      "case": "shell_with_opening",
+      "profile": "profile_1",
+      "probe_angstroms": 3.0,
+      "model_sha256": "534865be30e699a663ba37886b269e3885b745fed96d799decf5bd3c51758a82",
+      "native_components": 1,
+      "native_openings": 0,
+      "reference_regions": 1,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        0
+      ]
+    },
+    {
+      "case": "shell_with_opening",
+      "profile": "profile_2",
+      "probe_angstroms": 5.0,
+      "model_sha256": "502067b32fb31972e7b0510a3044dce12a48745f7a432c2b6037a1f209d06f4f",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    },
+    {
+      "case": "straight_tube_narrow_dense",
+      "profile": "profile_0",
+      "probe_angstroms": 1.2,
+      "model_sha256": "171989f66671eec4fcf4031417a728da48f84fa5f1159b4af0f69f8034f9ee88",
+      "native_components": 1,
+      "native_openings": 2,
+      "reference_regions": 1,
+      "reference_hull_patches": 2,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        2
+      ]
+    },
+    {
+      "case": "straight_tube_narrow_dense",
+      "profile": "profile_1",
+      "probe_angstroms": 1.4,
+      "model_sha256": "d1c3902ceaaf11531990a659cee7c8bf3cd9a594782cdec37ea452da662ee16d",
+      "native_components": 1,
+      "native_openings": 2,
+      "reference_regions": 1,
+      "reference_hull_patches": 2,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        2
+      ]
+    },
+    {
+      "case": "straight_tube_narrow_dense",
+      "profile": "profile_2",
+      "probe_angstroms": 2.5,
+      "model_sha256": "fe099dc976d866f81ab0f4e2814f1dd4ad9e70abd83d18fa2b13a836abead3b7",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    },
+    {
+      "case": "straight_tube_wide_sparse",
+      "profile": "profile_0",
+      "probe_angstroms": 1.4,
+      "model_sha256": "3ac4bf8411bde5f2ff01c5a9f3caf211cfebd2ca7c93edf2f1cad9e8b834ec0d",
+      "native_components": 1,
+      "native_openings": 2,
+      "reference_regions": 1,
+      "reference_hull_patches": 2,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        2
+      ]
+    },
+    {
+      "case": "straight_tube_wide_sparse",
+      "profile": "profile_1",
+      "probe_angstroms": 2.5,
+      "model_sha256": "356264c22973bc9bce6f93370b45d1b72fa97005baff6b5c2ddba5e340a310be",
+      "native_components": 1,
+      "native_openings": 2,
+      "reference_regions": 1,
+      "reference_hull_patches": 2,
+      "agreement_on_counts": true,
+      "openings_per_component": [
+        2
+      ]
+    },
+    {
+      "case": "straight_tube_wide_sparse",
+      "profile": "profile_2",
+      "probe_angstroms": 5.0,
+      "model_sha256": "ffcd86623d3afccc3b17e925ca6366dedf51afb689d1561e66796df0e8b284f5",
+      "native_components": 0,
+      "native_openings": 0,
+      "reference_regions": 0,
+      "reference_hull_patches": 0,
+      "agreement_on_counts": true,
+      "openings_per_component": []
+    }
+  ],
+  "public_whole_hull_replay": [
+    {
+      "case": "parallel_passages",
+      "probe_angstroms": 1.0,
+      "received_centers_and_radii_nm_sha256": "3e0fb46a8bc542404ac33666a8b4bd41f9bc73fc2dbb1aad57196dbb79cdda77",
+      "checked_node_witnesses": 28,
+      "checked_hull_face_witnesses": 24,
+      "reference_regions": 1,
+      "reference_openings": 5
+    },
+    {
+      "case": "parallel_passages",
+      "probe_angstroms": 1.4,
+      "received_centers_and_radii_nm_sha256": "3e0fb46a8bc542404ac33666a8b4bd41f9bc73fc2dbb1aad57196dbb79cdda77",
+      "checked_node_witnesses": 42,
+      "checked_hull_face_witnesses": 28,
+      "reference_regions": 2,
+      "reference_openings": 2
+    },
+    {
+      "case": "regular_tetrahedron",
+      "probe_angstroms": 1.2,
+      "received_centers_and_radii_nm_sha256": "17d0f9afc0c1bce28c6bf6e9193d6d5f94a63a096f93488eeb2764e877964699",
+      "checked_node_witnesses": 1,
+      "checked_hull_face_witnesses": 4,
+      "reference_regions": 1,
+      "reference_openings": 4
+    },
+    {
+      "case": "regular_tetrahedron",
+      "probe_angstroms": 1.4,
+      "received_centers_and_radii_nm_sha256": "17d0f9afc0c1bce28c6bf6e9193d6d5f94a63a096f93488eeb2764e877964699",
+      "checked_node_witnesses": 1,
+      "checked_hull_face_witnesses": 0,
+      "reference_regions": 1,
+      "reference_openings": 0
+    },
+    {
+      "case": "regular_tetrahedron",
+      "probe_angstroms": 1.7,
+      "received_centers_and_radii_nm_sha256": "17d0f9afc0c1bce28c6bf6e9193d6d5f94a63a096f93488eeb2764e877964699",
+      "checked_node_witnesses": 0,
+      "checked_hull_face_witnesses": 0,
+      "reference_regions": 0,
+      "reference_openings": 0
+    },
+    {
+      "case": "separated_gates",
+      "probe_angstroms": 1.0,
+      "received_centers_and_radii_nm_sha256": "acccfb6a7f35237944ce50091d9d7f8c9ecacd3d8b9397f7f871f7951d2081ed",
+      "checked_node_witnesses": 4,
+      "checked_hull_face_witnesses": 8,
+      "reference_regions": 1,
+      "reference_openings": 1
+    },
+    {
+      "case": "separated_gates",
+      "probe_angstroms": 1.4,
+      "received_centers_and_radii_nm_sha256": "acccfb6a7f35237944ce50091d9d7f8c9ecacd3d8b9397f7f871f7951d2081ed",
+      "checked_node_witnesses": 6,
+      "checked_hull_face_witnesses": 12,
+      "reference_regions": 2,
+      "reference_openings": 2
+    }
+  ],
+  "local_catalog_replay": {
+    "catalog_sha256": "ac3eb94420923a97151bbd5a21b8537bd173adc90234e03781d103a8dcb0fdfc",
+    "matched_profiles": 183,
+    "rules": {
+      "power_bound": 1,
+      "star": 38,
+      "visible_faces": 144
+    }
+  },
+  "regular_tetrahedron_pdb_review": [
+    {
+      "probe_angstroms": 1.2,
+      "strict_region_count": 1,
+      "strict_opening_count": 4,
+      "strict_features": {
+        "percolating": 1
+      },
+      "local_external_links": 1,
+      "local_features": {
+        "percolating": 1
+      }
+    },
+    {
+      "probe_angstroms": 1.4,
+      "strict_region_count": 1,
+      "strict_opening_count": 0,
+      "strict_features": {
+        "void": 1
+      },
+      "local_external_links": 0,
+      "local_features": {
+        "void": 1
+      }
+    },
+    {
+      "probe_angstroms": 1.7,
+      "strict_region_count": 0,
+      "strict_opening_count": 0,
+      "strict_features": {},
+      "local_external_links": 0,
+      "local_features": {}
+    }
+  ]
+}
