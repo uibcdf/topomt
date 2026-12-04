@@ -1,6 +1,6 @@
 import warnings
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 import molsysmt as msm
 import numpy as np
@@ -18,6 +18,7 @@ from . import families as fam
 from . import region_graph as shared
 from .classify import classify_topology, topology_family
 from .config import DFNDMeshConfig, DFNDQuery
+from .core._native_clipping import _worker_count
 from .core.clearance import (
     _KIND_BY_CODE,
     _face_intrusion_flags,
@@ -744,6 +745,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         dry_adjacency='face',
         query=None,
         connectivity_policy='local_capacity',
+        *,
+        backend: Literal['python', 'rust'] = 'python',
+        workers: int = 1,
     ):
         """Return DFND raw records and compatibility feature dictionaries.
 
@@ -756,7 +760,20 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
 
             permeable(F) = R_gate(F)      >= R_probe - epsilon - permeability_tolerance
             resident(T)  = R_residence(T) >= R_probe - epsilon - residence_tolerance
+
+        Parameters
+        ----------
+        backend : {'python', 'rust'}, default='python'
+            Clipping backend for strict shared-face queries. Rust requires the
+            ``topomt-dfnd-rust`` wheel.
+        workers : int, default=1
+            Maximum Rust support workers for this query.
         """
+        if backend not in ('python', 'rust'):
+            raise ValueError("backend must be 'python' or 'rust'")
+        workers = _worker_count(workers)
+        if backend == 'python' and workers != 1:
+            raise ValueError('Multiple workers require the Rust backend')
         if query is None:
             # Legacy scalar arguments are angstroms (or quantities); the query
             # stores the nm-internal values.
@@ -807,6 +824,10 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 )
 
         probe_radius = query.probe_radius
+        if backend == 'rust' and query.connectivity_policy != 'shared_faces':
+            raise ValueError(
+                "The Rust backend requires connectivity_policy='shared_faces'"
+            )
         residence_tolerance = query.residence_tolerance
         permeability_tolerance = query.permeability_tolerance
         transit_policy = query.transit_policy
@@ -846,7 +867,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         )
         strict = None
         if query.connectivity_policy == 'shared_faces':
-            strict = shared.build_region_graph(self, probe_radius)
+            strict = shared.build_region_graph(
+                self, probe_radius, backend=backend, workers=workers
+            )
             states = shared.physical_states(self, states, strict)
         transit_edges = self._build_transit_edges(states)
 

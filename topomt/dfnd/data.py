@@ -367,14 +367,23 @@ class DFNDData:
             raise KeyError(f'Tetrahedron ID {tetrahedron_id} not found.')
         return records[0]
 
-    def at_probe(self, probe_radius: float, **overrides) -> DFNDData:
+    def at_probe(
+        self,
+        probe_radius: float,
+        *,
+        backend: Literal['python', 'rust'] = 'python',
+        workers: int = 1,
+        **overrides,
+    ) -> DFNDData:
         """Recompute the DFN and components at a new probe, **reusing the mesh**.
 
         The expensive Delaunay triangulation and the probe-independent clearances
         (``R_residence``, ``R_gate``) live on the cached network and are not
         rebuilt; only the per-probe thresholding, graph and decomposition are
         redone. Returns a new ``DFNDData`` sharing the same network. Unspecified
-        query options default to those of the current query.
+        query options default to those of the current query. Pass ``backend='rust'``
+        for a strict query with the companion installed. ``workers`` bounds the
+        Rust support threads for this call.
         """
         parameters = self.raw['parameters']
         mesh_fields = set(parameters['mesh_config'])
@@ -397,7 +406,9 @@ class DFNDData:
             )
         except TypeError as exc:
             raise ValueError(f'Unknown DFND query override: {exc}') from exc
-        result = self._network.get_topography(query=query, min_size=min_size)
+        result = self._network.get_topography(
+            query=query, min_size=min_size, backend=backend, workers=workers
+        )
         return DFNDData(self._network, result)
 
     def _region_geometry(

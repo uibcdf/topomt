@@ -186,8 +186,8 @@ class PowerSupport:
                 if any(x > y for x, y in zip(values[i], values[j])):
                     yield atlas.bisector(i, j)
 
-        self.cells, self.labels = _free_skeleton(
-            atlas, corners, owners, (planes(i) for i in owners), spatial
+        self.cells, self.labels = atlas._clip_free_skeleton(
+            corners, owners, (planes(i) for i in owners), spatial
         )
         self.pieces = tuple(sorted(set(self.labels.values())))
 
@@ -256,6 +256,9 @@ class ProbeAtlas:
     def power(self, p, i):
         d = sub(p, self.xyz[i])
         return dot(d, d) - self.weights[i]
+
+    def _clip_free_skeleton(self, corners, owners, cuts, spatial):
+        return _free_skeleton(self, corners, owners, cuts, spatial)
 
     def bisector(self, i, j):
         return tuple(2 * v for v in sub(self.xyz[j], self.xyz[i])), self.constants[

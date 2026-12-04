@@ -1,8 +1,11 @@
 """Assemble the finite strict probe-center network across shared Delaunay faces."""
 
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
+from time import perf_counter
 
+from .core._native_clipping import _NativeProbeAtlas
 from .core.mesh_seams import boundary_faces
 from .core.probe_regions import Partition, ProbeAtlas
 from .identity import region_support_key, support_key
@@ -44,9 +47,69 @@ def _cell_partitions(atlas, tetrahedra):
         yield ids, planes, rule, pieces
 
 
-def build_region_graph(network, probe):
+def _shared_partitions(
+    atlas, tetrahedra, *, build_batch=None, pool=None, batch_size=128, stats=None
+):
+    """Plan a bounded batch, build each requested support once, then emit mesh order."""
+    if batch_size < 1:
+        raise ValueError('batch_size must be positive')
+    for start in range(0, len(tetrahedra), batch_size):
+        plans, needed = [], {}
+        for row in tetrahedra[start : start + batch_size]:
+            ids = tuple(sorted(map(int, row)))
+            planes = atlas.planes(ids)
+            plan = atlas.region_plan(ids, planes) if planes else ('flat', None, ())
+            rule, _, visible = plan
+            plans.append((ids, planes, plan))
+            if rule in ('flat', 'power_bound'):
+                continue
+            needed.update((f, None) for f in planes if f not in atlas.supports)
+            if rule == 'spatial':
+                needed[ids] = None
+            for a, b in combinations(visible, 2):
+                edge = tuple(sorted(set(a) & set(b)))
+                if edge not in atlas.supports:
+                    needed[edge] = None
+        tick = perf_counter() if stats is not None else 0
+        built = (
+            {key: atlas._build(key) for key in needed}
+            if build_batch is None
+            else build_batch(atlas, needed, pool)
+        )
+        if stats is not None:
+            stats['support_batch_seconds'] += perf_counter() - tick
+            stats['boundary_calls'].update(k for k in needed if len(k) < 4)
+        # Boundary supports can be requested in a later batch or on the hull.
+        # An interior belongs to one tetrahedron and dies with this batch.
+        atlas.supports.update((key, s) for key, s in built.items() if len(key) < 4)
+        for ids, planes, plan in plans:
+            rule, pieces = (
+                atlas.resolve_plan(ids, planes, plan, built.get(ids))
+                if planes
+                else ('flat', [])
+            )
+            yield ids, planes, rule, pieces
+
+
+def build_region_graph(network, probe, *, backend='python', workers=1):
     """Build recoverable local regions, shared face patches and whole-hull openings."""
-    atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
+    atlas_class = _NativeProbeAtlas if backend == 'rust' else ProbeAtlas
+    atlas = atlas_class(network.atom_coords, network.atom_radii, probe)
+    if workers == 1:
+        return _build_region_graph(
+            network, atlas, _cell_partitions(atlas, network.tetra_atoms)
+        )
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        partitions = _shared_partitions(
+            atlas,
+            network.tetra_atoms,
+            build_batch=_NativeProbeAtlas._build_batch,
+            pool=pool,
+        )
+        return _build_region_graph(network, atlas, partitions)
+
+
+def _build_region_graph(network, atlas, partitions):
     atom_map = network.atom_indices_map
 
     def source(ids):
@@ -55,9 +118,7 @@ def build_region_graph(network, probe):
     cells, nodes = [], []
     face_planes, patch_nodes = defaultdict(list), defaultdict(list)
     rules = Counter()
-    for tid, (ids, planes, rule, pieces) in enumerate(
-        _cell_partitions(atlas, network.tetra_atoms)
-    ):
+    for tid, (ids, planes, rule, pieces) in enumerate(partitions):
         for face, plane in planes.items():
             face_planes[face].append(plane)
         rules[rule] += 1

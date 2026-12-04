@@ -2,7 +2,6 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
-from functools import cached_property
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import Any
@@ -12,40 +11,11 @@ from weakref import WeakKeyDictionary
 from topomt.dfnd.core import probe_regions
 from topomt.dfnd.core._homogeneous import cartesian as _cartesian
 from topomt.dfnd.core._homogeneous import homogeneous as _homogeneous
-
-
-class _AtomicSupport(probe_regions.PowerSupport):
-    """Export only the witnesses used by the graph until inspection is requested."""
-
-    def __init__(self, native):
-        self.native = native
-        self.pieces = tuple(_cartesian(p) for p in native.witnesses())
-
-    def locate(self, point):
-        return _cartesian(self.native.locate(_homogeneous(point)))
-
-    @cached_property
-    def _geometry(self):
-        owners, (vertices, indices, labels) = self.native.geometry()
-        return _decode(owners, vertices, indices, labels)
-
-    @property
-    def cells(self):
-        return self._geometry[0]
-
-    @property
-    def labels(self):
-        return self._geometry[1]
-
-
-def _decode(owners, vertices, indices, labels):
-    points = [_cartesian(v) for v in vertices]
-    cells = {
-        owner: tuple(points[i] for i in ids)
-        for owner, ids in zip(owners, indices, strict=True)
-        if ids
-    }
-    return cells, {points[i]: points[witness] for i, witness in labels}
+from topomt.dfnd.core._native_clipping import (
+    _build_atomic_supports,
+    _clip_free_skeleton,
+    _new_atom_frame,
+)
 
 
 def _load_extension(library):
@@ -69,12 +39,7 @@ def native_clipping(library: Path, *, workers: int = 1):
     extension = _load_extension(library)
 
     def partition(atlas, corners, owners, cuts, spatial):
-        planes = [[(*normal, offset) for normal, offset in group] for group in cuts]
-        sites = [(*atlas.xyz[i], atlas.weights[i]) for i in owners]
-        vertices, indices, labels = extension.free_skeleton(
-            [_homogeneous(p) for p in corners], planes, sites, spatial
-        )
-        return _decode(owners, vertices, indices, labels)
+        return _clip_free_skeleton(extension, atlas, corners, owners, cuts, spatial)
 
     def skeletons(corners, cuts, spatial):
         planes = [[(*normal, offset) for normal, offset in group] for group in cuts]
@@ -105,8 +70,7 @@ def native_clipping(library: Path, *, workers: int = 1):
 
         def frame_for(atlas):
             if atlas not in frames:
-                atoms = [(*p, w) for p, w in zip(atlas.xyz, atlas.weights, strict=True)]
-                frames[atlas] = extension.AtomFrame(atoms, atlas.sites)
+                frames[atlas] = _new_atom_frame(extension, atlas)
             return frames[atlas]
 
         if hasattr(extension.AtomFrame, 'lower_power_sites'):
@@ -121,27 +85,7 @@ def native_clipping(library: Path, *, workers: int = 1):
             )
 
         def build_batch(atlas, keys, pool=None):
-            result, pending = {}, []
-            for key in keys:
-                if len(key) in (2, 3) and atlas._boundary_covered(key):
-                    result[key] = probe_regions.PowerSupport(atlas, (), {}, False)
-                else:
-                    pending.append(key)
-            if not pending:
-                return result
-            frame = frame_for(atlas)
-            batches = [pending[i : i + 8] for i in range(0, len(pending), 8)]
-            groups = (
-                map(frame.build, batches)
-                if pool is None
-                else pool.map(frame.build, batches)
-            )
-            for batch, supports in zip(batches, groups, strict=True):
-                result.update(
-                    (key, _AtomicSupport(s))
-                    for key, s in zip(batch, supports, strict=True)
-                )
-            return result
+            return _build_atomic_supports(atlas, lambda: frame_for(atlas), keys, pool)
 
         def build(atlas, ids):
             if len(ids) not in (2, 3, 4):

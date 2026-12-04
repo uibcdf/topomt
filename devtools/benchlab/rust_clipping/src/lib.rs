@@ -275,6 +275,7 @@ fn free_skeleton(
 
 #[pymodule]
 fn _dfn_clip(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add("ABI_VERSION", 1)?;
     m.add_class::<atlas::AtomFrame>()?;
     m.add_function(wrap_pyfunction!(clipped_skeletons, m)?)?;
     m.add_function(wrap_pyfunction!(free_skeleton, m)?)?;

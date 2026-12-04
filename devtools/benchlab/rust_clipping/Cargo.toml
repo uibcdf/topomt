@@ -16,3 +16,4 @@ pyo3 = { version = "0.29", features = ["num-bigint"] }
 
 [features]
 extension-module = ["pyo3/extension-module"]
+abi3-py311 = ["pyo3/abi3-py311"]

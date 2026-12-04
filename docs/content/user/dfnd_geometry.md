@@ -112,3 +112,29 @@ original compatibility reference can keep a source trajectory alive, even
 though the context only captures one frame. Copy/pickle preserve recovery and
 array protection; a full Topography/network copy or pickle can also copy/store
 its original input reference. No cross-version interchange format is promised.
+
+## Rust clipping for strict queries
+
+The optional `topomt-dfnd-rust` companion supplies the Rust clipping backend.
+Install a companion wheel qualified for your platform alongside TopoMT. Check
+the installed backends with `available_dfnd_backends()`. A strict query can
+select Rust and set an explicit worker limit for that call.
+
+```python
+import topomt as tpm
+from topomt.dfnd import available_dfnd_backends
+
+print(available_dfnd_backends())
+topography = tpm.get_topography(
+    molecular_system,
+    method='dfnd',
+    connectivity_policy='shared_faces',
+    backend='rust',
+    workers=2,
+)
+```
+
+The Python backend is the default. An explicit Rust request raises `ImportError`
+if the companion is unavailable. Rust supports `shared_faces` and defaults to
+one worker. A reprobe can select its own execution settings through
+`topography.dfnd.at_probe(probe_radius, backend='rust', workers=2)`.

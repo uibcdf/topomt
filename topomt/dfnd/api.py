@@ -1,6 +1,6 @@
 import warnings
 from numbers import Real
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
@@ -173,6 +173,9 @@ def _run_dfnd(
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
+    *,
+    backend: Literal['python', 'rust'] = 'python',
+    workers: int = 1,
 ) -> tuple[DelaunayFlowNetwork, dict[str, Any]]:
     """Build the network and run the decomposition. Shared by the public entry points."""
     mesh_values: dict[str, Any] = {
@@ -228,6 +231,8 @@ def _run_dfnd(
     result = network.get_topography(
         query=query,
         min_size=min_size,
+        backend=backend,
+        workers=workers,
     )
     return network, result
 
@@ -250,6 +255,9 @@ def dfnd_to_topography(
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
+    *,
+    backend: Literal['python', 'rust'] = 'python',
+    workers: int = 1,
 ) -> Topography:
     """Run DFND and promote compatibility components into a ``Topography`` object.
 
@@ -281,6 +289,8 @@ def dfnd_to_topography(
         mesh_config,
         query,
         connectivity_policy,
+        backend=backend,
+        workers=workers,
     )
     topography = Topography(
         molecular_system=molecular_system,
@@ -393,6 +403,9 @@ def dfnd(
     mesh_config: DFNDMeshConfig | None = None,
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
+    *,
+    backend: Literal['python', 'rust'] = 'python',
+    workers: int = 1,
 ) -> dict[str, dict[str, Any]]:
     """Run the DFND topography decomposition (raw-first dictionary)."""
     _warn_bare_length_args(
@@ -418,6 +431,8 @@ def dfnd(
         mesh_config,
         query,
         connectivity_policy,
+        backend=backend,
+        workers=workers,
     )
 
     pockets = [

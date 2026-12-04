@@ -3,7 +3,6 @@
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import nullcontext
-from itertools import combinations
 from multiprocessing import get_context
 from os import getpid
 from resource import RUSAGE_SELF, getrusage
@@ -14,6 +13,7 @@ from unittest.mock import patch
 import topomt as tpm
 from devtools.benchlab.rust_clipping import native_clipping
 from topomt.dfnd import region_graph
+from topomt.dfnd.region_graph import _shared_partitions as shared_partitions
 
 
 class _TimedBatches:
@@ -47,50 +47,6 @@ def spatial_blocks(atlas, tetrahedra):
     order = sorted(range(len(sums)), key=lambda i: sums[i][axis])
     half = (len(order) + 1) // 2
     return sorted(order[:half]), sorted(order[half:])
-
-
-def shared_partitions(
-    atlas, tetrahedra, *, build_batch=None, pool=None, batch_size=128, stats=None
-):
-    """Plan a bounded batch, build each requested support once, then emit mesh order."""
-    if batch_size < 1:
-        raise ValueError('batch_size must be positive')
-    for start in range(0, len(tetrahedra), batch_size):
-        plans, needed = [], {}
-        for row in tetrahedra[start : start + batch_size]:
-            ids = tuple(sorted(map(int, row)))
-            planes = atlas.planes(ids)
-            plan = atlas.region_plan(ids, planes) if planes else ('flat', None, ())
-            rule, _, visible = plan
-            plans.append((ids, planes, plan))
-            if rule in ('flat', 'power_bound'):
-                continue
-            needed.update((f, None) for f in planes if f not in atlas.supports)
-            if rule == 'spatial':
-                needed[ids] = None
-            for a, b in combinations(visible, 2):
-                edge = tuple(sorted(set(a) & set(b)))
-                if edge not in atlas.supports:
-                    needed[edge] = None
-        tick = perf_counter() if stats is not None else 0
-        built = (
-            {key: atlas._build(key) for key in needed}
-            if build_batch is None
-            else build_batch(atlas, needed, pool)
-        )
-        if stats is not None:
-            stats['support_batch_seconds'] += perf_counter() - tick
-            stats['boundary_calls'].update(k for k in needed if len(k) < 4)
-        # Boundary supports can be requested in a later batch or on the hull.
-        # An interior belongs to one tetrahedron and dies with this batch.
-        atlas.supports.update((key, s) for key, s in built.items() if len(key) < 4)
-        for ids, planes, plan in plans:
-            rule, pieces = (
-                atlas.resolve_plan(ids, planes, plan, built.get(ids))
-                if planes
-                else ('flat', [])
-            )
-            yield ids, planes, rule, pieces
 
 
 def _block(atlas, tetrahedra, rust_library):

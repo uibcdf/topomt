@@ -1,6 +1,7 @@
 from . import synthetic
 from .api import dfnd
 from .config import DFNDMeshConfig, DFNDQuery
+from .core._native_clipping import available_dfnd_backends
 from .graph import DelaunayFlowNetwork
 from .selectors import (
     select_component_atom_indices,
@@ -21,6 +22,7 @@ __all__ = [
     'DelaunayFlowNetwork',
     'DFNDMeshConfig',
     'DFNDQuery',
+    'available_dfnd_backends',
     'dfnd',
     'synthetic',
     'select_component_atom_indices',

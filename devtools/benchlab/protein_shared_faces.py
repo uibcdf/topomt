@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable
 from contextlib import nullcontext
 from hashlib import sha256
+from importlib.resources import files
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
 from tempfile import TemporaryDirectory
@@ -19,7 +20,6 @@ import topomt as tpm
 from devtools.benchlab.rust_clipping import native_clipping
 
 ROOT = Path(__file__).resolve().parents[2]
-ARCHIVES = ROOT / 'topomt/data/CASTpFold_server'
 # The original 1CRN file contains only the protein. 2LYZ also has 101 waters.
 CASES = {
     '1crn': (
@@ -102,7 +102,8 @@ def _public_identities(topo):
 
 def _pinned_pdb(system, directory):
     pdb_sha256, selection, atoms = CASES[system]
-    with ZipFile(ARCHIVES / f'{system}.zip') as archive:
+    resource = files('topomt.data').joinpath('CASTpFold_server', f'{system}.zip')
+    with resource.open('rb') as handle, ZipFile(handle) as archive:
         source = archive.read(f'{system}.pdb')
     if sha256(source).hexdigest() != pdb_sha256:
         raise ValueError(f'The archived {system} PDB differs from the pilot input')
