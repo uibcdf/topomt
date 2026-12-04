@@ -39,25 +39,27 @@ Use them when reviewing external implementations; inspect their exact revision
 and local changes before using or updating a checkout as a reference. The local
 inventory is described in `devguide/engine_references.md`.
 
-### Shared development data on Ixtlilton
+### Development checkout and shared data on Ixtlilton
 
-Store retained unversioned benchmark inputs, test fixtures and scientific run
-evidence that developers need under `/fast_data_2/MolI/topomt/local_data/`.
-Preserve access for the `moli-users` group and document the shared path and
-data identity in the owning study or development record. Use the existing
-compatibility links for workflows that refer to `.cache/`. Follow
-[the shared data guide](devguide/shared_development_data.md) for access,
-retention and migration. Keep per-user state and restricted provider installs
-in the private `/fast_data_2/users/<account>/` area. Use the approved site
-scratch for transient runs.
+Keep source, documentation, notebooks, fixtures and other work intended for
+version control in the checkout. Use `main` or a temporary Forgejo branch as
+appropriate. Store retained unversioned data needed by developers under
+`/fast_data_2/MolI/topomt/local_data/` with access for `moli-users`. Record the
+shared path and data identity in the owning study or development record. Use
+the existing compatibility links for workflows that refer to `.cache/`.
+Keep per-user state and restricted provider installs in the private
+`/fast_data_2/users/<account>/` area. Follow
+[the shared data guide](devguide/shared_development_data.md) for placement and
+access.
 
 ### Temporary development resources
 
 Follow the [development resource lifecycle](devguide/development_resource_lifecycle.md)
 for caches, task directories, builds and auxiliary environments. Prefer the
-existing development environment and managed scratch. At task closeout verify
-retirement of disposable resources, and record the owner, continued use and
-next review for resources kept beyond the task.
+existing development environment and managed scratch. Regenerable, disposable
+work files may live at ignored paths in the checkout while useful to that
+clone. At task closeout verify retirement of disposable resources, and record
+the owner, continued use and next review for resources kept beyond the task.
 
 ### DFND development
 

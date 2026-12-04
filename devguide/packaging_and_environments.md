@@ -108,12 +108,11 @@ restart Python processes that cached the previous installation.
 Local declaration, generation and distribution checks require a separate clean
 MolSysSuite checkout at
 `8f00e6d9de943b6e4710ea62936e2ebea00fad24`. The loader verifies this exact commit
-and the administrative module's actual origin. A moving sibling checkout is
-not a substitute. With no pre-existing `.molsyssuite` directory, the portable
-bootstrap from the TopoMT root is:
+and the administrative module's actual origin. If you need a separate SDK
+checkout, run the bootstrap from the TopoMT root in the Forgejo workspace.
 
 ```bash
-git clone https://github.com/uibcdf/molsyssuite.git .molsyssuite
+fj -H git.uibcdf.org repo clone --ssh=true MolI/MolSysSuite .molsyssuite
 git -C .molsyssuite checkout --detach 8f00e6d9de943b6e4710ea62936e2ebea00fad24
 export TOPOMT_SUITE_ROOT="$PWD/.molsyssuite"
 python -m pip install --target .molsyssuite-tools 'PyYAML>=6' 'Jinja2>=3,<4' 'packaging>=24'
@@ -121,11 +120,12 @@ python devtools/check_dependency_routes.py --declared-only
 python devtools/broadcast_requirements.py --check
 ```
 
-Both administrative directories are Git-ignored. If a suitable SDK already
-exists elsewhere, set `TOPOMT_SUITE_ROOT` to that checkout instead. Use an
-administrative overlay compatible with the Python interpreter invoking it;
-recreate it when changing Python. Do not overwrite an existing SDK or change a
-colleague's working MolSysSuite clone to satisfy this pin.
+Both administrative directories are Git-ignored reproducible tooling. Reuse a
+clean SDK at the required revision via `TOPOMT_SUITE_ROOT` when one is already
+available. Use an administrative overlay compatible with the invoking Python,
+and recreate it when that interpreter changes. Retain the local copies while
+the administrative checks use them and follow the
+[resource lifecycle](development_resource_lifecycle.md) at retirement.
 
 For an isolated qualification or reproduction, follow the
 [development resource lifecycle](development_resource_lifecycle.md) before

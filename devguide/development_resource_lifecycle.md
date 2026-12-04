@@ -12,13 +12,17 @@ review of tools and retained resources.
   environment, record its purpose, owner, exact prefix, recipe or source
   revisions and next review. Keep persistent development and service
   environments while their use is identified.
-- **One-off work.** Use a task-owned directory under the site's per-user scratch
-  or `/tmp`. Place disposable builds, extracted files and tool caches there.
-  Prefer `TemporaryDirectory` or the tool's managed workspace and keep caller
-  outputs and evidence outside it. The [memory profiler](../devtools/dfnd/profile_memory.py)
-  shows how to scope scratch and tracing to the operation that owns them.
+- **One-off work.** Prefer a task-owned directory under the site's per-user
+  scratch or `/tmp` for disposable builds, extracted files and tool caches.
+  An ignored path inside the checkout is suitable for regenerable files needed
+  only there. Use `TemporaryDirectory` or the tool's managed workspace when
+  feasible and keep caller outputs and retained evidence outside it. The
+  [memory profiler](../devtools/dfnd/profile_memory.py) shows how to scope
+  scratch and tracing to the operation that owns them.
 - **Repeated work.** Keep a cache when it saves work in an identified workflow.
-  Use a private, reusable location for user-specific tool and build state.
+  Use an ignored local path or a private, reusable location for user-specific
+  tool and build state. Check the destination of any compatibility link before
+  treating it as local scratch.
   Retire superseded entries when their last workflow or rollback need ends.
   The owner of a shared download or package cache coordinates its maintenance.
 - **Retained evidence.** Keep exact artifacts, logs and checksums that still

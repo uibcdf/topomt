@@ -9,9 +9,10 @@ For this repository's report lifecycle, use the actual paths and commands in
 `reporting_protocol.md`. Regenerate local indexes with
 `python devtools/devguide_index.py`, then verify them with `--check`.
 
-For unversioned development data and retained run evidence, follow
-[shared development data](shared_development_data.md). Record the shared
-path, input identity and scope in the relevant study or checkpoint.
+Follow the [checkout and storage rules](shared_development_data.md) for
+versioned developer records, unversioned inputs and retained run evidence.
+Record the shared path, input identity and scope in the relevant study or
+checkpoint.
 
 For resource catalogues, literature reviews, study-area comparisons and GitHub
 Discussions upkeep, read `discussions.md` and consult `discussion_resources.md`.

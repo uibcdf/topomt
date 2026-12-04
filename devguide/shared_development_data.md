@@ -1,14 +1,19 @@
-# Shared development data
+# Checkout and shared development data
 
-The Ixtlilton data root for TopoMT is `/fast_data_2/MolI/topomt/local_data/`.
-Developers in `moli-users` share retained benchmark inputs, unversioned test
-fixtures, exact research build artifacts and run evidence from this location.
-The checkout carries the code, portable fixtures and reviewed study data that
-are versioned in Git. Site scratch is for temporary jobs and regenerable output.
-Keep personal state and credentials in private storage. Follow the evidence
-and distribution terms of each original tool.
-Use the [development resource lifecycle](development_resource_lifecycle.md) to
-review what should be kept and retire temporary outputs after their last use.
+## Where development files belong
+
+| What the file is for | Where it belongs |
+| --- | --- |
+| Work intended for version control, including source, documentation, notebooks, portable test fixtures and curated study records | The checkout, with changes recorded on `main` or a temporary working branch in Forgejo. |
+| Unversioned material developers need to reuse, including benchmark inputs, external fixtures and retained run evidence | One shared working copy in `/fast_data_2/MolI/topomt/local_data/` on Ixtlilton. Grant access through `moli-users` and reference it from the versioned study or development record. |
+| Personal state, credentials, private records and provider installations with access or distribution restrictions | The authorized per-user area outside the checkout, under `/fast_data_2/users/<account>/` on Ixtlilton. Follow each provider's acquisition and distribution terms. |
+| Regenerable, disposable work files used by a single checkout | An ignored directory owned by that task or tool, while it remains useful. Prefer managed site scratch for substantial transient output. See the [development resource lifecycle](development_resource_lifecycle.md) for retirement. |
+
+Include portable fixtures in Git for checks intended to run from a fresh clone.
+For checks that require shared inputs, document the required artifact identity
+and access path with the workflow so a developer can recover the same data.
+Use the established backup and recovery route for evidence that must be
+recoverable. [MolI shared-data rollout](https://git.uibcdf.org/MolI/MolI/issues/73)
 
 ## Access and retention
 
@@ -34,6 +39,9 @@ The `cache/` subtree of the shared root mirrors the retained paths under
 compatibility links at the original paths. Historical reports and scripts can
 therefore keep their recorded locations. For example, `.cache/dumbbell` in the
 receiving checkout resolves to `/fast_data_2/MolI/topomt/local_data/cache/dumbbell`.
+Use a separate ignored directory that resolves inside the checkout for local
+temporary files. Treat a linked directory according to its actual destination
+and ownership when writing or cleaning up.
 
 In a new clone, use the absolute shared path or create a compatibility link
 for the existing workflow. Run these commands from the TopoMT checkout.
