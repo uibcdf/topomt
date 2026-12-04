@@ -92,6 +92,12 @@ the queue. Intermolecular periodic topography, application-level attribution
 and broader trajectory performance still need qualification.
 [Higher-cadence lysozyme comparison](../archive/dfnd_periodic_lysozyme_high_cadence.md)
 
+The longer 2LYZ study measures repeated, continuous live runs against one
+positions-only archive. Its offline verifier loads the stored frames and
+checks the original selection, periodic isolation and scientific fingerprints
+in separate executions.
+[Staged capture and repeated periodic runs](../archive/dfnd_periodic_sustained_lysozyme.md)
+
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool
 can partition work within a frame by assigning each requested edge, face
