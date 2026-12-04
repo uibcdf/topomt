@@ -7,7 +7,7 @@ sampled graph heuristic. Producer clipping and graph search are never imported.
 from collections.abc import Callable
 from fractions import Fraction
 from itertools import combinations
-from math import comb
+from math import comb, lcm
 from typing import Any, Optional
 
 from ..hull_model import HullLimits
@@ -125,6 +125,59 @@ def _partition(raw: object, expected: list[list[int]], size: int) -> None:
         raise ValueError('Component partition differs from complete checked incidence')
 
 
+def _integer_coordinates(values: tuple[Fraction, ...]) -> tuple[tuple[int, ...], int]:
+    denominator = lcm(*(v.denominator for v in values))
+    return tuple(
+        v.numerator * (denominator // v.denominator) for v in values
+    ), denominator
+
+
+def _power_numerator(
+    x: int, y: int, z: int, denominator: int, ball: tuple[tuple[int, ...], int]
+) -> int:
+    (cx, cy, cz, radius), scale = ball
+    dx, dy, dz = (
+        x * scale - cx * denominator,
+        y * scale - cy * denominator,
+        z * scale - cz * denominator,
+    )
+    r = radius * denominator
+    return dx * dx + dy * dy + dz * dz - r * r
+
+
+def _checked_free_vertices(
+    vertices: tuple[tuple[Fraction, Fraction, Fraction], ...],
+    planes: tuple[tuple[int, int, int, int], ...],
+    owner: Optional[int],
+    expanded_balls: dict[int, tuple[tuple[int, ...], int]],
+) -> list[int]:
+    """Check all halfspaces and independently compare quadratic powers."""
+    free = []
+    for index, vertex in enumerate(vertices):
+        (x, y, z), denominator = _integer_coordinates(vertex)
+        if any(a * x + b * y + c * z > d * denominator for a, b, c, d in planes):
+            raise ValueError('Supporting subset enlarges the true source power cell')
+        if owner is None:
+            free.append(index)
+            continue
+        ball = expanded_balls[owner]
+        own = _power_numerator(x, y, z, denominator, ball)
+        own_scale_squared = ball[1] ** 2
+        # The vertex denominator squared is common to both powers. The
+        # remaining factors are positive, so cross multiplication keeps ties.
+        if any(
+            own * other[1] ** 2
+            > _power_numerator(x, y, z, denominator, other) * own_scale_squared
+            for source_id, other in expanded_balls.items()
+            if source_id != owner
+        ):
+            raise ValueError('A source power ordering is false')
+        # The checked owner minimizes power over all expanded source balls.
+        if own > 0:
+            free.append(index)
+    return free
+
+
 def checked_cells(
     model: Model,
     rows: object,
@@ -178,6 +231,10 @@ def checked_cells(
         len(rows) != len(owners) if complete else len(rows) > len(owners)
     ):
         raise ValueError('Complete source-cell inventory differs')
+    expanded_balls = {
+        a.source_id: _integer_coordinates((*a.center, a.radius + model.probe))
+        for a in sorted_atoms
+    }
     cells = []
     total_vertices = total_edges = steps = 0
     for atom, row in zip(owners, rows):
@@ -249,20 +306,12 @@ def checked_cells(
             or tuple(decode_point(v) for v in row['vertices']) != vertices
         ):
             raise ValueError('Complete power-cell vertex inventory differs')
-        if any(_evaluate(p, v) > 0 for v in vertices for p in planes):
-            raise ValueError('Supporting subset enlarges the true source power cell')
-        # Direct polynomial comparisons are a second guard on linearization.
-        if atom is not None and any(
-            _squared(v, atom.center) - (atom.radius + model.probe) ** 2
-            > _squared(v, a.center) - (a.radius + model.probe) ** 2
-            for v in vertices
-            for a in model.atoms
-        ):
-            raise ValueError('A source power ordering is false')
+        free = _checked_free_vertices(
+            vertices, planes, None if atom is None else atom.source_id, expanded_balls
+        )
         edges = _geometric_edges(vertices, kept)
         if _pairs(row['edges'], len(vertices)) != edges:
             raise ValueError('Complete geometric edge inventory differs')
-        free = [i for i, v in enumerate(vertices) if point_is_free(model, v)]
         if _indices(row['free_vertices'], len(vertices)) != free:
             raise ValueError('Free vertex inventory differs from all atoms')
         available = set(free)

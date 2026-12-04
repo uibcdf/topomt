@@ -55,6 +55,23 @@ def test_unequal_radii_and_all_source_cells_remain_present():
     assert verify(model, cert)['n_components'] == 3
 
 
+@pytest.mark.parametrize('offset,count', [(-1, 1), (0, 3), (1, 3)])
+def test_power_topology_at_contact_with_nondyadic_centers_and_vertices(offset, count):
+    # At a ball center's x coordinate, the furthest rectangle corners are
+    # exactly 5/9 nm away. A ball of that radius closes the entire section.
+    model = Model.from_spheres(
+        [(F(-8, 7), 0, 0), (F(8, 13), 0, 0)],
+        [F(2, 5)] * 2,
+        F(7, 45) + F(offset, 3**50),
+        domain=Box(
+            point((F(-20, 7), F(-1, 3), F(-4, 9))),
+            point((F(20, 7), F(1, 3), F(4, 9))),
+        ),
+    )
+    result = verify(model, topology_certificate(model))
+    assert result['n_components'] == result['n_boundary_patches'] == count
+
+
 @pytest.mark.parametrize(
     'probe,count', [(F(1) - F(1, 2**80), 1), (F(1), 0), (F(1) + F(1, 2**80), 0)]
 )

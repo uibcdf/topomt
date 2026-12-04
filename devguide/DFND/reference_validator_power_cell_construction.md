@@ -123,6 +123,17 @@ to boundary incidence. Arithmetic, convex/polyhedral lemmas above and the
 declared exact enumeration are the trusted base, not a machine-checked proof
 of Python or a second copy of an unchecked topology routine.
 
+For the vertex checks, write a vertex as $X/d$ and an expanded ball as
+$(C,R)/s$, with positive integer denominators and integer numerators. An
+original plane $n\cdot x\le b$ becomes $n\cdot X\le bd$. The direct quadratic
+power has numerator $\lVert sX-dC\rVert^2-(dR)^2$ over $d^2s^2$. Compare two
+balls by cancelling the common $d^2$ and cross multiplying by their $s^2$
+factors. This independently checks the power ordering against every atom,
+including ties. Once the owner is verified to minimize the power, its
+positive sign gives strict free-vertex membership. Whole edges still use
+the independent all-atom segment predicate. This avoids repeated rational
+reductions without introducing a tolerance or omitting any source atom.
+
 Region supports are recoverable through source cells, strict sphere exclusion
 and vertex-component membership. A free anchor is assigned using the checked
 supporting-root segment. Different complete region IDs prove separation;
