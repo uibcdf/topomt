@@ -98,6 +98,12 @@ checks the original selection, periodic isolation and scientific fingerprints
 in separate executions.
 [Staged capture and repeated periodic runs](../archive/dfnd_periodic_sustained_lysozyme.md)
 
+The installed Rust companion now exposes the clipping and support kernel to
+strict queries. The trajectory timings above used the historical development
+adapter. The installed qualification compares the public scientific outputs
+from separate Python and Rust queries on the same inputs.
+[Installed backend receipt](../archive/dfnd_installed_rust_backend.md)
+
 On the two pinned protein structures the development Rust kernel now holds
 the exact power cells and answers point-location queries directly. A pool
 can partition work within a frame by assigning each requested edge, face

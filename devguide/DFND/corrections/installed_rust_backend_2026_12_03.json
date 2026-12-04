@@ -1,0 +1,383 @@
+{
+  "artifacts": {
+    "topomt-0.5.0+639.ge2b4899.dirty-py3-none-any.whl": {
+      "bytes": 21790699,
+      "sha256": "40dbec615e1cd7b2fd804d3c0927f0e9187bb3f58f802fd007609f4efa177eba",
+      "wheel_metadata": [
+        "Wheel-Version: 1.0",
+        "Generator: setuptools (84.2.1)",
+        "Root-Is-Purelib: true",
+        "Tag: py3-none-any",
+        ""
+      ]
+    },
+    "topomt-0.5.0+639.ge2b4899.dirty.tar.gz": {
+      "bytes": 21841001,
+      "sha256": "8f2118f2ca1d5998dcac23b35c4c5ce6160d95c7eead92e19b8264ddb44a8db9"
+    },
+    "topomt_dfnd_rust-0.1.0-cp311-abi3-linux_x86_64.whl": {
+      "bytes": 442576,
+      "native_module_sha256": "450f6368f8a932b37e1fdc36cb0f475f733a72e421988a83a816db4fc36e2dc3",
+      "sha256": "7e938b59712c993d0a0fa46e5a93a80da3ff05ba28610ae278202b29db4bf065",
+      "wheel_metadata": [
+        "Wheel-Version: 1.0",
+        "Generator: setuptools (84.2.1)",
+        "Root-Is-Purelib: false",
+        "Tag: cp311-abi3-linux_x86_64",
+        ""
+      ]
+    },
+    "topomt_dfnd_rust-0.1.0.tar.gz": {
+      "bytes": 15807,
+      "sha256": "ea27fc9ee846ff7fccf50fd5bf0b90765dddf9da7e363794b62155e66b22769f"
+    }
+  },
+  "historical_crosscheck": {
+    "cases": [
+      "1crn",
+      "2lyz"
+    ],
+    "fields_matched_per_case": 9,
+    "record": "serial_geometry_2026_12_03.json"
+  },
+  "issue": 176,
+  "outcomes": {
+    "1crn-1.4": {
+      "case": "1crn",
+      "dry_edges": 3571,
+      "dry_tetrahedra": 1839,
+      "input_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+      "openings": 9,
+      "peak_rss_kib": 387036,
+      "probe_angstroms": 1.4,
+      "regions": 10,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 4.575274,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 2.325029,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 1.848378,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "d9b1b6b0401b537fbd48fcb6e167b68a3509892712ea8bb7844ba41707e3b806",
+        "faces": 3998,
+        "flags_sha256": "53b9637c22389cb39ca2479f062e5fcba14021d462dcbe4dbf7ab6229e8c9250",
+        "public_sha256": "5ba74e97d566a5eef191f888d57c976fda768403b7577fb63dd41909c3d09a08",
+        "raw_sha256": "9020b22cdd397d410c2fe7ed9040b4a7a1a51a4be85e917c3b4cf8e890b58930",
+        "substrate_key": "substrate-d69c225014ec9a046ed73f5e7a184243b3ba2f43d2980060f6ad529ed72bfcc0",
+        "substrate_sha256": "95ddfbcf020a182e95ef0f84fb6cc71301e7d0b1c6d50834d519895c71b8b86b",
+        "suspect_incidences": 4744,
+        "tetrahedra": 1982
+      }
+    },
+    "2lyz-1.4": {
+      "case": "2lyz",
+      "dry_edges": 11165,
+      "dry_tetrahedra": 5781,
+      "input_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+      "openings": 22,
+      "peak_rss_kib": 575936,
+      "probe_angstroms": 1.4,
+      "regions": 32,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 14.195931,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 7.72237,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 6.564785,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "dbb54bd868cdcc16d1ecaf714b8c1180c97edc0aaf925020bf4715edafe10b48",
+        "faces": 12989,
+        "flags_sha256": "30e41b15030bae935616e9dd73e2e4dfe25a4e8a489bc8452633f43a565d6689",
+        "public_sha256": "14d5d2477cf8e99f4b11b38a37bb6497c0393c92340a672347433125dbce432e",
+        "raw_sha256": "dce5d8444e139badd358d9ae996d0666f243095c5e6b1aa5ec74bf77d36da43b",
+        "substrate_key": "substrate-a2789768711af3f0cf4c8c9a02811165de64fd80c13fc7f09eb7a1d41c3adeef",
+        "substrate_sha256": "838fd9663c086d938a0cc51256ea6b14016f61682ab9a92246f41817b6c4d886",
+        "suspect_incidences": 14562,
+        "tetrahedra": 6466
+      }
+    },
+    "parallel_passages-1.4": {
+      "case": "parallel_passages",
+      "dry_edges": 0,
+      "dry_tetrahedra": 0,
+      "input_sha256": "2a02f6e55b4a9f6d9b37751ef755d736e97b37ae9ed8996b95c188a864d75cc7",
+      "openings": 2,
+      "peak_rss_kib": 275272,
+      "probe_angstroms": 1.4,
+      "regions": 2,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 0.777017,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.161685,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.148946,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 74,
+        "flags_sha256": "0b89076bc3eb4954a26295604b92c6f46de32e017fe7f963e0de8a9bcbe56f94",
+        "public_sha256": "e2baecff720c4889bd5a90a158c03333a9fbaef5bfaab2b3a11b861ede3531ea",
+        "raw_sha256": "28f5b9f41ccd36573a8895c6f9f33d10ed432dce8159d7c637888f4b84747f38",
+        "substrate_key": "substrate-887e43fe3bf24899b2a6d4c007b53c991e15f21c3149527c7f78412d8489e664",
+        "substrate_sha256": "38a2ab332a876fc37ee164d1d855de68b5bf6a3c7fdb449227295a135cfeb93a",
+        "suspect_incidences": 12,
+        "tetrahedra": 31
+      }
+    },
+    "parallel_passages-20.0": {
+      "case": "parallel_passages",
+      "dry_edges": 44,
+      "dry_tetrahedra": 28,
+      "input_sha256": "2a02f6e55b4a9f6d9b37751ef755d736e97b37ae9ed8996b95c188a864d75cc7",
+      "openings": 0,
+      "peak_rss_kib": 274508,
+      "probe_angstroms": 20.0,
+      "regions": 0,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 0.71053,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.107396,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.105751,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "64347587c24e43d91939784c88b2cfb90840b723f3a4bfe3554d4db562f605a4",
+        "faces": 74,
+        "flags_sha256": "0b89076bc3eb4954a26295604b92c6f46de32e017fe7f963e0de8a9bcbe56f94",
+        "public_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "raw_sha256": "40936dc9b1b3e811079266da62cb61a8c222b03e2439aa20a58b602c4d27ce8f",
+        "substrate_key": "substrate-887e43fe3bf24899b2a6d4c007b53c991e15f21c3149527c7f78412d8489e664",
+        "substrate_sha256": "38a2ab332a876fc37ee164d1d855de68b5bf6a3c7fdb449227295a135cfeb93a",
+        "suspect_incidences": 12,
+        "tetrahedra": 31
+      }
+    },
+    "regular_tetrahedron-1.4": {
+      "case": "regular_tetrahedron",
+      "dry_edges": 0,
+      "dry_tetrahedra": 0,
+      "input_sha256": "17eeb38f00de48c0db1d2ae0e28027f96f8b4f12da120e1e3b3a1c54683a841d",
+      "openings": 0,
+      "peak_rss_kib": 272844,
+      "probe_angstroms": 1.4,
+      "regions": 1,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 0.690625,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.095116,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.092145,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 4,
+        "flags_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "public_sha256": "d44d2060607937186d525c43dda434912c11702763a6b90c7685ab90bad75dd3",
+        "raw_sha256": "a6a71c14d9983d4d6d30684322d74f5bad926e7de295b82f851e3cebd8e36b7e",
+        "substrate_key": "substrate-9384af2cb8445e131b04d7909e5e93f91e41b76cb77ce516b292aa2f031c6ec3",
+        "substrate_sha256": "8ce6230c00bb81d01986265952affac10158b25ec9dc326a31ea57a9c03baa5a",
+        "suspect_incidences": 0,
+        "tetrahedra": 1
+      }
+    },
+    "separated_gates-1.4": {
+      "case": "separated_gates",
+      "dry_edges": 0,
+      "dry_tetrahedra": 0,
+      "input_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "openings": 2,
+      "peak_rss_kib": 273484,
+      "probe_angstroms": 1.4,
+      "regions": 2,
+      "timings": [
+        {
+          "backend": "python",
+          "seconds": 0.715775,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.10702,
+          "workers": 1
+        },
+        {
+          "backend": "rust",
+          "seconds": 0.109326,
+          "workers": 2
+        }
+      ],
+      "topology_fingerprints": {
+        "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "faces": 12,
+        "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "public_sha256": "a3379aebfe41f420311d4cd0cb8356236e57b2899024256269d775b327cc449e",
+        "raw_sha256": "23871964bcaa014a703339c8e83c2a1166bb6ae266d5ce868d54b7470144ca01",
+        "substrate_key": "substrate-5b73229470a672b47a60686aab148698e48c71ae1daa44448e67aadddfbd611d",
+        "substrate_sha256": "22b6f707d14198f948ca445742390118bba069fff84dcc10248a60d21baf3bb0",
+        "suspect_incidences": 0,
+        "tetrahedra": 4
+      }
+    }
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "protocol": {
+    "available_with_companion": [
+      "python",
+      "rust"
+    ],
+    "base_only": {
+      "base_backend": "python",
+      "rust_absent": "backend=\"rust\" requires an installed topomt-dfnd-rust wheel"
+    },
+    "cpu_affinity": [
+      14,
+      15
+    ],
+    "cpu_time_limit_seconds": 270,
+    "openmm_threads": 1,
+    "process_address_space_limit_bytes": 4294967296,
+    "sequential_full_queries_per_profile": [
+      "python-1",
+      "rust-1",
+      "rust-2"
+    ],
+    "source_checkout_on_receiver_import_path": false,
+    "toolchain_on_receiver_executable_path": false,
+    "wall_time_limit_seconds": 300
+  },
+  "python": "3.14.10",
+  "runtime_dependencies": {
+    "ackredit": "0.12.2+6.g7b4814d",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "anywidget": "0.11.0",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "asttokens": "3.0.2",
+    "attrs": "26.1.0",
+    "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2",
+    "comm": "0.2.3",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "depdigest": "0.15.2+7.g60179c1",
+    "executing": "2.3.0",
+    "flexcache": "0.3",
+    "flexparser": "0.4",
+    "fonttools": "4.68.0",
+    "frozenlist": "1.8.0",
+    "h5py": "3.16.0",
+    "idna": "3.20",
+    "ipython": "9.18.1",
+    "ipython_pygments_lexers": "1.1.1",
+    "ipywidgets": "8.1.9",
+    "jedi": "0.20.1",
+    "jinja2": "3.1.6",
+    "jupyterlab_widgets": "3.0.17",
+    "kiwisolver": "1.5.1",
+    "llvmlite": "0.50.0",
+    "markupsafe": "3.0.4",
+    "matplotlib": "3.11.2",
+    "matplotlib-inline": "0.2.2",
+    "mmcif": "1.1.1",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "molsysviewer": "0.24.0+501.g2a58c31d",
+    "msgpack": "1.2.4",
+    "multidict": "7.2.1",
+    "networkx": "3.7",
+    "numba": "0.68.1",
+    "numpy": "2.5.5",
+    "openmm": "8.6.1",
+    "packaging": "26.3",
+    "pandas": "3.1.1",
+    "parso": "0.8.7",
+    "pexpect": "4.9.0",
+    "pillow": "13.0.0",
+    "pint": "0.26.2",
+    "platformdirs": "4.14.7",
+    "prompt_toolkit": "3.0.53",
+    "propcache": "0.5.4",
+    "psutil": "7.2.2",
+    "psygnal": "0.17.0",
+    "ptyprocess": "0.7.0",
+    "pure_eval": "0.2.4",
+    "pygments": "2.21.0",
+    "pyparsing": "3.3.2",
+    "python-dateutil": "4.0.0",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pyyaml": "6.0.3",
+    "requests": "2.34.2",
+    "scipy": "1.18.1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "stack_data": "0.6.3",
+    "tqdm": "4.70.1",
+    "traitlets": "5.16.1",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "urllib3": "2.8.0",
+    "wcwidth": "0.9.4",
+    "widgetsnbextension": "4.0.16",
+    "yarl": "1.25.1"
+  },
+  "source_build_generated_changes": [
+    "topomt/_version.py"
+  ],
+  "source_revision": "e2b48997bac3b8cda43e3bdc8f6ddf9ed7d69abf",
+  "test_receipts": {
+    "python_selected": 177,
+    "rust_unit_tests": 13,
+    "sphinx_warnings_as_errors": "pass"
+  }
+}
