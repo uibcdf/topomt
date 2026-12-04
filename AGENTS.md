@@ -47,8 +47,9 @@ Preserve access for the `moli-users` group and document the shared path and
 data identity in the owning study or development record. Use the existing
 compatibility links for workflows that refer to `.cache/`. Follow
 [the shared data guide](devguide/shared_development_data.md) for access,
-retention and migration. Keep per-user state in private storage and use the
-approved site scratch for transient runs.
+retention and migration. Keep per-user state and restricted provider installs
+in the private `/fast_data_2/users/<account>/` area. Use the approved site
+scratch for transient runs.
 
 ### DFND development
 

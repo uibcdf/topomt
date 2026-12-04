@@ -48,14 +48,41 @@ every symlink. Use the corresponding entry when a local path contains a mix
 of shared study evidence and private state. If a path already exists in a
 clone, verify its content and ownership before replacing it with a link.
 
+## Development environment and private data
+
+Use a TopoMT checkout and the `MolI_dev@3.14` environment for development on
+Ixtlilton. The pinned SDK and its Python dependencies live at
+`.molsyssuite/` and `.molsyssuite-tools/` for the
+[administrative checks](packaging_and_environments.md#bootstrap-the-administrative-sdk).
+
+Keep browser state, private records and restricted provider installs in the
+account's `0700` directory under `/fast_data_2/users/`. PISA is an optional
+provider with a separately acquired executable and setup resources. Follow the
+[PISA licence review](pisa/license_review.md) when evaluating wider access.
+
+Liliana's receiving checkout links the PISA installation, browser profile,
+private administrative and recovery records, and retained JVM crash log to
+`/fast_data_2/users/liliana/topomt/`. On 2026-12-04 the relocation verified
+1,965 files and 215,963,056 logical bytes before replacing 13 local paths with
+links. The owner-only `private_relocation_2026_12_04.json` records the paths
+and SHA-256 checks. The checkout's physical `.cache/` footprint fell below
+1 MiB. The private installation reported PISA 2.1.2 and resolved the required
+setup resources through its original path.
+
+The receiving check imported the editable TopoMT from outside the checkout
+using `MolI_dev@3.14` and verified the 245 shared links. It read the dumbbell
+system and DFND receipts directly, through the receiving checkout and through
+a newly created alias, with identical SHA-256 in all three locations.
+
 ## Migration — 2026-12-04
 
 The inventory started from the research trees retained during the
 [Forgejo receiving](forgejo_receiving_2026_11_20.md#private-local-assets) and
 selected the scientific and technical evidence needed across checkouts.
-Browser state, private administrative records and the PISA engine build stay
-local. PISA distribution scope remains documented in its
-[licence review](pisa/license_review.md).
+The initial shared transfer kept browser state, private administrative records
+and the PISA engine build in the checkout. The
+[private relocation](#development-environment-and-private-data) later moved
+those files to the owner's SSD workspace.
 
 The transfer checks each source file and reads back the shared copy for
 SHA-256 verification. It checks the local link and the source inventory
