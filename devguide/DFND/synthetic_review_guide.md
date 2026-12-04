@@ -5,6 +5,11 @@ one by one — to confirm what DFND gets right and to drive fixes for what it ge
 wrong. It ties together the catalog (`topomt/data/synthetic/`), the generators
 (`topomt/dfnd/synthetic.py`) and the tests. Every catalogued system has a row.
 
+The tables preserve the earlier native observations. The frozen
+[deep well](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md)
+and [long pore](../../docs/content/benchlab/synthetic/long_pore/index.md) have
+new independently checked strict profiles at 1.4 Å.
+
 ## How to run a case
 
 ```python

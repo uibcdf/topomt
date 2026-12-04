@@ -1,4 +1,4 @@
-# DFND Pathological Systems (Known Failures)
+# Historical DFND pathological systems
 
 Recorded on 2026-05-22. The synthetic battery in
 [`synthetic_benchmarks.md`](synthetic_benchmarks.md) was, by construction, tuned
@@ -18,6 +18,13 @@ with concrete, reproducible cases. F1–F8 below were the first set; a systemati
 second sweep over untested mechanisms (numerical thresholds, anisotropy, topology,
 input hygiene, packing density) follows further down, together with the
 robustness checks that DFND passes.
+
+The results below document the original query. At 1.4 Å on the same frozen
+catalog PDBs, the checked strict query now resolves the
+[deep well](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md) as
+one pocket and the [long pore](../../docs/content/benchlab/synthetic/long_pore/index.md)
+as one channel with two mouths. Those profiles supersede F1 and F2 for the
+specified strict query and probe radius.
 
 ## F1 — Deep narrow concavities fragment
 

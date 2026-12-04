@@ -41,6 +41,8 @@ shell_with_opening/index
 pocket_intruder/index
 straight_tube_narrow_dense/index
 straight_tube_wide_sparse/index
+deep_narrow_well/index
+long_pore/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -68,6 +70,8 @@ Volume definitions and precision <volume_measurements>
 | [An atom at a pocket mouth](pocket_intruder/index.md) | Can two face patches form one mouth, and can one added atom close it? | Exact paired connectivity and enclosure references with a checked `Pocket` to `Void` transition. |
 | [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |
 | [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | Separate executed system/native notebooks; independent axis, complete wall/end certificates and a 5 Å exclusion control. Channel contacts resolve at 1.4 Å; boundary numerics and local/all-atom questions remain open. |
+| [Deep narrow well](deep_narrow_well/index.md) | Does a deep blind concavity stay connected up to its mouth? | Complete exact hull reference and a checked public `Pocket` with one `Mouth`. |
+| [Long pore through a slab](long_pore/index.md) | Does a narrow pore connect the two ends of a slab? | Complete exact hull reference and a checked public `Channel` with two `Mouth` children. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

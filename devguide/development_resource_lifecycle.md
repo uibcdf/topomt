@@ -92,3 +92,8 @@ removed it and verified the scratch directory was gone.
 
 The two environment sizes are observations from `du`. Actual space reclaimed
 depends on file sharing with other prefixes and package caches.
+
+The [well and pore validation](DFND/notebook_laboratory_checkpoint.md#well-and-pore-strict-connectivity--2026-12-04)
+used `topomt-dev` as the local source for Sphinx extensions absent from
+`MolI_dev@3.14`. Verify those extensions in the selected documentation
+environment before retiring the auxiliary prefix.

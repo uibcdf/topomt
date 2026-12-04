@@ -1,8 +1,42 @@
 # DFND notebook laboratory checkpoint
 
-The [shared-data checkpoint](../shared_development_data.md#dfnd-comparison-checkpoint)
-preserves the paused deep-well and long-pore comparison. It locates the
-received inputs, native observations and partial independent proofs.
+## Well and pore strict connectivity — 2026-12-04
+
+The [deep well](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md)
+and [long pore](../../docs/content/benchlab/synthetic/long_pore/index.md)
+use the original 200- and 160-argon catalog inputs with the received
+binary64 1.4 Å probe. The complete independent checker includes all atoms
+and every plane of each original center hull. It verifies one free region
+in each system. The well opens once at the top and the pore opens at both
+ends. Their checked axial segments reach the upper hull. The lower axis
+point is blocked for the well and joins the upper opening for the pore.
+
+| System | Native region witnesses checked | Native hull-face witnesses checked | Public result |
+| --- | ---: | ---: | --- |
+| Deep well | 48 | 1 | `Pocket` with one `Mouth` |
+| Long pore | 70 | 4 | `Channel` with two `Mouth` children |
+
+The preserved Rust receiving is from `8fe9b8a`. The independent test on
+`44d2733` checks the original power inequalities and quadratic owner
+comparisons with [exact integer arithmetic](reference_validator_power_cell_construction.md#producerchecker-separation).
+The deep-well run reads the saved proposal and completes verification in
+27.34 s from startup, including the exact hull check. The long-pore run also
+constructs its proposal and completes verification in 41.52 s. With the
+witness and axial checks included, wall times are 33.52 and 48.79 s. Both
+use one CPU and peak RSS under 160 MiB. The prior 150 CPU-second well run
+reached its budget before returning a result.
+
+The two system and two DFND notebooks replay the declared profiles from the
+frozen PDBs and portable reference summaries. All four executed in fresh
+`MolI_dev@3.14` kernels. The two public profiles pass with both Python and
+the staged Rust companion. Sphinx rendered all six study pages using locally
+staged extensions from `topomt-dev`. The notebook snapshots omit the existing
+atom-label escape warning tracked in [Forgejo #156](https://git.uibcdf.org/MolI/topomt/issues/156).
+The
+[shared-data checkpoint](../shared_development_data.md#dfnd-comparison-checkpoint)
+locates the complete proofs, execution records and initial checkpoints.
+Broader exact verification remains tracked in
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 
 **Strict concavity checks.** The [BenchLab receiving panel](../../docs/content/benchlab/synthetic/strict_concavities.md)
 now follows independently checked regions into `Void`, `Pocket` and `Channel`

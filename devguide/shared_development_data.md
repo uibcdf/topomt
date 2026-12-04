@@ -121,5 +121,12 @@ pressure throughout.
 `benchlab/well-and-pore-2026-12-04/STATE.md` records where the deep-well and
 long-pore comparison paused. That shared directory keeps the exact received
 inputs, the native observations, the certified exterior covers and the
-saved proposal for the well. The complete independent topology comparison
-remains pending. Its `SHA256SUMS` verifies the 20 retained files.
+saved proposal for the well. Its `SHA256SUMS` verifies the 20 retained files.
+
+The completed exact comparison is in `benchlab/well-and-pore-v1/`. This
+bundle adds the accepted receipts and the full hull and power-cell proof for
+the long pore. The deep-well proof remains in the original checkpoint. The
+new `SHA256SUMS` covers 13 files and has digest
+`ca7c6522d4197fca88c86ecb8b2857ad58024dc788e394ed9e3da835ca8a6e7d`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#well-and-pore-strict-connectivity--2026-12-04)
+records the verified classifications and their scope.

@@ -15,6 +15,8 @@ inspect every region in the finite hull of the atomic centers.
 | Narrow tube | 2.5 | 0 | 0 | Empty |
 | [Wide tube](straight_tube_wide_sparse/index.md) | 2.5 | 1 | 2 | `Channel` with two `Mouth` children |
 | Wide tube | 5.0 | 0 | 0 | Empty |
+| [Deep narrow well](deep_narrow_well/index.md) | 1.4 | 1 | 1 | `Pocket` with one `Mouth` |
+| [Long pore through a slab](long_pore/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that
@@ -56,4 +58,4 @@ centerlines require comparisons for those observables. The
 evidence for each original model.
 
 From the checkout root, replay the panel with
-`python -m pytest tests/test_benchlab_strict_concavities.py`.
+`python -m pytest tests/test_benchlab_strict_concavities.py tests/test_benchlab_axial_concavities.py`.

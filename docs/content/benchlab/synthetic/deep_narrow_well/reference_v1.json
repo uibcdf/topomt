@@ -1,0 +1,94 @@
+{
+  "atom_radius_nm": [
+    "3386706919782613",
+    "18014398509481984"
+  ],
+  "axis_point_states": {
+    "deep": "free",
+    "lower": "blocked",
+    "upper": "free"
+  },
+  "axis_points_nm": {
+    "deep": [
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "7",
+        "10"
+      ]
+    ],
+    "lower": [
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "-6415864098917191169143227030289194605436981242427",
+        "306073550075088585380646720264795477037904455270400"
+      ]
+    ],
+    "upper": [
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "-1",
+        "40"
+      ],
+      [
+        "55836779872030162519303053634231873050534711040187",
+        "31619076544231184522712187074633076896907174871040"
+      ]
+    ]
+  },
+  "boundary_faces": {
+    "upper": [
+      {
+        "coefficients": [
+          "6266334420220639082343393830391717861169037312",
+          "-1528672252583839709684524977868567474010587136",
+          "6323815308846236904542437414926615379381434974208",
+          "11167237532851841583876294255125061531347263246783"
+        ],
+        "source_ids": [
+          29,
+          77,
+          187
+        ]
+      }
+    ]
+  },
+  "case": "deep_narrow_well",
+  "center_hull_model_sha256": "7157f9160a978504664ca4760c6ea2bb7c5735c3aeb863a34316d5a7f49381e4",
+  "certificate_sha256": "80a7dbd736075d9a831c988b1d69e0f5698972130dbde8ae7dc3e6c3b12335f7",
+  "checker_revision": "44d27335b778feaf7576c8d29ecbf150f1167cae",
+  "cleared_axis_segment": [
+    "deep",
+    "upper"
+  ],
+  "input_box_model_sha256": "bb647fcbdacb4fa61dd47c204d0483ac1465974dd9f34aea32a258240f6c4ba5",
+  "n_atoms": 200,
+  "native_hull_face_witnesses": 1,
+  "native_receiving_revision": "8fe9b8afb60eaec73c3afaddd0ef54a53977d4c4",
+  "native_region_witnesses": 48,
+  "pdb_sha256": "7bfc75658191c597b1515952f120d22a39e7113243b4d5607414db0759d4e6e7",
+  "probe_nm": [
+    "5044031582654955",
+    "36028797018963968"
+  ],
+  "public_family": "Pocket",
+  "reference_regions": 1,
+  "schema": "topomt.benchlab.axial-concavity-reference/1",
+  "verification_file_sha256": "f314043a49cba93fd90801d81e96fb2e1b1456f4fbe2a6ff74e76e00b40fb795"
+}
