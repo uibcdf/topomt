@@ -6,6 +6,31 @@ objects and checks their `Mouth` children. It includes a proper rotation of the
 opened shell and an atom-order reversal of the dumbbell. The Python and Rust
 backends exercise the same controls in `tests/test_benchlab_strict_concavities.py`.
 
+## An atom at a pocket mouth — 2026-12-04
+
+The [BenchLab unit](../../docs/content/benchlab/synthetic/pocket_intruder/index.md)
+receives the frozen `pocket_intruder_open` and `pocket_intruder_sealed` PDBs at
+1.4 Å. The sealed input preserves the 81 original centers and assigned radii
+exactly and adds one argon center outside the original hull. The v1 reference
+bundle retains the received binary64 models, exact layer covers and checked
+power-cell proofs for the three open cap sectors. Both hulls have one connected
+free region and the open hull has one connected opening across faces (1, 2, 3)
+and (2, 3, 5) in PDB serial space. All 160 hull faces of the sealed input are
+covered.
+
+The public strict graph and features agree with the reference in Python and
+Rust. The [DFND notebook](../../docs/content/benchlab/synthetic/pocket_intruder/dfnd.ipynb)
+walks the 39 open and 37 sealed region witnesses into their physical regions.
+It follows both open hull-face patches into one `Mouth` owned by the `Pocket`.
+The sealed feature is a `Void`. The guard is `tests/test_benchlab_pocket_intruder.py`.
+The two notebooks were executed in fresh kernels with Python 3.14 in
+`MolI_dev@3.14`. Resource use was limited to one DFND worker and one numerical
+thread. Eight selected tests passed. Local Sphinx validation covers the three
+pages of this unit with cached documentation dependencies. The observations
+concern connectivity and ownership at the declared probe radius. General
+topology and volume qualification retain their scope under
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
 ## Near-planar argon sheet — 2026-12-03
 
 The [sliver sheet unit](../../docs/content/benchlab/synthetic/sliver_sheet/index.md)
@@ -34,9 +59,7 @@ The Python support matrix remains under [Forgejo #74](https://git.uibcdf.org/Mol
 
 These results concern strict connectivity and public ownership on this finite
 hull. The existing reference work under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41)
-covers general topology and volume qualification. The next candidate is the
-`pocket_intruder_open` and `pocket_intruder_sealed` pair, where the complete
-closure by the added atom still needs an independent reference.
+covers general topology and volume qualification.
 
 ## Return to the synthetic notebooks — 2026-12-03
 

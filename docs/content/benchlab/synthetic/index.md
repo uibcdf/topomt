@@ -38,6 +38,7 @@ sliver_sheet/index
 Edge intervals and tetrahedron connectivity <isolated_tetrahedron_connectivity>
 closed_shell/index
 shell_with_opening/index
+pocket_intruder/index
 straight_tube_narrow_dense/index
 straight_tube_wide_sparse/index
 dumbbell/index
@@ -64,6 +65,7 @@ Volume definitions and precision <volume_measurements>
 | [Near-planar argon sheet](sliver_sheet/index.md) | Does a thin sheet have separate passages at a small probe and no openings at a larger probe? | Exact region and opening references, public mouth ownership and dry-graph preservation. |
 | [Sampled closed shell](closed_shell/index.md) | How does access to the same sampled wall change with probe size? | Separate executed system/native notebooks; independent access, enclosure and finite-hull exclusion controls. Historical original-provider evidence is retained. |
 | [Shell with an opening](shell_with_opening/index.md) | Does deleting a cap change access at the same probe, and where are the exterior contacts? | Separate executed system/native notebooks; exact parent subset, independent ray/enclosure/exclusion controls and mapped contacts. Original comparisons remain planned. |
+| [An atom at a pocket mouth](pocket_intruder/index.md) | Can two face patches form one mouth, and can one added atom close it? | Exact paired connectivity and enclosure references with a checked `Pocket` to `Void` transition. |
 | [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |
 | [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | Separate executed system/native notebooks; independent axis, complete wall/end certificates and a 5 Å exclusion control. Channel contacts resolve at 1.4 Å; boundary numerics and local/all-atom questions remain open. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
@@ -133,6 +135,8 @@ build. Execution and scientific review are separate checks.
 The [strict concavity checks](strict_concavities.md) follow the earlier native
 regions and openings into public features. The [near-planar sheet](sliver_sheet/index.md)
 adds exclusion and multi-opening partition controls on a thin hull.
+The [pocket mouth pair](pocket_intruder/index.md) adds a one-atom closure and
+checks the ownership of an opening spanning adjacent hull faces.
 
 The [joint six-case review](six_case_review.md) (2026-11-12)
 receives 19 source-bound public profiles after the dumbbell delivery. Its
