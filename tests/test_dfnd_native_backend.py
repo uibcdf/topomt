@@ -22,10 +22,14 @@ def test_rust_backend_reports_an_absent_extension(monkeypatch):
     monkeypatch.setattr(_native_clipping, 'import_module', missing)
     query = DFNDQuery(connectivity_policy='shared_faces')
     assert available_dfnd_backends() == ('python',)
+    system = _system('regular_tetrahedron')
+    auto = tpm.get_topography(system, method='dfnd', query=query)
+    python = tpm.get_topography(system, method='dfnd', query=query, backend='python')
+    assert auto.dfnd.raw == python.dfnd.raw
+    with pytest.raises(ValueError, match='Multiple workers require the Rust backend'):
+        tpm.get_topography(system, method='dfnd', query=query, workers=2)
     with pytest.raises(ImportError, match='topomt-dfnd-rust'):
-        tpm.get_topography(
-            _system('regular_tetrahedron'), method='dfnd', query=query, backend='rust'
-        )
+        tpm.get_topography(system, method='dfnd', query=query, backend='rust')
 
 
 def test_rust_backend_reports_a_broken_installation(monkeypatch):
@@ -39,10 +43,12 @@ def test_rust_backend_reports_a_broken_installation(monkeypatch):
     with pytest.raises(ImportError, match='broken extension'):
         available_dfnd_backends()
     query = DFNDQuery(connectivity_policy='shared_faces')
-    topo = tpm.get_topography(
-        _system('regular_tetrahedron'), method='dfnd', query=query
-    )
-    assert topo.dfnd.dfn.region_graph['cells']
+    system = _system('regular_tetrahedron')
+    with pytest.raises(ImportError, match='broken extension'):
+        tpm.get_topography(system, method='dfnd', query=query)
+    assert tpm.get_topography(system, method='dfnd').dfnd.raw
+    python = tpm.get_topography(system, method='dfnd', query=query, backend='python')
+    assert python.dfnd.dfn.region_graph['cells']
 
 
 @pytest.mark.parametrize(
@@ -78,7 +84,7 @@ def test_installed_rust_backend_preserves_strict_graph_and_dry_banks(
     system = _system(name)
     probe = puw.quantity(radius, 'angstroms')
     query = DFNDQuery(probe_radius=probe, connectivity_policy='shared_faces')
-    python = tpm.get_topography(system, method='dfnd', query=query)
+    python = tpm.get_topography(system, method='dfnd', query=query, backend='python')
     rust = tpm.get_topography(
         system, method='dfnd', query=query, backend='rust', workers=workers
     )
@@ -89,3 +95,30 @@ def test_installed_rust_backend_preserves_strict_graph_and_dry_banks(
         assert (
             sum(len(bank.node_indices) for bank in rust.dfnd.dfn.components.dry) == 28
         )
+
+
+def test_automatic_strict_queries_and_reprobes_use_installed_rust(monkeypatch):
+    from topomt.dfnd import available_dfnd_backends, dfnd, region_graph
+
+    if 'rust' not in available_dfnd_backends():
+        pytest.skip('requires the installed topomt-dfnd-rust wheel')
+    native_atlas = region_graph._NativeProbeAtlas
+    constructed = []
+
+    class ObservedAtlas(native_atlas):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            constructed.append(type(self))
+
+    monkeypatch.setattr(region_graph, '_NativeProbeAtlas', ObservedAtlas)
+    probe = puw.quantity(1.4, 'angstroms')
+    query = DFNDQuery(probe_radius=probe, connectivity_policy='shared_faces')
+    system = _system('separated_gates')
+    automatic = tpm.get_topography(system, method='dfnd', query=query)
+    assert automatic.dfnd.at_probe(probe).raw == automatic.dfnd.raw
+    assert (
+        dfnd(system, query=query)['raw']
+        == dfnd(system, query=query, backend='python')['raw']
+    )
+    assert automatic.dfnd.at_probe(probe, workers=2).raw == automatic.dfnd.raw
+    assert constructed == [ObservedAtlas] * 4

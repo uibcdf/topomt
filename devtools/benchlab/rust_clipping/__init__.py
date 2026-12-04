@@ -33,6 +33,7 @@ def native_clipping(library: Path, *, workers: int = 1):
 
     This development context temporarily selects process-wide DFND operators.
     The caller supplies the admitted worker count. The pool lives for the context.
+    BenchLab queries use ``backend='python'`` to reach these patched operators.
     """
     if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
         raise ValueError('Expected a positive integer number of workers')

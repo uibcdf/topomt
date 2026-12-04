@@ -104,3 +104,19 @@ The wheel tag describes the extension ABI target. This receipt qualifies
 Linux x86-64 with CPython 3.14 in the inspected runtime. Public delivery,
 additional Python minors and other platforms retain their package and matrix
 checks. [#74](https://git.uibcdf.org/MolI/topomt/issues/74)
+
+## Automatic selection after the installed pilot
+
+The qualified wheel above was tested with explicit backend selection. The
+current strict query default is `backend='auto'`. It uses Rust when the
+companion is available and Python when it is absent. Rust uses one worker by
+default. An import failure in an installed extension propagates through
+automatic selection. Explicit selection and worker limits remain available.
+The BenchLab measurement tools select their comparison backends explicitly.
+[Current user controls](../../docs/content/user/dfnd_geometry.md#rust-clipping-for-strict-queries)
+
+The selection tests exercise the stock strict and raw entry points and
+`at_probe` using the qualified companion. The selected suite passed 178
+tests with the companion and 174 with four companion-only skips without it.
+The legacy separated-gates benchmark also matched its Python and development
+Rust results with the installed backend available.

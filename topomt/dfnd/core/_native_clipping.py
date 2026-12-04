@@ -125,12 +125,8 @@ def _build_atomic_supports(atlas, frame_for, keys, pool=None):
 class _NativeProbeAtlas(ProbeAtlas):
     """Own the Rust frame, with all other strict DFND behavior inherited."""
 
-    def __init__(self, coordinates, radii, probe):
-        self._extension = _load_installed_extension()
-        if self._extension is None:
-            raise ImportError(
-                'backend="rust" requires an installed topomt-dfnd-rust wheel'
-            )
+    def __init__(self, coordinates, radii, probe, extension: ModuleType):
+        self._extension = extension
         super().__init__(coordinates, radii, probe)
 
     @cached_property

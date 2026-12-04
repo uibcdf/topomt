@@ -746,7 +746,7 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         query=None,
         connectivity_policy='local_capacity',
         *,
-        backend: Literal['python', 'rust'] = 'python',
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
         workers: int = 1,
     ):
         """Return DFND raw records and compatibility feature dictionaries.
@@ -763,17 +763,16 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
 
         Parameters
         ----------
-        backend : {'python', 'rust'}, default='python'
-            Clipping backend for strict shared-face queries. Rust requires the
-            ``topomt-dfnd-rust`` wheel.
+        backend : {'auto', 'python', 'rust'}, default='auto'
+            Clipping backend for strict shared-face queries. The default uses
+            Rust when the ``topomt-dfnd-rust`` wheel is installed, and Python
+            otherwise.
         workers : int, default=1
             Maximum Rust support workers for this query.
         """
-        if backend not in ('python', 'rust'):
-            raise ValueError("backend must be 'python' or 'rust'")
+        if backend not in ('auto', 'python', 'rust'):
+            raise ValueError("backend must be 'auto', 'python', or 'rust'")
         workers = _worker_count(workers)
-        if backend == 'python' and workers != 1:
-            raise ValueError('Multiple workers require the Rust backend')
         if query is None:
             # Legacy scalar arguments are angstroms (or quantities); the query
             # stores the nm-internal values.
@@ -824,10 +823,13 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 )
 
         probe_radius = query.probe_radius
-        if backend == 'rust' and query.connectivity_policy != 'shared_faces':
-            raise ValueError(
-                "The Rust backend requires connectivity_policy='shared_faces'"
-            )
+        if query.connectivity_policy != 'shared_faces':
+            if backend == 'rust':
+                raise ValueError(
+                    "The Rust backend requires connectivity_policy='shared_faces'"
+                )
+            if workers != 1:
+                raise ValueError('Multiple workers require the Rust backend')
         residence_tolerance = query.residence_tolerance
         permeability_tolerance = query.permeability_tolerance
         transit_policy = query.transit_policy

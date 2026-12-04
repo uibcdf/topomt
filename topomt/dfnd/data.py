@@ -371,7 +371,7 @@ class DFNDData:
         self,
         probe_radius: float,
         *,
-        backend: Literal['python', 'rust'] = 'python',
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
         workers: int = 1,
         **overrides,
     ) -> DFNDData:
@@ -381,9 +381,9 @@ class DFNDData:
         (``R_residence``, ``R_gate``) live on the cached network and are not
         rebuilt; only the per-probe thresholding, graph and decomposition are
         redone. Returns a new ``DFNDData`` sharing the same network. Unspecified
-        query options default to those of the current query. Pass ``backend='rust'``
-        for a strict query with the companion installed. ``workers`` bounds the
-        Rust support threads for this call.
+        query options default to those of the current query. A strict reprobe
+        uses the installed Rust backend when available. ``workers`` bounds its
+        support threads for this call.
         """
         parameters = self.raw['parameters']
         mesh_fields = set(parameters['mesh_config'])

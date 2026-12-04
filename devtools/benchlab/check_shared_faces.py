@@ -222,7 +222,7 @@ def check_system(
         connectivity_policy='shared_faces',
     )
     start = perf_counter()
-    topo = tpm.get_topography(system, method='dfnd', query=query)
+    topo = tpm.get_topography(system, method='dfnd', query=query, backend='python')
     elapsed = perf_counter() - start
     net = topo.dfnd.network
     digest = sha256(
@@ -264,7 +264,9 @@ def check_system(
         with native_clipping(rust_library):
             for _ in range(3):
                 start = perf_counter()
-                accelerated = tpm.get_topography(system, method='dfnd', query=query)
+                accelerated = tpm.get_topography(
+                    system, method='dfnd', query=query, backend='python'
+                )
                 times.append(round(perf_counter() - start, 4))
                 if graph != accelerated.dfnd.dfn.region_graph or {
                     f.source_id for f in topo.features.values()
@@ -301,7 +303,9 @@ def check_system(
             for policy in order:
                 configured = query.replace(connectivity_policy=policy)
                 start = perf_counter()
-                result = tpm.get_topography(system, method='dfnd', query=configured)
+                result = tpm.get_topography(
+                    system, method='dfnd', query=configured, backend='python'
+                )
                 times[policy].append(round(perf_counter() - start, 4))
                 if policy == 'shared_faces' and graph_signature(
                     result.dfnd.dfn.region_graph
@@ -322,7 +326,9 @@ def check_system(
 
         start = perf_counter()
         with patch.object(ProbeAtlas, 'regions', ProbeAtlas.spatial_regions):
-            full = tpm.get_topography(system, method='dfnd', query=query)
+            full = tpm.get_topography(
+                system, method='dfnd', query=query, backend='python'
+            )
         spatial_seconds = perf_counter() - start
         if graph_signature(graph) != graph_signature(full.dfnd.dfn.region_graph):
             raise ValueError('Always-spatial and adaptive constructions disagree')

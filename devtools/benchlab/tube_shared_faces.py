@@ -95,6 +95,7 @@ def _run(
         topo = tpm.get_topography(
             system,
             method='dfnd',
+            backend='python',
             selection=fixture['source_atom_indices'],
             probe_radius=probe,
             epsilon=quantity(fixture['epsilon'], 'epsilon', 'nm'),

@@ -19,9 +19,10 @@ Atoms outside that cutoff can still participate if they qualify at another
 corner. Ties remain eligible during candidate selection, and a point exactly at
 probe contact remains blocked.
 
-The strict query can select Python or installed Rust clipping. `backend` and
-`workers` select how support construction is executed. For reproducibility,
-record them with the software versions and the scientific query settings.
+The strict query defaults to installed Rust clipping when available. `backend`
+and `workers` select how support construction is executed. To pin the same
+implementation across environments, pass `backend='python'` or `backend='rust'`
+explicitly and record the execution settings with the scientific query.
 [Selecting a backend](../user/dfnd_geometry.md#rust-clipping-for-strict-queries)
 
 ## Parameter roles

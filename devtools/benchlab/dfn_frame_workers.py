@@ -175,7 +175,11 @@ def measure(
                     else nullcontext(),
                 ):
                     topo = tpm.get_topography(
-                        system, method='dfnd', query=query, selection=selection
+                        system,
+                        method='dfnd',
+                        query=query,
+                        selection=selection,
+                        backend='python',
                     )
             elapsed = perf_counter() - started
             actual = topo.dfnd.dfn.region_graph

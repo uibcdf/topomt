@@ -117,6 +117,7 @@ def receive(directory: Path, probe: float, min_size: int = 0) -> Any:
     topo = topomt.get_topography(
         system,
         method='dfnd',
+        backend='python',
         selection=selection,
         probe_radius=puw.quantity(probe, 'angstroms'),
         epsilon=quantity(fixture['epsilon'], 'epsilon'),

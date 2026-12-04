@@ -122,6 +122,7 @@ def run(
                 topo = tpm.get_topography(
                     system,
                     method='dfnd',
+                    backend='python',
                     connectivity_policy=policy,
                     gate_intrusion_policy=intrusion_policy,
                     **kwargs,

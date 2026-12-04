@@ -10,7 +10,8 @@ The build uses Cargo, the Rust dependencies in `Cargo.lock` and setuptools-rust.
 An installed wheel needs no compiler. Use a wheel built for your platform and
 install it alongside TopoMT with `python -m pip install path/to/wheel.whl`.
 
-Check availability with `topomt.dfnd.available_dfnd_backends()`. Select
-`backend='rust'` for a TopoMT DFND query with `connectivity_policy='shared_faces'`.
-The default is one worker. An explicit higher `workers` value sets the upper
-bound for parallel support construction within that query.
+Check availability with `topomt.dfnd.available_dfnd_backends()`. TopoMT selects
+the companion automatically for `connectivity_policy='shared_faces'` when it
+is installed. Pass `backend='rust'` to require it. The default is one worker.
+An explicit higher `workers` value bounds parallel support construction within
+that query.

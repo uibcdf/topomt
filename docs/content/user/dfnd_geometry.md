@@ -117,8 +117,9 @@ its original input reference. No cross-version interchange format is promised.
 
 The optional `topomt-dfnd-rust` companion supplies the Rust clipping backend.
 Install a companion wheel qualified for your platform alongside TopoMT. Check
-the installed backends with `available_dfnd_backends()`. A strict query can
-select Rust and set an explicit worker limit for that call.
+the installed backends with `available_dfnd_backends()`. Strict queries use
+`backend='auto'` by default. This selects Rust when the companion is available
+and Python when it is absent.
 
 ```python
 import topomt as tpm
@@ -129,12 +130,12 @@ topography = tpm.get_topography(
     molecular_system,
     method='dfnd',
     connectivity_policy='shared_faces',
-    backend='rust',
-    workers=2,
 )
 ```
 
-The Python backend is the default. An explicit Rust request raises `ImportError`
-if the companion is unavailable. Rust supports `shared_faces` and defaults to
-one worker. A reprobe can select its own execution settings through
-`topography.dfnd.at_probe(probe_radius, backend='rust', workers=2)`.
+Rust defaults to one worker. Pass `backend='rust'` to require the companion
+or `backend='python'` to select the Python implementation. An explicit Rust
+request without the companion, or a failed import of an installed extension,
+raises `ImportError`. To use more workers, pass `workers=2` with Rust available.
+A strict reprobe uses the same default selection and lets you supply its own
+execution settings through `topography.dfnd.at_probe(probe_radius, workers=2)`.

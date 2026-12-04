@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from time import perf_counter
 
-from .core._native_clipping import _NativeProbeAtlas
+from .core._native_clipping import _load_installed_extension, _NativeProbeAtlas
 from .core.mesh_seams import boundary_faces
 from .core.probe_regions import Partition, ProbeAtlas
 from .identity import region_support_key, support_key
@@ -93,8 +93,18 @@ def _shared_partitions(
 
 def build_region_graph(network, probe, *, backend='python', workers=1):
     """Build recoverable local regions, shared face patches and whole-hull openings."""
-    atlas_class = _NativeProbeAtlas if backend == 'rust' else ProbeAtlas
-    atlas = atlas_class(network.atom_coords, network.atom_radii, probe)
+    extension = _load_installed_extension() if backend != 'python' else None
+    geometry = (network.atom_coords, network.atom_radii, probe)
+    if extension is None:
+        if backend == 'rust':
+            raise ImportError(
+                'backend="rust" requires an installed topomt-dfnd-rust wheel'
+            )
+        if workers != 1:
+            raise ValueError('Multiple workers require the Rust backend')
+        atlas = ProbeAtlas(*geometry)
+    else:
+        atlas = _NativeProbeAtlas(*geometry, extension)
     if workers == 1:
         return _build_region_graph(
             network, atlas, _cell_partitions(atlas, network.tetra_atoms)

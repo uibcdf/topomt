@@ -137,6 +137,7 @@ def run(
             topo = tpm.get_topography(
                 str(pdb),
                 method='dfnd',
+                backend='python',
                 selection=selection,
                 probe_radius=puw.quantity(1.4, 'angstroms'),
                 connectivity_policy='shared_faces',

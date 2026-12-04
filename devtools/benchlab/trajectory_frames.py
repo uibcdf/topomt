@@ -25,7 +25,12 @@ from topomt.dfnd import graph, region_graph, synthetic
 from topomt.dfnd.lineage import assign_tracks, match_results
 
 PROBE = puw.quantity(1.4, 'angstroms')
-QUERY = dict(method='dfnd', connectivity_policy='shared_faces', probe_radius=PROBE)
+QUERY = dict(
+    method='dfnd',
+    connectivity_policy='shared_faces',
+    probe_radius=PROBE,
+    backend='python',
+)
 FRAME_COUNT = 8
 DISPLACEMENT_NM = 2**-10
 

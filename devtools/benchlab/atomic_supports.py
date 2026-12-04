@@ -79,6 +79,7 @@ def _observe(case, library):
                 str(pdb),
                 selection=selection,
                 method='dfnd',
+                backend='python',
                 probe_radius=puw.quantity(1.4, 'angstroms'),
                 connectivity_policy='shared_faces',
             )

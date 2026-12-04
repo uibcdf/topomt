@@ -174,7 +174,7 @@ def _run_dfnd(
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
     *,
-    backend: Literal['python', 'rust'] = 'python',
+    backend: Literal['auto', 'python', 'rust'] = 'auto',
     workers: int = 1,
 ) -> tuple[DelaunayFlowNetwork, dict[str, Any]]:
     """Build the network and run the decomposition. Shared by the public entry points."""
@@ -256,7 +256,7 @@ def dfnd_to_topography(
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
     *,
-    backend: Literal['python', 'rust'] = 'python',
+    backend: Literal['auto', 'python', 'rust'] = 'auto',
     workers: int = 1,
 ) -> Topography:
     """Run DFND and promote compatibility components into a ``Topography`` object.
@@ -404,7 +404,7 @@ def dfnd(
     query: DFNDQuery | None = None,
     connectivity_policy: str = 'local_capacity',
     *,
-    backend: Literal['python', 'rust'] = 'python',
+    backend: Literal['auto', 'python', 'rust'] = 'auto',
     workers: int = 1,
 ) -> dict[str, dict[str, Any]]:
     """Run the DFND topography decomposition (raw-first dictionary)."""
