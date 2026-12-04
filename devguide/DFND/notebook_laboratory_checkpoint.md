@@ -6,6 +6,38 @@ objects and checks their `Mouth` children. It includes a proper rotation of the
 opened shell and an atom-order reversal of the dumbbell. The Python and Rust
 backends exercise the same controls in `tests/test_benchlab_strict_concavities.py`.
 
+## Near-planar argon sheet — 2026-12-03
+
+The [sliver sheet unit](../../docs/content/benchlab/synthetic/sliver_sheet/index.md)
+uses the frozen 36-argon catalog PDB with a radius of 1.88 Å per atom. Exact
+geometric inequalities certify 25 connected regions with an upper and a lower
+hull opening each at 0.5 Å. At 1.4 Å, expanded balls exclude the whole center
+hull. The certificate uses the grid spacing and height range and is applied
+both to the decimal input and to the binary64 geometry received by DFND.
+
+The [executed DFND notebook](../../docs/content/benchlab/synthetic/sliver_sheet/dfnd.ipynb)
+uses the original input at both probe radii. At 0.5 Å DFND matches the
+reference assignment of 283 local region witnesses and 62 hull-face witnesses.
+All 25 public channels retain the corresponding upper and lower `Mouth`.
+The 1.4 Å run preserves all 127 solid tetrahedra, source atom supports and
+face adjacencies in the dry graph. `tests/test_benchlab_sliver_sheet.py`
+also checks the 0.5 Å partition after reversing the PDB rows.
+
+The Python backend also matches both original profiles. Both notebooks were
+executed in fresh Python 3.14.10 kernels in `MolI_dev@3.14`, using one numerical
+thread and one DFND worker. The Rust run used the staged extension built from
+`603711a` against the `963e366` source baseline. The selected pytest
+checks and the Sphinx render of the three new pages passed. The render used
+documentation dependencies from the local Conda cache. Full-site rendering
+and the full suite are deferred to their regular validation checkpoints.
+The Python support matrix remains under [Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74).
+
+These results concern strict connectivity and public ownership on this finite
+hull. The existing reference work under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41)
+covers general topology and volume qualification. The next candidate is the
+`pocket_intruder_open` and `pocket_intruder_sealed` pair, where the complete
+closure by the added atom still needs an independent reference.
+
 ## Return to the synthetic notebooks — 2026-12-03
 
 On `603711a`, the strict `shared_faces` graph and the archived independent
@@ -892,6 +924,8 @@ and the executable checksum without personal filesystem paths.
    transit, external links, geometric estimates and public reporting filters.
 4. Vary one model/query parameter at a time. Distinguish physical topology
    changes, numerical errors, algorithm errors and unresolved references.
+   Use case variants that address the physical question. Routine rigid-motion
+   invariance checks belong in the DFND regression suite.
 5. Run original providers when their input domains permit it. Preserve exact
    submitted inputs, settings and original outputs when execution completes;
    preserve an explicit unavailable/failed state otherwise. Never silently

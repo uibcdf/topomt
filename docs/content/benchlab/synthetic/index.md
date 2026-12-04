@@ -13,10 +13,11 @@ Scientific groups and reading order can evolve as new systems are added.
 The publication target is a collection that can live inside the documentation
 or become a standalone study site using the same reviewed case sources.
 
-The collection includes seven study units. The regular tetrahedron and the
-six-carbon separated gates isolate residence, face crossing and continuous passage.
-A sampled shell and its opening variant test access through a wall. Two straight
-atomic tubes and a two-chamber dumbbell test longer paths and constrictions.
+The regular tetrahedron and the six-carbon separated gates isolate residence,
+face crossing and continuous passage. The near-planar sheet tests when a thin
+atomic layer supports separate through-passages. A sampled shell and its opening
+variant test access through a wall. Two straight atomic tubes and a two-chamber
+dumbbell test longer paths and constrictions.
 The tubes have independent passage/wall/exclusion references and actual native/public
 observations; their open physical/all-atom receiving questions remain #180/#181/#184.
 These studies do not
@@ -33,6 +34,7 @@ regular_tetrahedron/index
 separated_gates/index
 parallel_passages/index
 twin_hexagonal_pores/index
+sliver_sheet/index
 Edge intervals and tetrahedron connectivity <isolated_tetrahedron_connectivity>
 closed_shell/index
 shell_with_opening/index
@@ -59,6 +61,7 @@ Volume definitions and precision <volume_measurements>
 | [Separated gates](separated_gates/index.md) | Can a probe travel between two permeable faces of one tetrahedron? | Six carbons, an analytic passage threshold, exact gate-to-gate checks and local provider results. |
 | [Parallel passages](parallel_passages/index.md) | Can two separate passages traverse the same tetrahedra through three repeats? | A 16-carbon PDB, two verified end-to-end paths and a comparison with the finite DFND graph. |
 | [Twin hexagonal pores](twin_hexagonal_pores/index.md) | Does enclosing those passages in six-sided walls preserve the DFND connection? | The two physical pores each have two mouths. Their midpoints belong to distinct DFND channels. |
+| [Near-planar argon sheet](sliver_sheet/index.md) | Does a thin sheet have separate passages at a small probe and no openings at a larger probe? | Exact region and opening references, public mouth ownership and dry-graph preservation. |
 | [Sampled closed shell](closed_shell/index.md) | How does access to the same sampled wall change with probe size? | Separate executed system/native notebooks; independent access, enclosure and finite-hull exclusion controls. Historical original-provider evidence is retained. |
 | [Shell with an opening](shell_with_opening/index.md) | Does deleting a cap change access at the same probe, and where are the exterior contacts? | Separate executed system/native notebooks; exact parent subset, independent ray/enclosure/exclusion controls and mapped contacts. Original comparisons remain planned. |
 | [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |
@@ -127,14 +130,15 @@ build. Execution and scientific review are separate checks.
 
 ## Study sequence
 
-Current checkpoint (2026-11-12): the [joint six-case review](six_case_review.md)
+The [strict concavity checks](strict_concavities.md) follow the earlier native
+regions and openings into public features. The [near-planar sheet](sliver_sheet/index.md)
+adds exclusion and multi-opening partition controls on a thin hull.
+
+The [joint six-case review](six_case_review.md) (2026-11-12)
 receives 19 source-bound public profiles after the dumbbell delivery. Its
 residence-point diagnosis explains nonlocal blocking in the tube exclusion
-controls. The next scientific work is public/all-atom qualification #181,
-then boundary budget #180 and numerical ordering #184; the independent
-five-domain diagnosis #188 and broader #76 remain open. Original evidence and
-all previous downloads are preserved. No further geometry or protein phase is
-selected by this review.
+controls. It records the remaining public/all-atom qualification #181,
+boundary budget #180, numerical ordering #184 and five-domain diagnosis #188.
 The [public receiving audit](public_topography.md) follows their native results
 into `Topography`. The [stronger 0.2 Å wall cover](closed_shell/closure_at_0p2.md)
 resolves one earlier reference question. The [finite three-case acceptance](three_case_disposition.md) records delivered
@@ -149,8 +153,8 @@ and dumbbell units are established; their open scientific questions remain visib
 4. **Tube:** passage, bottlenecks and the limits of a graph skeleton.
 5. **Two chambers with a neck:** residence regions, communication and separation.
 
-The six units are available; each separates its system reference and
-native analysis into independently executable notebooks. The closed shell includes a
+Study units separate the system reference and native analysis into independently
+executable notebooks. The closed shell includes a
 separately declared small-probe escape witness on its unchanged atomic input.
 The opening variant derives from that same wall and retains parent atom IDs.
 Later cases enter the collection
