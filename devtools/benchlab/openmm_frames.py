@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from fractions import Fraction
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
 from tempfile import TemporaryDirectory
@@ -34,6 +35,7 @@ _FORCE_FIELDS = ('amber14-all.xml', 'implicit/obc2.xml')
 _PERIODIC_FORCE_FIELDS = ('amber14-all.xml', 'amber14/tip3p.xml')
 _BOX_EDGE_NM = {'1crn': 4.4, '2lyz': 6.0}
 _PME_CUTOFF_NM = 0.9
+_SEEDS = {'hydrogenation': 265284, 'integrator': 47349, 'initial_velocities': 8456}
 
 
 def _atom_key(atom):
@@ -62,7 +64,7 @@ def _simulation(app, mm, unit, topology, system):
     integrator = mm.LangevinMiddleIntegrator(
         300 * unit.kelvin, 1 / unit.picosecond, 1 * unit.femtosecond
     )
-    integrator.setRandomNumberSeed(47349)
+    integrator.setRandomNumberSeed(_SEEDS['integrator'])
     return app.Simulation(
         topology,
         system,
@@ -247,6 +249,81 @@ def _snapshot_metadata(step, time_ps, positions, periodic_info):
     )
 
 
+def _snapshot_requests(snapshots):
+    return [
+        _snapshot_metadata(step, time_ps, xyz, periodic_info)
+        for step, (time_ps, xyz, periodic_info) in snapshots.items()
+    ]
+
+
+def _pinned_source(case, directory):
+    path, digest, selection, atoms = proteins._pinned_pdb(case, directory)
+    source = msm.convert(str(path), to_form='molsysmt.MolSys')
+    return path, source, digest, selection, atoms
+
+
+def _expanded_radius(inventory):
+    radii = puw.get_value(inventory.radii, to_unit='nm')
+    probe = DFNDQuery(probe_radius=QUERY['probe_radius']).probe_radius
+    return Fraction(float(np.max(radii))) + Fraction(probe)
+
+
+def _write_snapshot_archive(path, record, snapshots):
+    metadata = dict(record, schema=1, requested=_snapshot_requests(snapshots))
+    positions = np.stack([xyz for _, xyz, _ in snapshots.values()])
+    buffer = BytesIO()
+    np.savez_compressed(
+        buffer, metadata=np.array(json.dumps(metadata)), positions_nm=positions
+    )
+    payload = buffer.getbuffer()
+    output = path.open('xb')
+    try:
+        with output:
+            output.write(payload)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+    return sha256(payload).hexdigest()
+
+
+def _read_snapshot_archive(path):
+    payload = path.read_bytes()
+    with np.load(BytesIO(payload), allow_pickle=False) as archive:
+        metadata = json.loads(archive['metadata'].item())
+        positions = archive['positions_nm']
+    if metadata['schema'] != 1:
+        raise ValueError('Unsupported OpenMM snapshot archive schema')
+    steps = list(
+        range(metadata['interval'], metadata['steps'] + 1, metadata['interval'])
+    )
+    requested = metadata['requested']
+    if [frame['step'] for frame in requested] != steps:
+        raise ValueError('OpenMM snapshot steps differ from the archived cadence')
+    if (
+        positions.dtype != np.float64
+        or positions.shape != (len(steps), metadata['source_atom_count'], 3)
+        or not np.isfinite(positions).all()
+    ):
+        raise ValueError('Invalid OpenMM snapshot coordinate array')
+    snapshots = {}
+    for frame, xyz in zip(requested, positions, strict=True):
+        step, time_ps = frame['step'], frame['time_ps']
+        periodic_info = None
+        if metadata['periodic']:
+            box = frame['box_nm']
+            margin = frame['isolated_image_margin_nm']
+            _orthorhombic_lengths(np.asarray(box))
+            if not np.isfinite(margin) or margin <= 0:
+                raise ValueError(
+                    'Invalid periodic image certificate in snapshot archive'
+                )
+            periodic_info = dict(box_nm=box, isolated_image_margin_nm=margin)
+        if frame != _snapshot_metadata(step, time_ps, xyz, periodic_info):
+            raise ValueError(f'Snapshot coordinate digest differed at step {step}')
+        snapshots[step] = (time_ps, xyz, periodic_info)
+    return metadata, snapshots, sha256(payload).hexdigest()
+
+
 def _result_record(topography, periodic_info):
     result = frame_record(topography)
     if periodic_info is not None:
@@ -334,6 +411,8 @@ def run(
     policy=None,
     capacity=1,
     periodic=False,
+    capture_snapshots=None,
+    from_snapshots=None,
 ):
     """Check live results against the same saved molecular snapshots."""
     import openmm as mm
@@ -347,10 +426,13 @@ def run(
         )
     if policy is not None and (policy not in ('block', 'skip') or capacity < 1):
         raise ValueError('Choose a positive queue capacity and a block or skip policy')
+    if capture_snapshots is not None and from_snapshots is not None:
+        raise ValueError(
+            'Choose either capture or live analysis of an existing archive'
+        )
     with TemporaryDirectory() as directory:
-        path, pdb_digest, selection, atoms = proteins._pinned_pdb(case, directory)
+        path, source, pdb_digest, selection, atoms = _pinned_source(case, directory)
         pdb = app.PDBFile(str(path))
-        source = msm.convert(str(path), to_form='molsysmt.MolSys')
     original_xyz = coordinates(source)[0]
     original_pdb_xyz = np.asarray(pdb.positions.value_in_unit(unit.nanometer))
     if original_pdb_xyz.shape != original_xyz.shape or not np.allclose(
@@ -373,7 +455,7 @@ def run(
         selection = 'all'
     random_state = random.getstate()
     try:
-        random.seed(265284)
+        random.seed(_SEEDS['hydrogenation'])
         modeller.addHydrogens(
             forcefield, pH=7.0, platform=mm.Platform.getPlatformByName('CPU')
         )
@@ -406,9 +488,7 @@ def run(
         options.update(
             nonbondedMethod=app.PME, nonbondedCutoff=_PME_CUTOFF_NM * unit.nanometer
         )
-        radii = puw.get_value(inventory.radii, to_unit='nm')
-        probe = DFNDQuery(probe_radius=QUERY['probe_radius']).probe_radius
-        max_expanded_radius = Fraction(float(np.max(radii))) + Fraction(probe)
+        max_expanded_radius = _expanded_radius(inventory)
     system = forcefield.createSystem(modeller.topology, **options)
     relaxation = _simulation(app, mm, unit, modeller.topology, system)
     relaxation.context.setPositions(modeller.positions)
@@ -425,7 +505,9 @@ def run(
     def integrate(receive):
         simulation = _simulation(app, mm, unit, modeller.topology, system)
         simulation.context.setPositions(positions)
-        simulation.context.setVelocitiesToTemperature(300 * unit.kelvin, 8456)
+        simulation.context.setVelocitiesToTemperature(
+            300 * unit.kelvin, _SEEDS['initial_velocities']
+        )
         simulation.reporters.append(
             _Reporter(
                 unit,
@@ -439,12 +521,55 @@ def run(
         simulation.step(steps)
         return perf_counter() - start
 
-    baseline = {}
+    identity = dict(
+        case=case,
+        input_sha256=pdb_digest,
+        source_atom_count=atoms,
+        particle_count=system.getNumParticles(),
+        mapping_sha256=sha256(source_rows.tobytes()).hexdigest(),
+        source_atom_mapping=np.column_stack((source_indices, source_rows)).tolist(),
+        openmm_version=mm.__version__,
+        force_fields=list(force_fields),
+        periodic=system.usesPeriodicBoundaryConditions(),
+        periodic_control=periodic_control,
+        nonbonded_cutoff_nm=_PME_CUTOFF_NM if periodic else None,
+        seeds=_SEEDS.copy(),
+        timestep_fs=1,
+        steps=steps,
+        interval=interval,
+    )
+    snapshot_sha256 = None
+    if from_snapshots is None:
+        baseline = {}
 
-    def capture(step, time_ps, positions, _captured, periodic_info):
-        baseline[step] = (time_ps, positions, periodic_info)
+        def capture(step, time_ps, positions, _captured, periodic_info):
+            baseline[step] = (time_ps, positions, periodic_info)
 
-    baseline_seconds = integrate(capture)
+        baseline_seconds = integrate(capture)
+    else:
+        saved, baseline, snapshot_sha256 = _read_snapshot_archive(from_snapshots)
+        differences = [
+            key for key, value in identity.items() if saved.get(key) != value
+        ]
+        if differences:
+            raise ValueError(
+                f'OpenMM snapshot archive differs in {", ".join(differences)}'
+            )
+        baseline_seconds = saved['baseline_seconds']
+
+    expected_steps = list(range(interval, steps + 1, interval))
+    if list(baseline) != expected_steps:
+        raise ValueError('The positions-only control did not report the expected steps')
+    expected_requests = _snapshot_requests(baseline)
+    if capture_snapshots is not None:
+        record = dict(identity, baseline_seconds=round(baseline_seconds, 6))
+        digest = _write_snapshot_archive(capture_snapshots, record, baseline)
+        return dict(
+            record,
+            snapshot_sha256=digest,
+            requested=expected_requests,
+            peak_rss_kib=getrusage(RUSAGE_SELF).ru_maxrss,
+        )
 
     def analyze(step, positions, periodic_info):
         return _analyze(source, selection, step, positions, periodic_info)
@@ -456,48 +581,20 @@ def run(
             frames, requested, timings = _buffered(
                 integrate, analyze, capacity=capacity, policy=policy
             )
-        expected_requests = [
-            _snapshot_metadata(step, time_ps, xyz, periodic_info)
-            for step, (time_ps, xyz, periodic_info) in baseline.items()
-        ]
         if requested != expected_requests:
             raise ValueError('The baseline and live requested snapshots differ')
-        for frame in frames:
-            step = frame['step']
-            _, xyz, periodic_info = baseline[step]
-            rebuilt = _result_record(analyze(step, xyz, periodic_info), periodic_info)
-            if any(frame[k] != value for k, value in rebuilt.items()) or rebuilt[
-                'context'
-            ]['structure_ids'] != [str(step)]:
-                raise ValueError(
-                    f'Offline replay changed the live result for step {step}'
-                )
+        if from_snapshots is None:
+            _verify_frames(frames, baseline, analyze)
     analyzed_steps = [row['step'] for row in frames]
     skipped_steps = timings.pop('skipped_steps', [])
-    expected_steps = list(range(interval, steps + 1, interval))
-    if (
-        list(baseline) != expected_steps
-        or sorted(analyzed_steps + skipped_steps) != expected_steps
-    ):
+    if sorted(analyzed_steps + skipped_steps) != expected_steps:
         raise ValueError('An OpenMM snapshot was duplicated or had no disposition')
     duration_ns = steps * 1e-6
     live_seconds = timings.pop('live_seconds')
     drained_seconds = timings.pop('drained_seconds')
     return dict(
-        case=case,
-        input_sha256=pdb_digest,
-        source_atom_count=atoms,
-        particle_count=system.getNumParticles(),
-        mapping_sha256=sha256(source_rows.tobytes()).hexdigest(),
-        source_atom_mapping=np.column_stack((source_indices, source_rows)).tolist(),
-        openmm_version=mm.__version__,
-        force_fields=force_fields,
-        periodic=system.usesPeriodicBoundaryConditions(),
-        periodic_control=periodic_control,
-        nonbonded_cutoff_nm=_PME_CUTOFF_NM if periodic else None,
-        timestep_fs=1,
-        steps=steps,
-        interval=interval,
+        identity,
+        snapshot_sha256=snapshot_sha256,
         engine='rust' if library else 'python',
         workers=workers,
         policy=policy or 'synchronous',
@@ -512,6 +609,106 @@ def run(
         skipped_steps=skipped_steps,
         frames=frames,
         **timings,
+    )
+
+
+def _verify_frames(frames, snapshots, analyze):
+    for frame in frames:
+        step = frame['step']
+        _, xyz, periodic_info = snapshots[step]
+        rebuilt = _result_record(analyze(step, xyz, periodic_info), periodic_info)
+        if any(frame.get(key) != value for key, value in rebuilt.items()) or rebuilt[
+            'context'
+        ]['structure_ids'] != [str(step)]:
+            raise ValueError(f'Offline replay changed the live result for step {step}')
+
+
+def _staged_frames(archive, digest, live):
+    if live.get('snapshot_sha256') != digest:
+        raise ValueError('The snapshot archive digest differs from the live receipt')
+    differences = [
+        key
+        for key, value in archive.items()
+        if key not in ('baseline_seconds', 'schema', 'requested')
+        and live.get(key) != value
+    ]
+    if differences:
+        raise ValueError(f'The live receipt differs in {", ".join(differences)}')
+    if live['requested'] != archive['requested']:
+        raise ValueError('The live receipt changed the requested snapshots')
+    requests = {row['step']: row for row in archive['requested']}
+    frames = live['frames']
+    if sorted([row['step'] for row in frames] + live['skipped_steps']) != list(
+        requests
+    ):
+        raise ValueError(
+            'An archived OpenMM snapshot was duplicated or had no disposition'
+        )
+    for frame in frames:
+        step = frame['step']
+        if any(frame.get(key) != value for key, value in requests[step].items()):
+            raise ValueError(
+                f'The live frame changed the snapshot metadata for step {step}'
+            )
+    return frames
+
+
+def verify_staged(
+    snapshot_path, live_path, library=None, workers=1, *, start=None, stop=None
+):
+    """Verify an inclusive range of accepted live steps without running OpenMM."""
+    if workers < 1 or (workers > 1 and library is None):
+        raise ValueError('Choose a native library to run DFND with multiple workers')
+    archive, snapshots, digest = _read_snapshot_archive(snapshot_path)
+    live_bytes = live_path.read_bytes()
+    frames = _staged_frames(archive, digest, json.loads(live_bytes))
+    lower = min(snapshots) if start is None else start
+    upper = max(snapshots) if stop is None else stop
+    selected = [frame for frame in frames if lower <= frame['step'] <= upper]
+    if not selected:
+        raise ValueError('The selected range contains no accepted OpenMM frames')
+
+    with TemporaryDirectory() as directory:
+        _, source, pdb_digest, selection, atoms = _pinned_source(
+            archive['case'], directory
+        )
+    inventory = AtomInventory(source, selection)
+    if (
+        pdb_digest != archive['input_sha256']
+        or atoms != archive['source_atom_count']
+        or inventory.indices.tolist()
+        != [row[0] for row in archive['source_atom_mapping']]
+    ):
+        raise ValueError(
+            'The snapshot archive differs from the pinned molecular selection'
+        )
+    if len(inventory.indices) != len(coordinates(source)[0]):
+        source = msm.extract(source, selection=inventory.indices)
+        selection = 'all'
+    if archive['periodic']:
+        expanded_radius = _expanded_radius(inventory)
+        for _, xyz, periodic_info in snapshots.values():
+            margin = _isolated_image_margin(
+                xyz, np.asarray(periodic_info['box_nm']), expanded_radius
+            )
+            if float(margin) != periodic_info['isolated_image_margin_nm']:
+                raise ValueError(
+                    'The periodic snapshot image certificate did not replay'
+                )
+
+    def analyze(step, xyz, periodic_info):
+        return _analyze(source, selection, step, xyz, periodic_info)
+
+    started = perf_counter()
+    with native_clipping(library, workers=workers) if library else nullcontext():
+        _verify_frames(selected, snapshots, analyze)
+    return dict(
+        snapshot_sha256=digest,
+        live_receipt_sha256=sha256(live_bytes).hexdigest(),
+        verified_steps=[frame['step'] for frame in selected],
+        offline_seconds=round(perf_counter() - started, 6),
+        peak_rss_kib=getrusage(RUSAGE_SELF).ru_maxrss,
+        workers=workers,
     )
 
 
@@ -598,7 +795,42 @@ if __name__ == '__main__':
     parser.add_argument(
         '--check', type=Path, help='check the saved snapshot and result fingerprints'
     )
+    stages = parser.add_mutually_exclusive_group()
+    stages.add_argument(
+        '--capture-snapshots',
+        type=Path,
+        help='write the positions-only control archive',
+    )
+    stages.add_argument(
+        '--from-snapshots', type=Path, help='run live against a saved control archive'
+    )
+    parser.add_argument(
+        '--verify-receipt',
+        type=Path,
+        help='verify a staged live receipt against --from-snapshots',
+    )
+    parser.add_argument('--start-step', type=int, help='first offline step, inclusive')
+    parser.add_argument('--stop-step', type=int, help='last offline step, inclusive')
     args = parser.parse_args()
+    if args.verify_receipt is not None:
+        if args.from_snapshots is None or args.check is not None:
+            parser.error(
+                '--verify-receipt requires --from-snapshots and replaces --check'
+            )
+        result = verify_staged(
+            args.from_snapshots,
+            args.verify_receipt,
+            args.rust_library,
+            args.workers,
+            start=args.start_step,
+            stop=args.stop_step,
+        )
+        print(json.dumps(result, sort_keys=True))
+        raise SystemExit()
+    if args.start_step is not None or args.stop_step is not None:
+        parser.error('--start-step and --stop-step require --verify-receipt')
+    if args.capture_snapshots is not None and args.check is not None:
+        parser.error('--check applies to a live run')
     result = run(
         args.rust_library,
         args.workers,
@@ -608,6 +840,8 @@ if __name__ == '__main__':
         capacity=args.capacity,
         periodic=args.periodic,
         case=args.system,
+        capture_snapshots=args.capture_snapshots,
+        from_snapshots=args.from_snapshots,
     )
     if args.check:
         _check_replay(result, json.loads(args.check.read_text()))

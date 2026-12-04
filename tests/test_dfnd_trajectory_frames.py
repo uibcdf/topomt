@@ -363,3 +363,60 @@ def test_buffered_openmm_service_time_includes_fingerprinting(monkeypatch):
     assert timings['live_seconds'] == 7.0
     record = dict(frames=frames, input_sha256='input', mapping_sha256='map')
     assert openmm_frames._checkpoint(record)['frames'] == [{**requested[0], 'id': 8}]
+
+
+def test_openmm_snapshot_archive_preserves_coordinates_and_rejects_corruption(tmp_path):
+    from devtools.benchlab import openmm_frames
+
+    path = tmp_path / 'snapshots.npz'
+    coordinates = np.arange(9, dtype=float).reshape(3, 3)
+    periodic_info = {
+        'box_nm': np.diag([4.0, 4.0, 4.0]).tolist(),
+        'isolated_image_margin_nm': 0.25,
+    }
+    baseline = {8: (0.008, coordinates, periodic_info)}
+    record = dict(periodic=True, source_atom_count=3, steps=8, interval=8)
+    digest = openmm_frames._write_snapshot_archive(path, record, baseline)
+    received, snapshots, received_digest = openmm_frames._read_snapshot_archive(path)
+    time_ps, positions, periodic = snapshots[8]
+    assert digest == received_digest
+    assert {key: received[key] for key in record} == record
+    assert positions.tobytes() == coordinates.tobytes()
+    assert time_ps == 0.008
+    assert periodic == periodic_info
+    with pytest.raises(FileExistsError):
+        openmm_frames._write_snapshot_archive(path, record, baseline)
+
+    with np.load(path, allow_pickle=False) as archive:
+        metadata = archive['metadata']
+    np.savez_compressed(path, metadata=metadata, positions_nm=coordinates[None] + 1)
+    with pytest.raises(ValueError, match='Snapshot coordinate digest'):
+        openmm_frames._read_snapshot_archive(path)
+
+
+def test_openmm_staged_replay_requires_the_bound_archive_and_all_step_dispositions():
+    from devtools.benchlab.openmm_frames import _staged_frames
+
+    requested = [
+        {'step': step, 'coordinates_nm_sha256': str(step)} for step in (8, 16, 24)
+    ]
+    identity = {'case': '2lyz', 'source_atom_mapping': [[1, 3], [2, 4]]}
+    archive = dict(identity, requested=requested, schema=1)
+    live = dict(
+        identity,
+        requested=requested,
+        frames=[dict(requested[0], result='fingerprint'), requested[2]],
+        skipped_steps=[16],
+        snapshot_sha256='archive-digest',
+    )
+    assert _staged_frames(archive, 'archive-digest', live) == live['frames']
+    with pytest.raises(ValueError, match='archive digest'):
+        _staged_frames(archive, 'other-digest', live)
+    with pytest.raises(ValueError, match='disposition'):
+        _staged_frames(archive, 'archive-digest', {**live, 'skipped_steps': []})
+    changed = {
+        **live,
+        'frames': [{**requested[0], 'coordinates_nm_sha256': 'bad'}, requested[2]],
+    }
+    with pytest.raises(ValueError, match='snapshot metadata'):
+        _staged_frames(archive, 'archive-digest', changed)
