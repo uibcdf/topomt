@@ -1,5 +1,9 @@
 # DFND notebook laboratory checkpoint
 
+The [shared-data checkpoint](../shared_development_data.md#dfnd-comparison-checkpoint)
+preserves the paused deep-well and long-pore comparison. It locates the
+received inputs, native observations and partial independent proofs.
+
 **Strict concavity checks.** The [BenchLab receiving panel](../../docs/content/benchlab/synthetic/strict_concavities.md)
 now follows independently checked regions into `Void`, `Pocket` and `Channel`
 objects and checks their `Mouth` children. It includes a proper rotation of the

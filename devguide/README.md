@@ -6,6 +6,8 @@ for the current checkout, recovered local work, private development assets and
 GitHub remains unavailable and must not be contacted.
 The [retirement checkpoint](forgejo_retirement_2026_11_20.md) records removal of
 the former `repos@uibcdf/topomt` checkout and the completed continuity checks.
+The [shared development data guide](shared_development_data.md) gives the
+Ixtlilton storage paths for unversioned datasets and retained run evidence.
 
 [Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
 GitHub issue mappings and recovery status.

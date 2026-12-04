@@ -103,6 +103,10 @@ resolved task; recover the inaccessible records when account access returns.
 
 ## Private local assets
 
+The [shared-data guide](shared_development_data.md) records the later move of
+retained project data to shared storage and documents access through the same
+checkout-relative paths.
+
 Local research material is received outside Git under the same relative paths:
 `.cache/`, `.molsyssuite/` and `.molsyssuite-tools/`. This includes raw runs,
 prepared structures, notebook outputs, original-provider builds, exact nested

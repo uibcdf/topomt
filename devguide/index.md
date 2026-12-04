@@ -26,6 +26,8 @@ see [the retirement checkpoint](forgejo_retirement_2026_11_20.md).
    follow [validation and tests](validation_and_tests.md).
 5. For a machine transfer, follow [the migration handoff](migration_handoff.md)
    before relying on a fresh clone or old temporary artifact paths.
+   Use [shared development data](shared_development_data.md) to find the
+   retained unversioned inputs and run evidence on Ixtlilton.
 
 ## Find the relevant contract
 

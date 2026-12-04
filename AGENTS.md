@@ -39,6 +39,19 @@ Use them when reviewing external implementations; inspect their exact revision
 and local changes before using or updating a checkout as a reference. The local
 inventory is described in `devguide/engine_references.md`.
 
+### Shared development data on Ixtlilton
+
+Store retained unversioned benchmark inputs, test fixtures and scientific run
+evidence that developers need under `/fast_data_2/MolI/topomt/local_data/`.
+Preserve access for the `moli-users` group and document the shared path and
+data identity in the owning study or development record. Use the existing
+compatibility links for workflows that refer to `.cache/`. Follow
+[the shared data guide](devguide/shared_development_data.md) for access,
+retention and migration. Keep per-user state in private storage and use the
+approved site scratch for transient runs.
+
+### DFND development
+
 DFND working direction (2026-11-07): develop the native method one synthetic
 case at a time, guided by its independently justified geometry and observed
 behaviour. Freeze inputs/references, inspect raw and public results, and make
