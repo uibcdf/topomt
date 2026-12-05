@@ -25,6 +25,8 @@ inspect every region in the finite hull of the atomic centers.
 | [Open U-shaped channel](open_u_channel/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children on one plane |
 | [Tapered tube](conical_channel/index.md) | 0.6 / 1.4 | 2 | 1 | One `Pocket` and one `Void` at each probe |
 | Tapered tube | 2.4 | 1 | 1 | One `Pocket` |
+| [Shell with mixed atomic radii](mixed_radii_shell/index.md) | 1.4 | 1 | 4 | One `Channel` with four `Mouth` children |
+| Same shell centers, uniform radius | 1.4 | 1 | 1 | One `Pocket` with one `Mouth` |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

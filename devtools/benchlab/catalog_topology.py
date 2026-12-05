@@ -24,15 +24,23 @@ PDBS = {
         ('branched_tube_y', 'branched_tube_y'),
         ('u_channel', 'pathological_u_channel'),
         ('conical_channel', 'pathological_conical_channel'),
+        ('mixed_radii_shell', 'pathological_mixed_radii_shell'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'
+PDBS['mixed_radii_shell_uniform'] = STUDIES / 'mixed_radii_shell' / 'uniform.pdb'
 CASES = tuple(PDBS)
+REFERENCE_VARIANTS = {
+    'mixed_radii_shell_uniform': STUDIES
+    / 'mixed_radii_shell'
+    / 'uniform_reference_v1.json',
+}
 
 
 def read_reference(case: str) -> dict:
     """Read the portable receipt and bind it to the original catalog file."""
-    receipt = json.loads((STUDIES / case / 'reference_v1.json').read_text())
+    path = REFERENCE_VARIANTS.get(case, STUDIES / case / 'reference_v1.json')
+    receipt = json.loads(path.read_text())
     if (
         receipt['schema'] != 'topomt.benchlab.catalog-topology-reference/1'
         or receipt['case'] != case

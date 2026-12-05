@@ -166,7 +166,7 @@ documented tolerance band around the threshold instead of a hard `>=`.
 ### Disease 4 — Quantification, radius model, bodies, topology
 | PDB / system | case | probe | current (wrong) | ideal |
 |---|---|---|---|---|
-| `pathological_mixed_radii_shell` | noble-gas mixed-radii wall | 1.4 | differs from uniform argon (same coords) | stable |
+| [`pathological_mixed_radii_shell`](../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | mixed-radii and argon walls on the same centers | 1.4 | different families in the local gate study | preserve the independently checked connectivity for each radius assignment |
 | `pathological_two_balls` | two convex balls with a gap | 1.4 | phantom inter-body pocket | 0 (label bodies first) |
 | volume accuracy (`hollow_sphere_void`) | void volume vs analytic | 1.4 | estimate ~+40% vs analytic | within a few % |
 | isolated outlier (`hollow_sphere` + far atom) | one atom 100 Å away | 1.4 | adds a phantom component | unchanged |

@@ -420,7 +420,8 @@ CATALOG = [
         'pathological_mixed_radii_shell',
         lambda: syn.mixed_radii_shell(10.0, 4.3, seed=0),
         1.4,
-        'FAIL: noble-gas mixed-radii wall reclassifies vs uniform argon (radius model; He/Ne/Ar/Kr/Xe)',
+        'same centers with mixed or uniform radii, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md)',
     ),
     # second sweep: systematic mechanism coverage
     (

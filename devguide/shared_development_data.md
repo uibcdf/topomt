@@ -146,3 +146,10 @@ Its `SHA256SUMS` covers 32 files and has digest
 `71c113154adf40596e7d8d234f4fba90eaad3214cea8cc435c3bd56b9fb62d41`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#tapered-tube-axial-reach--2026-12-05)
 records the results and resource measurements.
+
+`benchlab/mixed-radii-shell-2026-12-05/` holds both exact models, proofs,
+anchors and native comparisons for the mixed and uniform shell. Its
+`SHA256SUMS` covers 22 files and has digest
+`8bc6e0e5b28216ca3c9a3fab775c67f2972fa4eb2eb4311c66684fc888332012`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#mixed-and-uniform-shell-radii--2026-12-05)
+records the scoped agreement on both radius assignments.

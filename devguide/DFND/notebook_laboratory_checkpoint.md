@@ -1,5 +1,26 @@
 # DFND notebook laboratory checkpoint
 
+## Mixed and uniform shell radii — 2026-12-05
+
+The [paired shell study](../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md)
+checks the same 68 centers and 132 exact hull planes at 1.4 Å. The original
+PDB assigns five element radii from 1.40 to 2.16 Å. The control assigns 1.88 Å
+to every center. The complete physical partition has one region containing
+the origin in each model. The element radii give four hull openings and the
+uniform radii give one. All six axial endpoints are blocked in both models.
+
+Both strict backends on `e433781` match 148 region witnesses and six
+hull-face witnesses across the two models. The public hierarchy gives one
+four-mouth `Channel` in the mixed shell and one one-mouth `Pocket` in the
+uniform shell. The radius assignment accounts for the change in this
+fixed geometry.
+
+The serial comparisons take 77.92 s and 66.75 s with peak RSS at most
+292,820 KiB. Both notebooks execute in `MolI_dev@3.14`. Five selected tests
+pass, and Sphinx renders the three study pages with four verified downloads.
+The [shared bundle](../shared_development_data.md#dfnd-comparison-checkpoint)
+stores the exact models, complete proofs and comparison outputs.
+
 ## Tapered tube axial reach — 2026-12-05
 
 The [tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md)

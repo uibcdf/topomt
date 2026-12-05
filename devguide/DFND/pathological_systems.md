@@ -146,6 +146,12 @@ reason about the surface a sparse patch represents, not just the present atoms.
 
 ## F11 — Classification depends on the radius model
 
+The [paired shell study](../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md)
+checks the actual radii at 1.4 Å on the same 68 centers. Four openings with
+mixed radii become one with uniform argon. The independent topology and
+strict DFND agree on both assignments. The earlier local gate observation
+below retains its historical scope.
+
 On the **same coordinates**, different per-atom radius distributions reclassify
 the cavity as void / pocket / channel (`R_gate` is exact only for equal radii;
 the plane of centres stops being a mirror plane when radii differ). Real atoms

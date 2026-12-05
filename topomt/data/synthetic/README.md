@@ -80,7 +80,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `pathological_thin_tube_r30.pdb` | 36 | 1.4 | FAIL: thin tube produces a spurious void (ideal: 1 channel) | 3x pocket, 1x void |
 | `thin_tube_r35.pdb` | 42 | 1.4 | reference: at r=3.5 the tube is finally recognised as a channel | 1x channel, 1x pocket |
 | `pathological_patchy_sphere.pdb` | 98 | 1.4 | FAIL: closed sphere with a sparsely-sampled hemisphere reads as open (ideal: void) | 1x channel |
-| `pathological_mixed_radii_shell.pdb` | 68 | 1.4 | FAIL: noble-gas mixed-radii wall reclassifies vs uniform argon (radius model; He/Ne/Ar/Kr/Xe) | 1x channel |
+| `pathological_mixed_radii_shell.pdb` | 68 | 1.4 | same centers with mixed or uniform radii, checked in [BenchLab](../../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | 1x channel |
 | `pathological_marginal_gate_sphere.pdb` | 86 | 1.4 | FAIL: wall gate at the probe threshold -> void/pocket/channel flickers with the seed | 1x channel |
 | `pathological_oblate_void.pdb` | 183 | 1.4 | FAIL: thin slit-shaped void fragments into two voids (ideal: 1) | 5x pocket, 2x void |
 | `pathological_conical_channel.pdb` | 48 | 1.4 | tapered tube with one accessible end at all three probes, checked in [BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md) | 4x pocket |
