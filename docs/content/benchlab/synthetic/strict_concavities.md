@@ -44,6 +44,14 @@ inspect every region in the finite hull of the atomic centers.
 | Cryptic chamber | 1.4 | 2 | 0 | Two `Void` features |
 | [Percolating cavities](swiss_cheese_percolating/index.md) | 1.4 | 1 | 92 | One 92-mouth `Channel` containing all 27 nominal chamber centers |
 | Percolating cavities | 2.2 | 1 | 6 | One six-mouth `Channel` containing the same 27 centers |
+| [Argon cube](argon_cube/index.md) | 1.3 / 1.4 / 1.4005 | 1 | 0 | One `Void` at each probe |
+| Argon cube | 1.4006 | 0 | 0 | Empty, with all six tetrahedra retained in the dry graph |
+| [Asymmetric dumbbell](asymmetric_dumbbell/index.md) | 1.4 | 1 | 0 | One `Void` with a path between the unequal chambers |
+| Asymmetric dumbbell | 2.2 | 2 | 0 | Two `Void` features containing separate chamber centers |
+| [Shell with unequal openings](two_openings_pinhole/index.md) | 1.0 | 1 | 2 | One `Channel` with two `Mouth` children, one off axis near the small cap |
+| Shell with unequal openings | 1.4 | 1 | 1 | One `Pocket` with a `Mouth` near the large cap |
+| [Cavity with a solid island](void_with_island/index.md) | 1.4 / 2.2 | 1 | 0 | One `Void` at each probe, with a certified detour at 1.4 Å |
+| [Surface groove](surface_groove/index.md) | 1.4 / 2.2 | 1 | 1 | One `Pocket` with longitudinal passage and one upper `Mouth` |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

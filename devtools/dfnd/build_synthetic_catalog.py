@@ -44,8 +44,9 @@ CATALOG = [
         'argon_cube',
         lambda: syn.argon_cube(),
         1.3,
-        'simplest cell: 8 argon at cube vertices, body diagonal = 2*(r_Ar+r_probe); '
-        'void at probe<1.4, marginal/empty at exactly 1.4 (threshold knife-edge)',
+        '8 argon vertices of a cube with a nominal closure radius of 1.4 Å. '
+        'The frozen PDB closes between 1.4005 and 1.4006 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/argon_cube/index.md)',
     ),
     (
         'tetrahedron_void',
@@ -144,8 +145,8 @@ CATALOG = [
         'surface_groove',
         lambda: syn.surface_groove(seed=0),
         1.4,
-        'elongated open trench: characterize elongation, depth and boundaries; '
-        'morphological interpretation remains provisional',
+        'elongated open trench with a checked longitudinal route and one upper opening in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/surface_groove/index.md)',
     ),
     (
         'surface_cleft',
@@ -200,7 +201,8 @@ CATALOG = [
             opening1_half_angle_deg=35.0, opening2_half_angle_deg=10.0, seed=0
         ),
         1.4,
-        'pinhole second mouth does not register -> pocket (marginal mouth)',
+        'the off-axis mouth near the small cap is free at 1.0 Å and closes by 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md)',
     ),
     (
         'two_openings_open',
@@ -215,7 +217,8 @@ CATALOG = [
         'asymmetric_dumbbell',
         lambda: syn.asymmetric_dumbbell(8.0, 5.0, 11.0, seed=0),
         1.4,
-        'unequal chambers + offset throat: 1 void @1.4, 2 voids @2.2',
+        'unequal chambers with a certified detour at 1.4 Å and separate voids at 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md)',
     ),
     (
         'swiss_cheese_percolating',
@@ -234,7 +237,8 @@ CATALOG = [
         'void_with_island',
         lambda: syn.void_with_island(11.0, 3.0, seed=0),
         1.4,
-        'solid island inside a void -> still one void (genus not tracked)',
+        'connected cavity with an internal obstruction, checked at 1.4 and 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/void_with_island/index.md)',
     ),
     (
         'helical_tube',
@@ -654,8 +658,10 @@ def _write_readme(
         '',
         'DFND tests build with the explicit argon radius (1.88 A) via',
         '`DelaunayFlowNetwork.from_coordinates_and_radii`; these PDBs are for sharing and cross-algorithm',
-        'comparison (CASTp/fpocket re-derive radii from the element). The last column is',
-        f'the DFND family summary at the listed probe (significant = >= {SIGNIFICANT_RESIDENTS} resident nodes).',
+        'comparison (CASTp/fpocket re-derive radii from the element). The last column',
+        'preserves the recorded catalog results. The generator summarizes `local_capacity`',
+        f'families with at least {SIGNIFICANT_RESIDENTS} resident nodes. BenchLab links give',
+        'the independently checked strict regions and openings of the frozen PDBs.',
         '',
         '| File | Atoms | Probe (A) | Intended study / historical expectation | Recorded DFND families (significant) |',
         '|---|---:|---:|---|---|',

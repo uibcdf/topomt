@@ -16,12 +16,14 @@ The original alias bytes are preserved; these are not independent geometries.
 
 DFND tests build with the explicit argon radius (1.88 A) via
 `DelaunayFlowNetwork.from_coordinates_and_radii`; these PDBs are for sharing and cross-algorithm
-comparison (CASTp/fpocket re-derive radii from the element). The last column is
-the DFND family summary at the listed probe (significant = >= 5 resident nodes).
+comparison (CASTp/fpocket re-derive radii from the element). The last column
+preserves the recorded catalog results. The generator summarizes `local_capacity`
+families with at least 5 resident nodes. BenchLab links give
+the independently checked strict regions and openings of the frozen PDBs.
 
 | File | Atoms | Probe (A) | Intended study / historical expectation | Recorded DFND families (significant) |
 |---|---:|---:|---|---|
-| `argon_cube.pdb` | 8 | 1.3 | simplest cell: 8 argon at cube vertices, body diagonal = 2*(r_Ar+r_probe); void at probe<1.4, marginal/empty at exactly 1.4 (threshold knife-edge) | 1x void |
+| `argon_cube.pdb` | 8 | 1.3 | 8 argon vertices of a cube with a nominal closure radius of 1.4 Å. The frozen PDB closes between 1.4005 and 1.4006 Å in [BenchLab](../../../docs/content/benchlab/synthetic/argon_cube/index.md) | 1x void |
 | `tetrahedron_void.pdb` | 4 | 1.4 | minimal 4-atom cell (sanity baseline) | (none significant) |
 | `hollow_sphere_void.pdb` | 103 | 1.4 | one enclosed void (0 mouths) | 1x void |
 | `hollow_sphere_pocket.pdb` | 96 | 1.4 | one polar opening -> pocket (1 mouth) | 1x pocket |
@@ -37,7 +39,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `two_voids_gap14.pdb` | 132 | 1.4 | two disjoint hollow spheres -> two separate voids (counting) | 1x pocket, 2x void |
 | `surface_bowl_shallow_d2.pdb` | 92 | 1.4 | shallow dent -> open pocket + surface texture | 1x pocket |
 | `surface_bowl_deep_d6.pdb` | 220 | 1.4 | deeper bowl -> dominant open pocket + surface texture | 1x pocket |
-| `surface_groove.pdb` | 240 | 1.4 | elongated open trench: characterize elongation, depth and boundaries; morphological interpretation remains provisional | Not characterized |
+| `surface_groove.pdb` | 240 | 1.4 | elongated open trench with a checked longitudinal route and one upper opening in [BenchLab](../../../docs/content/benchlab/synthetic/surface_groove/index.md) | Not characterized |
 | `surface_cleft.pdb` | 1583 | 1.4 | deep open concavity: characterize depth and occlusion; distinguish a cleft from a shallow groove | Not characterized |
 | `surface_funnel.pdb` | 557 | 1.4 | inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif | Not characterized |
 | `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
@@ -45,12 +47,12 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `curved_tube_120.pdb` | 144 | 1.4 | a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1x channel, 1x pocket |
 | `flask_neck_narrow.pdb` | 94 | 1.4 | narrow neck seals chamber -> void + neck pocket (throat gating) | 1x pocket, 1x void |
 | `flask_neck_wide.pdb` | 114 | 1.4 | wide neck -> open pocket (throat open, no void) | 2x pocket |
-| `two_openings_pinhole.pdb` | 93 | 1.4 | pinhole second mouth does not register -> pocket (marginal mouth) | 1x pocket, 2 dry bodies |
+| `two_openings_pinhole.pdb` | 93 | 1.4 | the off-axis mouth near the small cap is free at 1.0 Å and closes by 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | 1x pocket, 2 dry bodies |
 | `two_openings_open.pdb` | 89 | 1.4 | both mouths register -> channel (2 mouths) | 1x channel, 2 dry bodies |
-| `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers + offset throat: 1 void @1.4, 2 voids @2.2 | 2x pocket, 1x void |
+| `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers with a certified detour at 1.4 Å and separate voids at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | 2x pocket, 1x void |
 | `swiss_cheese_percolating.pdb` | 152 | 1.4 | 27 connected chamber centers with 92 or six openings, checked in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1x pocket |
 | `swiss_cheese_sparse.pdb` | 261 | 1.4 | wider-spaced voids -> partially separated cavities | 5x pocket, 1x void |
-| `void_with_island.pdb` | 131 | 1.4 | solid island inside a void -> still one void (genus not tracked) | 1x void |
+| `void_with_island.pdb` | 131 | 1.4 | connected cavity with an internal obstruction, checked at 1.4 and 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/void_with_island/index.md) | 1x void |
 | `helical_tube.pdb` | 384 | 1.4 | helical channel -> 1 channel (2 mouths), complex 3D path | 1x channel, 2x pocket |
 | `onion_shells_3.pdb` | 517 | 1.4 | three concentric shells -> three nested voids | 3x void |
 | `sliver_sheet.pdb` | 36 | 1.4 | flat sheet: no false tunnel/void (alpha-shape sliver trap) | 2x pocket |

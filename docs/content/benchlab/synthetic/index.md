@@ -57,6 +57,11 @@ parallel_plates/index
 oblate_void/index
 flask_cryptic/index
 swiss_cheese_percolating/index
+argon_cube/index
+asymmetric_dumbbell/index
+two_openings_pinhole/index
+void_with_island/index
+surface_groove/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -100,6 +105,11 @@ Volume definitions and precision <volume_measurements>
 | [Flattened cavity](oblate_void/index.md) | Does the sampled shallow chamber form a connected slit? | Two independently separated voids at 1.4 Å give way to complete exclusion at 2.2 Å. |
 | [Cryptic chamber](flask_cryptic/index.md) | Can the probe reach a narrow neck when the axial segment is blocked? | A checked detour connects the chamber to its mouth at 1.0 Å. The chamber is sealed at 1.4 Å. |
 | [Percolating cavities](swiss_cheese_percolating/index.md) | Can a network of chambers stay connected as exterior openings close? | All 27 nominal chamber centers remain connected as the openings fall from 92 to six. |
+| [Argon cube](argon_cube/index.md) | Where does the enclosed cavity disappear on the frozen input? | The exact closure lies between 1.4005 and 1.4006 Å. Both backends resolve the bracket. |
+| [Asymmetric dumbbell](asymmetric_dumbbell/index.md) | Can a probe cross an offset throat when the axial segment is blocked? | An exact detour joins the two chamber centers at 1.4 Å. The centers belong to separate voids at 2.2 Å. |
+| [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
+| [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
+| [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | A 16 Å longitudinal segment and access to the same upper opening are clear at 1.4 and 2.2 Å. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

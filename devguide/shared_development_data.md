@@ -182,3 +182,12 @@ their serial resource measurements. Its `SHA256SUMS` covers 147 files with
 digest `fb78876204bdc6448b0f1d686e0fb1c2945ce21eeddc0a70ed34c17ce722c1f4`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#five-further-concavity-controls--2026-12-05)
 records the verified geometry and ownership for each profile.
+
+`benchlab/closure-passage-island-controls-2026-12-05/` contains the twelve
+profiles of the argon cube, asymmetric dumbbell, shell with unequal openings,
+cavity with a solid island and surface groove. It retains the exact proofs,
+anchors, raw Python and Rust graphs, serial stage measurements and the local
+hull work limits used for the island. Its `SHA256SUMS` covers 182 files with
+digest `8ffea7dc20eb794a5f50c76409df1d707ef2555baba3fa7c9a0f34ef5f1a1a6e`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#five-cavity-and-passage-controls-2026-12-05)
+records the topology and public receiving for the five units.

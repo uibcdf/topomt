@@ -1,0 +1,550 @@
+{
+  "atom_radius_nm": [
+    "3386706919782613",
+    "18014398509481984"
+  ],
+  "case": "argon_cube",
+  "n_atoms": 8,
+  "pdb_sha256": "654517d726b523cf496e6e2e5f3d0394f4f8dfebb6a312e88973f3b495f09997",
+  "profiles": [
+    {
+      "analytic": {
+        "center_clearance_margin_squared_nm": "8428499721553803535112312138111/1298074214633706907132624082305024",
+        "face_max_clearance_margin_squared_nm": "-19068242906251895706595712756257/649037107316853453566312041152512",
+        "n_boundary_patches": 0,
+        "n_components": 1
+      },
+      "anchor_connections": {},
+      "certificate_sha256": "3c1730bf0f4f22cd956c4e9143ba436f3ad42e17c534cb6d694db5927679a360",
+      "checked_center_hull_model_sha256": "8e54ba89e148b05c2b2a75f0cd4cfa2fd070f892fdb5bd40bce0f324d816df09",
+      "checked_paths": {},
+      "hull_planes": [
+        [
+          "-36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "-36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "-36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ]
+      ],
+      "input_box_model_sha256": "ad978b8cdd7d7457fb3020e064b331e794cb2394aa1c04aa7dc05c17cc721c03",
+      "named_points": {
+        "center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "8e54ba89e148b05c2b2a75f0cd4cfa2fd070f892fdb5bd40bce0f324d816df09",
+          "point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1",
+          "root_point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "topology_certificate_sha256": "3c1730bf0f4f22cd956c4e9143ba436f3ad42e17c534cb6d694db5927679a360"
+        },
+        "face_center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "8e54ba89e148b05c2b2a75f0cd4cfa2fd070f892fdb5bd40bce0f324d816df09",
+          "point": [
+            [
+              "6823854155391775",
+              "36028797018963968"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null,
+          "topology_certificate_sha256": "3c1730bf0f4f22cd956c4e9143ba436f3ad42e17c534cb6d694db5927679a360"
+        }
+      },
+      "opening_points_nm": [],
+      "probe_angstroms": 1.3,
+      "probe_nm": [
+        "1170935903116329",
+        "9007199254740992"
+      ],
+      "public_families": {
+        "void": 1
+      },
+      "reference_openings": 0,
+      "reference_regions": 1,
+      "regions": [
+        {
+          "openings": [],
+          "region_id": "REG-1",
+          "representative_nm": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "analytic": {
+        "center_clearance_margin_squared_nm": "21470147510036429969984639557/649037107316853453566312041152512",
+        "face_max_clearance_margin_squared_nm": "-46522045239037522088363768371511/1298074214633706907132624082305024",
+        "n_boundary_patches": 0,
+        "n_components": 1
+      },
+      "anchor_connections": {},
+      "certificate_sha256": "fe951ac43099414597b77e1c5f6b854cd99c795ccba691ec10ca5368bca901ea",
+      "checked_center_hull_model_sha256": "0caeb23b05370ee66fbcf4bc8f55bec75ae634643548be754ac63c1d607df9d6",
+      "checked_paths": {},
+      "hull_planes": [
+        [
+          "-36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "-36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "-36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ]
+      ],
+      "input_box_model_sha256": "ce03ca2af21499780824573c0e416bce2b87f35c03ae2187dc9fafb18c03ba1c",
+      "named_points": {
+        "center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "0caeb23b05370ee66fbcf4bc8f55bec75ae634643548be754ac63c1d607df9d6",
+          "point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1",
+          "root_point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "topology_certificate_sha256": "fe951ac43099414597b77e1c5f6b854cd99c795ccba691ec10ca5368bca901ea"
+        },
+        "face_center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "0caeb23b05370ee66fbcf4bc8f55bec75ae634643548be754ac63c1d607df9d6",
+          "point": [
+            [
+              "6823854155391775",
+              "36028797018963968"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null,
+          "topology_certificate_sha256": "fe951ac43099414597b77e1c5f6b854cd99c795ccba691ec10ca5368bca901ea"
+        }
+      },
+      "opening_points_nm": [],
+      "probe_angstroms": 1.4,
+      "probe_nm": [
+        "5044031582654955",
+        "36028797018963968"
+      ],
+      "public_families": {
+        "void": 1
+      },
+      "reference_openings": 0,
+      "reference_regions": 1,
+      "regions": [
+        {
+          "openings": [],
+          "region_id": "REG-1",
+          "representative_nm": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "analytic": {
+        "center_clearance_margin_squared_nm": "360215594531742318033474975/1298074214633706907132624082305024",
+        "face_max_clearance_margin_squared_nm": "-23282312659231531602992852087825/649037107316853453566312041152512",
+        "n_boundary_patches": 0,
+        "n_components": 1
+      },
+      "anchor_connections": {},
+      "certificate_sha256": "860b742e84b707a92ba6a6b934d9363da729fef6cd03e1178b6525c9d74fbf52",
+      "checked_center_hull_model_sha256": "c651d83a2610f18782ffae0e0f8e198fc655ab7e4fef8ad18d0dd59eb69e8669",
+      "checked_paths": {},
+      "hull_planes": [
+        [
+          "-36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "-36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "-36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ]
+      ],
+      "input_box_model_sha256": "d0eaaab25b0bd20f59045293245cba527d002baa396ec91be1e046d7b3f5c46e",
+      "named_points": {
+        "center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "c651d83a2610f18782ffae0e0f8e198fc655ab7e4fef8ad18d0dd59eb69e8669",
+          "point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1",
+          "root_point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "topology_certificate_sha256": "860b742e84b707a92ba6a6b934d9363da729fef6cd03e1178b6525c9d74fbf52"
+        },
+        "face_center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "c651d83a2610f18782ffae0e0f8e198fc655ab7e4fef8ad18d0dd59eb69e8669",
+          "point": [
+            [
+              "6823854155391775",
+              "36028797018963968"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null,
+          "topology_certificate_sha256": "860b742e84b707a92ba6a6b934d9363da729fef6cd03e1178b6525c9d74fbf52"
+        }
+      },
+      "opening_points_nm": [],
+      "probe_angstroms": 1.4005,
+      "probe_nm": [
+        "315364563906619",
+        "2251799813685248"
+      ],
+      "public_families": {
+        "void": 1
+      },
+      "reference_openings": 0,
+      "reference_regions": 1,
+      "regions": [
+        {
+          "openings": [],
+          "region_id": "REG-1",
+          "representative_nm": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "analytic": {
+        "center_clearance_margin_squared_nm": "-8156579135109989966494390525/1298074214633706907132624082305024",
+        "face_max_clearance_margin_squared_nm": "-23286571056596352469135116020575/649037107316853453566312041152512",
+        "n_boundary_patches": 0,
+        "n_components": 0
+      },
+      "anchor_connections": {},
+      "certificate_sha256": "435ee512f5f84daed8e45717df1b36b97513f96c48d47cad5359f57a13ad74ef",
+      "checked_center_hull_model_sha256": "aa9e5232599550e23435eb75bbdb5b51d6e96e8e3450f76b89438f3b3ba2bf3e",
+      "checked_paths": {},
+      "hull_planes": [
+        [
+          "-36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "-36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "-36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "0",
+          "36028797018963968",
+          "6823854155391775"
+        ],
+        [
+          "0",
+          "36028797018963968",
+          "0",
+          "6823854155391775"
+        ],
+        [
+          "36028797018963968",
+          "0",
+          "0",
+          "6823854155391775"
+        ]
+      ],
+      "input_box_model_sha256": "e8c6df34ad19ca2658feb6db443f38649ee5039f8096c6b3c6729d3db4ffd219",
+      "named_points": {
+        "center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "aa9e5232599550e23435eb75bbdb5b51d6e96e8e3450f76b89438f3b3ba2bf3e",
+          "point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null,
+          "topology_certificate_sha256": "435ee512f5f84daed8e45717df1b36b97513f96c48d47cad5359f57a13ad74ef"
+        },
+        "face_center": {
+          "boundary_patch_id": null,
+          "length_unit": "nm",
+          "model_sha256": "aa9e5232599550e23435eb75bbdb5b51d6e96e8e3450f76b89438f3b3ba2bf3e",
+          "point": [
+            [
+              "6823854155391775",
+              "36028797018963968"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null,
+          "topology_certificate_sha256": "435ee512f5f84daed8e45717df1b36b97513f96c48d47cad5359f57a13ad74ef"
+        }
+      },
+      "opening_points_nm": [],
+      "probe_angstroms": 1.4006,
+      "probe_nm": [
+        "2523096655238047",
+        "18014398509481984"
+      ],
+      "public_families": {},
+      "reference_openings": 0,
+      "reference_regions": 0,
+      "regions": []
+    }
+  ],
+  "projection": [
+    0,
+    1
+  ],
+  "schema": "topomt.benchlab.catalog-topology-reference/1",
+  "title": "Argon cube"
+}

@@ -105,13 +105,12 @@ def _finalize(coords, atom_radius, jitter, seed):
 
 
 def argon_cube(probe_radius=1.4, atom_radius=ARGON_VDW_RADIUS, jitter=0.0, seed=0):
-    """Eight argon atoms, one at each cube vertex, sized so the body diagonal
-    (opposite vertices) equals exactly ``2*atom_radius + 2*probe_radius``.
+    """Place eight argon atoms at the vertices of a cube near closure.
 
-    Then the cube centre is exactly ``atom_radius + probe_radius`` from every
-    vertex, so the largest empty ball at the centre has radius exactly
-    ``probe_radius``: the probe *just* fits. The simplest possible enclosed cell,
-    and a marginal-residence + cospherical-degenerate corner case by design."""
+    The nominal body diagonal is ``2 * (atom_radius + probe_radius)``.
+    This gives tangency at the center in the unrounded geometry with zero
+    jitter. PDB rounding can move the strict residence threshold.
+    """
     body_diagonal = 2.0 * (atom_radius + probe_radius)
     edge = body_diagonal / np.sqrt(3.0)
     h = edge / 2.0
@@ -402,10 +401,11 @@ def surface_groove(
     jitter=0.0,
     seed=0,
 ):
-    """A solid slab with an elongated cylindrical trench carved into its top face --
-    an open concavity that is a **groove**: one mouth, occlusion <= 1, and a high
-    shape elongation (long along x, narrow in y/z). Open upward (+z). ``jitter=0`` keeps
-    the trench one connected wet component (a jittered grid fragments it)."""
+    """Carve an elongated cylindrical trench into the top of a lattice slab.
+
+    The trench runs along x and opens toward +z. Its accessible regions depend
+    on the sampled centers, atomic radii and probe radius.
+    """
     half_x = length / 2.0 + margin
     half_y = trench_radius + margin
     thickness = depth + slab_extra
@@ -645,8 +645,10 @@ def hollow_sphere_two_openings(
     jitter=0.1,
     seed=0,
 ):
-    """Hollow sphere with two polar caps removed (+y and -y), of possibly unequal
-    size -> a channel with two mouths, one of which can be marginal."""
+    """Sample a hollow sphere with possibly unequal caps removed along +y and -y.
+
+    Probe clearance and the retained centers determine which openings survive.
+    """
     coords, _r = hollow_sphere(
         sphere_radius, wall_spacing, atom_radius, jitter=0.0, seed=seed
     )
@@ -716,8 +718,10 @@ def void_with_island(
     jitter=0.1,
     seed=0,
 ):
-    """A hollow sphere with a small solid cluster floating at its centre. The void
-    wraps around the island (a non-simply-connected cavity)."""
+    """Sample a hollow shell with a separate solid cluster at its center.
+
+    The probe and the sampled atoms determine whether a path can skirt the cluster.
+    """
     shell, _s = hollow_sphere(
         sphere_radius, wall_spacing, atom_radius, jitter=0.0, seed=seed
     )

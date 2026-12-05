@@ -1,0 +1,25 @@
+# Surface groove
+
+Can a probe travel along a shallow trench and exit across its upper boundary? The 240-argon lattice samples a slab with a nominal 24 Å long cylindrical cut, 6 Å in radius and depth.
+{download}`Frozen PDB <../../../../../topomt/data/synthetic/surface_groove.pdb>`.
+
+Two test positions span 16 Å along the trench at y = 0 and z = 5.5 Å. A third test checks upward access from the midpoint to the center hull at z = 6 Å. The independent certificate also counts all regions and connected openings in the hull.
+
+| Probe (Å) | Free regions | Hull openings | Public DFND |
+| ---: | ---: | ---: | --- |
+| 1.4 | 1 | 1 | 1 `Pocket`, 1 `Mouth` |
+| 2.2 | 1 | 1 | 1 `Pocket`, 1 `Mouth` |
+
+At both probe radii the two longitudinal segments and the upward segment are clear. The endpoints and the upper opening all belong to one connected region with a single hull opening.
+
+The construction gives the trench its elongated shape. The strict `Pocket` family describes the incidence of its single `Mouth`.
+
+The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
+{download}`Reference summary <reference_v1.json>`.
+
+```{toctree}
+:hidden:
+
+system
+dfnd
+```

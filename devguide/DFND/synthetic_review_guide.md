@@ -60,7 +60,7 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 
 | PDB | case | probe | check | expected |
 |---|---|---|---|---|
-| `argon_cube` | 8 argon at cube vertices; body diagonal = 2·(r_Ar+r_probe) | 1.3 (and 1.4) | family at 1.3 vs exactly 1.4 | 1 void at probe<1.4; **empty at exactly 1.4** (marginal knife-edge) |
+| [`argon_cube`](../../docs/content/benchlab/synthetic/argon_cube/index.md) | eight argon centers on a cube | 1.3, 1.4, 1.4005, 1.4006 | analytic cavity closure on the frozen PDB | one `Void` through 1.4005 Å. Full exclusion and six dry tetrahedra at 1.4006 Å. |
 | `tetrahedron_void` | minimal 4-atom cell | 1.4 | runs; sanity | runs; no significant component |
 | `hollow_sphere_void` | sealed Fibonacci sphere | 1.4 | family, links, volume | 1 void, 0 links, 1000<vol<5000 |
 | `hollow_sphere_pocket` | sphere with one polar cap removed | 1.4 | family, links | 1 pocket, 1 mouth |
@@ -75,17 +75,18 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `two_voids_gap14` | two disjoint hollow spheres | 1.4 | void count | exactly 2 voids, ~equal volume |
 | `surface_bowl_shallow_d2` | shallow surface dent | 1.4 | family, texture | no void; >=1 pocket + small texture pockets |
 | `surface_bowl_deep_d6` | deeper bowl | 1.4 | family, texture | no void; dominant pocket + texture pockets |
+| [`surface_groove`](../../docs/content/benchlab/synthetic/surface_groove/index.md) | longitudinal trench in a slab | 1.4 & 2.2 | axial route and upward access | one `Pocket` with one upper `Mouth` and a certified 16 Å longitudinal route at both radii |
 | `branched_tube_y` | Y junction of three tubes | 1.4 | dominant family, mouths | 1 channel, 3 mouths |
 | `nested_spheres` | sphere inside a sphere | 1.4 | void count | exactly 2 voids (core + shell gap) |
 | [`curved_tube_120`](../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | bent tube (120° arc) | 1.4 | region and mouth ownership | one two-mouth channel and a separate pocket in the checked strict graph |
 | `flask_neck_narrow` | chamber + narrow neck | 1.4 | void presence | chamber sealed -> >=1 void (+ neck pocket) |
 | `flask_neck_wide` | chamber + wide neck | 1.4 | void presence | open -> 0 voids |
-| `two_openings_pinhole` | sphere, one big + one pinhole opening | 1.4 | dominant family | pocket (pinhole ignored) |
+| [`two_openings_pinhole`](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | shell with caps of different sizes | 1.0 & 1.4 | physical clearance and opening ownership | two mouths in one `Channel` at 1.0 Å, including an off-axis exit near the small cap. One `Pocket` at 1.4 Å. |
 | `two_openings_open` | sphere, two real openings | 1.4 | dominant family | channel, >=2 mouths |
-| `asymmetric_dumbbell` | unequal chambers + offset throat | 1.4 & 2.2 | significant voids | 1 @1.4, 2 @2.2 |
+| [`asymmetric_dumbbell`](../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | unequal chambers and an offset throat | 1.4 & 2.2 | center-to-center connection and region membership | certified detour within one `Void` at 1.4 Å. The larger probe fits in each of two isolated `Void` regions. |
 | [`swiss_cheese_percolating`](../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | block of overlapping nominal spherical cuts | 1.4 & 2.2 | cavity connectivity and hull openings | all 27 centers in one checked region at both radii, with 92 or six openings |
 | `swiss_cheese_sparse` | block of wider-spaced carved voids | 1.4 | partial separation | partially separated (several pockets + a void) |
-| `void_with_island` | hollow sphere with a central solid island | 1.4 | void count | exactly 1 void (genus intentionally not tracked) |
+| [`void_with_island`](../../docs/content/benchlab/synthetic/void_with_island/index.md) | hollow sphere with a central solid island | 1.4 & 2.2 | connected free regions and blocked chord | one `Void` at each probe, with a certified detour at 1.4 Å |
 | `helical_tube` | tube along a helix | 1.4 | dominant family | 1 channel, >=2 mouths |
 | `onion_shells_3` | three concentric shells | 1.4 | void count | exactly 3 voids |
 
@@ -156,7 +157,7 @@ gate should reason about the implied surface, not the bare Delaunay face.
 | PDB / system | case | probe | current (wrong) | ideal |
 |---|---|---|---|---|
 | [`pathological_marginal_gate_sphere`](../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | wall gate at the probe threshold | 1.4 (8 seeds) | void/pocket/channel across different inputs | verify the closure and ownership on each frozen input |
-| `argon_cube` (at exactly 1.4) | probe sized to fit exactly | 1.4 | empty (probe "just" doesn't fit) | void |
+| [`argon_cube`](../../docs/content/benchlab/synthetic/argon_cube/index.md) | construction-sized probe after PDB coordinate rounding | 1.4 | original notes used tangency or emptiness at 1.4 Å | the rounded PDB gives one `Void` at 1.4 Å and closes above 1.4005 Å |
 | marginal residence (`tetrahedron` edge 5.4) | R_residence ≈ probe | 1.4 (10 seeds) | resident in 6/10 seeds | all-or-nothing |
 | non-monotone probe (`dumbbell`) | feature count vs probe | 1.4 vs 2.0 | 2 then 5 significant (more at bigger probe) | non-increasing |
 
@@ -170,7 +171,7 @@ documented tolerance band around the threshold instead of a hard `>=`.
 | `pathological_two_balls` | two convex balls with a gap | 1.4 | phantom inter-body pocket | 0 (label bodies first) |
 | volume accuracy (`hollow_sphere_void`) | void volume vs analytic | 1.4 | estimate ~+40% vs analytic | within a few % |
 | isolated outlier (`hollow_sphere` + far atom) | one atom 100 Å away | 1.4 | adds a phantom component | unchanged |
-| genus (`void_with_island`) | void wrapping an island | 1.4 | reports 1 simple void | track the handle |
+| [`void_with_island`](../../docs/content/benchlab/synthetic/void_with_island/index.md) | enclosed passage around a solid inclusion | 1.4 | early notes proposed tracking a handle | the current study certifies a detour around the obstacle and one enclosed region |
 
 ---
 

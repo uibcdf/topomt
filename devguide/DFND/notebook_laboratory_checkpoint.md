@@ -1,5 +1,41 @@
 # DFND notebook laboratory checkpoint
 
+## Five cavity and passage controls (2026-12-05)
+
+Twelve profiles on five frozen catalog PDBs compare the strict DFN to the
+all-atom power-cell reference on the entire atomic center hull. The counts
+are free regions and connected hull openings, in that order.
+
+| BenchLab unit | Probe profiles (Å) | Verified counts | Geometry checked |
+| --- | --- | --- | --- |
+| [Argon cube](../../docs/content/benchlab/synthetic/argon_cube/index.md) | 1.3, 1.4, 1.4005, 1.4006 | 1 / 0, 1 / 0, 1 / 0, 0 / 0 | The exact nearest-vertex bound places closure between the last two radii. All six tetrahedra survive in the dry graph at 1.4006 Å. |
+| [Asymmetric dumbbell](../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | 1.4, 2.2 | 1 / 0, 2 / 0 | A ten-segment detour crosses the offset throat at 1.4 Å. Both chamber centers remain free and are separated at 2.2 Å. |
+| [Shell with unequal openings](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | 1.0, 1.4 | 1 / 2, 1 / 1 | The extra opening at 1.0 Å lies off the small cap axis. The broad exit stays accessible. |
+| [Cavity with a solid island](../../docs/content/benchlab/synthetic/void_with_island/index.md) | 1.4, 2.2 | 1 / 0, 1 / 0 | A 20-segment detour bypasses the island at 1.4 Å. At 2.2 Å the cavity persists with all three named positions blocked. |
+| [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) | 1.4, 2.2 | 1 / 1, 1 / 1 | A 16 Å longitudinal route and a short vertical segment reach one upper opening at both radii. |
+
+Python and Rust on `23a6f34` agree with the reference region and opening
+partitions. Each backend matches 927 region witnesses and 38 hull-face
+witnesses. Each public `Mouth` preserves its source patches and belongs to
+the independently matched region. The agreement covers these profiles on
+their received binary64 nm geometry.
+
+On one CPU and one DFND worker, proposal plus comparison takes 4.51 to
+316.16 s per profile, with 311,304 KiB peak RSS. The island exceeds the pilot
+limit of 192 hull faces. Its two completed profiles use a local work envelope
+of 244 facets and 2,391,444 candidate plane triples with the original exact
+arithmetic and verification. The first admission refusal, run-local limits
+patch, per-stage measurements and complete receipts are available in the
+[shared run](../shared_development_data.md#dfnd-comparison-checkpoint).
+General validator work remains under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
+All ten notebooks execute in `MolI_dev@3.14`, with peak RSS of 357,924 KiB
+for the serial notebook run. The 24 profile tests exercise both backends.
+Eleven catalog and reporting tests also pass. Sphinx renders the fifteen
+study pages and serves all ten byte-matched PDB and reference downloads.
+The full package and Python matrix qualification is tracked in
+[Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74).
+
 ## Five further concavity controls — 2026-12-05
 
 The exact all-atom reference checks ten fixed profiles of five original

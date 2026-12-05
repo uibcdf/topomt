@@ -33,6 +33,11 @@ PDBS = {
         ('oblate_void', 'pathological_oblate_void'),
         ('flask_cryptic', 'flask_cryptic'),
         ('swiss_cheese_percolating', 'swiss_cheese_percolating'),
+        ('argon_cube', 'argon_cube'),
+        ('asymmetric_dumbbell', 'asymmetric_dumbbell'),
+        ('two_openings_pinhole', 'two_openings_pinhole'),
+        ('void_with_island', 'void_with_island'),
+        ('surface_groove', 'surface_groove'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'
