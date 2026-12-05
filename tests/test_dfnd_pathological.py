@@ -307,11 +307,11 @@ def test_known_failure_star_void_lobes_fragment():
     assert len(_significant_pockets(domains)) >= 3
 
 
-def test_known_failure_toroidal_void_splits_in_two():
-    # SHOULD BE: one (genus-1) void. CURRENTLY: the donut cavity splits into two
-    # separate voids -- topology is not preserved.
+def test_local_capacity_toroidal_cut_reports_multiple_voids():
+    # Preserve the local-capacity observation. BenchLab certifies 12 enclosed
+    # regions at this radius on the frozen PDB.
     families = _significant_families(_domains(*syn.toroidal_void(seed=0)))
-    assert families['void'] >= 2  # split (ideal: 1)
+    assert families['void'] >= 2
 
 
 def test_local_capacity_catalog_u_cut_has_no_channel():
@@ -328,11 +328,11 @@ def test_known_failure_pocket_in_pocket_has_no_hierarchy():
     assert len(pockets) >= 4  # over-segmented (ideal: ~2 nested)
 
 
-def test_known_failure_edge_cavity_fragments():
-    # SHOULD BE: one pocket at the block corner. CURRENTLY: the peripheral cavity
-    # fragments into several pockets (it does not crash on the hull, at least).
+def test_local_capacity_corner_cavity_reports_multiple_pockets():
+    # Preserve the local-capacity observation. BenchLab certifies one pocket
+    # at each strict probe profile on the frozen PDB.
     pockets = _significant_pockets(_domains(*syn.edge_cavity(seed=0)))
-    assert len(pockets) >= 3  # fragmented (ideal: 1)
+    assert len(pockets) >= 3
 
 
 def test_robustness_thin_septum_keeps_two_voids_apart():

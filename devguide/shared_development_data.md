@@ -160,3 +160,17 @@ the smaller opening. Its `SHA256SUMS` covers 34 files and has digest
 `8aacbfe780b936c984fb4a02c282531463e61ade2b9f6cfed1063d9f7bea79b4`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#one-marginal-opening-closes--2026-12-05)
 records the separate disconnection and closure observations.
+
+`benchlab/edge-cavity-2026-12-05/` retains both corner profiles and the
+certified path from the original hull face to its shared edge. Its
+`SHA256SUMS` covers 28 files and has digest
+`b75d974415144a01f984ab6c8edce63f973616f4e62b6f46241b13e8efca5802`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#one-opening-across-a-hull-edge--2026-12-05)
+records the opening and its public feature.
+
+`benchlab/toroidal-void-2026-12-05/` retains both verified partitions,
+the circuit and its axis cover at 0.53 Å, and the covered cut at 1.4 Å.
+Its `SHA256SUMS` covers 35 files and has digest
+`0363cdf6cae2357a143e77312d262bed7de9f7e5ac508e1d72eccbe00e80c065`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#toroidal-winding-and-enclosure--2026-12-05)
+records the exact results and measured comparison scope.

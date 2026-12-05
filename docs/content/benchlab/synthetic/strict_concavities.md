@@ -30,6 +30,10 @@ inspect every region in the finite hull of the atomic centers.
 | [Shell near an opening threshold](marginal_gate_sphere/index.md) | 1.4 | 1 | 2 | One `Channel` with two `Mouth` children |
 | Shell near an opening threshold | 1.4492 | 2 | 2 | Two `Pocket` features with one `Mouth` each |
 | Shell near an opening threshold | 1.4493 | 1 | 1 | One `Pocket` with one `Mouth` |
+| [Corner cavity](edge_cavity/index.md) | 1.1 | 1 | 1 | One `Pocket` with one `Mouth` on three hull faces |
+| Corner cavity | 1.4 | 1 | 1 | One `Pocket` with one `Mouth` on one hull face |
+| [Toroidal cavity control](toroidal_void/index.md) | 0.53 | 89 | 0 | 89 `Void` features. The reference proves a loop in one region |
+| Toroidal cavity control | 1.4 | 12 | 0 | 12 `Void` features. A covered half-plane blocks winding around the axis |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

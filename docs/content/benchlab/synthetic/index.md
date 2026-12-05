@@ -50,6 +50,8 @@ open_u_channel/index
 conical_channel/index
 mixed_radii_shell/index
 marginal_gate_sphere/index
+edge_cavity/index
+toroidal_void/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -86,6 +88,8 @@ Volume definitions and precision <volume_measurements>
 | [Tapered tube](conical_channel/index.md) | How far can the probe advance along a progressively narrower tube? | Three checked profiles show decreasing axial reach from the wide entrance and an enclosed region at the two smaller probes. |
 | [Shell with mixed atomic radii](mixed_radii_shell/index.md) | Can radii alone change the number of openings in a wall? | The same 68 centers give four or one openings at 1.4 Å when the radii are changed. |
 | [Shell near an opening threshold](marginal_gate_sphere/index.md) | Does the interior disconnect before an opening disappears? | The shell progresses from one two-mouth channel to two pockets and then to one pocket. |
+| [Corner cavity](edge_cavity/index.md) | Can one mouth cross an edge of the center hull? | One pocket whose connected opening covers one or three hull faces depending on the probe. |
+| [Toroidal cavity control](toroidal_void/index.md) | Can a probe complete a circuit around a solid core? | One of 89 enclosed regions contains a certified loop at 0.53 Å. A covered half-plane rules out that winding at 1.4 Å. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

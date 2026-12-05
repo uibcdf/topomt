@@ -1,5 +1,47 @@
 # DFND notebook laboratory checkpoint
 
+## Toroidal winding and enclosure — 2026-12-05
+
+The [toroidal unit](../../docs/content/benchlab/synthetic/toroidal_void/index.md)
+uses the original 240-argon input and its exact 68-plane hull. The independent
+reference finds 89 enclosed regions at 0.53 Å and 12 at 1.4 Å. At the smaller
+probe, a certified 48-segment circuit surrounds the covered axis in `REG-22`.
+The axial coverage certificate checks 128 intervals. At the larger probe,
+109 verified vertices of clipped cell slices certify a covered half-plane
+through the same axis. This rules out a circuit with nonzero winding around
+that axis in the received hull.
+
+Python and Rust on `66468c7` match the full 587 region-witness assignments
+across the two probes. Each region becomes one public `Void`. At 0.53 Å
+both complete serialized native graphs are byte-identical. A checked
+witness partition serves both graphs and each public hierarchy is checked
+separately. The 1.4 Å proposal plus comparison takes 61.86 s. At 0.53 Å the
+reuse proposal takes 5.83 s and the completed verification and comparison
+take 115.17 s. The largest measured RSS is 358,748 KiB. The one-CPU
+[shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains the attempts that reached their CPU limits and the successful evidence.
+The exact verification receipt before and after reusing identical segment
+checks is byte-identical.
+
+The five-case regression selection passes 28 tests. Its ten notebooks were
+executed in `MolI_dev@3.14`. Sphinx renders all fifteen study pages and the
+verification matched all twelve PDB and reference downloads byte for byte.
+
+## One opening across a hull edge — 2026-12-05
+
+The [corner cavity](../../docs/content/benchlab/synthetic/edge_cavity/index.md)
+uses the frozen 208-argon block model with an exact 98-plane center hull.
+The 1.4 Å profile has one connected region and one opening in a single
+hull face. At 1.1 Å a checked three-segment path reaches a shared hull edge
+from the same face. The exact reference follows that opening across three
+distinct supporting planes. Both backends produce one `Pocket` with one
+`Mouth` at each radius and match 16 region and four hull-face witnesses.
+
+With one CPU and one worker, proposal plus comparison takes 50.50 s and
+54.57 s for the 1.4 and 1.1 Å checks, with peak RSS at most 341,204 KiB.
+The [shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains the accepted whole-hull proofs, boundary path and both native graphs.
+
 ## One marginal opening closes — 2026-12-05
 
 The [frozen shell](../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md)

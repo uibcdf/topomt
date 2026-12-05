@@ -203,15 +203,21 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
   certifies one opening and two free regions at 1.4 Å, with the narrow end
   blocked. Strict DFND identifies the pocket and the separate void.
 - **Star/branched void** → lobes fragment; the core void is not even dominant.
-- **Toroidal (genus-1) void** → splits into 2 voids (topology not preserved).
+- **Toroidal cut.** The early local-capacity result included two voids.
+  The [toroidal study](../../docs/content/benchlab/synthetic/toroidal_void/index.md)
+  certifies 12 enclosed regions at 1.4 Å. At 0.53 Å one of 89 enclosed regions
+  contains a verified loop around the covered axis. Strict DFND matches both
+  partitions. The winding check is an independent reference observable.
 - **Pocket-in-pocket** → over-segments into many flat pockets, no hierarchy.
 - **Catalog U-shaped cut.** The earlier interpretation assumed two openings
   on the upper face. Exact checks find one basal opening and one enclosed
   region at 1.4 Å. The companion open lattice control certifies one channel
   with two separate mouths on the upper face. [Catalog case](../../docs/content/benchlab/synthetic/u_channel/index.md) ·
   [Open U control](../../docs/content/benchlab/synthetic/open_u_channel/index.md)
-- **Edge cavity** (at the block corner) → fragments into several pockets (does not
-  crash on the hull, at least).
+- **Edge cavity.** The earlier local-capacity run produced several pockets.
+  The [corner study](../../docs/content/benchlab/synthetic/edge_cavity/index.md)
+  certifies one connected opening and one pocket at 1.1 and 1.4 Å. At the
+  smaller radius one mouth spans three hull planes.
 
 **Robustness / input hygiene**
 - **Isolated outlier atom.** Appending one atom 100 Å away spans huge Delaunay

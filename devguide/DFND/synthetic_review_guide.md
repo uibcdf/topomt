@@ -131,10 +131,10 @@ profiles already revisited.
 | `pathological_oblate_void` | thin disk-shaped sealed void | 1.4 | 2 voids | 1 void |
 | [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
 | `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
-| `pathological_toroidal_void` | donut-shaped (genus-1) sealed void | 1.4 | 2 voids | 1 (genus-1) void |
+| [`pathological_toroidal_void`](../../docs/content/benchlab/synthetic/toroidal_void/index.md) | cut intended to leave a sealed toroidal lumen | 1.4 | 2 significant voids | verify the actual regional partition and winding |
 | `pathological_pocket_in_pocket` | bowl with a deeper well in its floor | 1.4 | >=4 flat pockets | ~2 nested (hierarchy) |
 | [`pathological_u_channel`](../../docs/content/benchlab/synthetic/u_channel/index.md) | U-shaped cut intended to have two upper mouths | 1.4 | 0 channels and a void | 1 channel |
-| `pathological_edge_cavity` | bowl at a block corner | 1.4 | >=3 pockets | 1 pocket |
+| [`pathological_edge_cavity`](../../docs/content/benchlab/synthetic/edge_cavity/index.md) | bowl at a block corner | 1.4 | >=3 pockets | 1 pocket |
 
 Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 
@@ -155,7 +155,7 @@ gate should reason about the implied surface, not the bare Delaunay face.
 ### Disease 3 — Numerical / threshold instability
 | PDB / system | case | probe | current (wrong) | ideal |
 |---|---|---|---|---|
-| `pathological_marginal_gate_sphere` | wall gate at the probe threshold | 1.4 (8 seeds) | void/pocket/channel flickers across seeds | 1 stable family |
+| [`pathological_marginal_gate_sphere`](../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | wall gate at the probe threshold | 1.4 (8 seeds) | void/pocket/channel across different inputs | verify the closure and ownership on each frozen input |
 | `argon_cube` (at exactly 1.4) | probe sized to fit exactly | 1.4 | empty (probe "just" doesn't fit) | void |
 | marginal residence (`tetrahedron` edge 5.4) | R_residence ≈ probe | 1.4 (10 seeds) | resident in 6/10 seeds | all-or-nothing |
 | non-monotone probe (`dumbbell`) | feature count vs probe | 1.4 vs 2.0 | 2 then 5 significant (more at bigger probe) | non-increasing |

@@ -85,10 +85,10 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `pathological_oblate_void.pdb` | 183 | 1.4 | FAIL: thin slit-shaped void fragments into two voids (ideal: 1) | 5x pocket, 2x void |
 | `pathological_conical_channel.pdb` | 48 | 1.4 | tapered tube with one accessible end at all three probes, checked in [BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md) | 4x pocket |
 | `pathological_star_void.pdb` | 500 | 1.4 | FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void) | 6x pocket, 1x void |
-| `pathological_toroidal_void.pdb` | 240 | 1.4 | FAIL: genus-1 donut void splits into two voids (ideal: 1) | 4x pocket, 2x void |
+| `pathological_toroidal_void.pdb` | 240 | 1.4 | sampled torus with probe-dependent regions and winding, checked in [BenchLab](../../../docs/content/benchlab/synthetic/toroidal_void/index.md) | 4x pocket, 2x void |
 | `pathological_pocket_in_pocket.pdb` | 442 | 1.4 | FAIL: nested pocket+sub-pocket over-segments, no hierarchy (ideal: ~2 nested) | 5x pocket |
 | `pathological_u_channel.pdb` | 178 | 1.4 | nominal U-shaped cut with a basal pocket and enclosed void, checked in [BenchLab](../../../docs/content/benchlab/synthetic/u_channel/index.md) | 4x pocket, 1x void |
-| `pathological_edge_cavity.pdb` | 208 | 1.4 | FAIL: cavity at the block corner fragments into pockets (ideal: 1) | 5x pocket |
+| `pathological_edge_cavity.pdb` | 208 | 1.4 | corner pocket with one opening across up to three hull faces, checked in [BenchLab](../../../docs/content/benchlab/synthetic/edge_cavity/index.md) | 5x pocket |
 | `pathological_packed_blob_loose.pdb` | 104 | 1.4 | FAIL: loosely packed solid blob sprays phantom voids (ideal: 0) | 2x channel, 6x pocket, 4x void |
 | `packed_blob_dense.pdb` | 202 | 1.4 | reference: at vdW contact the same blob has zero phantom features (clean) | (none significant) |
 | `two_chambers_septum.pdb` | 313 | 1.4 | reference: a 1 A septum correctly keeps two chambers as two voids | 5x pocket, 2x void |

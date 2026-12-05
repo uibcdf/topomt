@@ -26,6 +26,8 @@ PDBS = {
         ('conical_channel', 'pathological_conical_channel'),
         ('mixed_radii_shell', 'pathological_mixed_radii_shell'),
         ('marginal_gate_sphere', 'pathological_marginal_gate_sphere'),
+        ('edge_cavity', 'pathological_edge_cavity'),
+        ('toroidal_void', 'pathological_toroidal_void'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'

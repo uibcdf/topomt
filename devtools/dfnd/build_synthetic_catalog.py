@@ -454,7 +454,8 @@ CATALOG = [
         'pathological_toroidal_void',
         lambda: syn.toroidal_void(seed=0),
         1.4,
-        'FAIL: genus-1 donut void splits into two voids (ideal: 1)',
+        'sampled torus with probe-dependent regions and winding, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/toroidal_void/index.md)',
     ),
     (
         'pathological_pocket_in_pocket',
@@ -473,7 +474,8 @@ CATALOG = [
         'pathological_edge_cavity',
         lambda: syn.edge_cavity(seed=0),
         1.4,
-        'FAIL: cavity at the block corner fragments into pockets (ideal: 1)',
+        'corner pocket with one opening across up to three hull faces, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/edge_cavity/index.md)',
     ),
     (
         'pathological_packed_blob_loose',

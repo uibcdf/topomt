@@ -1135,8 +1135,11 @@ def toroidal_void(
     jitter=0.1,
     seed=0,
 ):
-    """A sealed donut-shaped (genus-1) cavity carved inside a solid block. Tests
-    non-trivial cavity topology."""
+    """Carve a nominal toroidal lumen from a sampled block.
+
+    Probe access to the ring depends on wall spacing and atom radii. BenchLab
+    verifies enclosure, region counts and winding on the frozen input.
+    """
     half = major_radius + minor_radius + margin
     halfz = minor_radius + margin
     grid = _grid_box(half, half, -halfz, halfz, spacing)
