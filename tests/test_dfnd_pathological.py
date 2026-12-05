@@ -111,13 +111,13 @@ def test_known_failure_same_cavity_classified_differently_by_sampling_density():
     assert len(families) >= 2  # unstable classification (ideal: 1)
 
 
-def test_known_failure_thin_gap_between_plates_fragments_into_voids():
-    # SHOULD BE: an open slot or one feature. CURRENTLY: a 3 A gap between two
-    # plates fragments into several spurious enclosed voids.
+def test_local_capacity_parallel_plates_report_voids():
+    # Preserve the local-capacity observation. BenchLab certifies enclosed
+    # free regions on the frozen plate model at 1.4 Å.
     coords, radii = syn.parallel_plates(separation=3.0, seed=0)
     families = _significant_families(_domains(coords, radii))
 
-    assert families['void'] >= 1  # spurious voids (ideal: 0)
+    assert families['void'] >= 1
 
 
 def test_known_failure_void_volume_is_overestimated():
@@ -281,11 +281,11 @@ def _significant_pockets(domains, min_residents=5):
     ]
 
 
-def test_known_failure_oblate_slit_void_fragments():
-    # SHOULD BE: one void (a thin sealed disk). CURRENTLY: the anisotropic cavity
-    # fragments into two voids plus surface texture.
+def test_local_capacity_oblate_cut_reports_multiple_voids():
+    # Preserve the local-capacity observation. BenchLab certifies two voids
+    # at 1.4 Å on the frozen PDB.
     families = _significant_families(_domains(*syn.oblate_void(7.0, 2.0, seed=0)))
-    assert families['void'] >= 2  # fragmented (ideal: 1)
+    assert families['void'] >= 2
 
 
 def test_local_capacity_tapered_tube_reports_multiple_pockets():

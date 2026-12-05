@@ -77,13 +77,13 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `surface_bowl_deep_d6` | deeper bowl | 1.4 | family, texture | no void; dominant pocket + texture pockets |
 | `branched_tube_y` | Y junction of three tubes | 1.4 | dominant family, mouths | 1 channel, 3 mouths |
 | `nested_spheres` | sphere inside a sphere | 1.4 | void count | exactly 2 voids (core + shell gap) |
-| `curved_tube_120` | bent tube (120° arc) | 1.4 | dominant family | 1 channel, >=2 mouths |
+| [`curved_tube_120`](../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | bent tube (120° arc) | 1.4 | region and mouth ownership | one two-mouth channel and a separate pocket in the checked strict graph |
 | `flask_neck_narrow` | chamber + narrow neck | 1.4 | void presence | chamber sealed -> >=1 void (+ neck pocket) |
 | `flask_neck_wide` | chamber + wide neck | 1.4 | void presence | open -> 0 voids |
 | `two_openings_pinhole` | sphere, one big + one pinhole opening | 1.4 | dominant family | pocket (pinhole ignored) |
 | `two_openings_open` | sphere, two real openings | 1.4 | dominant family | channel, >=2 mouths |
 | `asymmetric_dumbbell` | unequal chambers + offset throat | 1.4 & 2.2 | significant voids | 1 @1.4, 2 @2.2 |
-| `swiss_cheese_percolating` | block of overlapping carved voids | 1.4 | mega-cluster | 0 significant voids; one dominant cavity >300 residents |
+| [`swiss_cheese_percolating`](../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | block of overlapping nominal spherical cuts | 1.4 & 2.2 | cavity connectivity and hull openings | all 27 centers in one checked region at both radii, with 92 or six openings |
 | `swiss_cheese_sparse` | block of wider-spaced carved voids | 1.4 | partial separation | partially separated (several pockets + a void) |
 | `void_with_island` | hollow sphere with a central solid island | 1.4 | void count | exactly 1 void (genus intentionally not tracked) |
 | `helical_tube` | tube along a helix | 1.4 | dominant family | 1 channel, >=2 mouths |
@@ -104,7 +104,7 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `sliver_sheet` | flat near-coplanar sheet | 1.4 | adversarial (alpha-shape trap) | no void, no significant channel (no false tunnel) |
 | `pocket_intruder_open` | sphere with a 3-atom wall mouth | 1.4 | family | dominant pocket |
 | `pocket_intruder_sealed` | same + one atom in the mouth | 1.4 | family | dominant void (4th-atom intrusion seals it) |
-| `flask_cryptic` | gated chamber | 1.4 & 1.0 | probe sweep | void @1.4 (0 links) -> pocket @1.0 (>=1 link) |
+| [`flask_cryptic`](../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | gated chamber | 1.4 & 1.0 | probe sweep | the region containing the center changes from `Void` to `Pocket` at the smaller probe |
 | `rough_surface` | slab with sub-probe bumps | 1.4 | over-reporting | >15 tiny components, max <40 residents (none real) |
 
 Interface body labels: use `topomt.dfnd.interfaces.annotate_interfaces`. The
@@ -128,7 +128,7 @@ profiles already revisited.
 | `pathological_thin_tube_r20` | tube, radius 2.0 | 1.4 | nothing significant | 1 channel |
 | `pathological_thin_tube_r25` | tube, radius 2.5 | 1.4 | pockets, 0 channels | 1 channel |
 | `pathological_thin_tube_r30` | tube, radius 3.0 | 1.4 | a spurious void | 1 channel |
-| `pathological_oblate_void` | thin disk-shaped sealed void | 1.4 | 2 voids | 1 void |
+| [`pathological_oblate_void`](../../docs/content/benchlab/synthetic/oblate_void/index.md) | intended disk-shaped cut | 1.4 | 2 voids | 1 void |
 | [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
 | `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
 | [`pathological_toroidal_void`](../../docs/content/benchlab/synthetic/toroidal_void/index.md) | cut intended to leave a sealed toroidal lumen | 1.4 | 2 significant voids | verify the actual regional partition and winding |
@@ -142,7 +142,7 @@ Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 | PDB | case | probe | historical observation | original target |
 |---|---|---|---|---|
 | [`pathological_flat_slab`](../../docs/content/benchlab/synthetic/flat_slab/index.md) | flat slab (spacing 4.0) | 1.4 | >=1 void | 0 cavities |
-| `pathological_parallel_plates` | two plates, 3 Å gap | 1.4 | >=1 spurious void | 0 enclosed voids |
+| [`pathological_parallel_plates`](../../docs/content/benchlab/synthetic/parallel_plates/index.md) | two sampled plates with a nominal gap | 1.4 | several enclosed voids | open slot |
 | `pathological_perfect_cube` vs `pathological_jittered_cube` | cubic shell, jitter 0 vs 0.1 | 1.4 | different family counts | identical |
 | `pathological_undersampled_sphere` | sphere, sparse wall (spacing 4.6) | 1.4 | channel | void |
 | `pathological_patchy_sphere` | closed sphere, one hemisphere sparse | 1.4 | open (channel) | void |

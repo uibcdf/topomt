@@ -591,7 +591,10 @@ def curved_tube(
     jitter=0.1,
     seed=0,
 ):
-    """An open tube whose axis follows a circular arc -> a bent channel (2 mouths)."""
+    """Sample a tube whose axis follows a circular arc.
+
+    The probe and wall sampling determine which parts of the bend communicate.
+    """
     angles = np.linspace(0.0, np.deg2rad(arc_deg), n_segments + 1)
     axis_pts = np.stack(
         [
@@ -689,8 +692,11 @@ def swiss_cheese(
     jitter=0.1,
     seed=0,
 ):
-    """A solid block with a lattice of carved spherical voids. When the voids are
-    spaced closer than 2*void_radius they merge -> a percolating cavity network."""
+    """Sample a block with a lattice of spherical cuts.
+
+    The atom spacing and expanded radii determine connectivity of the free
+    regions and their openings on the finite center hull.
+    """
     grid = _grid_box(block_half, block_half, -block_half, block_half, spacing)
     centers_axis = np.arange(-block_half + void_spacing / 2.0, block_half, void_spacing)
     cx, cy, cz = np.meshgrid(centers_axis, centers_axis, centers_axis, indexing='ij')
@@ -871,8 +877,10 @@ def parallel_plates(
     jitter=0.1,
     seed=0,
 ):
-    """Two flat plates facing each other across a thin gap. A thin gap fragments
-    into spurious voids and pockets instead of one clean feature."""
+    """Sample two flat plates facing each other across a thin gap.
+
+    Probe access between the layers depends on their spacing and atomic radii.
+    """
     half = extent / 2.0
     bottom = _grid_box(half, half, -plate_thickness, 0.0, spacing)
     top = _grid_box(half, half, separation, separation + plate_thickness, spacing)
@@ -1048,8 +1056,10 @@ def oblate_void(
     jitter=0.1,
     seed=0,
 ):
-    """A sealed oblate (disk-shaped) cavity carved inside a solid block -- a thin
-    flat void about one probe thick. Tests anisotropic (slit-like) cavities."""
+    """Carve a nominal disk-shaped cavity inside a sampled block.
+
+    The oblate cut tests the loss of connectivity in a shallow space.
+    """
     half = disk_radius + margin
     halfz = half_thickness + margin
     grid = _grid_box(half, half, -halfz, halfz, spacing)

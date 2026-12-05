@@ -28,6 +28,11 @@ PDBS = {
         ('marginal_gate_sphere', 'pathological_marginal_gate_sphere'),
         ('edge_cavity', 'pathological_edge_cavity'),
         ('toroidal_void', 'pathological_toroidal_void'),
+        ('curved_tube_120', 'curved_tube_120'),
+        ('parallel_plates', 'pathological_parallel_plates'),
+        ('oblate_void', 'pathological_oblate_void'),
+        ('flask_cryptic', 'flask_cryptic'),
+        ('swiss_cheese_percolating', 'swiss_cheese_percolating'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'

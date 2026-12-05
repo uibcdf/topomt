@@ -1,5 +1,39 @@
 # DFND notebook laboratory checkpoint
 
+## Five further concavity controls — 2026-12-05
+
+The exact all-atom reference checks ten fixed profiles of five original
+catalog PDBs. All profiles use the received binary64 centers, radii, probe
+and center hull. The compact table uses counts of free regions and hull
+openings in that order.
+
+| BenchLab unit | Probe profiles (Å) | Verified counts | Geometry checked |
+| --- | --- | --- | --- |
+| [Bent tube](../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1.4, 3.0 | 2 / 3, 7 / 2 | At 1.4 Å an all-atom path follows the bend and the chord is blocked. At 3.0 Å the surviving mouths belong to separate pockets. |
+| [Parallel plates](../../docs/content/benchlab/synthetic/parallel_plates/index.md) | 0.3, 1.4 | 3 / 65, 21 / 0 | The exact vertical bound certifies the small-probe midplane. Its connected perimeter is one of 63 openings incident to the gap region. |
+| [Flattened cavity](../../docs/content/benchlab/synthetic/oblate_void/index.md) | 1.4, 2.2 | 2 / 0, 0 / 0 | The two physically separate voids give way to full exclusion. The dry graph has 1,063 full-dimensional tetrahedra. |
+| [Cryptic chamber](../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | 1.0, 1.4 | 2 / 2, 2 / 0 | At 1.0 Å a certified detour reaches the neck mouth. The center remains free in a sealed region at 1.4 Å. |
+| [Percolating cavities](../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1.4, 2.2 | 1 / 92, 1 / 6 | All 27 nominal chamber centers belong to the same region at each radius. |
+
+Python and Rust agree with the exact partition on `c4dc521`. Each backend
+matches 2,564 region witnesses and 234 hull-face witnesses across the ten
+profiles. The public checks follow each opening into its `Mouth` and parent
+feature. The serial runs take 20.99 to 154.25 s per complete profile, with
+peak RSS at most 336,632 KiB. The 1.4 Å perforated block takes 136.39 s for
+verification and comparison, within the 220 CPU-second ceiling for that phase.
+
+Repeated exact segment checks on the same model are cached during verification.
+Equality of the complete native graph records permits reuse of their geometric
+witness assignment. The public feature checks execute separately. The
+[shared bundle](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains all exact models, receipts, observations and measured stages.
+
+All ten notebooks execute in `MolI_dev@3.14` after raising the kernel
+address-space ceiling to 3,900,000 KiB. Peak notebook RSS is 373,428 KiB.
+The 23 selected tests pass, including the dry-cell adjacency check at
+2.2 Å. Sphinx renders fifteen study pages and serves ten byte-matched
+PDB and reference downloads.
+
 ## Toroidal winding and enclosure — 2026-12-05
 
 The [toroidal unit](../../docs/content/benchlab/synthetic/toroidal_void/index.md)

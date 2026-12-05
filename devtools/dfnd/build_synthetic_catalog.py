@@ -179,7 +179,8 @@ CATALOG = [
         'curved_tube_120',
         lambda: syn.curved_tube(12.0, 120.0, 5.0, seed=0),
         1.4,
-        'bent tube -> channel (2 mouths), curvature-independent',
+        'a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, '
+        'checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md)',
     ),
     (
         'flask_neck_narrow',
@@ -220,7 +221,8 @@ CATALOG = [
         'swiss_cheese_percolating',
         lambda: syn.swiss_cheese(11.0, 4.5, 7.0, seed=0),
         1.4,
-        'overlapping carved voids percolate -> one connected mega-cluster',
+        '27 connected chamber centers with 92 or six openings, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md)',
     ),
     (
         'swiss_cheese_sparse',
@@ -271,7 +273,8 @@ CATALOG = [
         'flask_cryptic',
         lambda: syn.flask(neck_radius=3.0, neck_length=2.5, seed=0),
         1.4,
-        'gated chamber: void @1.4 (sealed) -> pocket @1.0 (revealed by smaller probe)',
+        'a neck with a certified detour at 1.0 Å and enclosure at 1.4 Å, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/flask_cryptic/index.md)',
     ),
     (
         'rough_surface',
@@ -370,7 +373,8 @@ CATALOG = [
         'pathological_parallel_plates',
         lambda: syn.parallel_plates(separation=3.0, seed=0),
         1.4,
-        'FAIL: thin gap between plates fragments into spurious voids (ideal: 0)',
+        'two sampled plates with a free midplane at 0.3 Å and enclosed regions at 1.4 Å, '
+        'checked in [BenchLab](../../../docs/content/benchlab/synthetic/parallel_plates/index.md)',
     ),
     (
         'pathological_undersampled_sphere',
@@ -435,7 +439,8 @@ CATALOG = [
         'pathological_oblate_void',
         lambda: syn.oblate_void(7.0, 2.0, seed=0),
         1.4,
-        'FAIL: thin slit-shaped void fragments into two voids (ideal: 1)',
+        'a shallow cut with two separated voids and a full-exclusion control, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/oblate_void/index.md)',
     ),
     (
         'pathological_conical_channel',

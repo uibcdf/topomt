@@ -102,14 +102,12 @@ can hinge on local sampling rather than on shape. Robustness here likely needs
 the gate test to consider the *surface* a wall represents, not just its sampled
 atoms.
 
-## F7 — Thin gaps between bodies fragment into spurious voids
+## F7 — Historical thin-gap observation
 
-`parallel_plates(separation=3)` → **4 false enclosed voids** + 5 pockets (should
-be one open slot / no enclosed void).
-
-A thin gap between two facing surfaces fragments into a row of spurious voids and
-pockets. Combined with F3, this says: thin slabs of solvent — common at contacts
-and in clefts — are a reliable source of phantom enclosed cavities.
+The early parallel-plate run reported four voids and five pockets. Calling
+the voids false assumed continuous walls. The [frozen plate study](../../docs/content/benchlab/synthetic/parallel_plates/index.md)
+certifies 21 enclosed regions at 1.4 Å. At 0.3 Å the probe crosses the
+connected midplane and the central region has 63 distinct openings.
 
 ## F8 — Cavity volume is overestimated by ~40%
 
@@ -197,7 +195,10 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
   numerical observation while removing the misleading failure diagnosis.
 
 **Anisotropy / segmentation (more of disease 1)**
-- **Oblate slit void** → splits into 2 voids (ideal 1).
+- **Oblate cut.** The [flattened cavity](../../docs/content/benchlab/synthetic/oblate_void/index.md)
+  has two independently separated voids at 1.4 Å. At 2.2 Å expanded balls
+  cover the entire hull. This resolves the classification of the frozen
+  input in both strict backends.
 - **Tapering cone.** The historical run produced several pockets. The
   [tapered tube study](../../docs/content/benchlab/synthetic/conical_channel/index.md)
   certifies one opening and two free regions at 1.4 Å, with the narrow end

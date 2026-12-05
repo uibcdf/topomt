@@ -1,0 +1,23 @@
+# Bent tube
+
+Can the probe follow a curved passage when the direct segment between its ends is blocked? The original input samples a nominal 120° bend with 144 argon atoms of radius 1.88 Å.
+{download}`Frozen PDB <../../../../../topomt/data/synthetic/curved_tube_120.pdb>`.
+
+| Probe (Å) | Free regions | Hull openings | Public DFND |
+| ---: | ---: | ---: | --- |
+| 1.4 | 2 | 3 | 1 `Pocket`, 1 `Channel`, 3 `Mouth` |
+| 3.0 | 7 | 2 | 5 `Void`, 2 `Pocket`, 2 `Mouth` |
+
+At 1.4 Å, ten independently checked segments follow the bend from one hull opening to another. The direct chord intersects an expanded atom. The complete partition places both ends in one channel and assigns the third opening to a separate pocket.
+
+At 3.0 Å, the sampled bend and its original endpoints are obstructed. The two surviving openings belong to different pockets, and the reference finds five enclosed regions.
+
+The [system notebook](system.ipynb) shows the reference geometry. The [DFND notebook](dfnd.ipynb) checks native and public receiving for both backends.
+{download}`Reference summary <reference_v1.json>`.
+
+```{toctree}
+:hidden:
+
+system
+dfnd
+```

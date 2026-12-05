@@ -52,6 +52,11 @@ mixed_radii_shell/index
 marginal_gate_sphere/index
 edge_cavity/index
 toroidal_void/index
+curved_tube_120/index
+parallel_plates/index
+oblate_void/index
+flask_cryptic/index
+swiss_cheese_percolating/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -90,6 +95,11 @@ Volume definitions and precision <volume_measurements>
 | [Shell near an opening threshold](marginal_gate_sphere/index.md) | Does the interior disconnect before an opening disappears? | The shell progresses from one two-mouth channel to two pockets and then to one pocket. |
 | [Corner cavity](edge_cavity/index.md) | Can one mouth cross an edge of the center hull? | One pocket whose connected opening covers one or three hull faces depending on the probe. |
 | [Toroidal cavity control](toroidal_void/index.md) | Can a probe complete a circuit around a solid core? | One of 89 enclosed regions contains a certified loop at 0.53 Å. A covered half-plane rules out that winding at 1.4 Å. |
+| [Bent tube](curved_tube_120/index.md) | Can the probe traverse a bend when the chord between the entrances is blocked? | Ten clear segments connect the ends at 1.4 Å. At 3.0 Å the surviving mouths belong to different pockets. |
+| [Parallel plates](parallel_plates/index.md) | When does the gap between two sampled plates remain connected? | A free midplane spans the central region with 63 openings at 0.3 Å. At 1.4 Å the reference finds 21 enclosed regions. |
+| [Flattened cavity](oblate_void/index.md) | Does the sampled shallow chamber form a connected slit? | Two independently separated voids at 1.4 Å give way to complete exclusion at 2.2 Å. |
+| [Cryptic chamber](flask_cryptic/index.md) | Can the probe reach a narrow neck when the axial segment is blocked? | A checked detour connects the chamber to its mouth at 1.0 Å. The chamber is sealed at 1.4 Å. |
+| [Percolating cavities](swiss_cheese_percolating/index.md) | Can a network of chambers stay connected as exterior openings close? | All 27 nominal chamber centers remain connected as the openings fall from 92 to six. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

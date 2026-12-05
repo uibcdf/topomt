@@ -42,13 +42,13 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `surface_funnel.pdb` | 557 | 1.4 | inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif | Not characterized |
 | `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
 | `nested_spheres.pdb` | 251 | 1.4 | sphere inside a sphere -> core void + shell-gap void (2 voids) | 2x void |
-| `curved_tube_120.pdb` | 144 | 1.4 | bent tube -> channel (2 mouths), curvature-independent | 1x channel, 1x pocket |
+| `curved_tube_120.pdb` | 144 | 1.4 | a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1x channel, 1x pocket |
 | `flask_neck_narrow.pdb` | 94 | 1.4 | narrow neck seals chamber -> void + neck pocket (throat gating) | 1x pocket, 1x void |
 | `flask_neck_wide.pdb` | 114 | 1.4 | wide neck -> open pocket (throat open, no void) | 2x pocket |
 | `two_openings_pinhole.pdb` | 93 | 1.4 | pinhole second mouth does not register -> pocket (marginal mouth) | 1x pocket, 2 dry bodies |
 | `two_openings_open.pdb` | 89 | 1.4 | both mouths register -> channel (2 mouths) | 1x channel, 2 dry bodies |
 | `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers + offset throat: 1 void @1.4, 2 voids @2.2 | 2x pocket, 1x void |
-| `swiss_cheese_percolating.pdb` | 152 | 1.4 | overlapping carved voids percolate -> one connected mega-cluster | 1x pocket |
+| `swiss_cheese_percolating.pdb` | 152 | 1.4 | 27 connected chamber centers with 92 or six openings, checked in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1x pocket |
 | `swiss_cheese_sparse.pdb` | 261 | 1.4 | wider-spaced voids -> partially separated cavities | 5x pocket, 1x void |
 | `void_with_island.pdb` | 131 | 1.4 | solid island inside a void -> still one void (genus not tracked) | 1x void |
 | `helical_tube.pdb` | 384 | 1.4 | helical channel -> 1 channel (2 mouths), complex 3D path | 1x channel, 2x pocket |
@@ -56,7 +56,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `sliver_sheet.pdb` | 36 | 1.4 | flat sheet: no false tunnel/void (alpha-shape sliver trap) | 2x pocket |
 | `pocket_intruder_open.pdb` | 81 | 1.4 | 3-atom wall mouth open -> pocket | 1x pocket |
 | `pocket_intruder_sealed.pdb` | 82 | 1.4 | one extra atom in the mouth seals it -> void (4th-atom intrusion) | 1x void |
-| `flask_cryptic.pdb` | 88 | 1.4 | gated chamber: void @1.4 (sealed) -> pocket @1.0 (revealed by smaller probe) | 1x void |
+| `flask_cryptic.pdb` | 88 | 1.4 | a neck with a certified detour at 1.0 Å and enclosure at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | 1x void |
 | `rough_surface.pdb` | 75 | 1.4 | sub-probe roughness -> spray of tiny spurious features (over-reporting study) | 3x pocket, 14x void |
 | `two_blocks_fused.pdb` | 250 | 1.4 | narrow gap -> dry network bridges -> one body (interface fuses) | 5x pocket |
 | `two_blocks_interface.pdb` | 250 | 1.4 | solvent-wide gap -> two dry banks + a wet interface lined by both | 3x pocket, 2 dry bodies |
@@ -72,7 +72,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `pathological_perfect_cube.pdb` | 61 | 1.4 | FAIL: perfect lattice (jitter=0) is degenerate/unstable (WP4) | 1x pocket |
 | `pathological_jittered_cube.pdb` | 61 | 1.4 | reference: same cube with 0.1 A jitter gives a different answer | 3x pocket |
 | `pathological_two_balls.pdb` | 54 | 1.4 | FAIL: two convex bodies make a phantom inter-body pocket (ideal: 0) | 1x pocket, 2 dry bodies |
-| `pathological_parallel_plates.pdb` | 98 | 1.4 | FAIL: thin gap between plates fragments into spurious voids (ideal: 0) | 5x pocket, 4x void |
+| `pathological_parallel_plates.pdb` | 98 | 1.4 | two sampled plates with a free midplane at 0.3 Å and enclosed regions at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/parallel_plates/index.md) | 5x pocket, 4x void |
 | `pathological_undersampled_sphere.pdb` | 59 | 1.4 | FAIL: same R=10 cavity reads as channel when wall is sparsely sampled (sampling sensitivity) | 1x channel |
 | `pathological_thin_tube_r20.pdb` | 24 | 1.4 | FAIL: very thin tube -> no significant feature (ideal: 1 channel) | (none significant) |
 | `pathological_thin_tube_r25.pdb` | 30 | 1.4 | FAIL: thin tube fragments into pockets (ideal: 1 channel) | 2x pocket |
@@ -82,7 +82,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `pathological_patchy_sphere.pdb` | 98 | 1.4 | FAIL: closed sphere with a sparsely-sampled hemisphere reads as open (ideal: void) | 1x channel |
 | `pathological_mixed_radii_shell.pdb` | 68 | 1.4 | same centers with mixed or uniform radii, checked in [BenchLab](../../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | 1x channel |
 | `pathological_marginal_gate_sphere.pdb` | 86 | 1.4 | probe-dependent disconnection and mouth closure on the frozen shell, checked in [BenchLab](../../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | 1x channel |
-| `pathological_oblate_void.pdb` | 183 | 1.4 | FAIL: thin slit-shaped void fragments into two voids (ideal: 1) | 5x pocket, 2x void |
+| `pathological_oblate_void.pdb` | 183 | 1.4 | a shallow cut with two separated voids and a full-exclusion control, checked in [BenchLab](../../../docs/content/benchlab/synthetic/oblate_void/index.md) | 5x pocket, 2x void |
 | `pathological_conical_channel.pdb` | 48 | 1.4 | tapered tube with one accessible end at all three probes, checked in [BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md) | 4x pocket |
 | `pathological_star_void.pdb` | 500 | 1.4 | FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void) | 6x pocket, 1x void |
 | `pathological_toroidal_void.pdb` | 240 | 1.4 | sampled torus with probe-dependent regions and winding, checked in [BenchLab](../../../docs/content/benchlab/synthetic/toroidal_void/index.md) | 4x pocket, 2x void |

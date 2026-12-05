@@ -174,3 +174,11 @@ Its `SHA256SUMS` covers 35 files and has digest
 `0363cdf6cae2357a143e77312d262bed7de9f7e5ac508e1d72eccbe00e80c065`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#toroidal-winding-and-enclosure--2026-12-05)
 records the exact results and measured comparison scope.
+
+`benchlab/further-concavity-controls-2026-12-05/` contains the ten profiles
+of the bent tube, plates, flattened cavity, cryptic chamber and percolating
+block. It retains the complete proofs, paths and comparisons together with
+their serial resource measurements. Its `SHA256SUMS` covers 147 files with
+digest `fb78876204bdc6448b0f1d686e0fb1c2945ce21eeddc0a70ed34c17ce722c1f4`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#five-further-concavity-controls--2026-12-05)
+records the verified geometry and ownership for each profile.

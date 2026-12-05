@@ -34,6 +34,16 @@ inspect every region in the finite hull of the atomic centers.
 | Corner cavity | 1.4 | 1 | 1 | One `Pocket` with one `Mouth` on one hull face |
 | [Toroidal cavity control](toroidal_void/index.md) | 0.53 | 89 | 0 | 89 `Void` features. The reference proves a loop in one region |
 | Toroidal cavity control | 1.4 | 12 | 0 | 12 `Void` features. A covered half-plane blocks winding around the axis |
+| [Bent tube](curved_tube_120/index.md) | 1.4 | 2 | 3 | One two-mouth `Channel` and one `Pocket` |
+| Bent tube | 3.0 | 7 | 2 | Two `Pocket` features and five `Void` features |
+| [Parallel plates](parallel_plates/index.md) | 0.3 | 3 | 65 | One 63-mouth `Channel` and two `Pocket` features |
+| Parallel plates | 1.4 | 21 | 0 | 21 `Void` features |
+| [Flattened cavity](oblate_void/index.md) | 1.4 | 2 | 0 | Two `Void` features |
+| Flattened cavity | 2.2 | 0 | 0 | Empty, with the complete dry graph |
+| [Cryptic chamber](flask_cryptic/index.md) | 1.0 | 2 | 2 | Two `Pocket` features |
+| Cryptic chamber | 1.4 | 2 | 0 | Two `Void` features |
+| [Percolating cavities](swiss_cheese_percolating/index.md) | 1.4 | 1 | 92 | One 92-mouth `Channel` containing all 27 nominal chamber centers |
+| Percolating cavities | 2.2 | 1 | 6 | One six-mouth `Channel` containing the same 27 centers |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that
