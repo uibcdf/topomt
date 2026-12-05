@@ -23,6 +23,7 @@ PDBS = {
         ('flat_slab', 'pathological_flat_slab'),
         ('branched_tube_y', 'branched_tube_y'),
         ('u_channel', 'pathological_u_channel'),
+        ('conical_channel', 'pathological_conical_channel'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'

@@ -129,7 +129,7 @@ profiles already revisited.
 | `pathological_thin_tube_r25` | tube, radius 2.5 | 1.4 | pockets, 0 channels | 1 channel |
 | `pathological_thin_tube_r30` | tube, radius 3.0 | 1.4 | a spurious void | 1 channel |
 | `pathological_oblate_void` | thin disk-shaped sealed void | 1.4 | 2 voids | 1 void |
-| `pathological_conical_channel` | tapering (wide→sub-probe) channel | 1.4 | pockets, 0 channels | 1 channel |
+| [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
 | `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
 | `pathological_toroidal_void` | donut-shaped (genus-1) sealed void | 1.4 | 2 voids | 1 (genus-1) void |
 | `pathological_pocket_in_pocket` | bowl with a deeper well in its floor | 1.4 | >=4 flat pockets | ~2 nested (hierarchy) |

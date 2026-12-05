@@ -288,9 +288,9 @@ def test_known_failure_oblate_slit_void_fragments():
     assert families['void'] >= 2  # fragmented (ideal: 1)
 
 
-def test_known_failure_tapering_cone_is_not_one_channel():
-    # SHOULD BE: one channel/pocket. CURRENTLY: the lumen crosses the residence
-    # threshold along the taper and fragments into pockets, with no channel.
+def test_local_capacity_tapered_tube_reports_multiple_pockets():
+    # Preserve the local-capacity observation. BenchLab certifies one pocket
+    # and one void on the frozen PDB at this probe radius.
     families = _significant_families(
         _domains(*syn.conical_channel(6.0, 1.5, 16.0, seed=0))
     )

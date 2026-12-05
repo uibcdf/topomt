@@ -1,5 +1,27 @@
 # DFND notebook laboratory checkpoint
 
+## Tapered tube axial reach — 2026-12-05
+
+The [tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md)
+uses the original 48-argon catalog input. The exact all-atom center-hull
+reference finds one opening at the wide end at all three probes. The largest
+tested axial points that can be reached on a straight segment from that
+opening are at $z=10$, 8 and 4 Å for probes of 0.6, 1.4 and 2.4 Å. At 0.6 Å
+the point at 14 Å is free in a separate enclosed region. The enclosed
+region also exists at 1.4 Å and is absent at 2.4 Å.
+
+Strict DFND on `cb6e073` agrees in Python and Rust. Each backend matches
+102 region witnesses and ten hull-face witnesses to the checked partition.
+The public result is one wide `Pocket` and one `Void` at 0.6 and 1.4 Å,
+and one `Pocket` at 2.4 Å. Each wide mouth attaches to its pocket.
+
+Full comparisons take 22.12 to 32.35 s with one CPU and one worker, and
+peak RSS at most 290,584 KiB. Both notebooks execute in fresh
+`MolI_dev@3.14` kernels. Eight selected tests pass, and Sphinx renders the
+three study pages with byte-identical PDB and reference downloads. The
+[shared evidence](../shared_development_data.md#dfnd-comparison-checkpoint)
+includes the checked cell proofs, axial segments, and native graphs.
+
 ## Packing, branches and same-face openings — 2026-12-05
 
 Six strict profiles cover interstitial gaps, full exclusion, a three-arm

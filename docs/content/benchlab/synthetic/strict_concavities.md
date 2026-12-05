@@ -23,6 +23,8 @@ inspect every region in the finite hull of the atomic centers.
 | Three-arm tube junction | 2.4 | 1 | 3 | Three-mouth `Channel` |
 | [Catalog U-shaped cut](u_channel/index.md) | 1.4 | 2 | 1 | One `Pocket` and one `Void` |
 | [Open U-shaped channel](open_u_channel/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children on one plane |
+| [Tapered tube](conical_channel/index.md) | 0.6 / 1.4 | 2 | 1 | One `Pocket` and one `Void` at each probe |
+| Tapered tube | 2.4 | 1 | 1 | One `Pocket` |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

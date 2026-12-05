@@ -187,7 +187,10 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
 
 **Anisotropy / segmentation (more of disease 1)**
 - **Oblate slit void** → splits into 2 voids (ideal 1).
-- **Tapering cone** → fragments into pockets, no channel (ideal 1).
+- **Tapering cone.** The historical run produced several pockets. The
+  [tapered tube study](../../docs/content/benchlab/synthetic/conical_channel/index.md)
+  certifies one opening and two free regions at 1.4 Å, with the narrow end
+  blocked. Strict DFND identifies the pocket and the separate void.
 - **Star/branched void** → lobes fragment; the core void is not even dominant.
 - **Toroidal (genus-1) void** → splits into 2 voids (topology not preserved).
 - **Pocket-in-pocket** → over-segments into many flat pockets, no hierarchy.

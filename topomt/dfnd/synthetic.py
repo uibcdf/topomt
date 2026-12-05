@@ -1067,8 +1067,12 @@ def conical_channel(
     jitter=0.1,
     seed=0,
 ):
-    """An open channel that tapers from a wide mouth to a sub-probe tip. The lumen
-    crosses the residence threshold gradually along its length."""
+    """Sample a tube that tapers from a wide entrance to a narrow end.
+
+    The ring spacing and expanded atom radii determine the accessible axial
+    reach. The frozen catalog model has one opening at the three probe sizes
+    studied in BenchLab.
+    """
     n_rings = max(2, int(round(length / wall_spacing)) + 1)
     z_values = np.linspace(0.0, length, n_rings)
     pts = []

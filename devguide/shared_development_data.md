@@ -139,3 +139,10 @@ covers 58 files and has digest
 `e453bee9fdb7333086c31c038ac6d39b03c7acefc0a9280ddcc67ce49583ec85`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#packing-branches-and-same-face-openings--2026-12-05)
 describes the independently verified topology and the public replay.
+
+`benchlab/conical-channel-2026-12-05/` retains the three tapered-tube models,
+complete proofs, axial segments and native receiving from both backends.
+Its `SHA256SUMS` covers 32 files and has digest
+`71c113154adf40596e7d8d234f4fba90eaad3214cea8cc435c3bd56b9fb62d41`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#tapered-tube-axial-reach--2026-12-05)
+records the results and resource measurements.

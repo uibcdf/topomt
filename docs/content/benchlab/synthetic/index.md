@@ -47,6 +47,7 @@ flat_slab/index
 branched_tube_y/index
 u_channel/index
 open_u_channel/index
+conical_channel/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -80,6 +81,7 @@ Volume definitions and precision <volume_measurements>
 | [Three-arm tube junction](branched_tube_y/index.md) | Does a branched channel stay connected when nearby pockets close? | Three independently checked arm exits at both probes. Six separate pockets disappear at 2.4 Å. |
 | [Catalog U-shaped cut](u_channel/index.md) | Where does the probe actually enter the historical U-shaped input? | One basal opening, one pocket and one enclosed region. |
 | [Open U-shaped channel](open_u_channel/index.md) | Can two mouths on one hull plane attach to one channel? | One connected region with two distinct openings at the top of a 104-atom lattice. |
+| [Tapered tube](conical_channel/index.md) | How far can the probe advance along a progressively narrower tube? | Three checked profiles show decreasing axial reach from the wide entrance and an enclosed region at the two smaller probes. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

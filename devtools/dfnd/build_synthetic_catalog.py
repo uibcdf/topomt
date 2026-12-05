@@ -439,7 +439,8 @@ CATALOG = [
         'pathological_conical_channel',
         lambda: syn.conical_channel(6.0, 1.5, 16.0, seed=0),
         1.4,
-        'FAIL: tapering channel fragments into pockets, no channel (ideal: 1 channel)',
+        'tapered tube with one accessible end at all three probes, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md)',
     ),
     (
         'pathological_star_void',
