@@ -27,6 +27,9 @@ inspect every region in the finite hull of the atomic centers.
 | Tapered tube | 2.4 | 1 | 1 | One `Pocket` |
 | [Shell with mixed atomic radii](mixed_radii_shell/index.md) | 1.4 | 1 | 4 | One `Channel` with four `Mouth` children |
 | Same shell centers, uniform radius | 1.4 | 1 | 1 | One `Pocket` with one `Mouth` |
+| [Shell near an opening threshold](marginal_gate_sphere/index.md) | 1.4 | 1 | 2 | One `Channel` with two `Mouth` children |
+| Shell near an opening threshold | 1.4492 | 2 | 2 | Two `Pocket` features with one `Mouth` each |
+| Shell near an opening threshold | 1.4493 | 1 | 1 | One `Pocket` with one `Mouth` |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

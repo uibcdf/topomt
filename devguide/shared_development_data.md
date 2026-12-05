@@ -153,3 +153,10 @@ anchors and native comparisons for the mixed and uniform shell. Its
 `8bc6e0e5b28216ca3c9a3fab775c67f2972fa4eb2eb4311c66684fc888332012`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#mixed-and-uniform-shell-radii--2026-12-05)
 records the scoped agreement on both radius assignments.
+
+`benchlab/marginal-gate-sphere-2026-12-05/` contains the frozen shell models at
+1.4, 1.4492 and 1.4493 Å, including the exact squared-distance threshold for
+the smaller opening. Its `SHA256SUMS` covers 34 files and has digest
+`8aacbfe780b936c984fb4a02c282531463e61ade2b9f6cfed1063d9f7bea79b4`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#one-marginal-opening-closes--2026-12-05)
+records the separate disconnection and closure observations.

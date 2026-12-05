@@ -179,6 +179,11 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
   6/10 seeds). The cavity exists or not depending on noise.
 - **Marginal gate flicker.** A sphere whose wall gate sits at the probe threshold
   (spacing 4.2) is classified void / pocket / channel depending only on the seed.
+  The [frozen-shell study](../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md)
+  certifies distinct physical transitions as the probe grows. The region
+  splits while both openings remain free. The smaller region and its opening
+  then disappear at the upper test radius. This qualifies the strict profiles
+  on the frozen PDB. The earlier observation covers a series of jittered inputs.
 - **Probe-dependent component counts — needs_review, #188.** The historical
   observation is 2 significant native domains at 1.4 Å and 5 at 2.0 Å. An
   increase alone does not establish spurious fragmentation: shrinking physical

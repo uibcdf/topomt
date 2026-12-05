@@ -428,7 +428,8 @@ CATALOG = [
         'pathological_marginal_gate_sphere',
         lambda: syn.hollow_sphere(11.0, 4.2, jitter=0.2, seed=0),
         1.4,
-        'FAIL: wall gate at the probe threshold -> void/pocket/channel flickers with the seed',
+        'probe-dependent disconnection and mouth closure on the frozen shell, '
+        'checked in [BenchLab](../../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md)',
     ),
     (
         'pathological_oblate_void',

@@ -1,5 +1,30 @@
 # DFND notebook laboratory checkpoint
 
+## One marginal opening closes — 2026-12-05
+
+The [frozen shell](../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md)
+uses 86 equal-radius atoms and the same exact 168-plane hull throughout.
+An exact maximum squared distance on the smaller baseline opening gives
+an extinction probe of approximately 1.44925443 Å. The checked radius
+bracket spans 1.4492 to 1.4493 Å. Only the probe changes between profiles.
+
+| Probe (Å) | Independent regions / openings | Checked public hierarchy |
+| ---: | ---: | --- |
+| 1.4 | 1 / 2 | Two-mouth `Channel` |
+| 1.4492 | 2 / 2 | Two one-mouth pockets |
+| 1.4493 | 1 / 1 | One one-mouth pocket |
+
+The region containing the shell center separates from the smaller opening
+before that opening closes. The isolated region disappears by 1.4493 Å.
+Both backends match 221 native region witnesses and five hull-face witnesses
+across the three exact profiles. The first complete comparison takes
+115.04 s. The two bracket comparisons, including one shared hull read,
+take 208.03 s. Peak RSS is at most 307,664 KiB, using one CPU and one worker.
+Seven selected tests pass. Both notebooks execute in `MolI_dev@3.14`, and
+the local Sphinx build renders the three pages and both downloads.
+The [shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+records the exact threshold, accepted topology and replay instructions.
+
 ## Mixed and uniform shell radii — 2026-12-05
 
 The [paired shell study](../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md)
