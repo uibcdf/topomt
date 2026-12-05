@@ -40,7 +40,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `surface_groove.pdb` | 240 | 1.4 | elongated open trench: characterize elongation, depth and boundaries; morphological interpretation remains provisional | Not characterized |
 | `surface_cleft.pdb` | 1583 | 1.4 | deep open concavity: characterize depth and occlusion; distinguish a cleft from a shallow groove | Not characterized |
 | `surface_funnel.pdb` | 557 | 1.4 | inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif | Not characterized |
-| `branched_tube_y.pdb` | 88 | 1.4 | Y junction of three tubes -> channel with 3 mouths | 1x channel, 1x pocket |
+| `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
 | `nested_spheres.pdb` | 251 | 1.4 | sphere inside a sphere -> core void + shell-gap void (2 voids) | 2x void |
 | `curved_tube_120.pdb` | 144 | 1.4 | bent tube -> channel (2 mouths), curvature-independent | 1x channel, 1x pocket |
 | `flask_neck_narrow.pdb` | 94 | 1.4 | narrow neck seals chamber -> void + neck pocket (throat gating) | 1x pocket, 1x void |
@@ -68,7 +68,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `three_body_junction.pdb` | 176 | 1.4 | three blocks at 120 deg -> central cavity lined by three bodies | 1x pocket, 2 dry bodies |
 | `pathological_deep_narrow_well.pdb` | 200 | 1.4 | FAIL: deep narrow well fragments into stacked pockets (ideal: 1 pocket) | 5x pocket |
 | `pathological_long_pore.pdb` | 160 | 1.4 | FAIL: long pore loses through-connectivity (ideal: 1 channel) | 2x pocket |
-| `pathological_flat_slab.pdb` | 72 | 1.4 | FAIL: flat convex slab emits spurious voids (ideal: 0 cavities) | 2x pocket, 8x void |
+| `pathological_flat_slab.pdb` | 72 | 1.4 | interstitial voids at 1.4 Å and full exclusion at 2.2 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flat_slab/index.md) | 2x pocket, 8x void |
 | `pathological_perfect_cube.pdb` | 61 | 1.4 | FAIL: perfect lattice (jitter=0) is degenerate/unstable (WP4) | 1x pocket |
 | `pathological_jittered_cube.pdb` | 61 | 1.4 | reference: same cube with 0.1 A jitter gives a different answer | 3x pocket |
 | `pathological_two_balls.pdb` | 54 | 1.4 | FAIL: two convex bodies make a phantom inter-body pocket (ideal: 0) | 1x pocket, 2 dry bodies |
@@ -87,7 +87,7 @@ the DFND family summary at the listed probe (significant = >= 5 resident nodes).
 | `pathological_star_void.pdb` | 500 | 1.4 | FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void) | 6x pocket, 1x void |
 | `pathological_toroidal_void.pdb` | 240 | 1.4 | FAIL: genus-1 donut void splits into two voids (ideal: 1) | 4x pocket, 2x void |
 | `pathological_pocket_in_pocket.pdb` | 442 | 1.4 | FAIL: nested pocket+sub-pocket over-segments, no hierarchy (ideal: ~2 nested) | 5x pocket |
-| `pathological_u_channel.pdb` | 178 | 1.4 | FAIL: U-tunnel not connected as a channel + spurious void (ideal: 1 channel) | 4x pocket, 1x void |
+| `pathological_u_channel.pdb` | 178 | 1.4 | nominal U-shaped cut with a basal pocket and enclosed void, checked in [BenchLab](../../../docs/content/benchlab/synthetic/u_channel/index.md) | 4x pocket, 1x void |
 | `pathological_edge_cavity.pdb` | 208 | 1.4 | FAIL: cavity at the block corner fragments into pockets (ideal: 1) | 5x pocket |
 | `pathological_packed_blob_loose.pdb` | 104 | 1.4 | FAIL: loosely packed solid blob sprays phantom voids (ideal: 0) | 2x channel, 6x pocket, 4x void |
 | `packed_blob_dense.pdb` | 202 | 1.4 | reference: at vdW contact the same blob has zero phantom features (clean) | (none significant) |

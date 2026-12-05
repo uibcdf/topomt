@@ -130,3 +130,12 @@ new `SHA256SUMS` covers 13 files and has digest
 `ca7c6522d4197fca88c86ecb8b2857ad58024dc788e394ed9e3da835ca8a6e7d`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#well-and-pore-strict-connectivity--2026-12-04)
 records the verified classifications and their scope.
+
+`benchlab/catalog-topology-2026-12-05/` retains the models, complete exact
+power-cell proofs and accepted receipts for six slab, junction and U-shaped
+profiles. It also keeps their native graphs from Python and Rust, witness
+assignments, resource measurements and capture drivers. Its `SHA256SUMS`
+covers 58 files and has digest
+`e453bee9fdb7333086c31c038ac6d39b03c7acefc0a9280ddcc67ce49583ec85`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#packing-branches-and-same-face-openings--2026-12-05)
+describes the independently verified topology and the public replay.

@@ -43,6 +43,10 @@ straight_tube_narrow_dense/index
 straight_tube_wide_sparse/index
 deep_narrow_well/index
 long_pore/index
+flat_slab/index
+branched_tube_y/index
+u_channel/index
+open_u_channel/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -72,6 +76,10 @@ Volume definitions and precision <volume_measurements>
 | [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | Separate executed system/native notebooks; independent axis, complete wall/end certificates and a 5 Å exclusion control. Channel contacts resolve at 1.4 Å; boundary numerics and local/all-atom questions remain open. |
 | [Deep narrow well](deep_narrow_well/index.md) | Does a deep blind concavity stay connected up to its mouth? | Complete exact hull reference and a checked public `Pocket` with one `Mouth`. |
 | [Long pore through a slab](long_pore/index.md) | Does a narrow pore connect the two ends of a slab? | Complete exact hull reference and a checked public `Channel` with two `Mouth` children. |
+| [Argon lattice slab](flat_slab/index.md) | Can the probe occupy enclosed gaps between atoms on a flat slab? | Twenty-five exact enclosed regions at 1.4 Å and complete exclusion at 2.2 Å. |
+| [Three-arm tube junction](branched_tube_y/index.md) | Does a branched channel stay connected when nearby pockets close? | Three independently checked arm exits at both probes. Six separate pockets disappear at 2.4 Å. |
+| [Catalog U-shaped cut](u_channel/index.md) | Where does the probe actually enter the historical U-shaped input? | One basal opening, one pocket and one enclosed region. |
+| [Open U-shaped channel](open_u_channel/index.md) | Can two mouths on one hull plane attach to one channel? | One connected region with two distinct openings at the top of a 104-atom lattice. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

@@ -48,17 +48,16 @@ one-mouth pockets. Real impact: long pores/tunnels (ion channels, transport
 pathways) may be missed as channels — the most worrying failure for the
 "connectivity" story that is supposed to be DFND's strength.
 
-## F3 — Flat convex surfaces emit spurious voids
+## F3 — Historical flat-slab observation
 
-`flat_slab(spacing=4.0)` → **8 false enclosed voids** + 2 pockets (should be
-**0 cavities**).
-
-A flat, purely convex slab — a negative control — produces false enclosed voids
-between surface atoms at certain grid spacings. These are false positives: there
-is no cavity. The effect is spacing-sensitive (it largely vanishes at 3.5 Å),
-which is itself a warning: detection depends on packing density. Real impact:
-flat or convex protein surface patches can generate phantom cavities; downstream
-filtering (which does not yet exist) must remove them.
+The [lattice slab study](../../docs/content/benchlab/synthetic/flat_slab/index.md)
+establishes one physical interstitial void in each of 25 cells at 1.4 Å.
+The same atomic model is fully covered at 2.2 Å. The earlier run found
+eight voids and two pockets. Its interpretation of all gaps as false
+positives assumed a continuous solid wall. It also observed a change in
+counts at 3.5 Å lattice spacing. The exact reference establishes the
+probe-accessible regions for the frozen 4 Å lattice. The relation between
+packing gaps and selected molecular features belongs to a separate study.
 
 ## F4 — Perfect lattices are degenerate and unstable
 
@@ -192,8 +191,11 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
 - **Star/branched void** → lobes fragment; the core void is not even dominant.
 - **Toroidal (genus-1) void** → splits into 2 voids (topology not preserved).
 - **Pocket-in-pocket** → over-segments into many flat pockets, no hierarchy.
-- **U-channel** (two mouths on one face) → not connected as a channel + a
-  spurious void.
+- **Catalog U-shaped cut.** The earlier interpretation assumed two openings
+  on the upper face. Exact checks find one basal opening and one enclosed
+  region at 1.4 Å. The companion open lattice control certifies one channel
+  with two separate mouths on the upper face. [Catalog case](../../docs/content/benchlab/synthetic/u_channel/index.md) ·
+  [Open U control](../../docs/content/benchlab/synthetic/open_u_channel/index.md)
 - **Edge cavity** (at the block corner) → fragments into several pockets (does not
   crash on the hull, at least).
 

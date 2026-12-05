@@ -1,5 +1,48 @@
 # DFND notebook laboratory checkpoint
 
+## Packing, branches and same-face openings — 2026-12-05
+
+Six strict profiles cover interstitial gaps, full exclusion, a three-arm
+junction and two U-shaped systems. The independent checker verifies the
+original center hull and the complete power-cell partition with the exact
+received binary64 coordinates, probe and 1.88 Å argon radii. It includes all
+atoms in the clearance checks. Floating proposals of supporting planes were
+used for some constructions. The checker verifies the resulting cells,
+edges and free regions with exact arithmetic.
+
+| BenchLab unit | Probe (Å) | Checked regions / hull openings | Public DFND from both backends |
+| --- | ---: | ---: | --- |
+| [Argon lattice slab](../../docs/content/benchlab/synthetic/flat_slab/index.md) | 1.4 | 25 / 0 | One `Void` in each of 25 lattice cells |
+| Argon lattice slab | 2.2 | 0 / 0 | Empty, with 367 solid tetrahedra and their adjacencies in the dry graph |
+| [Three-arm tube junction](../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1.4 | 7 / 9 | One three-mouth `Channel` and six one-mouth pockets |
+| Three-arm tube junction | 2.4 | 1 / 3 | One three-mouth `Channel` |
+| [Catalog U-shaped cut](../../docs/content/benchlab/synthetic/u_channel/index.md) | 1.4 | 2 / 1 | One `Pocket` with a basal mouth and one `Void` |
+| [Open U-shaped channel](../../docs/content/benchlab/synthetic/open_u_channel/index.md) | 1.4 | 1 / 2 | One `Channel` with two separate mouths on the upper hull plane |
+
+On `34fa3f0`, each backend matches the independent assignment of 471
+native region witnesses and 36 hull-face witnesses. Each public `Mouth`
+preserves the corresponding face patches and attaches to the correct
+parent feature. In the catalog U, both intended upper entrances are
+blocked. The new lattice U retains the intended positive control with two
+connected arms and distinct openings on a single plane.
+
+Each full comparison took 13.99 to 81.31 s using one CPU and one DFND worker,
+with peak RSS at most 328,760 KiB. The eight notebooks execute in fresh
+`MolI_dev@3.14` kernels. The source guard is
+`tests/test_benchlab_catalog_topology.py`. The 16 selected tests cover the six
+new profiles and the previous well and pore in both backends. They used the
+local staged Rust companion and ran serially without the global warmup. Ten
+catalog and local-capacity tests passed as well. The local Sphinx build renders
+all twelve new pages and serves byte-identical PDB and reference downloads.
+The existing atom-label warning is tracked in
+[Forgejo #156](https://git.uibcdf.org/MolI/topomt/issues/156).
+
+The [shared bundle](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains the exact models, proofs, receipts and raw observations. This
+checkpoint qualifies component labels and opening ownership for these six
+profiles. General topology and volume verification remain tracked in
+[Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
 ## Well and pore strict connectivity — 2026-12-04
 
 The [deep well](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md)

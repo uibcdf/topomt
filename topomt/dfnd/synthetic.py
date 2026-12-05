@@ -887,9 +887,11 @@ def flat_slab(
     jitter=0.1,
     seed=0,
 ):
-    """A flat solid slab -- a purely convex surface with no cavity (a negative
-    control). At some grid spacings it nonetheless emits spurious surface pockets
-    and even false enclosed voids: a pathological false-positive case."""
+    """A sampled flat block for testing interstitial voids and full coverage.
+
+    Probe occupancy between lattice sites depends on the spacing, jitter and
+    expanded atom radius. BenchLab certifies the frozen 4 Å lattice profiles.
+    """
     half = extent / 2.0
     grid = _grid_box(half, half, -thickness, 0.0, spacing)
     return _finalize(grid, atom_radius, jitter, seed)
@@ -1173,8 +1175,11 @@ def u_channel(
     jitter=0.1,
     seed=0,
 ):
-    """A U-shaped tunnel with both mouths on the top (+z) face -> one channel whose
-    two external links open onto the same surface. Tests external-link clustering."""
+    """Carve a nominal U-shaped passage from the sampled block.
+
+    The retained lattice determines which exits a probe can reach. The frozen
+    default model has a basal opening and an enclosed region at 1.4 Å.
+    """
     half_x = arm_separation / 2.0 + tube_radius + margin
     half_y = tube_radius + margin
     grid = _grid_box(half_x, half_y, 0.0, depth + margin, spacing)

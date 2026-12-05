@@ -17,10 +17,16 @@ inspect every region in the finite hull of the atomic centers.
 | Wide tube | 5.0 | 0 | 0 | Empty |
 | [Deep narrow well](deep_narrow_well/index.md) | 1.4 | 1 | 1 | `Pocket` with one `Mouth` |
 | [Long pore through a slab](long_pore/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children |
+| [Argon lattice slab](flat_slab/index.md) | 1.4 | 25 | 0 | 25 `Void` features |
+| Argon lattice slab | 2.2 | 0 | 0 | Empty |
+| [Three-arm tube junction](branched_tube_y/index.md) | 1.4 | 7 | 9 | Three-mouth `Channel` and six `Pocket` features |
+| Three-arm tube junction | 2.4 | 1 | 3 | Three-mouth `Channel` |
+| [Catalog U-shaped cut](u_channel/index.md) | 1.4 | 2 | 1 | One `Pocket` and one `Void` |
+| [Open U-shaped channel](open_u_channel/index.md) | 1.4 | 1 | 2 | `Channel` with two `Mouth` children on one plane |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that
-form its opening. In the two exclusion controls, the wet result is empty
+form its opening. In the exclusion controls, the wet result is empty
 and the dry graph retains every solid tetrahedron.
 
 The closed shell and its cap-deleted variant use the same 1.4 Å probe. The
@@ -57,5 +63,9 @@ centerlines require comparisons for those observables. The
 [reference report](reference_validator_report.md) keeps the certified volume
 evidence for each original model.
 
-From the checkout root, replay the panel with
-`python -m pytest tests/test_benchlab_strict_concavities.py tests/test_benchlab_axial_concavities.py`.
+From the checkout root, replay the panel with pytest.
+
+```bash
+python -m pytest tests/test_benchlab_strict_concavities.py \
+  tests/test_benchlab_axial_concavities.py tests/test_benchlab_catalog_topology.py
+```

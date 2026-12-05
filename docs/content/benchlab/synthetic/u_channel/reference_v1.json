@@ -1,0 +1,192 @@
+{
+  "atom_radius_nm": [
+    "3386706919782613",
+    "18014398509481984"
+  ],
+  "case": "u_channel",
+  "n_atoms": 178,
+  "pdb_sha256": "493e5d8e773d14d8e95ea035b3fee890d30905c7e85d5bf2bff479c6977f826f",
+  "profiles": [
+    {
+      "anchors": {
+        "bridge": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "3",
+              "10"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        },
+        "left_interior": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "-2",
+              "5"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "9",
+              "10"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        },
+        "left_upper_hull": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "-2",
+              "5"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "8845870434640075552668681269578886610974009673323",
+              "7258529795721167628962633668302745175939843358720"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null
+        },
+        "right_interior": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "9",
+              "10"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null
+        },
+        "right_upper_hull": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "2",
+              "5"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "8852164128370946449674970895936437310197819983467",
+              "7258529795721167628962633668302745175939843358720"
+            ]
+          ],
+          "point_state": "blocked",
+          "region_id": null
+        }
+      },
+      "center_hull_model_sha256": "23970aac9de9e2a43d07bf62260ba487ec3e21a6bb256bd36b78bad11deaca5a",
+      "certificate_sha256": "6e0684850ef94bd70d648382f8f152d19e0b25fb0af965e31ed7d5d20b380c7f",
+      "checked_native_witnesses": {
+        "checked_hull_face_witnesses": 1,
+        "checked_node_witnesses": 59,
+        "reference_openings": 1,
+        "reference_regions": 2
+      },
+      "complete_comparison_peak_rss_kib": 328760,
+      "complete_comparison_wall_seconds": 54.39,
+      "dry_tetrahedra": 990,
+      "end_segments_free_from_interior": {
+        "left_upper_hull": false,
+        "right_upper_hull": false
+      },
+      "hull_planes": [
+        [
+          "-82769163766895561226386828891549453441872953344",
+          "830472933744861545249699845237375670299717009408",
+          "-85674324561888271004660007334870979520309573451776",
+          "986531654579892214820268783347669383738744530787"
+        ]
+      ],
+      "input_box_model_sha256": "f01131e0735d7f96f5c38c98965a7109f78a2436be51fc1b9afb550723552b57",
+      "probe_angstroms": 1.4,
+      "probe_nm": [
+        "5044031582654955",
+        "36028797018963968"
+      ],
+      "producer": "support proposal with exact checking",
+      "public_families": {
+        "mouth": 1,
+        "pocket": 1,
+        "void": 1
+      },
+      "reference_openings": 1,
+      "reference_regions": 2,
+      "regions": [
+        {
+          "id": "REG-1",
+          "openings": [
+            [
+              0
+            ]
+          ],
+          "representative_nm": [
+            [
+              "-5192507379933962826542536297301878864991725174835843531477033576309",
+              "12554880437305838158850384321785402933616059305306966097101926170624"
+            ],
+            [
+              "120909297467660003429381370631881064854292044278906064153046989177",
+              "3138720109326459539712596080446350733404014826326741524275481542656"
+            ],
+            [
+              "752832657379515885938986412830180589449671255324485056631041789149",
+              "1793554348186548308407197760255057561945151329329566585300275167232"
+            ]
+          ]
+        },
+        {
+          "id": "REG-2",
+          "openings": [],
+          "representative_nm": [
+            [
+              "5841818997011394405586172021992258815601810908899984033273464927",
+              "15100977654060177039950811858615944930273629657644611944337899520"
+            ],
+            [
+              "35560959392686412062434667119918866289105363736017139784292931",
+              "755048882703008851997540592930797246513681482882230597216894976"
+            ],
+            [
+              "178528463703386283366000102949279082629606686425809847560875998287",
+              "241615642464962832639212989737855118884378074522313791109406392320"
+            ]
+          ]
+        }
+      ],
+      "verification_file_sha256": "7b5ee26ddf3bd81292b3eff6ee9910e5a90ac7146933fce456d37948b71ceb9f"
+    }
+  ],
+  "schema": "topomt.benchlab.catalog-topology-reference/1",
+  "source_revision": "34fa3f0"
+}

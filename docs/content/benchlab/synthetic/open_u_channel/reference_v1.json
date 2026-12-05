@@ -1,0 +1,159 @@
+{
+  "atom_radius_nm": [
+    "3386706919782613",
+    "18014398509481984"
+  ],
+  "case": "open_u_channel",
+  "n_atoms": 104,
+  "pdb_sha256": "99fc1d0c71eee5b9e2a5165d626dec5bc23d34ae0b0002ecffa36bdf2a652335",
+  "profiles": [
+    {
+      "anchors": {
+        "left_interior": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "-9",
+              "20"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "9",
+              "20"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        },
+        "left_upper_hull": {
+          "boundary_patch_id": "PATCH-1",
+          "point": [
+            [
+              "-9",
+              "20"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "5404319552844595",
+              "4503599627370496"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        },
+        "right_interior": {
+          "boundary_patch_id": null,
+          "point": [
+            [
+              "9",
+              "20"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "9",
+              "20"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        },
+        "right_upper_hull": {
+          "boundary_patch_id": "PATCH-2",
+          "point": [
+            [
+              "9",
+              "20"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "5404319552844595",
+              "4503599627370496"
+            ]
+          ],
+          "point_state": "free",
+          "region_id": "REG-1"
+        }
+      },
+      "center_hull_model_sha256": "85e0f76e53b79c478cd0d0597ef9b3da734a3fff337cefb31a4c8f79e53e2857",
+      "certificate_sha256": "096b5efc8b82403e9d2f03b407d7a7234aa0a69c66da34f1279abb72bbcf2c5d",
+      "checked_native_witnesses": {
+        "checked_hull_face_witnesses": 4,
+        "checked_node_witnesses": 85,
+        "reference_openings": 2,
+        "reference_regions": 1
+      },
+      "complete_comparison_peak_rss_kib": 290860,
+      "complete_comparison_wall_seconds": 13.99,
+      "dry_tetrahedra": 160,
+      "end_segments_free_from_interior": {
+        "bridge": true,
+        "left_upper_hull": true,
+        "right_upper_hull": true
+      },
+      "hull_planes": [
+        [
+          "0",
+          "0",
+          "4503599627370496",
+          "5404319552844595"
+        ]
+      ],
+      "input_box_model_sha256": "f5570737091a85a8548fec1e6b5e57546468b805628cb6c48445267586f69e96",
+      "probe_angstroms": 1.4,
+      "probe_nm": [
+        "5044031582654955",
+        "36028797018963968"
+      ],
+      "producer": "support proposal with exact checking",
+      "public_families": {
+        "channel": 1,
+        "mouth": 2
+      },
+      "reference_openings": 2,
+      "reference_regions": 1,
+      "regions": [
+        {
+          "id": "REG-1",
+          "openings": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "representative_nm": [
+            [
+              "-43810004743887621086092989604823",
+              "97355566097528032446465613758464"
+            ],
+            [
+              "-32425917317067571",
+              "778844528780224187514130872139776"
+            ],
+            [
+              "16212958658533785",
+              "36028797018963968"
+            ]
+          ]
+        }
+      ],
+      "separate_x_mouths": true,
+      "verification_file_sha256": "34fc9569a178cdcdeb73c6e498fc6969a26a6d4ebccee2966a04a45eb6b0781f"
+    }
+  ],
+  "schema": "topomt.benchlab.catalog-topology-reference/1",
+  "source_revision": "34fa3f0"
+}

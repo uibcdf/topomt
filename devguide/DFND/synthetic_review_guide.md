@@ -9,6 +9,11 @@ The tables preserve the earlier native observations. The frozen
 [deep well](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md)
 and [long pore](../../docs/content/benchlab/synthetic/long_pore/index.md) have
 new independently checked strict profiles at 1.4 Å.
+The [lattice slab](../../docs/content/benchlab/synthetic/flat_slab/index.md)
+and [catalog U-shaped cut](../../docs/content/benchlab/synthetic/u_channel/index.md)
+also have checked counts for their actual sampled geometries. A separate
+[open U control](../../docs/content/benchlab/synthetic/open_u_channel/index.md)
+tests two openings on one plane.
 
 ## How to run a case
 
@@ -109,16 +114,17 @@ labels.
 
 ---
 
-## Phase 3 — Pathological (KNOWN FAILURES — the work items)
+## Phase 3 — Historical pathological observations
 
-"Expected" here is the **current, wrong** behaviour the test pins; "ideal" is the
-target after a fix. Grouped by the disease a fixer would tackle together.
+The tables record early observations and the original geometric targets.
+The linked BenchLab units give the independently checked outcomes for any
+profiles already revisited.
 
 ### Disease 1 — Fragile single-scale segmentation (priority #1)
-| PDB | case | probe | current (wrong) | ideal |
+| PDB | case | probe | historical observation | original target |
 |---|---|---|---|---|
-| `pathological_deep_narrow_well` | deep narrow blind well | 1.4 | >=3 stacked pockets | 1 pocket |
-| `pathological_long_pore` | long thin through-pore | 1.4 | 0 channels, >=2 pockets | 1 channel |
+| [`pathological_deep_narrow_well`](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md) | deep narrow blind well | 1.4 | >=3 stacked pockets | 1 pocket |
+| [`pathological_long_pore`](../../docs/content/benchlab/synthetic/long_pore/index.md) | long thin through-pore | 1.4 | 0 channels, >=2 pockets | 1 channel |
 | `pathological_thin_tube_r20` | tube, radius 2.0 | 1.4 | nothing significant | 1 channel |
 | `pathological_thin_tube_r25` | tube, radius 2.5 | 1.4 | pockets, 0 channels | 1 channel |
 | `pathological_thin_tube_r30` | tube, radius 3.0 | 1.4 | a spurious void | 1 channel |
@@ -127,15 +133,15 @@ target after a fix. Grouped by the disease a fixer would tackle together.
 | `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
 | `pathological_toroidal_void` | donut-shaped (genus-1) sealed void | 1.4 | 2 voids | 1 (genus-1) void |
 | `pathological_pocket_in_pocket` | bowl with a deeper well in its floor | 1.4 | >=4 flat pockets | ~2 nested (hierarchy) |
-| `pathological_u_channel` | U-tunnel, both mouths on one face | 1.4 | 0 channels + spurious void | 1 channel |
+| [`pathological_u_channel`](../../docs/content/benchlab/synthetic/u_channel/index.md) | U-shaped cut intended to have two upper mouths | 1.4 | 0 channels and a void | 1 channel |
 | `pathological_edge_cavity` | bowl at a block corner | 1.4 | >=3 pockets | 1 pocket |
 
 Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 
 ### Disease 2 — Dependence on sampling / packing, not geometry
-| PDB | case | probe | current (wrong) | ideal |
+| PDB | case | probe | historical observation | original target |
 |---|---|---|---|---|
-| `pathological_flat_slab` | flat convex slab (spacing 4.0) | 1.4 | >=1 spurious void | 0 cavities |
+| [`pathological_flat_slab`](../../docs/content/benchlab/synthetic/flat_slab/index.md) | flat slab (spacing 4.0) | 1.4 | >=1 void | 0 cavities |
 | `pathological_parallel_plates` | two plates, 3 Å gap | 1.4 | >=1 spurious void | 0 enclosed voids |
 | `pathological_perfect_cube` vs `pathological_jittered_cube` | cubic shell, jitter 0 vs 0.1 | 1.4 | different family counts | identical |
 | `pathological_undersampled_sphere` | sphere, sparse wall (spacing 4.6) | 1.4 | channel | void |

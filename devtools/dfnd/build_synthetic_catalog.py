@@ -166,7 +166,8 @@ CATALOG = [
         'branched_tube_y',
         lambda: syn.branched_tube(11.0, 5.0, seed=0),
         1.4,
-        'Y junction of three tubes -> channel with 3 mouths',
+        'three-arm junction and separate wall pockets, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md)',
     ),
     (
         'nested_spheres',
@@ -344,7 +345,8 @@ CATALOG = [
         'pathological_flat_slab',
         lambda: syn.flat_slab(20.0, 4.0, 4.0, seed=0),
         1.4,
-        'FAIL: flat convex slab emits spurious voids (ideal: 0 cavities)',
+        'interstitial voids at 1.4 Å and full exclusion at 2.2 Å, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/flat_slab/index.md)',
     ),
     (
         'pathological_perfect_cube',
@@ -461,7 +463,8 @@ CATALOG = [
         'pathological_u_channel',
         lambda: syn.u_channel(seed=0),
         1.4,
-        'FAIL: U-tunnel not connected as a channel + spurious void (ideal: 1 channel)',
+        'nominal U-shaped cut with a basal pocket and enclosed void, checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/u_channel/index.md)',
     ),
     (
         'pathological_edge_cavity',

@@ -58,14 +58,13 @@ def test_known_failure_long_pore_loses_through_connectivity():
     assert families['pocket'] >= 2
 
 
-def test_known_failure_flat_slab_emits_spurious_enclosed_voids():
-    # SHOULD BE: zero cavities (a flat, purely convex surface -- a negative control).
-    # CURRENTLY: at spacing 4.0 the grid wall produces false enclosed voids between
-    # surface atoms -- false positives a real detector must not emit.
+def test_local_capacity_flat_slab_reports_interstitial_voids():
+    # Preserve the local-capacity observation. The frozen PDB has 25 physical
+    # gaps at this radius under the exact BenchLab reference.
     coords, radii = syn.flat_slab(extent=20.0, thickness=4.0, spacing=4.0, seed=0)
     families = _significant_families(_domains(coords, radii))
 
-    assert families['void'] >= 1  # spurious voids (ideal: 0)
+    assert families['void'] >= 1
 
 
 def test_known_failure_perfect_lattice_is_unstable_under_tiny_perturbation():
@@ -315,11 +314,11 @@ def test_known_failure_toroidal_void_splits_in_two():
     assert families['void'] >= 2  # split (ideal: 1)
 
 
-def test_known_failure_u_channel_is_not_connected_as_a_channel():
-    # SHOULD BE: one channel with two mouths on the same face. CURRENTLY: the
-    # U-tunnel is not recognised as a channel and even yields a spurious void.
+def test_local_capacity_catalog_u_cut_has_no_channel():
+    # Both planned upper entrances are blocked on the frozen PDB. BenchLab
+    # checks the separate open U with two mouths on the same hull plane.
     families = _significant_families(_domains(*syn.u_channel(seed=0)))
-    assert families['channel'] == 0  # connectivity lost (ideal: 1)
+    assert families['channel'] == 0
 
 
 def test_known_failure_pocket_in_pocket_has_no_hierarchy():
