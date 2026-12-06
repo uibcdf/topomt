@@ -40,6 +40,12 @@ tetrahedron's current Percolating label retains its discrete meaning. The
 separate `boundary['physical_openings']` observation does not replace the
 native signature or the compatibility Mouth promotion policy.
 
+The [paired cubic lattices](../benchlab/synthetic/pathological_jittered_cube/index.md)
+show how that rule affects interpretation. At 0.4 Å both lattices have one
+free region with 49 matched openings. Displacing the atoms changes the native
+wall-face count from zero to 19. The public family changes from `Percolating`
+to `Channel`, with zero and 49 promoted `Mouth` children, respectively.
+
 ## Morphological refinement
 
 For a one-link resident component, the morphology layer compares the largest

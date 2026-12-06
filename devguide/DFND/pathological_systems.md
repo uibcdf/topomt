@@ -56,18 +56,23 @@ counts at 3.5 Å lattice spacing. The exact reference establishes the
 probe-accessible regions for the frozen 4 Å lattice. The relation between
 packing gaps and selected molecular features belongs to a separate study.
 
-## F4 — Perfect lattices are degenerate and unstable
+## F4 — Openings and public families on the cubic lattices
 
-`hollow_cube(jitter=0.0)` vs `hollow_cube(jitter=0.1)` → **different family
-counts** (should be **identical** under a 0.1 Å perturbation).
+The historical query returned different family counts at 1.4 Å for
+`hollow_cube(jitter=0.0)` and `hollow_cube(jitter=0.1)`. The original
+diagnosis attributed the difference to coplanarity and cosphericity (WP4).
 
-A perfect cubic lattice is massively coplanar/cospherical, the worst case for
-Delaunay non-uniqueness (the WP4 limitation). The triangulation — and therefore
-the topology DFND reports — changes when an infinitesimal jitter is applied. The
-whole battery uses `jitter=0.1` precisely to dodge this; the unjittered cube
-exposes it. Real impact: symmetric assemblies, idealised models, and
-crystallographic lattices need explicit degeneracy handling (jitter, symbolic
-perturbation, or weighted tie-breaking), not silent dependence on noise.
+The [regular lattice](../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md)
+and the [displaced lattice](../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md)
+both give one connected region and one hull opening at 1.4 Å in the strict
+query. At 0.4 Å both match all 49 independently checked openings. Forty-eight
+occur in corresponding windows on the three sampled faces. At the smaller
+probe the public class depends on the carrier boundary. The regular lattice
+has zero nonpermeable boundary carrier faces and gives a `Percolating` with
+no `Mouth` children. The displaced lattice has 19 such faces and gives a
+`Channel` with 49 children. Each model retains all its physical openings in
+the strict region graph. This pair establishes sensitivity of the public
+family on the tested models with matching region-to-opening incidence.
 
 ## F5 — Two bodies and their joint observation hull
 
@@ -134,6 +139,15 @@ places complete exclusion at the historical 1.4 Å probe. At 0.5 Å a checked
 path connects the two ends. Both strict backends
 match the exact partition across the tested radii. This evidence qualifies
 the 2.5 Å input and its tested probes.
+
+The [2.0 Å tube](../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md)
+is fully excluded at 1.4 Å. The
+[3.0 Å tube](../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md)
+has three physically enclosed regions at that probe. The
+[3.5 Å tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
+has a continuous region reaching both ends. Independently checked paths at
+smaller probes and enclosed regions at larger probes give the transitions
+for each frozen model.
 
 ## F10 — Physical openings in a sparsely sampled hemisphere
 

@@ -1,5 +1,50 @@
 # DFND notebook laboratory checkpoint
 
+## Thin-tube radius series and cubic lattice windows (2026-12-05)
+
+The common strict-topology replay now covers 33 of the 72 distinct catalog
+geometries and 75 probe profiles on those geometries. The 73 stored PDBs
+include the historical 2.5 Å tube alias with the same coordinates and a
+legacy encoding. Another 39 geometries remain to enter the common replay.
+Earlier standalone studies also cover selected inputs, including the
+[two straight tubes](../../docs/content/benchlab/synthetic/tube_reference_comparison.md).
+
+| BenchLab unit | Probes (Å) | Free regions / hull openings | Independent observation |
+| --- | --- | --- | --- |
+| [Thin tube, 2.0 Å radius](../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md) | 0.05, 0.4, 0.7, 1.4 | 3 / 21, 5 / 0, 0 / 0, 0 / 0 | Only the lower terminal faces have an end opening at 0.05 Å. At 0.7 and 1.4 Å all 79 full-dimensional tetrahedra and their adjacency remain in the dry graph. |
+| [Thin tube, 3.0 Å radius](../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md) | 0.4, 0.7, 1.4 | 1 / 2, 1 / 2, 3 / 0 | The smaller probes have a straight through-path. The 1.4 Å probe can occupy three enclosed regions. |
+| [Thin tube, 3.5 Å radius](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | 0.4, 0.7, 1.4, 1.7 | 1 / 4, 1 / 2, 1 / 2, 4 / 0 | The 1.4 Å probe reaches both ends along the axis. At 1.7 Å the free midpoint belongs to an enclosed region. |
+| [Regular cubic lattice](../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md) | 0.4, 1.4 | 1 / 49, 1 / 1 | At 0.4 Å an opening occupies each of 48 sampled-face windows. The exposed sides share a further opening at both probes. |
+| [Displaced cubic lattice](../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md) | 0.4, 1.4 | 1 / 49, 1 / 1 | All 49 openings correspond at 0.4 Å. The nominal center of one window is covered while another part of that window stays open. |
+
+Both backends on `a4fbf77` match 1,206 region witnesses and 276 hull-face
+witnesses each. The cube comparison also locates all 48 window openings
+from their exact free boundary vertices. At 0.4 Å the regular lattice has
+zero nonpermeable boundary carrier faces and yields `Percolating` without
+public mouths. The displaced lattice has 19 such faces and yields a
+`Channel` with 49 mouths. The physical region and opening incidence match
+across both models. The public family and mouth promotion depend on the
+carrier boundary by the current
+[classification rule](../../docs/content/dfnd/classification.md). This is
+the point for maintainer review before proposing a change to that rule.
+
+The initial comparison flagged the regular cube because its public
+assertion assumed every opening becomes a `Mouth`. The revised replay
+checks all graph openings and the documented promotion rule. It verifies
+distinct opening support in each sampled lattice window. The exact
+reference covers strict connected regions, hull openings and their
+incidence at the recorded probes. Aperture areas and accessible volumes
+require their own measurements.
+
+Proposal and comparison take 170.57 s on one CPU with one DFND worker.
+The exact window checks take 25.30 s. Peak scientific RSS is 302,076 KiB.
+The [shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+keeps the proofs, original diagnostics, stage measurements and replay.
+All 165 catalog replay, inventory and reporting tests pass in
+`MolI_dev@3.14`. Ten notebooks execute, and Sphinx renders fifteen study
+pages with ten byte-matched downloads. The full package and interpreter
+matrix remain tracked in [Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74).
+
 ## Solid controls, wall contacts and helical passage (2026-12-05)
 
 Ten profiles of five frozen catalog PDBs compare the strict DFND graph and

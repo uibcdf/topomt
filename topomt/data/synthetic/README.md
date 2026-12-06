@@ -71,16 +71,16 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_deep_narrow_well.pdb` | 200 | 1.4 | FAIL: deep narrow well fragments into stacked pockets (ideal: 1 pocket) | 5x pocket |
 | `pathological_long_pore.pdb` | 160 | 1.4 | FAIL: long pore loses through-connectivity (ideal: 1 channel) | 2x pocket |
 | `pathological_flat_slab.pdb` | 72 | 1.4 | interstitial voids at 1.4 Å and full exclusion at 2.2 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flat_slab/index.md) | 2x pocket, 8x void |
-| `pathological_perfect_cube.pdb` | 61 | 1.4 | FAIL: perfect lattice (jitter=0) is degenerate/unstable (WP4) | 1x pocket |
-| `pathological_jittered_cube.pdb` | 61 | 1.4 | reference: same cube with 0.1 A jitter gives a different answer | 3x pocket |
+| `pathological_perfect_cube.pdb` | 61 | 1.4 | 49 hull openings at 0.4 Å on the regular lattice, with a public Percolating in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md) | 1x pocket |
+| `pathological_jittered_cube.pdb` | 61 | 1.4 | 49 corresponding openings and a public Channel after lattice displacement in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md) | 3x pocket |
 | `pathological_two_balls.pdb` | 54 | 1.4 | inter-body gap with one connected opening in the joint center hull in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_two_balls/index.md) | 1x pocket, 2 dry bodies |
 | `pathological_parallel_plates.pdb` | 98 | 1.4 | two sampled plates with a free midplane at 0.3 Å and enclosed regions at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/parallel_plates/index.md) | 5x pocket, 4x void |
 | `pathological_undersampled_sphere.pdb` | 59 | 1.4 | FAIL: same R=10 cavity reads as channel when wall is sparsely sampled (sampling sensitivity) | 1x channel |
-| `pathological_thin_tube_r20.pdb` | 24 | 1.4 | FAIL: very thin tube -> no significant feature (ideal: 1 channel) | (none significant) |
+| `pathological_thin_tube_r20.pdb` | 24 | 1.4 | 21 hull openings at 0.05 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md) | (none significant) |
 | `pathological_thin_tube_r25.pdb` | 30 | 1.4 | off-axis passage at 0.5 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | 2x pocket |
 | `pathological_thin_tube.pdb` | 30 | 1.4 | historical alias of pathological_thin_tube_r25: identical stored coordinates, legacy PDB encoding; not an independent geometry | Historical alias; no independent run |
-| `pathological_thin_tube_r30.pdb` | 36 | 1.4 | FAIL: thin tube produces a spurious void (ideal: 1 channel) | 3x pocket, 1x void |
-| `thin_tube_r35.pdb` | 42 | 1.4 | reference: at r=3.5 the tube is finally recognised as a channel | 1x channel, 1x pocket |
+| `pathological_thin_tube_r30.pdb` | 36 | 1.4 | two-ended passage at 0.7 Å and three physical voids at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md) | 3x pocket, 1x void |
+| `thin_tube_r35.pdb` | 42 | 1.4 | two-ended passage at 1.4 Å and four voids at 1.7 Å in [BenchLab](../../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | 1x channel, 1x pocket |
 | `pathological_patchy_sphere.pdb` | 98 | 1.4 | one interior region with seven openings at 1.4 Å and four at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | 1x channel |
 | `pathological_mixed_radii_shell.pdb` | 68 | 1.4 | same centers with mixed or uniform radii, checked in [BenchLab](../../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | 1x channel |
 | `pathological_marginal_gate_sphere.pdb` | 86 | 1.4 | probe-dependent disconnection and mouth closure on the frozen shell, checked in [BenchLab](../../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | 1x channel |

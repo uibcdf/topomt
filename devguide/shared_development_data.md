@@ -209,3 +209,13 @@ measurements. Its `SHA256SUMS` covers 166 files with digest
 `811ce039e7ef7df1ee306529e6d702123ed7173ed53e102c8c319e96789e1b01`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#solid-controls-wall-contacts-and-helical-passage-2026-12-05)
 records the matched profiles and local work budgets.
+
+`benchlab/thin-tubes-and-cubic-lattices-2026-12-05/` contains the 15 profiles
+for the three thin tubes and the regular and displaced cubic lattices. It
+retains the exact models and proofs, opening-window correspondence, carrier
+wall and public family observations, both native graphs, the initial
+comparator failure and the replay measurements. Its `SHA256SUMS` covers
+274 files with digest
+`bd61f7845d070ff2a084d86d51e922182c6473eb416a1e7aeaa97a03646dc2e7`. The
+[laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#thin-tube-radius-series-and-cubic-lattice-windows-2026-12-05)
+records the results and the remaining catalog coverage.

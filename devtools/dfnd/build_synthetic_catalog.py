@@ -366,13 +366,15 @@ CATALOG = [
         'pathological_perfect_cube',
         lambda: syn.hollow_cube(8.0, 3.5, jitter=0.0, seed=0),
         1.4,
-        'FAIL: perfect lattice (jitter=0) is degenerate/unstable (WP4)',
+        '49 hull openings at 0.4 Å on the regular lattice, with a public Percolating in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md)',
     ),
     (
         'pathological_jittered_cube',
         lambda: syn.hollow_cube(8.0, 3.5, jitter=0.1, seed=0),
         1.4,
-        'reference: same cube with 0.1 A jitter gives a different answer',
+        '49 corresponding openings and a public Channel after lattice displacement in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md)',
     ),
     (
         'pathological_two_balls',
@@ -399,7 +401,8 @@ CATALOG = [
         'pathological_thin_tube_r20',
         lambda: syn.cylinder_tube(16.0, 2.0, 3.0, jitter=0.1, seed=0),
         1.4,
-        'FAIL: very thin tube -> no significant feature (ideal: 1 channel)',
+        '21 hull openings at 0.05 Å and full exclusion at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md)',
     ),
     (
         'pathological_thin_tube_r25',
@@ -419,13 +422,15 @@ CATALOG = [
         'pathological_thin_tube_r30',
         lambda: syn.cylinder_tube(16.0, 3.0, 3.0, jitter=0.1, seed=0),
         1.4,
-        'FAIL: thin tube produces a spurious void (ideal: 1 channel)',
+        'two-ended passage at 0.7 Å and three physical voids at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md)',
     ),
     (
         'thin_tube_r35',
         lambda: syn.cylinder_tube(16.0, 3.5, 3.0, jitter=0.1, seed=0),
         1.4,
-        'reference: at r=3.5 the tube is finally recognised as a channel',
+        'two-ended passage at 1.4 Å and four voids at 1.7 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)',
     ),
     (
         'pathological_patchy_sphere',

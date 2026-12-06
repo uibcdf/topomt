@@ -126,9 +126,9 @@ profiles already revisited.
 |---|---|---|---|---|
 | [`pathological_deep_narrow_well`](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md) | deep narrow blind well | 1.4 | >=3 stacked pockets | 1 pocket |
 | [`pathological_long_pore`](../../docs/content/benchlab/synthetic/long_pore/index.md) | long thin through-pore | 1.4 | 0 channels, >=2 pockets | 1 channel |
-| `pathological_thin_tube_r20` | tube, radius 2.0 | 1.4 | nothing significant | 1 channel |
+| [`pathological_thin_tube_r20`](../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md) | tube, radius 2.0 | 1.4 | nothing significant | The original target was one channel. The exact input excludes the probe at 1.4 Å. At 0.05 Å it has three regions with 21 hull openings. |
 | [`pathological_thin_tube_r25`](../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | tube, radius 2.5 | 1.4 | pockets, 0 channels | original target was one channel. The exact PDB reference gives full exclusion at 1.4 Å and a through-path at 0.5 Å. |
-| `pathological_thin_tube_r30` | tube, radius 3.0 | 1.4 | a spurious void | 1 channel |
+| [`pathological_thin_tube_r30`](../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md) | tube, radius 3.0 | 1.4 | a void interpreted as spurious | The exact input has three enclosed regions at 1.4 Å and a two-ended passage at 0.7 Å. |
 | [`pathological_oblate_void`](../../docs/content/benchlab/synthetic/oblate_void/index.md) | intended disk-shaped cut | 1.4 | 2 voids | 1 void |
 | [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
 | `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
@@ -144,7 +144,7 @@ Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 |---|---|---|---|---|
 | [`pathological_flat_slab`](../../docs/content/benchlab/synthetic/flat_slab/index.md) | flat slab (spacing 4.0) | 1.4 | >=1 void | 0 cavities |
 | [`pathological_parallel_plates`](../../docs/content/benchlab/synthetic/parallel_plates/index.md) | two sampled plates with a nominal gap | 1.4 | several enclosed voids | open slot |
-| `pathological_perfect_cube` vs `pathological_jittered_cube` | cubic shell, jitter 0 vs 0.1 | 1.4 | different family counts | identical |
+| [Regular lattice](../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md) and [displaced lattice](../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md) | three sampled cubic walls | 0.4 / 1.4 | different family counts at 1.4 Å | The strict partitions match their references at both probes. At 0.4 Å the 49 openings correspond and the catalog changes from `Percolating` to `Channel`. |
 | `pathological_undersampled_sphere` | sphere, sparse wall (spacing 4.6) | 1.4 | channel | void |
 | [`pathological_patchy_sphere`](../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | sampled shell, one hemisphere sparse | 1.4 | open (channel) | original target was a `Void`. The exact frozen input has a connected interior and seven openings at 1.4 Å. |
 | `pathological_packed_blob_loose` | random blob, min-sep 3.8 (no cavity) | 1.4 | >=5 phantom features (~70–115/1000 atoms) | 0 |
@@ -181,7 +181,7 @@ documented tolerance band around the threshold instead of a hard `>=`.
 |---|---|---|---|
 | `packed_blob_dense` | random blob at vdW contact (min-sep 3.0) | 1.4 | 0 significant features (clean) |
 | `two_chambers_septum` | two chambers, 1 Å septum | 1.4 | exactly 2 voids (septum holds) |
-| `thin_tube_r35` | tube, radius 3.5 | 1.4 | 1 channel (finally recognised) |
+| [`thin_tube_r35`](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | tube, radius 3.5 | 1.4 / 1.7 | One end-to-end channel at 1.4 Å and four enclosed regions at 1.7 Å |
 | epsilon stability (`hollow_sphere_leaky`) | tolerance sweep | 1.4 | same family for epsilon 1e-9 … 1e-2 |
 | extreme probes (`hollow_sphere_void`) | very large probe | 5.0 / 8.0 | void at 5.0; clean empty at 8.0 |
 

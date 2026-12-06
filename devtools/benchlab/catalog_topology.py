@@ -13,7 +13,7 @@ from devtools.reference_validator.verify.geometry import point_is_free
 from devtools.reference_validator.verify.polytope import _evaluate
 from topomt import pyunitwizard as puw
 from topomt.dfnd.data import DFNDData
-from topomt.features import Channel, Mouth, Pocket, Void
+from topomt.features import Channel, Mouth, Percolating, Pocket, Void
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDIES = ROOT / 'docs/content/benchlab/synthetic'
@@ -48,6 +48,11 @@ PDBS = {
         ('two_voids_gap14', 'two_voids_gap14'),
         ('three_body_junction', 'three_body_junction'),
         ('helical_tube', 'helical_tube'),
+        ('pathological_thin_tube_r20', 'pathological_thin_tube_r20'),
+        ('pathological_thin_tube_r30', 'pathological_thin_tube_r30'),
+        ('thin_tube_r35', 'thin_tube_r35'),
+        ('pathological_perfect_cube', 'pathological_perfect_cube'),
+        ('pathological_jittered_cube', 'pathological_jittered_cube'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'
@@ -138,6 +143,35 @@ def _component_openings(graph: dict, model: Model, profile: dict) -> Counter:
     )
 
 
+def _check_cube_windows(graph: dict, expected_windows: list[str]) -> None:
+    """Keep one opening in each certified window of the frozen cubic grids."""
+    negative_face = Fraction('-0.8')
+    face_depth = Fraction('0.05')
+    spacing = Fraction('0.35')
+    observed: Counter[str | None] = Counter()
+    for opening in graph['openings']:
+        windows: set[str | None] = set()
+        for patch_id in opening['patch_ids']:
+            xyz = point([Fraction(v) for v in graph['patches'][patch_id]['witness_nm']])
+            sides = [
+                i for i, v in enumerate(xyz) if abs(v - negative_face) < face_depth
+            ]
+            if len(sides) != 1:
+                windows.add(None)
+                continue
+            (axis,) = sides
+            u, v = [
+                (x - negative_face) // spacing + 1
+                for i, x in enumerate(xyz)
+                if i != axis
+            ]
+            windows.add(f'negative_{"xyz"[axis]}_{u}_{v}')
+        # The exposed sides share one opening outside the sampled windows.
+        window = next(iter(windows)) if len(windows) == 1 else None
+        observed[window] += 1
+    assert observed == Counter([*expected_windows, None])
+
+
 def _check_public(topo: tpm.Topography, graph: dict) -> Counter:
     parents = {
         getattr(f, 'component_key'): f
@@ -146,16 +180,28 @@ def _check_public(topo: tpm.Topography, graph: dict) -> Counter:
     }
     assert len(parents) == len(graph['components'])
     openings = {row['id']: row for row in graph['openings']}
+    assert Counter(
+        patch for row in openings.values() for patch in row['patch_ids']
+    ) == Counter(p['id'] for p in graph['patches'] if p['on_hull'])
+    assert Counter(
+        opening for row in graph['components'] for opening in row['opening_ids']
+    ) == Counter(openings.keys())
     used_mouths = set()
-    used_patches: list[int] = []
     for row in graph['components']:
         feature = parents[row['component_key']]
         assert getattr(feature, 'region_ids') == row['region_ids']
         assert getattr(feature, 'classification')['scope'] == 'topological_family'
         expected = [openings[i] for i in row['opening_ids']]
+        signature = getattr(feature, 'signature')
+        assert signature['resident']
+        assert signature['n_mouths'] == len(expected)
+        children = topo.children_of(feature.feature_id)
+        if signature['exposed']:
+            assert type(feature) is Percolating
+            assert not children
+            continue
         family = {0: Void, 1: Pocket}.get(len(expected), Channel)
         assert type(feature) is family
-        children = topo.children_of(feature.feature_id)
         assert len(children) == len(expected)
         by_key = {o['external_link_key']: o for o in expected}
         for mouth in children:
@@ -166,11 +212,8 @@ def _check_public(topo: tpm.Topography, graph: dict) -> Counter:
             assert opening['component_id'] == row['id']
             assert mouth.patch_ids == opening['patch_ids']
             assert topo.parents_of(mouth.feature_id) == {feature}
-            used_patches.extend(mouth.patch_ids)
+        assert not by_key
     assert len(topo.features) == len(parents) + len(used_mouths)
-    assert sorted(used_patches) == sorted(
-        p['id'] for p in graph['patches'] if p['on_hull']
-    )
     return Counter(f.feature_type for f in topo.values())
 
 
@@ -199,6 +242,8 @@ def inspect(topo: tpm.Topography, receipt: dict, profile: dict) -> dict:
         point_is_free(model, point([Fraction(value) for value in p['witness_nm']]))
         for p in hull
     )
+    if 'cube_lattice_windows' in profile:
+        _check_cube_windows(graph, profile['cube_lattice_windows'])
     if 'sealed_lattice_cells' in profile:
         # Covered planes isolate these cells. Recounting only the 25 regions
         # could miss a simultaneous merger and split in different cells.

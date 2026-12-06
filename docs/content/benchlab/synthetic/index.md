@@ -58,11 +58,16 @@ oblate_void/index
 flask_cryptic/index
 swiss_cheese_percolating/index
 argon_cube/index
+pathological_perfect_cube/index
+pathological_jittered_cube/index
 asymmetric_dumbbell/index
 two_openings_pinhole/index
 void_with_island/index
 surface_groove/index
+pathological_thin_tube_r20/index
 pathological_thin_tube_r25/index
+pathological_thin_tube_r30/index
+thin_tube_r35/index
 pathological_two_balls/index
 blind_well_d6_r6/index
 pathological_patchy_sphere/index
@@ -120,7 +125,10 @@ Volume definitions and precision <volume_measurements>
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | A 16 Å longitudinal segment and access to the same upper opening are clear at 1.4 and 2.2 Å. |
+| [Thin tube with a 2.0 Å nominal radius](pathological_thin_tube_r20/index.md) | What access remains when atoms already obstruct the axis? | At 0.05 Å three regions reach 21 openings. The upper terminal faces are covered. |
 | [Very narrow tube](pathological_thin_tube_r25/index.md) | Can the probe still traverse the tube when its axis is blocked? | An end-to-end route survives at 0.5 Å. At 0.7 Å the five remaining regions are enclosed. |
+| [Thin tube with a 3.0 Å nominal radius](pathological_thin_tube_r30/index.md) | When does axial passage give way to enclosed regions? | A two-ended channel at 0.4 and 0.7 Å gives way to three voids at 1.4 Å. |
+| [Thin tube with a 3.5 Å nominal radius](thin_tube_r35/index.md) | Does widening the tube preserve the through-path at 1.4 Å? | A two-ended channel at 1.4 Å gives way to four voids at 1.7 Å. |
 | [Gap between two solid balls](pathological_two_balls/index.md) | How does the free space between two bodies meet their joint hull? | Four side contacts belong to one connected opening across 17 hull planes. |
 | [Shallow blind well](blind_well_d6_r6/index.md) | How does a shallow pocket lose connected access as the probe grows? | One `Pocket` at 1.4 Å gives way to two at 2.2 Å. |
 | [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | How do openings in a sparse hemisphere change with probe radius? | Four openings close and one splits. The shell interior stays connected. |
@@ -130,6 +138,8 @@ Volume definitions and precision <volume_measurements>
 | [Two hollow spheres across a gap](two_voids_gap14/index.md) | Can the two closed interiors and the intervening open space stay separate? | Two `Void` features and one `Pocket` survive at both radii. |
 | [Three-block junction](three_body_junction/index.md) | Which source blocks line the accessible central region? | All three contribute checked contacts, while the central opening count goes from ten to one. |
 | [Helical tube](helical_tube/index.md) | How does a probe connect the ends of the sampled helix? | A 35.02 Å route at 1.4 Å and an 87.93 Å detour at 2.2 Å are independently certified. |
+| [Three cubic faces on a regular lattice](pathological_perfect_cube/index.md) | How does the zero-wall rule classify a connected region with many hull openings? | At 0.4 Å there are 49 independently matched openings and one public `Percolating` with no `Mouth` children. |
+| [Three cubic faces with displaced atoms](pathological_jittered_cube/index.md) | Which openings and public features survive the displacement? | At 0.4 Å the 49 openings correspond across both lattices. The displaced geometry is catalogued as one `Channel` with 49 `Mouth` children. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

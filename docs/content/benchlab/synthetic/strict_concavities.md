@@ -72,11 +72,29 @@ inspect every region in the finite hull of the atomic centers.
 | Three-block junction | 2.2 | 3 | 3 | Three `Pocket` features, with one upper opening in the center region |
 | [Helical tube](helical_tube/index.md) | 1.4 | 1 | 2 | One `Channel` with two end mouths and a certified shortcut |
 | Helical tube | 2.2 | 3 | 3 | One end-to-end `Channel`, one `Pocket` from an upper-opening split and one `Void` |
+| [Thin tube, 2.0 Å nominal radius](pathological_thin_tube_r20/index.md) | 0.05 | 3 | 21 | Three `Channel` features with eight, eight and five mouths |
+| Thin tube, 2.0 Å nominal radius | 0.4 | 5 | 0 | Five `Void` features |
+| Thin tube, 2.0 Å nominal radius | 0.7 / 1.4 | 0 | 0 | Empty, with all 79 full-dimensional tetrahedra in the dry graph |
+| [Thin tube, 3.0 Å nominal radius](pathological_thin_tube_r30/index.md) | 0.4 / 0.7 | 1 | 2 | One `Channel` with a straight end-to-end path |
+| Thin tube, 3.0 Å nominal radius | 1.4 | 3 | 0 | Three `Void` features |
+| [Thin tube, 3.5 Å nominal radius](thin_tube_r35/index.md) | 0.4 | 1 | 4 | One `Channel` with two end and two side mouths |
+| Thin tube, 3.5 Å nominal radius | 0.7 / 1.4 | 1 | 2 | One `Channel` reaching both ends |
+| Thin tube, 3.5 Å nominal radius | 1.7 | 4 | 0 | Four `Void` features |
+| [Regular lattice](pathological_perfect_cube/index.md) | 0.4 | 1 | 49 | One `Percolating` with zero promoted mouths |
+| [Displaced lattice](pathological_jittered_cube/index.md) | 0.4 | 1 | 49 | One `Channel` with 49 mouths |
+| Regular and displaced lattices | 1.4 | 1 | 1 | One `Pocket` and one mouth in each model |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that
 form its opening. In the exclusion controls, the wet result is empty
 and the dry graph retains every solid tetrahedron.
+
+At 0.4 Å, each of the 48 sampled-face windows has its own opening on both
+lattices. The exposed sides share the additional opening. The public class
+changes when the displaced geometry introduces 19 nonpermeable boundary
+carrier faces. The regular lattice has zero such faces and retains its
+49 openings in the strict graph. The catalog promotes zero `Mouth` children
+for that `Percolating` feature.
 
 The closed shell and its cap-deleted variant use the same 1.4 Å probe. The
 change from `Void` to `Pocket` follows a new opening on the face supported by
