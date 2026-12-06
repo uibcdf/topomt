@@ -5,10 +5,11 @@ from typing import Any, Pattern
 def format_to_regex(format: str) -> Pattern[str]:
     """Convert a format-string-like template into a regex with named groups.
 
-    Example
-    -------
-    "atom_id:{atom_id} / group_id={group_id}"
-    → r"^atom_id:(?P<atom_id>.+?)\ / group_id=(?P<group_id>.+?)$"
+    Examples
+    --------
+    >>> pattern = format_to_regex('atom_id:{atom_id} / group_id={group_id}')
+    >>> pattern.fullmatch('atom_id:7 / group_id=2').groupdict()
+    {'atom_id': '7', 'group_id': '2'}
     """
     parts: list[str] = []
     i = 0
