@@ -67,6 +67,11 @@ pathological_two_balls/index
 blind_well_d6_r6/index
 pathological_patchy_sphere/index
 nested_spheres/index
+solid_ball_control/index
+rough_surface/index
+two_voids_gap14/index
+three_body_junction/index
+helical_tube/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -120,6 +125,11 @@ Volume definitions and precision <volume_measurements>
 | [Shallow blind well](blind_well_d6_r6/index.md) | How does a shallow pocket lose connected access as the probe grows? | One `Pocket` at 1.4 Å gives way to two at 2.2 Å. |
 | [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | How do openings in a sparse hemisphere change with probe radius? | Four openings close and one splits. The shell interior stays connected. |
 | [Concentric shells](nested_spheres/index.md) | How does a growing probe affect the core and the gap between shells? | The core stays enclosed as the former intershell region divides into 69 separate voids. |
+| [Solid ball control](solid_ball_control/index.md) | At what tested radius does the sampled solid exclude the probe throughout its hull? | A total of 27 free regions at 1.0 Å gives way to full exclusion at 1.4 Å. |
+| [Rough surface and lattice interstices](rough_surface/index.md) | Which regions lie between the flat layers of a rough slab? | Sixteen sampled backing-layer interstices lie in separate enclosed regions at 1.4 Å. |
+| [Two hollow spheres across a gap](two_voids_gap14/index.md) | Can the two closed interiors and the intervening open space stay separate? | Two `Void` features and one `Pocket` survive at both radii. |
+| [Three-block junction](three_body_junction/index.md) | Which source blocks line the accessible central region? | All three contribute checked contacts, while the central opening count goes from ten to one. |
+| [Helical tube](helical_tube/index.md) | How does a probe connect the ends of the sampled helix? | A 35.02 Å route at 1.4 Å and an 87.93 Å detour at 2.2 Å are independently certified. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

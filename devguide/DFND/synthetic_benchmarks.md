@@ -85,7 +85,7 @@ angle, a probe radius) are separate catalog entries; the list is meant to grow.
 | `asymmetric_dumbbell` | 1→2 voids vs probe | offset throat |
 | `swiss_cheese` | one mega-cluster | **percolation** |
 | `void_with_island` | 1 void | genus not tracked (documented) |
-| `helical_tube` | channel (2 mouths) | complex 3D path |
+| [`helical_tube`](../../docs/content/benchlab/synthetic/helical_tube/index.md) | certified 35.02 Å and 87.93 Å end routes | helical passage with blocked straight chords |
 | `onion_shells` | 3 voids | nested counting |
 
 **Tier D — adversarial (where other detectors can fail)**
@@ -96,7 +96,7 @@ angle, a probe radius) are separate catalog entries; the list is meant to grow.
 | `pocket_with_mouth_intruder` | pocket→void w/ 1 atom | **4th-atom intrusion** over a 3-atom gate |
 | (rotated `hollow_sphere`) | identical void | **orientation invariance** (vs grid/voxel) |
 | `flask` @ neck 3.0 | void @1.4 → pocket @1.0 | **cryptic/gated** site (probe-dependent) |
-| `rough_surface` | tiny spurious spray | sub-probe **over-reporting** study |
+| [`rough_surface`](../../docs/content/benchlab/synthetic/rough_surface/index.md) | free interstices and surface pockets at 1.4 Å | rough top layer and sampled backing lattice |
 
 **Tier E — interfaces (dry banks + wet gap)** — model in [`interfaces.md`](interfaces.md)
 | Shape | Expected | Notes |

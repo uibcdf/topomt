@@ -96,7 +96,8 @@ CATALOG = [
         'solid_ball_control',
         lambda: syn.solid_ball(8.0, 3.5, jitter=0.1, seed=0),
         1.4,
-        'negative control: no cavity',
+        '27 free regions at 1.0 Å and full exclusion at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/solid_ball_control/index.md)',
     ),
     # --- batch A: simple shapes (+ parametric variants) ---
     (
@@ -128,7 +129,8 @@ CATALOG = [
         'two_voids_gap14',
         lambda: syn.two_voids(8.0, 3.5, 14.0, seed=0),
         1.4,
-        'two disjoint hollow spheres -> two separate voids (counting)',
+        'two enclosed interiors and a separate open gap in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/two_voids_gap14/index.md)',
     ),
     (
         'surface_bowl_shallow_d2',
@@ -246,7 +248,8 @@ CATALOG = [
         'helical_tube',
         lambda: syn.helical_tube(1.5, 8.0, 10.0, 4.5, seed=0),
         1.4,
-        'helical channel -> 1 channel (2 mouths), complex 3D path',
+        'helical channel with exact end-to-end paths at 1.4 and 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/helical_tube/index.md)',
     ),
     (
         'onion_shells_3',
@@ -286,7 +289,8 @@ CATALOG = [
         'rough_surface',
         lambda: syn.rough_surface(20.0, amplitude=1.3, seed=0),
         1.4,
-        'sub-probe roughness -> spray of tiny spurious features (over-reporting study)',
+        'backing-layer interstices and surface openings checked in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/rough_surface/index.md)',
     ),
     # --- batch E: interfaces (dry banks + wet gap; see interfaces.md) ---
     (
@@ -335,7 +339,8 @@ CATALOG = [
         'three_body_junction',
         lambda: syn.three_body_junction(9.0, 5.5, seed=0),
         1.4,
-        'three blocks at 120 deg -> central cavity lined by three bodies',
+        'region with certified wall contacts from all three source blocks in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/three_body_junction/index.md)',
     ),
     # --- pathological: KNOWN FAILURES (see pathological_systems.md) ---
     (

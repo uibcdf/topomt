@@ -43,6 +43,11 @@ PDBS = {
         ('blind_well_d6_r6', 'blind_well_d6_r6'),
         ('pathological_patchy_sphere', 'pathological_patchy_sphere'),
         ('nested_spheres', 'nested_spheres'),
+        ('solid_ball_control', 'solid_ball_control'),
+        ('rough_surface', 'rough_surface'),
+        ('two_voids_gap14', 'two_voids_gap14'),
+        ('three_body_junction', 'three_body_junction'),
+        ('helical_tube', 'helical_tube'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'

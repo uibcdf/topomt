@@ -31,12 +31,12 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `straight_tube_wide_sparse.pdb` | 77 | 1.4 | straight tube, ring radius 6 A and nominal sampling 3.5 A; characterize passage and lateral coverage independently of graph labels | 1x channel, 2x pocket |
 | `straight_tube_narrow_dense.pdb` | 81 | 1.4 | straight tube, ring radius 3.5 A and nominal sampling 2.5 A; independent BenchLab references and unresolved physical/public receiving | 1x channel, 1x pocket |
 | `dumbbell.pdb` | 94 | 1.4 | two chambers + throat: 1 void @1.4, 2 voids @2.2 (volume != connectivity) | 1x pocket, 1x void |
-| `solid_ball_control.pdb` | 56 | 1.4 | negative control: no cavity | (none significant) |
+| `solid_ball_control.pdb` | 56 | 1.4 | 27 free regions at 1.0 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/solid_ball_control/index.md) | (none significant) |
 | `blind_well_d6_r6.pdb` | 135 | 1.4 | shallow bored well with one pocket at 1.4 Å and two at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | 3x pocket |
 | `blind_well_d8_r6.pdb` | 172 | 1.4 | deep bored well -> pocket (1 mouth) | 1x pocket |
 | `blind_well_d12_r6.pdb` | 209 | 1.4 | very deep bored well -> pocket (depth layers) | 1x pocket |
 | `slab_pore_r4_t6.pdb` | 66 | 1.4 | pore through a slab -> channel (2 mouths) | 1x channel, 2x pocket |
-| `two_voids_gap14.pdb` | 132 | 1.4 | two disjoint hollow spheres -> two separate voids (counting) | 1x pocket, 2x void |
+| `two_voids_gap14.pdb` | 132 | 1.4 | two enclosed interiors and a separate open gap in [BenchLab](../../../docs/content/benchlab/synthetic/two_voids_gap14/index.md) | 1x pocket, 2x void |
 | `surface_bowl_shallow_d2.pdb` | 92 | 1.4 | shallow dent -> open pocket + surface texture | 1x pocket |
 | `surface_bowl_deep_d6.pdb` | 220 | 1.4 | deeper bowl -> dominant open pocket + surface texture | 1x pocket |
 | `surface_groove.pdb` | 240 | 1.4 | elongated open trench with a checked longitudinal route and one upper opening in [BenchLab](../../../docs/content/benchlab/synthetic/surface_groove/index.md) | Not characterized |
@@ -53,13 +53,13 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `swiss_cheese_percolating.pdb` | 152 | 1.4 | 27 connected chamber centers with 92 or six openings, checked in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1x pocket |
 | `swiss_cheese_sparse.pdb` | 261 | 1.4 | wider-spaced voids -> partially separated cavities | 5x pocket, 1x void |
 | `void_with_island.pdb` | 131 | 1.4 | connected cavity with an internal obstruction, checked at 1.4 and 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/void_with_island/index.md) | 1x void |
-| `helical_tube.pdb` | 384 | 1.4 | helical channel -> 1 channel (2 mouths), complex 3D path | 1x channel, 2x pocket |
+| `helical_tube.pdb` | 384 | 1.4 | helical channel with exact end-to-end paths at 1.4 and 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/helical_tube/index.md) | 1x channel, 2x pocket |
 | `onion_shells_3.pdb` | 517 | 1.4 | three concentric shells -> three nested voids | 3x void |
 | `sliver_sheet.pdb` | 36 | 1.4 | flat sheet: no false tunnel/void (alpha-shape sliver trap) | 2x pocket |
 | `pocket_intruder_open.pdb` | 81 | 1.4 | 3-atom wall mouth open -> pocket | 1x pocket |
 | `pocket_intruder_sealed.pdb` | 82 | 1.4 | one extra atom in the mouth seals it -> void (4th-atom intrusion) | 1x void |
 | `flask_cryptic.pdb` | 88 | 1.4 | a neck with a certified detour at 1.0 Å and enclosure at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | 1x void |
-| `rough_surface.pdb` | 75 | 1.4 | sub-probe roughness -> spray of tiny spurious features (over-reporting study) | 3x pocket, 14x void |
+| `rough_surface.pdb` | 75 | 1.4 | backing-layer interstices and surface openings checked in [BenchLab](../../../docs/content/benchlab/synthetic/rough_surface/index.md) | 3x pocket, 14x void |
 | `two_blocks_fused.pdb` | 250 | 1.4 | narrow gap -> dry network bridges -> one body (interface fuses) | 5x pocket |
 | `two_blocks_interface.pdb` | 250 | 1.4 | solvent-wide gap -> two dry banks + a wet interface lined by both | 3x pocket, 2 dry bodies |
 | `two_blocks_interface_wide_gap.pdb` | 250 | 1.4 | wide solvent gap (>=3.4 A vdW clearance) -> two dry banks + a wet interface lined by both | 3x pocket, 2 dry bodies |
@@ -67,7 +67,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `three_blocks_interface.pdb` | 192 | 1.4 | three bodies in a row -> two interfaces | 2x pocket, 3 dry bodies |
 | `interface_pocket.pdb` | 400 | 1.4 | cavity at the contact plane -> buried pocket lined by both bodies | 5x pocket, 1x void |
 | `interface_pocket_open.pdb` | 396 | 1.4 | interface cavity with a mouth -> one-mouth pocket lined by both bodies | 3x pocket |
-| `three_body_junction.pdb` | 176 | 1.4 | three blocks at 120 deg -> central cavity lined by three bodies | 1x pocket, 2 dry bodies |
+| `three_body_junction.pdb` | 176 | 1.4 | region with certified wall contacts from all three source blocks in [BenchLab](../../../docs/content/benchlab/synthetic/three_body_junction/index.md) | 1x pocket, 2 dry bodies |
 | `pathological_deep_narrow_well.pdb` | 200 | 1.4 | FAIL: deep narrow well fragments into stacked pockets (ideal: 1 pocket) | 5x pocket |
 | `pathological_long_pore.pdb` | 160 | 1.4 | FAIL: long pore loses through-connectivity (ideal: 1 channel) | 2x pocket |
 | `pathological_flat_slab.pdb` | 72 | 1.4 | interstitial voids at 1.4 Å and full exclusion at 2.2 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flat_slab/index.md) | 2x pocket, 8x void |

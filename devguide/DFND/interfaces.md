@@ -116,6 +116,10 @@ yet the carved cavity's lining still spans both halves and flags the interface.
   pocket/void whose lining is shared (≈ 49 left / 51 right) — the protein-protein
   interface cavity. Single-body surface-texture pockets, by contrast, have all
   their lining on one side (e.g. 21/0) and are easily separated.
+- [Three-block junction](../../docs/content/benchlab/synthetic/three_body_junction/index.md):
+  the independently matched center region has a certified contact with each of
+  the three generator-labeled blocks at 1.4 and 2.2 Å. The center region has ten
+  hull openings at the smaller probe and one upper opening at the larger probe.
 
 ## 6. Extraction prototype (implemented)
 

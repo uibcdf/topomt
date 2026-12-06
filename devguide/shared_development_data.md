@@ -200,3 +200,12 @@ graphs and per-stage measurements. `SHA256SUMS` covers 190 files with digest
 `1a147881d0979b3ee6efef9d29600ba86590bd748423623c9e6daaf5be980e9f`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#narrow-passages-wall-openings-and-nesting-2026-12-05)
 records the result and the limits used for each profile.
+
+`benchlab/solid-boundary-and-helix-controls-2026-12-05/` covers ten profiles of
+the solid ball, rough surface, separated hollow spheres, three-block junction
+and helix. It retains the exact hull and cell proofs, distinct source-block
+contacts, helical paths and opening correspondence, native graphs and stage
+measurements. Its `SHA256SUMS` covers 166 files with digest
+`811ce039e7ef7df1ee306529e6d702123ed7173ed53e102c8c319e96789e1b01`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#solid-controls-wall-contacts-and-helical-passage-2026-12-05)
+records the matched profiles and local work budgets.

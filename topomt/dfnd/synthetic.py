@@ -312,7 +312,11 @@ def cylinder_tube(
 def solid_ball(
     ball_radius=8.0, spacing=3.5, atom_radius=ARGON_VDW_RADIUS, jitter=0.0, seed=0
 ):
-    """Atoms filling a ball on a cubic grid -> no interior cavity (negative control)."""
+    """Sample a filled ball on a cubic grid.
+
+    The probe radius determines whether the sampled lattice retains free
+    interstices inside its center hull.
+    """
     n = int(np.ceil(2.0 * ball_radius / spacing))
     axis = (np.arange(n + 1) - n / 2.0) * spacing
     gx, gy, gz = np.meshgrid(axis, axis, axis, indexing='ij')
@@ -517,7 +521,10 @@ def two_voids(
     jitter=0.1,
     seed=0,
 ):
-    """Two disjoint hollow spheres along x (two separate enclosed voids -> counting test)."""
+    """Sample two hollow spherical shells with a gap along x.
+
+    The joint center hull includes both interiors and the inter-body gap.
+    """
     base, _r = hollow_sphere(
         sphere_radius, wall_spacing, atom_radius, jitter=0.0, seed=seed
     )
@@ -746,7 +753,11 @@ def helical_tube(
     jitter=0.1,
     seed=0,
 ):
-    """An open tube whose axis follows a helix -> a channel along a complex 3D path."""
+    """Sample open cylindrical segments along a nominal helical spine.
+
+    The sampled geometry tests probe access along the spine and connections
+    between neighboring turns within the center hull.
+    """
     t = np.linspace(0.0, 2.0 * np.pi * turns, n_segments + 1)
     axis_pts = np.stack(
         [helix_radius * np.cos(t), helix_radius * np.sin(t), pitch * t / (2.0 * np.pi)],
@@ -832,10 +843,11 @@ def rough_surface(
     jitter=0.0,
     seed=0,
 ):
-    """A solid slab whose top face is roughened: the top layer of atoms is displaced
-    in z into sub-probe bumps. No real cavity exists, but the many shallow dimples
-    between surface atoms produce a spray of tiny spurious pockets -- a deliberate
-    over-reporting / surface-noise study (the dimples open upward, so no void traps)."""
+    """Sample a rough top layer over flat lattice layers.
+
+    The retained centers define surface depressions and interstices. Probe
+    clearance determines which of these are open or enclosed.
+    """
     half = extent / 2.0
     axis = np.arange(-half, half + 1e-9, spacing)
     gx, gy = np.meshgrid(axis, axis, indexing='ij')

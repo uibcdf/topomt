@@ -1,5 +1,40 @@
 # DFND notebook laboratory checkpoint
 
+## Solid controls, wall contacts and helical passage (2026-12-05)
+
+Ten profiles of five frozen catalog PDBs compare the strict DFND graph and
+public `Topography` with the exact all-atom partition of their center hulls.
+Counts give free regions and connected hull openings.
+
+| BenchLab unit | Probes (Å) | Verified counts | Geometry checked |
+| --- | --- | --- | --- |
+| [Solid ball control](../../docs/content/benchlab/synthetic/solid_ball_control/index.md) | 1.0, 1.4 | 27 / 1, 0 / 0 | At 1.4 Å the dry graph retains all 240 full-dimensional tetrahedra and their face adjacency. |
+| [Rough surface](../../docs/content/benchlab/synthetic/rough_surface/index.md) | 1.4, 2.2 | 36 / 8, 0 / 0 | Sixteen sampled points between the backing layers belong to different voids at 1.4 Å. The larger probe is fully excluded. |
+| [Two hollow spheres across a gap](../../docs/content/benchlab/synthetic/two_voids_gap14/index.md) | 1.4, 2.2 | 3 / 1, 3 / 1 | Both closed interiors stay separate from each other and from the one-mouth gap. |
+| [Three-block junction](../../docs/content/benchlab/synthetic/three_body_junction/index.md) | 1.4, 2.2 | 2 / 11, 3 / 3 | The region containing the center makes a certified wall contact with each source block at both probes. Its own opening count drops from ten to one. |
+| [Helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md) | 1.4, 2.2 | 1 / 2, 3 / 3 | Exact end-to-end routes measure 35.02 and 87.93 Å. At 2.2 Å the upper opening splits, with one descendant on a separate pocket. |
+
+Both native backends on `7094e6b` match 1,979 region witnesses and 183
+hull-face witnesses each. The public feature ownership and mouth supports
+match the independent partitions. The junction contact certificates use
+the generator's source labels. Exact nearest-cell inequalities prove that
+each reported contact reaches only the expanded sphere of its source atom.
+
+The helical pair uses a local envelope of 384 centers, 244 hull planes,
+2,391,444 plane triples and 243,072 cell constraint visits. It reuses the
+single exact hull check for the same source, certificate and bounds. The
+helical pair takes 620.66 s on one CPU with one native worker and peaks at
+452,396 KiB RSS. The other eight profiles take 441.23 s in total. The
+[shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains the local budget diffs, contact and path certificates, raw graphs,
+opening correspondence and stage measurements.
+
+All ten notebooks execute in `MolI_dev@3.14`. The 20 selected profile tests
+exercise both native backends, and eleven catalog and reporting tests pass.
+Sphinx renders fifteen study pages and serves ten byte-matched PDB and
+reference downloads. Full package and interpreter-matrix qualification is
+tracked in [Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74).
+
 ## Narrow passages, wall openings and nesting (2026-12-05)
 
 Twelve profiles of five frozen PDBs compare the strict graph and public

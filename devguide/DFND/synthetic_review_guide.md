@@ -67,12 +67,12 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `hollow_sphere_leaky` | sphere whose wall leaks small probes | 1.0 & 1.8 | probe sweep | 1.0 leaks (0 voids); 1.8 sealed (>=1 void) |
 | `straight_tube_wide_sparse` | open cylinder | 1.4 | dominant family, mouths | channel, >=2 mouths |
 | `dumbbell` | two chambers + throat | 1.4 & 2.2 | significant voids | 1 void @1.4, 2 @2.2 (volume != connectivity) |
-| `solid_ball_control` | filled ball | 1.4 | negative control | no void; all vol<5 |
+| [`solid_ball_control`](../../docs/content/benchlab/synthetic/solid_ball_control/index.md) | filled ball | 1.0 & 1.4 | interstice occupancy and dry exclusion | 26 `Void` features and one `Pocket` at 1.0 Å. Full exclusion at 1.4 Å. |
 | [`blind_well_d6_r6`](../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | shallow bored well | 1.4 & 2.2 | sampled depth and opening ownership | one `Pocket` at 1.4 Å and two `Pocket` features at 2.2 Å |
 | `blind_well_d8_r6` | deep bored well | 1.4 | dominant family | 1 pocket |
 | `blind_well_d12_r6` | very deep bored well | 1.4 | dominant family | 1 pocket |
 | `slab_pore_r4_t6` | pore through a slab | 1.4 | dominant family | 1 channel, >=2 mouths |
-| `two_voids_gap14` | two disjoint hollow spheres | 1.4 | void count | exactly 2 voids, ~equal volume |
+| [`two_voids_gap14`](../../docs/content/benchlab/synthetic/two_voids_gap14/index.md) | two hollow shells with a gap | 1.4 & 2.2 | chamber separation and gap access | two closed interiors and a separate one-mouth `Pocket` at both radii |
 | `surface_bowl_shallow_d2` | shallow surface dent | 1.4 | family, texture | no void; >=1 pocket + small texture pockets |
 | `surface_bowl_deep_d6` | deeper bowl | 1.4 | family, texture | no void; dominant pocket + texture pockets |
 | [`surface_groove`](../../docs/content/benchlab/synthetic/surface_groove/index.md) | longitudinal trench in a slab | 1.4 & 2.2 | axial route and upward access | one `Pocket` with one upper `Mouth` and a certified 16 Å longitudinal route at both radii |
@@ -87,7 +87,7 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | [`swiss_cheese_percolating`](../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | block of overlapping nominal spherical cuts | 1.4 & 2.2 | cavity connectivity and hull openings | all 27 centers in one checked region at both radii, with 92 or six openings |
 | `swiss_cheese_sparse` | block of wider-spaced carved voids | 1.4 | partial separation | partially separated (several pockets + a void) |
 | [`void_with_island`](../../docs/content/benchlab/synthetic/void_with_island/index.md) | hollow sphere with a central solid island | 1.4 & 2.2 | connected free regions and blocked chord | one `Void` at each probe, with a certified detour at 1.4 Å |
-| `helical_tube` | tube along a helix | 1.4 | dominant family | 1 channel, >=2 mouths |
+| [`helical_tube`](../../docs/content/benchlab/synthetic/helical_tube/index.md) | sampled helical tube | 1.4 & 2.2 | certified end routes, turn chords and opening ownership | end-to-end passage at both probes. A separate `Pocket` and `Void` coexist with the channel at 2.2 Å. |
 | `onion_shells_3` | three concentric shells | 1.4 | void count | exactly 3 voids |
 
 ---
@@ -101,12 +101,12 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `three_blocks_interface` | three blocks in a row | 1.4 | dry bodies | 3 dry banks |
 | `interface_pocket` | cavity carved at the contact plane | 1.4 | lining bodies | dominant cavity lined by both bodies (minority fraction >0.3) |
 | `interface_pocket_open` | interface cavity with a mouth | 1.4 | family + lining | dominant 1-mouth pocket lined by both bodies |
-| `three_body_junction` | three blocks at 120° + central cavity | 1.4 | lining bodies | dominant cavity lined by 3 bodies |
+| [`three_body_junction`](../../docs/content/benchlab/synthetic/three_body_junction/index.md) | three blocks around a carved junction | 1.4 & 2.2 | source wall contacts and hull incidence | central region with contacts from three source blocks at both probes. Its opening count changes from ten to one. |
 | `sliver_sheet` | flat near-coplanar sheet | 1.4 | adversarial (alpha-shape trap) | no void, no significant channel (no false tunnel) |
 | `pocket_intruder_open` | sphere with a 3-atom wall mouth | 1.4 | family | dominant pocket |
 | `pocket_intruder_sealed` | same + one atom in the mouth | 1.4 | family | dominant void (4th-atom intrusion seals it) |
 | [`flask_cryptic`](../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | gated chamber | 1.4 & 1.0 | probe sweep | the region containing the center changes from `Void` to `Pocket` at the smaller probe |
-| `rough_surface` | slab with sub-probe bumps | 1.4 | over-reporting | >15 tiny components, max <40 residents (none real) |
+| [`rough_surface`](../../docs/content/benchlab/synthetic/rough_surface/index.md) | rough upper layer over a lattice | 1.4 & 2.2 | backing-layer interstices and surface access | 28 `Void` and eight `Pocket` features at 1.4 Å. Full exclusion at 2.2 Å. |
 
 Interface body labels: use `topomt.dfnd.interfaces.annotate_interfaces`. The
 native (dry-component) route only resolves bodies when a wet layer separates them

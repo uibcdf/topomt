@@ -63,6 +63,15 @@ inspect every region in the finite hull of the atomic centers.
 | Shell with uneven wall sampling | 2.2 | 1 | 4 | One `Channel` after four closures and one opening split |
 | [Concentric shells](nested_spheres/index.md) | 1.4 | 2 | 0 | A core `Void` and a separate intershell `Void` |
 | Concentric shells | 2.2 | 70 | 0 | One core `Void` and 69 enclosed descendants of the intershell region |
+| [Solid ball control](solid_ball_control/index.md) | 1.0 | 27 | 1 | 26 `Void` features and one `Pocket` |
+| Solid ball control | 1.4 | 0 | 0 | Empty, with all 240 tetrahedra in the dry graph |
+| [Rough surface and lattice interstices](rough_surface/index.md) | 1.4 | 36 | 8 | 28 `Void` and eight `Pocket` features |
+| Rough surface and lattice interstices | 2.2 | 0 | 0 | Empty, with all 237 tetrahedra in the dry graph |
+| [Two hollow spheres across a gap](two_voids_gap14/index.md) | 1.4 / 2.2 | 3 | 1 | Two `Void` features and a separate `Pocket` in the gap |
+| [Three-block junction](three_body_junction/index.md) | 1.4 | 2 | 11 | A ten-mouth `Channel` through the center and a separate `Pocket` |
+| Three-block junction | 2.2 | 3 | 3 | Three `Pocket` features, with one upper opening in the center region |
+| [Helical tube](helical_tube/index.md) | 1.4 | 1 | 2 | One `Channel` with two end mouths and a certified shortcut |
+| Helical tube | 2.2 | 3 | 3 | One end-to-end `Channel`, one `Pocket` from an upper-opening split and one `Void` |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that
