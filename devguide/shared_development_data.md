@@ -191,3 +191,12 @@ hull work limits used for the island. Its `SHA256SUMS` covers 182 files with
 digest `8ffea7dc20eb794a5f50c76409df1d707ef2555baba3fa7c9a0f34ef5f1a1a6e`.
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#five-cavity-and-passage-controls-2026-12-05)
 records the topology and public receiving for the five units.
+
+`benchlab/wall-opening-and-nesting-controls-2026-12-05/` contains the twelve
+profiles of the narrow tube, two solid balls, shallow well, sparsely sampled
+shell and concentric shells. It retains the exact cell and hull proofs, the
+narrow-tube detour, the opening and region correspondence checks, both native
+graphs and per-stage measurements. `SHA256SUMS` covers 190 files with digest
+`1a147881d0979b3ee6efef9d29600ba86590bd748423623c9e6daaf5be980e9f`.
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md#narrow-passages-wall-openings-and-nesting-2026-12-05)
+records the result and the limits used for each profile.

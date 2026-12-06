@@ -38,6 +38,11 @@ PDBS = {
         ('two_openings_pinhole', 'two_openings_pinhole'),
         ('void_with_island', 'void_with_island'),
         ('surface_groove', 'surface_groove'),
+        ('pathological_thin_tube_r25', 'pathological_thin_tube_r25'),
+        ('pathological_two_balls', 'pathological_two_balls'),
+        ('blind_well_d6_r6', 'blind_well_d6_r6'),
+        ('pathological_patchy_sphere', 'pathological_patchy_sphere'),
+        ('nested_spheres', 'nested_spheres'),
     )
 }
 PDBS['open_u_channel'] = STUDIES / 'open_u_channel' / 'input.pdb'

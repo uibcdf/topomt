@@ -103,7 +103,8 @@ CATALOG = [
         'blind_well_d6_r6',
         lambda: syn.blind_well(6.0, 6.0, seed=0),
         1.4,
-        'shallow bored well -> pocket (1 mouth)',
+        'shallow bored well with one pocket at 1.4 Å and two at 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md)',
     ),
     (
         'blind_well_d8_r6',
@@ -174,7 +175,8 @@ CATALOG = [
         'nested_spheres',
         lambda: syn.nested_spheres(14.0, 7.0, seed=0),
         1.4,
-        'sphere inside a sphere -> core void + shell-gap void (2 voids)',
+        'core void and intershell region with 69 enclosed descendants at 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/nested_spheres/index.md)',
     ),
     (
         'curved_tube_120',
@@ -371,7 +373,8 @@ CATALOG = [
         'pathological_two_balls',
         lambda: syn.two_balls(6.0, 8.0, seed=0),
         1.4,
-        'FAIL: two convex bodies make a phantom inter-body pocket (ideal: 0)',
+        'inter-body gap with one connected opening in the joint center hull in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_two_balls/index.md)',
     ),
     (
         'pathological_parallel_plates',
@@ -397,7 +400,8 @@ CATALOG = [
         'pathological_thin_tube_r25',
         lambda: syn.cylinder_tube(16.0, 2.5, 3.0, jitter=0.1, seed=0),
         1.4,
-        'FAIL: thin tube fragments into pockets (ideal: 1 channel)',
+        'off-axis passage at 0.5 Å and full exclusion at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md)',
     ),
     (
         'pathological_thin_tube',
@@ -422,7 +426,8 @@ CATALOG = [
         'pathological_patchy_sphere',
         lambda: syn.hollow_sphere_patchy(10.0, 3.0, 0.6, seed=0),
         1.4,
-        'FAIL: closed sphere with a sparsely-sampled hemisphere reads as open (ideal: void)',
+        'one interior region with seven openings at 1.4 Å and four at 2.2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md)',
     ),
     (
         'pathological_mixed_radii_shell',

@@ -200,10 +200,11 @@ def hollow_sphere_patchy(
     jitter=0.1,
     seed=0,
 ):
-    """A closed hollow sphere whose +y hemisphere is sparsely sampled (a fraction of
-    its atoms removed). The cavity is still geometrically closed, but the sparse
-    side leaks the probe -- non-uniform surface sampling within a single body, the
-    realistic version of the wall-density sensitivity failure."""
+    """Sample a spherical wall with fewer atoms in its positive-y hemisphere.
+
+    The sparsely sampled side exercises how probe size and retained atom
+    positions determine physical openings in the nominal shell.
+    """
     coords, _r = hollow_sphere(
         sphere_radius, wall_spacing, atom_radius, jitter=0.0, seed=seed
     )
@@ -570,8 +571,11 @@ def nested_spheres(
     jitter=0.1,
     seed=0,
 ):
-    """Two concentric hollow spheres -> a core void inside the inner shell plus a
-    shell-gap void between the shells (tests nested-cavity separation)."""
+    """Sample two concentric hollow shells.
+
+    The core and the space between the walls test enclosure and fragmentation
+    as the probe grows.
+    """
     outer, _o = hollow_sphere(
         outer_radius, wall_spacing, atom_radius, jitter=0.0, seed=seed
     )
@@ -861,9 +865,11 @@ def two_balls(
     jitter=0.1,
     seed=0,
 ):
-    """Two solid (convex) balls separated by a gap along x. There is no cavity, yet
-    the concave saddle between the two bodies is reported as a phantom pocket: a
-    false positive of running a single-structure pocket detector on two bodies."""
+    """Sample two solid balls separated by a gap along x.
+
+    The gap exercises how free space meets the joint center hull of separate
+    bodies. Its classification depends on the chosen observation domain.
+    """
     ball, _r = solid_ball(ball_radius, spacing, atom_radius, jitter=0.0, seed=seed)
     offset = ball_radius + gap / 2.0
     coords = np.vstack(

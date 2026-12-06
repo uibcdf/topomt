@@ -52,6 +52,17 @@ inspect every region in the finite hull of the atomic centers.
 | Shell with unequal openings | 1.4 | 1 | 1 | One `Pocket` with a `Mouth` near the large cap |
 | [Cavity with a solid island](void_with_island/index.md) | 1.4 / 2.2 | 1 | 0 | One `Void` at each probe, with a certified detour at 1.4 Å |
 | [Surface groove](surface_groove/index.md) | 1.4 / 2.2 | 1 | 1 | One `Pocket` with longitudinal passage and one upper `Mouth` |
+| [Very narrow tube](pathological_thin_tube_r25/index.md) | 0.4 | 1 | 3 | One `Channel` with two end mouths and one lateral mouth |
+| Very narrow tube | 0.5 | 1 | 2 | One `Channel` reaching both ends through an off-axis route |
+| Very narrow tube | 0.7 | 5 | 0 | Five `Void` features |
+| Very narrow tube | 1.4 | 0 | 0 | Empty, with all 113 tetrahedra in the dry graph |
+| [Gap between two solid balls](pathological_two_balls/index.md) | 1.4 / 3.8 | 1 | 1 | One `Pocket` on the joint hull, with one `Mouth` spanning 17 planes |
+| [Shallow blind well](blind_well_d6_r6/index.md) | 1.4 | 1 | 1 | One `Pocket` connected to the 6.4 Å axial point |
+| Shallow blind well | 2.2 | 2 | 2 | Two `Pocket` features with separate openings |
+| [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | 1.4 | 1 | 7 | One `Channel` with seven `Mouth` children |
+| Shell with uneven wall sampling | 2.2 | 1 | 4 | One `Channel` after four closures and one opening split |
+| [Concentric shells](nested_spheres/index.md) | 1.4 | 2 | 0 | A core `Void` and a separate intershell `Void` |
+| Concentric shells | 2.2 | 70 | 0 | One core `Void` and 69 enclosed descendants of the intershell region |
 
 Each positive control retains the same region in the strict graph and its
 public feature. Each `Mouth` has one parent and retains the face patches that

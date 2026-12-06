@@ -1,5 +1,41 @@
 # DFND notebook laboratory checkpoint
 
+## Narrow passages, wall openings and nesting (2026-12-05)
+
+Twelve profiles of five frozen PDBs compare the strict graph and public
+`Topography` to the exact all-atom partition of the full center hull. Counts
+give free regions and connected hull openings, in that order.
+
+| BenchLab unit | Probes (Å) | Verified counts | Geometry checked |
+| --- | --- | --- | --- |
+| [Very narrow tube](../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | 0.4, 0.5, 0.7, 1.4 | 1 / 3, 1 / 2, 5 / 0, 0 / 0 | The axis closes near 0.470618 Å. An 18-segment path connects both ends at 0.5 Å. At 1.4 Å the dry graph retains all 113 tetrahedra and their face adjacency. |
+| [Gap between two solid balls](../../docs/content/benchlab/synthetic/pathological_two_balls/index.md) | 1.4, 3.8 | 1 / 1, 1 / 1 | Four side contacts reach the same opening across 17 hull planes. The `Pocket` family follows incidence on the joint hull. |
+| [Shallow blind well](../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | 1.4, 2.2 | 1 / 1, 2 / 2 | The 6.4 Å axial point reaches the mouth at the smaller radius. At 2.2 Å the two openings belong to separate pockets. |
+| [Shell with uneven wall sampling](../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | 1.4, 2.2 | 1 / 7, 1 / 4 | Four smaller-probe openings close and one splits. All opening representatives lie in the sparsely sampled hemisphere. |
+| [Concentric shells](../../docs/content/benchlab/synthetic/nested_spheres/index.md) | 1.4, 2.2 | 2 / 0, 70 / 0 | Matching exact power-cell vertices attributes 69 larger-probe voids to the former intershell region and one to the core. |
+
+On `0bd5e59`, each backend matches 1,365 region witnesses and 79 hull-face
+witnesses. Every public feature has the independently matched region and
+opening ownership. The evidence concerns the frozen inputs, strict contact
+policy and reported probe radii.
+
+The concentric pair extends the local work budget to 398 hull planes,
+10,428,396 candidate plane triples and 164,154 power-cell constraint visits.
+It checks the hull once and reuses that verified result for the identical
+center source, proof and limits. It independently checks the cell availability,
+regions and native witnesses at each probe. The pair takes 773.39 s on one CPU
+with one DFND worker and peaks at 365,212 KiB RSS. The other ten profiles take
+403.50 s in total under the ordinary pilot budgets. The
+[shared run](../shared_development_data.md#dfnd-comparison-checkpoint)
+retains the bounds, stage measurements, exact receipts, lineage checks and raw
+graphs. General validator work remains under [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
+
+All ten notebooks execute in `MolI_dev@3.14`. The 24 selected profile tests
+exercise both backends, and eleven catalog and reporting tests pass. The
+Sphinx build renders fifteen study pages and serves ten byte-matched input
+and reference downloads. Full package and interpreter-matrix qualification
+is tracked in [Forgejo #74](https://git.uibcdf.org/MolI/topomt/issues/74).
+
 ## Five cavity and passage controls (2026-12-05)
 
 Twelve profiles on five frozen catalog PDBs compare the strict DFN to the

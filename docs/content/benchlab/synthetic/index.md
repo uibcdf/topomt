@@ -62,6 +62,11 @@ asymmetric_dumbbell/index
 two_openings_pinhole/index
 void_with_island/index
 surface_groove/index
+pathological_thin_tube_r25/index
+pathological_two_balls/index
+blind_well_d6_r6/index
+pathological_patchy_sphere/index
+nested_spheres/index
 dumbbell/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
@@ -110,6 +115,11 @@ Volume definitions and precision <volume_measurements>
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | A 16 Å longitudinal segment and access to the same upper opening are clear at 1.4 and 2.2 Å. |
+| [Very narrow tube](pathological_thin_tube_r25/index.md) | Can the probe still traverse the tube when its axis is blocked? | An end-to-end route survives at 0.5 Å. At 0.7 Å the five remaining regions are enclosed. |
+| [Gap between two solid balls](pathological_two_balls/index.md) | How does the free space between two bodies meet their joint hull? | Four side contacts belong to one connected opening across 17 hull planes. |
+| [Shallow blind well](blind_well_d6_r6/index.md) | How does a shallow pocket lose connected access as the probe grows? | One `Pocket` at 1.4 Å gives way to two at 2.2 Å. |
+| [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | How do openings in a sparse hemisphere change with probe radius? | Four openings close and one splits. The shell interior stays connected. |
+| [Concentric shells](nested_spheres/index.md) | How does a growing probe affect the core and the gap between shells? | The core stays enclosed as the former intershell region divides into 69 separate voids. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
 
 | Part | What the reader can inspect |

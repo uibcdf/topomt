@@ -1,17 +1,14 @@
 # Historical DFND pathological systems
 
-Recorded on 2026-05-22. The synthetic battery in
-[`synthetic_benchmarks.md`](synthetic_benchmarks.md) was, by construction, tuned
-to shapes DFND *can* resolve — which biases it toward success and hides where the
-method breaks. This document collects the opposite: synthetic systems with a
-**known correct answer that DFND currently gets wrong**. They are the systems
-that will let us improve.
+Recorded on 2026-05-22. This document retains early failure hypotheses and
+observations that complement the synthetic battery in
+[`synthetic_benchmarks.md`](synthetic_benchmarks.md). The linked BenchLab units
+give the independently checked outcomes for the frozen inputs and query
+profiles that have been revisited.
 
-Each failure is pinned by a test in `tests/test_dfnd_pathological.py` that asserts
-the *current, wrong* behaviour. These are **regression markers**: when DFND is
-improved, the test fails and must be updated to assert the corrected answer.
-Generators are in `topomt/dfnd/synthetic.py`; PDBs are catalogued under
-`topomt/data/synthetic/pathological_*.pdb`.
+The historical regression markers in `tests/test_dfnd_pathological.py` record
+the original query behavior. Generators are in `topomt/dfnd/synthetic.py` and
+PDBs are catalogued under `topomt/data/synthetic/pathological_*.pdb`.
 
 These ground the abstract limitations in [`known_limitations.md`](known_limitations.md)
 with concrete, reproducible cases. F1–F8 below were the first set; a systematic
@@ -72,17 +69,18 @@ exposes it. Real impact: symmetric assemblies, idealised models, and
 crystallographic lattices need explicit degeneracy handling (jitter, symbolic
 perturbation, or weighted tie-breaking), not silent dependence on noise.
 
-## F5 — Two bodies make a phantom inter-body pocket
+## F5 — Two bodies and their joint observation hull
 
-`two_balls(ball_radius=6, gap=8)` → a **~485 Å³ pocket** in the gap (should be
-**0 cavities**: two convex balls have none).
+The early `two_balls(ball_radius=6, gap=8)` run reported a **~485 Å³ pocket** in
+the gap. The original notes interpreted this as a false positive for an
+individual-body search.
 
-The concave saddle in the open space between two convex bodies is reported as a
-large pocket. Running a single-structure pocket detector on a system with two (or
-more) bodies invents pockets in the inter-body space. This is the false-positive
-twin of the interface story ([`interfaces.md`](interfaces.md)): the same region
-is a legitimate *interface* feature, but a naive per-structure pocket pass scores
-it as a spurious binding pocket. Bodies must be identified first.
+On the frozen PDB, the [strict study](../../docs/content/benchlab/synthetic/pathological_two_balls/index.md)
+certifies four transverse paths from the gap center to a single opening on the
+joint hull at 1.4 and 3.8 Å. The opening spans 17 hull planes. One `Pocket` is
+the expected topological classification in this domain. Individual-body
+concavities and [interfaces](interfaces.md) require their own body assignment
+and geometric interpretation.
 
 ## F6 — The same cavity is classified differently by sampling density
 
@@ -119,7 +117,7 @@ Any quantitative volume claim is currently unreliable at the tens-of-percent
 level. (The estimate sums tetrahedral content that reaches past the
 solvent-accessible inner ball; it needs calibration against analytic shapes.)
 
-## F9 — Thin tubes are not recognised as channels
+## F9 — Historical loss of thin-tube continuity
 
 `cylinder_tube(tube_radius=2.5)` → 2 pockets, **0 channels** (should be **1
 channel**); at `tube_radius=3.0` it even produces a spurious void. Distinct from
@@ -131,16 +129,22 @@ The radius family is catalogued as distinct PDBs (`pathological_thin_tube_r20`
 → nothing, `_r25` → pockets, `_r30` → a spurious void, `thin_tube_r35` →
 recognised channel) so the failure-to-success progression is visible.
 
-## F10 — Non-uniform sampling flips a closed cavity open
+The [exact study of the frozen 2.5 Å tube](../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md)
+places complete exclusion at the historical 1.4 Å probe. At 0.5 Å a checked
+path connects the two ends. Both strict backends
+match the exact partition across the tested radii. This evidence qualifies
+the 2.5 Å input and its tested probes.
 
-`hollow_sphere_patchy(sparse_fraction=0.6)` → **channel** (should be **void**).
+## F10 — Physical openings in a sparsely sampled hemisphere
 
-The same geometrically closed sphere, but with one hemisphere's wall sparsely
-sampled, leaks the probe through the sparse side and is reclassified as an open
-channel. This is the **within-one-body** version of F6, and the most realistic:
-protein surfaces are not uniformly sampled, so a genuinely enclosed cavity can be
-called open wherever its wall is locally sparse. Robustness needs the gate to
-reason about the surface a sparse patch represents, not just the present atoms.
+The early `hollow_sphere_patchy(sparse_fraction=0.6)` run reported a channel and
+used the nominal closed shell as the expected `Void`.
+
+For the [frozen atomic-ball geometry](../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md),
+the independent reference certifies one interior region with seven hull openings
+at 1.4 Å and four at 2.2 Å. Four close, and one of the three that retain free
+area splits. The strict family follows these openings. A model of a continuous
+closed surface would supply a different steric geometry.
 
 ## F11 — Classification depends on the radius model
 
@@ -276,7 +280,7 @@ underlying diseases:
    non-monotone probe response: near a threshold the answer flips with noise or
    probe.
 4. **Uncalibrated quantification, radius model, bodies & topology** — volume
-   +40%, radius-dependent class, phantom inter-body pocket, outlier sensitivity,
+   +40%, radius-dependent class, joint-hull interpretation, outlier sensitivity,
    genus blindness.
 
 ## How to use these

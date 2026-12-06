@@ -68,7 +68,7 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `straight_tube_wide_sparse` | open cylinder | 1.4 | dominant family, mouths | channel, >=2 mouths |
 | `dumbbell` | two chambers + throat | 1.4 & 2.2 | significant voids | 1 void @1.4, 2 @2.2 (volume != connectivity) |
 | `solid_ball_control` | filled ball | 1.4 | negative control | no void; all vol<5 |
-| `blind_well_d6_r6` | shallow bored well | 1.4 | family count | **fragments to ~3 pockets** (mild over-seg; cf. Disease 1) |
+| [`blind_well_d6_r6`](../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | shallow bored well | 1.4 & 2.2 | sampled depth and opening ownership | one `Pocket` at 1.4 Å and two `Pocket` features at 2.2 Å |
 | `blind_well_d8_r6` | deep bored well | 1.4 | dominant family | 1 pocket |
 | `blind_well_d12_r6` | very deep bored well | 1.4 | dominant family | 1 pocket |
 | `slab_pore_r4_t6` | pore through a slab | 1.4 | dominant family | 1 channel, >=2 mouths |
@@ -77,7 +77,7 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `surface_bowl_deep_d6` | deeper bowl | 1.4 | family, texture | no void; dominant pocket + texture pockets |
 | [`surface_groove`](../../docs/content/benchlab/synthetic/surface_groove/index.md) | longitudinal trench in a slab | 1.4 & 2.2 | axial route and upward access | one `Pocket` with one upper `Mouth` and a certified 16 Å longitudinal route at both radii |
 | `branched_tube_y` | Y junction of three tubes | 1.4 | dominant family, mouths | 1 channel, 3 mouths |
-| `nested_spheres` | sphere inside a sphere | 1.4 | void count | exactly 2 voids (core + shell gap) |
+| [`nested_spheres`](../../docs/content/benchlab/synthetic/nested_spheres/index.md) | concentric sampled shells | 1.4 & 2.2 | core and intershell region membership across probes | two `Void` features at 1.4 Å. At 2.2 Å the core survives and the gap divides into 69 closed regions. |
 | [`curved_tube_120`](../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | bent tube (120° arc) | 1.4 | region and mouth ownership | one two-mouth channel and a separate pocket in the checked strict graph |
 | `flask_neck_narrow` | chamber + narrow neck | 1.4 | void presence | chamber sealed -> >=1 void (+ neck pocket) |
 | `flask_neck_wide` | chamber + wide neck | 1.4 | void presence | open -> 0 voids |
@@ -127,7 +127,7 @@ profiles already revisited.
 | [`pathological_deep_narrow_well`](../../docs/content/benchlab/synthetic/deep_narrow_well/index.md) | deep narrow blind well | 1.4 | >=3 stacked pockets | 1 pocket |
 | [`pathological_long_pore`](../../docs/content/benchlab/synthetic/long_pore/index.md) | long thin through-pore | 1.4 | 0 channels, >=2 pockets | 1 channel |
 | `pathological_thin_tube_r20` | tube, radius 2.0 | 1.4 | nothing significant | 1 channel |
-| `pathological_thin_tube_r25` | tube, radius 2.5 | 1.4 | pockets, 0 channels | 1 channel |
+| [`pathological_thin_tube_r25`](../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | tube, radius 2.5 | 1.4 | pockets, 0 channels | original target was one channel. The exact PDB reference gives full exclusion at 1.4 Å and a through-path at 0.5 Å. |
 | `pathological_thin_tube_r30` | tube, radius 3.0 | 1.4 | a spurious void | 1 channel |
 | [`pathological_oblate_void`](../../docs/content/benchlab/synthetic/oblate_void/index.md) | intended disk-shaped cut | 1.4 | 2 voids | 1 void |
 | [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
@@ -146,7 +146,7 @@ Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 | [`pathological_parallel_plates`](../../docs/content/benchlab/synthetic/parallel_plates/index.md) | two sampled plates with a nominal gap | 1.4 | several enclosed voids | open slot |
 | `pathological_perfect_cube` vs `pathological_jittered_cube` | cubic shell, jitter 0 vs 0.1 | 1.4 | different family counts | identical |
 | `pathological_undersampled_sphere` | sphere, sparse wall (spacing 4.6) | 1.4 | channel | void |
-| `pathological_patchy_sphere` | closed sphere, one hemisphere sparse | 1.4 | open (channel) | void |
+| [`pathological_patchy_sphere`](../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | sampled shell, one hemisphere sparse | 1.4 | open (channel) | original target was a `Void`. The exact frozen input has a connected interior and seven openings at 1.4 Å. |
 | `pathological_packed_blob_loose` | random blob, min-sep 3.8 (no cavity) | 1.4 | >=5 phantom features (~70–115/1000 atoms) | 0 |
 
 Also a property check (no single PDB): sweeping `hollow_sphere` wall spacing at
@@ -168,7 +168,7 @@ documented tolerance band around the threshold instead of a hard `>=`.
 | PDB / system | case | probe | current (wrong) | ideal |
 |---|---|---|---|---|
 | [`pathological_mixed_radii_shell`](../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | mixed-radii and argon walls on the same centers | 1.4 | different families in the local gate study | preserve the independently checked connectivity for each radius assignment |
-| `pathological_two_balls` | two convex balls with a gap | 1.4 | phantom inter-body pocket | 0 (label bodies first) |
+| [`pathological_two_balls`](../../docs/content/benchlab/synthetic/pathological_two_balls/index.md) | two convex balls with a gap | 1.4 | inter-body pocket considered spurious | the common center hull has one free region with one connected opening. A body-specific query changes the observation domain. |
 | volume accuracy (`hollow_sphere_void`) | void volume vs analytic | 1.4 | estimate ~+40% vs analytic | within a few % |
 | isolated outlier (`hollow_sphere` + far atom) | one atom 100 Å away | 1.4 | adds a phantom component | unchanged |
 | [`void_with_island`](../../docs/content/benchlab/synthetic/void_with_island/index.md) | enclosed passage around a solid inclusion | 1.4 | early notes proposed tracking a handle | the current study certifies a detour around the obstacle and one enclosed region |

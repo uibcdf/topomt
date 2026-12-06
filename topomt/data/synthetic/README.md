@@ -32,7 +32,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `straight_tube_narrow_dense.pdb` | 81 | 1.4 | straight tube, ring radius 3.5 A and nominal sampling 2.5 A; independent BenchLab references and unresolved physical/public receiving | 1x channel, 1x pocket |
 | `dumbbell.pdb` | 94 | 1.4 | two chambers + throat: 1 void @1.4, 2 voids @2.2 (volume != connectivity) | 1x pocket, 1x void |
 | `solid_ball_control.pdb` | 56 | 1.4 | negative control: no cavity | (none significant) |
-| `blind_well_d6_r6.pdb` | 135 | 1.4 | shallow bored well -> pocket (1 mouth) | 3x pocket |
+| `blind_well_d6_r6.pdb` | 135 | 1.4 | shallow bored well with one pocket at 1.4 Å and two at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | 3x pocket |
 | `blind_well_d8_r6.pdb` | 172 | 1.4 | deep bored well -> pocket (1 mouth) | 1x pocket |
 | `blind_well_d12_r6.pdb` | 209 | 1.4 | very deep bored well -> pocket (depth layers) | 1x pocket |
 | `slab_pore_r4_t6.pdb` | 66 | 1.4 | pore through a slab -> channel (2 mouths) | 1x channel, 2x pocket |
@@ -43,7 +43,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `surface_cleft.pdb` | 1583 | 1.4 | deep open concavity: characterize depth and occlusion; distinguish a cleft from a shallow groove | Not characterized |
 | `surface_funnel.pdb` | 557 | 1.4 | inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif | Not characterized |
 | `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
-| `nested_spheres.pdb` | 251 | 1.4 | sphere inside a sphere -> core void + shell-gap void (2 voids) | 2x void |
+| `nested_spheres.pdb` | 251 | 1.4 | core void and intershell region with 69 enclosed descendants at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/nested_spheres/index.md) | 2x void |
 | `curved_tube_120.pdb` | 144 | 1.4 | a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1x channel, 1x pocket |
 | `flask_neck_narrow.pdb` | 94 | 1.4 | narrow neck seals chamber -> void + neck pocket (throat gating) | 1x pocket, 1x void |
 | `flask_neck_wide.pdb` | 114 | 1.4 | wide neck -> open pocket (throat open, no void) | 2x pocket |
@@ -73,15 +73,15 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_flat_slab.pdb` | 72 | 1.4 | interstitial voids at 1.4 Å and full exclusion at 2.2 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flat_slab/index.md) | 2x pocket, 8x void |
 | `pathological_perfect_cube.pdb` | 61 | 1.4 | FAIL: perfect lattice (jitter=0) is degenerate/unstable (WP4) | 1x pocket |
 | `pathological_jittered_cube.pdb` | 61 | 1.4 | reference: same cube with 0.1 A jitter gives a different answer | 3x pocket |
-| `pathological_two_balls.pdb` | 54 | 1.4 | FAIL: two convex bodies make a phantom inter-body pocket (ideal: 0) | 1x pocket, 2 dry bodies |
+| `pathological_two_balls.pdb` | 54 | 1.4 | inter-body gap with one connected opening in the joint center hull in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_two_balls/index.md) | 1x pocket, 2 dry bodies |
 | `pathological_parallel_plates.pdb` | 98 | 1.4 | two sampled plates with a free midplane at 0.3 Å and enclosed regions at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/parallel_plates/index.md) | 5x pocket, 4x void |
 | `pathological_undersampled_sphere.pdb` | 59 | 1.4 | FAIL: same R=10 cavity reads as channel when wall is sparsely sampled (sampling sensitivity) | 1x channel |
 | `pathological_thin_tube_r20.pdb` | 24 | 1.4 | FAIL: very thin tube -> no significant feature (ideal: 1 channel) | (none significant) |
-| `pathological_thin_tube_r25.pdb` | 30 | 1.4 | FAIL: thin tube fragments into pockets (ideal: 1 channel) | 2x pocket |
+| `pathological_thin_tube_r25.pdb` | 30 | 1.4 | off-axis passage at 0.5 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | 2x pocket |
 | `pathological_thin_tube.pdb` | 30 | 1.4 | historical alias of pathological_thin_tube_r25: identical stored coordinates, legacy PDB encoding; not an independent geometry | Historical alias; no independent run |
 | `pathological_thin_tube_r30.pdb` | 36 | 1.4 | FAIL: thin tube produces a spurious void (ideal: 1 channel) | 3x pocket, 1x void |
 | `thin_tube_r35.pdb` | 42 | 1.4 | reference: at r=3.5 the tube is finally recognised as a channel | 1x channel, 1x pocket |
-| `pathological_patchy_sphere.pdb` | 98 | 1.4 | FAIL: closed sphere with a sparsely-sampled hemisphere reads as open (ideal: void) | 1x channel |
+| `pathological_patchy_sphere.pdb` | 98 | 1.4 | one interior region with seven openings at 1.4 Å and four at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | 1x channel |
 | `pathological_mixed_radii_shell.pdb` | 68 | 1.4 | same centers with mixed or uniform radii, checked in [BenchLab](../../../docs/content/benchlab/synthetic/mixed_radii_shell/index.md) | 1x channel |
 | `pathological_marginal_gate_sphere.pdb` | 86 | 1.4 | probe-dependent disconnection and mouth closure on the frozen shell, checked in [BenchLab](../../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | 1x channel |
 | `pathological_oblate_void.pdb` | 183 | 1.4 | a shallow cut with two separated voids and a full-exclusion control, checked in [BenchLab](../../../docs/content/benchlab/synthetic/oblate_void/index.md) | 5x pocket, 2x void |
