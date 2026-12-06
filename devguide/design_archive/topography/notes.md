@@ -1,5 +1,7 @@
 concavity:
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 - pocket
 - void
 - channel

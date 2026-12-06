@@ -1,0 +1,85 @@
+"""Exercise the reader's public result and catalogue against the bundled evidence."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from tests.test_benchlab_public_topography import public_result
+from topomt.features import (
+    _FEATURE_TYPE_REGISTRY,
+    _FEATURE_TYPES_BY_SHAPE_TYPE,
+    BaseFeature,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = ROOT / 'docs/content/user'
+
+
+def run_reader_page(name):
+    page = GUIDE / name
+    blocks = re.findall(r'^```python\n(.*?)^```$', page.read_text(), re.M | re.S)
+    assert blocks, f'Expected a runnable reader example in {page}'
+    namespace = {}
+    for block in blocks:
+        exec(compile(block, str(page), 'exec'), namespace)
+    return namespace
+
+
+def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    result = run_reader_page('reading_topography.md')
+    topo = result['topography']
+    channel = result['channel']
+    mouths = topo.children_of(channel.feature_id)
+    assert topo.get_features(by='type', value='channel') == {channel}
+    assert channel.shape_type == 'concavity' and channel.dimensionality == 2
+    assert len(mouths) == 2 and mouths == topo.get_features(
+        by='shape', value='boundary'
+    )
+    ends = [set(mouth.atom_indices) for mouth in mouths]
+    assert any(end <= set(range(7)) and end for end in ends)
+    assert any(end <= set(range(35, 42)) and end for end in ends)
+    assert all(topo.parents_of(mouth.feature_id) == {channel} for mouth in mouths)
+
+
+def test_saved_castp_reader_uses_the_original_measurement():
+    result = run_reader_page('interpreting_results.md')
+    pocket = result['pocket']
+    assert pocket.source == 'CASTp' and pocket.source_id == 'Pocket 1'
+    assert result['area'] == pytest.approx(283.364)
+    run = result['saved'].provider_runs[pocket.provider_run_id]
+    assert pocket.external_measurements['length'].run_id == run.run_id
+
+
+def test_ridge_line_and_regional_crest_have_distinct_catalogue_dimensions():
+    ridge = BaseFeature(feature_type='ridge')
+    cap = BaseFeature(feature_type='ridge_cap')
+    assert (ridge.shape_type, ridge.dimensionality) == ('boundary', 1)
+    assert (cap.shape_type, cap.dimensionality) == ('convexity', 2)
+
+
+def test_reader_distinguishes_a_filtered_shell_from_an_excluded_probe():
+    baseline, _, _ = public_result('shell_with_opening', 1.4)
+    filtered, _, _ = public_result('shell_with_opening', 1.4, min_size=36)
+    excluded, _, _ = public_result('shell_with_opening', 5.0)
+    assert baseline.info()['by_type'] == {'pocket': 1, 'mouth': 1}
+    assert not filtered and not excluded
+    assert [c['component_key'] for c in filtered.dfnd.raw['wet_components']] == [
+        c['component_key'] for c in baseline.dfnd.raw['wet_components']
+    ]
+    assert excluded.dfnd.raw['wet_components'] == []
+
+
+def test_feature_map_covers_registered_scientific_types_and_keeps_shape_names_unique():
+    table = (
+        (GUIDE / 'feature_hierarchy_doc.md').read_text().split('## Which features')[0]
+    )
+    for kind, cls in _FEATURE_TYPE_REGISTRY.items():
+        if kind in {'base_feature', 'feature_0d', 'feature_1d', 'feature_2d'}:
+            continue
+        assert f'`{cls.__name__}`' in table
+    entries = [
+        name for names in _FEATURE_TYPES_BY_SHAPE_TYPE.values() for name in names
+    ]
+    assert len(entries) == len(set(entries))

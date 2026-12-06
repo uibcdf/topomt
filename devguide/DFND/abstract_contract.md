@@ -1,14 +1,6 @@
 # DFND Abstract Contract
 
-Source reconciliation — 2026-11-09, #173: the discrete incidence/bank definitions
-below match current source. Physical-transit language and the earlier broader
-feature inventory retain design-history scope; neither establishes continuous
-paths or completed public promotion. See the [public method account](../../docs/content/dfnd/index.md),
-#76 for scientific reconciliation and #60/#61 for neutral public adoption.
-
-This document closes the current abstract contract for DFND before implementation
-hardening. It defines object layers, transformations, invariants, edge cases,
-confidence flags, identity rules, and terminology boundaries.
+The state and incidence definitions below describe the local-capacity graph. The [native object model](object_model.md) and [shared-face construction](../../docs/content/dfnd/network_and_decomposition.md) specify the region-based graph. A native family, a certified physical path, and a public feature each require their own evidence.
 
 ## 1. Object Layers
 
@@ -74,18 +66,7 @@ DFND separates objects by layer.
 
 ### 1.7. Topography Layer
 
-- `TopographyFeature`: general semantic output object.
-- `ConcavityFeature`: enriched Topography object derived from a
-  `Component`.
-- `ConvexityFeature`: future enriched object derived mainly from dry motifs.
-- `BoundaryFeature`: future enriched object derived from boundary or interface
-  descriptors such as mouths, rims, or necks.
-- `MixedFeature`: future enriched object for walls, separators, lining regions,
-  and other features that are neither purely concave nor purely convex.
-- `Void`, `SurfaceConcavity`, `Pocket`, and `Channel`: public feature families
-  derived from the corresponding component families.
-- `Mouth`: geometric descriptor derived from an `ExternalLink`, not a primary
-  DFND decomposition object.
+A topographic feature is a registered scientific finding with an identity and recoverable source evidence. DFND promotes eligible regional findings and supported boundary children. The [feature map](../../docs/content/user/feature_hierarchy_doc.md) distinguishes regional shape, boundaries and points and identifies available types.
 
 ## 2. Transformation Pipeline
 
@@ -123,7 +104,7 @@ has_residence(D) = n_resident_nodes(D) >= 1
 has_open_interior(D) = any resident node in D has local class wet_open
 ```
 
-The primary family classifier uses `L(D) x has_residence(D)`:
+A resident component with zero native wall faces takes the `percolating` override. For the other components the primary classifier uses the following cases:
 
 ```text
 void(D) = L(D) == 0 and has_residence(D)
@@ -149,70 +130,11 @@ analysis.
 
 ## 4. Raw Objects to Features
 
-Raw DFND objects are graph or interface objects. Features are enriched
-topographic objects.
+A wet component retains transit and residence support, its external links and native family. A dry component retains the dry cells, adjacency, contacts and depth observations. The catalogue may promote a finding with its source key, atoms, measurements and provenance. Internal motifs can remain attached to that parent. The [dumbbell example](../../docs/content/benchlab/synthetic/dumbbell/index.md) traces one occurrence.
 
-```text
-Component
-    transit nodes
-    transit edges
-    external links
-    residence regions
-    family
+## 5. Mouth status
 
-ResidenceRegion
-    resident nodes
-    resident volume metrics
-
-DryComponent
-    dry nodes
-    dry edges
-    dry interfaces
-    face depth
-    dry interface signatures
-
-ConcavityFeature
-    component
-    atoms and residues
-    metrics
-    geometric realizations
-    derived mouth descriptors
-    motifs
-    morphology labels
-    dynamic labels
-    functional annotations
-
-ConvexityFeature / BoundaryFeature / MixedFeature
-    dry motifs or boundary descriptors
-    atoms and residues
-    metrics
-    geometric realizations
-    morphology labels
-    dynamic labels
-    functional annotations
-```
-
-The public API may expose simplified feature objects, but raw records must
-preserve component-level, dry-component-level, and interface-level provenance.
-
-## 5. Mouth Status
-
-`Mouth` is not a primitive for primary component classification.
-
-```text
-ExternalLink = DFN primitive
-Mouth = geometric realization of an ExternalLink
-```
-
-Possible API choices:
-
-- expose `ExternalLink` as the primary record and derive `Mouth` when geometry
-  is requested;
-- expose `Mouth` as a descriptor object attached to an `ExternalLink`;
-- keep `Mouth` as a compatibility alias only after the component semantics are
-  stable.
-
-The first implementation should prioritize `ExternalLink` records.
+An external link is a network observation. Where the parent family and reporting policy admit it, the bridge registers a `Mouth` child and connects it to the parent. The independent physical opening inventory remains available according to the selected query. See [boundaries](../../docs/content/dfnd/exterior_and_boundaries.md).
 
 ## 6. Gate, Bottleneck, and Throat
 
@@ -297,7 +219,7 @@ The first dry-network contract is defined in [`dry_network_and_convexity.md`](dr
 - local class composition;
 - candidate dry motif descriptors.
 
-### 8.6. TopographyFeature Metrics
+### 8.6. Feature measurements and possible annotations
 
 - component or dry-motif metrics;
 - geometric metrics;
@@ -440,20 +362,4 @@ Every implementation must preserve these invariants:
 
 ## 15. Community Terminology
 
-DFND keeps common terms where their meaning is stable:
-
-- `void`: enclosed inaccessible component;
-- `pocket`: accessible component with one external link and an interior wet-open
-  region;
-- `channel`: public shorthand for an accessible multi-external-link component;
-  tunnel or pore interpretation requires extra morphology/path evidence.
-
-DFND keeps `surface_concavity` as a provisional family for exposed
-components without a wet-open interior. This avoids prematurely calling every
-shallow coastal depression a pocket, but the family must be validated with toy
-systems or geometric sweeps before it is treated as strongly canonical.
-
-DFND avoids `cavity` as a hypernym because the community often uses cavity for
-buried inaccessible cavities. The method uses `component` at the
-network-decomposition layer and `concavity_feature` only for enriched
-Topography objects.
+The [feature map](../../docs/content/user/feature_hierarchy_doc.md) gives readers method-independent meanings. DFND's [catalogue](feature_catalog.md) documents the residence, access, wall and morphology evidence behind its names. A biological pore or a particular transport function needs evidence beyond geometric access.

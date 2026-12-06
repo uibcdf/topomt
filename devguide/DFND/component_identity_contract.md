@@ -31,7 +31,7 @@ No single identifier can answer all these questions without ambiguity.
 | `size_rank` | Deprecated compatibility alias of `node_count_rank` | One result |
 | `component_id` | Human-readable local label derived from side and rank, such as `WET-1` or `DRY-1` | One result |
 | `graph_label` | Internal connected-component algorithm label | Internal implementation detail |
-| `support_key` | Reproducible identity of the exact tetrahedron support | Same atom-index substrate |
+| `support_key` | Reproducible identity of the source support under the selected connectivity policy | Same atom-index substrate |
 | `component_key` | Reproducible identity of the classified component in one contextualized result | One contextualized result |
 
 The current canonical ranking metric is `n_nodes`, the number of tetrahedra in
@@ -67,8 +67,10 @@ must name that metric explicitly.
 
 ## 4. Exact structural support
 
+The carrier construction below applies directly to the local-capacity graph. In the shared-face graph, `carrier_support_key` identifies the carrier set. A sole free region in a cell uses its carrier key. For siblings, the implementation uses distinct face incidences where possible and a frame-local witness when incidences coincide. A component assembled from split carriers uses the sorted member-region support keys. Thus two disconnected regions can have the same source-atom quadruplet. A frame witness distinguishes occurrences within that snapshot. Tracking after motion requires separate correspondence evidence. See the [implementation](../../topomt/dfnd/region_graph.py).
+
 The support of one tetrahedron is the sorted quadruplet of atom indices that
-defines it. The support of one component is the sorted collection of those
+defines it. The carrier support of one component is the sorted collection of those
 tetrahedron identities.
 
 Conceptually:
@@ -98,7 +100,7 @@ changes its classification from wet to dry or vice versa.
 
 ## 5. Contextual component identity
 
-`component_key` identifies one exact support with one classification in one
+`component_key` identifies one exact support on the specified side in one
 DFND result:
 
 ```text
@@ -129,7 +131,7 @@ human-readable inspection, relation records may also retain their local
 External links and motifs separate local labels, exact support, and contextual
 identity in the same way as components.
 
-An external link is structurally supported by its connected cluster of hull-face
+Under shared-face connectivity a link identifies the free patches using carrier-face atoms and their witnesses. In the local-capacity graph an external link is structurally supported by its connected cluster of hull-face
 triplets, using stable atom indices:
 
 ```text

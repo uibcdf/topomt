@@ -5,6 +5,8 @@ understanding and comparing molecular-topography methods. Each named case asks
 a scientific question, explains its reference, shows DFND observations and
 records comparisons with original third-party software where appropriate.
 
+[Read a channel and its two mouths](../user/reading_topography.md) for a first encounter with the public result of a study.
+
 [DFND: Theory and Method](../dfnd/index.md) explains the model and algorithm;
 BenchLab retains the independently justified systems and their observations.
 
@@ -18,7 +20,7 @@ The collection has two sections:
 
 | Collection | What it investigates | Current scope |
 | --- | --- | --- |
-| [Synthetic systems](synthetic/index.md) | Controlled geometries that isolate residence, access, openings, constrictions, boundaries, surface relief and interfaces. | Regular tetrahedron, six-carbon separated gates, sampled closed shell, its opening variant, two straight tubes and a two-chamber dumbbell. |
+| [Synthetic systems](synthetic/index.md) | Controlled geometries that isolate residence, access, openings, constrictions, boundaries, surface relief and interfaces. | Tetrahedra, shells, tubes, communicating chambers and lattices. The collection index gives each case and its tested probes. |
 | [Molecular systems](molecular/index.md) | Real molecular structures and, later, ensembles or trajectories, with explicit preparation and biological context. | First strict DFND and local OpenCASTp comparison on crambin and hen egg-white lysozyme. |
 
 ```{toctree}

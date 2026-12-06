@@ -1,5 +1,7 @@
 # DFND External Feedback Checkpoint - 2026-05-20
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 This checkpoint records the project response to an external conceptual review of
 `devguide/DFND` before the first implementation sprint.
 

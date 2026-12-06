@@ -1,41 +1,7 @@
 # What is TopoMT?
 
-TopoMT — **Topo**graphy **M**ulti**T**oolkit — is a scientific
-open-source Python library designed to ...
+TopoMT (Molecular Topography Multi Toolkit) is an open-source Python library for exploring the shape of molecular systems. Its public result, `Topography`, records the **topographic features** found under specified analysis conditions. You can locate a channel, identify the mouths that give access to it and trace each observation to the method that produced it.
 
-This library was developed to provide a user-friendly interface for
-computational molecular biology labs, such as the
-[UIBCDF](https://www.uibcdf.org/), to use in their research. With TopoMT, you
-can ...
+[Read a Topography result](../user/reading_topography.md) to explore a small tube. The [feature map](../user/feature_hierarchy_doc.md) describes concave, convex and mixed relief, boundaries and points, including their present availability. [DFND](../dfnd/index.md) is the native method. [Original providers](../user/third_party_engines.md) supply additional findings and measurements with their own definitions.
 
-...
-
-TopoMT is an open-source project shared under the [MIT license](https://github.com/uibcdf/topomt/blob/main/LICENSE). This means
-that you have the right to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies without any limitations.
-
-If you have suggestions, improvements, enhancement proposals, if you miss a
-functionality, or you have identified a bug or a malfunction, feel free to
-contribute to its development or interact with the authors and contributors by
-using the [TopoMT public GitHub repository](https://github.com/uibcdf/topomt).
-
-When using TopoMT, it is important to understand that the authors and
-contributors do not provide any legal warranty or assume any liability of any
-kind regarding its use and results.
-
-We hope you find it useful!
-
-[Diego Prada-Gracia and Liliana M. Moreno Vargas](who.md).
-
-<br/>
-
-<br/>
-
-:::{figure} ../../_static/logo.svg
-:width: 50%
-:align: center
-:::
-
-<br/>
-
-<br/>
+TopoMT is developed by [the authors and contributors](who.md) and distributed under the MIT license.

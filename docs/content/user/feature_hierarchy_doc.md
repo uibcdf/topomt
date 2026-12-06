@@ -1,131 +1,43 @@
-# Feature Hierarchy in TopoMT
+# A map of topographic features
 
-```{important}
-This page preserves an earlier taxonomy design. Its catalog and diagram do not
-establish that every named detector or public feature is implemented. Use
-[DFND: Theory and Method](../dfnd/index.md) and
-[the public receiving study](../benchlab/synthetic/public_topography.md) for
-current behavior and availability. Legacy feature dimensionality is a catalog
-convention, distinct from the geometric dimension of recovered support.
+A pocket is a depression in a surface. A mouth marks an opening on its boundary. Both can have an identity, a location and measured properties. A `Topography` registers these findings as **topographic features**. Two questions help you read the map. *What kind of feature is this?* And *which other features belong to this particular structure?*
+
+(canonical-taxonomy)=
+## What kind of feature is this?
+
+`feature_type` gives a scientific name, `shape_type` a shape family and `dimensionality` its catalogue dimension. These dimensions describe the role a feature plays in the map. In the 2D families, concave, convex and mixed describe regional relief. They do not require every point of a surface to have the same curvature. A channel can have a three-dimensional probe-accessible volume and a one-dimensional path even though its catalogue entry is a 2D concavity. A mouth can be located by atoms and supported by faces with measurable area even though its catalogue role is a 1D boundary.
+
+| Catalogue dimension | Shape family | How to read it | Current examples and availability |
+| --- | --- | --- | --- |
+| 2D region | `concavity` | The surface recedes around empty space. | `Void`, `Pocket`, `Channel`, `OpenConcavity`, `Groove`, `Cleft` and `BranchedChannel` are registered. Their definitions depend on the method. |
+| 2D region | `convexity` | The surface projects outward. | A protrusion or a `ridge_cap` (the convex patch at a crest) belongs here. Automatic regional relief detection remains under study. |
+| 2D region | `mixed` | A localized region combines shape characters. | An interface patch can be studied in this family once its support and participants have been established. General public patch detection is under development. |
+| 2D region | `neutral` | The method gives the region a positive classification outside the three shape descriptions above. | DFND reports `Percolating` for a resident region with zero native wall faces. Its physical openings can be inspected separately. |
+| 1D boundary or line | `boundary` | An opening, rim or line can delimit or trace a regional feature. | `Mouth` is available. A `ridge` names the line of a crest. Its vocabulary entry does not provide a ridge detector. |
+| 0D point | `point` | A distinguished location on a feature. | Pit, apex and saddle point are vocabulary for landmarks. The native method has no general public detector for these landmarks. |
+
+Within one family, a more specific name can express more evidence. For example, DFND's local-capacity query can refine an open depression to a `Groove` using elongation or a `Cleft` using depth. The numerical thresholds are provisional. This assigns one type to the finding. In a saved CASTp result, a count of more than two mouths can give a `BranchedChannel` under the reader's count-based convention. That label alone does not locate a branch point. Read the [classification rules](../dfnd/classification.md) or the [saved-result example](interpreting_results.md) when comparing methods.
+
+(uml-diagram)=
+## Which features are related in this structure?
+
+The [tube result](reading_topography.md) is small enough to draw from the registered IDs.
+
+```text
+CHA-1  Channel
+├── MOU-1  Mouth at one end
+└── MOU-2  Mouth at the other end
 ```
 
-```{admonition} Conceptual overview
-:class: tip
-The topographic entities in **TopoMT** are organized according to their **geometrical dimensionality** and **shape type**.  
-Each *Feature* belongs to one of five canonical geometrical categories:
+Here each branch means “is an opening of this channel”. It does not mean “is a kind of channel”.
 
-- `concavity` – inward or hollow regions (e.g., cavities, channels, voids).  
-- `convexity` – outward or protruding regions (e.g., bumps, ridges).  
-- `mixed` – transitional regions containing both concave and convex components.  
-- `boundary` – edges or contours separating regions of different shapes.  
-- `point` – zero-dimensional entities, used occasionally as markers or vertices.
+| Observation | What it means in a result | How to inspect it |
+| --- | --- | --- |
+| A particular mouth is an opening of a particular channel. | Two identifiable findings are linked. Both mouths can share the same parent. | For the [tube](reading_topography.md), follow `children_of(channel.feature_id)`, then `parents_of(mouth.feature_id)`. |
+| Two lobes communicate through a narrow throat. | The [dumbbell study](../benchlab/synthetic/dumbbell/index.md) localizes chamber anchors and tests communication. The native chamber and throat candidates remain provisional. | Inspect the provisional entries on the public parent's `.motifs` and their native records. These candidates have no child IDs in the public map. |
+| A pocket is elongated, has a given area or has polar lining atoms. | A quantity or annotation describes a feature on a specified support. A spatially delimited polar patch would need its own supporting evidence. | Read the value, unit, definition and source where supplied. Chemical characterization is method- and input-dependent. |
+| A groove leads to a mouth and then a channel. | Continuity alone does not establish three independently localized findings or their relations. | Inspect which entries, supports and links were actually reported. General typed relations such as `part_of` are a development goal. |
 
-Each *Feature* also has a `feature_type` describing its ontological role (e.g., pocket, mouth, ridge) and a unique `feature_id` identifying it within a `Topography` object.
-```
+A shape family groups *kinds* of finding. Parent and child IDs connect *individual* findings. Neither shared atoms nor containment in a drawing creates that link. A pocket at the contact between two chains can still be a concavity. Describing the interface itself requires identifying the partners and locating their shared patch.
 
----
-
-## Canonical taxonomy
-
-```{note}
-The classes `Cavity` and `Vexity` are *canonical generic features*, not specific ones.  
-They exist as entry points for unclassified concavities or convexities, and as root nodes of their respective families.
-```
-
-### 2D features — Surfaces
-
-| Class | `shape_type` | Description |
-|--------|---------------|-------------|
-| **Cavity** | `concavity` | Generic concave feature. Base class for `Pocket`, `Channel`, `Void`. |
-| **Vexity** | `convexity` | Generic convex feature. Base class for `BaseRim`, `Ridge`. |
-| **Interface** | `mixed` | Transitional surface between concave and convex regions. |
-| **Boundary** | `boundary` | General border separating topographic regions. |
-
-### 1D features — Edges
-
-| Class | `shape_type` | Description |
-|--------|---------------|-------------|
-| **Mouth** | `boundary` | Edge delimiting a concavity (e.g., pocket entrance). |
-| **BaseRim** | `boundary` | Edge delimiting a convexity. |
-| **Neck** | `boundary` | Narrow passage connecting two adjacent features. |
-| **Ridge** | `boundary` | Line of maximal convexity, separating convex regions. |
-
-*(In the future, 0D entities such as `Apex` or local critical points may be added.)*
-
----
-
-## UML diagram
-
-```{uml}
-@startuml
-skinparam class {
-  BackgroundColor White
-  BorderColor Black
-  ArrowColor Gray
-  FontSize 14
-}
-
-abstract class Feature {
-  +feature_id: str
-  +feature_type: str
-  +shape_type: Literal["concavity","convexity","mixed","boundary","point"]
-  +dimensionality: int
-}
-
-' --- 2D Features ---
-class Cavity {
-  shape_type = "concavity"
-}
-class Vexity {
-  shape_type = "convexity"
-}
-class Interface {
-  shape_type = "mixed"
-}
-class Boundary {
-  shape_type = "boundary"
-}
-
-' --- Subtypes of Concavity ---
-class Pocket
-class Channel
-class Void
-
-' --- Subtypes of Convexity ---
-class BaseRim
-class Ridge
-
-' --- 1D Boundary Features ---
-class Mouth
-class Neck
-
-' --- Relationships ---
-Feature <|-- Cavity
-Feature <|-- Vexity
-Feature <|-- Interface
-Feature <|-- Boundary
-
-Cavity <|-- Pocket
-Cavity <|-- Channel
-Cavity <|-- Void
-
-Vexity <|-- BaseRim
-Vexity <|-- Ridge
-
-Boundary <|-- Mouth
-Boundary <|-- Neck
-@enduml
-```
-
----
-
-## Integration into the documentation
-
-You can place this file as a standalone page at:
-```
-docs/content/user_guide/feature_hierarchy.md
-```
-
-Then include it in your `toctree` under the *User Guide → Concepts* section.  
-Alternatively, embed the UML block and tables in `docs/content/about/what_is_topomt.md` to provide an overview of the library's core entities.
-
+The [result guide](interpreting_results.md) explains why a physical opening can exist even when the catalogue returns no `Mouth` child. The [API reference](../../api/users/api_users.rst) lists the operations available on every map.

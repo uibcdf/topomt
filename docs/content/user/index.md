@@ -1,8 +1,14 @@
 # User guide
 
+Start by [reading a Topography result](reading_topography.md). Use the feature map to explore the kinds of findings and the relations between them.
+
 ```{toctree}
 :maxdepth: 1
 
+reading_topography
+feature_hierarchy_doc
+interpreting_results
+id_index
 systems
 third_party_engines
 original_local_providers
@@ -12,6 +18,4 @@ povme
 pisa
 scientific_attribution
 dfnd_geometry
-feature_hierarchy_doc
-id_index
 ```

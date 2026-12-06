@@ -45,16 +45,13 @@ conversion when the native records are in nanometers.
 - An empty-space **throat/constriction** and a solid **septum** have different
   supports, even where compatibility field names retain historical wording.
 
-The retired term *domain* is not another rung between native components and
-public features. Feature0D/1D/2D are legacy public class categories; they are
-not a universal statement about the geometric dimension of every realization.
+The [feature map](../../user/feature_hierarchy_doc.md) lists catalogue dimensions. The dimension of a recovered support depends on the observation: a volume, a face patch, a curve or a point.
 
 ## Identity spaces
 
 Local array index, native record ID, source molecular atom index and contextual
 feature identity must be named separately. A tetrahedron's exact support is its
-sorted source-atom quadruplet. A component support is a sorted collection of
-those quadruplets, not just their union of atom indices.
+sorted source-atom quadruplet. A collection of those quadruplets identifies the carrier set. Under the shared-face policy, a cell can carry several disconnected regions. Their face incidences, or a frame-local witness when needed, distinguish the regions on that carrier.
 
 Capacity, probe-scale and temporal persistence also retain separate contexts.
 See [scale and dynamics](../scale_and_dynamics.md).

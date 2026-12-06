@@ -1,5 +1,7 @@
 # TopoMT development status
 
+The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md) identifies the current cases and decisions. The [public feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography contract](topography_conceptual_contract.md) give current vocabulary and availability.
+
 ## Forgejo receiving and current continuation — 2026-11-20
 
 The maintainer resumed internal development with Forgejo as `origin` and

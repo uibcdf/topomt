@@ -52,7 +52,7 @@ remains partial.
 
 Forward-looking roadmap recorded on 2026-05-22. It captures where DFND stands now
 and the prioritized next directions. It complements
-[`Implementation_Route.md`](Implementation_Route.md) (the original "build and
+[`Implementation_Route.md`](../design_archive/dfnd/Implementation_Route.md) (the original "build and
 harden the primitives" route, now largely accomplished) and
 [`strategic_assessment.md`](strategic_assessment.md) (why these priorities).
 

@@ -11,8 +11,7 @@ Reviewed for migration: 2026-11-06. Initial original-provider delivery
 [#66](provider_output_viewer_checkpoint.md) are implemented bounded foundations.
 The [current receiving programme](provider_handoff_plan.md), under #101, extends
 them through prepared public PharmacophoreMT pilots; exhaustive provider fidelity
-and full Topography runtime adoption remain separate gates. The present task is
-documentation and machine handoff. See [status](status.md) and [roadmap](roadmap.md)
+and full Topography runtime adoption remain separate gates. The [active synthetic laboratory](DFND/notebook_laboratory_checkpoint.md) records the current scientific sequence. See [status](status.md) and [roadmap](roadmap.md)
 for current evidence and scheduling rather than treating an older checkpoint's
 "next" action as a new instruction.
 
@@ -54,8 +53,7 @@ The base hierarchy is:
 - `Feature1D`
 - `Feature2D`
 
-`TopographyFeature` denotes the broad semantic umbrella, not an implemented
-class. Current registered classes include Pocket, Void, Channel, OpenConcavity,
+The [topographic feature map](../docs/content/user/feature_hierarchy_doc.md) explains regional, boundary and point roles. Current registered classes include Pocket, Void, Channel, OpenConcavity,
 Groove, Cleft, Mouth, BranchedChannel and Percolating. Native naming is derived
 from grounded observations through the [DFND catalog](DFND/feature_catalog.md);
 some refinements remain provisional. Convex and mixed-feature promotion remain
@@ -64,8 +62,7 @@ identity as geometric or temporal identity.
 
 Not every raw engine object should become a public feature. DFND, for example,
 uses components, external links, dry interfaces and motifs before building
-semantic Topography features. The retired intermediate `domain` rung is not
-part of the model. Promotion can yield a feature subgraph, but subregion
+semantic Topography features. A native component retains both graph membership and spatial support. Promotion can yield a feature subgraph, but subregion
 promotion must establish support and public invariants first.
 
 Each feature is expected to carry, when available:
@@ -177,7 +174,7 @@ Relevant design references are:
 
 - [DFND/Overview.md](DFND/Overview.md)
 - [DFND/Algorithm.md](DFND/Algorithm.md)
-- [DFND/Technical_Design.md](DFND/Technical_Design.md) — original design (historical)
+- [DFND/Technical_Design.md](design_archive/dfnd/Technical_Design.md) — original design (historical)
 - [DFND/feature_definitions.md](DFND/feature_definitions.md)
 - [DFND/abstract_contract.md](DFND/abstract_contract.md)
 - [DFND/component_motifs.md](DFND/component_motifs.md)
@@ -185,7 +182,7 @@ Relevant design references are:
 - [DFND/metrics_contract.md](DFND/metrics_contract.md)
 - [DFND/input_policy.md](DFND/input_policy.md)
 - [DFND/implementation_status.md](DFND/implementation_status.md)
-- [DFND/Implementation_Route.md](DFND/Implementation_Route.md)
+- [DFND/Implementation_Route.md](design_archive/dfnd/Implementation_Route.md)
 
 DFND already contributes public concavity and Mouth features, accessibility
 and interface descriptors, contextual identities and native records. Remaining

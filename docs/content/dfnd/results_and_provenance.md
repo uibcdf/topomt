@@ -1,5 +1,7 @@
 # Reading a result and recovering its meaning
 
+The [public result guide](../user/interpreting_results.md) uses a saved CASTp pocket and a native shell to illustrate result identity, measurement provenance and empty results.
+
 The public result is a `Topography` registry of findings. Native DFND objects
 remain available for deeper inspection without making the mesh or graph part
 of every user's routine workflow.
@@ -63,12 +65,12 @@ is a carrier centroid, not a guaranteed free placement point.
 | Identity | Meaning |
 | --- | --- |
 | `component_id`, e.g. `WET-1` | A local, rank-derived display selector; rank uses node count. |
-| `support_key` | Digest of the exact collection of atom-defined tetrahedra on the same atom-index substrate. |
+| `support_key` | Identifies atom-defined carriers in a local-capacity component. A shared-face component with split cells uses its member regions. |
 | `component_key` | Contextual result, side and exact support identity. |
 | Feature `source_id` | Link to the promoted native occurrence; parent wet features use their component key. |
 | Track/correspondence | Evidence linking occurrences across probes/frames; not inferred from equal display labels. |
 
-Support equality excludes the catalog name. It does not imply equal coordinates
+In the shared-face graph, `carrier_support_key` identifies the cells even when two regions occupy different parts of the same cell. See the [split-cell example](scale_and_dynamics.md). Support equality excludes the catalog name. It does not imply equal coordinates
 across frames or universal atom identity across independently indexed systems.
 Keep the full recoverable support and source mapping, not just a digest.
 

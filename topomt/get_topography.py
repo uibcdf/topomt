@@ -25,8 +25,44 @@ def get_topography(
     skip_digestion: bool = False,
     **kwargs,
 ) -> Topography:
-    """
-    Generate a Topography object from a molecular system using a specified method.
+    """Map the topographic features of a molecular system under a selected method.
+
+    Parameters
+    ----------
+    molecular_system : molecular system
+        Input accepted by the selected method through MolSysMT.
+    method : str, default 'pocketeer'
+        Detection method. Select 'dfnd' for native probe-based analysis.
+    selection, structure_indices, syntax
+        Atom selection, requested frame or frames, and selection syntax.
+        Frame support depends on the method.
+    engine, structure_index
+        Compatibility aliases for method and structure_indices.
+    skip_digestion : bool, default False
+        Skip argument digestion when inputs have already been validated.
+    **kwargs
+        Method-specific parameters, such as a DFND probe_radius with length units.
+
+    Returns
+    -------
+    Topography
+        Registered features, their source evidence and supported parent/child links.
+
+    Raises
+    ------
+    ValueError
+        If the requested method is unknown.
+
+    Examples
+    --------
+    >>> import topomt as tpm
+    >>> tube = tpm.demo['synthetic']['thin_tube_r35.pdb']
+    >>> result = tpm.get_topography(
+    ...     str(tube), method='dfnd', connectivity_policy='shared_faces',
+    ...     probe_radius=tpm.pyunitwizard.quantity(1.4, 'angstroms'),
+    ... )
+    >>> len(result.get_features(by='type', value='mouth'))
+    2
     """
 
     if engine is not None:

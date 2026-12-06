@@ -40,7 +40,7 @@ Every finding now declares evidence and tracking separately. Findings begin as
 `Open`; design risks begin as `Decision required`.
 
 The companion
-[architecture review](architecture_review_2026_06_06.md) evaluates the
+[architecture review](design_archive/topography/architecture_review_2026_06_06.md) evaluates the
 scientific object model and software architecture. Proposals from that document
 must not be treated as approved implementation work until their contracts are
 decided.
@@ -1298,7 +1298,7 @@ before implementation:
 - the deprecation and compatibility policy for legacy public functions.
 
 These decisions are analyzed, but not resolved, in
-[architecture_review_2026_06_06.md](architecture_review_2026_06_06.md).
+[architecture_review_2026_06_06.md](design_archive/topography/architecture_review_2026_06_06.md).
 
 ---
 

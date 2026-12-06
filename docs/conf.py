@@ -102,6 +102,11 @@ bibtex_encoding = 'utf-8-sig'
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
+# Keep published catalogue bookmarks working after archiving the design notes.
+html_additional_pages = {
+    f'content/developer/future/{page}': 'feature-guide-redirect.html'
+    for page in ('index', 'features_catalog', 'feature_attributes_catalog')
+}
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:

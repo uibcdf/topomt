@@ -1,6 +1,8 @@
 # TopoMT development documentation
 
-Start with the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
+For scientific development, start with the [Topography contract](topography_conceptual_contract.md) and the [current BenchLab checkpoint](DFND/notebook_laboratory_checkpoint.md). Superseded proposals are indexed in the [design archive](design_archive/README.md).
+
+Use the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
 for the current checkout, recovered local work, private development assets and
 `MolI_dev@3.14` environment. Internal development has resumed through Forgejo;
 GitHub remains unavailable and must not be contacted.

@@ -1,5 +1,7 @@
 # TopoMT and MolSysViewer-TopoMT Architecture Review
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 **Date:** 2026-06-06  
 **Scope:** scientific object model, semantic architecture, data ownership, public
 API boundaries, and implementation architecture  
@@ -11,7 +13,7 @@ links to their authoritative contracts
 ## 1. Purpose
 
 This review complements
-[`code_review_2026_06_06.md`](code_review_2026_06_06.md). The code review is an
+[`code_review_2026_06_06.md`](../../code_review_2026_06_06.md). The code review is an
 executable correction backlog. This document asks a different question: whether
 the current scientific concepts and software boundaries form a coherent model
 that can support future TopoMT development.
@@ -238,7 +240,7 @@ A size-ranked component label is convenient within one result but unsuitable
 as persistent identity across probe changes or trajectory frames.
 
 **Decision status:** Resolved on 2026-06-06 by the authoritative
-[`DFND/component_identity_contract.md`](DFND/component_identity_contract.md).
+[`DFND/component_identity_contract.md`](../../DFND/component_identity_contract.md).
 Static identity, contextual provenance, external-link/motif keys, and atomic
 registries are implemented. Dynamic tracking remains pending.
 

@@ -71,13 +71,7 @@ _FEATURE_TYPES_BY_SHAPE_TYPE = {
         'branch_line',
         'hinge_line',
     ],
-    # DFND component-level concavity types: what the catalog (classify) names a wet
-    # resident component directly from its grounded signature (+ occlusion). These
-    # are GENERICS, one component = one of these. `open_concavity` is the generic for
-    # a 1-mouth open (occlusion<=1) concavity -- a real catalog name, distinct from
-    # the morphological *leaves* (groove ...) that refine it once their metric lands;
-    # those leaves and sub-chamber roles (alcove ...) are NOT component types and stay
-    # in _PENDING_* below. See devguide/DFND/feature_catalog.md.
+    # Public concave types include method-specific morphological refinements.
     'concavity': [
         'void',
         'pocket',
@@ -90,7 +84,6 @@ _FEATURE_TYPES_BY_SHAPE_TYPE = {
     'convexity': [
         'protrusion',
         'dome',
-        'ridge',
         'spine',
         'bulge',
         'ridge_cap',
@@ -99,23 +92,11 @@ _FEATURE_TYPES_BY_SHAPE_TYPE = {
         'pinnacle',
     ],
     'mixed': ['feature2d', 'interface', 'patch', 'joint', 'saddle', 'trench'],
-    # neutral: neither concave, convex nor mixed -- a fully permeable/exposed region.
-    # Added for completeness; rarely encountered when analysing real proteins.
+    # DFND can report a resident region with zero native wall faces as neutral.
     'neutral': ['percolating'],
 }
 
-# Vocabulary relocated out of the feature-TYPE table above: these are not
-# component types, so they cannot label a whole component. They are kept here as a
-# recoverable backlog, to be grounded only once their layer exists and is
-# validated (the morphology label layer needs an elongation metric DFND does not
-# yet compute; the chamber-role layer rides on the merge-tree hierarchy, still
-# provisional). See devguide/DFND/feature_definitions.md S5.2.1.
-#
-# Morphological *labels* on a concavity feature (refine a type, e.g. "a pocket
-# that is an open groove"); the robust grounded axis today is open<->occluded
-# (morphometrics['occlusion']) and shallow<->deep (buriedness), not these names.
-# groove is now a promoted leaf (PROVISIONAL elongation threshold, decision S12);
-# funnel awaits its taper metric.
+# Provisional descriptions on native components, outside the public type registry.
 _PENDING_MORPHOLOGY_LABELS = ['funnel']
 # Sub-chamber *roles* inside one component (motifs on chamber_candidates): an
 # antechamber, a flask bulb, a side recess. Relational, not standalone types.

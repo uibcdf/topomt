@@ -19,6 +19,9 @@ OBSOLETE_TERMS = (
     'dry_depth',
     'channel_centerline',
     'dfnd.raw.nm.v1',
+    'component → component → feature',
+    'TopographyFeature',
+    'TransitDomain',
 )
 
 

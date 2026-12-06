@@ -12,10 +12,7 @@ This document records the core correction introduced after the external
 geometric review: DFND must separate probe residence, probe transit, and probe
 contact.
 
-> **Terminology.** A connected component of the transit graph is a `component`
-> (the legacy terms "TransitDomain" and "domain" are now `component`; its atoms are
-> its spatial representation); the public object is a `feature`. See
-> [`object_model.md`](object_model.md).
+A component records connected graph support and its spatial representation. The [object model](object_model.md) describes how the public catalogue receives qualifying findings.
 
 The previous simplified reading treated wet tetrahedra as the only nodes of the
 flow graph. That can over-segment pockets when a non-resident tetrahedron has
@@ -212,9 +209,7 @@ volume_solvent_estimate_resident
 ## 7. Component and Feature Classification
 
 A `component` bundles its resident content, external links, lining atoms, and
-volume metrics (its graph and spatial representations — there is no separate "domain"; see
-[`object_model.md`](object_model.md) §2). A `feature` is the public `Topography`
-object (Pocket, Void, Channel) derived from one or more components.
+volume metrics. Its [graph and spatial representations](object_model.md) refer to the same native object. Promotion can yield a regional feature and eligible boundary children.
 
 The primary classifier uses two axes (access and residence) plus an **enclosure
 override**.

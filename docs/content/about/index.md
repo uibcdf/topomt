@@ -1,6 +1,6 @@
 # About
 
-TopoMT is an open-source Python library designed to ... (In construction)
+TopoMT records and relates the topographic features detected in molecular systems. See [the user guide](../user/reading_topography.md) for a first result.
 
 ```{toctree}
 

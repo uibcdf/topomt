@@ -5,7 +5,9 @@ The guide separates current contracts and work from dated scientific evidence.
 Repository code, manifests and executed receipts remain authoritative for their
 respective boundaries.
 
-**Current continuation — 2026-11-20:** read the
+For the public vocabulary start with the [feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography conceptual contract](topography_conceptual_contract.md). The [native object model](DFND/object_model.md) explains the relation to DFND. The [BenchLab checkpoint](DFND/notebook_laboratory_checkpoint.md) owns the active scientific sequence, including the pending decision on promotion in the two cubic lattices.
+
+**Forgejo receiving — 2026-11-20:** read the
 [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md) and
 [issue mapping](ISSUE_TRACKING.md). Internal development has resumed in the
 Forgejo checkout with `MolI_dev@3.14`. GitHub remains unavailable. The older

@@ -1,5 +1,7 @@
 # Delaunay Flow Network Decomposition (DFND): Technical Design
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 > **Status:** original design narrative (historical). This document records an
 > early DFND design direction and is not the current implementation contract.
 > Current contracts live in `object_model.md`, `Algorithm.md`,

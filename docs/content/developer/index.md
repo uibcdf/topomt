@@ -30,12 +30,3 @@ packaging
 string_style
 type_annotations_guidelines
 ```
-
-## Future design
-
-```{toctree}
-:maxdepth: 1
-
-future/index
-```
-

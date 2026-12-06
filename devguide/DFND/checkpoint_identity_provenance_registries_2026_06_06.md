@@ -109,4 +109,4 @@ registry, promotion, graph-contract, and wet/dry-adjacency tests. On 2026-06-06:
 - [`implementation_status.md`](implementation_status.md)
 - [`dynamic_topology.md`](dynamic_topology.md)
 - [`../code_review_2026_06_06.md`](../code_review_2026_06_06.md)
-- [`../architecture_review_2026_06_06.md`](../architecture_review_2026_06_06.md)
+- [`../architecture_review_2026_06_06.md`](../design_archive/topography/architecture_review_2026_06_06.md)

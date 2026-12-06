@@ -1,5 +1,7 @@
 # TopoMT — Feature Attributes Catalog
 
+Archived design. See the [current contracts and successor documents](../../README.md).
+
 This document defines **purely geometric, energy-agnostic attributes** for each **feature dimensionality class (0D / 1D / 2D)** in the TopoMT topographic model.  
 These attributes are intended to be the **core structural descriptors** used for indexing, ranking, graph construction, and machine learning applications.
 

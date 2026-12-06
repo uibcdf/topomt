@@ -40,7 +40,7 @@ The CASTp1/CASTp3 audit established that exact CASTp3/CASTpFold reproduction is 
 
 Initial design checkpoint:
 
-- [topomt_native_pockets_initial_design_2026_05_19.md](topomt_native_pockets_initial_design_2026_05_19.md)
+- [topomt_native_pockets_initial_design_2026_05_19.md](design_archive/dfnd/topomt_native_pockets_initial_design_2026_05_19.md)
 
 The previous idea of a separate native pocket method outside `topomt.dfnd.*` is superseded. DFND is the native method; CASTp1, CASTp3/CASTpFold, fpocket, and AlphaSpace2 remain benchmarks and references, not hidden specifications.
 

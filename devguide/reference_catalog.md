@@ -249,7 +249,7 @@ use [status](status.md) and [the roadmap](roadmap.md) for current scheduling.
   defects, architectural risks, correction work packages, and acceptance
   criteria.
 
-- [architecture_review_2026_06_06.md](architecture_review_2026_06_06.md)
+- [architecture_review_2026_06_06.md](design_archive/topography/architecture_review_2026_06_06.md)
   Scientific and software-architecture assessment of TopoMT, DFND, and
   `molsysviewer_topomt`, including strengths, conceptual tensions, target
   directions, and decisions required before structural refactoring.
@@ -294,7 +294,7 @@ stages and must be read with their later checkpoints and the current catalog:
 - [DFND/taxonomy_architecture_decision.md](DFND/taxonomy_architecture_decision.md)
 - [DFND/feature_catalog.md](DFND/feature_catalog.md)
 - [DFND/checkpoint_pause_2026_06_25.md](DFND/checkpoint_pause_2026_06_25.md)
-- [DFND/checkpoint.md](DFND/checkpoint.md)
+- [DFND/checkpoint.md](design_archive/dfnd/checkpoint.md)
 - [DFND/implementation_status.md](DFND/implementation_status.md)
 - [DFND/checkpoint_identity_provenance_registries_2026_06_06.md](DFND/checkpoint_identity_provenance_registries_2026_06_06.md)
 - [DFND/checkpoint_canonical_transit_edges_2026_06_12.md](DFND/checkpoint_canonical_transit_edges_2026_06_12.md)
@@ -303,7 +303,7 @@ stages and must be read with their later checkpoints and the current catalog:
 - [DFND/checkpoint_viewer_runtime_ownership_2026_06_14.md](DFND/checkpoint_viewer_runtime_ownership_2026_06_14.md)
 - [DFND/checkpoint_render_result_contract_2026_06_14.md](DFND/checkpoint_render_result_contract_2026_06_14.md)
 - [DFND/api_contract_v1.md](DFND/api_contract_v1.md)
-- [DFND/Technical_Design.md](DFND/Technical_Design.md) — original design (historical)
+- [DFND/Technical_Design.md](design_archive/dfnd/Technical_Design.md) — original design (historical)
 - [DFND/Algorithm.md](DFND/Algorithm.md)
 - [DFND/feature_definitions.md](DFND/feature_definitions.md)
 - [DFND/abstract_contract.md](DFND/abstract_contract.md)
@@ -313,7 +313,7 @@ stages and must be read with their later checkpoints and the current catalog:
 - [DFND/residence_radius_audit.md](DFND/residence_radius_audit.md)
 - [DFND/gate_radius_audit.md](DFND/gate_radius_audit.md)
 - [DFND/known_limitations.md](DFND/known_limitations.md)
-- [DFND/checkpoint_external_feedback_2026_05_20.md](DFND/checkpoint_external_feedback_2026_05_20.md)
+- [DFND/checkpoint_external_feedback_2026_05_20.md](design_archive/dfnd/checkpoint_external_feedback_2026_05_20.md)
 - [DFND/checkpoint_real_system_stability.md](DFND/checkpoint_real_system_stability.md)
 - [DFND/checkpoint_input_policy_hardening.md](DFND/checkpoint_input_policy_hardening.md)
 - [DFND/checkpoint_face_identity_external_links.md](DFND/checkpoint_face_identity_external_links.md)
@@ -322,7 +322,7 @@ stages and must be read with their later checkpoints and the current catalog:
 - [DFND/checkpoint_dry_interfaces_depth.md](DFND/checkpoint_dry_interfaces_depth.md)
 - [DFND/checkpoint_probe_radius_sweep.md](DFND/checkpoint_probe_radius_sweep.md)
 - [DFND/checkpoint_quality_snapshot.md](DFND/checkpoint_quality_snapshot.md)
-- [DFND/checkpoint_dfnd_hardening_stint.md](DFND/checkpoint_dfnd_hardening_stint.md)
+- [DFND/checkpoint_dfnd_hardening_stint.md](design_archive/dfnd/checkpoint_dfnd_hardening_stint.md)
 - [DFND/component_motifs.md](DFND/component_motifs.md)
 - [DFND/dry_network_and_convexity.md](DFND/dry_network_and_convexity.md)
 - [DFND/residence_transit_contract.md](DFND/residence_transit_contract.md)
@@ -330,7 +330,7 @@ stages and must be read with their later checkpoints and the current catalog:
 - [DFND/radius_convention_decision.md](DFND/radius_convention_decision.md)
 - [DFND/metrics_contract.md](DFND/metrics_contract.md)
 - [DFND/input_policy.md](DFND/input_policy.md)
-- [DFND/Implementation_Route.md](DFND/Implementation_Route.md)
+- [DFND/Implementation_Route.md](design_archive/dfnd/Implementation_Route.md)
 - [DFND/object_model.md](DFND/object_model.md)
 - [DFND/component_visualization.md](DFND/component_visualization.md)
 - [DFND/component_visualization_implementation.md](DFND/component_visualization_implementation.md)
@@ -456,8 +456,8 @@ remain in their generated README indexes above.
 - [castp/ideas_paper_1998/topomt_dynamic_topography_pro.md](castp/ideas_paper_1998/topomt_dynamic_topography_pro.md)
 - [castp/ideas_paper_1998/topomt_numerical_robustness_parallel_gpu_fino.md](castp/ideas_paper_1998/topomt_numerical_robustness_parallel_gpu_fino.md)
 - [castp/ideas_paper_1998/topomt_numerical_robustness_parallel_gpu_pro.md](castp/ideas_paper_1998/topomt_numerical_robustness_parallel_gpu_pro.md)
-- [castp/ideas_paper_1998/topomt_topological_feature_types_fino.md](castp/ideas_paper_1998/topomt_topological_feature_types_fino.md)
-- [castp/ideas_paper_1998/topomt_topological_feature_types_pro.md](castp/ideas_paper_1998/topomt_topological_feature_types_pro.md)
+- [castp/ideas_paper_1998/topomt_topological_feature_types_fino.md](design_archive/topography/castp_notes/topomt_topological_feature_types_fino.md)
+- [castp/ideas_paper_1998/topomt_topological_feature_types_pro.md](design_archive/topography/castp_notes/topomt_topological_feature_types_pro.md)
 
 ### Earlier fpocket drafts
 

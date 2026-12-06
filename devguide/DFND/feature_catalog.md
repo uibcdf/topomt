@@ -1,29 +1,12 @@
-# DFND Feature Catalog — the sheet (components → features, by shape-type)
+# DFND classification and promotion
 
-The authoritative, at-a-glance sheet: every public **feature**, organized by
-**shape-type**, with its **generic** placeholder, its **refined leaves**, its
-direct **correspondence to a DFND component** (the grounded signature), and the
-**motifs** (sub-structures). Authoritative target/rule:
-[`taxonomy_architecture_decision.md`](taxonomy_architecture_decision.md); ladder
-and terminology: [`object_model.md`](object_model.md); formal model:
-`castp/ideas_paper_1998/topomt_topological_feature_types_*`.
+The [public feature map](../../docs/content/user/feature_hierarchy_doc.md) owns the method-independent catalogue. This document specifies DFND observations, native interpretations and the evidence still required for additional promotions. The [object model](object_model.md) locates the records and the [kernel/catalogue decision](taxonomy_architecture_decision.md) explains which observations survive a change of name.
 
-## The principle (generic → refined leaf)
-
-A **component** (kernel: grounded `(n_mouths, resident, n_wall_faces, …)` +
-measurements) is promoted to a **feature** (public). The catalog assigns the
-**most specific name it can justify with today's metrics**, defaulting to a
-**generic per shape-type** when it cannot yet refine. **Refinement is a
-first-class, continuous process**: a feature held as a generic (`open_concavity`)
-becomes a leaf (`groove`) when the quantitative metric that distinguishes it
-(elongation/axis) lands -- or stays generic. Generics are a small backbone
-(one-ish per shape-type), not a zoo; the leaves hang off them. Even today's
-"leaf" names (`void`/`pocket`/`channel`) are coarse levels, refinable further with
-chemistry/dynamics. Status: ✅ implemented · 🔶 partial · ⏳ future.
+The shared-face policy classifies connected free regions and their opening incidences. The local-capacity policy classifies transit components and can refine the single-link resident family using occlusion, elongation and depth. Evaluate the zero-wall resident override first. These are native predicates, with case-specific independent physical checks in BenchLab.
 
 ## Concavity (the negative space: wet resident components)
 
-Component correspondence: a **wet resident component**, by `(n_mouths, occlusion)`.
+For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.
 
 | Component signature | Generic | Refined leaves (refining metric) | Status |
 | --- | --- | --- | --- |
@@ -32,10 +15,7 @@ Component correspondence: a **wet resident component**, by `(n_mouths, occlusion
 | `1 mouth, resident, occlusion ≤ 1` | **`open_concavity`** *(open)* | **`cleft`** (deep, by buriedness) 🔶 / **`groove`** (elongated, by elongation) 🔶 / `dish` ⏳ (descriptors) | ✅ generic / 🔶 `cleft` (depth) + `groove` (elongation) provisional thresholds (S12); `funnel` is a *motif* (access), not a leaf |
 | `≥2 mouths, resident` | **`channel`** | tunnel / pore / branched (centerline branching) | ✅ generic / ⏳ leaves |
 
-Non-resident shadow (same signature, residence lost at a larger probe) -- generic
-**`non_resident_contact`**: `(0,¬res)` = `degenerate_subprobe`, `(1,¬res)` = a
-non-resident contact/dent (was `surface_concavity`), `(≥2,¬res)` = empirically
-non-occurring (retired). These are compositions, not separate families.
+The local nonresident diagnostic families are `degenerate_subprobe`, `surface_concavity` and `nonresident_passage` for zero, one and multiple links respectively. Their presence in the raw classification does not imply a public void, pocket or channel.
 
 ## Solid side: convexity + buried cores (the dry components) ⏳
 
@@ -50,8 +30,7 @@ surface **convexity** (relief bulging out) and an internal **buried core** (soli
 
 ## Mixed (two-body lining) 🔶
 
-Component correspondence: a **wet component with `n_dry_contacts ≥ 2`** (an
-interface), or a dry **septum** bank between two cavities.
+A wet component lined by multiple dry banks can acquire an interface descriptor. Dry banks and septa carry geometric evidence. A localized molecular interface requires identified participants and a supported patch.
 
 | Component | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
@@ -63,7 +42,7 @@ Component correspondence: a **face cluster** on a component's boundary.
 
 | Component element | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
-| permeable cluster → OCEAN | **`mouth`** | — | ✅ |
+| admitted external link on a reported pocket/channel family | **`mouth`** | independent source key and face/patch support | Registered boundary child |
 | non-permeable wet↔wet constriction | **`neck`** *(constriction / closed throat)* | — | 🔶 measured (n_septa) / ⏳ feature |
 | coast / exterior wall cluster | **`generic_boundary`** | base_rim / lip / furrow / seam / isthmus / edge_loop / branch_line / hinge_line / ridge | ⏳ |
 
@@ -81,19 +60,16 @@ Component correspondence: a distinguished **node/atom** of a component.
 
 ## Neutral
 
-`percolating` (resident, `n_connected_walls == 0`): a fully porous/exposed region,
-not a concavity. ✅
+A resident component with `n_wall_faces == 0` receives the native `Percolating` label and the public shape `neutral`. A zero count is a statement about carrier faces. At 0.4 Å the [paired lattices](../../docs/content/dfnd/classification.md) retain 49 matched physical openings each. The regular lattice registers no mouth children under the current rule.
 
-## Motifs (sub-structure of one component -- not standalone features)
+## Motifs within a component
 
-A **motif** is a named sub-structure of a component (`object_model.md` §3). This is
-where "features inside features" live (a sub-pocket is a chamber motif, the L1.3
-resolution).
+Motifs describe internal or boundary substructure on identified support. An admitted `Mouth` has an independent public ID. The chamber and throat records in the dumbbell remain provisional entries on the parent.
 
 | Motif | What | Status |
 | --- | --- | --- |
-| `external_mouth` → `Mouth` | the mouth's atoms/geometry (promotes to a 1D boundary feature) | ✅ |
-| `chamber` | a sub-cavity (merge-tree basin) -- a feature-inside-a-feature | 🔶 provisional |
+| `external_mouth` → `Mouth` | localized opening support on an eligible parent | ✅ |
+| `chamber` | candidate subregion (merge-tree basin) | 🔶 provisional |
 | `throat` / `bottleneck` | an internal constriction (merge-tree saddle); the closed form is a `neck` boundary | 🔶 provisional |
 | `funnel` | the **access** zone that *directs* solvent inward: a steady, appreciable narrowing of the clearance with depth (a directing truncated cone, distinct from a tube). `morphometrics['funnel']` = {gradient, steadiness, is_funnel}. NOT a leaf of `open_concavity` -- the tapering of a closed cavity is the `occlusion` descriptor, not a name | 🔶 provisional (gradient/steadiness thresholds, S12) |
 | `depth_region` | a topological-depth layer | ✅ |

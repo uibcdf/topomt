@@ -1,99 +1,24 @@
 # DFND API Contract v1
 
-**Scope clarification (2026-09-30).** The promotion/metric tables below include
-the earlier v1 compatibility stage; they are not an exhaustive description of
-today's bridge. Later [catalog decisions](taxonomy_architecture_decision.md),
-[feature catalog](feature_catalog.md) and implemented checkpoints describe its
-extensions. New public work follows the
-[Topography conceptual contract](../topography_conceptual_contract.md), with
-[runtime adoption gates](../topography_implementation_route.md). This notice
-does not change current function signatures or claim release readiness.
+This contract covers DFND's raw and integrated calls. The [native object model](object_model.md) specifies source evidence and [Topography's conceptual contract](../topography_conceptual_contract.md) owns the public interpretation.
 
-This document defines the current public API contract for DFND while the method
-is still being hardened.
+## 1. Native and integrated calls
 
-## 1. Two API Layers
+`dfnd(...)` returns native `raw`, `wet` and `dry` records for development and validation. `get_topography(..., method='dfnd')` returns a `Topography` with admitted features and a `topography.dfnd` container for its mesh, query-specific network and raw evidence. The [executable example](../../docs/content/user/reading_topography.md) selects the shared-face policy explicitly.
 
-DFND currently has two intentionally different API layers.
+## 2. Public feature mapping
 
-`dfnd(...)` is the raw-first development and validation API. It returns the full
-DFND result as a nested dictionary with `raw`, `wet`, and `dry` sections. This is
-the authoritative output for auditing the algorithm, inspecting provisional
-component families, and validating internal records.
+See the [feature map](../../docs/content/user/feature_hierarchy_doc.md) for all methods and the [native catalogue](feature_catalog.md) for DFND predicates. Regional promotion includes `Void`, `Pocket`, `Channel` and `Percolating`, as well as supported local morphology refinements. Native opening promotion depends on the regional family. The reporting filter controls which admitted features appear.
 
-`get_topography(method='dfnd')` is the TopoMT integration API. It returns a
-normal `Topography` object and converts only the wet components that already
-have stable TopoMT feature counterparts.
+## 3. Provisional records
 
-The returned `Topography` object also encapsulates the entire DFND substrate
-under a single `topography.dfnd` object (which exposes `raw`, `mesh`, and
-`dfn` sections for debugging, re-querying, and visual rendering). There are
-no `dfnd_*` attributes at the `Topography` top level.
+Nonresident contact families, dry banks, dry motifs and provisional chamber/throat candidates retain their native evidence. A native descriptor can also be exposed on a public parent. It requires independent support and a promotion rule to become a child entry in the registry.
 
-## 2. Public Feature Mapping
+## 4. Fields and source identity
 
-The v1 public `Topography` view exposes only compatibility concavity features:
-
-| DFND family | Public TopoMT feature |
-| --- | --- |
-| `void` | `Void` |
-| `pocket` | `Pocket` |
-| `channel` | `Channel` |
-
-`channel` is the raw topological name. `Channel` is the
-current public shorthand used by the compatibility TopoMT view.
-
-## 3. Provisional Records
-
-The following DFND wet components remain raw/provisional in v1 and are not converted to
-public `Topography` features yet:
-
-- `surface_concavity`
-- `nonresident_passage`
-- `degenerate_subprobe`
-- dry components and dry motifs
-
-These raw records are not exposed as direct properties on `Topography` but
-are fully accessible through `topography.dfnd.raw['wet_components']` and the direct
-`dfnd(...)` output dictionary.
-
-This avoids promoting names whose biological or geometric interpretation is
-still under validation, while preserving the complete audit trail.
-
-## 4. Guaranteed Public Feature Fields
-
-Every DFND feature exposed through `get_topography(method='dfnd')` must provide:
-
-- `source`
-- `source_id`
-- `family`
-- `atom_indices`
-- `tetrahedron_indices`
-- `resident_tetrahedron_indices`
-- `transit_connector_tetrahedron_indices`
-- `center`
-- `volume_topological_resident`
-- `volume_solvent_estimate`
-- `n_mouths`
-- `mouth_area`
-- `mouths`
-- `mouth_face_clusters`
-- `flags`
-- `raw_record`
-
-`source` is always `dfnd`. For promoted parent concavity features, `source_id`
-is the contextual `component_key` defined in
-[`component_identity_contract.md`](component_identity_contract.md). A promoted
-mouth uses its contextual `external_link_key` as its own `source_id` and carries
-`parent_component_key` to identify its parent component context. Neither field is
-temporal identity.
-
-Every promoted DFND `Mouth` must also expose the source external-link
-provenance and gate metrics: `external_link_id`, `external_link_key`,
-`external_link_support_key`, `external_link_record`, `face_ids`,
-`tetrahedron_ids`, `faces`, `flags`, `area`, `R_gate_min`, `R_gate_mean`, and
-`R_gate_max`. `area` is a PyUnitWizard quantity in `nm**2`; gate radii are
-quantities in `nm`.
+- Public regional features carry their type, shape, dimension, source and contextual component key as `source_id`. DFND records the source atoms, cell support, family, flags and available metrics. Consult the [identity contract](component_identity_contract.md) before comparing occurrences across queries.
+- A native `Mouth` has its own feature ID, link key as `source_id`, `parent_component_key`, source atoms and face support. The link provides gate-radius quantities and, where defined, area. These boundary fields have a different meaning from regional volume. Under the shared-face policy, patch IDs can distinguish openings carried by the same face.
+- Check the recorded method, query and availability for each measurement. See the [worked cases](../../docs/content/user/interpreting_results.md) and [actual receiving code](../../topomt/dfnd/api.py).
 
 ## 5. Metrics Contract
 
@@ -149,7 +74,6 @@ configuration.
 
 ## 8. Stability Policy
 
-The public feature mapping and guaranteed fields above are the current v1
-contract. Raw records may contain more fields than listed here, but downstream
+The public fields above depend on the kind of feature and on the source evidence. Raw records may contain more fields than listed here, but downstream
 code should not treat provisional raw-only component families as stable public
 features until they are promoted explicitly.

@@ -1,25 +1,6 @@
 # DFND Data Model v1
 
-> [!NOTE]
-> **Terminology Authority**: Per [`object_model.md`](object_model.md), this data model has been fully migrated to the zero-legacy **`component`** $\rightarrow$ **`component`** $\rightarrow$ **`feature`** ladder.
-> The wet graph-decomposition records are unified under **`wet_components`** (represented by the Python-side `WetComponent` class) and use simplified family names (`void`, `pocket`, `channel`) without the `_domain` suffix. Legacy terms like `ConcavityDomain` or `TransitDomain` are obsolete.
-
-This document defines the minimal DFND data model to implement before adding
-higher-level heuristics, visualizations, or production Topography conversion.
-
-The guiding rule is strict layering:
-
-```text
-DelaunayMesh
--> primitive measurements
--> residence, transit, and dry graph records
--> transit/residence decomposition records
--> motif descriptors
--> semantic Topography features
-```
-
-The v1 implementation should prioritize raw, traceable records. Public feature
-objects can be built after the raw contract is stable.
+This specification documents the primitive records used by the local-capacity formulation. A component has graph membership and a spatial representation. The [native object model](object_model.md) covers both connectivity policies, including the within-cell regions used by the shared-face graph. Use the [API contract](api_contract_v1.md) for public receiving, and inspect the selected raw schema for available fields.
 
 ## 1. Design Goals
 
@@ -53,24 +34,7 @@ DryMotif
 RawDFNDRecord
 ```
 
-Semantic output records or classes:
-
-```text
-TopographyFeature
-ConcavityFeature
-ConvexityFeature
-BoundaryFeature
-MixedFeature
-```
-
-> **⚠️ Superseded (2026-06).** This feature-type list predates the kernel/catalog
-> refactor. The authoritative, current sheet of features by shape-type (with
-> generics, refined leaves, component correspondence and motifs) is
-> [`feature_catalog.md`](feature_catalog.md); the naming rule is
-> [`taxonomy_architecture_decision.md`](taxonomy_architecture_decision.md).
-
-The first implementation may use dataclasses, dictionaries, or lightweight
-classes internally, but field names should follow this contract.
+Public naming and detector availability are specified in the [feature map](../../docs/content/user/feature_hierarchy_doc.md). Internal record names in this specification identify roles; the implementation also uses dictionaries and typed views.
 
 ## 3. DFNDParameters
 
@@ -572,49 +536,7 @@ record even before full `Topography` conversion is complete.
 
 The conversion layer is intentionally downstream.
 
-Initial mapping:
-
-```text
-void -> Void
-surface_concavity -> SurfaceConcavity, once the class exists
-pocket -> Pocket
-channel -> Channel or BranchedChannel only after morphology/path analysis
-nonresident_passage -> raw/provisional record, not public Channel by default
-degenerate_subprobe -> raw/filter record, not public Void
-ExternalLink -> descriptor attached to the parent feature
-Mouth -> Mouth child feature promoted from external_mouth motif
-DryMotif -> candidate annotation, not public feature by default
-```
-
-Convexity, boundary, and mixed features should not be created as public objects
-until dry motif rules are validated.
-
-## 10. v1 Implementation Boundary
-
-Must implement first:
-
-- primitive tetrahedron and face records;
-- wet/dry and permeable/non-permeable/marginal states;
-- transit DFN;
-- concavity-component decomposition;
-- external-link clustering;
-- dry graph;
-- dry components;
-- dry interfaces;
-- face depth;
-- raw output record.
-
-Can be postponed:
-
-- exact physical solvent volume beyond a first `volume_solvent_estimate`;
-- geometric mouth descriptors;
-- rim geometry;
-- public convexity features;
-- public boundary and mixed features;
-- weighted depth;
-- chamber/throat validation;
-- ElastNetMT coupling.
-
+The regional record, its motifs and their representations supply evidence for promotion. See the [native catalogue](feature_catalog.md) and [API contract](api_contract_v1.md) for current types, mouth children, and source identifiers. Dry components remain inspectable in the native network. The reporting filter can hide a public result while preserving its source geometry.
 
 ## 11. Access x Residence Component Fields
 

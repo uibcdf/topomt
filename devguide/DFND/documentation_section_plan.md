@@ -371,9 +371,8 @@ from demonstrated advantages; follow the comparative-finding lifecycle.
 ## Appendices and bibliography
 
 - **Notation and glossary:** symbols, dimensions, obstacle sets, boundary/strict
-  conventions, node states, native terms and public terms. No retired `domain`
-  terminology for DFND components; distinguish support dimension from the
-  legacy Feature0D/1D/2D class hierarchy.
+  conventions, node states, native components and public topographic features.
+  Distinguish support dimension from catalogue dimension.
 - **Clearance derivations:** constrained optimization, active sets, unequal
   radii, admissibility and degeneracy. Separate derivations and conditional
   implications from guarantees established for the implemented solver. Include

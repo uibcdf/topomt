@@ -21,6 +21,8 @@ probe sizes using independently justified geometry. Its simplicity lets us
 understand the observations before studying proteins.
 ```
 
+If you have a result in hand, [read a Topography map](../user/reading_topography.md) to identify its features, their locations and their relations.
+
 You can follow the explanation without executing code. The examples provide
 stored outcomes first, with downloads and Python inspection available when you
 want to reproduce them.

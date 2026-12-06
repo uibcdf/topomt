@@ -1,6 +1,6 @@
 # Thin tube with a 3.5 Å nominal radius
 
-Does the widest of the four narrow tubes retain its passage at 1.4 Å? Six rings of seven argon atoms sample a nominal nominal radius of 3.5 Å and length of 16 Å.
+Does the widest of the four narrow tubes retain its passage at 1.4 Å? Six rings of seven argon atoms sample a nominal radius of 3.5 Å and length of 16 Å.
 {download}`Frozen PDB <../../../../../topomt/data/synthetic/thin_tube_r35.pdb>`.
 
 The smallest axial clearance is about 1.42394 Å. This places the 1.4 Å probe close to obstruction of the axis. The exact reference inventories openings and enclosed regions on both sides of that clearance.

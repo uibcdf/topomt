@@ -10,6 +10,16 @@ from urllib.parse import unquote, urlsplit
 
 REQUIRED = (
     'index.html',
+    'content/user/index.html',
+    'content/user/reading_topography.html',
+    'content/user/feature_hierarchy_doc.html',
+    'content/user/interpreting_results.html',
+    'api/users/api_users.html',
+    '_images/tube_mouths.svg',
+    *(
+        f'content/developer/future/{page}.html'
+        for page in ('index', 'features_catalog', 'feature_attributes_catalog')
+    ),
     'content/dfnd/index.html',
     'content/benchlab/index.html',
     'content/benchlab/synthetic/index.html',

@@ -1,0 +1,46 @@
+# Read a Topography result
+
+A `Topography` is a map of the **topographic features** found in a molecular system under the conditions of an analysis. You can ask what the method found, where a feature lies and how it relates to other features. Start with a channel and its two mouths.
+
+## Find a channel
+
+Six rings of argon atoms surround a short passage. In the [thin tube study](../benchlab/synthetic/thin_tube_r35/index.md), a spherical probe of radius 1.4 Å fits along the axis from one end to the other. Run the same query on the bundled coordinates.
+
+```python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+tube = tpm.demo['synthetic']['thin_tube_r35.pdb']
+topography = tpm.get_topography(
+    str(tube), method='dfnd', probe_radius=puw.quantity(1.4, 'angstroms'),
+    connectivity_policy='shared_faces',
+)
+print(topography.info()['by_type'])
+```
+
+The result contains one `Channel` and two `Mouth` features. Each has its own ID in this map. Select the channel and follow its links in both directions.
+
+```python
+(channel,) = topography.get_features(by='type', value='channel')
+print(channel.feature_id, channel.shape_type)
+for mouth in sorted(topography.children_of(channel.feature_id), key=lambda f: f.feature_id):
+    print(mouth.feature_id, mouth.atom_indices, topography.parents_of(mouth.feature_id) == {channel})
+```
+
+The channel has shape `concavity`. Each mouth has shape `boundary`. The atom indices locate the mouths in the input structure. In this tube, one group of indices belongs to the first ring (atoms 0–6) and the other to the last (35–41).
+
+```{figure} figures/tube_mouths.svg
+:alt: Side projection of six argon rings along the tube axis. Three highlighted source atoms on each terminal ring locate the two mouths of one channel.
+
+The center panel shows the actual atomic centers in side view. The terminal views show each opening along the axis. The highlighted atoms support each mouth. The independent BenchLab study checks the connected passage and its two end openings at this probe radius.
+```
+
+{download}`Reproduce the figure from the same result <figures/plot_tube_mouths.py>`.
+
+The [feature map](feature_hierarchy_doc.md) explains how a channel is classified and how to read a relation such as “mouth of”. The [result guide](interpreting_results.md) shows how a saved CASTp measurement and an empty result can be interpreted through the same public vocabulary.
+
+## What makes this observation reproducible?
+
+Here the input is the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.
+
+`method='dfnd'` selects TopoMT's native method explicitly. Calling `get_topography()` without a method selects Pocketeer with TopoMT's native implementation of that method. Within DFND, omitting `connectivity_policy` selects `local_capacity`. See {ref}`how the shared-face test works <shared-face-dfn>` to investigate the geometry, or [look up the public operations](../../api/users/api_users.rst) to work with other results.

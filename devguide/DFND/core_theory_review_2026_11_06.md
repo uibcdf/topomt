@@ -196,7 +196,7 @@ lobes, ridges, walls and rims.
 Code currently emits dry boundary/exposed shells, resident-lining supports and
 a maximum-depth core candidate (`graph.py:1481–1607`). These are useful seeds,
 rather than general implemented protrusion/ridge detectors. The original
-[fine taxonomy](../castp/ideas_paper_1998/topomt_topological_feature_types_fino.md),
+[fine taxonomy](../design_archive/topography/castp_notes/topomt_topological_feature_types_fino.md),
 lines 233–246, already requires an outward surface patch relative to a
 neighborhood/reference and distinguishable prominence.
 

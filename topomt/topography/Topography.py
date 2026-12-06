@@ -34,11 +34,11 @@ class TopographyInfo(TypedDict):
 
 
 class Topography(Mapping[str, BaseFeature]):
-    """
-    Central registry of all features.
+    """Map result-local IDs to the topographic features found in a molecular system.
 
-    Public API uses *feature_id*.
-    Internal storage and relations use *feature_index* for efficiency.
+    Use ``get_features`` to select a type, shape or dimension. Use ``parents_of``
+    and ``children_of`` to follow relations between registered findings.
+    Each feature retains the evidence supplied by its method.
     """
 
     def __init__(

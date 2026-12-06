@@ -78,8 +78,7 @@ The feature module exports `BaseFeature`, `Feature0D`, `Feature1D`, `Feature2D`,
 `Pocket`, `Void`, `Channel`, `Mouth`, `OpenConcavity`, `Groove`, `Cleft`,
 `BranchedChannel` and `Percolating`. Their registry presence does not imply every
 engine promotes all of them or that provisional morphology has completed
-scientific admission. `TopographyFeature` is a conceptual umbrella rather than
-an implemented class. Consult the
+scientific admission. The [public feature map](../docs/content/user/feature_hierarchy_doc.md) explains the common vocabulary. Consult the
 [conceptual contract](topography_conceptual_contract.md) and
 [implementation route](topography_implementation_route.md) before changing
 public promotion or mutation behavior.
@@ -102,10 +101,7 @@ The integrated view has **one `topography.dfnd` container**, implemented by
 - `at_probe(...)`: a new query result that reuses the mesh and rejects
   mesh-configuration overrides.
 
-The public `Topography` top level holds promoted features. It does not expose the
-retired `dfnd_records`, `dfnd_result`, `dfnd_concavity_domains`, or other
-`dfnd_*` convenience attributes. The retired `*_domain` family names are not the
-current contract. Native families use names such as `void`, `pocket`, `channel`
+The public registry holds the admitted topographic features. Native families use names such as `void`, `pocket`, `channel`
 and `percolating`, with justified morphology refinements and child `Mouth`
 features where applicable. See [object model](DFND/object_model.md),
 [feature catalog](DFND/feature_catalog.md) and
@@ -113,7 +109,7 @@ features where applicable. See [object model](DFND/object_model.md),
 
 Raw dry-network/motif and matching/lineage helpers are method-development
 evidence; their presence does not establish public feature or temporal identity
-contracts. The notebook laboratory is paused at its recorded two-case tranche.
+contracts. The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md) identifies the current cases and open decisions.
 DFND is not a prerequisite for original-provider consumption.
 
 ## Visualization and compatibility boundaries

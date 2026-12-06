@@ -1,5 +1,7 @@
 # DFND Implementation Route
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 This document defines the current route to make DFND the production-ready
 native TopoMT topography method.
 

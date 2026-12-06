@@ -1,42 +1,7 @@
-# Development Status
+# Development status
 
-TopoMT is currently in an intermediate development stage.
+The public `Topography` registry supports lookup by feature ID, type, shape and catalogue dimension, together with supported point and boundary relations. The [feature map](../user/feature_hierarchy_doc.md) distinguishes returned classes, provisional interpretations and planned relief.
 
-The project already has:
+DFND development uses [controlled synthetic systems](../benchlab/synthetic/index.md) and independent geometric references. The method book records the [scope of validation](../dfnd/validation_and_scope.md). Each study names the input, probe and connectivity policy behind its result.
 
-- a coherent `Topography` and `Feature` model;
-- a unified top-level entry point through `get_topography()`;
-- multiple integrated detection engines;
-- initial ecosystem integration with MolSysSuite packages;
-- an internal `devguide/` that now reflects the real project structure.
-
-What it does not yet have is a fully consolidated release-quality surface.
-
-## Current priority
-
-The current priority is the non-DFND stabilization path:
-
-- `pocketeer`
-- `alphaspace2`
-- `fpocket4`
-- `pycasta`
-
-This work includes:
-
-- reliable atom-index handling;
-- normalized engine outputs;
-- stronger tests;
-- preparation for future MolSysViewer integration.
-
-## DFND
-
-DFND remains part of the project vision, but it is currently a postponed track.
-
-Its design material is richer than most other historical developer documents,
-but it is not the current execution priority.
-
-## Practical interpretation
-
-TopoMT is already useful for development and research prototyping, but it
-should still be treated as an actively consolidating library rather than a
-fully stabilized toolkit.
+[Original providers](../user/third_party_engines.md) retain their source semantics. Some routes supply a provider-specific result, while selected adapters expose a `Topography`. General containment, localized mixed features and engine-independent spatial support remain under development.

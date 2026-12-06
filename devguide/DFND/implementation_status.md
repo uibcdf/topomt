@@ -1,6 +1,8 @@
 # DFND Implementation Status
 
-**Current source continuation — 2026-11-10:** physical patch/path observations
+For current work use the [BenchLab checkpoint](notebook_laboratory_checkpoint.md) and the [public and native object model](object_model.md).
+
+**Source checkpoint — 2026-11-10:** physical patch/path observations
 #151, volume precision #75 and explicit native component-side neighbors #176
 are delivered within their bounded source scope. The [three-case ledger](../../docs/content/benchlab/synthetic/three_case_disposition.md)
 and [current laboratory checkpoint](notebook_laboratory_checkpoint.md) record
@@ -76,7 +78,7 @@ The active implementation now covers the first v1 substrate:
 - expose `gate_intrusion_policy = flag_only | block_suspect`;
 - classify finite components by `n_external_links x has_residence` into a `family`
   (`void` / `pocket` / `channel` / `surface_concavity` / `nonresident_passage` /
-  `degenerate_subprobe`); no `_domain` suffix (zero-legacy contract);
+  `degenerate_subprobe`);
 - keep `wet_open` only as `has_open_interior`;
 - emit `wet_components`, `residence_regions`, `external_links` raw records;
 - organize all DFND output under the single `topography.dfnd` (`DFNDData`); the
@@ -130,7 +132,7 @@ Validated by active tests so far:
 - Basic dry-component invariants and dry-edge face records are covered; see checkpoint_dry_graph_basics.md.
 - Dry interfaces and face-depth propagation are implemented and tested; see checkpoint_dry_interfaces_depth.md.
 - Probe-radius monotonicity sweeps on five small real systems are green using one cached `DelaunayFlowNetwork` per system; see checkpoint_probe_radius_sweep.md.
-- Query-time thresholding/edge filtering, Topography raw accessors, solvent-volume tests, quality snapshots, and first internal dry motifs are covered; see checkpoint_dfnd_hardening_stint.md and checkpoint_quality_snapshot.md.
+- Query-time thresholding/edge filtering, Topography raw accessors, solvent-volume tests, quality snapshots, and first internal dry motifs are covered; see the [historical hardening record](../design_archive/dfnd/checkpoint_dfnd_hardening_stint.md) and checkpoint_quality_snapshot.md.
 - A synthetic-shape battery (65 catalogued dummy-atom PDBs across success,
   interface, and pathological tiers) validates known-ground-truth topography; see
   tests/test_dfnd_synthetic_benchmarks.py, tests/test_dfnd_pathological.py,
@@ -181,7 +183,7 @@ The DFND documentation now covers:
   and the per-case review playbook ([`synthetic_review_guide.md`](synthetic_review_guide.md));
 - known failure modes on synthetic ground truth ([`pathological_systems.md`](pathological_systems.md));
 - the interface model and extraction prototype ([`interfaces.md`](interfaces.md));
-- the authoritative object model and `component → component → feature` terminology
+- the authoritative object model and the distinction between native components, their spatial support and public features
   ([`object_model.md`](object_model.md)).
 
 The documentation must continue distinguishing authoritative contracts, current

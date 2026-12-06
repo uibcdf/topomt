@@ -7,12 +7,7 @@ DFND is the native TopoMT method. It is not a CASTp clone, not an fpocket
 variant, and not a wrapper around an external detector. Other engines remain
 useful as references and validation targets, but DFND owns its own semantics.
 
-> **Object model & terminology.** How these objects are organized
-> (`raw / mesh / dfn{ …, components }`) and the `component → feature`
-> ladder (with `feature` reserved for the public Topography level and `motif` for
-> sub-structures of a component) are defined authoritatively in
-> [`object_model.md`](object_model.md). The "domain" rung was retired on
-> 2026-05-26 — read any "domain" below as `component` (its spatial representation).
+The [object model](object_model.md) specifies native components, their spatial realization and motifs. The [native catalogue](feature_catalog.md) defines promotion into the public feature registry.
 
 The object-layer invariants and edge-case policies are defined in [`abstract_contract.md`](abstract_contract.md).
 

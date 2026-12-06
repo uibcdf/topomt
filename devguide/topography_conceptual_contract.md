@@ -1,25 +1,8 @@
 # Topography conceptual contract
 
-Date: 2026-09-30. Status: **accepted conceptual direction; runtime adoption pending**.
-Decision owner: [#59](https://github.com/uibcdf/topomt/issues/59).
-Implementation gates: [topography_implementation_route.md](topography_implementation_route.md).
+Accepted public semantic direction under [Forgejo #56](https://git.uibcdf.org/MolI/topomt/issues/56). Consult the [implementation gates](topography_implementation_route.md) for adoption of general supports, participants, relations and evaluations.
 
-This is the normative public semantic direction for new Topography work. It
-does not announce new Python classes, signatures, serialized schemas, or a
-change to existing behavior. It supersedes conflicting public-model directions
-in `architecture.md` and the June architecture review. DFND's mathematical,
-numerical, input, and query contracts retain their own authority. Historical
-checkpoints describe their recorded revision, not current release readiness.
-
-Scheduling update (2026-10-01): initial provider output and viewer delivery is
-complete; the user has selected [joint DFND/Topography audit and work](DFND/audit_topography_2026_10_01.md).
-Runtime adoption remains pending. Broader provider fidelity stays paused.
-
-Delivered consumer boundary: [provider-specific pocket outputs](provider_pocket_output_checkpoint.md).
-Their provisional contracts preserve original semantics and shared pocket
-access without waiting for DFND consolidation or the complete public runtime
-gates. They are evidence for future Topography integration, not canonical
-feature promotion merely because the provider calls a result a pocket.
+The [public feature map](../docs/content/user/feature_hierarchy_doc.md) is the reader's catalogue. It shows two views: scientific kinds and their available methods, and relations between individual findings. Keep both views aligned with [the registry](../topomt/features/__init__.py), [the native promotion bridge](../topomt/dfnd/api.py) and provider-specific evidence. The [executed channel](../docs/content/user/reading_topography.md) and [saved CASTp and filtered shell](../docs/content/user/interpreting_results.md) exercise the contract without requiring a reader to inspect a graph.
 
 ## 1. Governing decision
 
@@ -42,6 +25,12 @@ The governing DFND references are the [object model](DFND/object_model.md),
 [mesh/query contract](DFND/checkpoint_query_contract_2026_06_14.md),
 [interface analysis](DFND/interfaces.md), and
 [metrics contract](DFND/metrics_contract.md).
+
+## Reading and maintaining the catalogue
+
+The regional shape families are concavity, convexity, mixed and neutral (catalogue dimension 2). Boundaries/lines have dimension 1 and landmarks dimension 0. A free-center volume, a surface patch, an axis, a source-atom set and a point each give a different spatial support. Every measurement must name the one it uses. Register a child only with localized evidence, identity and a supported relation. Current parent/child registration admits 0D/1D children of 2D parents. A chemical property can characterize an existing feature, independently of its class. See [feature-specific physicochemistry](pending_proposals/topographic_physicochemistry.md).
+
+A catalogue update should identify the producing route, the evidence for its name and location, and what a reader can inspect. Keep a proposed name, a registered class, a provisional numerical rule, an observed public return and an independent geometric reference distinguishable. The [implementation gates](topography_implementation_route.md) cover broader neutral support, participants, typed relations and evaluations.
 
 ## 2. Scientific entities and responsibilities
 
@@ -113,8 +102,7 @@ Distinguish four identities:
 4. **Correspondence:** evidence relating occurrences across queries, frames,
    poses, systems, or providers. It is not inferred from equal display IDs.
 
-For DFND, `support_key` hashes the sorted collection of atom-defined tetrahedra;
-the full support remains recoverable. `component_key` combines result context,
+For the local-capacity DFND graph, `support_key` hashes the sorted atom-defined tetrahedra. With shared faces a split cell needs distinct region support. `carrier_support_key` still identifies the carriers. The full support remains recoverable. `component_key` combines result context,
 side, and support. It excludes a catalog family/name. Changing a probe changes
 contextual identity even when support stays equal. Reclassification by a catalog
 policy does not itself change the source geometric support.

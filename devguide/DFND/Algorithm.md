@@ -1,9 +1,6 @@
 # Delaunay Flow Network Decomposition (DFND): Algorithm Description
 
-> **Terminology.** Connected components of the graph are `components` (wet ones in
-> the raw field `wet_components`; the legacy "Transit Components" wording is now
-> `components`); a component's atoms are its `component`; the public object is a
-> `feature`. See [`object_model.md`](object_model.md).
+This account develops the local-capacity formulation. The [shared-face construction](../../docs/content/dfnd/network_and_decomposition.md) resolves separate free regions within each carrier. A component records its graph membership and spatial support. The catalogue can promote supported findings to public features. See the [object model](object_model.md).
 
 ## 1. Geometric Foundations
 

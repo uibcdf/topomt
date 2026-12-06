@@ -5,11 +5,7 @@ its geometric features. The current code serves both TopoMT's own method and
 original external providers. Understanding those two paths, their ownership and
 the scope of their evidence is the starting point for a useful contribution.
 
-Read the [repository and suite instructions](index.md#first-reading), then use
-[status](status.md) and [the roadmap](roadmap.md) to choose work. The current
-machine-transfer task does not automatically resume the earlier implementation
-programme. The accepted technical continuation remains in the
-[provider handoff plan](provider_handoff_plan.md).
+Read the [repository and suite instructions](index.md#first-reading), then work through [a result with two mouths](../docs/content/user/reading_topography.md). For design work use the [public contract](topography_conceptual_contract.md), for synthetic studies the [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md), and for original-provider receiving the [provider handoff plan](provider_handoff_plan.md).
 
 ## The runtime models
 

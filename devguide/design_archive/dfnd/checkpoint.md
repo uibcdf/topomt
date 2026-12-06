@@ -1,5 +1,7 @@
 # DFND Project Checkpoint
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 Date: 2026-05-21
 
 ## 1. Strategic Decision

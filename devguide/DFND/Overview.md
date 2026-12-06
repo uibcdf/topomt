@@ -9,6 +9,8 @@ DFND is not a CASTp clone, not an fpocket variant, and not an alpha-sphere-first
 method. CASTp, fpocket, AlphaSpace2, and related engines remain useful
 references and validation pressure, but DFND owns its own semantics.
 
+The [native object model](object_model.md) and [network construction](../../docs/content/dfnd/network_and_decomposition.md) cover both current connectivity policies. The cell-state development below concerns local capacity. For a first public result start at the [channel example](../../docs/content/user/reading_topography.md).
+
 ## 1. Central Question
 
 DFND asks:
@@ -240,7 +242,6 @@ For the current abstract corpus, read:
 9. [`metrics_contract.md`](metrics_contract.md): metric naming and layer-specific
    quantities.
 10. [`validation_plan.md`](validation_plan.md): validation layers and credibility boundary before external claims.
-11. [`Implementation_Route.md`](Implementation_Route.md): engineering route from
-   prototype to hardening.
+11. [Laboratory checkpoint](notebook_laboratory_checkpoint.md): latest native and independent case observations, queries and open decisions.
 
 The implementation is not production-ready yet, but it is no longer only a design corpus. The current code builds a DFND substrate, produces raw records, integrates with `Topography`, runs small real-system stability checks, supports build-once/query-many probe sweeps, and reports first dry-motif candidates. The documentation remains the canonical contract for deciding what should become stable public API.

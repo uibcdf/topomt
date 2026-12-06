@@ -1,5 +1,7 @@
 # TopoMT — Feature Catalog
 
+Archived design. See the [current contracts and successor documents](../../README.md).
+
 ## 2D — `Feature2D` (shape features)
 
 ### Concavity — `shape_type = concavity`

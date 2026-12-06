@@ -8,9 +8,7 @@
 [![License](https://img.shields.io/github/license/uibcdf/topomt)](https://github.com/uibcdf/topomt/blob/main/LICENSE)
 [![Tests](https://github.com/uibcdf/topomt/actions/workflows/CI.yaml/badge.svg?branch=main)](https://github.com/uibcdf/topomt/actions/workflows/CI.yaml)
 
-Molecular Topography Multi Toolkit is a Python library for the
-detection, representation and analysis of molecular surface topography,
-including pockets, cavities, channels, interfaces, grooves and protrusions.
+TopoMT maps **topographic features** of molecular systems. In a single result you can find a channel, locate the atoms supporting each mouth and follow their links. [Read a Topography result](docs/content/user/reading_topography.md) for an executable example. The [feature map](docs/content/user/feature_hierarchy_doc.md) explains which kinds of finding each method can currently report.
 
 Original third-party engines are optional. See the [supported engines and
 installation requirements](docs/content/user/third_party_engines.md) for Python
@@ -27,11 +25,10 @@ Contributors maintaining that area should read
 [the category, label and follow-up instructions](devguide/discussions.md).
 
 [Topography BenchLab](docs/content/benchlab/index.md) is the dedicated system
-study and comparison laboratory, starting with synthetic geometries and a
-separate planned collection for real molecular systems.
+study and comparison laboratory, with synthetic geometries and a separate collection for real molecular systems.
 
 Metadata and configured source/installed matrices target Python 3.11–3.14; routine
-workspace development uses `molsyssuite@uibcdf_3.14`. Qualification/admission stays
+workspace development uses `MolI_dev@3.14`. Qualification/admission stays
 tracked in [#16](https://github.com/uibcdf/topomt/issues/16). Distribution controls
 and public receiving evidence remain partial in [#78](https://github.com/uibcdf/topomt/issues/78).
 See [source installation](docs/content/about/installation.md) and the optional

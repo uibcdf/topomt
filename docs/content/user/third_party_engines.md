@@ -31,8 +31,8 @@ admission.
 
 The `third_party` namespace contains provider adapters. Select `backend='library'`
 explicitly for the original Python engines; those providers default to `native`.
-The high-level `topomt.get_topography` API uses `implementation='wrapper'` for
-Pocketeer, AlphaSpace2 and pyCASTA. A native route does not imply identical results
+The high-level `topomt.get_topography` API accepts `implementation='wrapper'` to request the original
+Pocketeer, AlphaSpace2 or pyCASTA. Its default Pocketeer route uses the native implementation. A native route does not imply identical results
 to the original engine; the provider comparisons and scientific audits determine
 which measurements are equivalent.
 

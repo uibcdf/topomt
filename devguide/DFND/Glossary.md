@@ -2,40 +2,15 @@
 
 A quick reference for the terminology used in the DFND module.
 
-> **Terminology authority.** The `component → feature` ladder and the
-> two reserved-word rules (`feature` never inside dfnd; `motif` never at the
-> Topography level) are defined authoritatively in
-> [`object_model.md`](object_model.md). **`domain` was retired on 2026-05-26**
-> (a component and its realization are one inseparable object; "component"
-> suffices) — wherever older prose says "domain", read "component".
+## Components, motifs and features
 
-## Object Model Terms (component → feature)
+A **component** is a connected part of a native network. It has graph membership and a spatial representation. A **motif** describes substructure on that component. An admitted **topographic feature** has an ID in the public registry. DFND can promote regional findings and selected boundaries. Some candidates remain native observations. See the [object model](object_model.md) and [feature map](../../docs/content/user/feature_hierarchy_doc.md).
 
-The current first-class vocabulary (see [`object_model.md`](object_model.md)):
+## Graph elements
 
-*   **Component:** the dfnd object. It has a **graph facet** — a connected
-    component of the DFN graph (tetrahedron nodes + their faces/edges), the output
-    of the DFND *decomposition* — and a **spatial representation**: its realization in the
-    molecular system (lining atoms, volume, centre, spatial footprint;
-    `component.atom_indices`, `component.volume_solvent_estimate`, …). One
-    inseparable object, not two. Probe-dependent. Lives in `dfn.components` as a
-    typed `WetComponent` / `DryComponent`.
-*   **Motif:** a named sub-structure **of a component** (a geometric motif over its
-    atomic structure) — throat/bottleneck, chamber, depth-region, mouth
-    (`external_mouth`). Promotes to a child feature.
-*   **Feature:** the **public** `Topography` object promoted from a component
-    (`Pocket`/`Void`/`Channel`/`Mouth`/…). The word *feature* is reserved for the
-    public level; *motif* is reserved for dfnd.
+*   **Carrier tetrahedron:** a mesh cell defined by four source atoms.
+*   **Node and edge:** the local-capacity graph joins admitted tetrahedra through qualifying shared faces. The shared-face graph joins connected free regions through their common free face patches. One cell can support several nodes.
 
-The raw engine dictionary (`topography.dfnd.raw`) is fully updated to speak
-this same zero-legacy vocabulary (using ununified keys like `wet_components`
-and family strings like `pocket`, `void`, etc., completely omitting legacy `_domain`
-suffixes and old `transit_domains` or `concavity_domains` labels).
-
-## Graph Elements
-
-*   **Node (Tetrahedron):** The elementary volumetric unit of the mesh, defined by 4 atoms.
-*   **Edge (Face/Valve):** The connection between two nodes, defined by 3 atoms.
 *   **OCEAN / Root (-1):** The virtual exterior node of the DFND graph. It
     represents the infinite solvent region outside the convex hull and is wet
     by definition. It is not a Delaunay tetrahedron, has no finite geometry,
@@ -106,12 +81,11 @@ Faces should be called permeable or non-permeable. Wet and dry are reserved for 
 
 ## Graph and Structural Features
 
-*   **DFN:** The Delaunay Flow Network. It is the probe-specific movement graph built from finite transit tetrahedra, permeable faces, and the virtual wet `OCEAN` root. Transit tetrahedra include resident nodes and non-resident transit connectors.
+*   **DFN:** The Delaunay Flow Network. It is the probe-specific network. Its nodes and incidences follow the selected local-capacity or shared-face policy.
 *   **External link:** A connected cluster of permeable boundary or hull contacts linking one finite transit component to `OCEAN`. It is a DFN primitive.
 *   **Mouth:** A geometric descriptor that can be derived from an `external_link`. It is not the primitive used for primary DFN feature classification.
-*   **Wet component:** A connected component obtained after removing `OCEAN` and its incident edges from the DFN. The mathematical graph object (a set of tetrahedron nodes); the raw field is `wet_components`. Each carries a `family`.
-*   **Domain (retired 2026-05-26):** formerly "a component realized in atoms". Now just the **spatial representation** of the component (`atom_indices`, `volume`, `center`) — not a separate term.
-*   **Feature:** The public `Topography` object promoted from a component (`Pocket`/`Void`/`Channel`/`Mouth`/…), after adding metrics, atoms, residues, mouth geometry, morphology, dynamics, and annotations.
+*   **Wet component:** A connected component obtained after removing `OCEAN` and its incident edges from the DFN. Its nodes follow the selected query policy. The raw field is `wet_components`. Each carries a `family`.
+*   **Feature:** A registered finding with method-specific source evidence, for example a pocket or a mouth.
 *   **Component family** (`family`): the classification of a wet component. A resident component with **zero walls** (`n_wall_faces == 0`) is `percolating` (enclosure override, checked first); otherwise it is classified by `n_external_links` × `has_residence`:
     *   `void` — zero `external_links`, at least one resident node.
     *   `pocket` — exactly one `external_link`, at least one resident node (with walls).

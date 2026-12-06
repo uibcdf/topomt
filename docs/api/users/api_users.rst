@@ -1,8 +1,27 @@
-Users
-=====
+Public result operations
+========================
 
-.. toctree::
-   :name: users
-   :caption: Users
-   :maxdepth: 2
+Use the :doc:`worked tube example </content/user/reading_topography>` for a complete query and the :doc:`feature map </content/user/feature_hierarchy_doc>` for the catalogue.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Operation
+     - Result
+   * - ``tpm.get_topography(system, method=..., ...)``
+     - A Topography for the selected system, method and frame. The default method is Pocketeer. DFND accepts a probe radius with units and a connectivity policy.
+   * - ``topography.info()``
+     - Counts by type, shape and catalogue dimension.
+   * - ``topography.get_features(by='type', value='channel')``
+     - A set of matching objects. Lookup also supports shape, dimensionality and ID.
+   * - ``topography[feature_id]``
+     - The registered feature with that ID in this result.
+   * - ``topography.children_of(feature_id)``, ``topography.parents_of(feature_id)``
+     - Related objects. Pass ``as_feature_ids=True`` for IDs.
+   * - ``topography.connect_features(child, parent)``
+     - Register a supported point or boundary relation.
+   * - ``tpm.io.load_CASTp(dir_path=...)``
+     - Read saved CASTp features, their source records and supplied measurements.
+
+See :doc:`Identifying a feature </content/user/id_index>` and :doc:`Reading the evidence </content/user/interpreting_results>` for the scope of identifiers, source measurements and empty results.

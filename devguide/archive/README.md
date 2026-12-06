@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (81)
+### Resolved (82)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -84,6 +84,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`tetrahedron_effective_radii.md`](tetrahedron_effective_radii.md) — [#143](https://github.com/uibcdf/topomt/issues/143) — Resolve effective GHECOM and CAVER input radii in the tetrahedron study. *(resolved, measured)*
 - [`tetrahedron_original_comparisons.md`](tetrahedron_original_comparisons.md) — [#141](https://github.com/uibcdf/topomt/issues/141) — Add a model-audited original-method comparison stage for the regular tetrahedron. *(resolved, measured)*
 - [`tetrahedron_split_study.md`](tetrahedron_split_study.md) — [#134](https://github.com/uibcdf/topomt/issues/134) — Separate independent tetrahedron expectations and native DFND experiments into executable notebooks. *(resolved, inspected)*
+- [`topographic_ridge_dimension.md`](topographic_ridge_dimension.md) — [#177](https://git.uibcdf.org/MolI/topomt/issues/177) — The two catalogue entries for ridge gave a crest line the dimensions of a convex patch. *(resolved, measured)*
 - [`topography_conceptual_contract.md`](topography_conceptual_contract.md) — [#59](https://github.com/uibcdf/topomt/issues/59) — Define the DFND-grounded public Topography conceptual contract and bounded adoption gates. *(resolved, inspected)*
 - [`topography_public_typing.md`](topography_public_typing.md) — [#77](https://github.com/uibcdf/topomt/issues/77) — Correct Topography's public result annotations and qualify bounded typing. *(resolved, reproduced)*
 - [`topography_shallow_copy_indexes.md`](topography_shallow_copy_indexes.md) — [#74](https://github.com/uibcdf/topomt/issues/74) — Shallow Topography copies share nested registry indexes and relation sets. *(resolved, measured)*

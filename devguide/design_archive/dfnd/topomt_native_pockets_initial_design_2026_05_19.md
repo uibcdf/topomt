@@ -1,5 +1,7 @@
 # Superseded Native Pockets Note
 
+Archived design. See the [current contracts and successor documents](../README.md).
+
 Date: 2026-05-19
 
 This note is superseded.

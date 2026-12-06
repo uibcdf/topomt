@@ -1,5 +1,7 @@
 # DFND Checkpoint: Query Hardening, Metrics, and Dry Motifs
 
+Archived design. See the [successors and current contracts](../README.md).
+
 Date: 2026-05-21
 
 ## Scope

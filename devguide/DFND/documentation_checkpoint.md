@@ -16,6 +16,12 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Reading a Topography result — 2026-12-05
+
+The [channel tutorial](../../docs/content/user/reading_topography.md) runs the shared-face query on the distributed 42-atom tube and recovers each terminal mouth through the registry. The [feature map](../../docs/content/user/feature_hierarchy_doc.md) describes type refinements, source support, relations and detector availability. The [evidence guide](../../docs/content/user/interpreting_results.md) reads the saved 1TCD CASTp measurement and contrasts reporting-filter and physical-exclusion outcomes on the opened shell. The original BenchLab controls and frozen observations remain the evidence for those case statements.
+
+The [reader regression](../../tests/test_reading_topography.py) executes the Python examples, identifies both terminal rings, checks the opened-shell contrast, tests the ridge/crest distinction and checks catalogue coverage. The [site verifier](../../devtools/docs_site.py) checks the public routes, figure, older catalogue bookmarks and local links after a strict Sphinx build. The [design archive](../design_archive/README.md) preserves the earlier vocabulary and proposed hierarchies.
+
 ## Canonical analytic task execution — 2026-11-15
 
 The [validation chapter](../../docs/content/dfnd/validation_and_scope.md) and

@@ -1,28 +1,13 @@
+# Identify a feature and follow its relations
 
-# ID vs Index in TopoMT
+Each registered topographic feature has a `feature_id` in its own `Topography`. Use `topography[feature_id]` to recover that object, `children_of(feature_id)` to find its related children and `parents_of(feature_id)` to navigate back. The [tube example](reading_topography.md) follows both mouths of one channel.
 
-TopoMT distinguishes between **public identifiers** (`feature_id`) and
-**internal numeric indexes** (`feature_index`).
+| Identifier | Question it answers |
+| --- | --- |
+| `feature_id` | Which entry am I inspecting in this result? |
+| `source`, `source_id` | Which method and which source occurrence produced the finding? |
+| `atom_indices` | Which atoms in the analyzed input have the stated role for this feature? |
 
-- **`feature_id`** is the public, stable, human-readable identifier. It is the
-  name that external code, serialized data, documentation, and users should
-  refer to. IDs can carry semantics (e.g. `cavity_003`, `mouth_cavity_3`) and
-  should remain stable across sessions and reloads.
+For a supported boundary or point relation, `connect_features(child, parent)` connects two features in the registry. The public lookup and relations use feature IDs. Distinct results may both contain a feature called `CHA-1`. Establish correspondence across probes, structures or frames through the inputs and geometric evidence.
 
-- **`feature_index`** is the internal, numeric handle that the registry uses
-  for fast lookups, ordering, and parent–child relations. Indexes are assigned
-  at registration time if the feature does not provide one. They are optimized
-  for in-memory operations, not for long-term persistence.
-
-The **Topography** registry therefore keeps:
-1. an internal store keyed by index: `index → feature`
-2. an auxiliary mapping keyed by id: `id → index`
-
-Public APIs (such as `link(child_id, parent_id)`, `children_of(feature_id)`, or
-`parents_of(feature_id)`) accept **IDs**, because that is what users and
-higher-level tools naturally work with. Internally, these IDs are immediately
-resolved to indexes and all internal structures (dimension lists, shape lists,
-type lists, parent–child graphs) operate on indexes.
-
-This design combines the stability and readability of IDs with the efficiency
-and coherence of index-based storage.
+See [results and provenance](../dfnd/results_and_provenance.md) for a native source trace and [the saved CASTp example](interpreting_results.md) for a provider record.
