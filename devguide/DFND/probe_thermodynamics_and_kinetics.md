@@ -55,6 +55,21 @@ separately normalized components requires their volumes and a common reference.
 Record a certified zero, a positive volume inaccessible from the chosen source,
 and an unresolved volume as distinct outcomes.
 
+**Where the node weights come from.** A tetrahedron can contain two disjoint
+free regions. The [current volume measurement](../../topomt/dfnd/data.py)
+rejects a resident carrier shared by different wet components. Even a bound
+for one entire component leaves its individual node weights unknown. Measure
+each disjoint local volume on its spatial support. Check coverage and
+conservation against an independent volume interval at the same probe and
+repeat after subdividing a region without changing the chamber. The six-atom
+[split carrier](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+tests ownership. Its topology certificate supplies no numerical node weights.
+
+If $0<L_i\le V_i\le U_i$ and $0<L_j\le V_j\le U_j$, the bounds for
+$(F_i-F_j)/(k_BT)$ run from $-\ln(U_i/L_j)$ to $-\ln(L_i/U_j)$.
+A lower volume bound of zero permits an unbounded endpoint. Record the
+bound and whether zero volume was proved before reporting a logarithm.
+
 **A worked radius change.** In `shell_with_opening` the verified models for
 1.4 and 3.0 Å differ only in probe radius. In their common finite hull, allowed
 volume falls from approximately 0.119933998 to 0.00982842986 nm³. The one
@@ -99,6 +114,25 @@ of terminated paths has a different sampling law. [Nonequilibrium free energy an
 
 ## Kinetics from a node to a basin
 
+**Construct the transitions from physical crossings.** The [strict graph
+builder](../../topomt/dfnd/region_graph.py) records ordinary two-sided face
+patches. Where opposite triangulations share a plane, it records each connected
+free piece of their overlap as a *seam* with two incident regions. Count the
+common piece once. Retain distinct passages between the same regions until
+their weights have been assigned, then sum them for a transition probability.
+Only a hull patch leads to the ocean. The [neighbor query](../../topomt/dfnd/data.py)
+returns distinct region IDs and loses the multiplicity needed here.
+
+For the equal-patch model declare the partition used for one jump. For the
+area model integrate the free part of each crossing with an error bound.
+Check that subdividing a planar passage preserves its total free area and
+conductance to the same destination under that model. Exercise the existing
+[opposite-diagonal control](../../tests/test_dfnd_shared_faces.py), two
+parallel passages, and the ideal regular tetrahedron. Its four equiprobable
+exits have about 0.141396 Å² of free area apiece at 1.20 Å and 0.00051679 Å²
+at 1.35 Å. A whole triangle's area would miss this change. Keep unresolved
+weights and their effect on the probabilities explicit. [Aperture calculation](../evidence/dfnd_absorbing_walk_v1/README.md#two-controls-for-interpreting-the-result)
+
 The pilot compares equal weight per connected patch with weight proportional
 to its area free to the probe center. From the origin of `two_openings_pinhole`
 at 1.0 Å, the probability of using the small exit is 30.74% with equal weights
@@ -133,6 +167,16 @@ enclosed chamber anchors communicate at 1.4 Å and separate at 2.2 Å. A
 conditional flight time is undefined once the success probability is zero.
 [Three-state derivation](../evidence/dfnd_absorbing_walk_v1/README.md#exit-from-a-node-exit-from-a-basin-and-flight-between-basins) · [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Transition path theory](https://doi.org/10.1137/070699500)
 
+Before solving first-passage equations, classify the closed communicating
+classes and identify the success and competing outcomes reachable from the
+preparation. Retain any probability of never reaching a stopping outcome.
+Solve for the transient states with those boundary conditions. If the
+probability of never hitting the target is positive, its unconditional mean
+first-hitting time is infinite. The mean conditional on success is defined
+only when success has positive probability. Test a sealed component, a
+competing ocean exit and an unreachable core. A run with no observed arrivals
+provides a sampling bound when the sampling law and sample size are known.
+
 For a candidate physical clock, use symmetric conductances $g_{ij}$ in volume
 per time and rates $k_{ij}=g_{ij}/V_i$. Detailed balance then gives time
 occupations proportional to $V_i$. Multiplying every conductance by the same
@@ -142,6 +186,14 @@ probe radii. Test dependence on the entry patch into a node, waiting-time
 distributions and robustness to spatial refinement. Seconds need an independent
 diffusion reference with the same preparation and boundary conditions.
 [Brownian escape through a small opening](https://arxiv.org/abs/math-ph/0412048)
+
+Start the clock test with an interval of length $L$, constant diffusivity $D$,
+reflection at zero and absorption at $L$. For a center starting at $x$,
+$D\,t''=-1$, $t'(0)=0$ and $t(L)=0$ give
+$t(x)=(L^2-x^2)/(2D)$. Check convergence on successive spatial refinements
+and the inverse scaling with $D$. Then fix all fitted parameters and predict
+a different geometry or preparation with independently established times and
+error bounds. Record the expected uncertainty before fitting.
 
 ## Surface approach to a pocket inside the hull
 
@@ -222,12 +274,18 @@ uncertainty and any undetermined rate scale.
 
 ## How to carry the study into BenchLab
 
-| Delivery | Acceptance on synthetic controls |
-| --- | --- |
-| Equilibrium and occupation | Recover the shell volume ratio with the validator bounds and invariance of chamber weight under subdivision. Replay the pinhole counts from an interior seed and from both mouths. Record source, normalization and uncertainty for each quantity. |
-| Kinetics in graph steps | Solve finite first-passage equations and check them against propagation or sampled paths. Recover the two-mouth crossing probabilities and conditional-time symmetry, the three-state waiting and flight times, and the disconnected dumbbell result. |
-| Wall-following access and component neighbors | Check the finite strip and the independently located funnel core. Map successful routes and failures on their actual patches. Exercise separate-component edge incidence on the six-atom case in the [implementation plan](feature_and_motif_development_plan.md#shared-delaunay-edges-of-distinct-wet-components). |
-| Diffusive times and maximum caliber | Compare a proposed clock with an analytic diffusion problem, then make a prediction on a held-out geometry or preparation. Test the single-exit reweighting before fitting multiple constraints and publish the independent observations used for the fit. |
+| Study and owner | What can start with today's evidence | What qualifies the result |
+| --- | --- | --- |
+| [Equilibrium weights, #182](../pending_proposals/dfnd_probe_configurational_weights.md) | Reproduce the frozen shell ratio and its uncertainty. Local volumes for split carriers still need measurement. | Bound disjoint regions, conserve total chamber weight under subdivision, and recover the shell free-energy and entropy differences. |
+| [Kinetics in graph steps, #183](../pending_proposals/dfnd_patch_first_passage.md) | Reproduce the frozen pinhole pilot from the origin and both mouths. It has no seams. | Match physical crossing counts and areas on independent controls. Check probabilities, visits, survival and conditional passage times against propagation or sampled paths with error estimates. Recover the three-state waiting and flight controls and the disconnected dumbbell. |
+| [In-hull funnel, #184](../pending_proposals/dfnd_in_hull_funnel.md) | Reproduce the analytic strip and freeze a fixture with an independently identified shelf, entrance and core. | Check wall-restricted geometric reach first. Use the qualified walk for the conditional capture map. Compare success, detachment and escape for each landing patch against positive and negative controls. |
+| [Diffusive clock, #185](../pending_proposals/dfnd_probe_diffusive_clock.md) | Exercise the reflecting/absorbing interval. A DFN prediction in seconds requires local volumes, calibrated conductances and an independent time reference. | Predict held-out times, report error under refinement and test the dependence on the entrance into each region. |
+| [Maximum caliber, #186](../pending_proposals/dfnd_probe_maximum_caliber.md) | Test the analytic two-exit reweighting on the saved prior. Independent fit and hold-out observations for an empirical claim are still needed. | Recover the imposed exit fraction and unchanged conditional durations. Flag incompatible constraints when the prior assigns zero probability. Test a new prediction against the reserved observation and report which parameters the data identify. |
+
+The [shared-edge study, #181](../pending_proposals/dfnd_shared_component_edges.md)
+can use the six-atom geometry independently of the walks. A verified
+component-to-edge incidence can annotate a surface map. A transition into
+another component would require its own traversable passage.
 
 At each probe radius keep the finite component, physical anchors, boundary
 policy and supporting patches with every result. Follow a chamber across a

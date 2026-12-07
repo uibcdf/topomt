@@ -25,6 +25,33 @@ records a second kind of spatial relationship inside the same convex hull.
 | 5. Build the [depth merge tree](#depth-merge-tree-at-a-fixed-radius), locate junctions and test their arms and alternative routes | 1 for the graph, 4 for surface saddles, 2 and 3 for route and volume comparisons | [#179](https://git.uibcdf.org/MolI/topomt/issues/179), with #180 for wall support |
 | 6. Review each descriptor, motif and feature, including [cores and saddles](#read-cores-and-saddles-on-the-parent-feature), for delivery in BenchLab and Topography | Accepted evidence for the particular decision | The corresponding study above |
 
+## Implementation handoff
+
+**Start with stage 1, Forgejo #178.** The shell's origin and the two gates
+already have independent answers. Write the first failing test for the
+missing point query on those inputs. A developer should be able to reproduce
+the three answers in the next section and trace each one to its spatial
+support. This first delivery can proceed while other fixtures are being
+prepared. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+
+| Work to pick up | Evidence available now | Evidence the next delivery must add |
+| --- | --- | --- |
+| Stages 1–3, fit, escape and chamber growth (#178) | Frozen shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Locate arbitrary anchors first. Then compare partitions at successive radii, partition the volume gain, and freeze the two-chamber tube with independently located necks before generalizing the radius tree. |
+| Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
+| Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
+| Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
+| Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | Follow the [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) for the individual owners, prerequisites and tests. |
+
+For a new fixture, commit the input, its units, the reference construction
+and the expected interval or spatial support before inspecting the proposed
+detector. Compare regions by source atoms, physical witnesses and opening
+incidence. Local integer IDs can change between representations. If the
+independent check and DFND disagree, save both results and the smallest
+reproducer in the owning study and pause for maintainer review. An inconclusive
+bound stays open with its uncertainty. The 33 geometries in the [common
+replay](notebook_laboratory_checkpoint.md) supply regression controls as
+needed. Frame-to-frame correspondence has its own [trajectory plan](dynamic_topology.md).
+
 ## 1. Locate anchors, regions and openings
 
 Start with a failing test using the frozen `shell_with_opening` input and its
@@ -37,6 +64,30 @@ Use the [region graph](../../topomt/dfnd/region_graph.py) and
 [probe query](../../topomt/dfnd/data.py). Traverse inside the finite hull.
 Crossing a common exterior node could falsely join two interior regions.
 
+**Reproduce the input.** Use the 66 retained atoms of the
+[frozen shell JSON](../../docs/content/benchlab/synthetic/shell_with_opening/artifacts/shell_with_opening_v1/input.json),
+SHA-256 `3a62da60d3812707f254d7a393f61e9f2f241fa103a9a546afa2d12d1d2b4b77`.
+Follow the [public study's preparation](../../docs/content/benchlab/synthetic/public_study.py).
+The PDB supplies the parent topology. Restore the full-precision coordinates
+from the JSON and compare the selected vdW radii with the recorded 1.70 Å
+for every atom. Apply the strict query explicitly with `min_size=0`
+and one worker. The reference uses local atom indices. Map them through
+`derivation.parent_atom_indices` when comparing with the parent's public
+selection. Check the source digest, units and atom mapping against the
+[validator model](../evidence/reference_validator_edge_volume_v1/original_retry/shell_with_opening/profile_0/model.json).
+
+**What the query must return.** Retain the anchor coordinates and units,
+frame, probe, hull membership (interior, boundary or outside) and strict
+fit. Distinguish an overlap, equality at contact, and an unresolved decision.
+For a free point return its component, all incident local regions and face
+patches containing that point, and the reachable physical openings. A point
+inside a sealed region has a proved empty opening set. A point on a free
+shared face or edge can belong to several closed tetrahedral supports in the
+same component. Test that reversing the order of those supports gives the
+same answer. The [local locator](../../topomt/dfnd/core/probe_regions.py)
+assumes a contained, strictly free witness when it takes its single-region
+shortcut. Check containment and all-atom clearance before calling it.
+
 **First acceptance test.** At 3 Å the origin is free and enclosed. At 1.4 Å
 it reaches one opening. At 5 Å it is excluded. Replay these decisions on the
 same atomic coordinates, radii and center hull with strict clearance $c>r$.
@@ -45,6 +96,13 @@ Distinguish a proved negative from an unresolved query. Add the six-atom
 regression in which two regions occupy tetrahedron B at 1.4 Å and join at
 1.0 Å. The anchor query must preserve that distinction even if both records
 have the same four source atoms. [Shell with opening](../../docs/content/benchlab/synthetic/shell_with_opening/index.md) · [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+
+The existing [shell reference test](../../tests/test_shell_opening_study.py)
+checks the three physical outcomes. The [public split-gate test](../../tests/test_dfnd_shared_faces.py)
+checks the component and opening owners. Extend these controls with a test
+that supplies a point and checks the returned supports on both strict backends
+when available. Record the input digest, query, expected and observed answers
+and backend in the case study.
 
 ## 2. Follow access across probe radii
 

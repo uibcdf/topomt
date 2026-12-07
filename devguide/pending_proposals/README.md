@@ -63,7 +63,7 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`topography_context_and_support.md`](topography_context_and_support.md) — [#60](https://github.com/uibcdf/topomt/issues/60) — Adopt explicit Topography analysis context and spatial support. *(partial, measured)*
 - [`track_python_matrix_evidence.md`](track_python_matrix_evidence.md) — [#16](https://github.com/uibcdf/topomt/issues/16) — Track TopoMT Python matrix evidence before a support or release claim. *(partial, measured)*
 
-### Open (20)
+### Open (26)
 
 - [`annotation_future_import_policy.md`](annotation_future_import_policy.md) — [#57](https://github.com/uibcdf/topomt/issues/57) — Decide TopoMT's future-annotation import rule for Python 3.11–3.13. *(open, inspected)*
 - [`castpfold_pending_jobs.md`](castpfold_pending_jobs.md) — [#168](https://github.com/uibcdf/topomt/issues/168) — Resolve the disposition of retained pending CASTpFold synthetic jobs without resubmitting. *(open, inspected)*
@@ -71,6 +71,12 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`dfnd_anchored_escape.md`](dfnd_anchored_escape.md) — [#178](https://git.uibcdf.org/MolI/topomt/issues/178) — Distinguish local probe fit from the widest route to the exterior on anchored synthetic controls. *(open, inspected)*
 - [`dfnd_channel_junctions.md`](dfnd_channel_junctions.md) — [#179](https://git.uibcdf.org/MolI/topomt/issues/179) — Test whether per-opening distances and connected layers can localize channel junctions and their arms. *(open, inspected)*
 - [`dfnd_channel_wall_evidence.md`](dfnd_channel_wall_evidence.md) — [#180](https://git.uibcdf.org/MolI/topomt/issues/180) — Evaluate which wall and exposure observations justify native catalogue names on the paired cubic lattices. *(open, inspected)*
+- [`dfnd_in_hull_funnel.md`](dfnd_in_hull_funnel.md) — [#184](https://git.uibcdf.org/MolI/topomt/issues/184) — Map which exposed landing patches have continuous near-wall access to a pocket and which admit successful excursions. *(open, inspected)*
+- [`dfnd_patch_first_passage.md`](dfnd_patch_first_passage.md) — [#183](https://git.uibcdf.org/MolI/topomt/issues/183) — Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions. *(open, inspected)*
+- [`dfnd_probe_configurational_weights.md`](dfnd_probe_configurational_weights.md) — [#182](https://git.uibcdf.org/MolI/topomt/issues/182) — Bound disjoint probe-center volumes and propagate their uncertainty to chamber weights and entropic free-energy differences. *(open, inspected)*
+- [`dfnd_probe_diffusive_clock.md`](dfnd_probe_diffusive_clock.md) — [#185](https://git.uibcdf.org/MolI/topomt/issues/185) — Determine when a coarse-grained DFN can reproduce independently known diffusion times. *(open, inspected)*
+- [`dfnd_probe_maximum_caliber.md`](dfnd_probe_maximum_caliber.md) — [#186](https://git.uibcdf.org/MolI/topomt/issues/186) — Validate a maximum-caliber path reweighting and determine what independent observations can constrain. *(open, inspected)*
+- [`dfnd_shared_component_edges.md`](dfnd_shared_component_edges.md) — [#181](https://git.uibcdf.org/MolI/topomt/issues/181) — Identify common atom-pair supports of wet components and determine which parts of each edge the probe can reach. *(open, inspected)*
 - [`docs_action_runtime_refresh.md`](docs_action_runtime_refresh.md) — [#177](https://github.com/uibcdf/topomt/issues/177) — Refresh deprecated Action runtimes in the documentation workflow at a grouped checkpoint. *(open, inspected)*
 - [`dogsite_assessment.md`](dogsite_assessment.md) — [#160](https://github.com/uibcdf/topomt/issues/160) — Assess DoGSite3 service access and pocket/subpocket output semantics. *(open, inspected)*
 - [`fpocket_family_review.md`](fpocket_family_review.md) — [#162](https://github.com/uibcdf/topomt/issues/162) — Assess fpocketR, Scipion fpocket and P2C scientific and workflow contributions. *(open, inspected)*

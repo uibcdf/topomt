@@ -1,5 +1,23 @@
 # DFND notebook laboratory checkpoint
 
+## Where to resume implementation (2026-12-06)
+
+Start with the shell origin under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The [implementation handoff](feature_and_motif_development_plan.md#implementation-handoff)
+identifies the exact input, independent controls and first failing test.
+At 1.4 Å the origin can reach one physical opening, at 3.0 Å it is enclosed,
+and at 5.0 Å it is excluded. The delivery is a query that locates the supplied
+point and returns the evidence for each answer. The six-atom case tests two
+regions in one tetrahedron. A disagreement with the reference goes back to
+the maintainer with the reproducer before changing DFND.
+
+The [geometric stages](feature_and_motif_development_plan.md) cover radius
+sweeps, depth, junctions, walls and shared atom-pair edges. The [probe study
+itinerary](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab)
+gives the separate tests for equilibrium, walks, funnels, physical times and
+maximum caliber. These are planned deliveries. The latest executed common
+replay covers 33 of 72 geometries and 75 probe profiles, detailed below.
+
 ## Thin-tube radius series and cubic lattice windows (2026-12-05)
 
 The common strict-topology replay now covers 33 of the 72 distinct catalog
