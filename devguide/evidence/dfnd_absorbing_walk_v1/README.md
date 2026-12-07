@@ -197,8 +197,10 @@ uniformly in the free space at $r_1$ in a fixed hull. After an instantaneous
 increase to $r_2$, the fraction still allowed is $V(r_2)/V(r_1)$, which gives
 the configurational free-energy difference. This is the hard-exclusion limit
 of a sudden work protocol. The fixed-radius walks above measure passages.
-Maximum caliber could instead infer path probabilities given measured fluxes
-or waiting times and a specified reference path law. [Jarzynski's work identity](https://doi.org/10.1103/PhysRevLett.78.2690) · [Maximum caliber](https://doi.org/10.1103/RevModPhys.85.1115)
+The [thermodynamics and kinetics plan](../../DFND/probe_thermodynamics_and_kinetics.md)
+works out this volume ratio for the shell with an opening and develops a
+maximum-caliber experiment for inferring path probabilities from measured
+constraints. [Jarzynski's work identity](https://doi.org/10.1103/PhysRevLett.78.2690) · [Maximum caliber](https://doi.org/10.1103/RevModPhys.85.1115)
 
 ### Exit from a node, exit from a basin and flight between basins
 

@@ -10,6 +10,11 @@ in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
 The [laboratory checkpoint](notebook_laboratory_checkpoint.md) records completed
 case studies and the cubic-lattice decision awaiting the maintainer.
+The [probe thermodynamics and kinetics study](probe_thermodynamics_and_kinetics.md)
+uses these supports to compare equilibrium weights, escape and transit. Its
+surface application starts with [one exposed funnel](#surface-approach-to-a-funnel-inside-the-hull).
+The study of [shared edges between components](#shared-delaunay-edges-of-distinct-wet-components)
+records a second kind of spatial relationship inside the same convex hull.
 
 | Stage and deliverable | Builds on | Owning Forgejo study |
 | --- | --- | --- |
@@ -193,6 +198,39 @@ Evaluate lateral enclosure at the same declared scale on the two cubes with
 49 matched openings at 0.4 Å. Preserve each opening's owner and patches for
 the pending catalogue decision. [Wall study and paired controls](../pending_proposals/dfnd_channel_wall_evidence.md) · [Straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
 
+### Surface approach to a funnel inside the hull
+
+Start with one open wet component containing both an exposed shelf or valley
+and a pocket core. Select the shelf by spatial extent, wall support and access
+to a resolved opening. If local flatness is a selection criterion, record its
+length scale and tolerance. Identify the core and an entrance section
+independently of walker visits. An internal section where a shelf narrows into
+a pocket can serve as this entrance. The exterior mouth remains the boundary
+at which an excursion can escape.
+
+1. Divide the exposed support into identifiable patches. Start the probe
+   center on the solvent side of each patch, inside the atomic-center hull
+   $H$. Test for a path to the core that stays in the finite component.
+2. Test the stricter geometric question. Until first crossing the entrance,
+   require a path within the near-wall layer $0<c(x)-r<\delta$ for a declared
+   thickness $\delta$. Use the full connected free space after entry. Cutting
+   a wet node down to this layer can split it. Check continuity inside each
+   clipped region as well as across the face patches. If the proposed route
+   follows a particular wall, verify contiguous wall support where nearest
+   atoms change. A shortcut onto an opposing wall has its own interpretation.
+3. For each starting patch, record a path, a separation certificate or the
+   unresolved extent. For the stochastic study, measure success and time to
+   entrance and to core, retaining detachment and ocean escape as separate
+   outcomes. Repeat for stated probe radii and layer thicknesses. [Walk law and finite strip control](probe_thermodynamics_and_kinetics.md#surface-approach-to-a-pocket-inside-the-hull)
+
+**Acceptance.** The [tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md)
+provides independently reachable axial anchors for checking entrance and core
+membership. A shelf-to-core claim needs a fixture with an independently
+identified exposed shelf. Compare a shelf connected along the wall with one
+whose route to the same target requires leaving the layer, and keep an open
+flat control with no pocket. Report the measured portion of $H$ and the
+starting law. A region of molecular surface outside $H$ is outside this study.
+
 ## 5. Locate junctions and test which routes depend on them
 
 Compute a hop-distance field from each opening over finite strict regions.
@@ -261,6 +299,50 @@ tube, reproduce checked routes at 1.4 and 2.2 Å. Their lengths are upper bounds
 A shorter optimum at the smaller probe requires an upper bound below a proven
 lower bound at the larger probe. Report disconnected and unresolved pairs
 separately. [Helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md)
+
+### Shared Delaunay edges of distinct wet components
+
+At one frame and probe radius, the tetrahedra supporting two disconnected
+wet components can share a Delaunay edge. Their gate patches can also lie
+on triangles incident to that edge. Here an edge is the geometric segment
+between two source atoms. A walk edge in the DFN
+already denotes traversable incidence between wet regions. The new question
+is which features or components lie on different sides of the same molecular
+support, and what happens to that relationship as the probe shrinks.
+
+1. **Build the incidence record.** Key each Delaunay edge by its unordered
+   source-atom pair at this mesh. Collect its incident tetrahedra, their wet
+   regions and component keys, and any incident face patches. Preserve all
+   owners when three or more components have the same supporting edge. Keep
+   contacts between motifs of one component distinguishable from incidence
+   involving distinct components.
+2. **Locate the physical support.** Parameterize the segment between the
+   two atoms and intersect it with all probe-expanded atomic balls. For each
+   remaining free interval, identify which incident regions actually reach it.
+   Distinguish a shared carrier with a covered edge, separated free intervals,
+   closure contact at the excluded threshold $c=r$, and unresolved ownership.
+   Two regions that approach the same point with $c>r$ have a connected free
+   neighborhood there inside the convex hull. Conflicting component labels in
+   that situation warrant checking the partition before interpreting the pair.
+3. **Compare across radii.** Retain a component-to-edge incidence table and
+   its spatial support. A bipartite graph can display the components on one
+   side and the shared atom pairs on the other. Each link records incidence
+   with that support. Trace the same atom pair and chamber anchors at smaller
+   probes. If the components merge, test
+   where the first passage opens. It can open elsewhere while the recorded
+   edge stays covered. Traversal, escape rates and geometric connectivity
+   continue to use the verified wet graph.
+
+**First acceptance case.** In `separated_gates`, faces AB and BC both contain
+the edge between PDB atoms 1 and 2. Its length is 4 Å, so every point on
+it lies within 2 Å of an endpoint. The carbon radius is 1.70 Å, giving an
+edge clearance of at most 0.30 Å. At 1.4 Å the two gate regions belong to
+distinct finite wet components. At 1.0 Å their verified detour connects them
+while this same edge stays covered. Recover the shared atom pair at both
+radii and the distinct component owners only at the larger one. Include a
+negative control whose carriers share just one atom, and separate controls for
+disjoint reachable intervals and threshold contact before assigning those labels
+to molecular examples. [Six-atom coordinates](../../topomt/data/systems/synthetic/separated_gates.pdb) · [Gate-to-gate path and barrier](../../docs/content/benchlab/synthetic/separated_gates/system.ipynb)
 
 ## 6. Review and deliver each result
 

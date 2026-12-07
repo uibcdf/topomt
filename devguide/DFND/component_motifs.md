@@ -41,6 +41,13 @@ of traversing the shell from the duration of a successful crossing. A
 three-state chamber control relates equilibrium volumes, basin exit and
 flight time. [Excursions from the ocean](../evidence/dfnd_absorbing_walk_v1/README.md#excursions-from-the-ocean)
 
+For a funnel, follow a probe from an exposed part of the same component to
+the pocket core. The proposed study distinguishes a route along the wall,
+the probability of taking it, and the time spent inside. Neighboring
+components can also have tetrahedra with a common atomic edge. That edge
+identifies shared geometric support even when the probe cannot pass between
+them. [Probe thermodynamics and kinetics](probe_thermodynamics_and_kinetics.md) · [Shared-edge study](feature_and_motif_development_plan.md#shared-delaunay-edges-of-distinct-wet-components)
+
 A clearance in Å is a measurement on a named support. A widening, narrowing
 or junction can be a localized motif within the same channel. For a public
 child, specify what the user can locate, how to recover it and which relation
