@@ -34,6 +34,11 @@ with an opening. Each stage names its deliverable, controls and acceptance crite
 The [laboratory checkpoint](notebook_laboratory_checkpoint.md) retains the case
 sequence and the maintainer's pending catalogue decision.
 
+An [exploratory random-walk calculation](../evidence/dfnd_absorbing_walk_v1/README.md)
+compares equal and free-area weights on the same two-mouth shell. It records
+the probability of escape through each mouth and the mean number of steps from
+the origin for each rule.
+
 A clearance in Å is a measurement on a named support. A widening, narrowing
 or junction can be a localized motif within the same channel. For a public
 child, specify what the user can locate, how to recover it and which relation
