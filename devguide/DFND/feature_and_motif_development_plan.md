@@ -1,0 +1,167 @@
+# Development plan for topographic features and motifs from the DFN
+
+**Status, 2026-12-06.** All six stages are planned. The starting revision is
+`d3cb171`. The first delivery is a tested answer to one question on
+`shell_with_opening`. At the origin, can the probe fit, and if so, which
+opening can it reach? Subsequent deliveries use this distinction to measure how
+a chamber fills, identify where corridors meet and decide what to present in
+`Topography`. The [method guide](component_motifs.md) explains the concepts.
+The [laboratory checkpoint](notebook_laboratory_checkpoint.md) records completed
+case studies and the cubic-lattice decision awaiting the maintainer.
+
+| Stage and deliverable | Builds on | Owning Forgejo study |
+| --- | --- | --- |
+| 1. Locate anchors, regions and openings at one probe radius | Existing strict DFN and checked case fixtures | [#178](https://git.uibcdf.org/MolI/topomt/issues/178), reused by #179 and #180 |
+| 2. Bracket access from each entrance and between anchors | 1 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
+| 3. Map and measure newly reachable chamber volume | 1 and 2 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
+| 4. Measure local exits and lateral enclosure | 1 for exits, 2 for trapping over a radius interval | [#180](https://git.uibcdf.org/MolI/topomt/issues/180) and [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
+| 5. Locate junctions, characterize their arms and test alternative routes | 1 for junctions, 2 for radius comparisons, 3 for volumes lost after a cut | [#179](https://git.uibcdf.org/MolI/topomt/issues/179) |
+| 6. Review each descriptor or feature for delivery in BenchLab and Topography | Accepted evidence for the particular decision | The corresponding study above |
+
+## 1. Locate anchors, regions and openings
+
+Start with a failing test using the frozen `shell_with_opening` input and its
+named origin. Enter through `get_topography` with `method='dfnd'` and
+`connectivity_policy='shared_faces'`. Use `topography.dfnd.at_probe` for the
+other radii, with explicit length units. Implement an internal query that
+locates the anchor against all atomic balls, identifies its finite region when
+free and returns its reachable hull openings with their supporting face patches.
+Use the [region graph](../../topomt/dfnd/region_graph.py) and
+[probe query](../../topomt/dfnd/data.py). Traverse inside the finite hull.
+Crossing a common exterior node could falsely join two interior regions.
+
+**First acceptance test.** At 3 Å the origin is free and enclosed. At 1.4 Å
+it reaches one opening. At 5 Å it is excluded. Replay these decisions on the
+same atomic coordinates, radii and center hull with strict clearance $c>r$.
+Check region membership and opening incidence against the independent reference.
+Distinguish a proved negative from an unresolved query. Add the six-atom
+regression in which two regions occupy tetrahedron B at 1.4 Å and join at
+1.0 Å. The anchor query must preserve that distinction even if both records
+have the same four source atoms. [Shell with opening](../../docs/content/benchlab/synthetic/shell_with_opening/index.md) · [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+
+## 2. Follow access across probe radii
+
+For each fixed position, record three limiting probe radii. Compute local fit
+from all-atom clearance. For communication with an interior anchor and escape
+to each boundary window, seek the widest complete route to the specified
+target. With strict clearance these limits are suprema. Match windows by their
+spatial support across radii and keep splits, mergers and ambiguous matches.
+Bracket each transition using repeated fixed-mesh queries. A traversable path
+supplies a lower bound. Separation from every route to the target at the larger
+probe supplies an upper bound. For loss of escape, check that the anchor still
+fits. Record contact convention, interval endpoints and supporting evidence.
+
+**Acceptance tests.** Reproduce the shell origin's stored escape bracket with
+its full-precision endpoints. In the sealed dumbbell the chamber anchors must
+communicate at 1.4 Å and separate at 2.2 Å while neither reaches the exterior.
+In the pinhole shell, lowering the probe from 1.4 to 1.0 Å must add a second
+opening to the same interior. In the thin tube, follow the midpoint from a
+two-mouth channel at 1.4 Å into one of four enclosed regions at 1.7 Å.
+These controls exercise interior communication, per-mouth access and component
+splitting independently. [Shell bracket](../../docs/content/benchlab/synthetic/origin_access_brackets.md) · [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Pinhole shell](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) · [Thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
+
+## 3. Measure where and how a chamber becomes accessible
+
+Fix a spatial support $S$, a boundary target and two radii $r_s<r_l$.
+Write $F_r$ for free probe-center positions and $A_r$ for positions that
+can reach the target inside the hull. Implement an overlay in common coordinates
+for $D=S\cap(A_{r_s}\setminus A_{r_l})$. Return two disjoint supports with
+bounded volumes in Å³. In $D\setminus F_{r_l}$ the smaller probe fits for the
+first time. In $D\cap F_{r_l}$ the larger probe could already fit but lacked
+a route. For any-mouth access, take the union at each radius before computing
+the difference. Benchmark against independently checked spatial supports and
+volume bounds. Changing node or tetrahedron counts cannot quantify this gain.
+
+**First volume test.** Use the whole hull and any-mouth escape on the shell,
+from 3 to 1.4 Å. All the larger probe's free space was enclosed and all the
+smaller probe's free space reaches the opening. The newly connected volume
+must therefore equal $V(F_3)$, about 9.828 Å³. The newly habitable gain must
+equal $V(F_{1.4})-V(F_3)$, about 110.106 Å³. Construct both expected intervals
+from the stored outward bounds, subtracting opposite endpoints for the difference.
+Each measured interval must overlap its reference and meet the original $k=24$
+absolute and relative width targets for this shell. In the surface groove, from
+2.2 to 1.4 Å, the single free region reaches the exterior at both endpoints.
+Its previously habitable contribution to the any-mouth gain is exactly zero.
+These whole-hull identities give independent tests for the overlay. [Certified volumes](../../docs/content/benchlab/synthetic/reference_validator_report.md) · [Full-precision reference data](../evidence/reference_validator_edge_volume_v1/README.md) · [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md)
+
+**Spatial test.** Repeat the overlay with the chamber's interior anchor as
+target. This tracks internal growth even while all entrances are closed. Map
+each gain to spatial sections fixed in Å before the sweep. Order their gains
+by radius and show the supporting positions, the first interval of access
+from each entrance and ties at the available resolution. In the tapered tube
+the smaller probe can fit beyond the accessible axial segment in a separate
+void. That point must stay outside the entrance's growth map. For a chamber
+with two necks, freeze a control with two independently located constrictions
+and distinguishable opening radii before inferring which side becomes
+accessible first. Loss of escape at a surviving anchor alone leaves the
+number and location of necks undetermined. [Tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md)
+
+## 4. Measure local exits and lateral enclosure
+
+Partition a candidate corridor into stretches of stated physical length. In
+each stretch, test for a path to the hull within a neighborhood of declared
+width. Record the path or separation, its opening, the directions and distances
+to lateral walls and the supporting atoms. Compare a tube with terminal exits
+against an elongated depression with an upper exit. This measurement can
+distinguish them even when every fitting probe in either one can escape.
+
+**Acceptance tests.** Recover the groove's verified upward route from its
+midpoint at 1.4 and 2.2 Å and the straight tube's through-route. Certify more
+stretches before attributing a distributed upper exit to the whole groove.
+To conclude that a depression never traps a fitting probe, specify the support
+and radius interval, establish habitation and cover every habitable position
+throughout that interval, including positions newly freed as the probe shrinks.
+Return the sampled extent or unresolved extent where this coverage is missing.
+Evaluate lateral enclosure at the same declared scale on the two cubes with
+49 matched openings at 0.4 Å. Preserve each opening's owner and patches for
+the pending catalogue decision. [Wall study and paired controls](../pending_proposals/dfnd_channel_wall_evidence.md) · [Straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
+
+## 5. Locate junctions and test which routes depend on them
+
+Compute a hop-distance field from each opening over finite strict regions.
+Group connected regions at equal distance and retain ties, incidences and
+cycles. Locate a candidate junction as a region and count corridors crossing
+a surrounding band of specified physical width. Record each arm, its destination
+and its support. Declare the location tolerance and band widths before comparing
+with held-out reference paths. Hop counts alone supply neither length in Å
+nor physical sections perpendicular to the route.
+
+**Junction tests.** At 2.4 Å locate the three-arm junction of the Y tube and
+match each arm to its known corridor, using the reference origin and paths
+only for evaluation. At 1.4 Å retain the bent tube's through-passage without
+introducing a fork. Preserve the independently verified circuit in the toroidal
+void on its stated support. Before claiming general degree or blind-end detection,
+qualify an unequal Y, a four-way crossing versus two nearby Ys, a blind side
+arm and a chamber with windows. Record any unresolved scale. [Junction study and controls](../pending_proposals/dfnd_channel_junctions.md)
+
+**Route tests.** Virtually block every patch spanning one supported physical
+section in a copy of the graph. Compare destinations, openings and, when
+available, volumes before and after the cut. Test a passage with an essential
+throat and one with an independently verified bypass. Verify that the original
+query still returns its original routes. For two fixed endpoints in the helical
+tube, reproduce checked routes at 1.4 and 2.2 Å. Their lengths are upper bounds.
+A shorter optimum at the smaller probe requires an upper bound below a proven
+lower bound at the larger probe. Report disconnected and unresolved pairs
+separately. [Helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md)
+
+## 6. Review and deliver each result
+
+For each passing stage, add its input identity, query settings, independent
+reference, actual native output and remaining uncertainty to the relevant
+BenchLab unit. Run the focused tests through the selected Python and Rust
+strict backends where applicable. Check that the original wet components,
+opening ownership and dry graph survive. Keep the additional analyses opt-in
+while measuring their time and memory separately from construction of the DFN.
+Update the status of the corresponding stage here and record the test, evidence
+path and commit in the owning study as work lands.
+
+Review each proposed public interpretation with the maintainer. The paired
+cubes are the first outstanding decision. Show the present `Percolating` and
+`Channel` results alongside positive wall evidence and local-exit measurements.
+A measured property can stay on the parent. A localized chamber, throat or
+junction can remain a native motif. Promoting a public topographic feature
+requires a supported identity and an admissible relation that a reader can
+recover from `Topography`. If a case exposes a DFND discrepancy or calls for
+a catalogue change, preserve the reproducer and pause for discussion. After an
+agreed change, verify the public reading example and update the case, the study
+and the contracts together. [Public feature contract](../topography_conceptual_contract.md) · [Public reading tests](../../tests/test_reading_topography.py)

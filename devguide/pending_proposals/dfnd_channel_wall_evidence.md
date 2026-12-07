@@ -15,6 +15,10 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
+defines the local-exit and wall measurements. Stage 6 brings their evidence
+back to the catalogue decision for the paired cubes.
+
 ## What
 
 Two regions can share the same exterior connectivity and have different shapes.

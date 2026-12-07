@@ -15,6 +15,10 @@ supersedes: []
 
 # When a probe can fit but cannot escape
 
+Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
+specify the anchor query, radius sweep and chamber-volume tests. Stage 4
+extends the escape test to an open depression.
+
 ## What
 
 A pocket with a narrow entrance may accommodate a larger sphere than can pass

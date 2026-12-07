@@ -1,5 +1,10 @@
 # DFND Roadmap
 
+The [feature and motif development plan](feature_and_motif_development_plan.md)
+of 2026-12-06 defines the implementation order and case-level tests for anchored
+escape, chamber growth, local exits, junctions and wall evidence. Its first
+deliverable uses the frozen shell with an opening.
+
 Active scheduling (2026-11-07): the user resumed
 [case-by-case synthetic development](notebook_laboratory_checkpoint.md).
 Re-read the implementation and contracts, characterize each atomic-ball case

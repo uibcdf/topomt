@@ -15,6 +15,9 @@ supersedes: []
 
 # Locating a junction and counting its arms
 
+Stage 5 of the [development plan](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them)
+specifies the implementation and acceptance tests for junctions, virtual cuts and alternative routes.
+
 ## What
 
 For a single finite wet component, locate the region where distinct corridors

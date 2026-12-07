@@ -28,9 +28,11 @@ on their parent. [Native object model](object_model.md) · [Public feature map](
 | Where do corridors meet and how many arms reach that junction? | A three-arm tube with verified paths, a bent through-tube and a ring with a verified circuit | [Channel junctions, Forgejo #179](../pending_proposals/dfnd_channel_junctions.md) |
 | What physical wall evidence warrants a channel or exposed-region name? | The regular and displaced cubic lattices with 49 matched openings, compared with a laterally enclosed tube | [Wall evidence and catalogue promotion, Forgejo #180](../pending_proposals/dfnd_channel_wall_evidence.md) |
 
-The studies are proposals. Their records distinguish the independent observations
-already available from the measurements still needed. The [laboratory checkpoint](notebook_laboratory_checkpoint.md)
-retains the case sequence and the maintainer's pending catalogue decision.
+The [development plan](feature_and_motif_development_plan.md) turns these proposals
+into six implementation stages, starting with a test for the origin of the shell
+with an opening. Each stage names its deliverable, controls and acceptance criteria.
+The [laboratory checkpoint](notebook_laboratory_checkpoint.md) retains the case
+sequence and the maintainer's pending catalogue decision.
 
 A clearance in Å is a measurement on a named support. A widening, narrowing
 or junction can be a localized motif within the same channel. For a public
