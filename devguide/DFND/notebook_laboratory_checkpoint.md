@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **1 of 6 stages (16.7%)** | Stage 1 locates an anchor, its finite component and reachable openings. In stage 2, Python and Rust pass **3 of the 4 initial radius-sweep controls** on the shell escape bracket, the sealed dumbbell and the pinhole shell. The thin tube is next. The merge tree and the bounded-atomic-radius study also belong to this stage. [Point-query tests](../../tests/test_dfnd_anchor.py) |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **1 of 6 stages (16.7%)** | Stage 1 locates an anchor, its finite component and reachable openings. In stage 2, Python and Rust pass **4 of 4 initial radius-sweep controls** on the shell escape bracket, sealed dumbbell, pinhole shell and thin tube. The ideal tetrahedron also passes the [bounded atomic-radius control](../../tests/test_benchlab_radius_bounds.py). Stage 2 remains open for the probe-radius merge tree and its physical controls. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -30,14 +30,18 @@ control. [Measured results and reference inputs](../pending_proposals/dfnd_ancho
 
 The sealed dumbbell now distinguishes interior communication from access to
 the hull. In the pinhole shell, the same interior point gains or loses a
-specific off-axis mouth as the probe changes. Next follow the midpoint of the
-thin tube from its two-ended channel into one of four enclosed regions. The
-[implementation handoff](feature_and_motif_development_plan.md#implementation-handoff)
-gives the expected radii. A disagreement with the independent evidence goes
-to the maintainer with the reproducer before changing DFND.
+specific off-axis mouth as the probe changes. In the [thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md),
+the midpoint reaches both ends at 1.4 Å and remains in one of four enclosed
+regions at 1.7 Å. Fixed witnesses from all four map back to the same channel.
+At the [tetrahedron centroid](../../docs/content/benchlab/synthetic/regular_tetrahedron/index.md#how-much-does-the-choice-of-atomic-radius-matter)
+ten endpoint models distinguish robust escape, enclosure, exclusion and
+dependence on the assigned atomic radii.
 
-The first radius sweep adds the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii)
-and the [atomic-radius uncertainty control on the ideal tetrahedron](feature_and_motif_development_plan.md#access-under-bounded-atomic-radii).
+Next build the [probe-radius merge tree](feature_and_motif_development_plan.md#probe-radius-merge-tree)
+on the five-node control and the sealed dumbbell. Independently bracket the
+terminal exits and central throat in the new two-chamber control. Bring a
+disagreement with the independent evidence to the maintainer before changing DFND.
+The first volume delivery then measures the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii).
 Once disjoint volumes are available, check [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume).
 The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).
 The [geometric stages](feature_and_motif_development_plan.md) and the

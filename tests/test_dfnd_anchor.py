@@ -11,7 +11,7 @@ import topomt as tpm
 from devtools.benchlab import catalog_topology
 from devtools.benchlab.ball_study import quantity
 from devtools.reference_validator.model import decode_point, decode_scalar
-from devtools.reference_validator.verify.geometry import point_is_free
+from devtools.reference_validator.verify.geometry import point_is_free, segment_is_free
 from tests.test_benchlab_public_topography import ROOT, molecular_input
 from tests.test_benchlab_strict_concavities import read_reference
 from topomt import pyunitwizard as puw
@@ -220,6 +220,79 @@ def test_pinhole_origin_gains_the_off_axis_opening_at_the_smaller_probe(backend)
             data, puw.quantity(decode_point(axis['point']), 'nm'), backend=backend
         )
         assert nominal['access'] == 'excluded'
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_thin_tube_midpoint_loses_both_exits_and_keeps_its_own_enclosed_region(backend):
+    receipt = catalog_topology.read_reference('thin_tube_r35')
+    profiles = {p['probe_angstroms']: p for p in receipt['profiles']}
+    open_profile, sealed_profile = profiles[1.4], profiles[1.7]
+    names = ('axis_center', 'lower_end', 'upper_end')
+    points = [
+        decode_point(open_profile['named_points'][name]['point']) for name in names
+    ]
+    assert points == [
+        decode_point(sealed_profile['named_points'][name]['point']) for name in names
+    ]
+    witnesses = {
+        r['region_id']: decode_point(r['representative_nm'])
+        for r in sealed_profile['regions']
+    }
+    assert len(witnesses) == 4
+    open_data = catalog_topology.run('thin_tube_r35', 1.4, backend=backend).dfnd
+    closed_data = open_data.at_probe(
+        puw.quantity(float(decode_scalar(sealed_profile['probe_nm'])), 'nm'),
+        backend=backend,
+    )
+    assert open_data.network is closed_data.network
+    for data, profile, axis_open in (
+        (open_data, open_profile, True),
+        (closed_data, sealed_profile, False),
+    ):
+        model = catalog_topology._received_model(data, receipt['pdb_sha256'])
+        assert model.digest == profile['input_box_model_sha256']
+        assert segment_is_free(model, points[1], points[2]) is axis_open
+        assert profile['checked_paths']['axial_route']['segments_clear'] == [axis_open]
+
+        def locate(point):
+            return locate_anchor(data, puw.quantity(point, 'nm'), backend=backend)
+
+        middle, lower, upper = map(locate, points)
+        assert (middle['hull'], middle['fit']) == ('interior', 'free')
+        assert lower['hull'] == upper['hull'] == 'boundary'
+        regions = {name: locate(p) for name, p in witnesses.items()}
+        owners = {r['component_id'] for r in regions.values()}
+        graph = data.dfn.region_graph
+        assert owners == {c['id'] for c in graph['components']}
+        assert len(owners) == profile['reference_regions']
+        if axis_open:
+            assert owners == {middle['component_id']}
+            assert middle['access'] == 'open'
+            ends = set()
+            for end in (lower, upper):
+                assert end['component_id'] == middle['component_id']
+                (mouth,) = [
+                    o['id']
+                    for o in middle['openings']
+                    if set(o['patch_ids']).intersection(end['patch_ids'])
+                ]
+                ends.add(mouth)
+            assert (
+                len(ends)
+                == len(middle['openings'])
+                == profile['reference_openings']
+                == 2
+            )
+        else:
+            ref_owner = profile['named_points']['axis_center']['region_id']
+            assert regions[ref_owner]['component_id'] == middle['component_id']
+            assert middle['access'] == 'enclosed' and middle['openings'] == []
+            assert all(
+                r['access'] == 'enclosed' and r['openings'] == []
+                for r in regions.values()
+            )
+            assert lower['access'] == upper['access'] == 'excluded'
+            assert graph['openings'] == []
 
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())

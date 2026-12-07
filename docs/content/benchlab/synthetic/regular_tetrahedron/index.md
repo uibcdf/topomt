@@ -92,6 +92,29 @@ the separate physical view now delivered under #151;
 compatibility grouping and historical results are preserved. Report filtering
 also changes what is displayed without changing the raw geometry.
 
+## How much does the choice of atomic radius matter?
+
+Keep the centroid and the four full-precision centers of the
+{download}`ideal tetrahedron <artifacts/regular_tetrahedron_v1/input.json>`
+fixed. Allow each atomic radius to range independently from 1.68 to 1.72 Å.
+For a given probe, enlarging any atom can only remove habitable positions
+and paths. A route that survives with all four atoms at 1.72 Å therefore
+works for the whole range. If all exits close even at 1.68 Å, check whether
+the centroid still accommodates the probe at 1.72 Å.
+
+| Probe radius (Å) | All atoms at 1.68 Å | All atoms at 1.72 Å | What follows for the centroid |
+| ---: | --- | --- | --- |
+| 1.30 | Open | Open | Escape is possible for every assignment. |
+| 1.35 | Open | Enclosed | Both outcomes occur within the allowed range. |
+| 1.40 | Enclosed | Enclosed | The probe fits and has no exit throughout the range. |
+| 1.54 | Enclosed | Excluded | Escape is impossible throughout. Whether the probe fits depends on the radii. |
+| 1.60 | Excluded | Excluded | Every assignment excludes the probe. |
+
+Both strict DFND backends reproduce the independent power-cell reference
+at each endpoint. The table concerns this fixed position and finite hull.
+The ±0.02 Å band defines the synthetic experiment. A molecular application
+would need a physically justified range for its atom types.
+
 ## Inputs, results and reproducibility
 
 All four notebooks get the

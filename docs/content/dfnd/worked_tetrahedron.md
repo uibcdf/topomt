@@ -67,6 +67,14 @@ controls, not just interpretations inferred from the returned class names.
 The [certificate page](../benchlab/synthetic/regular_tetrahedron/boundary_connectivity.md)
 retains witnesses, margins and verification scope.
 
+The atomic radii also affect this conclusion. For edge length $a=5.3$ Å
+and equal atomic radius $R$, the limiting probe radius at a face is
+$a/\sqrt{3}-R$. Letting each atom range
+independently from 1.68 to 1.72 Å leaves the centroid accessible at a probe
+radius of 1.30 Å and enclosed at 1.40 Å for every allowed assignment.
+At 1.35 Å the two endpoint models give different answers. BenchLab shows
+[how the bounds distinguish fit from escape](../benchlab/synthetic/regular_tetrahedron/index.md#how-much-does-the-choice-of-atomic-radius-matter).
+
 ## Measure three different volumes
 
 The same single-cell carrier also makes volume definitions visible. Its volume

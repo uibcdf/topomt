@@ -30,14 +30,15 @@ records a second kind of spatial relationship inside the same convex hull.
 
 **Resume with stage 2, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
-bracket, and the two gates in one tetrahedron. Stage 2 now also follows the
-two anchors of the sealed dumbbell and the off-axis opening of the pinhole shell.
-Next use the thin tube to track the midpoint from a channel to an enclosed
-region. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+bracket, and the two gates in one tetrahedron. All four initial sweep
+controls now pass, including the thin-tube midpoint through fragmentation.
+The separate atomic-radius experiment reproduces the independently checked
+centroid outcomes at five probes. Next follow interior joins and changes of
+mouth access on the same tree. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Shell escape bracket, split gates, sealed dumbbell and pinhole point queries, shell volume bounds | Locate the midpoint of the thin tube at 1.4 and 1.7 Å. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, split gates, [bounded atomic radii](#access-under-bounded-atomic-radii) and shell volume bounds | Build the [probe-radius merge tree](#probe-radius-merge-tree) on the five-node graph and sealed dumbbell. Freeze the independent two-chamber control and bracket each mouth and the interior join. Measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
@@ -187,6 +188,17 @@ and enclosed $R=1.72$ Å models as witnesses. Preserve the affected atom
 IDs, assumed bounds and which target each proof covers. The ±0.02 Å band
 is a choice for this experiment. A molecular band needs its own justification.
 [Ideal input and analytic thresholds](../../docs/content/dfnd/worked_tetrahedron.md)
+
+**Measured on 2026-12-07.** The [BenchLab calculation](../../devtools/benchlab/radius_bounds.py)
+accepts the two strict endpoint results at a fixed probe. It records the
+radii by source atom, the anchor's classification and the patches reachable
+on a specified planar hull facet or on the entire boundary. The [tests](../../tests/test_benchlab_radius_bounds.py)
+reproduce the independent power-cell result on both backends at 1.30, 1.35,
+1.40, 1.54 and 1.60 Å. At 1.54 Å, escape is impossible throughout the box
+while residence changes with the atom radii. A heterogeneous-radius control
+also keeps one facet covered while another permits escape. The first
+implementation covers independent closed intervals; correlated assignments
+would need evidence that each proposed witness is admissible.
 
 ### Probe-radius merge tree
 

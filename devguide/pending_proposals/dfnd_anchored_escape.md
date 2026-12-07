@@ -111,7 +111,7 @@ segment identify both incident hull faces. At 1.4 Å each face contains two
 different free patches. One binary64 step inward in height retains the
 component and removes hull incidence.
 
-### Static radius controls on the dumbbell and pinhole shell
+### Static radius controls on the dumbbell, pinhole shell and thin tube
 
 The [anchor regression](../../tests/test_dfnd_anchor.py) reuses each mesh at
 two radii with both strict backends.
@@ -130,7 +130,25 @@ two radii with both strict backends.
   The negative polar axis is blocked at both probes. Matching physical
   positions across probes keeps the mouth assignment independent of local IDs.
 
-The thin-tube midpoint is the fourth initial control for the radius sweep.
+- **Thin tube, 3.5 Å nominal radius.** At 1.4 Å the same interior midpoint
+  reaches a different mouth at each axial end. At 1.7 Å both ends are
+  excluded and the midpoint remains in the validator's enclosed `REG-1`.
+  The four reference representatives at 1.7 Å each locate a different
+  closed component and all belong to the single channel at 1.4 Å.
+  [Frozen PDB and independent reference](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
+
+### Fixed probe with uncertain atomic radii
+
+With the ideal tetrahedron's full-precision centers and independently
+variable atomic radii of 1.68–1.72 Å, the centroid always reaches the hull
+at 1.30 Å and always remains enclosed at 1.40 Å. At 1.35 Å both open and
+enclosed models are admissible. At 1.54 Å only residence changes, and
+at 1.60 Å the centroid is excluded throughout. Both strict backends agree
+with the independently verified power-cell inventories and point locations
+at all ten extreme models. The [executable study](../../tests/test_benchlab_radius_bounds.py)
+also distinguishes losing one designated facet from losing all exits.
+The [case table](../../docs/content/benchlab/synthetic/regular_tetrahedron/index.md#how-much-does-the-choice-of-atomic-radius-matter)
+uses a separate atomic-radius experiment on the same four ideal centers.
 
 The first implementation scans the mesh for each supplied position and
 reconstructs local power supports where the assignment needs them. Before
@@ -165,6 +183,7 @@ region, numerical bounds and a counterexample. [DFN resources and related studie
 
 For the first radius sweep, retain the shell's habitable, open and enclosed
 volumes over the whole hull. Verify its continuous lower bound and trace
-the openings that previously reached a sealed chamber. Exercise robust open,
-robust enclosed and model-dependent access on the tetrahedron with bounded
-atomic radii. [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)
+the openings that previously reached a sealed chamber. The four initial
+point sweeps and the independent atomic-radius control have passed. The
+probe-radius tree and spatial volume measurements remain open.
+[Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)
