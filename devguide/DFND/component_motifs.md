@@ -38,6 +38,83 @@ child, specify what the user can locate, how to recover it and which relation
 connects it to the parent. A broad junction can have a degree even when the
 evidence leaves its representative point undetermined.
 
+## Following a chamber as the probe gets smaller
+
+Consider a chamber between two necks of a tube. A large probe might fit at
+the center while both exits are closed. As the radius decreases, the chamber
+can grow along a wall or join another habitable region. One mouth can become
+reachable before the other. To distinguish these events, the proposed study
+fixes the atomic geometry, radii and center hull. It chooses an interior
+anchor in the chamber and maps three limiting radii at each position. Under
+the strict clearance convention each limit is a supremum.
+
+| Radius at position $x$ | What its spatial distribution would tell us |
+| --- | --- |
+| Largest probe that fits at $x$ | Where there is room for a probe, including inside a sealed chamber. The limit is the clearance to the nearest atomic surface, accounting for all atom radii. |
+| Largest probe that can travel from the chamber anchor to $x$ | Which parts of the interior join the anchored chamber as the probe gets smaller. A merger can bring in an entire neighboring region. |
+| Largest probe that can travel from $x$ to each mouth | From which entrances each part can be reached and at what scale a second route becomes available. |
+
+Follow paths inside the finite hull. Identify each entrance by a fixed boundary
+window and track the individual free patches when openings split or merge. For example,
+the shell with unequal openings has one free region at both 1.4 and 1.0 Å.
+Only the smaller probe gains access to the second opening. [Unequal-opening control](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md)
+
+The tapered tube illustrates the difference between fit and access. For probes
+of 2.4, 1.4 and 0.6 Å, the furthest **tested** axial positions reached by a
+verified straight path from the wide entrance are at $z=4$, 8 and 10 Å,
+respectively. At 0.6 Å the probe also fits at $z=14$ Å, inside a separate void.
+Measure growth using the volume of positions available to the probe **center**.
+In tetrahedron B of the six-atom
+control the accessible set grows when the radius falls from 1.4 to 1.0 Å, yet
+its two local regions join into one. [Tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md) · [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md) · [Volume definitions](../../docs/content/benchlab/synthetic/volume_measurements.md)
+
+### Which volume has just become reachable?
+
+This is the first proposed measurement for the chamber. Lower the probe radius
+from $r_1$ to $r_2$, keeping the same spatial region of interest $S$. Let $F_r$ be the
+probe-center free space and $A_r$ the part reachable from a chosen mouth at
+radius $r$. The newly reachable part of the study region is
+$D=S\cap(A_{r_2}\setminus A_{r_1})$. Its two disjoint parts have different
+physical meanings.
+
+| Part of the gain | Interpretation |
+| --- | --- |
+| $D\setminus F_{r_1}$ | The smaller probe now fits at positions the larger probe could not occupy, and can reach them from this mouth. |
+| $D\cap F_{r_1}$ | The larger probe could already fit at these positions. A route from this mouth has now opened. A narrow neck can make a large chamber accessible at once. |
+
+Map both parts on the same coordinates. Measuring their volumes in Å³ with
+numerical bounds for successive stretches of the chamber shows where growth
+occurs as the radius falls. Repeat for each mouth. For access from **any** mouth,
+take the union of the reachable sets at each radius before differencing, so
+that positions reached from two mouths count once. The volume swept out by the
+entire probe would require a separate measurement. [Ongari et al. on probe-center and probe-occupiable volumes](https://doi.org/10.1021/acs.langmuir.7b01682)
+
+### When does an open depression let every fitting probe escape?
+
+For a stated depression and radius interval, ask whether **every habitable
+position has a path to the hull at every radius at which the probe fits
+there**. Paths may leave the depression on their way to the hull. A sufficient
+certificate at $x$ is a path whose minimum all-atom clearance is at least the
+clearance at $x$. Every probe satisfying the strict fit condition at $x$ can
+follow that same path. A claim about the whole depression needs evidence that
+it is habitable and coverage of its habitable support over the stated interval.
+
+The surface groove has a verified upward exit from its midpoint at 1.4 and
+2.2 Å. The path at 2.2 Å also certifies that same midpoint's escape for every
+smaller positive probe. Extending this conclusion to the whole groove requires
+checking positions that become habitable as the probe shrinks. An ideal uniform
+tube can also allow every fitting probe to escape. To recognize a valley or
+basin, combine escape with the shape of the depression and the distribution of
+its exits. [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) · [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+
+### Where are the exits, and which paths depend on a throat?
+
+| Proposed measurement | How to interpret it |
+| --- | --- |
+| Distribution of local exits | Divide an elongated feature into stretches of stated length. From an anchor in each stretch, ask whether a path reaches the hull while staying in its local neighborhood. Record the neighborhood width, which stretches have an exit and which opening each reaches. A single upper opening can serve much of a valley. In a tube the exits may be confined to its ends. |
+| Effect of closing one throat | At fixed probe radius, virtually block all shared-face patches spanning a supported cross-section. Compare the regions, center volume and mouths reachable on either side before and after the cut. Loss of all exits identifies dependence on that throat in the graph. A surviving route locates a bypass. |
+| Route length versus probe radius | For two fixed, connected anchors, the shortest traversable length in Å can decrease as the probe shrinks. Each verified route gives an **upper bound**. Establishing a shorter optimum requires a lower bound at the larger radius that exceeds the smaller probe's upper bound. Report disconnection separately. The [helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md) supplies checked routes at two radii. |
+
 ## 1. Operations
 
 DFND should distinguish three operations.

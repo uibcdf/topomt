@@ -46,6 +46,11 @@ scale are defined. Inspectable atoms, wall contacts and exterior patches can
 locate the measurement. Carrier counts or full triangle areas alone do not
 measure this coverage.
 
+The [local exit measurement](../DFND/component_motifs.md#where-are-the-exits-and-which-paths-depend-on-a-throat)
+asks which stretches can reach an opening within their own neighborhood. This
+gives a way to test for a distributed upper exit in a valley and terminal
+exits in a tube, even when both allow all fitting probes to escape.
+
 The [straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
 supplies an independently traversable, two-ended passage. The
 [upward-open groove](../../docs/content/benchlab/synthetic/surface_groove/index.md)

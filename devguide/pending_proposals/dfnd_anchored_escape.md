@@ -61,6 +61,12 @@ unit, contact convention, bounds and any unresolved interval. Repeat at other
 anchors to localize the confined portion. A volume or fraction requires measured
 spatial support, a denominator and uncertainty.
 
+For a chamber between two necks, follow its interior anchor and each entrance
+across the same descending sweep. The [chamber study](../DFND/component_motifs.md#following-a-chamber-as-the-probe-gets-smaller)
+defines the three radius maps and partitions the volume gained from a mouth
+into positions newly able to fit the probe and positions already habitable
+that have gained a route.
+
 ## Why
 
 | Frozen control | Independent evidence and the question it settles |
@@ -80,9 +86,9 @@ It does not count chambers or prove a distinct neck for each original mouth.
 
 ## Scope and exclusions
 
-Optical exposure could measure the directions or solid angle from which a point
-or wall patch is visible. Declare the observation point, target and ray model for
-that measurement. In the [bent tube](../../docs/content/benchlab/synthetic/curved_tube_120/index.md)
+Use the [path criterion for an open depression](../DFND/component_motifs.md#when-does-an-open-depression-let-every-fitting-probe-escape)
+to assess escape over a radius interval. Optical visibility measures exposure
+from a specified viewpoint. In the [bent tube](../../docs/content/benchlab/synthetic/curved_tube_120/index.md)
 the straight chord is obstructed although the probe can follow the bend at 1.4 Å.
 Dynamic trapping and transport rates require additional physical assumptions.
 

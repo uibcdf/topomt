@@ -41,6 +41,11 @@ four windows. Those geometries justify different descriptions in `Topography`.
    widths. A broad chamber or two close junctions may remain unresolved at the
    available scale. Retain cycles and routes that rejoin farther away.
 
+Two [route measurements](../DFND/component_motifs.md#where-are-the-exits-and-which-paths-depend-on-a-throat)
+can characterize the arms once located. Blocking a complete section tests which
+destinations depend on that arm. Comparing paths between fixed anchors at
+several radii can expose a shorter route through another arm.
+
 The mathematical analogue for contracting each connected component of a
 level set is a Reeb graph. The proposed discrete construction uses a field
 whose distances and resolution must be evaluated on the DFN. [De Silva, Munch and Patel, *Categorified Reeb Graphs*](https://arxiv.org/abs/1501.04147)
