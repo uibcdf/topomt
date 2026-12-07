@@ -3,20 +3,22 @@
 **Status, 2026-12-06.** All six stages are planned. The starting revision is
 `d3cb171`. The first delivery is a tested answer to one question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
-opening can it reach? Subsequent deliveries use this distinction to measure how
-a chamber fills, identify where corridors meet and decide what to present in
-`Topography`. The [method guide](component_motifs.md) explains the concepts.
+opening can it reach? Subsequent deliveries track how chambers grow and join as
+the probe shrinks, and how deep regions join at a fixed radius. The two trees
+give different meanings to a core or saddle. Both must locate their evidence
+in three dimensions before a reader can interpret it in `Topography`.
+The [method guide](component_motifs.md) explains the concepts.
 The [laboratory checkpoint](notebook_laboratory_checkpoint.md) records completed
 case studies and the cubic-lattice decision awaiting the maintainer.
 
 | Stage and deliverable | Builds on | Owning Forgejo study |
 | --- | --- | --- |
 | 1. Locate anchors, regions and openings at one probe radius | Existing strict DFN and checked case fixtures | [#178](https://git.uibcdf.org/MolI/topomt/issues/178), reused by #179 and #180 |
-| 2. Bracket access from each entrance and between anchors | 1 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
-| 3. Map and measure newly reachable chamber volume | 1 and 2 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
+| 2. Bracket access and build the [probe-radius merge tree](#probe-radius-merge-tree) | 1 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
+| 3. Map newly reachable chamber volume and measure the volume on each tree branch | 1 and 2 | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
 | 4. Measure local exits and lateral enclosure | 1 for exits, 2 for trapping over a radius interval | [#180](https://git.uibcdf.org/MolI/topomt/issues/180) and [#178](https://git.uibcdf.org/MolI/topomt/issues/178) |
-| 5. Locate junctions, characterize their arms and test alternative routes | 1 for junctions, 2 for radius comparisons, 3 for volumes lost after a cut | [#179](https://git.uibcdf.org/MolI/topomt/issues/179) |
-| 6. Review each descriptor or feature for delivery in BenchLab and Topography | Accepted evidence for the particular decision | The corresponding study above |
+| 5. Build the [depth merge tree](#depth-merge-tree-at-a-fixed-radius), locate junctions and test their arms and alternative routes | 1 for the graph, 4 for surface saddles, 2 and 3 for route and volume comparisons | [#179](https://git.uibcdf.org/MolI/topomt/issues/179), with #180 for wall support |
+| 6. Review each descriptor, motif and feature, including [cores and saddles](#read-cores-and-saddles-on-the-parent-feature), for delivery in BenchLab and Topography | Accepted evidence for the particular decision | The corresponding study above |
 
 ## 1. Locate anchors, regions and openings
 
@@ -60,6 +62,74 @@ two-mouth channel at 1.4 Å into one of four enclosed regions at 1.7 Å.
 These controls exercise interior communication, per-mouth access and component
 splitting independently. [Shell bracket](../../docs/content/benchlab/synthetic/origin_access_brackets.md) · [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Pinhole shell](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) · [Thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
 
+### Probe-radius merge tree
+
+Build a dendrogram of the connected parts of the finite free space as the probe
+radius decreases. Fix the atomic centers $a_i$, radii $R_i$ and center hull
+$H$. The all-atom clearance is $c(x)=\min_i(\lVert x-a_i\rVert-R_i)$. The free sets
+$F_r=\{x\in H:c(x)>r\}$ grow by inclusion. A local clearance maximum, which
+can occupy a connected plateau, gives rise to a branch. Two branches join at
+the limiting radius of the widest complete interior path between their anchors,
+
+$$
+r_{AB}=\sup_{\gamma:A\leadsto B,\;\gamma\subseteq H}\;\min_{x\in\gamma}c(x).
+$$
+
+Match regions between successive `shared_faces` queries using spatial containment or
+checked interior witnesses. A tetrahedron can contain two regions that later
+join. Keep the supporting regions, face patches and radius bounds for each
+event. Mark contact with each named mouth on its branch. Merge branches only
+when they connect inside the hull. A wider alternative passage can determine
+the first join. A later bypass adds a route within an existing component, so
+retain the full graph for the stage 5 route tests. The current `local_capacity`
+hierarchy ranks admitted gates in one query and supplies candidate chambers
+and throats. At each tested radius, a cut through the new tree must recover
+the independently checked partition on the declared support. Label a tree
+verified at named anchors with those anchors. A claim for the entire free
+space needs coverage of all its regions. Record unresolved intervals when
+the sweep cannot distinguish events or exclude an intervening branch.
+[Current hierarchy and its controls](component_motifs.md#2-canonical-and-experimental-parts)
+
+**Dendrogram and graph test.** Use the five-node chain *left mouth, A, throat,
+B, right mouth* with clearance limits $2,3,1,3,2$ Å. Each edge opens when
+both endpoints admit the probe. The diagram marks thresholds crossed on
+decreasing the radius. These numbers define an illustrative graph fixture.
+
+```text
+Probe radius (Å)           Interior connectivity
+      1                          A joins B
+                                /         \
+      2                 left mouth       right mouth
+                             |               |
+      3                  chamber A       chamber B
+```
+
+At 2.5 Å both chambers are enclosed. At 1.5 Å each reaches its own mouth and
+the chambers remain internally separate. At 0.8 Å the interior connects them.
+At exactly 1 Å the strict contact rule still excludes the throat.
+Draw a profile with the five positions along X and their limiting radii on Y,
+beside the dendrogram of the same data. Plot the radius in Å with small probes
+at the top. For a branched network, choose an order that groups siblings.
+Swapping siblings must preserve every merger and its spatial support.
+Horizontal spacing has no distance or reaction-coordinate interpretation.
+If a view uses $1/r$ (Å⁻¹) or the dimensionless $-\log(r/r_0)$ for positive
+radii, label the transformation and give $r_0$ for the logarithmic view.
+Keep the physical bounds and prominence in Å.
+This is a geometric accessibility landscape. A free-energy interpretation
+would require an equilibrium probability and a temperature. Interpreting the
+lobes as attraction basins would require a rule assigning positions to maxima.
+[Becker and Karplus on disconnectivity graphs](https://doi.org/10.1063/1.473299)
+
+**Physical acceptance.** Start with the two named anchors of the frozen
+dumbbell. Their interior join lies between the 1.4 and 2.2 Å observations.
+Both anchors are enclosed at those probes. Then freeze a two-chamber tube
+with terminal mouths wider than its central throat. Independently bracket
+the internal join and escape from each chamber through its own mouth. Accept
+the predicted event order when the upper bound on the join lies below both
+lower bounds on escape. Include a traversable interior path below the join
+and independent separation above it. The six-atom control also tests two
+separately open regions at 1.4 Å on a shared tetrahedral carrier. [Dumbbell evidence](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+
 ## 3. Measure where and how a chamber becomes accessible
 
 Fix a spatial support $S$, a boundary target and two radii $r_s<r_l$.
@@ -71,6 +141,13 @@ first time. In $D\cap F_{r_l}$ the larger probe could already fit but lacked
 a route. For any-mouth access, take the union at each radius before computing
 the difference. Benchmark against independently checked spatial supports and
 volume bounds. Changing node or tetrahedron counts cannot quantify this gain.
+
+Use branch width in the radius dendrogram to show the bounded probe-center
+volume of that branch at each measured radius, on a common scale in Å³.
+Identify the support whenever the reader selects an interior anchor or a
+particular mouth. An enclosed chamber has habitable volume even when its
+volume reachable from any mouth is zero. Test both readings on the shell at
+3 Å. Leave width unencoded when volume is unresolved.
 
 **First volume test.** Use the whole hull and any-mouth escape on the shell,
 from 3 to 1.4 Å. All the larger probe's free space was enclosed and all the
@@ -126,6 +203,47 @@ and its support. Declare the location tolerance and band widths before comparing
 with held-out reference paths. Hop counts alone supply neither length in Å
 nor physical sections perpendicular to the route.
 
+### Depth merge tree at a fixed radius
+
+On one strict region graph, seed every region incident to a resolved mouth
+at depth zero. A multi-source breadth-first search gives $d(v)$, the fewest
+interior hops from $v$ to any mouth. For each integer $k$ in descending
+order, find the connected components of $\{v:d(v)\ge k\}$. Record where
+deep components first join and which regions and patches connect them. For
+two deep anchors this level is the greatest minimum depth along any path
+between them. Process equal-depth regions together, retaining connected
+plateaus, simultaneous joins and alternative passes at the same level.
+Check that a cut of the tree at every represented $k$ recovers the connected
+components of the induced graph at that threshold.
+Compare with the existing `local_capacity` groups of *equal* depth. A sealed
+component has undefined ocean depth. The local policy's stored zero convention
+must not manufacture a core there. [Current depth convention](../../docs/content/dfnd/hierarchy_and_paths.md#topological-depth) · [Merge trees of scalar fields](https://doi.org/10.4230/LIPIcs.SEA.2026.6)
+
+**Graph acceptance.** Reuse the five-node tube at 0.8 Å. Keep the positions
+in the same order along X and plot depth in hops on Y. The profile is
+$0,1,2,1,0$. Its depth dendrogram has a single branch starting at the throat.
+The radius dendrogram has two chamber peaks. On the physical dumbbell, both
+enclosed chamber anchors at 2.2 Å must report undefined ocean depth.
+
+For a positive saddle control, start at one mouth, take one step to a junction,
+then two steps along each of two blind arms to their tips. The superlevel sets
+have two components at $k=2$ and one at $k=1$, joined at that junction. Recover
+the same tree when node order is reversed. Include a flat connecting band whose
+entire support can be recovered. Retain the mesh identity. A refinement can
+change hop counts even when the underlying passage is the same.
+
+**Surface acceptance.** Deliver the depth dendrogram alongside its recoverable
+three-dimensional supports. To identify a saddle *between surface depressions*,
+freeze a control with two known depressions and a connecting pass on a specified
+wall surface. Map the two basins and the joining band onto adjacent wall patches
+and compare their locations with the independent surface reference. Include a
+control in which a free-volume shortcut connects the basins away from that
+surface pass. Such a join supports a volumetric depth saddle only. A broad or
+unresolved pass retains its band and uncertainty. Stage 4 supplies the wall
+evidence for deciding how much surface relief this observation describes.
+
+### Corridor and route tests
+
 **Junction tests.** At 2.4 Å locate the three-arm junction of the Y tube and
 match each arm to its known corridor, using the reference origin and paths
 only for evaluation. At 1.4 Å retain the bent tube's through-passage without
@@ -154,6 +272,26 @@ opening ownership and dry graph survive. Keep the additional analyses opt-in
 while measuring their time and memory separately from construction of the DFN.
 Update the status of the corresponding stage here and record the test, evidence
 path and commit in the owning study as work lands.
+
+### Read cores and saddles on the parent feature
+
+| Proposed native motif | What the reader should be able to recover |
+| --- | --- |
+| Chamber core by probe capacity | The connected region around a local clearance maximum at a stated radius above its join with a neighboring lobe. Return its spatial support, peak or plateau, joining radius and prominence (peak minus join, in Å), with bounds. If the sweep ends before a join, report the observed interval. |
+| Interior passage at a radius-tree join | The regions and face patches that support the first communication between two lobes, its radius bounds and any equally limiting routes. Localizing a particular throat requires spatial evidence. |
+| Core by depth | The connected plateau at a local depth maximum on the fixed-probe graph and its extent at a stated depth cut. Identify the reference mouths, mesh, depth and any merge level in hops. |
+| Saddle by depth | The regions and patches through which deep basins meet at the recorded level. A surface interpretation also identifies the supported pass on the wall. |
+
+One concavity can contain several cores. Show which field produced each motif
+and link each tree branch back to the parent feature and its native supports.
+Use the five-node tube to test that the reader can locate both capacity cores
+and the single depth core at the throat. Wet-space branches describe where
+the probe can fit or travel. Applying the term *convexity* requires a separate
+measurement of outward surface relief. A point landmark or a separately
+registered public feature would need its own spatial and relational evidence.
+[Public feature map](../../docs/content/user/feature_hierarchy_doc.md)
+
+### Catalogue review
 
 Review each proposed public interpretation with the maintainer. The paired
 cubes are the first outstanding decision. Show the present `Percolating` and
