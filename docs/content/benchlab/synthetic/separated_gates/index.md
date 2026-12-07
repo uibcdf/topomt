@@ -32,6 +32,13 @@ at 1.4 Å. Each of the latter owns one connected hull opening. Its local region
 IDs survive promotion to public features.
 {ref}`Inspect the strict query <shared-face-dfn>`
 
+Place the probe center at $(-4,0,1)$ Å or $(4,0,1)$ Å, on the AB and BC
+gates respectively. Each point lies on one free patch shared by two
+tetrahedra. At 1.0 Å both points reach the same hull opening. At 1.4 Å
+each reaches its own opening. Moving the points into B, to $z=1.5$ Å with
+the same $x$ and $y$, gives the same component assignments. Both the Python
+and Rust queries reproduce the independent gate-to-gate result.
+
 
 ## Explore the case
 

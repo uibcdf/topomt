@@ -1,9 +1,9 @@
 # Development plan for topographic features and motifs from the DFN
 
-**Status, 2026-12-06.** All six stages are planned. The starting revision is
-`d3cb171`. The first delivery is a tested answer to one question on
+**Status, 2026-12-07.** The first internal query answers a question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
-opening can it reach? Subsequent deliveries track how chambers grow and join as
+opening can it reach? The two strict backends reproduce the shell references
+and the split-gate control. Subsequent deliveries track how chambers grow and join as
 the probe shrinks, and how deep regions join at a fixed radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
@@ -27,16 +27,16 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Start with stage 1, Forgejo #178.** The shell's origin and the two gates
-already have independent answers. Write the first failing test for the
-missing point query on those inputs. A developer should be able to reproduce
-the three answers in the next section and trace each one to its spatial
-support. This first delivery can proceed while other fixtures are being
-prepared. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+**Resume with stage 2, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
+recover the shell's three outcomes, both endpoints of its independent escape
+bracket, and the two gates in one tetrahedron. Use the same query on the
+two anchors of the sealed dumbbell and on the pinhole shell. These controls
+ask separately whether two interior points communicate and which hull opening
+each can reach. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Frozen shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Locate arbitrary anchors first. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Point location on the shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Exercise the dumbbell and pinhole controls. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
@@ -59,12 +59,40 @@ mouths lead and whether access helps locate a fragment within a known pocket.
 The [comparison studies](research_program.md#comparison-studies) give the
 evidence needed for each question and link to its Forgejo issue.
 
+### Decisions from the implementation review (2026-12-07)
+
+- Report the probe's fit against *all* atoms even for a center outside the
+  finite hull. Only a strictly free point with a known finite component can
+  have a proved empty set of reachable openings. Missing evidence, contact
+  and an exterior point must be distinguishable in a saved observation.
+- Compare supports using source atom identities and the physical opening
+  patches. A face or edge point can touch several closed carriers. Keep every
+  valid incidence, including after reordering the carrier records. Apply
+  exact predicates to the received coordinates and probe in nm. For a point
+  defined to lie on an atomic edge, construct it from the received vertices.
+  In the six-atom input an inward shift of one binary64 step in height removes
+  both incident hull patches while preserving the finite component. The frozen
+  shell and its molecular reader differ slightly in carbon radius. Reuse the
+  [existing radius check](../../tests/test_benchlab_strict_concavities.py) and
+  the independent anchor references at each reported probe.
+- Existence of a route at one radius supplies a datum for a radius sweep.
+  For a bracket, retain a lower path and evidence that rules out all routes
+  at the upper endpoint while the anchor still fits.
+  Capacity, depth and random-walk probabilities answer different questions.
+- Reuse these point observations for [distant-feature association](dynamic_topology.md#association-between-distant-features).
+  Preserve site identity and distinguish a physically inaccessible site from a
+  missed observation. A radius sweep changes the probe on one structure.
+  To measure evolution, hold the probe fixed and obtain time-ordered structures
+  or a [conformational MSM with a declared lag](../pending_proposals/dfnd_conformational_msm.md).
+  Validate that observation on saved trajectories before making an
+  [adaptive sampling decision](../pending_proposals/dfnd_adaptive_sampling_feedback.md).
+
 ## 1. Locate anchors, regions and openings
 
-Start with a failing test using the frozen `shell_with_opening` input and its
+The first regression uses the frozen `shell_with_opening` input and its
 named origin. Enter through `get_topography` with `method='dfnd'` and
 `connectivity_policy='shared_faces'`. Use `topography.dfnd.at_probe` for the
-other radii, with explicit length units. Implement an internal query that
+other radii, with explicit length units. The [internal query](../../topomt/dfnd/_anchor.py)
 locates the anchor against all atomic balls, identifies its finite region when
 free and returns its reachable hull openings with their supporting face patches.
 Use the [region graph](../../topomt/dfnd/region_graph.py) and
@@ -96,8 +124,8 @@ assumes a contained, strictly free witness when it takes its single-region
 shortcut. Check containment and all-atom clearance before calling it.
 
 **First acceptance test.** At 3 Å the origin is free and enclosed. At 1.4 Å
-it reaches one opening. At 5 Å it is excluded. Replay these decisions on the
-same atomic coordinates, radii and center hull with strict clearance $c>r$.
+it reaches one opening. At 5 Å it is excluded. Replay these decisions with
+the same coordinates and center hull, the checked molecular radii and strict clearance $c>r$.
 Check region membership and opening incidence against the independent reference.
 Distinguish a proved negative from an unresolved query. Add the six-atom
 regression in which two regions occupy tetrahedron B at 1.4 Å and join at
@@ -106,10 +134,10 @@ have the same four source atoms. [Shell with opening](../../docs/content/benchla
 
 The existing [shell reference test](../../tests/test_shell_opening_study.py)
 checks the three physical outcomes. The [public split-gate test](../../tests/test_dfnd_shared_faces.py)
-checks the component and opening owners. Extend these controls with a test
-that supplies a point and checks the returned supports on both strict backends
-when available. Record the input digest, query, expected and observed answers
-and backend in the case study.
+checks the component and opening owners. The [anchor regression](../../tests/test_dfnd_anchor.py)
+supplies physical points and checks the returned supports on each available
+strict backend. The [study record](../pending_proposals/dfnd_anchored_escape.md)
+gives the input identity, probe radii and observed supports.
 
 ## 2. Follow access across probe radii
 

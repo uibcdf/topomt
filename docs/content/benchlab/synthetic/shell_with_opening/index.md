@@ -41,6 +41,14 @@ access-to-enclosure transition to 2.009745–2.014745 Å. Independent full-path 
 complete-cover certificates agree with actual public DFND at both endpoints;
 an exact maximum bottleneck remains unavailable.
 
+In the BenchLab point-location test, both the Python and Rust strict DFNs
+recover the three outcomes above and both endpoints of that bracket. The 1.4 Å
+opening lies on the triangle formed by parent atoms 6, 7 and 8. At 3 Å the
+origin belongs to a free component with zero openings. At 5 Å a probe
+centered there overlaps the atomic balls. The molecular reader's carbon
+radius is one binary64 step larger in nm than the reference value. Both
+models give the same decisions at these five tested radii.
+
 What changes when we remove six atoms from the [sampled closed shell](../closed_shell/index.md)?
 This unit keeps the remaining **66 atomic balls**, their **1.7 Å** radii and
 their parent atom identities unchanged. A strict **35° cap around +Y** defines

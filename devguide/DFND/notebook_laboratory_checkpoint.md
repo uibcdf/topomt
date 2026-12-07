@@ -1,14 +1,17 @@
 # DFND notebook laboratory checkpoint
 
-## Where to resume implementation (2026-12-06)
+## Where to resume implementation (2026-12-07)
 
-Start with the shell origin under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178).
-The [implementation handoff](feature_and_motif_development_plan.md#implementation-handoff)
-identifies the exact input, independent controls and first failing test.
-At 1.4 Å the origin can reach one physical opening, at 3.0 Å it is enclosed,
-and at 5.0 Å it is excluded. The delivery is a query that locates the supplied
-point and returns the evidence for each answer. The six-atom case tests two
-regions in one tetrahedron. A disagreement with the reference goes back to
+Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
+point query now finds the shell origin's opening at 1.4 Å, enclosure at 3.0 Å
+and exclusion at 5.0 Å. Both strict backends reproduce the stored escape bracket
+and locate the two separate regions inside one tetrahedron of the six-atom
+control. [Measured results and reference inputs](../pending_proposals/dfnd_anchored_escape.md)
+
+Next use the sealed dumbbell and the pinhole shell to distinguish access to
+another interior point from access to individual mouths. The [implementation
+handoff](feature_and_motif_development_plan.md#implementation-handoff) gives
+the expected outcomes. A disagreement with the independent evidence goes to
 the maintainer with the reproducer before changing DFND.
 
 The first radius sweep adds the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii)

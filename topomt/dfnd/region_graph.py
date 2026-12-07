@@ -91,8 +91,10 @@ def _shared_partitions(
             yield ids, planes, rule, pieces
 
 
-def build_region_graph(network, probe, *, backend='python', workers=1):
-    """Build recoverable local regions, shared face patches and whole-hull openings."""
+def _probe_atlas(network, probe, backend, workers=1):
+    """Select the exact support implementation on the received atomic model."""
+    if backend not in ('auto', 'python', 'rust'):
+        raise ValueError("backend must be 'auto', 'python', or 'rust'")
     extension = _load_installed_extension() if backend != 'python' else None
     geometry = (network.atom_coords, network.atom_radii, probe)
     if extension is None:
@@ -102,9 +104,13 @@ def build_region_graph(network, probe, *, backend='python', workers=1):
             )
         if workers != 1:
             raise ValueError('Multiple workers require the Rust backend')
-        atlas = ProbeAtlas(*geometry)
-    else:
-        atlas = _NativeProbeAtlas(*geometry, extension)
+        return ProbeAtlas(*geometry)
+    return _NativeProbeAtlas(*geometry, extension)
+
+
+def build_region_graph(network, probe, *, backend='python', workers=1):
+    """Build recoverable local regions, shared face patches and whole-hull openings."""
+    atlas = _probe_atlas(network, probe, backend, workers)
     if workers == 1:
         return _build_region_graph(
             network, atlas, _cell_partitions(atlas, network.tetra_atoms)

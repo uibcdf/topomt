@@ -25,6 +25,14 @@ can accommodate a probe center. The local partition determines which other
 patches the probe can reach after crossing. Hull openings retain their owning finite component. A path through the
 outside solvent never joins two finite components.
 
+Consider placing the center of the probe at a specified position. Its fit
+depends on all atomic balls. If it fits on a shared face, both adjacent
+tetrahedra contain that position, and the shared patch identifies the passage.
+If it fits inside a chamber, the openings of its finite component tell us
+where it can escape. For example, at the origin of the shell a 1.4 Å probe
+reaches one opening, while a 3 Å probe fits there with no exit.
+[Shell with an opening](../benchlab/synthetic/shell_with_opening/index.md)
+
 ```python
 import topomt as tpm
 from topomt import pyunitwizard as puw

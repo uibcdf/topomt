@@ -1,11 +1,11 @@
 ---
 summary: Distinguish local probe fit from the widest route to the exterior on anchored synthetic controls.
 issue: https://git.uibcdf.org/MolI/topomt/issues/178
-status: open
+status: partial
 opened: 2026-12-06
 closed:
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab, validation]
 guard:
 normative:
@@ -79,6 +79,44 @@ that have gained a route.
 | [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) | At 1.4 and 2.2 Å a probe can move 16 Å along the trench and exit upward from its midpoint. Both results contain a one-mouth `Pocket`. These are positive access controls at two radii. |
 | [Thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | One two-mouth channel at 1.4 Å gives four enclosed regions at 1.7 Å. Follow the midpoint and retain the other surviving regions separately. |
 | [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) | The two chamber anchors communicate inside a sealed region at 1.4 Å and lie in separate enclosed regions at 2.2 Å. Their mutual bottleneck answers a different question from escape to the hull. |
+
+## Measured point queries (2026-12-07)
+
+The [internal locator](../../topomt/dfnd/_anchor.py) consumes an existing
+single-frame strict DFN. The [regression](../../tests/test_dfnd_anchor.py)
+enters through the molecular API and repeats the observations with both the
+Python and Rust backends. The shell uses the 66 retained atoms of the
+[frozen input](../../docs/content/benchlab/synthetic/shell_with_opening/artifacts/shell_with_opening_v1/input.json),
+SHA-256 `3a62da60d3812707f254d7a393f61e9f2f241fa103a9a546afa2d12d1d2b4b77`.
+The center coordinates and parent atom mapping agree with the reference.
+Each molecular carbon radius exceeds the stored validator radius by one
+binary64 step in nm. The regression checks that difference explicitly.
+
+| Position | Probe (Å) | Observed fit and finite-hull access |
+| --- | --- | --- |
+| Shell origin | 1.4 | Free. One opening on parent atoms 6, 7 and 8. |
+| Shell origin | 3.0 | Free and enclosed. Its assigned component has zero openings. |
+| Shell origin | 5.0 | The probe overlaps an atom. It has no assigned free component. |
+| Shell origin | 2.0097446941252595 and 2.0147446941252594 | Free at both. It reaches an opening at the lower endpoint and is enclosed at the upper endpoint, in agreement with the [independent path and hull cover](../../docs/content/benchlab/synthetic/origin_access_brackets.md). |
+| Six-atom gates, $(\pm4,0,1)$ Å | 1.0 and 1.4 | Each gate lies on a patch shared by two tetrahedra. Both gates reach the same component and opening at 1.0 Å. At 1.4 Å each reaches a different component and opening. Points at $(\pm4,0,1.5)$ Å confirm the split inside B. |
+
+The query returns all incident free regions and face patches, the owning
+finite component and its reachable openings. An empty opening list records
+proved enclosure. Contact, overlap, an exterior point and missing membership
+have distinct evidence and supply no such list. The exact fit decision also
+includes atoms beyond the vertices of the containing cell. A connected
+incidence result gives no path length or volume. On the six-atom upper
+edge, points constructed at one quarter and three quarters of the received
+segment identify both incident hull faces. At 1.4 Å each face contains two
+different free patches. One binary64 step inward in height retains the
+component and removes hull incidence. Next reproduce the dumbbell's
+internal separation and the emergence of the pinhole shell's second mouth.
+
+The first implementation scans the mesh for each supplied position and
+reconstructs local power supports where the assignment needs them. Before
+applying it to many sites per trajectory frame, measure the cost of locating
+the points separately from constructing the DFN. A batched locator must
+preserve the same boundary incidences and exact-contact decisions.
 
 ## What was refuted
 

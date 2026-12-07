@@ -55,6 +55,7 @@ subprocesses/services are not inferred from imports or automatically observed.
 | DFND | Executed TopoMT and actual numerical/geometry children; no invented DFND publication | `dfnd`, `dfnd_to_topography`, direct network queries and derived-data queries |
 | Delaunay / regular triangulation | TopoMT construction; Qhull and SciPy only when actually called | Mesh constructor and successful tessellation backend; the weighted four-point shortcut does not cite a fresh Qhull execution |
 | Cached mesh use | Original construction records/versions, roles `reused_result` | Successful query using that mesh; no claim of rebuilding it |
+| Fixed probe center on a strict DFN | DFND point location and the recorded construction of its existing mesh | The internal point query returns fit and access. Its detached attribution records reused Qhull geometry when applicable. |
 | Binomial volume uncertainty | Clopper–Pearson 1934 criterion, executed TopoMT and actually reached SciPy quantiles | Completed conditional interval only; geometric proofs and quadrature bypass the criterion |
 | Numerical kernels | NumPy for native array methods; SciPy and Numba at directly reached calls | Successful Python/backend boundary, once per enclosing meaningful operation rather than scalar iteration |
 | Native fpocket SASA | Shrake–Rupley criterion and TopoMT implementation | Native surface descriptor computation |
