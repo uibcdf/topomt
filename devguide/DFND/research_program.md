@@ -15,11 +15,11 @@ The north star is **not** "match other detectors". It is:
 > **Give the user a rich, complete, useful characterization of a surface's
 > topography — including things no other tool offers.**
 
-Comparison with CASTp / fpocket / CAVER is a credibility lens (§3), never the
-driver. A DFND result has value to the user whether or not another tool produces
-something comparable. The operational counterpart — what "trustworthy" means and
-how it is checked — is [`validation_plan.md`](validation_plan.md); maturity
-labels live in `topomt/dfnd/output_status.py`.
+An independent geometric reference tests whether DFND answers its own question.
+Comparison with another method tests what the two can tell a researcher about
+the same location. Experimental fragment positions can then test whether an
+access measurement adds information to an existing pocket score.
+[Validation plan](validation_plan.md) · [Comparison studies](#comparison-studies)
 
 ## 1. What DFND offers the user (the spine)
 
@@ -29,11 +29,10 @@ pocket-volume number.
 - **A complete cavity inventory.** Pockets, voids, channels, percolating
   regions, and their mouths — every concavity of the surface, classified, not
   just the top-ranked druggable pocket.
-- **Flow / transit characterization (the distinctive layer).** The model
-  distinguishes where a probe can *reside* (`R_residence`) from where it can
-  *pass* (`R_gate` at faces). That yields gates, constrictions, transit
-  connectors, and a navigability picture that pocket-volume tools simply do not
-  produce.
+- **Probe residence and transit.** Two faces of the same tetrahedron can each
+  admit the sphere while their free patches belong to disconnected interior
+  regions. The strict DFN records which free regions actually meet which
+  face patches. [Worked six-atom case](../../docs/content/benchlab/synthetic/separated_gates/index.md)
 - **The solid (dry) side.** The dry network, interfaces/coasts, and *sealed
   voids* (no transit path = truly enclosed) — relevant to trapped waters/gases,
   packing defects, and protein–protein interfaces.
@@ -72,22 +71,26 @@ infrastructure; any "a probe of radius *r* passes" statement needs
 `validated_probe_path` / `widest_gate_path` (deferred). These gate *specific
 claims*, not the value of the characterization itself.
 
-## 3. Credibility and concordance (one lens, secondary)
+## Comparison studies
 
-When we *do* compare — to build user trust and to situate DFND — use the right
-comparator per feature, and treat it as **concordance**, not a contest:
+Choose the comparison by the quantity a user wants. CASTp supplies pocket
+surface and volume measurements. MOLE and CAVER supply routes and constrictions.
+fpocket and P2Rank can rank candidate sites. Experimental poses provide an
+observed location. Before comparing values, match the support, effective radii
+and exterior. A mismatch can reveal a useful difference in what the methods
+measure. It can also expose a mistake in DFND.
 
-- **Pocket geometry (volume/area):** CASTp / CASTpFold (analytic).
-- **Pocket detection:** ligand databases (sc-PDB, PDBbind, MOAD, COACH420/HOLO4K),
-  fpocket, P2Rank — standard DCA / top-N metrics, for directly comparable
-  numbers when a paper needs them.
-- **Channels / tunnels:** CAVER, MOLE, **ChannelsDB** — *not* fpocket/CASTp.
-- **The flow/transit/gate/dry layer:** *no external baseline* — validate on
-  synthetic + known cases + expert review.
+| Study | What would answer the question? |
+| --- | --- |
+| [#188 · Closest published counterparts](../pending_proposals/dfnd_comparable_observables.md) | Compare fit, escape and fragment-scale regions with explicit published definitions. Identify a shared capability, a lesson for TopoMT and a control that could distinguish the methods. |
+| [#189 · Six atoms and two permeable gates](../pending_proposals/dfnd_separated_gates_comparators.md) | Locate each original result relative to the known passage at 1.0 Å and complete barrier at 1.4 Å. A pocket location and a gate-to-gate path answer separate questions. |
+| [#190 · Two mouths in lysozyme](../pending_proposals/dfnd_2lyz_mouth_comparison.md) | In the frozen 2LYZ pilot, map the two OpenCASTp mouths and the single DFND opening. Independently check which passages exist under a shared exterior definition. |
+| [#191 · Fragment occupancy within a pocket](../pending_proposals/dfnd_fragment_subpocket_accessibility.md) | On held-out proteins, compare the rank of experimentally occupied subpockets with and without DFND access while keeping volume, detector score and candidates fixed. |
 
-Peers use *different definitions*; report agreement **and explained divergence**.
-Disagreement is where DFND's distinct ontology shows its value — mine the
-disagreements, do not chase a match.
+The synthetic implementation resumes with [anchored fit and escape](../pending_proposals/dfnd_anchored_escape.md).
+The lysozyme and fragment studies are queued for the molecular phase. A positive,
+null or unresolved result belongs with its conditions and evidence in the case
+record. [Comparative findings protocol](../comparative_findings.md)
 
 ---
 

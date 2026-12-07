@@ -53,6 +53,12 @@ bound stays open with its uncertainty. The 33 geometries in the [common
 replay](notebook_laboratory_checkpoint.md) supply regression controls as
 needed. Frame-to-frame correspondence has its own [trajectory plan](dynamic_topology.md).
 
+For comparisons with other methods, begin with the two gates whose passage can
+be decided independently. The molecular follow-ups ask where the two lysozyme
+mouths lead and whether access helps locate a fragment within a known pocket.
+The [comparison studies](research_program.md#comparison-studies) give the
+evidence needed for each question and link to its Forgejo issue.
+
 ## 1. Locate anchors, regions and openings
 
 Start with a failing test using the frozen `shell_with_opening` input and its

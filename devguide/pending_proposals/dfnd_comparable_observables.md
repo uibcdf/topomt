@@ -1,0 +1,66 @@
+---
+summary: Compare definitions of probe fit, escape and fragment-scale pockets against published methods.
+issue: https://git.uibcdf.org/MolI/topomt/issues/188
+status: open
+opened: 2026-12-06
+closed:
+severity: medium
+verification: inspected
+area: [dfnd, benchlab]
+guard:
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# What can another method tell us about the same subpocket?
+
+## What
+
+Identify the closest published operation for three questions a reader can ask
+of DFND. Which sphere fits at a specified point? Which sphere can get there
+from a specified exterior? Which part of a larger pocket is described at
+fragment scale? Record the differences that survive a common definition of the
+question. The [tool inventory](https://git.uibcdf.org/MolI/topomt/issues/54)
+and the [MOLE source review](../DFND/mole_comparison_2026_11_07.md) supply starting evidence.
+
+## How
+
+| DFND question | First comparison | What to check |
+| --- | --- | --- |
+| Fit inside and access from outside | [Maňák's Voronoi construction](https://pubmed.ncbi.nlm.nih.gov/30932214/) and [Kawabata's cave pockets](https://pubmed.ncbi.nlm.nih.gov/31984193/) | Role of each probe, obstacles, exterior boundary, and whether the result describes a point, an entire region or its swept volume. Reuse the [grid-method study](https://git.uibcdf.org/MolI/topomt/issues/114). |
+| Largest probe that reaches an anchor | MOLE or CAVER, starting with the existing [MOLE review](../DFND/mole_comparison_2026_11_07.md) | Compare the limiting radius along a returned route with the best achievable radius over all routes. Record the endpoints and which alternatives the search considers. |
+| Local pocket or chamber at fragment scale | [AlphaSpace 2.0](https://pubmed.ncbi.nlm.nih.gov/31995373/) | Identify the spatial support of a β-cluster, the grouping and the input required for scoring. Test whether a DFND chamber covers the same physical location before comparing values. |
+
+For each comparison, cite the original definition, identify the software version
+and distinguish documented behavior from a replayed result. Record effective
+atom radii, probe policy, units, and limitations on the domain of comparison.
+A useful peer capability may suggest a control, a representation or a different
+interpretation of a DFND result.
+
+## Why
+
+The [anchored fit and escape study](dfnd_anchored_escape.md) needs antecedents
+against which its strongest claims can be tested. Existing two-probe approaches
+already address the difference between fitting inside and accessing from outside.
+
+## What was refuted
+
+A difference in terminology or a missing field in one adapter cannot establish
+a new geometric observable. Equivalence under matched assumptions is still an
+open question for the individual measurements above.
+
+## Scope and exclusions
+
+This is a bounded review of published operations. The
+[two-gate study](dfnd_separated_gates_comparators.md) owns executed case
+comparisons. New provider integrations and general novelty claims fall outside
+this review.
+
+## Acceptance criteria
+
+Deliver a correspondence table with sources and comparable conditions, a shared
+capability, a lesson worth bringing into TopoMT, and a discriminating control
+for a suspected difference wherever feasible. Identify comparisons that remain
+undecidable and why. Any claimed advantage needs the evidence required by the
+[comparative findings protocol](../comparative_findings.md).
