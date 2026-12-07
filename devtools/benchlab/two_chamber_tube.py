@@ -4,12 +4,15 @@ import json
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from devtools.reference_validator.model import Atom, Box, Model, point
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.context import CheckedTopology
 from devtools.reference_validator.verify.geometry import segment_is_free
+
+if TYPE_CHECKING:
+    from topomt.dfnd.data import DFNDData
 
 CASE = (
     Path(__file__).resolve().parents[2]
@@ -85,4 +88,47 @@ def reference_profile(probe_nm: float) -> dict[str, Any]:
                 ('right_own_end', 'right', 'right_end'),
             )
         },
+    )
+
+
+def native_data(
+    probe_nm: float, *, backend: Literal['auto', 'python', 'rust'] = 'auto'
+) -> 'DFNDData':
+    """Receive every explicit atomic radius and source ID on one strict DFN."""
+    from topomt import pyunitwizard as puw
+    from topomt.dfnd import DelaunayFlowNetwork, DFNDQuery
+    from topomt.dfnd.data import DFNDData
+
+    rows = read_input()['atoms']
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        puw.quantity([r[1:4] for r in rows], 'nm'),
+        puw.quantity([r[4] for r in rows], 'nm'),
+        atom_indices=[r[0] for r in rows],
+    )
+    query = DFNDQuery(probe_radius=probe_nm, connectivity_policy='shared_faces')
+    return DFNDData(
+        network, network.get_topography(query=query, backend=backend, min_size=0)
+    )
+
+
+def native_tree(
+    *, backend: Literal['auto', 'python', 'rust'] = 'auto'
+) -> dict[str, Any]:
+    """Track the two chamber anchors and end centers through the four frozen probes."""
+    from topomt import pyunitwizard as puw
+
+    from .probe_radius_tree import probe_radius_tree
+
+    source = read_input()
+    radii = source['probe_radii_nm']
+    return probe_radius_tree(
+        native_data(radii[0], backend=backend),
+        puw.quantity(radii, 'nm'),
+        anchors={
+            n: puw.quantity(p, 'nm') for n, p in source['chamber_anchors'].items()
+        },
+        mouth_points={
+            n: puw.quantity(p, 'nm') for n, p in source['mouth_points'].items()
+        },
+        backend=backend,
     )

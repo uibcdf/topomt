@@ -57,6 +57,7 @@ subprocesses/services are not inferred from imports or automatically observed.
 | Cached mesh use | Original construction records/versions, roles `reused_result` | Successful query using that mesh; no claim of rebuilding it |
 | Fixed probe center on a strict DFN | DFND point location and the recorded construction of its existing mesh | The internal point query returns fit and access. Its detached attribution records reused Qhull geometry when applicable. |
 | BenchLab bounds on atomic radii | Point location on each of the two endpoint DFNs | Each endpoint retains its own point-query attribution. The bound follows from inclusion of the two free sets. |
+| BenchLab probe-radius tree | Strict DFND and the geometry reused at each probe | Each cut keeps its query attribution and the point-query records for named witnesses. The interval links follow containment of finite regions and hull openings. |
 | Binomial volume uncertainty | Clopper–Pearson 1934 criterion, executed TopoMT and actually reached SciPy quantiles | Completed conditional interval only; geometric proofs and quadrature bypass the criterion |
 | Numerical kernels | NumPy for native array methods; SciPy and Numba at directly reached calls | Successful Python/backend boundary, once per enclosing meaningful operation rather than scalar iteration |
 | Native fpocket SASA | Shrake–Rupley criterion and TopoMT implementation | Native surface descriptor computation |

@@ -105,6 +105,8 @@ def test_shell_origin_reaches_the_certified_opening_then_becomes_enclosed_and_ex
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())
 def test_dumbbell_chambers_lose_their_connection_while_both_stay_enclosed(backend):
+    from devtools.benchlab.probe_radius_tree import probe_radius_tree
+
     folder = ROOT / 'dumbbell/artifacts/dumbbell_v1'
     protocol = json.loads((folder / 'protocol.json').read_text())
     anchors = quantity(protocol['anchors'], 'anchors', 'nm')
@@ -169,6 +171,29 @@ def test_dumbbell_chambers_lose_their_connection_while_both_stay_enclosed(backen
             assert result['openings'] == []
             owners.add(result['component_id'])
         assert len(owners) == distinct_owners
+
+    tree = probe_radius_tree(
+        first,
+        puw.quantity(
+            [first.dfn.query.probe_radius, second.dfn.query.probe_radius], 'nm'
+        ),
+        anchors={'left': anchors[0], 'right': anchors[1]},
+        backend=backend,
+    )
+    higher, lower = tree['levels']
+    for cut, expected in ((higher, inventory_large), (lower, inventory)):
+        assert len(cut['regions']) == expected['n_components']
+        assert len(cut['openings']) == expected['n_boundary_patches']
+        assert all(p['access'] == 'enclosed' for p in cut['anchors'].values())
+    (interval,) = tree['intervals']
+    assert interval['regions']['complete'] and interval['openings']['complete']
+    high_ids = {p['component_id'] for p in higher['anchors'].values()}
+    (low_id,) = {p['component_id'] for p in lower['anchors'].values()}
+    assert len(high_ids) == 2
+    assert any(
+        high_ids.issubset(join['larger_ids']) and join['smaller_id'] == low_id
+        for join in interval['regions']['joins']
+    )
 
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())
