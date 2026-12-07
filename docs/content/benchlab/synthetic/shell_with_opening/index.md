@@ -49,6 +49,36 @@ centered there overlaps the atomic balls. The molecular reader's carbon
 radius is one binary64 step larger in nm than the reference value. Both
 models give the same decisions at these five tested radii.
 
+## How much space gains an exit?
+
+At 3 Å the shell contains **9.8284 Å³** where the probe center fits. All of
+it is enclosed. At 1.4 Å the mouth leads to **119.9340 Å³**. Of that volume,
+**110.1056 Å³** became habitable as the probe shrank. The other **9.8284 Å³**
+already accommodated the larger probe and gained a way out. At 5 Å the
+habitable volume is zero.
+
+Taking the center of the chamber as the destination changes the answer. All
+9.8284 Å³ already communicated with that point at 3 Å. The
+[volume notebook](access_volumes.ipynb) follows the same branch under both
+choices of destination, shows how much each half of the shell contributes,
+and checks why more than 9.82 Å³ stay enclosed **at every radius from 2.02
+to 2.99 Å**. It uses the full-precision reference atoms and the fixed center
+hull for every measurement.
+
+```{figure} artifacts/access_volumes_v1/accessible_volume_curve.png
+:alt: Probe-center volume versus probe radius in the whole shell, with a close-up at 2.00 and 2.02 angstroms. The externally reachable volume vanishes while the interior still fits the probe.
+:width: 95%
+
+The filled circles measure volume reachable from a mouth. The open circles
+include every position where the probe fits. The pale green rectangles give
+the possible range of reachable volume between measurements. Increasing the
+probe from 2.00 to 2.02 Å takes the reachable volume from 57.5308 Å³ to
+zero, while 55.9755 Å³ still accommodate the larger probe. Select either
+half of the shell in the notebook to see its curve on the same radius axis.
+```
+
+## Reading the original studies
+
 What changes when we remove six atoms from the [sampled closed shell](../closed_shell/index.md)?
 This unit keeps the remaining **66 atomic balls**, their **1.7 Å** radii and
 their parent atom identities unchanged. A strict **35° cap around +Y** defines
@@ -75,6 +105,7 @@ system
 dfnd
 Public Topography receiving <topography>
 Connected opening at 1.4 Å <opening_connectivity>
+Chamber volume and access <access_volumes>
 ```
 
 ## Independent controls and native observations

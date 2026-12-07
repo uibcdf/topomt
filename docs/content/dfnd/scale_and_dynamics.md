@@ -56,6 +56,37 @@ also join, but both remain enclosed. The bounds come from observations at
 the tested radii. Additional events between successive cuts can require
 finer sampling or an independent geometric proof.
 
+## How much space becomes reachable?
+
+Choose a destination, such as a mouth or a point inside a chamber. As the
+probe shrinks, some positions can accommodate it for the first time. Other
+positions already accommodated the larger probe and acquire a path to the
+destination. A radius sweep can distinguish these contributions. Every region
+that reaches several mouths counts once when the destination is any mouth.
+You can also measure positions in one section of a chamber while allowing
+their paths to cross the rest of the hull.
+
+In the opened shell, reducing the radius from 3 to 1.4 Å gives a mouth
+access to 110.1056 Å³ of newly habitable space **and** 9.8284 Å³ of
+previously enclosed space. A probe placed at the chamber center at 3 Å could
+already explore that second volume. The [BenchLab notebook](../benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+shows both choices of destination, the branch volumes and their precision on
+the fixed atomic model.
+
+Plotting volume (Å³) against probe radius (Å) makes a closing mouth visible.
+The [shell curve](../benchlab/synthetic/shell_with_opening/index.md#how-much-space-gains-an-exit)
+samples seven radii. A whole-hull view asks how much of the system a probe can
+explore. A fixed spatial selection asks how much of that volume falls in a
+particular region, with every surrounding atom still present. Removing atoms
+before building the hull defines a different molecular system and can open
+routes that the original system closes.
+
+On a fixed selection, the drop between two radii measures exactly the volume
+of positions that lost access over that interval. At any one radius, the
+vertical gap between habitable and reachable volume measures all the enclosed
+space in the selection. The shaded ranges on the shell plot use monotonicity to bound the
+unmeasured radii between successive points.
+
 ## Three persistence axes
 
 | Axis | What is varied | What it describes |

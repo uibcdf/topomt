@@ -12,6 +12,12 @@ Two test positions span 16 Å along the trench at y = 0 and z = 5.5 Å. A third 
 
 At both probe radii the two longitudinal segments and the upward segment are clear. The endpoints and the upper opening all belong to one connected region with a single hull opening.
 
+The entire region at 2.2 Å already has an exit. Following it to 1.4 Å
+therefore gives **exactly zero** volume that previously fitted but has just
+gained access to a mouth. Any extra reachable volume comes from positions
+that now fit the smaller probe. The [opened shell](../shell_with_opening/access_volumes.ipynb)
+provides the complementary case, where an enclosed chamber gains an exit.
+
 The construction gives the trench its elongated shape. The strict `Pocket` family describes the incidence of its single `Mouth`.
 
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.

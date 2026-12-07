@@ -21,6 +21,12 @@ the separation across all possible paths in the hull. At 2.4 Å the
 enclosed region is gone. The sampled points in the table provide lower
 bounds on straight axial reach from the wide entrance.
 
+Following the wide entrance from 1.4 to 0.6 Å selects its own finite
+region at each radius. At 0.6 Å the center at 14 Å still belongs to the
+separate enclosed region. It contributes to habitable space and stays
+outside the measured entrance's gain. The [shell volume study](../shell_with_opening/access_volumes.ipynb)
+shows how to count these two kinds of support separately.
+
 The [system notebook](system.ipynb) shows the axial section and the checked
 segments. The [DFND notebook](dfnd.ipynb) checks the native results and verifies
 the ownership of the wide `Mouth` in the public `Topography`. The native

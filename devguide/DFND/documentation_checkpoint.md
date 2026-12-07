@@ -18,6 +18,14 @@ every described policy and are not exhaustive semantic qualification.
 
 ## Following chambers across probe radii — 2026-12-07
 
+The [volume notebook](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+uses the same shell branch to compare reaching the chamber center with reaching
+a mouth. The [scale chapter](../../docs/content/dfnd/scale_and_dynamics.md#how-much-space-becomes-reachable)
+introduces both volume gains and links to the measured sections. The
+[volume tests](../../tests/test_probe_access_volumes.py) cover the saved
+measurements, native incidence, independent analytic controls and the
+full-interval enclosure proof.
+
 The [probe-scale chapter](../../docs/content/dfnd/scale_and_dynamics.md#follow-a-chamber-across-probe-radii)
 uses the [two-chamber tube](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md)
 and the sealed dumbbell to distinguish an interior join from access to a

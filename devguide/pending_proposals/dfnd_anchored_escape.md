@@ -168,7 +168,35 @@ at 1.4 Å despite its blocked straight segment. These controls cover the full
 declared finite graph at each cut. A path threshold from sparse samples
 retains its bracket, and a free point in a mouth witnesses just that point
 unless a separate geometric argument covers the window. The open part of
-this issue now concerns spatial extent and volumes.
+this issue also covers spatial extent and volumes.
+
+### How much room acquires a route to a mouth?
+
+The [shell notebook](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+records 119.9340 Å³ open at 1.4 Å, 9.8284 Å³ enclosed at 3 Å, and zero
+habitable volume at 5 Å. In the 3 to 1.4 Å step, 110.1056 Å³ of the
+gain becomes habitable and the remaining 9.8284 Å³ gains an exit. Taking
+the origin as target gives zero previously habitable gain. Replaying the
+complete hull cover on the exact numerical model proves more than 9.82 Å³
+are enclosed throughout 2.02–2.99 Å. The [volume regressions](../../tests/test_probe_access_volumes.py)
+also test two coexisting mouths, the open groove and the isolated free
+point beyond the reach of the tapered tube's entrance.
+
+The [volume-versus-radius figure](../../docs/content/benchlab/synthetic/shell_with_opening/index.md#how-much-space-gains-an-exit)
+adds the 1.80, 2.00, 2.02 and 4.00 Å probes specified in `c908f64`.
+A checked origin-to-hull segment exists at 2.00 Å. The complete hull is
+covered at 2.02 Å. The corresponding whole-hull accessible volumes are
+57.5308 Å³ and zero. Each of the three spatial selections gives monotone
+habitable and any-mouth volumes across all seven cuts. Future public
+presentation should preserve the choice of measuring support and the list
+of atoms that constrained the probe.
+
+Recomputing the three original radii on the whole hull and both halves took
+156.66 s with the Python DFN and 160.19 s with the Rust DFN on one CPU.
+Both runs gave the same branch volumes. The four additional radii took
+272.50 s with the Rust DFN. All three runs stayed below 160 MiB peak RSS.
+These times include the common bounded-volume integration. Reading the
+saved measurements and changing the plotted section requires no integration.
 
 The first implementation scans the mesh for each supplied position and
 reconstructs local power supports where the assignment needs them. Before
@@ -205,6 +233,7 @@ For the first radius sweep, retain the shell's habitable, open and enclosed
 volumes over the whole hull. Verify its continuous lower bound and trace
 the openings that previously reached a sealed chamber. The four initial
 point sweeps, the independent atomic-radius control and the sampled
-probe-radius tree have passed their static acceptance criteria. Spatial
-volume measurements remain open.
+probe-radius tree have passed their static acceptance criteria. Whole-hull
+and section gains on the shell pass. Entry order and its spatial extent
+remain open for a chamber with two independently located unequal necks.
 [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)

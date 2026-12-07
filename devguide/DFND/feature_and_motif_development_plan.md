@@ -35,13 +35,14 @@ bracket, and the two gates in one tetrahedron. All four initial sweep
 controls now pass, including the thin-tube midpoint through fragmentation.
 The separate atomic-radius experiment reproduces the independently checked
 centroid outcomes at five probes. The sampled tree follows every finite region
-and boundary opening at the tested radii. The new two-chamber tube separates
-the mouth and interior events. Next attach measured volumes to the branch
-supports. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+and boundary opening at the tested radii. The two-chamber tube separates
+the mouth and interior events. Branch volumes and the shell's whole-hull
+and section gains now have numerical bounds. Next resolve entry order on a
+chamber with independently located, unequal necks. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree and opening histories, shell volume bounds | Measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and partition newly reachable space on fixed supports. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree and the [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) | Bracket the first access to fixed sections from each entrance of a chamber with two unequal constrictions. Report ties and include independent window and neck evidence. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
@@ -378,6 +379,45 @@ the difference between a one-mouth recess and a chamber that lost both exits
 of a channel. Use the groove as an open control at its verified probes. A
 claim that an entire valley stays open needs coverage of its support and
 radius interval under stage 4.
+
+**Measured on 2026-12-07.** The [regional volume calculation](../../devtools/benchlab/probe_access_volumes.py)
+clips each atomic power cell to the same center hull and optional fixed box.
+The sum of the clipped cell volumes must equal the geometric support volume
+exactly. Only the free part contributes to a branch. On a face with several
+component labels, radial minima on the face and its edges separate the
+contributions of the free corners. Strict DFND supplies the finite component
+identities and openings. The integral uses the validator's outward analytic
+edge primitive. A separate eight-octant control checks the sphere formula.
+The [regressions](../../tests/test_probe_access_volumes.py) include unequal
+radii, a section that reaches a target across the other half of the hull,
+an empty section, two mouths reaching the same region, unresolved inclusion,
+and the separate void at 14 Å in the tapered tube.
+
+On the [shell](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb),
+the 3 to 1.4 Å any-mouth gain comprises 110.1056 Å³ newly habitable and
+9.8284 Å³ previously habitable. All clipped volumes and both gains meet
+the stated width targets. The newly habitable contribution on the cap
+side of the fixed equator is 58.5715 Å³ and on the opposite side it is
+51.5341 Å³. The enclosed-volume proof checks 218 subtriangles on the
+128 exact facets at 2.02 Å and binds the lower volume to the archived
+3 Å receipt. The [capture](../../devtools/benchlab/shell_access_volumes.py)
+retains the branch link and opening IDs. The open groove gives an empty
+previously habitable contribution at its two tested radii. Stage 3 stays
+partial until the entrance-specific timing and spatial order have passed
+the unequal-neck control above.
+
+**Volume versus probe radius on a selected support.** Keep the user's atomic
+model and center hull fixed throughout the sweep. Put the received probe
+radius in Å on X and the selected probe-center volume in Å³ on Y. Default
+to the union reachable from any mouth and display the habitable and enclosed
+volumes for comparison. Allow counting in the whole system or a specified
+spatial support while paths explore the whole model. A new atom selection
+that changes the obstacle set requires its own model identity. Preserve gaps
+or radius brackets around unresolved transitions. The
+[seven-radius shell notebook](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+implements this view in BenchLab for the whole hull and two fixed half-hulls.
+General molecular selection and a public plotting entry point belong to
+stage 6 after synthetic qualification under [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
 
 ## 4. Measure local exits and lateral enclosure
 

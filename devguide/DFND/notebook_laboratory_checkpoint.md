@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **2 of 6 stages (33.3%)** | Fixed-anchor access and the sampled radius tree pass their static acceptance controls. Python and Rust recover the interior join and both terminal openings of the [two-chamber tube](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md). Stage 3 can now use the tree and existing shell volume bounds to measure where access is gained. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **2 of 6 stages (33.3%)** | Stage 3 now measures branch volumes, both kinds of access gain on the shell and its two fixed sections, and the continuum of enclosed volume. Entry order through two unequal constrictions remains open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -43,11 +43,16 @@ The new twelve-ball tube supplements the frozen PDB catalog. At 2.78 and
 2.20 Å each chamber reaches only its own end. At 2.15 Å both ends are still
 distinct and the chambers join inside the hull. Its independent whole-hull
 validator and the analytic thresholds agree with the two strict backends.
-The next delivery measures the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii)
-and separates newly habitable space from space that already fitted the
-larger probe and has just gained an exit. Bring a disagreement with the
+The [shell study](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+now measures 110.1056 Å³ of newly habitable space and 9.8284 Å³ of
+previously enclosed space when the probe shrinks from 3 to 1.4 Å. The
+equatorial sections sum to the whole hull. The groove and the tapered
+tube pass their contrasting support tests. Next freeze or identify a
+chamber with two independently located, unequal constrictions and compare
+the first accessible intervals from its two entrances. Bring a disagreement with the
 independent evidence to the maintainer before changing DFND.
-Once disjoint volumes are available, check [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume).
+The [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
+study needs local volume weights at its own stated supports.
 The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).
 The [geometric stages](feature_and_motif_development_plan.md) and the
 [probe studies](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab)
