@@ -1,0 +1,14 @@
+{
+  "schema": "topomt.benchlab.shell-volume-curve-protocol/1",
+  "parent_protocol": "protocol.json",
+  "base_samples": "measurements.json",
+  "additional_radii_angstrom": ["1.80", "2.00", "2.02", "4.00"],
+  "input_convention": "Divide each decimal radius by ten, then receive it once as binary64 nm. Retain the exact value that DFND receives.",
+  "x": "Probe radius in angstroms",
+  "y": "Volume of probe-center positions in cubic angstroms",
+  "observables": ["reachable from any hull mouth", "habitable", "enclosed"],
+  "sections": "Use the whole hull and the two fixed y half-hulls of the parent protocol. Paths may leave the measured section.",
+  "open_control_angstrom": "2.00",
+  "sealed_control_angstrom": "2.02",
+  "reference": "At 2.00 angstroms replay a strict all-atom path from the origin to a point on the cap. At 2.02 angstroms replay the complete hull cover. Accessible and habitable volumes must each be nonincreasing with increasing radius on every fixed support. Mark the unresolved transition interval on the plot."
+}
