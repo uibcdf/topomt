@@ -25,8 +25,9 @@ public mouths. The displaced lattice has 19 such faces and yields a
 `Channel` with 49 mouths. The physical region and opening incidence match
 across both models. The public family and mouth promotion depend on the
 carrier boundary by the current
-[classification rule](../../docs/content/dfnd/classification.md). This is
-the point for maintainer review before proposing a change to that rule.
+[classification rule](../../docs/content/dfnd/classification.md). The
+[wall-evidence study, Forgejo #180](../pending_proposals/dfnd_channel_wall_evidence.md)
+records the observations and alternatives for maintainer review.
 
 The initial comparison flagged the regular cube because its public
 assertion assumed every opening becomes a `Mouth`. The revised replay

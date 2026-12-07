@@ -1,0 +1,96 @@
+---
+summary: Distinguish local probe fit from the widest route to the exterior on anchored synthetic controls.
+issue: https://git.uibcdf.org/MolI/topomt/issues/178
+status: open
+opened: 2026-12-06
+closed:
+severity: medium
+verification: inspected
+area: [dfnd, benchlab, validation]
+guard:
+normative:
+blocked_by: []
+supersedes: []
+---
+
+# When a probe can fit but cannot escape
+
+## What
+
+A pocket with a narrow entrance may accommodate a larger sphere than can pass
+through its entrance. A shallow groove may give the sphere an upward escape all
+along its length. Measure this distinction at named interior positions before
+deciding how much of the parent feature it characterizes.
+
+## How
+
+Fix the atomic centers $a_i$, radii $R_i$ and center hull $H$. For a candidate
+probe center $x$ inside $H$, define all-atom clearance and two limiting radii
+
+$$
+c(x)=\min_i(\lVert x-a_i\rVert-R_i),\qquad
+r_{\mathrm{fit}}(x)=c(x),\qquad
+r_{\mathrm{escape}}(x)=\sup_{\gamma:x\leadsto\partial H}\ \min_{y\in\gamma} c(y).
+$$
+
+The supremum ranges over continuous paths inside $H$ to any point on its boundary.
+With strict free space $c>r$, a probe of positive radius strictly between
+$r_{\mathrm{escape}}$ and $r_{\mathrm{fit}}$ fits at $x$ and can move only
+within a region disconnected from the exterior.
+To identify loss of previously open access, also establish a path at a smaller
+radius. Record a region already enclosed at the smallest tested radius separately.
+
+On the DFN, a candidate approximation is the widest path from the anchor to
+any opening, maximizing the minimum capacity along the route. Using one
+capacity per tetrahedron can admit a route between disconnected local regions.
+Test the region-to-patch transitions against all atoms and compare the resulting
+bounds with the independent reference before giving a graph value a physical
+interpretation.
+
+The same question can be asked between two named interior anchors or two
+specified boundary patches. A table of pairwise limiting radii with their route
+supports could reveal which destinations share a constriction and which have
+an alternative passage. Track the target patches explicitly across any change
+of probe radius.
+
+Use the independent validator to bracket escape. A complete traversable path at
+the lower radius supplies a lower bound. At the upper radius verify that the
+anchor is still free and its entire component has no hull opening. A blocked
+candidate path leaves other routes possible. Preserve the model, anchor, length
+unit, contact convention, bounds and any unresolved interval. Repeat at other
+anchors to localize the confined portion. A volume or fraction requires measured
+spatial support, a denominator and uncertainty.
+
+## Why
+
+| Frozen control | Independent evidence and the question it settles |
+| --- | --- |
+| [Shell with opening](../../docs/content/benchlab/synthetic/shell_with_opening/index.md) | Escape from the origin is bracketed at 2.009745–2.014745 Å. At 3 Å the origin remains free and enclosed. Can the proposed measurement recover the bracket? |
+| [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) | At 1.4 and 2.2 Å a probe can move 16 Å along the trench and exit upward from its midpoint. Both results contain a one-mouth `Pocket`. These are positive access controls at two radii. |
+| [Thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | One two-mouth channel at 1.4 Å gives four enclosed regions at 1.7 Å. Follow the midpoint and retain the other surviving regions separately. |
+| [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) | The two chamber anchors communicate inside a sealed region at 1.4 Å and lie in separate enclosed regions at 2.2 Å. Their mutual bottleneck answers a different question from escape to the hull. |
+
+## What was refuted
+
+The current `local_capacity` ratio of interior radius to widest exterior gate is
+a useful screening observation. The limiting step can occur inside a component,
+and a second route can bypass a local throat. Conversely, a channel-to-void
+transition at a retained anchor establishes loss of all exits for that anchor.
+It does not count chambers or prove a distinct neck for each original mouth.
+
+## Scope and exclusions
+
+Optical exposure could measure the directions or solid angle from which a point
+or wall patch is visible. Declare the observation point, target and ray model for
+that measurement. In the [bent tube](../../docs/content/benchlab/synthetic/curved_tube_120/index.md)
+the straight chord is obstructed although the probe can follow the bend at 1.4 Å.
+Dynamic trapping and transport rates require additional physical assumptions.
+
+## Acceptance criteria
+
+Reproduce the shell bracket and the stated positive and closed controls from
+frozen inputs. Report the queried anchors, free-path or closure evidence and
+what remains unresolved at untested radii. Distinguish a localized throat from
+the limiting clearance on the best route between specified endpoints. Bring any
+proposed `Pocket` or `Groove` refinement to the maintainer with its supporting
+region, numerical bounds and a counterexample. [DFN resources and related studies](../DFND/component_motifs.md)

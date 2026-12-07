@@ -56,7 +56,8 @@ Component correspondence: a distinguished **node/atom** of a component.
 
 | Component element | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
-| residence/depth extremum | **`generic_point`** *(Feature0D)* | depth-point / pit / apex / summit / bifurcation / saddle_point / ridge_tip | ⏳ (depth_region motif exists) |
+| distinguished location on a feature | **`generic_point`** *(Feature0D)* | depth-point / pit / apex / summit / saddle_point / ridge_tip | Proposed landmarks. A local-capacity depth region can cover several nodes. |
+| localized meeting of corridors | possible junction landmark | bifurcation | Proposed. A junction may extend over a region. A representative point and the number of incident arms each need evidence. [Junction study](../pending_proposals/dfnd_channel_junctions.md) |
 
 ## Neutral
 
@@ -64,15 +65,15 @@ A resident component with `n_wall_faces == 0` receives the native `Percolating` 
 
 ## Motifs within a component
 
-Motifs describe internal or boundary substructure on identified support. An admitted `Mouth` has an independent public ID. The chamber and throat records in the dumbbell remain provisional entries on the parent.
+Motifs describe internal or boundary substructure on identified support. An admitted `Mouth` has an independent public ID. The chamber and throat records in the dumbbell remain provisional entries on the parent. The [DFN resource inventory](component_motifs.md) identifies what each query computes and which synthetic controls can test a proposed refinement.
 
 | Motif | What | Status |
 | --- | --- | --- |
 | `external_mouth` → `Mouth` | localized opening support on an eligible parent | ✅ |
 | `chamber` | candidate subregion (merge-tree basin) | 🔶 provisional |
-| `throat` / `bottleneck` | an internal constriction (merge-tree saddle); the closed form is a `neck` boundary | 🔶 provisional |
+| `throat` / `bottleneck` | an internal constriction in the local-capacity merge tree. The native `bottleneck` selects the most prominent throat. A physical limiting radius between specified endpoints needs a complete route analysis. | 🔶 provisional |
 | `funnel` | the **access** zone that *directs* solvent inward: a steady, appreciable narrowing of the clearance with depth (a directing truncated cone, distinct from a tube). `morphometrics['funnel']` = {gradient, steadiness, is_funnel}. NOT a leaf of `open_concavity` -- the tapering of a closed cavity is the `occlusion` descriptor, not a name | 🔶 provisional (gradient/steadiness thresholds, S12) |
-| `depth_region` | a topological-depth layer | ✅ |
+| `depth_region` | a connected part of one layer of equal hop distance from an exterior contact | Available in `local_capacity`. An enclosed component uses zero as its depth convention. |
 
 **Chamber roles** (refinements of a `chamber` motif by its position in the
 hierarchy -- the relocated `vestibule`/`ampulla`/`alcove` vocabulary): `vestibule`

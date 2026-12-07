@@ -1,21 +1,42 @@
-# DFND Component Motifs
+# Characterizing topographic features and motifs from the DFN
 
-This document defines the internal motif layer of DFND wet (concavity) components.
+A channel can have two openings, widen into a chamber, narrow at a throat and
+continue to the other end. The finite wet component answers where the probe
+can travel at this radius. Describing the chamber and throat also requires
+locating the widening and the constriction along that route. A **motif** records
+such structure on its parent. A public **topographic feature** has its own
+identity, spatial support and method of identification. An opening can supply
+a registered `Mouth` child. The dumbbell's provisional chambers are inspectable
+on their parent. [Native object model](object_model.md) · [Public feature map](../../docs/content/user/feature_hierarchy_doc.md)
 
-> **Terminology.** A motif is a sub-structure *of a component* (a geometric motif
-> over its atomic structure / spatial representation); see
-> [`object_model.md`](object_model.md) §2.
+## Resources for reading a DFN
 
-The goal is to keep the conceptual layering explicit:
+| Resource | What we can use today | What it can help us investigate |
+| --- | --- | --- |
+| Finite wet regions and their incidence | In `shared_faces`, a node is a connected region of probe centers inside one tetrahedron. A connected free patch of a shared face joins its incident regions. The same tetrahedron or face can support several distinct passages. | Track which side of a gate reaches each arm or chamber. The [six-atom control](../../docs/content/benchlab/synthetic/separated_gates/index.md) distinguishes routes sharing a carrier. |
+| Dry components and walls | Fully dry cells retain their source atoms, face neighbors and boundary evidence. The local-capacity model also describes wall and lining contacts with dry banks. | Identify which atoms and walls enclose a passage, separate two regions or leave one side open. Regional convexity or mixed relief needs its own supported surface measurement. [Dry topology](../../docs/content/dfnd/dry_topography.md) |
+| Connected openings on the exterior | The strict query gives each resolved opening on the finite hull its own patches and owning wet component. | Distinguish one opening spread across several faces from several exits reached through the same interior. Inspect physical openings and the children registered by the catalogue separately. |
+| Depth and routes | The local-capacity query groups connected nodes of equal minimum hop distance from the exterior. Its channel skeletons summarize routes through resident carriers for visualization. | Measure depth from each opening, find blind ends and locate junctions. A physical length needs a traversable route with stated units. [Current skeleton construction](../../topomt/dfnd/centerline.py) |
+| Node and gate capacities | Local residence and gate radii, the capacity merge tree, elongation, wall contacts and funnel profiles describe how the available space changes within a component. | Locate expansions and internal constrictions. Ask what radius can reach an anchor by its best complete route and whether another route bypasses the narrow step. |
+| Changes of probe radius | At fixed coordinates, atomic radii and hull, a larger probe has a subset of the smaller probe's free space. A region can lose openings, split or disappear. | Compare the regions containing the same physical anchor and their incident openings at each radius. Test where access is lost while residence persists. [Scale and dynamics](../../docs/content/dfnd/scale_and_dynamics.md) |
 
-1. Delaunay triangulation provides finite tetrahedra, faces, and hull faces.
-2. DFN provides wet nodes, permeable edges, `OCEAN`, and `external_links`.
-3. DFND decomposition produces wet `components`.
-4. Component analysis derives internal paths, motifs, and geometric descriptors.
+### Studies and the decisions they support
 
-`mouth`, `throat`, `bottleneck`, `chamber`, and related terms should not be
-used as primary `family` definitions. They are derived motifs or geometric
-realizations inside or around a wet `component`.
+| Scientific question | First independent controls | Study record |
+| --- | --- | --- |
+| Which part of a depression accommodates a probe that cannot escape? | A perforated shell with a bracketed transition, an upward-open groove and a thin tube that fragments | [Anchored fit and escape, Forgejo #178](../pending_proposals/dfnd_anchored_escape.md) |
+| Where do corridors meet and how many arms reach that junction? | A three-arm tube with verified paths, a bent through-tube and a ring with a verified circuit | [Channel junctions, Forgejo #179](../pending_proposals/dfnd_channel_junctions.md) |
+| What physical wall evidence warrants a channel or exposed-region name? | The regular and displaced cubic lattices with 49 matched openings, compared with a laterally enclosed tube | [Wall evidence and catalogue promotion, Forgejo #180](../pending_proposals/dfnd_channel_wall_evidence.md) |
+
+The studies are proposals. Their records distinguish the independent observations
+already available from the measurements still needed. The [laboratory checkpoint](notebook_laboratory_checkpoint.md)
+retains the case sequence and the maintainer's pending catalogue decision.
+
+A clearance in Å is a measurement on a named support. A widening, narrowing
+or junction can be a localized motif within the same channel. For a public
+child, specify what the user can locate, how to recover it and which relation
+connects it to the parent. A broad junction can have a degree even when the
+evidence leaves its representative point undetermined.
 
 ## 1. Operations
 
@@ -44,12 +65,10 @@ external_link = connected cluster of permeable boundary or hull contacts
                 between a component and OCEAN
 ```
 
-Default connectivity should be face-edge connectivity. Face-vertex connectivity
-may be tested later, but it can merge openings that touch only at one atom and
-should not be the first policy.
-
-A geometric `mouth` can be derived from an `external_link`, but `mouth` is not
-the primitive used for component-family classification.
+The local-capacity query groups admitted hull faces sharing a mesh edge.
+The shared-face query joins free boundary patches across a common edge only
+where a free interval connects them. An interior path can join two exits of the
+same component while the two boundary openings remain distinct. [Boundary definitions](../../docs/content/dfnd/exterior_and_boundaries.md)
 
 ### 1.3. Component Lumping
 
@@ -72,52 +91,30 @@ purpose is to support paths, motifs, and geometric realizations.
 
 ## 2. Canonical and Experimental Parts
 
-Canonical now (**implemented** on each `WetComponent`, see
-`topomt/dfnd/components.py`):
+Both queries report finite components and their exterior incidence. For
+`shared_faces`, the component carries region IDs, resolved physical opening
+IDs when available, and a classification scoped to its topological family.
+The enriched `local_capacity` result also exposes `external_mouth` motifs,
+`topological_depth`, connected `depth_regions` and provisional morphometrics.
+A shared-face motif must address the contributing regions and patches even when
+two of them share a carrier. [Component construction](../../topomt/dfnd/components.py) · [Shared-face network](../../docs/content/dfnd/network_and_decomposition.md)
 
-- DFND decomposition into components (a `component` is the graph object; its
-  spatial representation is its atoms — see [`object_model.md`](object_model.md));
-- external-link clustering, realized per component as `external_mouth` motifs;
-- unweighted topological depth from exterior-boundary nodes
-  (`component.topological_depth`) plus its depth regions
-  (`component.depth_regions`, also emitted as `depth_region` motifs).
+In the local-capacity hierarchy, `_attach_capacity_motifs` visits the component's
+admitted internal transit faces in descending order of `R_gate`. A basin carries
+its peak `R_residence`. When two basins join, the lower peak minus the gate radius
+gives the **prominence** of their separation. A join that clears the
+`min_persistence` floor yields a provisional throat and sibling chambers.
+Their `separation_radius` records the gate capacity at that join. Both
+`throat.child_chamber_keys` and `chamber.parent_throat_key` are recoverable.
+The native field `component.bottleneck` selects the most prominent throat.
+The widest route between two named anchors needs its own calculation.
 
-Candidate or experimental:
-
-- **chamber detection, throat detection, bottleneck ranking** — implemented as a
-  component's **internal sub-chamber hierarchy** (`_attach_capacity_motifs` in
-  `topomt/dfnd/components.py`): a capacity merge tree over the component's internal
-  **transit** faces (`R_gate`, descending) yields `throat_candidates` (join
-  saddles), `chamber_candidates` (the joined basins) and a `bottleneck`. Each basin
-  is a local maximum of `R_residence`; a join's **prominence** is the shallower
-  basin's peak minus the join `R_gate`, and a join clears the `min_persistence`
-  floor to become a throat. Building the tree over `transit_edge`s (not raw face
-  geometry) excludes sliver / intrusion-suspect faces by construction, so a
-  spurious wide face cannot forge a throat. Symmetric lobes are **co-equal
-  siblings** (same `separation_radius`), never a forced parent/child. Each feature
-  carries `separation_radius` — the probe radius at which it detaches from its
-  sibling (the join `R_gate`) — and navigable tree links (`throat.child_chamber_keys`,
-  `chamber.parent_throat_key`); `min_persistence` is only a mesh-noise floor, the
-  reported physical scale is `separation_radius` per feature. Validated on a four-toy
-  panel (`tests/test_dfnd_hierarchy.py`): a plain void (no structure), the symmetric
-  and asymmetric dumbbell (two chambers, one throat), the trilobed chain (three
-  chambers, two throats), plus probe-sweep stability and a persistence-floor pruning
-  test (no over-segmentation). These remain **ranked descriptors**, not a hard
-  classifier, until the policy is also validated on real systems (Q25).
-  This is the **resolution of L1.3** (nested concavities under a single-scale
-  `OCEAN`): a sub-pocket inside a larger concavity stays one wet component and is
-  *characterized* by this hierarchy, never re-segmented (which would reintroduce
-  shared-owner ambiguity, cf. Q17).
-- weighted depth; capacity-based lumping beyond the above; reduced motif graph.
-
-The same capacity merge tree is the natural seed for the multi-scale segmentation
-fix (the "Disease 1" over-segmentation in
-[`pathological_systems.md`](pathological_systems.md)): merging basins separated by
-low-persistence saddles is exactly the watershed-merge that reunifies
-over-segmented components.
-
-Candidate operations are reported as descriptors or diagnostics until their
-scoring and stability policies are fixed.
+The [hierarchy controls](../../tests/test_dfnd_hierarchy.py) cover a plain void,
+symmetric and asymmetric dumbbells, a trilobed chain, probe sweeps and the
+prominence floor. Equal lobes remain siblings. The candidates describe structure
+within their parent at one query. Locating a physical split at another probe
+radius requires a fresh connectivity check. Earlier segmentation hypotheses
+are recorded in the [synthetic diagnostics](pathological_systems.md).
 
 ### 2.1. Three distinct persistence axes
 
@@ -127,11 +124,11 @@ They must remain separate in APIs, records, and validation:
 1. **Capacity persistence within one query.** A fixed mesh and probe query are
    analyzed across capacity thresholds such as `R_gate`. This supports chamber,
    throat, bottleneck, and watershed-like motif ranking inside one component.
-2. **Probe-radius persistence across queries.** Components and motifs are matched
-   across a sweep of `R_probe`. This measures scale robustness and can reveal
-   events such as birth, split, merge, family change, or disappearance as probe
-   size changes. It does not by itself guarantee a correct segmentation of
-   subpockets within one component.
+2. **Probe-radius persistence across queries.** Follow corresponding regions
+   across a sweep of `R_probe`. For increasing radius under the fixed physical
+   model, a connected component can fragment or disappear. Traversing the sweep
+   in reverse can reveal mergers. Match retained anchors or spatial support and
+   keep every descendant when the parent splits.
 3. **Temporal persistence across trajectory frames.** Instantaneous results are
    matched across changing coordinates. This measures lifetime, breathing, and
    dynamic events and is defined in [`dynamic_topology.md`](dynamic_topology.md).
@@ -174,9 +171,11 @@ Depth regions are connected components induced by one depth layer:
 depth_region_k_i = connected component of depth_layer_k(D)
 ```
 
-This is topological depth, not geometric depth. A later weighted or geometric
-depth descriptor may use Euclidean distances, edge lengths, `R_gate`, or a
-resistance model.
+The depth is a count of hops. For a component with no exterior contact,
+`local_capacity` fills it with zeros by convention. Physical distance to an
+exterior opening is undefined there. An internal depth measurement would need
+a named reference, such as a chamber anchor. The [junction study](../pending_proposals/dfnd_channel_junctions.md)
+defines the proposed per-opening fields and how to interpret their levels.
 
 ## 4. Capacity Profiles
 
@@ -223,20 +222,12 @@ Paths should keep both graph identifiers and geometric realizations.
 
 A motif is an interpretable substructure derived from a `component`.
 
-Candidate motif types:
-
-- `external_mouth`: geometric realization of an `external_link`;
-- `throat_candidate`: low-capacity separator between an exterior-side region
-  and a deeper region;
-- `bottleneck`: lowest-capacity element on a path or between two regions;
-- `chamber_candidate`: deeper, relatively high-habitability region;
-- `subchamber`: chamber-like region inside a larger component;
-- `branch_region`: node or region where multiple internal paths diverge;
-- `dead_end`: terminal branch inside a component.
-
-Only `external_link` is currently canonical. The other motif names are useful
-but should remain candidate descriptors until exact scoring and persistence
-rules are validated.
+| Motif or measurement | Evidence and availability |
+| --- | --- |
+| External mouth and depth region | `local_capacity` records both on defined native support. A resolved strict opening has its own patches. |
+| Chamber, subchamber and throat | The local hierarchy proposes comparatively roomy regions and a constriction joining them. A throat can separate two enclosed chambers, both at undefined exterior depth. |
+| Bottleneck along a route | Specify the endpoints and how the route was chosen. The minimum clearance along one prescribed route bounds the radius attainable along the best route from below. |
+| Junction and blind end | The native `branched` flag tests for at least three exterior links. Localizing the region where arms meet, counting its arms and distinguishing an interior terminal are proposed analyses. |
 
 ## 7. Motif identity
 
@@ -277,6 +268,7 @@ Every graph motif should be traceable back to geometry:
 
 - tetrahedron ids;
 - face ids;
+- local region IDs and incident patch IDs for shared-face results;
 - atom ids;
 - residue ids;
 - coordinates;
