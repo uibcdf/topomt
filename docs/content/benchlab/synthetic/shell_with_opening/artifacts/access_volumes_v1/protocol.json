@@ -1,0 +1,20 @@
+{
+  "schema": "topomt.benchlab.shell-access-volume-protocol/1",
+  "case": "shell_with_opening",
+  "issue": "https://git.uibcdf.org/MolI/topomt/issues/178",
+  "source_sha256": "3a62da60d3812707f254d7a393f61e9f2f241fa103a9a546afa2d12d1d2b4b77",
+  "model_directory": "devguide/evidence/reference_validator_edge_volume_v1/original_retry/shell_with_opening",
+  "profiles_largest_first": ["profile_2", "profile_1", "profile_0"],
+  "support": "closed atomic-center hull of the full-precision validator model",
+  "section_axis": "y",
+  "section_boundary_nm": 0,
+  "sections": ["whole", "opposite_cap", "toward_cap"],
+  "targets": ["any hull opening", "origin"],
+  "anchor_nm": [0, 0, 0],
+  "continuous_sealed_range_nm": ["101/500", "299/1000"],
+  "minimum_enclosed_angstrom3": "491/50",
+  "requested_width_exponent": 24,
+  "reference": "Use the exact recorded binary64 probe and atomic inputs. Compare the whole-hull fit volume, opening count and region count at each cut. At the smallest probe the origin reaches the only opening. At the middle probe it fits and is enclosed. At the largest probe it is excluded. Opposite reference endpoints bound the smaller-minus-larger volume.",
+  "spatial_control": "Measure both halves of the hull with their shared plane at y = 0. Their sums must recover the whole-hull volumes within outward bounds. Access is decided in the full hull, including for paths that leave the measured half. The cap points toward positive y. No ordering of the measured gains is assumed.",
+  "continuous_control": "Check every subdivision and covering-atom inequality on the actual validator hull at the lower endpoint. Combine this with a strictly positive lower volume beyond the upper endpoint and monotonic fit."
+}
