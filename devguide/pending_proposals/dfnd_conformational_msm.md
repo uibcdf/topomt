@@ -1,11 +1,11 @@
 ---
 summary: Determine which associations between topographic features a conformational state model can recover.
 issue: https://git.uibcdf.org/MolI/topomt/issues/192
-status: open
+status: partial
 opened: 2026-12-06
 closed:
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab, topography]
 guard:
 normative:
@@ -55,9 +55,38 @@ remaining in either state distinguish their behavior one lag later.
 | 0.90 | −0.20 | −0.80 |
 | 0.60 | −0.05 | −0.20 |
 
-The two rows can use exactly the same structures and state populations. A
-second control should put both gate states inside a single MSM state to test
-whether the lost within-state association is reported.
+The two rows use the same structures and state populations. Assigning both
+gate configurations to a single state tests how much association a coarse
+partition hides.
+
+## Executed analytic controls (2026-12-07)
+
+The [BenchLab calculation](../../devtools/benchlab/conformational_msm.py)
+accepts the transition matrix, stationary populations, a physical model lag
+and the paired gate observations for each populated state. It gives the
+covariance from A now to B at the requested lag and separately retains the
+same-frame covariance measured on the member pairs. Members have equal
+weight within a state. The supplied populations weight the states. Missing
+observations require an explicit coverage decision before this calculation.
+
+The [regression](../../tests/test_benchlab_conformational_msm.py) recovers
+both table rows at a prescribed 2 ps lag and their analytic values at zero
+and two lags. Combining both configurations in a single state gives zero
+projected covariance and undefined projected correlation, while the measured
+same-frame covariance remains $-1/4$. An unequal-population control
+checks that the between-state term ($+1/18$) and within-state term ($-1/6$)
+can even give opposite signs for the projected and observed ($-1/9$)
+same-frame covariances. A directed three-state control checks the order of
+the two observations and invariance under a common permutation of state IDs.
+A reversible three-state model gives $-1/16$ in either site order after two
+lags, as required by detailed balance.
+
+These prescribed probabilities and clocks test the calculation. The next
+measurement needs two gates with independent geometric references at a fixed
+probe, identified on matched frames as in [#154](https://git.uibcdf.org/MolI/topomt/issues/154).
+Compare the projection with direct lagged pairs from held-out trajectories
+and report coverage and uncertainty. Different probes on the same geometry
+provide a radius series, with no conformational time variable.
 
 ## What was refuted
 

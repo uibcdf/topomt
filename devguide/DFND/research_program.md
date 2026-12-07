@@ -93,7 +93,10 @@ measure. It can also expose a mistake in DFND.
 | [#191 · Fragment occupancy within a pocket](../pending_proposals/dfnd_fragment_subpocket_accessibility.md) | On held-out proteins, compare the rank of experimentally occupied subpockets with and without DFND access while keeping volume, detector score and candidates fixed. |
 | [#154 · Association between distant gates](dynamic_topology.md#association-between-distant-features) | On two separate chambers, compare access, volume and lining-atom changes under known coupled and independent motions. Use D3Pockets and Pocketron as published comparators. |
 
-The synthetic implementation resumes with [anchored fit and escape](../pending_proposals/dfnd_anchored_escape.md).
+The first [anchored fit and escape controls](../pending_proposals/dfnd_anchored_escape.md)
+are measured on the shell and split gates. The first [conformational MSM control](../pending_proposals/dfnd_conformational_msm.md#executed-analytic-controls-2026-12-07)
+has an analytic answer. Measuring the association between two moving sites
+still requires fixed-probe observations on matched frames.
 The lysozyme and fragment studies are queued for the molecular phase. A positive,
 null or unresolved result belongs with its conditions and evidence in the case
 record. [Comparative findings protocol](../comparative_findings.md)

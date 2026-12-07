@@ -384,6 +384,14 @@ former needs a validated lag and transition weights for temporal predictions.
 The latter needs time-bound decisions, sampling weights and replayable replica
 histories. [Conformational MSM study](../pending_proposals/dfnd_conformational_msm.md) · [Adaptive sampling study](../pending_proposals/dfnd_adaptive_sampling_feedback.md)
 
+On the first analytic MSM control, two equally populated states give the same
+instantaneous gate covariance ($-1/4$). Changing the probability of staying
+in each state from 0.90 to 0.60 changes the covariance one lag later from
+$-0.20$ to $-0.05$. Combining the two configurations into one state retains
+their measured within-state anticorrelation but loses it in the state means.
+The next comparison needs matched sites and timed frame pairs from the same
+replica. [Executed controls and follow-up](../pending_proposals/dfnd_conformational_msm.md#executed-analytic-controls-2026-12-07)
+
 ## 7. Temporal Connectivity Matrix
 
 For a trajectory with `F` frames, DFND can define a connectivity probability:
