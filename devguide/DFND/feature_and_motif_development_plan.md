@@ -36,11 +36,12 @@ prepared. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Frozen shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Locate arbitrary anchors first. Then compare partitions at successive radii, partition the volume gain, and freeze the two-chamber tube with independently located necks before generalizing the radius tree. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Frozen shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Locate arbitrary anchors first. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
-| Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | Follow the [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) for the individual owners, prerequisites and tests. |
+| Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
+| First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |
 
 For a new fixture, commit the input, its units, the reference construction
 and the expected interval or spatial support before inspecting the proposed
@@ -124,6 +125,32 @@ opening to the same interior. In the thin tube, follow the midpoint from a
 two-mouth channel at 1.4 Å into one of four enclosed regions at 1.7 Å.
 These controls exercise interior communication, per-mouth access and component
 splitting independently. [Shell bracket](../../docs/content/benchlab/synthetic/origin_access_brackets.md) · [Dumbbell](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Pinhole shell](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) · [Thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
+
+### Access under bounded atomic radii
+
+Keep atom centers, hull, anchor and target window fixed. Vary each atomic
+radius within a declared interval. The largest admissible balls give the
+smallest free set and the smallest balls give the largest free set. A path
+in the former certifies access in every intermediate model. If even the
+latter has no exit and the anchor still fits with the largest balls, it
+is enclosed in every model. Exclusion even with the smallest balls proves
+exclusion throughout. Two admissible realizations with different outcomes
+prove model dependence. For correlated radius assignments, verify that both
+witnesses obey the specified constraints. A bound alone may be inconclusive.
+Apply the strict $c>r$ contact rule to every model. Report the atomic-radius
+bounds separately from numerical tolerances. The centers stay fixed here.
+[Numerical policy](numerical_policy.md) · [Independent validation study](https://git.uibcdf.org/MolI/topomt/issues/41)
+
+**First control.** Use the ideal 5.3 Å regular tetrahedron and its centroid.
+Allow each 1.70 Å atomic radius to vary independently by up to 0.02 Å.
+For the two equal-radius extremes, face clearance is $5.3/\sqrt{3}-R$,
+about 1.33996 and 1.37996 Å. The centroid fits even at 1.40 Å with
+$R=1.72$ Å. Certify escape at 1.30 Å for every admissible model and
+enclosure at 1.40 Å for every one. At 1.35 Å return the open $R=1.68$ Å
+and enclosed $R=1.72$ Å models as witnesses. Preserve the affected atom
+IDs, assumed bounds and which target each proof covers. The ±0.02 Å band
+is a choice for this experiment. A molecular band needs its own justification.
+[Ideal input and analytic thresholds](../../docs/content/dfnd/worked_tetrahedron.md)
 
 ### Probe-radius merge tree
 
@@ -235,6 +262,49 @@ with two necks, freeze a control with two independently located constrictions
 and distinguishable opening radii before inferring which side becomes
 accessible first. Loss of escape at a surviving anchor alone leaves the
 number and location of necks undetermined. [Tapered tube](../../docs/content/benchlab/synthetic/conical_channel/index.md)
+
+### Enclosed volume across probe radii
+
+For a fixed spatial support $S$ inside the center hull $H$, measure
+$V_{\rm fit}(r)=|S\cap F_r|$. Let $A_r$ contain every free center that can
+reach any physical hull opening along a path in $H$. A path may leave $S$.
+Measure $V_{\rm ocean}(r)=|S\cap A_r|$ and
+$V_{\rm enclosed}(r)=|S\cap(F_r\setminus A_r)|$ in Å³. Plot the three curves
+on the same radius axis. Sum every open region once even if it reaches
+several mouths. Check $V_{\rm fit}=V_{\rm ocean}+V_{\rm enclosed}$ against
+independent, outward volume bounds. Both $F_r$ and $A_r$ shrink as $r$ grows.
+The enclosed volume can grow when an exit closes and fall as the remaining
+space fills. For $u\le r\le v$, the endpoint volumes bound the entire interval.
+
+$$
+\max(0,V_{\rm fit}(v)-V_{\rm ocean}(u))\le V_{\rm enclosed}(r)
+\le V_{\rm fit}(u)-V_{\rm ocean}(v).
+$$
+
+Use opposite outward endpoints when subtracting volume bounds. Refine a
+radius interval if the resulting bounds leave the question unresolved.
+
+**Interval control on the shell.** Use $S=H$ and the full-precision model
+identified in stage 1. The reference gives zero enclosed volume at 1.4 Å,
+about 9.82843 Å³ at 3.0 Å, and zero habitable volume at 5.0 Å. It also gives
+a stronger test over a continuum. At 2.02 Å, replay the 218 covering
+subtriangles on the 128 facets of the validator hull. Their vertices lie
+strictly inside their respective expanded balls. The balls are convex and
+the partitions cover every face, so the hull stays sealed at every larger
+radius. The independently verified lower volume at the recorded 3.0 Å
+exceeds 9.82 Å³. Every one of those center positions still fits at every
+smaller radius. Hence **more than 9.82 Å³ are habitable and enclosed for
+every probe from 2.02 through 2.99 Å**. This is a reference prediction for
+DFND. Replay the point controls, then require the interval claim to carry
+its enclosure and volume evidence. A finite list of agreeing samples leaves
+the intervening radii unverified. [Hull cover and subdivisions](../../docs/content/benchlab/synthetic/shell_with_opening/artifacts/access_bracket_v2/certificate.json) · [Validator model](../evidence/reference_validator_edge_volume_v1/original_retry/shell_with_opening/profile_1/model.json) · [Volume bounds](../evidence/reference_validator_edge_volume_v1/original_retry/shell_with_opening/profile_1/verification.json)
+
+For each enclosed chamber, retain the smaller-radius openings it previously
+reached, or mark it already enclosed at the start of the sweep. This preserves
+the difference between a one-mouth recess and a chamber that lost both exits
+of a channel. Use the groove as an open control at its verified probes. A
+claim that an entire valley stays open needs coverage of its support and
+radius interval under stage 4.
 
 ## 4. Measure local exits and lateral enclosure
 

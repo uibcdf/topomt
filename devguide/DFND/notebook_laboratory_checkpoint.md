@@ -11,12 +11,15 @@ point and returns the evidence for each answer. The six-atom case tests two
 regions in one tetrahedron. A disagreement with the reference goes back to
 the maintainer with the reproducer before changing DFND.
 
-The [geometric stages](feature_and_motif_development_plan.md) cover radius
-sweeps, depth, junctions, walls and shared atom-pair edges. The [probe study
-itinerary](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab)
-gives the separate tests for equilibrium, walks, funnels, physical times and
-maximum caliber. These are planned deliveries. The latest executed common
-replay covers 33 of 72 geometries and 75 probe profiles, detailed below.
+The first radius sweep adds the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii)
+and the [atomic-radius uncertainty control on the ideal tetrahedron](feature_and_motif_development_plan.md#access-under-bounded-atomic-radii).
+Once disjoint volumes are available, check [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume).
+The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).
+The [geometric stages](feature_and_motif_development_plan.md) and the
+[probe studies](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab)
+give the remaining dependencies and tests. These are planned deliveries.
+The latest executed common replay covers 33 of 72 geometries and 75 probe
+profiles, detailed below.
 
 ## Thin-tube radius series and cubic lattice windows (2026-12-05)
 

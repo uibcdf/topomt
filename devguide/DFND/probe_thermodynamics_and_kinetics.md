@@ -91,6 +91,56 @@ Separate walks at fixed radii supply first-passage statistics. Applying the
 work identity requires the equilibrium preparation and a defined change of
 the interaction. [Jarzynski](https://doi.org/10.1103/PhysRevLett.78.2690)
 
+### Wall area from the change in habitable volume
+
+Which atoms form the wall experienced by the probe center? Fix the atomic
+model, the hull and a spatial support $S$ such as the entire hull. Let
+$V_{\rm fit}(r)$ be the habitable center volume in $S$, including enclosed
+space. On each atom's sphere of radius $R_i+r$, measure the area $A_i(r)$
+inside $S$ that faces free space. Portions covered by another expanded ball
+are buried. The fixed artificial boundary of $S$ contributes no moving
+wall. At regular radii, increasing $r$ moves each exposed piece outwards
+at unit speed. Consequently
+
+$$
+-\frac{dV_{\rm fit}}{dr}=\sum_i A_i(r),\qquad
+V_{\rm fit}(r_1)-V_{\rm fit}(r_2)=\int_{r_1}^{r_2}\sum_i A_i(r)\,dr .
+$$
+
+Use the finite-interval identity to compare independently measured volumes
+(Å³) and spherical areas (Å²) with their errors. A component can lose an
+entire connection to the ocean at a single radius, so this identity uses
+total habitable volume on the fixed support. To label a chamber wall at a
+given probe, identify the incident free region on each patch. Split patches
+where ownership changes and retain ambiguous coincident-atom assignments
+while counting their union once. For the configurational free energy at fixed
+temperature on the same finite support, this gives
+$d(F_{\rm conf}/k_BT)/dr=\sum_i A_i/V_{\rm fit}$ where the volume is positive
+and differentiable. [Volume and surface area of parallel sets](https://arxiv.org/abs/0905.3279)
+
+**Analytic control.** Use the [ideal tetrahedron](../../docs/content/benchlab/synthetic/regular_tetrahedron/artifacts/regular_tetrahedron_v1/input.json)
+with edge 5.3 Å and atomic radius 1.70 Å. At probe 0.80 Å the four expanded
+balls are disjoint. Each sphere contributes the solid angle
+$\Omega=3\arccos(1/3)-\pi$ times $(1.70+0.80)^2$. Recover four equal areas
+and **13.78214 Å²** in total. Between 0.70 and 0.90 Å the sectors remain
+disjoint. Their exact occupied volumes are $\Omega(R_i+r)^3/3$ apiece.
+Use their difference across this interval to check the area integral.
+[Existing sector-volume control](../../tests/test_volume_reference.py)
+
+**Chemical weighting.** Keep source atom, wall patch, incident region and
+probe with each area. For a declared partition into polar, apolar and
+unassigned patches, divide each area by the chamber's total wall area and
+report annotation coverage. A zero denominator gives an undefined fraction. As
+a mapping control, freeze a derived tetrahedron with one radius of 1.30 Å
+and three of 1.70 Å. At probe 0.80 Å a synthetic label on the smaller
+atom gets $2.10^2/(2.10^2+3\times2.50^2)$ of the area, about 19.0%.
+Changing only the labels must preserve the geometry. To test partial burial,
+return to four equal radii at probe 1.00 Å. Adjacent expanded balls now
+overlap. Compare each wall area with an independent calculation of the
+three buried spherical caps clipped to its vertex sector. Regional polarity
+uses qualified molecular annotations and the exposed patches of the particular
+feature. [Regional physicochemistry study](../pending_proposals/topographic_physicochemistry.md)
+
 ### What an ensemble of visits measures
 
 For a specified source, distinguish the probability of *ever reaching* a node,
@@ -276,7 +326,7 @@ uncertainty and any undetermined rate scale.
 
 | Study and owner | What can start with today's evidence | What qualifies the result |
 | --- | --- | --- |
-| [Equilibrium weights, #182](../pending_proposals/dfnd_probe_configurational_weights.md) | Reproduce the frozen shell ratio and its uncertainty. Local volumes for split carriers still need measurement. | Bound disjoint regions, conserve total chamber weight under subdivision, and recover the shell free-energy and entropy differences. |
+| [Equilibrium weights, #182](../pending_proposals/dfnd_probe_configurational_weights.md) | Reproduce the shell ratio. The ideal tetrahedron supplies analytic volume and wall-area controls. | Bound disjoint regions, check subdivision and recover the shell free-energy and entropy differences. Then verify the [wall area by atom](#wall-area-from-the-change-in-habitable-volume) against the change in habitable volume. Its chemical application belongs to [#151](https://git.uibcdf.org/MolI/topomt/issues/151). |
 | [Kinetics in graph steps, #183](../pending_proposals/dfnd_patch_first_passage.md) | Reproduce the frozen pinhole pilot from the origin and both mouths. It has no seams. | Match physical crossing counts and areas on independent controls. Check probabilities, visits, survival and conditional passage times against propagation or sampled paths with error estimates. Recover the three-state waiting and flight controls and the disconnected dumbbell. |
 | [In-hull funnel, #184](../pending_proposals/dfnd_in_hull_funnel.md) | Reproduce the analytic strip and freeze a fixture with an independently identified shelf, entrance and core. | Check wall-restricted geometric reach first. Use the qualified walk for the conditional capture map. Compare success, detachment and escape for each landing patch against positive and negative controls. |
 | [Diffusive clock, #185](../pending_proposals/dfnd_probe_diffusive_clock.md) | Exercise the reflecting/absorbing interval. A DFN prediction in seconds requires local volumes, calibrated conductances and an independent time reference. | Predict held-out times, report error under refinement and test the dependence on the entrance into each region. |

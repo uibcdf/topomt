@@ -350,8 +350,45 @@ Interpretation:
 - `M[i, j]` close to 0 means stable separation;
 - intermediate values indicate breathing, gating, or conformational switching.
 
-This matrix is one of the cleanest ways to summarize dynamic pocket topology.
-It also avoids voxel grids and global structural fitting.
+Permuting the frames leaves this matrix unchanged. An actual passage can
+depend on the order in which gates open.
+
+### Passage through two gates in time order
+
+**First BenchLab trajectory for probe passage, planned under [Forgejo #187](https://git.uibcdf.org/MolI/topomt/issues/187).**
+Put two gates in series between a source and a target, with a habitable
+chamber between them. Keep the outer hull fixed. Give a probe of fixed
+radius $r$ one opportunity to start on the source side and reach the target
+before a deadline. Leaving the hull ends the trial. A geometric passage is
+a continuous center position $x(t)$ in the hull with
+$\lVert x(t)-a_i(t)\rVert>R_i+r$ for every atom throughout the passage,
+including any wait in the chamber.
+
+| Schedule | Independent expectation for a probe starting on the left |
+| --- | --- |
+| Left gate opens once, then right gate opens once | The probe can enter the chamber, wait through the interval with both gates closed and leave through the right gate. |
+| Same openings in reverse order | By the time the probe can enter the chamber, the right gate has closed for the remainder of this trial. |
+
+Freeze source and target positions, atom radii, continuous atom motions,
+opening windows, frame times, common deadline and the allowed domain before
+running DFND. Use the same starting side for both schedules and enough
+time for the prescribed forward path. Certify that the middle chamber can
+hold the probe, each gate separates its two sides when closed, there is
+no bypass inside the hull and the gates are never open simultaneously.
+The per-gate open fractions and the fractions of frames showing an
+end-to-end channel must agree for the two schedules.
+
+**Acceptance.** For the forward schedule produce a continuous crossing and
+waiting witness. With fixed radii and piecewise-linear atom and probe paths,
+the squared distance for each pair is quadratic between successive motion
+knots. Check its minimum on the entire time interval against the squared
+sum of radii. For the reverse schedule verify a separation in space and
+time covering every admissible route until the deadline. Re-sample the same
+declared motion more coarsely and retain which conclusions can still be
+certified. When only snapshots are supplied, record unresolved gaps wherever
+the motion between them could change the answer. A match between features in
+adjacent frames supplies identity evidence. Transit probabilities and physical
+rates additionally require a transport law. [Ensemble tracking, #154](https://git.uibcdf.org/MolI/topomt/issues/154) · [Study record](../pending_proposals/dfnd_time_ordered_gates.md) · [Time-respecting paths](https://arxiv.org/abs/1101.5913)
 
 ## 8. Matching Strategy Between Frames
 

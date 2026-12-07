@@ -104,3 +104,9 @@ what remains unresolved at untested radii. Distinguish a localized throat from
 the limiting clearance on the best route between specified endpoints. Bring any
 proposed `Pocket` or `Groove` refinement to the maintainer with its supporting
 region, numerical bounds and a counterexample. [DFN resources and related studies](../DFND/component_motifs.md)
+
+For the first radius sweep, retain the shell's habitable, open and enclosed
+volumes over the whole hull. Verify its continuous lower bound and trace
+the openings that previously reached a sealed chamber. Exercise robust open,
+robust enclosed and model-dependent access on the tetrahedron with bounded
+atomic radii. [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)

@@ -55,3 +55,8 @@ source-dependent occupation of an excursion has its own experiment.
 - Qualify the individual volumes on a split-carrier control and conserve
   chamber weight under subdivision. Distinguish proved zero, positive and
   unresolved volume in every reported ratio.
+- Check the loss of habitable volume over a radius interval against the
+  integral of the exposed expanded-sphere areas. Recover equal contributions
+  on the ideal tetrahedron, unequal contributions on its authored variant
+  and exposed areas on a partially buried control. Retain source atoms
+  and incident regions for regional chemistry. [Wall-area study](../DFND/probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)

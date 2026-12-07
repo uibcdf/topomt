@@ -83,6 +83,11 @@ surface contributions and the distribution/connectedness of chemical patches.
 Keep atomic, unique-residue and area-weighted quantities distinct. Equal global
 fractions do not imply equal spatial organization.
 
+For the native hard-probe route, use the source-mapped exposed portions of
+expanded atomic spheres that face the particular region. The planned
+tetrahedron controls check geometric area and assigned fractions before
+using molecular annotations. [Wall-area protocol and synthetic controls](../DFND/probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) · [Volume study, Forgejo #182](https://git.uibcdf.org/MolI/topomt/issues/182)
+
 Changing annotation on fixed geometry does not change a feature's topological
 family. A change of chemistry that alters atoms, radii or another geometric input
 requires corresponding geometry/application reassessment. State, structure,
