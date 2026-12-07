@@ -5,69 +5,40 @@ This document details the vision for extending DFND to the temporal dimension
 
 The DFND-native dynamic topology model is described in more detail in
 [`dynamic_topology.md`](dynamic_topology.md). This document keeps the broader
-4D and pharmacophore-oriented perspective.
+4D and pharmacophore-oriented perspective. The pharmacophore examples below
+are research proposals. Their interpretation requires a matched feature and
+independent chemical evidence.
 
-## 1. 4D Topography: Explicit Topological Tracking
+## 1. Following a topographic feature in time
 
-Conventional dynamic pocket analysis often relies on grid occupancy (voxel frequency), which loses topological identity, requires structural alignment, and depends on arbitrary grid spacing.
+A tetrahedron has four source atoms and a triangular face has three. Their
+atom identities survive molecular motion, while Delaunay flips can change
+which tetrahedra exist. A single tetrahedron may contain two disconnected
+passages. The strict DFN retains each region and its incident free face
+patches. Track the feature using these supports and the lining atoms. Record
+an ambiguous match, a split or a merge when the evidence calls for it.
+[Identity across frames](dynamic_topology.md#shared-face-connectivity-and-trajectory-cost)
 
-DFND enables **Explicit Topological Tracking** because the fundamental units—tetrahedra defined by atomic quadruplets—are intrinsic to the molecular graph and persistent across time.
+For a segment with established correspondence, a frame-by-support array is
+a convenient view for comparing volume, clearance or access. Keep the sample
+times, units and a validity mask. A missing carrier or an unresolved feature
+has no measured clearance. A track can end while the atoms remain present.
 
-### 1.1. Persistent vs. Instantaneous Graph
-*   **Tetrahedron Identity:** A tetrahedron is uniquely defined by 4 atom indices $(A_1, A_2, A_3, A_4)$. These indices are constant throughout the trajectory (assuming covalent topology is preserved).
-*   **Face Identity:** A face is uniquely defined by 3 atom indices $(A_1, A_2, A_3)$.
-*   **Result:** The **Base Topology** (Potential Nodes and Edges) is invariant. What changes frame-to-frame are the **Numerical Properties** of these elements:
-    *   `R_residence(t)` (Habitability over time)
-    *   $R_{gate}(t)$ (Permeability over time)
+## 2. Pocket breathing and association between sites
 
-This allows us to track features by their *atomic definition* rather than their spatial position.
+A chamber may retain its interior volume while its throat closes to a specified
+probe. Follow the interior and its connection to the exterior in each frame.
+A gate at a second site can open at the same time even if the sites have no
+shared atoms or interior path. This is a testable association. Global domain
+motion is one possible explanation. Identifying a functional allosteric pathway
+requires independent structural or perturbation evidence tied to function.
+[Two-site test and comparative methods](dynamic_topology.md#association-between-distant-features)
 
-### 1.2. The Topological Tensor (Implementation Strategy)
-Since the number of tetrahedra $N_{tet}$ is constant (relative to the reference triangulation), we can load the entire dynamic topography into memory as a **Tensor**:
-
-$$ \mathcal{T} \in \mathbb{R}^{F \times N_{tet} \times P} $$
-
-Where:
-*   $F$ is the number of frames.
-*   $N_{tet}$ is the number of tetrahedra.
-*   $P$ are the properties ($R_{residence}$, $R_{gate}$ of max face, etc.).
-
-**Computational Advantage:** Queries like "Calculate the average volume" or "Find when the gate opens" become instantaneous matrix operations (e.g., `numpy.mean(axis=0)`, `numpy.where(...)`), avoiding the need to re-loop over geometry for every frame.
-
-*Note on Triangulation Stability:* While large deformations might theoretically flip Delaunay edges, for equilibrium fluctuations, the reference triangulation is often robust enough. If re-triangulation is strictly necessary, mapping can still be achieved via the invariant "Lining Atoms" sets.
-
----
-
-## 2. Temporal Tracking and Event Detection
-
-Using this tensor framework, we can detect discrete topological events that are invisible to static analysis.
-
-### 2.1. Pocket Breathing (Integrity Profile)
-Instead of re-clustering pockets every frame and solving the "Correspondence Problem" (Is this pocket A or B?), we simply monitor the state of the constituent tetrahedra of a reference pocket.
-
-1.  **Definition:** Define Pocket $P_0$ in the reference frame (e.g., crystal structure). Get its list of `wet` tetrahedra.
-2.  **Monitoring:** For each frame $t$, check the state of *these specific tetrahedra*.
-    *   **Collapse:** How many have become `dry`? (Volume contraction).
-    *   **Breach:** Have any boundary faces become `MOUTH`s? (Opening to solvent).
-3.  **Result:** A time-series profile of "Pocket Integrity." This unambiguously tracks the *same* physical cavity, regardless of how much it moves or deforms.
-
-### 2.2. Gating Events (Allosteric Detection)
-We can monitor the time-series $R_{gate}(t)$ for all internal faces.
-*   **Variance Analysis:** Identify faces with high variance in $R_{gate}$ that frequently cross the critical threshold $R_{probe}$. These are the **Molecular Gates**.
-*   **Allostery:** Correlate the $R_{gate}(t)$ of a distal gate with the Volume$(t)$ of the active site. High correlation implies a topological allosteric pathway.
-
-### 2.3. Temporal Connectivity Matrix
-We can construct a matrix $\mathbf{M}$ where $M_{ij}$ represents the **probability** that tetrahedron $i$ and tetrahedron $j$ belong to the *same connected component* over the trajectory.
-
-$$ M_{ij} = \frac{1}{F} \sum_{t=1}^{F} \mathbb{I}(\text{Path exists between } i \text{ and } j \text{ at time } t) $$
-
-*   $M_{ij} \approx 1.0$: **Stable Core.** These regions are always connected.
-*   $M_{ij} \approx 0.5$: **Transient/Flexible Region.** Connected only during specific conformational states ("Breathing").
-*   $M_{ij} \approx 0.0$: **Steric Barrier.** Permanent separation.
-
-**Benefit:** This generates a "Topological Stability Heatmap" without needing any structural alignment. It reveals the dynamic segmentation of the protein interior.
-
----
+The fraction of equally weighted, jointly observed frames in which two anchors
+are connected summarizes instantaneous access over those observations. Report
+the denominator and the unresolved frames. A physical passage through moving
+gates can also depend on their opening order.
+[Time-ordered passage](dynamic_topology.md#passage-through-two-gates-in-time-order)
 
 ## 3. Semantic 4D Analysis
 
@@ -91,10 +62,12 @@ top of the dynamic DFND graph, not as the foundation of the tracking model.
 The core tracking units are tetrahedra, faces, gates, external links, pockets, voids,
 and channels.
 
-DFND offers a unique platform for this because, unlike grid methods (which yield diffuse interaction clouds), DFND provides **discrete, semantic anchor points** via the `wet` and `COAST` nodes.
+One proposed use is to associate a free region near the wall with the atoms
+that line it in each frame.
 
 ### 4.1. The Idea: Nodes as Pharmacophoric Anchors
-Each node (tetrahedron) is defined by 4 atoms. We can assign a pharmacophoric label to the node based on the chemical nature of those atoms.
+A tetrahedron locates a candidate region. The atom contacts of the particular
+region provide the support for a proposed pharmacophoric label.
 
 *   **Interaction Points (`COAST`):** If a `COAST` node touches a specific atom type:
     *   Touches Lys (Nζ) $\to$ **H-Bond Donor / Positive Charge**.
@@ -103,18 +76,19 @@ Each node (tetrahedron) is defined by 4 atoms. We can assign a pharmacophoric la
     *   Surrounded by Leu/Val $\to$ **Hydrophobic Volume**.
 
 ### 4.2. Consensus Dynamic Pharmacophore
-By aggregating the topological tensor with these labels over the trajectory ($F \times N_{tet}$):
+For frames with a resolved regional correspondence, the proposal has three steps.
 
 1.  **Persistence Filter:** Identify nodes that remain Topologically Stable (`wet` or `COAST`) for $> X\%$ of the simulation time.
 2.  **Feature Stability:** Among persistent nodes, select those that **Chemically Stable** (consistently present the same pharmacophoric feature, e.g., "Always Hydrophobic").
-    *   *Noise Filtering:* A point that appears and disappears in 1 ns is irrelevant noise. One that persists 80% of the time is a **Pharmacophoric Hotspot**.
+    *   Record the observed lifetime, cadence and missing samples before interpreting a transient point. A functional hotspot needs additional evidence.
 3.  **3D Model Generation:**
     *   Cluster centroids of stable `wet` nodes define the **Ligand Volume**.
     *   Stable `COAST` nodes define the **Interaction Points** (vectors/arrows).
     *   **Result:** A 3D pharmacophore model (spheres and vectors) directly exportable to VS tools like **RDKit**, **Pharmer**, or **LigandScout**.
 
-### 4.3. The "Internal Frame" Advantage
-This is a massive technical advantage of DFND over grid methods.
-*   **Grid Methods:** Require perfect structural alignment. If the protein domain moves or rotates, the grid blurs.
-*   **DFND:** Uses **Internal Definition**. The node is defined relative to atoms $A_1..A_4$. If the domain moves, the tetrahedron moves with it. The pharmacophore point travels with the protein.
-*   **Implication:** **No Alignment Required.** The resulting model inherently captures the **conformational selection** of the pocket, fitting the ensemble of accessible shapes rather than a single static snapshot.
+### 4.3. A local molecular frame
+
+Matched lining atoms provide a local frame for comparing candidate interaction
+points on a moving domain. Retain the atom mapping and any uncertainty when
+the pocket splits, merges or changes support. A comparison with a spatial
+grid should give the grid method the same domain-alignment information.

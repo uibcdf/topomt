@@ -202,15 +202,13 @@ DFND should use a hierarchy of identity evidence.
 
 ### 3.1. Stable Internal Identity
 
-When the Delaunay element remains present, identity is direct:
-
-- same tetrahedron atom quadruplet means same network node;
-- same face atom triplet means same network edge or gate;
-- time series such as `R_residence(t)` and `R_gate(t)` are attached directly to
-  those internal identifiers.
-
-This is the strongest DFND advantage. A pocket can move, deform, or rotate
-with the protein without requiring a global structural alignment.
+The same quadruplet or triplet identifies a tetrahedral carrier or triangular
+face whenever it exists in a frame. One carrier can hold multiple free regions,
+and a face can hold multiple free patches. To follow a strict passage, record
+which patch reaches which region. A Delaunay flip can remove the carrier while
+the pocket persists. Lining atoms, spatial anchors and lineage events then
+provide correspondence evidence. Record an ambiguous match explicitly.
+[Tested matching behavior](../../docs/content/dfnd/scale_and_dynamics.md#existing-matching-and-tracks)
 
 ### 3.2. Component-Level Identity
 
@@ -335,6 +333,56 @@ Network-level metrics:
 - component stability heatmap;
 - dynamic bottleneck map;
 - graph communities that persist across the trajectory.
+
+### Association between distant features
+
+Two pockets can belong to different finite wet components in every frame and
+still open or close together. For each one, choose a persistent location and a
+question with a physical interpretation, such as whether a sphere of a given
+radius can reach the location from the exterior. A user should be able to
+inspect both `Topography` features, the gates or mouth patches that changed,
+their separation, and the frames that support an association. An association
+between two time series does not add a traversable edge to either DFN.
+[Owning ensemble study, #154](https://git.uibcdf.org/MolI/topomt/issues/154)
+
+**First comparative test.** Freeze two nonadjacent chambers with disjoint wall
+atoms, a fixed probe, and independently controlled throats. Keep the chamber
+volumes constant within a stated tolerance while changing access. Use schedules
+with the same individual opening frequencies. Include synchronous and opposing
+changes, a deliberately imposed delay, independent gates with comparable
+persistence, and a common hinge that drives both. Solve each opening from the
+prescribed geometry before inspecting DFND. For the common hinge, report the
+association both across the whole trajectory and within hinge-angle ranges
+with adequate sampling. Report constant gate states as such, since a normalized
+correlation there is undefined. This tests how much the shared motion explains.
+The imposed delay tests timestamp recovery on a driven system. The
+[sequential-gates study](#passage-through-two-gates-in-time-order)
+asks a different question about one probe crossing a chamber.
+
+Start with the joint open/closed table and the signed cross-covariance at
+prespecified physical lags. Define the two geometries and separation before
+looking for a signal. Keep pair counts and missingness at each lag. Record
+actual times, probe, imaging, atom mapping, splits, merges and uncertain
+matches. A resolved closure is an observation. A missing or unmatched frame
+has no measured state. Build pairs within each continuous replica and compare
+independent repetitions. Use a null that preserves each series' persistence,
+such as pairing independent replicas, and account for searching many sites or
+lags. In a stationary reversible equilibrium control, the cross-covariance
+of two instantaneous position-based observables is symmetric on exchanging
+the sites. A functional allosteric interpretation needs independent evidence.
+
+Compare DFND access and lining supports with a volume-only trace on the same
+sites. D3Pockets studies pocket correlations, while Pocketron measures the
+time-dependent exchange of atoms between neighboring pockets. Document what
+each observable detects, including comparable results and questions outside
+a method's scope. [D3Pockets](https://pubmed.ncbi.nlm.nih.gov/31265282/) · [Pocketron](https://pmc.ncbi.nlm.nih.gov/articles/PMC5620967/)
+
+Two follow-ups use these observations in different ways. A conformational MSM
+can project them onto the molecule's states and transitions. An adaptive sampler
+can use the most recent measured opening to select the next replicas. The
+former needs a validated lag and transition weights for temporal predictions.
+The latter needs time-bound decisions, sampling weights and replayable replica
+histories. [Conformational MSM study](../pending_proposals/dfnd_conformational_msm.md) · [Adaptive sampling study](../pending_proposals/dfnd_adaptive_sampling_feedback.md)
 
 ## 7. Temporal Connectivity Matrix
 

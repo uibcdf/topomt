@@ -40,11 +40,12 @@ pocket-volume number.
   constriction, buriedness (`face_depth`), internal depth structure
   (`topological_depth` / `depth_regions`), and internal throats/chambers — a
   *shape*, not a scalar.
-- **Dynamic characterization (the frontier value).** TopoMT ingests
-  trajectories, and the lineage layer tracks a cavity with stable identity across
-  frames: persistence, volume fluctuation, gate breathing (`R_gate(t)`),
-  open/close behaviour, and cryptic pockets that appear only in motion. Static
-  tools cannot do this by construction.
+- **Dynamic characterization.** TopoMT can compare strict DFN results across
+  frames and record component splits and merges. For a pair of distant features,
+  the research question is whether changes in access through identified gates
+  reveal an association beyond pocket-volume changes. Molecular correspondence
+  and the strength of the association each need evidence.
+  [Dynamic study and controls](dynamic_topology.md#association-between-distant-features)
 - **A topological fingerprint.** The whole cavity *network* — pockets + channels
   + voids + their connectivity via dry interfaces — as a comparable descriptor
   for structural comparison, clustering, or ML features. A volume cannot.
@@ -56,8 +57,12 @@ them needs an external baseline to be worth offering.
 
 Framed as characterization the user *gains*, not benchmarks to *win*:
 
-- **Cavity dynamics.** Persistence, gate breathing, open/close kinetics over MD —
-  new observables the transit/gate model yields for free.
+- **Cavity dynamics.** Measure how often two tracked gates open together or
+  in opposition in independent MD runs. A conformational MSM can predict the
+  association between state means over its validated lag times. Live DFND
+  observations can also guide selection of the next replicas in an adaptive
+  experiment.
+  [Conformational MSM, #192](../pending_proposals/dfnd_conformational_msm.md) · [Adaptive sampling, #193](../pending_proposals/dfnd_adaptive_sampling_feedback.md)
 - **Cryptic pockets.** Transient pockets that open/close, detected over MD +
   lineage — territory where static tools fail.
 - **Ligand ingress/egress + tunnel tracking.** Channel + gate + (future)
@@ -86,6 +91,7 @@ measure. It can also expose a mistake in DFND.
 | [#189 · Six atoms and two permeable gates](../pending_proposals/dfnd_separated_gates_comparators.md) | Locate each original result relative to the known passage at 1.0 Å and complete barrier at 1.4 Å. A pocket location and a gate-to-gate path answer separate questions. |
 | [#190 · Two mouths in lysozyme](../pending_proposals/dfnd_2lyz_mouth_comparison.md) | In the frozen 2LYZ pilot, map the two OpenCASTp mouths and the single DFND opening. Independently check which passages exist under a shared exterior definition. |
 | [#191 · Fragment occupancy within a pocket](../pending_proposals/dfnd_fragment_subpocket_accessibility.md) | On held-out proteins, compare the rank of experimentally occupied subpockets with and without DFND access while keeping volume, detector score and candidates fixed. |
+| [#154 · Association between distant gates](dynamic_topology.md#association-between-distant-features) | On two separate chambers, compare access, volume and lining-atom changes under known coupled and independent motions. Use D3Pockets and Pocketron as published comparators. |
 
 The synthetic implementation resumes with [anchored fit and escape](../pending_proposals/dfnd_anchored_escape.md).
 The lysozyme and fragment studies are queued for the molecular phase. A positive,
