@@ -1,5 +1,25 @@
 # DFND notebook laboratory checkpoint
 
+## Implementation progress for the two plans
+
+**2026-12-07.** The indicator counts completed stages or studies. Each row
+in its plan's delivery table has equal weight and earns one unit when its
+acceptance criteria have reproducible evidence. Partial work is listed
+separately. The percentage measures deliveries, each of which can take a
+different amount of work. Update the evidence when a control passes and the
+count when a delivery is accepted. If the scope changes, record the new
+denominator and the reason.
+
+| Plan | Complete | Progress within an open delivery |
+| --- | ---: | --- |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **1 of 6 stages (16.7%)** | Stage 1 locates an anchor, its finite component and reachable openings. In stage 2, Python and Rust pass **3 of the 4 initial radius-sweep controls** on the shell escape bracket, the sealed dumbbell and the pinhole shell. The thin tube is next. The merge tree and the bounded-atomic-radius study also belong to this stage. [Point-query tests](../../tests/test_dfnd_anchor.py) |
+| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
+
+The immediate priority is static geometry. The second plan also uses fixed
+atomic coordinates while the probe moves. Changes of molecular conformation
+across trajectory frames, conformational MSMs and adaptive sampling have a
+[separate itinerary](dynamic_topology.md) and lower priority.
+
 ## Where to resume implementation (2026-12-07)
 
 Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
@@ -8,11 +28,13 @@ and exclusion at 5.0 Å. Both strict backends reproduce the stored escape bracke
 and locate the two separate regions inside one tetrahedron of the six-atom
 control. [Measured results and reference inputs](../pending_proposals/dfnd_anchored_escape.md)
 
-Next use the sealed dumbbell and the pinhole shell to distinguish access to
-another interior point from access to individual mouths. The [implementation
-handoff](feature_and_motif_development_plan.md#implementation-handoff) gives
-the expected outcomes. A disagreement with the independent evidence goes to
-the maintainer with the reproducer before changing DFND.
+The sealed dumbbell now distinguishes interior communication from access to
+the hull. In the pinhole shell, the same interior point gains or loses a
+specific off-axis mouth as the probe changes. Next follow the midpoint of the
+thin tube from its two-ended channel into one of four enclosed regions. The
+[implementation handoff](feature_and_motif_development_plan.md#implementation-handoff)
+gives the expected radii. A disagreement with the independent evidence goes
+to the maintainer with the reproducer before changing DFND.
 
 The first radius sweep adds the [enclosed-volume curve on the shell](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii)
 and the [atomic-radius uncertainty control on the ideal tetrahedron](feature_and_motif_development_plan.md#access-under-bounded-atomic-radii).

@@ -8,7 +8,10 @@ import numpy as np
 import pytest
 
 import topomt as tpm
+from devtools.benchlab import catalog_topology
+from devtools.benchlab.ball_study import quantity
 from devtools.reference_validator.model import decode_point, decode_scalar
+from devtools.reference_validator.verify.geometry import point_is_free
 from tests.test_benchlab_public_topography import ROOT, molecular_input
 from tests.test_benchlab_strict_concavities import read_reference
 from topomt import pyunitwizard as puw
@@ -98,6 +101,125 @@ def test_shell_origin_reaches_the_certified_opening_then_becomes_enclosed_and_ex
             topo.dfnd.at_probe(probe, backend=backend), origin, backend=backend
         )
         assert (observed['fit'], observed['access']) == ('free', access)
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_dumbbell_chambers_lose_their_connection_while_both_stay_enclosed(backend):
+    folder = ROOT / 'dumbbell/artifacts/dumbbell_v1'
+    protocol = json.loads((folder / 'protocol.json').read_text())
+    anchors = quantity(protocol['anchors'], 'anchors', 'nm')
+    reference = json.loads((folder / 'reference_verification.json').read_text())
+    assert (
+        reference['input_sha256']
+        == protocol['input_sha256']
+        == sha256((folder / 'input.json').read_bytes()).hexdigest()
+    )
+    assert (
+        reference['protocol_sha256']
+        == sha256((folder / 'protocol.json').read_bytes()).hexdigest()
+    )
+    assert (
+        reference['anchor_connection_1.4A']
+        == reference['anchor_separation_2.2A']
+        == 'certified'
+    )
+    assert reference['anchor_enclosure_1.4A'] == 'certified'
+    model, inventory = read_reference('dumbbell', 'profile_0')
+    model_large, inventory_large = read_reference('dumbbell', 'profile_1')
+    assert model['atoms'] == model_large['atoms']
+    assert (
+        model['source_sha256']
+        == model_large['source_sha256']
+        == protocol['input_sha256']
+    )
+    coords = [[float(v) for v in decode_point(a['center'])] for a in model['atoms']]
+    radii = [float(decode_scalar(a['radius'])) for a in model['atoms']]
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        puw.quantity(coords, 'nm'),
+        puw.quantity(radii, 'nm'),
+        atom_indices=[a['source_id'] for a in model['atoms']],
+    )
+    query = DFNDQuery(
+        probe_radius=float(decode_scalar(model['probe'])),
+        connectivity_policy='shared_faces',
+    )
+    first = DFNDData(
+        network, network.get_topography(query=query, backend=backend, min_size=0)
+    )
+    second = first.at_probe(
+        puw.quantity(float(decode_scalar(model_large['probe'])), 'nm'), backend=backend
+    )
+    assert second.network is first.network
+    for data, receipt, distinct_owners in (
+        (first, inventory, 1),
+        (second, inventory_large, 2),
+    ):
+        graph = data.dfn.region_graph
+        assert len(graph['openings']) == receipt['n_boundary_patches']
+        assert len(graph['components']) == receipt['n_components']
+        owners = set()
+        for anchor in anchors:
+            result = locate_anchor(data, anchor, backend=backend)
+            assert (result['hull'], result['fit'], result['access']) == (
+                'interior',
+                'free',
+                'enclosed',
+            )
+            assert result['region_ids'] and result['component_id'] is not None
+            assert result['openings'] == []
+            owners.add(result['component_id'])
+        assert len(owners) == distinct_owners
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_pinhole_origin_gains_the_off_axis_opening_at_the_smaller_probe(backend):
+    case = 'two_openings_pinhole'
+    receipt = catalog_topology.read_reference(case)
+    profiles = {p['probe_angstroms']: p for p in receipt['profiles']}
+    # Reuse each exact hull position at both radii, independent of DFN patch IDs.
+    points = [decode_point(p) for p in profiles[1.0]['opening_points_nm']]
+    wide, pinhole = sorted(points, key=lambda p: p[1], reverse=True)
+    assert wide[1] > 0 > pinhole[1]
+    data = catalog_topology.run(case, 1.4, backend=backend).dfnd
+    for radius in (1.4, 1.0):
+        profile = profiles[radius]
+        if radius == 1.0:
+            data = data.at_probe(
+                puw.quantity(float(decode_scalar(profile['probe_nm'])), 'nm'),
+                backend=backend,
+            )
+        model = catalog_topology._received_model(data, receipt['pdb_sha256'])
+        assert model.digest == profile['input_box_model_sha256']
+        named = profile['named_points']
+        origin = locate_anchor(
+            data,
+            puw.quantity(decode_point(named['interior']['point']), 'nm'),
+            backend=backend,
+        )
+        assert (origin['fit'], origin['access']) == ('free', 'open')
+        assert len(origin['openings']) == profile['reference_openings']
+        targets = set()
+        for point in (wide, pinhole):
+            hit = locate_anchor(data, puw.quantity(point, 'nm'), backend=backend)
+            assert hit['hull'] == 'boundary'
+            assert (hit['fit'] == 'free') == point_is_free(model, point)
+            if point == pinhole and radius == 1.4:
+                assert hit['fit'] == 'overlap' and hit['openings'] is None
+                continue
+            assert (hit['fit'], hit['component_id']) == ('free', origin['component_id'])
+            (target,) = [
+                opening['id']
+                for opening in origin['openings']
+                if set(opening['patch_ids']).intersection(hit['patch_ids'])
+            ]
+            targets.add(target)
+        assert targets == {opening['id'] for opening in origin['openings']}
+        axis = named['small_cap_axis']
+        assert axis['point_state'] == 'blocked'
+        nominal = locate_anchor(
+            data, puw.quantity(decode_point(axis['point']), 'nm'), backend=backend
+        )
+        assert nominal['access'] == 'excluded'
 
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())

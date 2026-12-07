@@ -39,6 +39,12 @@ hull patch. At 2.2 Å exactly two enclosed regions contain the separate anchors.
 This strengthens the original anchor statements below without resolving native
 boundary availability, public classification or the 2.0 Å five-domain review.
 
+On the validator's supplied atomic model, strict DFND also locates the two
+chamber centers directly. At 1.4 Å they share an enclosed component, even
+though two other components reach the hull. At 2.2 Å each center belongs to
+its own enclosed component. Both the Python and Rust queries reproduce the
+independent path and barrier controls at those radii.
+
 The input contains 94 argon balls of radius 1.88 Å, constructed from nominal
 7 Å lobes whose centers are 12.5 Å apart. Sampling is nominally 3.5 Å, with
 jitter 0.1 Å and seed zero. Full-precision coordinates define the ball model;

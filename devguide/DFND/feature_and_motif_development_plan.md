@@ -8,8 +8,9 @@ the probe shrinks, and how deep regions join at a fixed radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
-The [laboratory checkpoint](notebook_laboratory_checkpoint.md) records completed
-case studies and the cubic-lattice decision awaiting the maintainer.
+The [laboratory checkpoint](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans)
+tracks progress by accepted delivery and records the cubic-lattice decision
+awaiting the maintainer.
 The [probe thermodynamics and kinetics study](probe_thermodynamics_and_kinetics.md)
 uses these supports to compare equilibrium weights, escape and transit. Its
 surface application starts with [one exposed funnel](#surface-approach-to-a-funnel-inside-the-hull).
@@ -29,14 +30,14 @@ records a second kind of spatial relationship inside the same convex hull.
 
 **Resume with stage 2, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
-bracket, and the two gates in one tetrahedron. Use the same query on the
-two anchors of the sealed dumbbell and on the pinhole shell. These controls
-ask separately whether two interior points communicate and which hull opening
-each can reach. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+bracket, and the two gates in one tetrahedron. Stage 2 now also follows the
+two anchors of the sealed dumbbell and the off-axis opening of the pinhole shell.
+Next use the thin tube to track the midpoint from a channel to an enclosed
+region. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Point location on the shell and split gates, independently bracketed dumbbell anchors, shell volume bounds | Exercise the dumbbell and pinhole controls. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Shell escape bracket, split gates, sealed dumbbell and pinhole point queries, shell volume bounds | Locate the midpoint of the thin tube at 1.4 and 1.7 Å. On the first sweep measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and test [atomic-radius uncertainty](#access-under-bounded-atomic-radii) on the ideal tetrahedron. Then compare chamber growth and joins on the two-neck control. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |

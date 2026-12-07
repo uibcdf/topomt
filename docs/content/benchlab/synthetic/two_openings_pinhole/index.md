@@ -14,6 +14,12 @@ At 1.0 Å one region reaches two openings. The small-cap opening lies off axis n
 
 The segment through the large cap is clear at both radii and the small-cap axis is blocked at both. The independent partition locates the extra exit at the smaller radius.
 
+Starting from the origin, both strict DFND backends identify the broad
+opening at both probes. At 1.0 Å the off-axis reference point belongs to a
+second reachable opening. At 1.4 Å a probe centered at that same point
+overlaps an atom. Tracking the same two hull positions lets us tell which
+mouth the interior still reaches.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 

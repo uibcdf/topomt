@@ -109,8 +109,28 @@ incidence result gives no path length or volume. On the six-atom upper
 edge, points constructed at one quarter and three quarters of the received
 segment identify both incident hull faces. At 1.4 Å each face contains two
 different free patches. One binary64 step inward in height retains the
-component and removes hull incidence. Next reproduce the dumbbell's
-internal separation and the emergence of the pinhole shell's second mouth.
+component and removes hull incidence.
+
+### Static radius controls on the dumbbell and pinhole shell
+
+The [anchor regression](../../tests/test_dfnd_anchor.py) reuses each mesh at
+two radii with both strict backends.
+
+- **Sealed dumbbell.** Use the validator's exact supplied atom coordinates
+  and radii and the two frozen chamber centers at $x=\pm6.25$ Å. Both
+  centers are habitable and enclosed at both probes. At 1.4 Å they lie in
+  the same component, while two other components reach the hull. At 2.2 Å
+  they lie in different enclosed components. The independent axis path and
+  covered section bracket the loss of internal communication.
+  [Input, path and barrier](../../docs/content/benchlab/synthetic/dumbbell/index.md)
+- **Pinhole shell.** Use the catalog PDB and the exact rational hull witnesses
+  from its [checked reference](../../docs/content/benchlab/synthetic/two_openings_pinhole/reference_v1.json).
+  The origin reaches the broad opening at both 1.0 and 1.4 Å. The off-axis
+  witness reaches a distinct opening at 1.0 Å and overlaps an atom at 1.4 Å.
+  The negative polar axis is blocked at both probes. Matching physical
+  positions across probes keeps the mouth assignment independent of local IDs.
+
+The thin-tube midpoint is the fourth initial control for the radius sweep.
 
 The first implementation scans the mesh for each supplied position and
 reconstructs local power supports where the assignment needs them. Before

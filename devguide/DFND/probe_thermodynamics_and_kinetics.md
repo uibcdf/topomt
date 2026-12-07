@@ -324,6 +324,9 @@ uncertainty and any undetermined rate scale.
 
 ## How to carry the study into BenchLab
 
+The [implementation indicator](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans)
+uses the five studies below. Each experiment holds the atomic geometry fixed.
+
 | Study and owner | What can start with today's evidence | What qualifies the result |
 | --- | --- | --- |
 | [Equilibrium weights, #182](../pending_proposals/dfnd_probe_configurational_weights.md) | Reproduce the shell ratio. The ideal tetrahedron supplies analytic volume and wall-area controls. | Bound disjoint regions, check subdivision and recover the shell free-energy and entropy differences. Then verify the [wall area by atom](#wall-area-from-the-change-in-habitable-volume) against the change in habitable volume. Its chemical application belongs to [#151](https://git.uibcdf.org/MolI/topomt/issues/151). |
