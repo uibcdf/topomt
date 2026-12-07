@@ -57,3 +57,34 @@ The independent power-cell validator checks every region and boundary opening
 in the box at each probe. The {download}`reference results <reference_v1.json>`
 give the region owning each chamber and opening, the three axial segment
 checks, and the model and topology certificate hashes.
+
+## What DFND observes
+
+Both strict backends reproduce all four rows, including the owner of each
+mouth. At 2.78 Å a probe starting in the left chamber can exit through the
+left end. The right end is already open, but that chamber cannot reach it.
+At 2.15 Å the two interior branches join. Both terminal openings survive
+as distinct parts of the boundary.
+
+The left chamber center accommodates a probe up to a limiting radius of
+about 3.03054 Å. Its route to its own end passes at 2.78 Å and fails at
+2.85 Å. Its routes to the other chamber and the far end pass at 2.15 Å
+and fail at 2.20 Å. These are three different measurements on the same
+fixed geometry. The independent model places both route thresholds inside
+the corresponding measured intervals.
+
+The [system notebook](system.ipynb) plots the twelve centers and their axial
+clearance, then recomputes the complete independent reference. The
+[DFND notebook](dfnd.ipynb) checks each backend, follows the two branches
+and shows how to read a probe-radius dendrogram. Run either notebook in
+a TopoMT source checkout. The study uses explicitly supplied ball radii
+and measures the strict DFN before feature classification.
+{download}`Download the system notebook <system.ipynb>` ·
+{download}`Download the DFND notebook <dfnd.ipynb>`.
+
+```{toctree}
+:hidden:
+
+system
+dfnd
+```

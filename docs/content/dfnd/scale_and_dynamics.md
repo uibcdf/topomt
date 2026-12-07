@@ -39,6 +39,23 @@ new public analysis when separately promoted feature sets are required. The
 Sharing geometry still leaves per-query records and components in memory.
 Retain only the queries needed by the analysis.
 
+## Follow a chamber across probe radii
+
+On a fixed atomic model, every connected free region at a larger probe
+radius lies inside one region at a smaller radius. A free point taken from
+the first region identifies which region contains it at the next cut. The
+same reasoning on the hull surface tracks each connected opening. Following
+the two kinds of connection separately lets two chambers each reach the
+exterior while remaining separated inside the hull.
+
+In the [two-chamber tube](../benchlab/synthetic/two_chamber_tube/index.md),
+the sampled tree first shows an opening on each chamber. At a smaller
+probe radius it shows the two branches joining while both mouths persist.
+In the [sealed dumbbell](../benchlab/synthetic/dumbbell/index.md), the anchors
+also join, but both remain enclosed. The bounds come from observations at
+the tested radii. Additional events between successive cuts can require
+finer sampling or an independent geometric proof.
+
 ## Three persistence axes
 
 | Axis | What is varied | What it describes |

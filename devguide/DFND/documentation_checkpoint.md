@@ -16,6 +16,17 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Following chambers across probe radii — 2026-12-07
+
+The [probe-scale chapter](../../docs/content/dfnd/scale_and_dynamics.md#follow-a-chamber-across-probe-radii)
+uses the [two-chamber tube](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md)
+and the sealed dumbbell to distinguish an interior join from access to a
+hull opening. The tube's `system.ipynb` replays the independent whole-hull
+partition. Its `dfnd.ipynb` follows both chambers on the available strict
+backends. The [sampled tree regressions](../../tests/test_probe_radius_tree.py)
+also check contact, one-sided bounds, ambiguous membership and a traversable
+detour. The measured stage belongs to the static BenchLab study.
+
 ## Reading a Topography result — 2026-12-05
 
 The [channel tutorial](../../docs/content/user/reading_topography.md) runs the shared-face query on the distributed 42-atom tube and recovers each terminal mouth through the registry. The [feature map](../../docs/content/user/feature_hierarchy_doc.md) describes type refinements, source support, relations and detector availability. The [evidence guide](../../docs/content/user/interpreting_results.md) reads the saved 1TCD CASTp measurement and contrasts reporting-filter and physical-exclusion outcomes on the opened shell. The original BenchLab controls and frozen observations remain the evidence for those case statements.

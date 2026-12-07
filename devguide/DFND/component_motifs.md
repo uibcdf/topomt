@@ -222,6 +222,10 @@ They must remain separate in APIs, records, and validation:
    model, a connected component can fragment or disappear. Traversing the sweep
    in reverse can reveal mergers. Match retained anchors or spatial support and
    keep every descendant when the parent splits.
+   BenchLab now follows a physical witness from every finite region and
+   every boundary opening across adjacent radius cuts. In the [twelve-ball
+   tube](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md) a chamber
+   gains an exit before it joins the other chamber.
 3. **Temporal persistence across trajectory frames.** Instantaneous results are
    matched across changing coordinates. This measures lifetime, breathing, and
    dynamic events and is defined in [`dynamic_topology.md`](dynamic_topology.md).

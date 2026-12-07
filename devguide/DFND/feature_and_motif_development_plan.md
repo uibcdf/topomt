@@ -3,8 +3,9 @@
 **Status, 2026-12-07.** The first internal query answers a question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
 opening can it reach? The two strict backends reproduce the shell references
-and the split-gate control. Subsequent deliveries track how chambers grow and join as
-the probe shrinks, and how deep regions join at a fixed radius. The two trees
+and the split-gate control. The sampled probe-radius tree now tracks how
+chambers join and gain exits as the probe shrinks. The next stages measure
+where they grow and how deep regions join at a fixed probe radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
@@ -28,17 +29,19 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Resume with stage 2, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
+**Resume with stage 3, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
 bracket, and the two gates in one tetrahedron. All four initial sweep
 controls now pass, including the thin-tube midpoint through fragmentation.
 The separate atomic-radius experiment reproduces the independently checked
-centroid outcomes at five probes. Next follow interior joins and changes of
-mouth access on the same tree. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+centroid outcomes at five probes. The sampled tree follows every finite region
+and boundary opening at the tested radii. The new two-chamber tube separates
+the mouth and interior events. Next attach measured volumes to the branch
+supports. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, split gates, [bounded atomic radii](#access-under-bounded-atomic-radii) and shell volume bounds | Build the [probe-radius merge tree](#probe-radius-merge-tree) on the five-node graph and sealed dumbbell. Freeze the independent two-chamber control and bracket each mouth and the interior join. Measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree and opening histories, shell volume bounds | Measure the [enclosed-volume curve](#enclosed-volume-across-probe-radii) on the shell and partition newly reachable space on fixed supports. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
@@ -267,6 +270,28 @@ the predicted event order when the upper bound on the join lies below both
 lower bounds on escape. Include a traversable interior path below the join
 and independent separation above it. The six-atom control also tests two
 separately open regions at 1.4 Å on a shared tetrahedral carrier. [Dumbbell evidence](../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+
+**Accepted on the static controls, 2026-12-07.** The [sampled tree](../../devtools/benchlab/probe_radius_tree.py)
+matches a physical witness from every larger-probe component to its smaller-probe
+owner. It repeats the operation on the boundary, preserving independent opening
+identities and their incidence. Each link refers to its two cuts, and includes
+the receiving local regions and face patches. Missing membership preserves
+the cuts and withholds the affected event summary. A point query brackets
+interior communication, any-mouth escape or access to a specified boundary
+position. It retains one-sided bounds when the sweep misses a transition.
+The signed local clearance has independently inspectable atom and distance
+supports. The intervals between sampled cuts can contain further events.
+
+The [twelve-ball control](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md)
+was frozen in `85bbc59` before the first native run. Its limiting radii are
+2.17830 Å across the central throat and 2.80330 Å to each chamber's own end.
+Python and Rust place the transitions in disjoint brackets, (2.15, 2.20]
+and (2.78, 2.85] Å. The [tree tests](../../tests/test_probe_radius_tree.py)
+also cover equality in the five-node graph, sibling order, openings that
+merge in the six-atom gates and an accessible detour on the asymmetric
+dumbbell. The [sealed dumbbell test](../../tests/test_dfnd_anchor.py)
+checks the interior join of enclosed anchors. These results qualify stage 2
+on its declared static supports. Branch volumes belong to stage 3.
 
 ## 3. Measure where and how a chamber becomes accessible
 

@@ -150,6 +150,26 @@ also distinguishes losing one designated facet from losing all exits.
 The [case table](../../docs/content/benchlab/synthetic/regular_tetrahedron/index.md#how-much-does-the-choice-of-atomic-radius-matter)
 uses a separate atomic-radius experiment on the same four ideal centers.
 
+### The order of interior and boundary events
+
+The [two-chamber tube](../../docs/content/benchlab/synthetic/two_chamber_tube/index.md)
+adds a case with open terminal mouths and a tighter interior throat.
+The versioned input, analytic thresholds, four independent complete
+partitions and three segment checks per probe were committed in `85bbc59`
+before the DFND comparison. Both backends locate every chamber and mouth
+at all four cuts. From the left anchor the local fit limit is about 3.03054 Å,
+the route to its own end closes between 2.78 and 2.85 Å, and the routes
+to the right chamber and far end close between 2.15 and 2.20 Å.
+
+The [sampled tree tests](../../tests/test_probe_radius_tree.py) preserve both
+terminal openings through the interior join. In the six-atom gates the two
+openings also merge. The asymmetric dumbbell yields an interior connection
+at 1.4 Å despite its blocked straight segment. These controls cover the full
+declared finite graph at each cut. A path threshold from sparse samples
+retains its bracket, and a free point in a mouth witnesses just that point
+unless a separate geometric argument covers the window. The open part of
+this issue now concerns spatial extent and volumes.
+
 The first implementation scans the mesh for each supplied position and
 reconstructs local power supports where the assignment needs them. Before
 applying it to many sites per trajectory frame, measure the cost of locating
@@ -184,6 +204,7 @@ region, numerical bounds and a counterexample. [DFN resources and related studie
 For the first radius sweep, retain the shell's habitable, open and enclosed
 volumes over the whole hull. Verify its continuous lower bound and trace
 the openings that previously reached a sealed chamber. The four initial
-point sweeps and the independent atomic-radius control have passed. The
-probe-radius tree and spatial volume measurements remain open.
+point sweeps, the independent atomic-radius control and the sampled
+probe-radius tree have passed their static acceptance criteria. Spatial
+volume measurements remain open.
 [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)

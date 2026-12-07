@@ -1,5 +1,11 @@
 # Dumbbell: two chambers and a neck
 
+Following the two fixed chamber centers as the probe shrinks gives an
+interior join between 2.2 and 1.4 Å. Both centers remain enclosed at the
+two measured radii. In the complementary [two-chamber tube](../two_chamber_tube/index.md)
+each chamber first gains its own exit, and a smaller probe can then cross
+the throat between them.
+
 When can a probe fit in both chambers yet fail to move between them? This
 94-ball system follows communication and separation into DFND's native graph,
 its provisional hierarchy and the actual public `Topography`.
