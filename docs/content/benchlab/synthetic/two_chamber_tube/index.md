@@ -1,0 +1,59 @@
+# Two chambers with terminal mouths and a central throat
+
+Can both chambers communicate with the exterior while remaining closed to
+each other inside the molecule? Twelve atomic balls form three square
+rings. The larger balls in the middle ring narrow the passage between the
+chambers. The end rings each have a wider opening. The [sealed dumbbell](../dumbbell/index.md)
+provides the complementary control with enclosed chamber centers.
+
+## Input and independent prediction
+
+The {download}`versioned ball model <input_v1.json>` supplies every center,
+radius and source atom ID, the two chamber anchors and both mouth centers in
+nm. Use these explicit radii. The end balls have radius 2.5 Å and the middle
+ones 3.125 Å. The center hull is the box with end faces at $x=\pm5$ Å and
+side faces at $y,z=\pm3.75$ Å. Its eight corners are end-ring atoms. The
+middle four atoms lie on its longitudinal edges. The experiment is static
+and a probe touching an atomic ball is excluded.
+
+At fixed $x$, moving toward the axis increases the distance to the nearest
+corner of each ring. Thus every habitable position in a cross-section can
+reach its center. Along the axis the all-atom clearance in Å is
+
+$$
+c(x)=\min\left(\sqrt{x^2+2s^2}-R_m,\;
+                  \sqrt{(d-|x|)^2+2s^2}-R_e\right),
+$$
+
+with $s=3.75$, $d=5$, $R_m=3.125$, and $R_e=2.5$, all in Å. On either
+half-axis the first term increases toward the end and the second decreases.
+Their minimum attains its smallest value on any closed subinterval at one
+of its ends. This gives two physically distinct thresholds.
+
+| Path or opening | Limiting probe radius (Å) | How the bound is attained |
+| --- | ---: | --- |
+| Left chamber to right chamber inside the hull | $\sqrt{2}s-R_m \simeq 2.17830$ | Every path crosses the middle plane. Below the limit, the straight axial segment joins the fixed chamber centers. |
+| Each chamber to its own terminal face | $\sqrt{2}s-R_e \simeq 2.80330$ | The face center is its last free position. Below the limit there is an axial route from the adjacent chamber. |
+
+Both chamber anchors at $x=\pm3.125$ Å remain free at the largest test
+radius, 2.85 Å. The lateral faces stay covered at all four probes. Every
+point on either half of a side face lies within $\sqrt{(d/2)^2+s^2}$
+of an atomic center on that rectangle. Even the smallest expanded ball
+has radius $2.5+2.15$ Å, which exceeds this distance.
+
+| Probe (Å), decreasing | Expected finite regions | Expected openings and their owners |
+| ---: | ---: | --- |
+| 2.85 | 2 | Both chamber centers are enclosed. |
+| 2.78 | 2 | Each chamber reaches its own end. |
+| 2.20 | 2 | The chambers still reach different ends. |
+| 2.15 | 1 | The joined interior reaches both ends. |
+
+The middle plane and the terminal faces are covered at their respective
+thresholds by the strict contact rule. The two middle rows test a specific
+failure mode. Joining chambers through a common exterior would give one
+component even though no path between them stays inside the hull.
+
+The independent power-cell validator checks every region and boundary opening
+in the box at each probe. The {download}`reference results <reference_v1.json>`
+give the region owning each chamber and opening, the three axial segment
+checks, and the model and topology certificate hashes.

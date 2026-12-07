@@ -1,0 +1,115 @@
+{
+  "input_sha256": "c71a5af39ef620bc412a5f1411cba414e9841d29ee64ec10dc85a903918034be",
+  "profiles": [
+    {
+      "probe_radius_nm": 0.285,
+      "model_sha256": "9d6598d8f93f2c690636cf7009c6396a5e6c1ec9125b2cf7f21d4f6791ed0e9b",
+      "topology_certificate_sha256": "36ac024c7d84a62a5baa744c2551cc66e3f869bdb3166ebdb5dd0de5723c7464",
+      "n_regions": 2,
+      "n_openings": 0,
+      "region_openings": {
+        "REG-1": [],
+        "REG-2": []
+      },
+      "anchor_regions": {
+        "left": "REG-1",
+        "right": "REG-2"
+      },
+      "mouth_openings": {
+        "left_end": null,
+        "right_end": null
+      },
+      "interior_path": false,
+      "axial_segments": {
+        "left_own_end": false,
+        "between_chambers": false,
+        "right_own_end": false
+      }
+    },
+    {
+      "probe_radius_nm": 0.278,
+      "model_sha256": "c660c102357a5dd7382ea8c0de27297e21888e7cc3402fe64987cb976f956096",
+      "topology_certificate_sha256": "17b1bfca4517268fb604e7488ec1e933fa77289b9e740487dd89e15deb0e8ccb",
+      "n_regions": 2,
+      "n_openings": 2,
+      "region_openings": {
+        "REG-1": [
+          "PATCH-1"
+        ],
+        "REG-2": [
+          "PATCH-2"
+        ]
+      },
+      "anchor_regions": {
+        "left": "REG-1",
+        "right": "REG-2"
+      },
+      "mouth_openings": {
+        "left_end": "PATCH-1",
+        "right_end": "PATCH-2"
+      },
+      "interior_path": false,
+      "axial_segments": {
+        "left_own_end": true,
+        "between_chambers": false,
+        "right_own_end": true
+      }
+    },
+    {
+      "probe_radius_nm": 0.22,
+      "model_sha256": "1fbb103719fe987fc9c37744f7115f6d5dbbbacf09cb5e16e092b2859ea4193c",
+      "topology_certificate_sha256": "803f4ef4bd81ce1d50208f07cf318bcd9d84d18ccff5be2334638e4477739285",
+      "n_regions": 2,
+      "n_openings": 2,
+      "region_openings": {
+        "REG-1": [
+          "PATCH-1"
+        ],
+        "REG-2": [
+          "PATCH-2"
+        ]
+      },
+      "anchor_regions": {
+        "left": "REG-1",
+        "right": "REG-2"
+      },
+      "mouth_openings": {
+        "left_end": "PATCH-1",
+        "right_end": "PATCH-2"
+      },
+      "interior_path": false,
+      "axial_segments": {
+        "left_own_end": true,
+        "between_chambers": false,
+        "right_own_end": true
+      }
+    },
+    {
+      "probe_radius_nm": 0.215,
+      "model_sha256": "76a2573b66a3773bec4581998141edd4ef5a6dff71d5d1d12c51d27d03c2f6b9",
+      "topology_certificate_sha256": "840ecb7b166c8f717c6d03ea5e5d95ad4221f239cc43189da8e635a2d2e76cdd",
+      "n_regions": 1,
+      "n_openings": 2,
+      "region_openings": {
+        "REG-1": [
+          "PATCH-1",
+          "PATCH-2"
+        ]
+      },
+      "anchor_regions": {
+        "left": "REG-1",
+        "right": "REG-1"
+      },
+      "mouth_openings": {
+        "left_end": "PATCH-1",
+        "right_end": "PATCH-2"
+      },
+      "interior_path": true,
+      "axial_segments": {
+        "left_own_end": true,
+        "between_chambers": true,
+        "right_own_end": true
+      }
+    }
+  ]
+}

@@ -78,6 +78,7 @@ two_voids_gap14/index
 three_body_junction/index
 helical_tube/index
 dumbbell/index
+two_chamber_tube/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
 Joint six-case review <six_case_review>
@@ -122,6 +123,7 @@ Volume definitions and precision <volume_measurements>
 | [Percolating cavities](swiss_cheese_percolating/index.md) | Can a network of chambers stay connected as exterior openings close? | All 27 nominal chamber centers remain connected as the openings fall from 92 to six. |
 | [Argon cube](argon_cube/index.md) | Where does the enclosed cavity disappear on the frozen input? | The exact closure lies between 1.4005 and 1.4006 Å. Both backends resolve the bracket. |
 | [Asymmetric dumbbell](asymmetric_dumbbell/index.md) | Can a probe cross an offset throat when the axial segment is blocked? | An exact detour joins the two chamber centers at 1.4 Å. The centers belong to separate voids at 2.2 Å. |
+| [Two chambers with terminal mouths](two_chamber_tube/index.md) | Can each chamber reach its own exit before the interior passage opens? | A twelve-ball model gives separate analytic thresholds for reaching the ends and traversing the central throat. |
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | A 16 Å longitudinal segment and access to the same upper opening are clear at 1.4 and 2.2 Å. |

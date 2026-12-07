@@ -1,0 +1,25 @@
+{
+  "case": "two_chamber_tube",
+  "version": 1,
+  "length_unit": "nm",
+  "domain": "closed convex hull of the twelve atom centers",
+  "contact": "strictly positive clearance from every expanded atomic ball",
+  "atom_columns": ["source_id", "x", "y", "z", "radius"],
+  "atoms": [
+    [0, -0.5, -0.375, -0.375, 0.25],
+    [1, -0.5, -0.375,  0.375, 0.25],
+    [2, -0.5,  0.375, -0.375, 0.25],
+    [3, -0.5,  0.375,  0.375, 0.25],
+    [4,  0.0, -0.375, -0.375, 0.3125],
+    [5,  0.0, -0.375,  0.375, 0.3125],
+    [6,  0.0,  0.375, -0.375, 0.3125],
+    [7,  0.0,  0.375,  0.375, 0.3125],
+    [8,  0.5, -0.375, -0.375, 0.25],
+    [9,  0.5, -0.375,  0.375, 0.25],
+    [10, 0.5,  0.375, -0.375, 0.25],
+    [11, 0.5,  0.375,  0.375, 0.25]
+  ],
+  "chamber_anchors": {"left": [-0.3125, 0, 0], "right": [0.3125, 0, 0]},
+  "mouth_points": {"left_end": [-0.5, 0, 0], "right_end": [0.5, 0, 0]},
+  "probe_radii_nm": [0.285, 0.278, 0.220, 0.215]
+}
