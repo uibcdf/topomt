@@ -35,9 +35,11 @@ The [laboratory checkpoint](notebook_laboratory_checkpoint.md) retains the case
 sequence and the maintainer's pending catalogue decision.
 
 An [exploratory random-walk calculation](../evidence/dfnd_absorbing_walk_v1/README.md)
-compares equal and free-area weights on the same two-mouth shell. It records
-the probability of escape through each mouth and the mean number of steps from
-the origin for each rule.
+compares equal and free-area weights on the same two-mouth shell. Starting at
+the origin measures escape. Starting at a mouth also distinguishes the chance
+of traversing the shell from the duration of a successful crossing. A
+three-state chamber control relates equilibrium volumes, basin exit and
+flight time. [Excursions from the ocean](../evidence/dfnd_absorbing_walk_v1/README.md#excursions-from-the-ocean)
 
 A clearance in Å is a measurement on a named support. A widening, narrowing
 or junction can be a localized motif within the same channel. For a public

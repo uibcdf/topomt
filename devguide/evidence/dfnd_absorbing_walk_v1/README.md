@@ -114,3 +114,131 @@ crossings on successful trajectories can locate a candidate throat. Cutting
 its full section tests whether alternative routes remain. A sealed dumbbell
 still admits these interior questions, with escape absent as a possible
 outcome. [Interior-path controls](../../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Transition path theory for Markov jump processes](https://doi.org/10.1137/070699500)
+
+## Excursions from the ocean
+
+Start the clock just inside a chosen mouth and stop on the first crossing back
+to the ocean, including the exit step. In this experiment both the entry patch
+within that mouth and every subsequent jump are weighted by free patch area.
+The earlier entrance control chose the entry patch uniformly. The graph and
+the 1.0 Å probe are the same.
+
+| Entry mouth | Reach the origin region at least once | Exit at the opposite mouth | Median steps to either exit | Mean steps to either exit | Mean steps given an opposite-mouth exit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Large | 20.81% | 0.7071% | 3 | 57.56 | 266.41 |
+| Small | 43.55% | 42.6964% | 4 | 119.06 | 266.41 |
+
+The difference in crossing probability coexists with equal conditional transit
+times. Reversing a successful path exchanges the two mouths. Each interior
+patch has the same weight in either direction, and the entry law uses those
+same weights at the boundary. The ratio of the two path probabilities depends
+only on the total weights of the two mouths, so the *whole distribution* of
+duration agrees after conditioning on a crossing. With entry proportional to
+area across both mouths, 1.629% of excursions start at the small mouth and the
+same fraction end there. Each crossing direction then accounts for 0.696% of
+all excursions. A reservoir can generate reversible excursions even when
+each recorded trajectory stops on return.
+
+To reproduce the table, run this block after the replay above, whose final
+iteration uses area weights. If $Q$ is the matrix of interior jumps and $H$
+holds the two exit probabilities, $(I-Q)^{-1}H$ gives the mean of the step
+count times each exit indicator. The ratio of expected visits to node 54
+from a source and from node 54 itself gives the probability of reaching it.
+
+```python
+inside = transition[:, :n]
+system = np.eye(n) - inside
+exits = results[:, :2]
+time_by_exit = np.linalg.solve(system, exits)
+visits_to_origin = np.linalg.solve(system, np.eye(n)[:, 54])
+for entrance, opposite in ((0, 1), (1, 0)):
+    entry_weights = weights[:, n + entrance]
+    source = entry_weights / entry_weights.sum()
+    crossing = source @ exits[:, opposite]
+    surviving = source.copy()
+    median = 0
+    while surviving.sum() > 0.5:
+        surviving = surviving @ inside
+        median += 1
+    print(source @ visits_to_origin / visits_to_origin[54], crossing, median,
+          source @ results[:, 2], (source @ time_by_exit[:, opposite]) / crossing)
+```
+
+### Which node occupancy has a thermodynamic interpretation?
+
+For a common reservoir with matched entry and exit weights, let $b_i$ be the
+sum of exit weights at node $i$ and $d_i$ the sum of all its incident weights.
+Inject with probability $b_i/\sum_j b_j$. The mean visit count per excursion
+is then $d_i/\sum_j b_j$, as can be checked by substituting it in the balance
+of incoming and outgoing visits. In this ensemble 21.18% of excursions reach
+node 54, and 9.57% of all interior visits are spent there. The first number
+counts each excursion once. The second counts every return. A profile
+$-\ln(p_i/p_j)$ made from visit fractions depends on the jump rule and source.
+
+A neutral hard probe in canonical equilibrium on a specified finite domain
+has uniform density over allowed center positions. Regions of free volumes
+$V_i,V_j$ thus have $F_i-F_j=-k_BT\ln(V_i/V_j)$. A chamber made of disjoint
+wet regions has volume $V_A=\sum_{i\in A} V_i$. Subdividing one node preserves
+the chamber's configurational weight and changes the individual node weights.
+A continuous-time model with symmetric conductances $g_{ij}$ and jump rates
+$k_{ij}=g_{ij}/V_i$ has
+this interior time occupancy under matched reservoir exchange. Its mean
+holding time at $i$ is $V_i/\sum_j g_{ij}$, including exits. To assign
+seconds, the conductances need units of volume per time and independent
+transport evidence, for example a narrow-escape diffusion solution. Test also
+whether the waiting time and the preferred next exit depend on which patch
+the probe entered through. Such memory matters when a region is represented
+by one Markov state. Multiplying every conductance by the same factor preserves
+occupancies and splitting probabilities while scaling every time inversely.
+[Narrow escape](https://arxiv.org/abs/math-ph/0412048)
+
+A separate equilibrium experiment can vary the probe radius. Choose positions
+uniformly in the free space at $r_1$ in a fixed hull. After an instantaneous
+increase to $r_2$, the fraction still allowed is $V(r_2)/V(r_1)$, which gives
+the configurational free-energy difference. This is the hard-exclusion limit
+of a sudden work protocol. The fixed-radius walks above measure passages.
+Maximum caliber could instead infer path probabilities given measured fluxes
+or waiting times and a specified reference path law. [Jarzynski's work identity](https://doi.org/10.1103/PhysRevLett.78.2690) · [Maximum caliber](https://doi.org/10.1103/RevModPhys.85.1115)
+
+### Exit from a node, exit from a basin and flight between basins
+
+For a microstate $i$ in the continuous-time model, the total exit rate is
+$\sum_{j\ne i} k_{ij}$. For a basin $A$ made of several nodes, specify where walkers
+start and record the survival curve $S_A(t)=\Pr(T_{A^c}>t)$. Its exit rate
+among survivors is $-d\ln S_A(t)/dt$. Recording the first exit destination
+also splits this rate by neighboring basin or mouth. An exponential survival
+curve justifies a single constant total rate for that starting distribution.
+In the area-weighted walk from the large mouth, 48.50% escape on the first
+step. A geometric lifetime with the measured mean of 57.56 steps predicts 1.74%.
+
+Define a flight from core $A$ to core $B$ from the last departure from $A$
+until the first arrival at $B$ on a successful excursion. Record the probability
+of success as well as its duration when a return to $A$ or escape to the ocean
+can terminate an attempt. An analytic control has two single-node chambers of
+equal volume $V$ joined only through a neck node of volume $v$, with the same
+conductance $g$ on each link and reflecting outer walls. The walker starts in
+the first chamber.
+
+| Observable in the three-state control | Mean |
+| --- | ---: |
+| Time to leave the chamber node | $V/g$ |
+| Time to first reach the other chamber, including returns | $(2V+v)/g$ |
+| Flight time from departure to arrival, given a successful attempt | $v/(2g)$ |
+
+Each neck visit lasts $v/(2g)$ on average and has probability $1/2$ of success.
+The waiting before the last departure can therefore dominate the full first
+passage. Both chambers have the same equilibrium free energy for every $g$.
+For a geometric control, the two chamber anchors in the BenchLab dumbbell
+communicate internally at 1.4 Å and separate at 2.2 Å. At the larger radius
+the internal crossing probability is zero and a conditional flight time is
+undefined. The certificate establishes reachability at these radii. [Dumbbell
+reference](../../../docs/content/benchlab/synthetic/dumbbell/index.md) · [Transition paths and reactive flux](https://doi.org/10.1137/070699500)
+
+Keep the finite wet components when sharing an ocean. A single excursion
+visits one component. If the ocean sends a fraction $a_c$ of entries to
+component $c$ and an excursion there lasts a mean $t_c$, its share of total
+interior time is $a_ct_c/\sum_d a_dt_d$. An enclosed void contributes to an
+internally seeded experiment. External waiting times and the return law
+between mouths are additional inputs for rates between components through
+solvent. In the six-atom control, two open components at 1.4 Å communicate
+only by leaving the hull. [Separated gates](../../../docs/content/benchlab/synthetic/separated_gates/index.md)
