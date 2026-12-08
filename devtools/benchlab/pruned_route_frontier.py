@@ -152,6 +152,21 @@ def route_frontier(
     )
 
 
+def _attach_patch_ids(result: dict, graph: dict) -> None:
+    patches: dict[tuple[int, ...], list[int]] = {}
+    for patch in graph['patches']:
+        if not patch['on_hull'] and len(patch['region_ids']) == 2:
+            patches.setdefault(tuple(sorted(patch['region_ids'])), []).append(
+                patch['id']
+            )
+    for row in result['boundaries'].values():
+        for edge in row['crossings']:
+            pair = tuple(sorted((edge['from_region'], edge['to_region'])))
+            edge['patch_ids'] = sorted(patches[pair])
+            if len(edge['patch_ids']) != edge['crossing_patches']:
+                raise ValueError('The crossing disagrees with its strict patch support')
+
+
 def replay() -> dict:
     """Replay the same retained graph and seed, evaluating the held-out landmarks last."""
     earlier = _source(PRUNED, PRUNED_SHA)
@@ -181,18 +196,7 @@ def replay() -> dict:
         raise ValueError(
             'The trajectory replay differs from the recorded trap-free batch'
         )
-    patches: dict[tuple[int, ...], list[int]] = {}
-    for patch in graph['patches']:
-        if not patch['on_hull'] and len(patch['region_ids']) == 2:
-            patches.setdefault(tuple(sorted(patch['region_ids'])), []).append(
-                patch['id']
-            )
-    for row in result['boundaries'].values():
-        for edge in row['crossings']:
-            pair = tuple(sorted((edge['from_region'], edge['to_region'])))
-            edge['patch_ids'] = sorted(patches[pair])
-            if len(edge['patch_ids']) != edge['crossing_patches']:
-                raise ValueError('The crossing disagrees with its strict patch support')
+    _attach_patch_ids(result, graph)
     known = original['evaluation']
     landmarks = {
         'origin': known['held_out']['region_ids'],

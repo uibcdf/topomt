@@ -157,3 +157,28 @@ To reproduce the three batches from the checkout, choose an output path.
 ```bash
 python -m devtools.benchlab.pruned_outward_walk pruned-walk-results.json
 ```
+
+## Shared and exclusive routes from three entrances
+
+Recompute each region's minimum hop distance for the selected entry and
+keep the routes with zero retreat to another mouth. The runs on the Y use
+one vote per surviving crossing and 10,000 walkers per entry. From east,
+9,627 exit west and 373 north. From west, 9,675 exit east and 325 north.
+From north, 4,913 exit east and 5,087 west. Every walker exits. Every
+region/destination pairing predicted by reachability and every crossing
+from a shared to an exclusive region was sampled in the corresponding run.
+The independent minimum-retreat calculation agrees on each reachable
+destination, including the regions a finite sample might have missed.
+
+At region 55 the two next hops lead directly into separate exclusive arms.
+763 eastern entrants, 646 western entrants and all 10,000 northern entrants
+visit it. The per-entry exit totals also count walkers that chose an arm
+elsewhere. These measurements describe the directed equal-patch experiment.
+The [junction report](dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
+tests which of its boundaries separate the original DFN.
+[Node and crossing counts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-walker-commit-to-one-arm)
+
+```bash
+python -m devtools.benchlab.pruned_route_frontier east-frontier.json
+python -m devtools.benchlab.three_entry_frontiers three-entries.json
+```

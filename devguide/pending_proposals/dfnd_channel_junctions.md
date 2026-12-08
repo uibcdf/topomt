@@ -246,3 +246,36 @@ decreasing step is necessary. This supports testing connected equal-depth
 groups and recording the effect of permitting a bounded retreat. The
 observed faces, the strict-entry run and the earlier 31-region separator
 remain separate results. [BenchLab data and observed counts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)
+
+## The choice of arm from each entrance
+
+On the same Y at 2.4 Å, allow level steps and retain regions that have a
+directed path to either remote mouth. From the east, 25 shared regions
+lead to 36 western-only and 10 northern-only regions. The six shared
+regions with a crossing into either exclusive set are 23, 55, 56, 57, 81
+and 83. They form three separate pieces. Removing all six from the
+original undirected DFN leaves exactly the full eastern (22 regions),
+western (43) and northern (14) mouth components. Among the 64 subsets
+of these six, only the full set achieves that separation on all 85 regions.
+This tests inclusion-minimality within this boundary. The minimum cut
+size over the whole DFN is unknown.
+
+Reorienting from the west gives five shared-side endpoints (45, 53, 55,
+68, 69). Reorienting from the north gives only 55. Each boundary separates
+the mouths on its own retained graph. On the original graph the western
+boundary leaves east and north connected, and removing 55 alone leaves
+all three mouths connected. Region **55** is the only site offering an
+immediate crossing to either exclusive arm in **every orientation**.
+The next region is always 57 for east, 53 for west and 54 for north,
+whenever that mouth is a destination.
+
+The three-way arm rule assigns 24 eastern, 13 western and 10 northern
+regions. Removing 55 from the 48 regions that survive all prunings leaves
+exactly these three connected sets, each containing its own distal anchor.
+Region 20, containing the construction origin, commits to the other
+horizontal arm from either horizontal entrance and drops out from the north.
+Keep stage 5 partial. Compare the connected 31-region detour band, the
+six distributed cut endpoints and the single point of route choice when
+testing the bypasses on the full graph. A geometric junction motif still
+needs the independent spatial and multi-geometry controls specified above.
+[BenchLab results and both protocols](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-walker-commit-to-one-arm)

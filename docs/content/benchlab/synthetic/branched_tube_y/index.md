@@ -298,6 +298,62 @@ walkers on this finite graph exit with probability one. All three batches
 used seed 20261209. [Protocol](pruned_walk_v1/protocol.md) and
 {download}`observed counts, pruning rounds and closed groups <pruned_walk_v1/results.json>`.
 
+## Where does a walker commit to one arm?
+
+A walker entering the Y can initially reach either of the other mouths.
+At what crossing does it lose that choice? Keep the 2.4 Å probe and label
+each region by the exits reachable along equal or increasing graph distance
+from the entry. A **shared** region still offers both destinations. Once a
+walker crosses into a region **exclusive** to one mouth, every subsequent
+step keeps it on a route to that mouth. We obtained the labels by traversing
+the graph backwards from each exit, then checked which crossings actual walkers used.
+
+We treated each mouth in turn as the entry, recomputed distances on the
+85-region DFN and pruned its traps before releasing 10,000 walkers. Counts in
+the three exit columns are individual trajectories. Every batch reached its exits.
+
+| Entry | Retained regions | Shared regions | Exited east (α) | Exited west (β) | Exited north (γ) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| East (α) | 71 | 25 | — | 9,627 | 373 |
+| West (β) | 71 | 14 | 9,675 | — | 325 |
+| North (γ) | 48 | 11 | 4,913 | 5,087 | — |
+
+From the east the 25 shared regions, the 36 exclusive to the west, and the
+10 exclusive to the north each form a connected set. Seven crossings lead from shared
+regions into the western arm. Every northern exit uses one crossing,
+55 → 54. The batch used all eight crossings. Only region **55** offers
+an immediate choice of both exclusive arms. At 55, 390 walkers took 55 → 53 to
+the west and 373 took 55 → 54 to the north. The other 9,237 reached the
+west without visiting 55.
+
+**Changing the entrance recovers the same region and the same three
+neighbors.** From the west, 321 walkers at 55 chose 57 toward the east and
+325 chose 54 toward the north. From the north, all 10,000 passed through
+55, where 4,913 chose 57 toward the east and 5,087 chose 53 toward the west.
+The three orientations also agree on arm membership for 47 regions. A
+region assigned to the eastern arm, for example, offers both exits when
+the walk starts in the east and commits to the east from either other entrance.
+The resulting arms contain 24 eastern, 13 western and 10 northern regions,
+each including its independently specified distal point.
+
+Together with 55, these are the 48 regions retained from all three
+entrances. Removing 55 from **that subgraph** leaves exactly the three
+connected arms. The **full 85-region DFN** contains routes around 55, and
+removing it there leaves all three mouths connected. Of the other 37
+regions, 23 survive the eastern and western prunings and 14 survive none.
+The construction origin belongs to region 20. It can lead west from an
+eastern entry and east from a western entry. A northern entry prunes it.
+Region 55 therefore localizes a reproducible choice of route on this Y;
+its relation to the full spatial extent of the junction remains open.
+
+The [eastern protocol](route_frontier_v1/protocol.md) and its
+[three-entry extension](route_frontier_v1/other_entries.md) specify the
+experiment. Download the {download}`eastern crossings and subset cuts
+<route_frontier_v1/results.json>` and the {download}`three-entry region
+assignments, crossings and integer counts <route_frontier_v1/three_entries.json>`
+to inspect the destinations reachable from each region and the number of
+walkers using each crossing.
+
 ```{toctree}
 :hidden:
 
@@ -312,4 +368,6 @@ graph_arms
 graph_arms_v1/protocol
 outward_walk_v1/protocol
 pruned_walk_v1/protocol
+route_frontier_v1/protocol
+route_frontier_v1/other_entries
 ```

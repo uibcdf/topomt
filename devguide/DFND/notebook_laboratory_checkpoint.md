@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-07.** The indicator counts completed stages or studies. Each row
+**2026-12-08.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. A connected 31-region band separates all three Y arms and contains the reference origin. Its breadth, alternative graph criteria and the cube catalogue decision await review. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#a-connected-band-on-the-original-graph) |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. A connected 31-region detour band contains the reference origin. Region 55 gives a choice of two exits from all three entries. Its removal separates the three arms among 48 jointly retained regions, while bypasses survive on the full DFN. The junction's spatial extent and the cube catalogue decision remain open. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance) |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. On the Y we now have [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), plus [fine and grouped first exits](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -20,7 +20,7 @@ atomic coordinates while the probe moves. Changes of molecular conformation
 across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
-## Where to resume implementation (2026-12-07)
+## Where to resume implementation (2026-12-08)
 
 Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
 point query now finds the shell origin's opening at 1.4 Å, enclosure at 3.0 Å
@@ -99,6 +99,14 @@ Allowing level steps after local pruning leaves one closed two-region
 trap on the eastern-entry Y. Reverse reachability from the western and
 northern exits retains 71 of 85 regions and all four hull patches.
 All 10,000 walkers on those regions exit. [Pruning experiment](../pending_proposals/dfnd_patch_first_passage.md#nondecreasing-walks-after-pruning-the-eastern-entry-graph)
+
+The same experiment from each of the three mouths identifies 55 as the only
+region with an immediate choice of both remaining arms for every entry.
+All 30,000 walkers exit. The three entries agree on 24 eastern, 13 western
+and 10 northern arm regions. Investigate the paths that bypass 55 among the
+37 regions lost in one or more prunings, keeping the original 85-region
+DFN and the independently marked origin 20 available for evaluation.
+[Three-entry comparison](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the
