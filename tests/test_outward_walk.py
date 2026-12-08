@@ -46,3 +46,14 @@ def test_arrival_and_exit_at_a_patch_are_distinct_boundary_rules():
     arrived = outward_walk(e, sinks, 5, first_touch=True)
     assert arrived['exit_mass'] == {6: F(1), 7: F(0)}
     assert arrived['regions'][2]['visit'] == 0
+
+
+def test_diagnostic_distinguishes_a_level_step_from_a_necessary_retreat():
+    from devtools.benchlab.outward_walk import route_costs
+
+    links = {0:{1,2,3}, 1:{0,2}, 2:{0,1,4}, 3:{0}, 4:{2}}
+    depths = {0:0,1:1,2:1,3:1,4:2}
+    costs, towards_mouth = route_costs(links, depths, {4})
+    assert costs[0] == (0,0,2) and costs[4] == (0,0,0)
+    assert costs[1] == (0,1,2) and towards_mouth[1] == 2
+    assert costs[3] == (1,0,3) and towards_mouth[3] == 0
