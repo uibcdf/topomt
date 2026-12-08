@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. On the Y the most balanced exits occur near the reference, and the three opening fronts separate the arms. The fronts form five pieces. A connected junction support and the cube catalogue decision await review. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07) |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. A connected 31-region band separates all three Y arms and contains the reference origin. Its breadth, alternative graph criteria and the cube catalogue decision await review. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#a-connected-band-on-the-original-graph) |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. On the Y we now have [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), plus [fine and grouped first exits](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -80,6 +80,14 @@ with unequal arm lengths separates exit balance from geometric branching.
 The fronts from each Y opening separate the correct three arms, but their
 union is disconnected. Review that support with the maintainer before a new
 localization rule. [Geometric decision under #179](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
+
+The [graph-only intervention](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+finds a single connected separator using the largest detour between any pair
+of mouths. It retains the three distal arms and also detaches one isolated
+region. All 31 separator members and the full partition are saved. Use
+this result as the baseline for a smaller graph-based support under #179.
+Users can already request the two per-mouth descriptors for any eligible
+strict DFND channel. [First-passage progress](../pending_proposals/dfnd_patch_first_passage.md#per-mouth-descriptors-on-a-public-channel)
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the

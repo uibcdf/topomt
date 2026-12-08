@@ -34,6 +34,35 @@ mouth provides a second measurement. In the synthetic Y, removing the
 three branch fronts separates the terminal corridors, while the fronts
 themselves occupy five disconnected pieces.
 
+### Distances and first-exit probabilities for a channel
+
+The public operation `topography.get_channel_mouth_profile(channel_id)`
+uses the original finite regions of a strict `shared_faces` channel at the
+selected probe radius. For each registered mouth $a$, a multi-source graph
+search starts at the regions incident to its hull patches. The result
+$d_a(v)$ is the minimum number of interior crossings to that set.
+
+For the walk, let $w_{vu}$ count the connected interior crossings between
+regions $v$ and $u$, and let $b_{va}$ count the absorbing hull patches of
+mouth $a$ incident to $v$. Each connected coplanar overlap counts once.
+Write $z_v=\sum_u w_{vu}+\sum_a b_{va}$. The first-exit probability solves
+
+$$z_v q_a(v)-\sum_u w_{vu} q_a(u)=b_{va}.$$
+
+All mouths share one sparse matrix factorization. The reader checks the
+equation residuals and that every region's exit probabilities sum to one.
+Distance zero means the mouth is incident there. The walker can take
+another interior crossing before it exits. Neither a physical clock nor
+a free-area weighting is specified by the equal-crossing rule.
+[Public example](../user/reading_topography.md#which-exit-can-a-walker-reach-from-here)
+
+For an experimental junction study, subtract the shortest mouth-to-mouth
+distance $D_{ab}$ from $d_a(v)+d_b(v)$. This detour counts the extra hops
+required to go via $v$. Low values for every pair can reveal a common
+interior band. In the Y, a connected 31-region band separates the three
+mouths and contains the reference origin. Its extent leaves the position
+of a localized motif open. [Experiment and two-mouth control](../benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+
 ## Access profiles and the funnel descriptor
 
 At each represented depth $d$, the current descriptor selects the largest

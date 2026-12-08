@@ -28,6 +28,32 @@ class TopographyInfo(TypedDict):
     total: int
 
 
+class _MouthPassage(TypedDict):
+    distance_hops: int
+    first_exit_probability: float
+
+
+class _ChannelRegion(TypedDict):
+    tetrahedron_id: int
+    witness_nm: list[str]
+    mouths: dict[FeatureID, _MouthPassage]
+
+
+class ChannelMouthProfile(TypedDict):
+    """Passage from each finite region to the registered mouths at one probe radius."""
+
+    feature_id: FeatureID
+    result_key: str
+    component_id: int
+    component_key: str
+    probe_radius_nm: float
+    distance_unit: Literal['interior_crossings']
+    jump_rule: Literal['uniform_per_free_crossing']
+    mouths: dict[FeatureID, int]
+    regions: dict[int, _ChannelRegion]
+    scientific_attribution: dict[str, Any]
+
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Main class
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -715,6 +741,52 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_channel_mouth_profile(self, feature_id: FeatureID) -> ChannelMouthProfile:
+        """Measure distances and first-exit probabilities to every mouth of a channel.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered channel or branched-channel ID from a DFND
+            ``shared_faces`` calculation at a fixed probe radius.
+
+        Returns
+        -------
+        dict
+            Query identity, probe radius in nm, public mouth IDs mapped to
+            native opening IDs, and local region records. For each mouth,
+            ``distance_hops`` counts interior crossings to an incident region
+            and ``first_exit_probability`` gives the chance of first leaving
+            through it. Every free crossing has equal weight. Region IDs
+            are local to the returned result key.
+
+        Raises
+        ------
+        ValueError
+            The feature, strict graph or complete set of registered mouths is unavailable.
+        ArithmeticError
+            The first-exit solution fails its numerical checks.
+
+        Examples
+        --------
+        >>> profile = topo.get_channel_mouth_profile('CHA-1')  # doctest: +SKIP
+        >>> region = next(iter(profile['regions'].values()))  # doctest: +SKIP
+        >>> region['mouths']  # doctest: +SKIP
+        """
+        channel = self.get_feature_by_id(feature_id)
+        data = getattr(self, 'dfnd', None)
+        if (
+            channel.feature_type not in ('channel', 'branched_channel')
+            or channel.source != 'dfnd'
+            or data is None
+        ):
+            raise ValueError(
+                'A channel mouth profile requires a registered strict DFND channel'
+            )
+        from topomt.dfnd.mouth_profile import _channel_profile
+
+        return _channel_profile(data, channel, self.children_of(feature_id))
 
     def children_of(
         self, feature_id: FeatureID, as_feature_ids=False

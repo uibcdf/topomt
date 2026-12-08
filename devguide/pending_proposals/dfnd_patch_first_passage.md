@@ -101,3 +101,24 @@ depth eight relative to zero is −0.336. The equilibrium configurational
 profile over the same bins gives −3.542 in units of $k_BT$. This case
 separates the two ensembles quantitatively. A graph-step clock and a
 positional equilibrium measure describe different observables.
+
+## Per-mouth descriptors on a public channel
+
+For a strict DFND channel with all its mouths registered,
+`Topography.get_channel_mouth_profile(feature_id)` now supplies interior
+hops and first-exit probabilities for every region on demand. The result
+keeps the query key, physical probe radius, source tetrahedra, witnesses,
+public mouth IDs and the equal-crossing convention. The sparse solver
+reproduces the saved 85-region Y and 120-region bent channel. An explicit
+three-passage test counts a coplanar overlap once. Two hull mouths incident
+to the same region retain their distinct patch counts and probabilities.
+[Public example](../../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here)
+
+On the bent channel, six extra graph steps at the entry mouth lower
+the midpoint's entry-exit probability from 49.69% to 45.45%. On the
+Y, removing the series chains analytically gives the explicit walk's
+probabilities to within $2.4\times10^{-14}$ across both cases and all
+three interventions. These descriptors apply independently of how a
+junction is classified. Area-weighted passage, a physical time scale
+and the other earlier #183 acceptance criteria remain open.
+[Experiment on both tunnels](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)

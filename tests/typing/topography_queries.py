@@ -39,3 +39,9 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(counts['by_shape'], dict[ShapeType, int])
     assert_type(counts['by_dimensionality'], dict[int, int])
     assert_type(counts['by_dimensionality'].get(2, 0), int)
+
+    profile = topo.get_channel_mouth_profile('CHA-1')
+    assert_type(profile['mouths'], dict[str, int])
+    passage = profile['regions'][0]['mouths']['MOU-1']
+    assert_type(passage['distance_hops'], int)
+    assert_type(passage['first_exit_probability'], float)

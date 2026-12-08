@@ -183,6 +183,14 @@ and grouped walks. An unequal-arm tree moves that maximum away from its
 junction. This experiment also measures how much equal-depth aggregation
 changes each exit probability. [Measurements and remaining physical criteria](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
 
+The public channel profile uses these original-region fields. At the Y
+origin the probability of an eastern exit drops by 8.05 percentage points
+when six graph steps are added at the eastern mouth. Aggregating the
+original accessible volumes by pairwise detour gives a separate
+configurational free-energy profile with an explicitly identified
+reference layer. The added terminal states carry no assigned physical volume.
+[Y and bend terminal-length experiment](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+
 **Construct the transitions from physical crossings.** The [strict graph
 builder](../../topomt/dfnd/region_graph.py) records ordinary two-sided face
 patches. Where opposite triangulations share a plane, it records each connected

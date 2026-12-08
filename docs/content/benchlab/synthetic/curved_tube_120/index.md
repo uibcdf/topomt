@@ -27,6 +27,13 @@ probabilities are 49.69% and 50.31%. A balanced choice of destinations
 also occurs inside a simple through-passage. Walkers in the separate pocket
 leave through its single opening. [First-exit comparison with the Y](../branched_tube_y/first_exit.ipynb)
 
+From the same midpoint the two mouths are 29 and 27 interior crossings
+away. Adding six graph steps at the entry mouth raises its distance to
+35 and lowers its first-exit probability to 45.45%. Both measurements
+are available for all 120 channel regions through
+`topography.get_channel_mouth_profile(channel.feature_id)`.
+[Graph intervention and complete results](../branched_tube_y/graph_arms.ipynb)
+
 ```{toctree}
 :hidden:
 

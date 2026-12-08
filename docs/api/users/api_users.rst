@@ -21,6 +21,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Related objects. Pass ``as_feature_ids=True`` for IDs.
    * - ``topography.connect_features(child, parent)``
      - Register a supported point or boundary relation.
+   * - ``topography.get_channel_mouth_profile(channel_id)``
+     - Interior hops and first-exit probability from every region to each registered mouth of a DFND channel found using ``shared_faces``. Evaluated on demand.
    * - ``tpm.io.load_CASTp(dir_path=...)``
      - Read saved CASTp features, their source records and supplied measurements.
 

@@ -195,3 +195,33 @@ hop differences are −4 and −2. Two landmarks give a comparison, while a
 test of a common gateway needs the intervening regions and branch controls.
 For a depth group we retain both distance ranges and the fresh grouped-walk
 probabilities. [Paired fields and their physical volumes](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
+
+## A connected band on the original graph
+
+The [prospective protocol](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms_v1/protocol.md)
+measures the excess distance through each region for each mouth pair.
+At 2.4 Å, region 55 has the smallest worst detour in the Y (one hop).
+Removing this region alone leaves routes between mouths. At the first
+separating threshold of eight hops the connected band contains 31 of
+85 regions (29.255 Å³) and has induced diameter ten hops. It contains
+the construction origin, region 20. Its removal leaves 28 regions in the
+eastern arm, seven in the northern arm and 18 in the western arm. Each
+retains its own full hull support and distal test point. Region 8 remains
+alone in a fourth piece touching no mouth. These are all residual pieces.
+
+Appending six steps independently at each eastern exit patch moves the
+origin's eastern exit fraction from 30.68% to 22.63%. The original
+pairwise detours and band membership are invariant because the added hops
+cancel algebraically. The ideal unequal-arm tree places its minimax
+detour at the unique join while its equal-exit point moves two steps down
+the long arm. The bent channel supplies the two-mouth control. See the
+[executed study](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+and [replay tests](../../tests/test_channel_mouth_profile.py).
+
+Stage 5 remains partial. This case establishes a connected separator,
+with a measured breadth. A more localized graph criterion should report
+whether it preserves all terminal supports, the held-out arm assignments
+and alternative routes, including components detached by a cut. Compare
+it with this band under #179 before interpreting a junction as a public
+motif. A chamber with several windows and successive branch points remain
+important discriminating controls.

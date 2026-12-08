@@ -39,6 +39,27 @@ The center panel shows the actual atomic centers in side view. The terminal view
 
 The [feature map](feature_hierarchy_doc.md) explains how a channel is classified and how to read a relation such as “mouth of”. The [result guide](interpreting_results.md) shows how a saved CASTp measurement and an empty result can be interpreted through the same public vocabulary.
 
+## Which exit can a walker reach from here?
+
+For a DFND channel found with `shared_faces`, select one of its interior
+regions to see the shortest distance and first-exit probability for each mouth.
+
+```python
+profile = topography.get_channel_mouth_profile(channel.feature_id)
+region_id = min(profile['regions'])
+region = profile['regions'][region_id]
+for mouth_id, passage in region['mouths'].items():
+    print(mouth_id, passage['distance_hops'], passage['first_exit_probability'])
+```
+
+Distance counts interior crossings to a region touching that mouth. Even at
+distance zero, the walker can turn back inside. The probabilities give each
+free crossing equal weight and sum to one over the channel's mouths. Each
+region has a `tetrahedron_id` and a point inside it in `witness_nm` (three
+rational coordinates in nm). Use the region ID within this query. The
+[two- and three-mouth experiments](../benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+show how lengthening just one route changes these measurements.
+
 ## What makes this observation reproducible?
 
 Here the input is the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

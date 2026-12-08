@@ -101,6 +101,8 @@ def test_public_tunnel_fields_reproduce_the_independent_saved_walk(
                 walk['fine']['q'][idx][col], abs=1e-11
             )
     first = next(iter(profile['mouths']))
+    with pytest.raises(ValueError, match='channel'):
+        topo.get_channel_mouth_profile(first)
     topo.rename_feature(first, 'custom-mouth')
     assert (
         'custom-mouth' in topo.get_channel_mouth_profile(channel.feature_id)['mouths']
@@ -108,3 +110,134 @@ def test_public_tunnel_fields_reproduce_the_independent_saved_walk(
     topo.remove_feature('custom-mouth')
     with pytest.raises(ValueError, match='mouth'):
         topo.get_channel_mouth_profile(channel.feature_id)
+
+
+def test_same_region_at_two_mouths_keeps_patch_multiplicities():
+    from topomt.dfnd.mouth_profile import _opening_fields
+
+    graph = dict(
+        patches=[dict(id=i, region_ids=[7], on_hull=True) for i in range(3)],
+        seams=[],
+        openings=[
+            dict(id=11, component_id=1, patch_ids=[0]),
+            dict(id=12, component_id=1, patch_ids=[1, 2]),
+        ],
+    )
+    comp = dict(id=1, region_ids=[7], opening_ids=[11, 12])
+    fields = _opening_fields(graph, comp)
+    assert fields[11][7] == (0, pytest.approx(1 / 3))
+    assert fields[12][7] == (0, pytest.approx(2 / 3))
+
+
+def test_ineligible_channels_cannot_acquire_a_graph_profile():
+    from types import SimpleNamespace
+
+    import topomt as tpm
+    from topomt.features import Channel
+
+    for method in ('CASTp', 'dfnd'):
+        topo = tpm.Topography(features=[Channel(feature_id='through', source=method)])
+        if method == 'dfnd':
+            topo.dfnd = SimpleNamespace(dfn=SimpleNamespace(region_graph=None))
+        with pytest.raises(ValueError, match='DFND'):
+            topo.get_channel_mouth_profile('through')
+
+
+def test_branched_channel_reuses_graph_and_credits_the_sparse_solve():
+    import topomt as tpm
+    from devtools.benchlab.catalog_topology import run
+    from topomt.features import BranchedChannel
+
+    ackredit = pytest.importorskip('ackredit')
+    topo = run('branched_tube_y', 2.4)
+    (channel,) = topo.get_features(by='type', value='channel')
+    # The catalogue currently returns a Channel for this Y. Exercise the other
+    # registered kind with the same support and the same three public relations.
+    branched = BranchedChannel(
+        feature_id=channel.feature_id,
+        source=channel.source,
+        component_key=channel.component_key,
+    )
+    topo.replace_feature(channel.feature_id, branched)
+    with ackredit.session('tunnel profile'):
+        result = topo.get_channel_mouth_profile(branched.feature_id)
+        uses = tpm.get_attribution(result)['references']
+        assert len(result['mouths']) == 3
+        assert any(
+            u['context']['method'] == 'scipy' and 'executed_software' in u['roles']
+            for u in uses
+        )
+        assert any(
+            u['context']['method'] == 'qhull' and u['roles'] == ['reused_result']
+            for u in uses
+        )
+        assert ackredit.get_attribution().to_dict()['items']
+
+
+def test_graph_extension_moves_the_balanced_starter_away_from_the_tree_junction():
+    from devtools.benchlab.graph_arms_study import _experiment
+
+    edges = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (5, 6), (0, 7), (7, 8), (8, 9)]
+    exits = [(3, 1), (6, 2), (9, 3)]
+    original, before, _ = _experiment(edges, exits, 3, 0)
+    changed, after, error = _experiment(edges, exits, 3, 6)
+    assert before == after and before['minimum_regions'] == [0]
+    assert original[0]['first_exit'] == pytest.approx([1 / 3] * 3)
+    assert changed[0]['first_exit'] == pytest.approx([5 / 12, 5 / 12, 1 / 6])
+    assert changed[8]['first_exit'] == pytest.approx([1 / 3] * 3)
+    assert error < 1e-12
+
+
+def test_frozen_graph_intervention_reproduces_both_channels_and_the_orphan():
+    import json
+
+    from devtools.benchlab.graph_arms_study import FOLDER, replay
+
+    observed = json.loads(json.dumps(replay()))
+    saved = json.loads((FOLDER / 'results.json').read_bytes())
+    for key in (
+        'schema',
+        'graph_sha256',
+        'walk_sha256',
+        'volume_sha256',
+        'protocol_sha256',
+    ):
+        assert observed[key] == saved[key]
+    assert observed['cases'].keys() == saved['cases'].keys()
+    for name, case in observed['cases'].items():
+        frozen = saved['cases'][name]
+        assert {k: v for k, v in case.items() if k != 'runs'} == {
+            k: v for k, v in frozen.items() if k != 'runs'
+        }
+        assert case['runs'].keys() == frozen['runs'].keys() == {'0', '3', '6'}
+        for k, run in case['runs'].items():
+            prior = frozen['runs'][k]
+            assert (
+                max(run['max_elimination_error'], prior['max_elimination_error'])
+                < 1e-10
+            )
+            assert run['regions'].keys() == prior['regions'].keys()
+            for v, row in run['regions'].items():
+                assert row['hops'] == prior['regions'][v]['hops']
+                assert row['first_exit'] == pytest.approx(
+                    prior['regions'][v]['first_exit'], abs=1e-11, rel=0
+                )
+    y = observed['cases']['branched_tube_y']
+    assert y['bands']['minimum_regions'] == [55] and y['bands']['first_threshold'] == 8
+    (cut,) = y['bands']['separators']
+    assert len(cut['regions']) == 31 and cut['diameter_hops'] == 10
+    assert y['evaluation'] == [
+        dict(
+            contains_origin=True,
+            distal_in_own_arm=dict(east=True, west=True, north=True),
+        )
+    ]
+    assert [
+        c
+        for i, c in enumerate(cut['residual'])
+        if i not in cut['mouth_to_residual'].values()
+    ] == [[8]]
+    bend = observed['cases']['curved_tube_120']
+    assert (
+        bend['bands']['status'] == 'two_terminals' and not bend['bands']['separators']
+    )

@@ -189,6 +189,40 @@ and {download}`profile data <junction_profiles_v1/profiles.json>` together.
 The [frozen protocol](junction_profiles_v1/protocol.md) specifies the
 supports, integration checks, coordinates and reference layers.
 
+## What changes if one exit is farther away?
+
+Keep the original channel graph and add three or six steps beyond every
+patch of its eastern mouth. From the construction origin, each additional
+step increases the distance to the east by one. The distances to the other
+two mouths stay fixed. The walk can still choose a different exit.
+
+| Extra eastern steps | Hops east / north / west | First exit east / north / west |
+| ---: | --- | --- |
+| 0 | 16 / 13 / 15 | 30.68% / 37.22% / 32.10% |
+| 3 | 19 / 13 / 15 | 26.05% / 39.72% / 34.23% |
+| 6 | 22 / 13 / 15 | 22.63% / 41.56% / 35.80% |
+
+Where do the three routes meet? For each pair of mouths, measure the extra
+hops required to visit a particular region on the way between them. Keep
+the largest of those three detours. At a threshold of eight extra hops we
+first find a **connected band that separates all three mouths**. It contains
+the independently known origin. Removing it leaves each distal landmark
+in the piece containing its own mouth. One additional region is left on
+its own, with no mouth.
+
+The band spans **31 of 85 regions**, has an internal diameter of ten hops
+and contains 29.255 Å³ of the original accessible volume. This gives its
+extent and leaves the precise position of the junction open. Moving the
+eastern exit preserves the band by construction. The added steps cancel
+from each affected pairwise detour. The [notebook](graph_arms.ipynb) also
+plots the equilibrium free energy of the original detour layers. The added
+states have no physical volume or time scale.
+
+For offline use download the {download}`notebook <graph_arms.ipynb>`
+and {download}`results <graph_arms_v1/results.json>`. The
+[protocol](graph_arms_v1/protocol.md) specifies the intervention and how
+the three-arm tree and bent passage act as controls.
+
 ```{toctree}
 :hidden:
 
@@ -199,4 +233,6 @@ first_exit
 junction_walk_v1/protocol
 profiles
 junction_profiles_v1/protocol
+graph_arms
+graph_arms_v1/protocol
 ```

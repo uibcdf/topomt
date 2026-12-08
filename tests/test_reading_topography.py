@@ -41,6 +41,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert any(end <= set(range(7)) and end for end in ends)
     assert any(end <= set(range(35, 42)) and end for end in ends)
     assert all(topo.parents_of(mouth.feature_id) == {channel} for mouth in mouths)
+    profile, region = result['profile'], result['region']
+    assert profile['probe_radius_nm'] == pytest.approx(0.14)
+    assert set(region['mouths']) == {mouth.feature_id for mouth in mouths}
+    assert sum(
+        p['first_exit_probability'] for p in region['mouths'].values()
+    ) == pytest.approx(1)
+    assert all(p['distance_hops'] >= 0 for p in region['mouths'].values())
 
 
 def test_saved_castp_reader_uses_the_original_measurement():

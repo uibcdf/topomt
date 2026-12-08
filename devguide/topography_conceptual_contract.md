@@ -32,6 +32,13 @@ The regional shape families are concavity, convexity, mixed and neutral (catalog
 
 A catalogue update should identify the producing route, the evidence for its name and location, and what a reader can inspect. Keep a proposed name, a registered class, a provisional numerical rule, an observed public return and an independent geometric reference distinguishable. The [implementation gates](topography_implementation_route.md) cover broader neutral support, participants, typed relations and evaluations.
 
+A channel can carry a [measurement for each of its mouths](../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here).
+Its strict DFND profile maps query-local interior regions to registered
+mouth IDs, with an interior-hop distance and an equal-crossing first-exit
+probability at the stated probe radius. These evaluations require complete
+mouth relations and can describe an ordinary or branched channel regardless
+of whether a junction motif has been localized.
+
 ## 2. Scientific entities and responsibilities
 
 The following names identify concepts, not committed Python class names.
