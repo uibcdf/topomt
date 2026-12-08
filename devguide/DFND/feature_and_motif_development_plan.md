@@ -5,8 +5,9 @@
 opening can it reach? The two strict backends reproduce the shell references
 and the split-gate control. The sampled probe-radius tree now tracks how
 chambers join and gain exits as the probe shrinks. Volume measurements now
-locate the gains from each entrance on fixed spatial sections. The next stages
-measure lateral enclosure and how deep regions join at a fixed probe radius. The two trees
+locate the gains from each entrance on fixed spatial sections. Local-exit
+measurements distinguish the central tube wall from the open roof of the
+groove. The next stage studies how deep regions join at a fixed probe radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
@@ -30,7 +31,7 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Resume with stage 4, Forgejo #180 and #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
+**Resume with the stage 5 Y junction, Forgejo #179.** The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
 bracket, and the two gates in one tetrahedron. All four initial sweep
 controls now pass, including the thin-tube midpoint through fragmentation.
@@ -39,14 +40,16 @@ centroid outcomes at five probes. The sampled tree follows every finite region
 and boundary opening at the tested radii. The two-chamber tube separates
 the mouth and interior events. Branch volumes and the shell's whole-hull
 and section gains have numerical bounds. The [unequal-neck chamber](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
-resolves the entrance order and the tie between the chamber halves. Next compare
-the local exits and lateral walls along a tube and an open groove.
+resolves the entrance order and the tie between the chamber halves. The
+[wall and local-exit survey](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
+now locates exits on all four stage 4 controls. The public interpretation of
+the two lattices is ready for maintainer review under #180.
 [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. Stage 4 tests how far escape extends along an open depression. |
-| Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
+| Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |

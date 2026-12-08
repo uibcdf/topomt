@@ -17,6 +17,10 @@ At 0.4 Å the raw DFN matches the 49 openings. Its resident component has zero n
 The [system notebook](system.ipynb) shows the geometry and reference checks. The [DFND notebook](dfnd.ipynb) replays the native and public comparisons.
 {download}`Reference summary <reference_v1.json>`.
 
+At 0.4 Å the upward path reaches an opening from all seven stations on the
+central transect. Within 6 Å, the twelve cross-sectional directions reach
+five distinct openings along it. [Compare the same transect in the displaced lattice](../local_exits_and_walls.md).
+
 ```{toctree}
 :hidden:
 

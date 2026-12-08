@@ -20,6 +20,12 @@ provides the complementary case, where an enclosed chamber gains an exit.
 
 The construction gives the trench its elongated shape. The strict `Pocket` family describes the incidence of its single `Mouth`.
 
+How much of the groove offers a direct exit? Across the middle 16 × 4 Å
+footprint, every fitting center between the middle layer and the top can
+escape straight upwards at every probe radius from 1.4 to 2.2 Å. The
+[tube and groove comparison](../local_exits_and_walls.md) shows the
+continuous geometric proof and the seven DFND stations.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 

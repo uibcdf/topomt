@@ -46,6 +46,13 @@ free region with 49 matched openings. Displacing the atoms changes the native
 wall-face count from zero to 19. The public family changes from `Percolating`
 to `Channel`, with zero and 49 promoted `Mouth` children, respectively.
 
+What can a probe actually do in the middle of these regions? At seven
+corresponding positions in each lattice it can leave directly upwards.
+In the narrow tube a probe can reach both ends, yet an atom-covered lateral
+boundary rules out local escape over the central stretch. The
+[BenchLab comparison](../benchlab/synthetic/local_exits_and_walls.md) shows
+how these spatial measurements help interpret a topological family.
+
 ## Morphological refinement
 
 For a one-link resident component, the morphology layer compares the largest

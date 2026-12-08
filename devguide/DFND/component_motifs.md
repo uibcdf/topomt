@@ -115,10 +115,12 @@ clearance at $x$. Every probe satisfying the strict fit condition at $x$ can
 follow that same path. A claim about the whole depression needs evidence that
 it is habitable and coverage of its habitable support over the stated interval.
 
-The surface groove has a verified upward exit from its midpoint at 1.4 and
-2.2 Å. The path at 2.2 Å also certifies that same midpoint's escape for every
-smaller positive probe. Extending this conclusion to the whole groove requires
-checking positions that become habitable as the probe shrinks. An ideal uniform
+The surface groove has a verified upward exit at seven stations at 1.4 and
+2.2 Å. Over the central 16 × 4 Å footprint between the middle and top layers,
+every fitting position can escape at every intermediate radius. The proof
+covers positions newly accessible to a smaller probe. The rest of the groove
+needs a separate argument. [Local exits and wall supports](../../docs/content/benchlab/synthetic/local_exits_and_walls.md).
+An ideal uniform
 tube can also allow every fitting probe to escape. To recognize a valley or
 basin, combine escape with the shape of the depression and the distribution of
 its exits. [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) · [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)

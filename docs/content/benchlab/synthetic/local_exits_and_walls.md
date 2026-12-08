@@ -1,0 +1,119 @@
+# Where can a probe leave a passage?
+
+A probe in the middle of a narrow tube can reach the exterior. A probe in a
+shallow groove can do the same. In the tube it has to travel to an end. In
+the groove it can leave directly above the place where it sits. Can we recover
+that distinction from the strict DFN, and does it help interpret a region
+with dozens of openings?
+
+## Fix the neighborhood before looking for an exit
+
+Take three adjacent stretches of length 3 Å along the nominal axis, spanning
+−4.5 to +4.5 Å. Place a probe at each midpoint and each end, giving seven
+stations. A *local exit* must reach an actual opening of the atomic-center
+convex hull while staying within the same stretch, allowing 1 Å beyond each
+end. An internal cutting plane cannot supply an exit. The tube stations
+follow a previously verified bent path. The groove stations have fixed
+$y=0$, $z=5.5$ Å. Both lattices use $y=z=-2.75$ Å.
+
+At each station, send twelve rays across the passage. Follow each ray for
+up to 6 Å, recording the first contact with an expanded atom or a free
+crossing of the hull. A ray can also reach the distance limit. The twelve
+directions have unequal angular spacing, so their counts describe those
+particular trials. A separate upward path can witness a local exit up to
+12 Å away. Ruling out an exit requires evidence about the whole relevant
+boundary, since a probe might follow a bent route.
+
+## What the four geometries show
+
+Each row summarizes 84 rays. The independent geometry and the strict DFN
+agree on local escape at all seven stations of every profile.
+
+| System | Probe (Å) | Hull openings in the component | Stations with a local exit | Atom first | Free hull first | 6 Å limit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Narrow tube](straight_tube_narrow_dense/index.md) | 1.2 | 2 | 0 / 7 | 84 | 0 | 0 |
+| Narrow tube | 1.4 | 2 | 0 / 7 | 84 | 0 | 0 |
+| [Surface groove](surface_groove/index.md) | 1.4 | 1 | 7 / 7 | 49 | 35 | 0 |
+| Surface groove | 2.2 | 1 | 7 / 7 | 49 | 35 | 0 |
+| [Regular lattice](pathological_perfect_cube/index.md) | 0.4 | 49 | 7 / 7 | 52 | 12 | 20 |
+| [Displaced lattice](pathological_jittered_cube/index.md) | 0.4 | 49 | 7 / 7 | 50 | 8 | 26 |
+
+```{figure} artifacts/local_exits_v1/wall_profiles.png
+:alt: Direction-by-station grids. All tube rays hit atoms, the same five upward groove rays reach the hull at every station, and both lattices mix wall hits, hull exits and range limits.
+:width: 88%
+
+Each column follows one transverse plane. Each row follows one direction.
+The distances in this figure refer to motion of the probe center.
+```
+
+**Tube.** At both radii the archived curved path reaches two distinct end
+openings of one component. Every one of the 31 hull triangles projecting
+into the padded central interval is covered by expanded atoms. The
+certificate subdivides each triangle until all three corners of every
+piece fit inside one ball. Convexity covers the entire piece. This rules
+out escape anywhere through this part of the hull, including between stations.
+Independently, neither end opening in the DFN has a carrier triangle in the
+central interval. At 1.4 Å the transverse first contact is only
+0.049–0.611 Å from the center across the sampled rays.
+
+**Groove.** Five of the twelve rays leave through the same opening at each
+station. The vertical route is 0.5 Å long. The independent result extends
+continuously over $-8\le x\le8$ Å and $-2\le y\le2$ Å, from the received
+middle atomic layer at approximately 3 Å to the top at approximately 6 Å.
+For a center that fits anywhere in this prism, moving upwards only increases
+its distance from atoms in or below the middle layer. The remaining atoms
+are already laterally clear of the entire footprint at the largest probe.
+Every fitting center there can therefore escape vertically at every radius
+between the two received endpoint probes. A small box near $(1,0,3.5)$ Å
+also proves that at least 0.001 Å³ becomes newly habitable and remains
+able to escape as the probe shrinks. The proof covers this prism. The rest
+of the groove requires its own spatial coverage.
+
+**Cubic lattices.** In both lattices the seven upward segments reach the
+same opening within each structure. Their lengths range from 5.00 to
+8.75 Å in the regular lattice and from 5.24 to 8.92 Å in the displaced
+lattice. Some therefore extend beyond the wall survey. There is a measurable
+geometric difference too. Within 6 Å the sampled rays reach five distinct
+openings in the regular lattice and one in the displaced lattice. Across
+the complete hull, all 49 openings in each structure match independent
+witnesses, with a finite owner and source-atom patches.
+
+The public result at 0.4 Å is one `Percolating` in the regular lattice and
+one `Channel` with 49 `Mouth` children in the displaced lattice.
+With either strict result, `topography.dfnd.dfn.region_graph['openings']`
+gives each physical opening, its finite component and the IDs of its patches. The
+seven positions provide evidence for locally exposed passage in both. They
+leave open whether either component contains a laterally enclosed channel
+elsewhere. [How the current catalog assigns a family](../../dfnd/classification.md)
+
+## Inspect or reproduce a measurement
+
+Open the [measurement notebook](local_exit_measurements.ipynb) to choose a
+case, probe, station and direction. It shows the atom IDs at first contact
+(including ties), the outward distance bounds in nm, and the native patches
+of an opening. The bounds have width at most $2^{-64}$ nm on the exact
+received numerical model. Contact excludes the probe. Each free segment
+and first-wall bound is checked against all atoms.
+
+The tube's molecular reader assigns argon a radius one binary64 step
+larger than the stored validator model. The directional survey uses the
+stored radii exactly. We also checked the two-ended path and the public
+`Channel` on the molecular reader's own model. The downloads identify
+both models. The other three geometries use identical model hashes in the
+survey and the public query.
+
+Download the {download}`notebook <local_exit_measurements.ipynb>` and its
+{download}`protocol <artifacts/local_exits_v1/protocol.json>`,
+{download}`independent certificates <artifacts/local_exits_v1/reference.json>`
+and {download}`DFND observations <artifacts/local_exits_v1/observations.json>`.
+Keep the four files together to run the notebook outside the checkout.
+
+From the repository, `python -m pytest tests/test_local_exit_study.py`
+rebuilds the independent controls and replays these comparisons on every
+available strict backend.
+
+```{toctree}
+:hidden:
+
+local_exit_measurements
+```

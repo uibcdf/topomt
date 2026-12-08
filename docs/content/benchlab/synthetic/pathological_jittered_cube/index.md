@@ -17,6 +17,11 @@ The small-probe component has 19 nonpermeable boundary carrier faces. It becomes
 The [system notebook](system.ipynb) shows the geometry and reference checks. The [DFND notebook](dfnd.ipynb) replays the native and public comparisons.
 {download}`Reference summary <reference_v1.json>`.
 
+At 0.4 Å the same seven stations used in the regular lattice have a direct
+upward exit. The transverse rays reach one distinct opening within 6 Å.
+The [paired wall measurements](../local_exits_and_walls.md) locate these
+paths alongside the 49 openings of the full component.
+
 ```{toctree}
 :hidden:
 

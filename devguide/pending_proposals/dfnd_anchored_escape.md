@@ -251,6 +251,11 @@ point sweeps, the independent atomic-radius control and the sampled
 probe-radius tree have passed their static acceptance criteria. Whole-hull
 and section gains on the shell pass. Entrance-specific first access, tied
 sections and first-access volumes pass on the unequal-neck control. Stage 4
-retains the open question of how much of an extended depression lets a probe
-escape locally over a stated radius range.
+now certifies vertical escape for every fitting center throughout the
+middle 16 × 4 Å footprint of the groove, between the two upper layers, at
+every received probe radius from 1.4 to 2.2 Å. A box of volume 0.001 Å³
+certifies that the result includes newly habitable positions. Seven DFND
+stations reach the same upper opening at both endpoints. The extent
+outside the specified prism has no such claim. [Measurements, independent
+proof and downloads](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
 [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)

@@ -16,6 +16,27 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Measuring local escape and lateral enclosure — 2026-12-07
+
+The [classification chapter](../../docs/content/dfnd/classification.md#the-native-signature)
+links to the [local-exit study](../../docs/content/benchlab/synthetic/local_exits_and_walls.md).
+The downloadable notebook reads individual station positions, atom contacts
+and opening patches. The [tests](../../tests/test_local_exit_study.py) compare
+both strict backends to the independent tube wall cover, continuous groove
+prism and the opening witnesses of both cubic lattices. Each backend checks
+the tube's frozen radii and the separate molecular-reader result.
+
+On Ixtlilton, the one-CPU source check in `MolI_dev@3.14` passed 111
+selected tests covering the measurements, anchor and volume studies,
+public reading, attribution, documentation and reporting. The optional
+Rust extension used for the second replay had SHA-256
+`98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2`.
+Ruff and the local mypy check passed. A fresh kernel executed the four
+notebook code cells from the downloaded file layout. The strict single-worker
+HTML build preserved the notebook, three data files and figure byte for byte.
+The supported-Python and installation matrix follows the
+[component qualification checkpoint](../pending_proposals/track_python_matrix_evidence.md).
+
 ## Following chambers across probe radii — 2026-12-07
 
 The [unequal-neck case](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)

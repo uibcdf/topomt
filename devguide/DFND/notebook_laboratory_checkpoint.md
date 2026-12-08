@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **3 of 6 stages (50%)** | Stage 3 qualifies branch volumes and the order of entrance-specific gains on the shell and the unequal-neck chamber. Stage 4 starts with local exits and lateral walls on the tube and the open groove. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 4 qualifies local exits and walls on the tube, groove and paired cubic transects. Next locate the three-arm junction at a fixed probe in stage 5. The catalogue decision for the cubes awaits review. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -57,11 +57,16 @@ volumes and both DFND backends reproduce the expected spatial order and the
 tie between chamber halves. The fixture and its reference were fixed in
 `64454fa` and `c25f5aa` before the first native run.
 
-For stage 4, use the [local exit and wall study](../pending_proposals/dfnd_channel_wall_evidence.md)
-to compare a fixed stretch of the straight tube with the upward-open groove.
-Then examine both cubic lattices with the same measurements before reviewing
-their public names with the maintainer. Bring any disagreement with the
-independent geometry to the maintainer before changing DFND.
+The [local exit and wall study](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
+qualifies the tube's sealed central wall and the groove's upward exit over
+a 16 × 4 Å footprint between its middle and top layers. Both cubic lattices
+retain the 49 independently matched openings and local upward exits at all
+seven stations. The [catalogue alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision)
+await maintainer review. The next independent geometry control is the
+[three-arm junction](feature_and_motif_development_plan.md#depth-merge-tree-at-a-fixed-radius)
+under #179. Preserve its three arm exits and freeze the expected junction
+support before measuring depth. Bring any disagreement with the independent
+geometry to the maintainer before changing DFND.
 The [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
 study needs local volume weights at its own stated supports.
 The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).

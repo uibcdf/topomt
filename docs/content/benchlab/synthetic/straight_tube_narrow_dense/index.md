@@ -6,6 +6,11 @@ Topography. At 1.4 Å the certified passage bends around the blocked axis.
 The notebook retains the original local-capacity results for comparison.
 {ref}`Strict results for both tubes <tube-shared-faces>`
 
+In the middle of this tube a fitting probe can reach both ends. Can it
+leave through the side? The [local-exit study](../local_exits_and_walls.md)
+checks the whole central hull boundary and measures how far a probe can
+move in twelve transverse directions before hitting an atom.
+
 The {ref}`local-capacity comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
 fully excludes the three submitted native carrier unions at 2.5 Å on separately
 checked actual-vdW inputs. Canonical nm receiving, radius-bit differences and
