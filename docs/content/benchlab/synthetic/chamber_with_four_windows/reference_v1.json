@@ -1,0 +1,1502 @@
+{
+ "geometry": {
+  "chamber": {
+   "center_contact_nm": "3/16",
+   "neck_closure_nm": "1/8"
+  },
+  "crossing": {
+   "center_contact_nm": "1/8",
+   "neck_closure_nm": "1/8"
+  }
+ },
+ "input_sha256": "af76cb98082e0ba24a3e8bf1b4d242a5f51f3c3be1a3dcab14992fd86899da6c",
+ "profiles": {
+  "chamber": [
+   {
+    "axial_paths": {
+     "east": true,
+     "north": true,
+     "south": true,
+     "west": true
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "2069386668219/125000000000000",
+        "16555093345753/1000000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": [
+       "PATCH-1",
+       "PATCH-2",
+       "PATCH-3",
+       "PATCH-4"
+      ]
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": true,
+       "opening": "PATCH-4",
+       "region": "REG-1"
+      },
+      "north": {
+       "free": true,
+       "opening": "PATCH-3",
+       "region": "REG-1"
+      },
+      "south": {
+       "free": true,
+       "opening": "PATCH-2",
+       "region": "REG-1"
+      },
+      "west": {
+       "free": true,
+       "opening": "PATCH-1",
+       "region": "REG-1"
+      }
+     },
+     "model_sha256": "f6def03b6a70030b934e5bb36267ecba4298899d9fa83dfd9a2cd1fc40384cc2",
+     "openings": 4,
+     "regions": 1,
+     "topology_sha256": "ecdfa85f9cf61ee83dbc89694d6103855513aff3426123183276649bccc03a19",
+     "volume_certificate_sha256": "f2f6df048bcf0d583e73ca9e59a2ae01b60eeebb572b235b9de307803ba7454a",
+     "volume_nm3": [
+      "2069386668219/125000000000000",
+      "16555093345753/1000000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [
+       "PATCH-1",
+       "PATCH-2",
+       "PATCH-3",
+       "PATCH-4"
+      ]
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": true,
+       "opening": "PATCH-4",
+       "region": "REG-1"
+      },
+      "north": {
+       "free": true,
+       "opening": "PATCH-3",
+       "region": "REG-1"
+      },
+      "south": {
+       "free": true,
+       "opening": "PATCH-2",
+       "region": "REG-1"
+      },
+      "west": {
+       "free": true,
+       "opening": "PATCH-1",
+       "region": "REG-1"
+      }
+     },
+     "model_sha256": "7127ac440624f36ced31f103c1a13a501c7f69b39bcab0495030f9c522aefd02",
+     "openings": 4,
+     "regions": 1,
+     "topology_sha256": "093f0b7a443ca6e1b57f7cd4ead3ddc1e17707936d2b0109342dd5202831529d"
+    },
+    "probe_nm": 0.09375
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "6139624207947/1000000000000000",
+        "1534906051987/250000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "fbc603f17332a36d30e87e9efbd89df55d0c936f921b3f107f384e5f0b6dff52",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "fe47bc1348ff9f385d03b445185d3055ddf77bfd54cb883f3dc103ba1da0d51f",
+     "volume_certificate_sha256": "f4f797108778878bf40f749f290faad6119c305c491bd3b749825eab6d243a0d",
+     "volume_nm3": [
+      "6139624207947/1000000000000000",
+      "1534906051987/250000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [],
+      "REG-2": [],
+      "REG-3": [],
+      "REG-4": [],
+      "REG-5": [],
+      "REG-6": [],
+      "REG-7": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-3"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "d5d600daa98fa80681433650c2b7906e0a7edada8fd036944c7e407a7d14e87f",
+     "openings": 0,
+     "regions": 7,
+     "topology_sha256": "36e4e22bbc2744390a5017257c9c9ec0500f70bd0de3259843c19a9ac0e7f8d3"
+    },
+    "probe_nm": 0.125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "286576023911/62500000000000",
+        "4585216382577/1000000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "eb99ce408c9f31088b8635deed15a0027f9317a62a8c4d8af9100c08fd8ab6f0",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "9dff3f87be7683758f4fe86bac36007fa1356336d688a6bf9f2d95599c4980e4",
+     "volume_certificate_sha256": "79e13267f03ae9eb5b59aa61fed74b9d2a8d6b2e98078aa5dc6c0c6a0b2309a4",
+     "volume_nm3": [
+      "286576023911/62500000000000",
+      "4585216382577/1000000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [],
+      "REG-2": [],
+      "REG-3": [],
+      "REG-4": [],
+      "REG-5": [],
+      "REG-6": [],
+      "REG-7": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-3"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "5102359726b611c30ec0df56c24f59dabb8ec1dd92af766cbc8aeccc8c31c207",
+     "openings": 0,
+     "regions": 7,
+     "topology_sha256": "a47e217bf0da13459f49aef924c591fbdb2cc4272043ae242c9abd5d8a84ad2c"
+    },
+    "probe_nm": 0.1328125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "1551284216357/1000000000000000",
+        "775642108179/500000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "63d45b60de891821ea2f3b7e8dc8e7b65e65e332820205698486f5232d910cbb",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "3839d5149b2ca011ddc43fcfb9cdf9a90dbe16528445638d3282bc31e55a7e00",
+     "volume_certificate_sha256": "31aae0e110e9cc22a18a73b74a41c3408ce79dff3fc165a14ea016f2d528d603",
+     "volume_nm3": [
+      "1551284216357/1000000000000000",
+      "775642108179/500000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "41acce0c64ddeb267e8e2669ecbc156d110fdc351e8fb33b41511dadd96a1113",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "d6c183317a7c0cdf5cc7d6c592499b804e68aaf6f20b66e3233c61bdf192672c"
+    },
+    "probe_nm": 0.15625
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "54596883741/250000000000000",
+        "43677506993/200000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "b9146dc059e9dcd24b5d796f001deb8f624b9e663e7b7d0f7e60cf81925cc9fa",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "d7211ce38168ed6e89ac518cc9f144efbbe40a9fafd7418f9c62c8be0d1ccb85",
+     "volume_certificate_sha256": "6edf15bdcb343ed5b5989762a727536dab1df3694231cc43ebae74cffa372f1e",
+     "volume_nm3": [
+      "54596883741/250000000000000",
+      "43677506993/200000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "ccae36ef705bf69488871ff5609df7957b2997f44b62134c4f8c1cd9b7cbdc3b",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "3ab4e4e04b356a5ed66b12e3ce158bcb7c0344a7e2e079ecb2d1ad5b63974fde"
+    },
+    "probe_nm": 0.1796875
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "33344882091/1000000000000000",
+        "8336220523/250000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "35685276887bbc9ca083c3e811b16fca5be84ec19c46f0d1e4e6297a2d8bcc2a",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "e3bfcd82d17c6e3e24a522184434caee4278bc04b6b6368d93647092c64f9a98",
+     "volume_certificate_sha256": "b4fc73fbe8534fb4f5e56b494cf0cec5eb6ee1ed73c821a81159071e296a5afa",
+     "volume_nm3": [
+      "33344882091/1000000000000000",
+      "8336220523/250000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "2e7e6014d3ec7967adad6fbc060401472be8bb12981d8ac0901fb74cc1d3fd92",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "e763fc80f55f972a96ea971e383aad61a3017cfa9f8174440fdc21fc7a5cf1a3"
+    },
+    "probe_nm": 0.1875
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "02a401a1f681127f85481af0415f71acf7d37925259f73cfb1a060f653fa15e8",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "baaf035197362f3b3f10bad7237f7ee0a60285ba2bd9598142295a3ee8d72719",
+     "volume_certificate_sha256": "83b301aa2f6fd6ba4fab0c5e5748bfa78da7bae218b6e5d5be0888509b7c8465",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "f9f24e2ebfdec72a7bbb19dde27d5c26d20b57231df346dcb76107e803383890",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "601533c17d6b69abbd7e1e6d8212cffab3e64d3c918283828bb6787a4f35fe4c"
+    },
+    "probe_nm": 0.203125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "1b051aa0504797d0455965df8808ddb0a5e7080bf35d7e80b00f30a61ccfd508",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "a1ffc1a4b1bc938f00f4ca33ad11dec43ff6e0710170207f0e47af309d2871c2",
+     "volume_certificate_sha256": "3f181c72067d03272c7e9a5e030eae0cf1defc1f9f1d8cc20d56308228c19475",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "a10232dc42d471332138c9345ea2cc48c736bcba0d26fbfc875bf83362360e97",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "3593b4451d61a30fa159a44cb53888fa05545ebab160d7a231ab0d37040aeefa"
+    },
+    "probe_nm": 0.25
+   }
+  ],
+  "crossing": [
+   {
+    "axial_paths": {
+     "east": true,
+     "north": true,
+     "south": true,
+     "west": true
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "2701677134347/250000000000000",
+        "10806708537389/1000000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": [
+       "PATCH-1",
+       "PATCH-2",
+       "PATCH-3",
+       "PATCH-4"
+      ]
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": true,
+       "opening": "PATCH-4",
+       "region": "REG-1"
+      },
+      "north": {
+       "free": true,
+       "opening": "PATCH-3",
+       "region": "REG-1"
+      },
+      "south": {
+       "free": true,
+       "opening": "PATCH-2",
+       "region": "REG-1"
+      },
+      "west": {
+       "free": true,
+       "opening": "PATCH-1",
+       "region": "REG-1"
+      }
+     },
+     "model_sha256": "53413bf9f1c6a2faf43ae0caed4eaffe35f3290b720b668a55ef43cfcca3b768",
+     "openings": 4,
+     "regions": 1,
+     "topology_sha256": "071496960e816c681b4dc3f05be12deedacb201daed66a1a246ae17a7b3e6534",
+     "volume_certificate_sha256": "a720c39c98a533d6d5b0ce351926f67f0f55fa0b5caa5b7c58ac7b5736bc9eeb",
+     "volume_nm3": [
+      "2701677134347/250000000000000",
+      "10806708537389/1000000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [
+       "PATCH-1",
+       "PATCH-2",
+       "PATCH-3",
+       "PATCH-4"
+      ]
+     },
+     "locations": {
+      "center": {
+       "free": true,
+       "opening": null,
+       "region": "REG-1"
+      },
+      "east": {
+       "free": true,
+       "opening": "PATCH-4",
+       "region": "REG-1"
+      },
+      "north": {
+       "free": true,
+       "opening": "PATCH-3",
+       "region": "REG-1"
+      },
+      "south": {
+       "free": true,
+       "opening": "PATCH-2",
+       "region": "REG-1"
+      },
+      "west": {
+       "free": true,
+       "opening": "PATCH-1",
+       "region": "REG-1"
+      }
+     },
+     "model_sha256": "16fd25d4b9ab28d57ee7779886c8553a276b5aca09b0b0ee8eff6f75d7c9d9ec",
+     "openings": 4,
+     "regions": 1,
+     "topology_sha256": "33ee4afa136a5aa4e2704f8f0e202d36a3237ba06b2c1f4c58b36cbbf146aca3"
+    },
+    "probe_nm": 0.09375
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "6834418113/4000000000000",
+        "1708604528251/1000000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "531dcc159ad8c474b1dfac111f65728b052a61b47af7da913b9ede697ae603b1",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "713dc5d4bcfe38241a0bd8b4a734861bc2657db4a96f4443b25f9517598cb942",
+     "volume_certificate_sha256": "fa01f11909b888f75186223dc0eb08a998136a7bf6cec3122fdadbf865c9b030",
+     "volume_nm3": [
+      "6834418113/4000000000000",
+      "1708604528251/1000000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [],
+      "REG-2": [],
+      "REG-3": [],
+      "REG-4": [],
+      "REG-5": [],
+      "REG-6": [],
+      "REG-7": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "641b65dd020d7c689aad3ad2c7d58e660fa8604f3d5f30d18de78e3f7effcd57",
+     "openings": 0,
+     "regions": 7,
+     "topology_sha256": "a13936476584812750b029e56401f6bb249886ffd9cc882cef32d83c62fdd94c"
+    },
+    "probe_nm": 0.125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [
+      {
+       "id": "REG-1",
+       "volume_nm3": [
+        "26440828817/40000000000000",
+        "330510360213/500000000000000"
+       ]
+      }
+     ],
+     "incidence": {
+      "REG-1": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "84515357747287763b447aee0a3951e9078bac6890ee617dbd84f84be52a53f0",
+     "openings": 0,
+     "regions": 1,
+     "topology_sha256": "3331baf325265e186f693ac3b68ef64734e9f871bb3519d9de397dfcd8b368a6",
+     "volume_certificate_sha256": "495f7096a3d0d17cf124881cf9c39d3bf63d08e8834cc18d93eba0eecc3640f3",
+     "volume_nm3": [
+      "26440828817/40000000000000",
+      "330510360213/500000000000000"
+     ]
+    },
+    "hull": {
+     "incidence": {
+      "REG-1": [],
+      "REG-2": [],
+      "REG-3": [],
+      "REG-4": [],
+      "REG-5": [],
+      "REG-6": [],
+      "REG-7": []
+     },
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "399e5dfc59a332e62d4d49b9cda4e33de8ab576720240f850c4271aff1571897",
+     "openings": 0,
+     "regions": 7,
+     "topology_sha256": "51d41ceb1123dbde6e511eadc5f89ca83247046b78a962a776f3b467cdd8167e"
+    },
+    "probe_nm": 0.1328125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "f19e927234493cd968a2d6ae967fd454541c968ceaeb9517ca6f9c899daed2d6",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "65f0671a3f3d272a23b8b64a926a323a0f4266a59017db9337460898a10429a8",
+     "volume_certificate_sha256": "b084135e04c0d99283150e093a73d7ebb10db2c2cb91d9a0958270c0be5b20fd",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "58e0c9f07390ad535e81240bd30d6ed3b5f3812f77617c3b8427e30fb14e78f9",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "923249c5663811776decaecf584c964fae5202757baf0a14e77cb601f5d9ab67"
+    },
+    "probe_nm": 0.15625
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "81c8748cc7022faa80f13abf6c0e63c79427ac989b6b7392e5166fac35ded412",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "500245b6b739de228f5ba4b1718aa9000bd85c5af30a01fc4839d3ad923f962a",
+     "volume_certificate_sha256": "fb59a30ffaf9b32b2087cf4591045a75583fa0c4ca3aded03f7c0f8b4ee9aab8",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "0de8790357d14db5e6b6fe7ed7230c65ffbe10f370ee2eab4c452c6574ba7fc8",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "b859759e74691cda656931272d9871ecca919abf1d2ea227ca71d1c8a002049d"
+    },
+    "probe_nm": 0.1796875
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "344e88a6da55fa78843b61bb358e258c4ed35960e8dae732ab6dd055a09aa029",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "3490de0a80f54bc0a0c9cf5eb1cc1d728f3748a90e4329d1ae529ab08fe4a46b",
+     "volume_certificate_sha256": "0baa4c2465315d4473d2bbd9cbc12f7ed8ef68400e44bbeb67e43a80a58f344f",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "5fdf54097d2f94c4f8ca1e1c0f123b0ffb304dc680ebb9cea06f9b5084cc1d0c",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "12bf6610ea0bb7de77870b6ade8a152085da423f3ce0a003866441540a2c924f"
+    },
+    "probe_nm": 0.1875
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "bac4eeb11dcc7182cf0b63c6127bb6558b09b0e383d2637f20c47113fd5989e3",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "8690601971ff7ba28c3e872804214d2107966f57f968bc2d24a97a47774ff13a",
+     "volume_certificate_sha256": "04e602c8c05d6fce36642f7a2c5a66a36aee2d81cfac58ff5da9e10a7ea42016",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "9e5e9929d773e82e9d4281a920f707257e87727ac93b690e1ec3252fb73a6c9a",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "9907c186fc0a1b53104c98b4cbfb9557ade7838f740558bdeba4d3ea3d2c0e85"
+    },
+    "probe_nm": 0.203125
+   },
+   {
+    "axial_paths": {
+     "east": false,
+     "north": false,
+     "south": false,
+     "west": false
+    },
+    "central": {
+     "components": [],
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "b71d2e5afc220d3d7efa0452037a88cc5b8541ab83c59d460d2eb8ad734e7082",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "44636364bbadf0e0b9356dca2c60449f740a319a02599dd3305979b618f3cb12",
+     "volume_certificate_sha256": "327fc179ce0153550a80fc4cb4b33d9c681eed8f94f2ca3c855ecd1b5306469b",
+     "volume_nm3": [
+      "0",
+      "0"
+     ]
+    },
+    "hull": {
+     "incidence": {},
+     "locations": {
+      "center": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "east": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "north": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "south": {
+       "free": false,
+       "opening": null,
+       "region": null
+      },
+      "west": {
+       "free": false,
+       "opening": null,
+       "region": null
+      }
+     },
+     "model_sha256": "c86b9210e397ed613523f6188bf75ff19f64d83423cdb59fa1b111c6f1ca7855",
+     "openings": 0,
+     "regions": 0,
+     "topology_sha256": "08d2698be5c8edf46c3e96141629912f98e56c0c56912b8e76eecfbf6744b875"
+    },
+    "probe_nm": 0.25
+   }
+  ]
+ },
+ "protocol_sha256": "3308225c08fdea96f5ed53ac45af0a43611885e7aa75f902392cf681175d8ff7",
+ "schema": "topomt.benchlab.four-window-reference/1",
+ "unit": "nm**3"
+}
