@@ -82,6 +82,13 @@ The coordinate can pool disconnected arms. A bottleneck interpretation
 needs an explicit transition and a check against spatial resolution.
 [BenchLab profiles](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb) · [Configurational-weight record](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
 
+On the same Y, the uphill experiment assigns each region an exact probability
+of escape or of reaching a particular closed level group. Downhill paths
+identify the viable routes in reverse. Removing the traps before drawing
+walks changes the exit split even among successful paths. Specify the
+direction, terminal law and ensemble when interpreting visit frequencies
+or an occupation profile. [Per-region trap experiment](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
+
 **A worked radius change.** In `shell_with_opening` the verified models for
 1.4 and 3.0 Å differ only in probe radius. In their common finite hull, allowed
 volume falls from approximately 0.119933998 to 0.00982842986 nm³. The one

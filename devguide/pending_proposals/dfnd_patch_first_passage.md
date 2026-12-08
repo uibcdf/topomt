@@ -182,3 +182,43 @@ tests which of its boundaries separate the original DFN.
 python -m devtools.benchlab.pruned_route_frontier east-frontier.json
 python -m devtools.benchlab.three_entry_frontiers three-entries.json
 ```
+
+## Fugitive walks and the cost of escaping a trap
+
+Fix the eastern distance on the 85-region Y at 2.4 Å. Going downhill
+from west or north to the absorbing east on the complete graph reproduces
+the reverse of every successful uphill route, including level steps.
+All 10,000 entrants from each source reached the east. The northern paths
+all used 54 → 55. The western paths joined the shared segment through
+seven crossings and 392 used 53 → 55. The two supports have 61 and 35
+regions, with 25 in common. Allowed paths are reversible in this sense.
+Their probabilities depend on the crossing choices at each step.
+
+Compare these supports with the original unpruned uphill experiment.
+A closed equal-depth group has neither a higher successor nor an exit.
+For each remaining level group solve the absorbing equations with rational
+probabilities and one vote per patch. Independent reverse reachability,
+the one-step equations and the minimum retreat cost cross-check each
+classification. From the east the four closed groups are {15}, {24},
+{36} and {78,79}. Nine other regions lead inevitably into them, 59 permit
+either trapping or escape, and 12 permit only escape. The eastern batch
+gave 174 west, 18 north and 9,808 trapped. The exact entry probability
+of trapping is 33827/34560. Among successful paths the exact northern
+fraction is 78/733. Pruning changes transition probabilities and gives a
+different exit split on the same viable support.
+
+From the east, 12 of the 14 forced-failure regions need only one decreasing
+step to escape and two need two. The full data include shortest-retreat
+witness paths and the first crossings at which a walker loses every
+remote exit. Repeating the experiment from the west and north gives 14
+and 37 forced-failure regions. Fourteen are common to all orientations,
+and 79 is the only region belonging to a terminal trap in all three.
+These are directional constraints on a physically connected channel.
+Equilibrium volumes, unrestricted first-exit probabilities, physical
+crossing rates and any calibrated time retain their own definitions.
+[All batches and exact per-region probabilities](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#which-routes-reverse-and-where-do-walks-get-trapped)
+
+```bash
+python -m devtools.benchlab.fugitive_walk downhill.json --paths paths.jsonl.gz
+python -m devtools.benchlab.fugitive_traps unpruned-uphill.json
+```
