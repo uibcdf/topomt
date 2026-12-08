@@ -69,6 +69,7 @@ def test_a_seam_counts_as_a_hop_and_a_sealed_region_has_no_ocean_depth():
 
 def test_independent_geometry_and_held_out_arm_paths():
     import json
+
     from devtools.benchlab import junction_reference as reference
 
     saved = json.loads((reference.ARTIFACTS / 'reference.json').read_bytes())
@@ -78,9 +79,32 @@ def test_independent_geometry_and_held_out_arm_paths():
     assert saved['bend']['free_segments'] == 10 and not saved['bend']['end_chord_free']
 
 
+def test_depth_cuts_on_the_five_node_probe_control_and_a_flat_saddle():
+    from devtools.benchlab.probe_radius_tree import five_node_control
+
+    positions = five_node_control()['positions']
+    xyz = {i: (i, 0, 0) for i, _ in enumerate(positions)}
+    chain = _graph([(0, 1), (1, 2), (2, 3), (3, 4)], xyz, {11: 0, 12: 4})
+    row = measure_component(chain, 1, [])
+    assert list(row['nearest_depth'].values()) == [0, 1, 2, 1, 0]
+    assert row['depth_tree'][0]['groups'][0]['region_ids'] == [2]
+    # A two-node plateau joins two blind tips one hop from the single mouth.
+    g = _graph(
+        [(0, 1), (0, 2), (1, 2), (1, 3), (2, 4), (3, 5), (4, 6)],
+        {i: (i, 0, 0) for i in range(7)},
+        {1: 0},
+    )
+    row = measure_component(g, 1, [])
+    cuts = {c['depth']: c['groups'] for c in row['depth_tree']}
+    assert [x['region_ids'] for x in cuts[2]] == [[3, 5], [4, 6]]
+    assert cuts[1][0]['plateaus'] == [[1, 2]]
+    assert cuts[1][0]['higher_group_ids'] == [3, 4]
+
+
 @pytest.mark.parametrize('backend', ['python', 'rust'])
 def test_native_study_matches_the_recorded_outcome(backend):
     import json
+
     from devtools.benchlab.junction_reference import ARTIFACTS
     from devtools.benchlab.junction_study import observe
     from topomt import get_attribution

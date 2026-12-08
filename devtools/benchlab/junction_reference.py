@@ -177,9 +177,9 @@ def y_separation(center: tuple) -> dict:
             'north'
             if y > abs(x)
             else 'east'
-            if x > max(0, y)
+            if x > max(F(0), y)
             else 'west'
-            if -x > max(0, y)
+            if -x > max(F(0), y)
             else None
         )
         if sector != name:
