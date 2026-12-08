@@ -6,8 +6,9 @@ from functools import cache
 from hashlib import sha256
 from pathlib import Path
 
+from devtools.benchlab.catalog_reference import catalog_hull_model
 from devtools.benchlab.wall_rays import along, hull_distance
-from devtools.reference_validator.model import Atom, Box, Model, decode_scalar, point
+from devtools.reference_validator.model import Box, Model, point
 from devtools.reference_validator.power_contracts import domain_planes
 from devtools.reference_validator.verify.boundary_volume import children
 from devtools.reference_validator.verify.geometry import (
@@ -66,30 +67,9 @@ def model_for(case: str, probe_A: float) -> Model:
         )
     record = receipt(case)
     profile = next(p for p in record['profiles'] if p['probe_angstroms'] == probe_A)
-    raw = _checked_bytes(
-        ROOT / 'topomt/data/synthetic' / f'{case}.pdb', record['pdb_sha256']
+    return catalog_hull_model(
+        ROOT / 'topomt/data/synthetic' / f'{case}.pdb', record, profile
     )
-    radius = decode_scalar(record['atom_radius_nm'])
-    rows = (s for s in raw.splitlines() if s.startswith((b'ATOM  ', b'HETATM')))
-    atoms = tuple(
-        Atom(i, point([float(s[k : k + 8]) / 10 for k in (30, 38, 46)]), radius)
-        for i, s in enumerate(rows)
-    )
-    axes = tuple(zip(*(a.center for a in atoms)))
-    box = Box(point(tuple(map(min, axes))), point(tuple(map(max, axes))))
-    base = Model(
-        atoms,
-        decode_scalar(profile['probe_nm']),
-        box,
-        record['pdb_sha256'],
-        interpretation='received_binary64_nm',
-    )
-    if base.digest != profile['input_box_model_sha256']:
-        raise ValueError('Atomic model differs from the original catalog receipt')
-    model = base.with_center_hull()
-    if model.digest != profile['checked_center_hull_model_sha256']:
-        raise ValueError('Hull model differs from the original catalog receipt')
-    return model
 
 
 def _difference(a, b):
