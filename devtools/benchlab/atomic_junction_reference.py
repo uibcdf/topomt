@@ -25,7 +25,7 @@ def atomic_fixture(case: str) -> tuple[Model, dict, set]:
     if sha256(raw).hexdigest() != DIGESTS[case]:
         raise ValueError('The predeclared atomic fixture has changed')
     cfg = json.loads(raw)
-    holes = set()
+    holes: set[tuple[int, ...]] = set()
     for a, b in cfg['vacant_segments']:
         if sum(x != y for x, y in zip(a, b)) != 1:
             raise ValueError('Vacant segments must follow one lattice axis')
@@ -67,7 +67,7 @@ def reference(case: str) -> dict:
     expanded = model.probe + model.atoms[0].radius
     if 3 * spacing**2 / 4 >= expanded**2 or expanded >= spacing:
         raise ValueError('Occupied voxel coverage or axial free clearance failed')
-    adj = {v: set() for v in holes}
+    adj: dict[tuple[int, ...], set[tuple[int, ...]]] = {v: set() for v in holes}
     diagonal_contacts = 0
     for a, b in combinations(sorted(holes), 2):
         delta = [abs(x - y) for x, y in zip(a, b)]

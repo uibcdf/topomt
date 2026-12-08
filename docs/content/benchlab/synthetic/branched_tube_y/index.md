@@ -390,9 +390,91 @@ short bypasses for each pair. [Individual-region profiles](profiles.ipynb) ·
 
 On two ideal graphs with exactly four mouths, the same destination-set
 calculation distinguishes one four-way crossing from two successive
-three-way junctions, from every entrance. Thick atomic corridors can offer
-several passages between the same arms, as the bypasses on this Y illustrate.
-Testing the two four-mouth geometries with atomic walls is the next control.
+three-way junctions, from every entrance. The atomic counterparts are the
+[four-arm crossing](../four_arm_crossing/index.md) and the
+[paired junctions](../paired_channel_junctions/index.md).
+
+## Which routes reverse, and where do walks get trapped?
+
+Use the same distance from the eastern mouth α throughout. A *downhill
+fugitive walk* enters through β or γ and takes steps of equal or decreasing
+distance until it crosses α. Every region of the full DFN at positive
+distance has a neighbor one hop closer to α. At distance zero there is
+a crossing to α. On this finite graph all allowed crossings have positive
+probability, so eventual absorption is certain. A walker may spend time on
+a level before leaving it.
+
+| Downhill from | Walkers reaching α | Trapped | Possible regions | Walkers visiting 55 | Mean interior hops |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| β (west) | 10,000 | 0 | 61 | 392 | 35.94 |
+| γ (north) | 10,000 | 0 | 35 | 10,000 | 30.52 |
+
+Reversing a downhill path gives a possible successful uphill path back to
+its entrance. The two downhill supports share 25 regions and cover 71 of
+the 85 originals. Both batches visited every possible region and directed
+crossing. All northern walks entered the shared segment through 54 → 55.
+Western walks entered through seven different crossings. Reversal preserves
+which paths exist. Each direction has its own probabilities because each
+region draws from the crossings allowed in that direction. The downhill
+counts describe routes to a fixed target. [Walk protocol](fugitive_walk_v1/protocol.md)
+· {download}`Counts and directed supports <fugitive_walk_v1/results.json>`
+· {download}`All 20,000 ordered paths (gzip JSON Lines) <fugitive_walk_v1/paths.jsonl.gz>`.
+
+Return to the east and release 10,000 **uphill** walkers on the complete
+graph, including crossings that can lead to failure. A trap is a closed
+group at one depth with neither an uphill move nor a remote exit. The 14
+regions absent from the downhill union include five trap members and nine
+feeders from which every possible continuation ends in a trap. Among the
+71 regions on successful routes, **59 allow both escape and trapping** and
+12 allow escape only. All 25 regions shared between the β and γ routes
+also admit a trapped continuation.
+
+| Fate of an eastern uphill walker | Observed out of 10,000 | Exact probability at entry |
+| --- | ---: | ---: |
+| Exit at β | 174 | 131/6912 |
+| Exit at γ | 18 | 13/5760 |
+| Trap at 15 | 1,136 | 131/1152 |
+| Trap at 24 | 223 | 13/640 |
+| Trap at 36 | 931 | 655/6912 |
+| Trap on the level pair 78–79 | 7,518 | 3/4 |
+
+Among successful original uphill paths the exact northern fraction is
+78/733 (10.64%). The earlier walk on the pruned graph sent 373 of 10,000
+north (3.73%). Locally deleting losing moves redistributes their
+probabilities. Both ensembles allow the same successful paths.
+
+The two largest flows into certain failure were 76 → 80 (5,020 walks)
+and 77 → 78 (2,498). They lead to the same closed pair. At the candidate
+junction 55 a walker can still exit through either mouth or reach three
+different traps. At the construction origin, region 20, it can reach β or
+two traps. Allowing a walker to step back toward α recovers a route to a
+remote mouth from all 14 forced-failure regions. Twelve require just one
+such step and two require two. The full graph and its physical exits stay
+connected throughout.
+
+The same 14 regions have no successful uphill route for **any** of the
+three entrances. With γ as the entrance, 23 additional regions lose theirs.
+Only region **79** belongs to a closed trap in all three orientations.
+These distinctions separate terminal traps, paths feeding them, and the
+parts of an arm that still offer a choice. Use the notebook to select a
+region, change the entrance, inspect its escape path and count visits in
+the original trajectories. [Explore the walks](fugitive_walks.ipynb)
+· {download}`Download the notebook <fugitive_walks.ipynb>` · [Trap protocol](fugitive_walk_v1/trap_comparison.md)
+· {download}`Per-region fates, crossing counts, exact probabilities and retreat paths for all entrances <fugitive_walk_v1/trap_results.json>`.
+
+## How much of the Y belongs to the fork?
+
+The first connected detour band that separates all three terminal arms on
+the original graph has 31 regions, including the construction origin.
+Return regions to the arms one at a time while preserving the cut and its
+detour minima. Two tie orders leave **7 and 8** regions, with 6 in common.
+Both retain 55 and leave the three distal anchors in the correct arms.
+Both exclude region 20. Their farthest free witnesses lie 4.445 and
+4.635 Å from the origin, outside the preset 2.5 Å tolerance. This Y
+therefore supports a reproducible route choice and multiple valid graph
+cuts. Its physical junction boundary remains undetermined.
+[Extent protocol](../four_arm_crossing/protocol.md)
+· {download}`Bands, cuts, witnesses and landmark comparisons <fugitive_walk_v1/extent.json>`.
 
 ```{toctree}
 :hidden:
@@ -410,4 +492,7 @@ outward_walk_v1/protocol
 pruned_walk_v1/protocol
 route_frontier_v1/protocol
 route_frontier_v1/other_entries
+fugitive_walks
+fugitive_walk_v1/protocol
+fugitive_walk_v1/trap_comparison
 ```

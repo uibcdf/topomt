@@ -304,8 +304,43 @@ uses reachable mouth sets, local corridor counts, pairwise bypasses and the two
 occupation conventions. Propagating the sets through connected equal-depth
 groups reproduces all original Y memberships. For the same four mouths on
 ideal trees it distinguishes one four-way join from two successive three-way
-joins from every entrance. The atomic versions and spatial extent remain
-open. [Executable graph controls](../../tests/test_channel_mouth_sets.py)
+joins from every entrance. [Executable graph controls](../../tests/test_channel_mouth_sets.py)
 
 Reproduce the joined Y data from the checkout with
 `python -m devtools.benchlab.channel_arm_readouts arm_readouts.json`.
+
+## Four-mouth atomic controls and the spatial extent of the Y
+
+The input geometries and criteria were fixed in `9161077`; the independent
+reference and the graph estimator were committed in `429866d` before native
+receiving. On each 94-atom lattice the whole-hull checker finds one region
+and four distinct openings. Free axial segments and covered occupied
+voxels independently establish which corridors remain after cutting the
+reference junction boxes. Each native graph recovers the complete inventory.
+[Four-arm crossing](../../docs/content/benchlab/synthetic/four_arm_crossing/index.md)
+· [Paired junctions](../../docs/content/benchlab/synthetic/paired_channel_junctions/index.md)
+
+For each mouth triple, keep every region minimizing its worst pairwise
+detour. Raise the bands by equal amounts over their respective minima.
+The first cut separating complete mouths and giving a junction tree
+recovers degree four on the crossing (49 wet regions). On the paired
+system (52 wet regions), it recovers two degree-three zones, the correct
+distal arms, and the internal corridor at +2 and +3 hops. At +4 and +5
+the same rule sees a single degree-four junction. The native free witnesses
+fit within the 1.25 Å reference boxes for either thinning order. Supporting
+tetrahedra extend to 2.5 Å. These observations bound the spatial inference
+and demonstrate its scale dependence.
+
+On the earlier Y, thinning the 31-region band in two tie orders yields
+connected 7- and 8-region cuts with six regions in common. Both leave
+the three independent distal anchors in their own arms. Neither retains
+the construction origin, and their farthest free witnesses are 4.445 and
+4.635 Å away. Region 55 marks a choice of route and survives both thinnings.
+Under downhill walks to the east it receives every northern arrival and
+392 of 10,000 western arrivals. Region 20 and region 55 have distinct
+uphill fates. Keep the measured route choice and graph cuts available as
+experimental results. Review what physical extent a junction should report
+before changing the estimator or publishing a motif. The blind side-arm,
+rejoining-corridor and chamber-window controls remain open under #179.
+[Y spatial comparison](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#how-much-of-the-y-belongs-to-the-fork)
+· [Directed trap analysis](dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)

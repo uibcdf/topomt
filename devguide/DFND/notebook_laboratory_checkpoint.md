@@ -12,8 +12,8 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. A connected 31-region detour band contains the reference origin. Region 55 gives a choice of two exits from all three entries. Its removal separates the three arms among 48 jointly retained regions, while bypasses survive on the full DFN. The junction's spatial extent and the cube catalogue decision remain open. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance) |
-| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. On the Y we now have [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), plus [fine and grouped first exits](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The two checked atomic controls distinguish a crossing from a pair of forks. The Y has a reproducible route choice at 55 and two graph cuts that preserve its arms but miss the reference center. Spatial extent and the cube catalogue decision remain open. [Junction measurements](../pending_proposals/dfnd_channel_junctions.md#four-mouth-atomic-controls-and-the-spatial-extent-of-the-y) |
+| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
 atomic coordinates while the probe moves. Changes of molecular conformation
@@ -109,8 +109,15 @@ and zero between east and west. Their complete shortest supports exclude
 the reference region 20. The [combined arm measurements](../pending_proposals/dfnd_channel_junctions.md#comparing-arm-membership-with-the-other-channel-measurements)
 give the conditional exit ranges and equilibrium volumes. The first two
 four-mouth tree controls distinguish a crossing from two successive Ys
-for every entrance. The [channel strategy](feature_and_motif_development_plan.md#from-mouth-fields-to-local-junctions)
-now calls for independent atomic controls and a test of the spatial extent.
+for every entrance. The independent [atomic crossing](../../docs/content/benchlab/synthetic/four_arm_crossing/index.md)
+and [paired forks](../../docs/content/benchlab/synthetic/paired_channel_junctions/index.md)
+now recover the respective degrees and internal corridor. The 31-region
+Y band can be thinned to 7 or 8 regions. Both cuts retain all three
+distal arms but exclude the origin. Compare that spatial ambiguity with
+the distinct roles of 55 and 20 before changing a junction rule. From
+the east, 9,808 of 10,000 original uphill walkers are trapped. In the
+reverse experiment all 20,000 walkers reach the east without pruning.
+[Paths and trap regions](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#which-routes-reverse-and-where-do-walks-get-trapped)
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the

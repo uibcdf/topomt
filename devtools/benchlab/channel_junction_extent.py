@@ -5,7 +5,7 @@ from itertools import combinations
 from devtools.benchlab.junction_graph import _distances, _partition
 
 
-def _cut(graph, mouths, members, seeds):
+def _cut(graph: dict, mouths: dict, members: set, seeds: set) -> dict:
     zones = sorted(
         _partition(graph, members),
         key=lambda z: min(seeds.intersection(z), default=max(graph) + 1),

@@ -1,0 +1,4427 @@
+{
+ "backend": "python",
+ "case": "four_arm_crossing",
+ "components": [
+  {
+   "edges": [
+    {
+     "patch_ids": [
+      21
+     ],
+     "region_ids": [
+      0,
+      1
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      47
+     ],
+     "region_ids": [
+      0,
+      2
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      20
+     ],
+     "region_ids": [
+      0,
+      3
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      22
+     ],
+     "region_ids": [
+      1,
+      4
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      18
+     ],
+     "region_ids": [
+      3,
+      4
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      27
+     ],
+     "region_ids": [
+      3,
+      5
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      29
+     ],
+     "region_ids": [
+      4,
+      6
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      28
+     ],
+     "region_ids": [
+      5,
+      8
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      32
+     ],
+     "region_ids": [
+      6,
+      7
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      31
+     ],
+     "region_ids": [
+      7,
+      8
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      30
+     ],
+     "region_ids": [
+      7,
+      18
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      48
+     ],
+     "region_ids": [
+      7,
+      42
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      7
+     ],
+     "region_ids": [
+      9,
+      11
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      5
+     ],
+     "region_ids": [
+      9,
+      12
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      8,
+      11
+     ],
+     "region_ids": [
+      9,
+      21
+     ],
+     "seam_ids": [
+      0
+     ]
+    },
+    {
+     "patch_ids": [
+      11,
+      15
+     ],
+     "region_ids": [
+      9,
+      26
+     ],
+     "seam_ids": [
+      1
+     ]
+    },
+    {
+     "patch_ids": [
+      6
+     ],
+     "region_ids": [
+      10,
+      12
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      1
+     ],
+     "region_ids": [
+      10,
+      13
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      3
+     ],
+     "region_ids": [
+      11,
+      14
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      8,
+      9
+     ],
+     "region_ids": [
+      12,
+      21
+     ],
+     "seam_ids": [
+      2
+     ]
+    },
+    {
+     "patch_ids": [
+      9,
+      15
+     ],
+     "region_ids": [
+      12,
+      26
+     ],
+     "seam_ids": [
+      3
+     ]
+    },
+    {
+     "patch_ids": [
+      4
+     ],
+     "region_ids": [
+      13,
+      14
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      36
+     ],
+     "region_ids": [
+      15,
+      16
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      35
+     ],
+     "region_ids": [
+      15,
+      17
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      34
+     ],
+     "region_ids": [
+      15,
+      18
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      50
+     ],
+     "region_ids": [
+      15,
+      39
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      38
+     ],
+     "region_ids": [
+      16,
+      29
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      37
+     ],
+     "region_ids": [
+      17,
+      30
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      25
+     ],
+     "region_ids": [
+      18,
+      19
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      26
+     ],
+     "region_ids": [
+      18,
+      20
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      23
+     ],
+     "region_ids": [
+      19,
+      23
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      24
+     ],
+     "region_ids": [
+      20,
+      25
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      10
+     ],
+     "region_ids": [
+      21,
+      22
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      12
+     ],
+     "region_ids": [
+      21,
+      24
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      16
+     ],
+     "region_ids": [
+      21,
+      26
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      14
+     ],
+     "region_ids": [
+      22,
+      23
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      13
+     ],
+     "region_ids": [
+      23,
+      24
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      17
+     ],
+     "region_ids": [
+      24,
+      25
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      41
+     ],
+     "region_ids": [
+      27,
+      28
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      33
+     ],
+     "region_ids": [
+      27,
+      32
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      43
+     ],
+     "region_ids": [
+      28,
+      29
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      40
+     ],
+     "region_ids": [
+      28,
+      30
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      39
+     ],
+     "region_ids": [
+      29,
+      31
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      42
+     ],
+     "region_ids": [
+      31,
+      32
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      65
+     ],
+     "region_ids": [
+      33,
+      34
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      66
+     ],
+     "region_ids": [
+      33,
+      35
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      64
+     ],
+     "region_ids": [
+      33,
+      36
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      63
+     ],
+     "region_ids": [
+      33,
+      43
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      67
+     ],
+     "region_ids": [
+      34,
+      37
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      68
+     ],
+     "region_ids": [
+      35,
+      38
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      62
+     ],
+     "region_ids": [
+      36,
+      46
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      69
+     ],
+     "region_ids": [
+      37,
+      38
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      53
+     ],
+     "region_ids": [
+      39,
+      40
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      49
+     ],
+     "region_ids": [
+      39,
+      42
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      52
+     ],
+     "region_ids": [
+      40,
+      41
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      55
+     ],
+     "region_ids": [
+      40,
+      47
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      51
+     ],
+     "region_ids": [
+      41,
+      42
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      54
+     ],
+     "region_ids": [
+      41,
+      48
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      61
+     ],
+     "region_ids": [
+      43,
+      44
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      60
+     ],
+     "region_ids": [
+      43,
+      46
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      57
+     ],
+     "region_ids": [
+      44,
+      45
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      58
+     ],
+     "region_ids": [
+      44,
+      47
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      59
+     ],
+     "region_ids": [
+      45,
+      46
+     ],
+     "seam_ids": []
+    },
+    {
+     "patch_ids": [
+      56
+     ],
+     "region_ids": [
+      45,
+      48
+     ],
+     "seam_ids": []
+    }
+   ],
+   "evaluation": {
+    "ascending_ties": {
+     "distal_in_own_arm": {
+      "east": true,
+      "north": true,
+      "south": true,
+      "west": true
+     },
+     "zones": [
+      {
+       "assigned_mouths": [
+        "east",
+        "north",
+        "south",
+        "west"
+       ],
+       "comparison": [
+        {
+         "carrier_half_width_A": 2.5,
+         "carriers_inside_reference_box": false,
+         "farthest_witness_A": 1.25,
+         "matches_terminal_arms": true,
+         "reference": "junction_0",
+         "reference_region_ids": [
+          7,
+          15,
+          18,
+          39
+         ],
+         "witness_half_width_A": 1.25,
+         "witnesses_inside_reference_box": true
+        }
+       ],
+       "region_count": 4
+      }
+     ]
+    },
+    "cores": {
+     "distal_in_own_arm": {},
+     "zones": [
+      {
+       "assigned_mouths": null,
+       "comparison": [
+        {
+         "carrier_half_width_A": 2.5,
+         "carriers_inside_reference_box": false,
+         "farthest_witness_A": 1.25,
+         "matches_terminal_arms": false,
+         "reference": "junction_0",
+         "reference_region_ids": [
+          7,
+          15,
+          18,
+          39
+         ],
+         "witness_half_width_A": 1.25,
+         "witnesses_inside_reference_box": true
+        }
+       ],
+       "region_count": 4
+      }
+     ]
+    },
+    "descending_ties": {
+     "distal_in_own_arm": {
+      "east": true,
+      "north": true,
+      "south": true,
+      "west": true
+     },
+     "zones": [
+      {
+       "assigned_mouths": [
+        "east",
+        "north",
+        "south",
+        "west"
+       ],
+       "comparison": [
+        {
+         "carrier_half_width_A": 2.5,
+         "carriers_inside_reference_box": false,
+         "farthest_witness_A": 1.25,
+         "matches_terminal_arms": true,
+         "reference": "junction_0",
+         "reference_region_ids": [
+          7,
+          15,
+          18,
+          39
+         ],
+         "witness_half_width_A": 1.25,
+         "witnesses_inside_reference_box": true
+        }
+       ],
+       "region_count": 4
+      }
+     ]
+    },
+    "initial": {
+     "distal_in_own_arm": {
+      "east": true,
+      "north": true,
+      "south": true,
+      "west": true
+     },
+     "zones": [
+      {
+       "assigned_mouths": [
+        "east",
+        "north",
+        "south",
+        "west"
+       ],
+       "comparison": [
+        {
+         "carrier_half_width_A": 2.5,
+         "carriers_inside_reference_box": false,
+         "farthest_witness_A": 1.25,
+         "matches_terminal_arms": true,
+         "reference": "junction_0",
+         "reference_region_ids": [
+          7,
+          15,
+          18,
+          39
+         ],
+         "witness_half_width_A": 1.25,
+         "witnesses_inside_reference_box": true
+        }
+       ],
+       "region_count": 4
+      }
+     ]
+    }
+   },
+   "id": 1,
+   "inference": {
+    "cores": [
+     [
+      7,
+      15,
+      18,
+      39
+     ]
+    ],
+    "first_width": 0,
+    "initial": {
+     "degrees": [
+      4
+     ],
+     "internal_corridors": [],
+     "residual": [
+      {
+       "mouths": [
+        2
+       ],
+       "regions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ],
+       "zones": [
+        0
+       ]
+      },
+      {
+       "mouths": [
+        1
+       ],
+       "regions": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+       ],
+       "zones": [
+        0
+       ]
+      },
+      {
+       "mouths": [
+        3
+       ],
+       "regions": [
+        16,
+        17,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+       ],
+       "zones": [
+        0
+       ]
+      },
+      {
+       "mouths": [
+        4
+       ],
+       "regions": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+       ],
+       "zones": [
+        0
+       ]
+      }
+     ],
+     "seed_groups": [
+      [
+       7,
+       15,
+       18,
+       39
+      ]
+     ],
+     "terminal_arms": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "valid": true,
+     "zones": [
+      [
+       7,
+       15,
+       18,
+       39
+      ]
+     ]
+    },
+    "thinned": {
+     "ascending_ties": {
+      "degrees": [
+       4
+      ],
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         8
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         16,
+         17,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "valid": true,
+      "zones": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ]
+     },
+     "descending_ties": {
+      "degrees": [
+       4
+      ],
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         8
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         16,
+         17,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "valid": true,
+      "zones": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ]
+     }
+    },
+    "triples": [
+     {
+      "minimum": 0,
+      "mouths": [
+       1,
+       2,
+       3
+      ],
+      "regions": [
+       18
+      ]
+     },
+     {
+      "minimum": 1,
+      "mouths": [
+       1,
+       2,
+       4
+      ],
+      "regions": [
+       7,
+       18
+      ]
+     },
+     {
+      "minimum": 0,
+      "mouths": [
+       1,
+       3,
+       4
+      ],
+      "regions": [
+       15
+      ]
+     },
+     {
+      "minimum": 1,
+      "mouths": [
+       2,
+       3,
+       4
+      ],
+      "regions": [
+       15,
+       39
+      ]
+     }
+    ],
+    "widths": [
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 0,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         8
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         16,
+         17,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 1,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         8
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         16,
+         17,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         40,
+         41,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        7,
+        15,
+        18,
+        39,
+        42
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 2,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        39,
+        40,
+        41,
+        42
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 3,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         28,
+         29,
+         30,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        39,
+        40,
+        41,
+        42
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 4,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         22,
+         24,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         28,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         44,
+         45,
+         46
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        29,
+        30,
+        39,
+        40,
+        41,
+        42,
+        47,
+        48
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 5,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         22,
+         24,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         28,
+         31,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         44,
+         45,
+         46
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        29,
+        30,
+        39,
+        40,
+        41,
+        42,
+        47,
+        48
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 6,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         2
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         46
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        47,
+        48
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       4
+      ],
+      "extra_hops": 7,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         0,
+         2
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         21,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         3
+        ],
+        "regions": [
+         27,
+         32
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         43,
+         46
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      "terminal_contact": [],
+      "valid": true,
+      "zones": [
+       [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        47,
+        48
+       ]
+      ]
+     },
+     {
+      "degrees": [
+       2
+      ],
+      "extra_hops": 8,
+      "internal_corridors": [],
+      "residual": [
+       {
+        "mouths": [
+         2
+        ],
+        "regions": [
+         2
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         1
+        ],
+        "regions": [
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         26
+        ],
+        "zones": [
+         0
+        ]
+       },
+       {
+        "mouths": [
+         4
+        ],
+        "regions": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38
+        ],
+        "zones": [
+         0
+        ]
+       }
+      ],
+      "seed_groups": [
+       [
+        7,
+        15,
+        18,
+        39
+       ]
+      ],
+      "terminal_arms": [
+       [
+        1,
+        4
+       ]
+      ],
+      "terminal_contact": [
+       0,
+       27,
+       32
+      ],
+      "valid": false,
+      "zones": [
+       [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+       ]
+      ]
+     }
+    ]
+   },
+   "mouths": {
+    "1": [
+     13,
+     14
+    ],
+    "2": [
+     0,
+     2
+    ],
+    "3": [
+     27,
+     32
+    ],
+    "4": [
+     37,
+     38
+    ]
+   },
+   "region_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ]
+  }
+ ],
+ "finite_components": 1,
+ "input_attribution": {
+  "ackredit": {
+   "context": {
+    "producer": {
+     "name": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    }
+   },
+   "items": [
+    {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    {
+     "authors": [
+      "Pauli Virtanen",
+      "Ralf Gommers",
+      "Travis E. Oliphant",
+      "Matt Haberland",
+      "Tyler Reddy",
+      "David Cournapeau",
+      "Evgeni Burovski",
+      "Pearu Peterson",
+      "Warren Weckesser",
+      "Jonathan Bright",
+      "St\u00e9fan J. van der Walt",
+      "Matthew Brett",
+      "Joshua Wilson",
+      "K. Jarrod Millman",
+      "Nikolay Mayorov",
+      "Andrew R. J. Nelson",
+      "Eric Jones",
+      "Robert Kern",
+      "Eric Larson",
+      "C J Carey",
+      "\u0130lhan Polat",
+      "Yu Feng",
+      "Eric W. Moore",
+      "Jake VanderPlas",
+      "Denis Laxalde",
+      "Josef Perktold",
+      "Robert Cimrman",
+      "Ian Henriksen",
+      "E. A. Quintero",
+      "Charles R. Harris",
+      "Anne M. Archibald",
+      "Ant\u00f4nio H. Ribeiro",
+      "Fabian Pedregosa",
+      "Paul van Mulbregt",
+      "SciPy 1.0 Contributors",
+      "Aditya Vijaykumar",
+      "Alessandro Pietro Bardelli",
+      "Alex Rothberg",
+      "Andreas Hilboll",
+      "Andreas Kloeckner",
+      "Anthony Scopatz",
+      "Antony Lee",
+      "Ariel Rokem",
+      "C. Nathan Woods",
+      "Chad Fulton",
+      "Charles Masson",
+      "Christian H\u00e4ggstr\u00f6m",
+      "Clark Fitzgerald",
+      "David A. Nicholson",
+      "David R. Hagen",
+      "Dmitrii V. Pasechnik",
+      "Emanuele Olivetti",
+      "Eric Martin",
+      "Eric Wieser",
+      "Fabrice Silva",
+      "Felix Lenders",
+      "Florian Wilhelm",
+      "G. Young",
+      "Gavin A. Price",
+      "Gert-Ludwig Ingold",
+      "Gregory E. Allen",
+      "Gregory R. Lee",
+      "Herv\u00e9 Audren",
+      "Irvin Probst",
+      "J\u00f6rg P. Dietrich",
+      "Jacob Silterra",
+      "James T Webber",
+      "Janko Slavi\u010d",
+      "Joel Nothman",
+      "Johannes Buchner",
+      "Johannes Kulick",
+      "Johannes L. Sch\u00f6nberger",
+      "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+      "Joscha Reimer",
+      "Joseph Harrington",
+      "Juan Luis Cano Rodr\u00edguez",
+      "Juan Nunez-Iglesias",
+      "Justin Kuczynski",
+      "Kevin Tritz",
+      "Martin Thoma",
+      "Matthew Newville",
+      "Matthias K\u00fcmmerer",
+      "Maximilian Bolingbroke",
+      "Michael Tartre",
+      "Mikhail Pak",
+      "Nathaniel J. Smith",
+      "Nikolai Nowaczyk",
+      "Nikolay Shebanov",
+      "Oleksandr Pavlyk",
+      "Per A. Brodtkorb",
+      "Perry Lee",
+      "Robert T. McGibbon",
+      "Roman Feldbauer",
+      "Sam Lewis",
+      "Sam Tygier",
+      "Scott Sievert",
+      "Sebastiano Vigna",
+      "Stefan Peterson",
+      "Surhud More",
+      "Tadeusz Pudlik",
+      "Takuya Oshima",
+      "Thomas J. Pingel",
+      "Thomas P. Robitaille",
+      "Thomas Spura",
+      "Thouis R. Jones",
+      "Tim Cera",
+      "Tim Leslie",
+      "Tiziano Zito",
+      "Tom Krauss",
+      "Utkarsh Upadhyay",
+      "Yaroslav O. Halchenko",
+      "Yoshiki V\u00e1zquez-Baeza"
+     ],
+     "doi": "10.1038/s41592-019-0686-2",
+     "id": "doi:10.1038/s41592-019-0686-2",
+     "issue": "3",
+     "journal": "Nature Methods",
+     "pages": "261-272",
+     "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41592-019-0686-2",
+     "volume": "17",
+     "year": 2020
+    },
+    {
+     "id": "topomt:reference:scipy:1.18.1",
+     "title": "scipy",
+     "type": "software",
+     "url": "https://scipy.org/",
+     "version": "1.18.1"
+    },
+    {
+     "authors": [
+      "Charles R. Harris",
+      "K. Jarrod Millman",
+      "St\u00e9fan J. van der Walt",
+      "Ralf Gommers",
+      "Pauli Virtanen",
+      "David Cournapeau",
+      "Eric Wieser",
+      "Julian Taylor",
+      "Sebastian Berg",
+      "Nathaniel J. Smith",
+      "Robert Kern",
+      "Matti Picus",
+      "Stephan Hoyer",
+      "Marten H. van Kerkwijk",
+      "Matthew Brett",
+      "Allan Haldane",
+      "Jaime Fern\u00e1ndez del R\u00edo",
+      "Mark Wiebe",
+      "Pearu Peterson",
+      "Pierre G\u00e9rard-Marchant",
+      "Kevin Sheppard",
+      "Tyler Reddy",
+      "Warren Weckesser",
+      "Hameer Abbasi",
+      "Christoph Gohlke",
+      "Travis E. Oliphant"
+     ],
+     "doi": "10.1038/s41586-020-2649-2",
+     "id": "doi:10.1038/s41586-020-2649-2",
+     "issue": "7825",
+     "journal": "Nature",
+     "pages": "357-362",
+     "title": "Array programming with NumPy",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41586-020-2649-2",
+     "volume": "585",
+     "year": 2020
+    },
+    {
+     "id": "topomt:reference:numpy:2.5.5",
+     "title": "numpy",
+     "type": "software",
+     "url": "https://numpy.org/",
+     "version": "2.5.5"
+    },
+    {
+     "authors": [
+      "C. Bradford Barber",
+      "David P. Dobkin",
+      "Hannu Huhdanpaa"
+     ],
+     "doi": "10.1145/235815.235821",
+     "id": "doi:10.1145/235815.235821",
+     "issue": "4",
+     "journal": "ACM Transactions on Mathematical Software",
+     "pages": "469-483",
+     "title": "The quickhull algorithm for convex hulls",
+     "type": "article",
+     "url": "https://doi.org/10.1145/235815.235821",
+     "volume": "22",
+     "year": 1996
+    },
+    {
+     "id": "topomt:reference:qhull:unreported-44136fa355b3678a",
+     "title": "qhull",
+     "type": "software",
+     "url": "https://www.qhull.org/"
+    }
+   ],
+   "name": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography",
+   "schema": "ackredit.attribution@1",
+   "usage_tree": {
+    "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography": {
+     "children": [
+      "topomt.scipy"
+     ],
+     "items": [
+      "doi:10.1038/s41586-020-2649-2",
+      "doi:10.1038/s41592-019-0686-2",
+      "doi:10.1145/235815.235821",
+      "topomt:reference:numpy:2.5.5",
+      "topomt:reference:qhull:unreported-44136fa355b3678a",
+      "topomt:reference:scipy:1.18.1",
+      "topomt:software:0.5.0+590.g8567b85.dirty"
+     ]
+    },
+    "topomt.scipy": {
+     "children": [],
+     "items": [
+      "doi:10.1038/s41592-019-0686-2",
+      "topomt:reference:scipy:1.18.1",
+      "topomt:software:0.5.0+590.g8567b85.dirty"
+     ]
+    }
+   },
+   "uses": [
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "executed_software"
+     ],
+     "used_by": "topomt.scipy"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "scipy",
+      "version": "1.18.1"
+     },
+     "item_id": "doi:10.1038/s41592-019-0686-2",
+     "roles": [
+      "software_description"
+     ],
+     "used_by": "topomt.scipy"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "scipy",
+      "version": "1.18.1"
+     },
+     "item_id": "topomt:reference:scipy:1.18.1",
+     "roles": [
+      "executed_software"
+     ],
+     "used_by": "topomt.scipy"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "dfnd",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "native",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "executed_software"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "executed_software"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "numpy",
+      "version": "2.5.5"
+     },
+     "item_id": "doi:10.1038/s41586-020-2649-2",
+     "roles": [
+      "software_description"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "route": "original",
+      "software": "numpy",
+      "version": "2.5.5"
+     },
+     "item_id": "topomt:reference:numpy:2.5.5",
+     "roles": [
+      "executed_software"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "qhull",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "qhull",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "qhull",
+      "version": null
+     },
+     "item_id": "doi:10.1145/235815.235821",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "scipy",
+      "version": "1.18.1"
+     },
+     "item_id": "doi:10.1038/s41592-019-0686-2",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "scipy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "scipy",
+      "version": "1.18.1"
+     },
+     "item_id": "topomt:reference:scipy:1.18.1",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "qhull",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "qhull",
+      "version": null
+     },
+     "item_id": "topomt:reference:qhull:unreported-44136fa355b3678a",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "geometry",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "native",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "numpy",
+      "version": "2.5.5"
+     },
+     "item_id": "doi:10.1038/s41586-020-2649-2",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    },
+    {
+     "context": {
+      "identity": {},
+      "method": "numpy",
+      "producer": {
+       "name": "TopoMT",
+       "version": "0.5.0+590.g8567b85.dirty"
+      },
+      "relationship": "reused_geometry",
+      "route": "original",
+      "software": "numpy",
+      "version": "2.5.5"
+     },
+     "item_id": "topomt:reference:numpy:2.5.5",
+     "roles": [
+      "reused_result"
+     ],
+     "used_by": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+    }
+   ]
+  },
+  "producer": {
+   "name": "TopoMT",
+   "version": "0.5.0+590.g8567b85.dirty"
+  },
+  "references": [
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "executed_software"
+    ],
+    "target": "topomt.scipy"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "scipy",
+     "version": "1.18.1"
+    },
+    "item": {
+     "authors": [
+      "Pauli Virtanen",
+      "Ralf Gommers",
+      "Travis E. Oliphant",
+      "Matt Haberland",
+      "Tyler Reddy",
+      "David Cournapeau",
+      "Evgeni Burovski",
+      "Pearu Peterson",
+      "Warren Weckesser",
+      "Jonathan Bright",
+      "St\u00e9fan J. van der Walt",
+      "Matthew Brett",
+      "Joshua Wilson",
+      "K. Jarrod Millman",
+      "Nikolay Mayorov",
+      "Andrew R. J. Nelson",
+      "Eric Jones",
+      "Robert Kern",
+      "Eric Larson",
+      "C J Carey",
+      "\u0130lhan Polat",
+      "Yu Feng",
+      "Eric W. Moore",
+      "Jake VanderPlas",
+      "Denis Laxalde",
+      "Josef Perktold",
+      "Robert Cimrman",
+      "Ian Henriksen",
+      "E. A. Quintero",
+      "Charles R. Harris",
+      "Anne M. Archibald",
+      "Ant\u00f4nio H. Ribeiro",
+      "Fabian Pedregosa",
+      "Paul van Mulbregt",
+      "SciPy 1.0 Contributors",
+      "Aditya Vijaykumar",
+      "Alessandro Pietro Bardelli",
+      "Alex Rothberg",
+      "Andreas Hilboll",
+      "Andreas Kloeckner",
+      "Anthony Scopatz",
+      "Antony Lee",
+      "Ariel Rokem",
+      "C. Nathan Woods",
+      "Chad Fulton",
+      "Charles Masson",
+      "Christian H\u00e4ggstr\u00f6m",
+      "Clark Fitzgerald",
+      "David A. Nicholson",
+      "David R. Hagen",
+      "Dmitrii V. Pasechnik",
+      "Emanuele Olivetti",
+      "Eric Martin",
+      "Eric Wieser",
+      "Fabrice Silva",
+      "Felix Lenders",
+      "Florian Wilhelm",
+      "G. Young",
+      "Gavin A. Price",
+      "Gert-Ludwig Ingold",
+      "Gregory E. Allen",
+      "Gregory R. Lee",
+      "Herv\u00e9 Audren",
+      "Irvin Probst",
+      "J\u00f6rg P. Dietrich",
+      "Jacob Silterra",
+      "James T Webber",
+      "Janko Slavi\u010d",
+      "Joel Nothman",
+      "Johannes Buchner",
+      "Johannes Kulick",
+      "Johannes L. Sch\u00f6nberger",
+      "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+      "Joscha Reimer",
+      "Joseph Harrington",
+      "Juan Luis Cano Rodr\u00edguez",
+      "Juan Nunez-Iglesias",
+      "Justin Kuczynski",
+      "Kevin Tritz",
+      "Martin Thoma",
+      "Matthew Newville",
+      "Matthias K\u00fcmmerer",
+      "Maximilian Bolingbroke",
+      "Michael Tartre",
+      "Mikhail Pak",
+      "Nathaniel J. Smith",
+      "Nikolai Nowaczyk",
+      "Nikolay Shebanov",
+      "Oleksandr Pavlyk",
+      "Per A. Brodtkorb",
+      "Perry Lee",
+      "Robert T. McGibbon",
+      "Roman Feldbauer",
+      "Sam Lewis",
+      "Sam Tygier",
+      "Scott Sievert",
+      "Sebastiano Vigna",
+      "Stefan Peterson",
+      "Surhud More",
+      "Tadeusz Pudlik",
+      "Takuya Oshima",
+      "Thomas J. Pingel",
+      "Thomas P. Robitaille",
+      "Thomas Spura",
+      "Thouis R. Jones",
+      "Tim Cera",
+      "Tim Leslie",
+      "Tiziano Zito",
+      "Tom Krauss",
+      "Utkarsh Upadhyay",
+      "Yaroslav O. Halchenko",
+      "Yoshiki V\u00e1zquez-Baeza"
+     ],
+     "doi": "10.1038/s41592-019-0686-2",
+     "id": "doi:10.1038/s41592-019-0686-2",
+     "issue": "3",
+     "journal": "Nature Methods",
+     "pages": "261-272",
+     "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41592-019-0686-2",
+     "volume": "17",
+     "year": 2020
+    },
+    "roles": [
+     "software_description"
+    ],
+    "target": "topomt.scipy"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "scipy",
+     "version": "1.18.1"
+    },
+    "item": {
+     "id": "topomt:reference:scipy:1.18.1",
+     "title": "scipy",
+     "type": "software",
+     "url": "https://scipy.org/",
+     "version": "1.18.1"
+    },
+    "roles": [
+     "executed_software"
+    ],
+    "target": "topomt.scipy"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "dfnd",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "native",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "executed_software"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "executed_software"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "numpy",
+     "version": "2.5.5"
+    },
+    "item": {
+     "authors": [
+      "Charles R. Harris",
+      "K. Jarrod Millman",
+      "St\u00e9fan J. van der Walt",
+      "Ralf Gommers",
+      "Pauli Virtanen",
+      "David Cournapeau",
+      "Eric Wieser",
+      "Julian Taylor",
+      "Sebastian Berg",
+      "Nathaniel J. Smith",
+      "Robert Kern",
+      "Matti Picus",
+      "Stephan Hoyer",
+      "Marten H. van Kerkwijk",
+      "Matthew Brett",
+      "Allan Haldane",
+      "Jaime Fern\u00e1ndez del R\u00edo",
+      "Mark Wiebe",
+      "Pearu Peterson",
+      "Pierre G\u00e9rard-Marchant",
+      "Kevin Sheppard",
+      "Tyler Reddy",
+      "Warren Weckesser",
+      "Hameer Abbasi",
+      "Christoph Gohlke",
+      "Travis E. Oliphant"
+     ],
+     "doi": "10.1038/s41586-020-2649-2",
+     "id": "doi:10.1038/s41586-020-2649-2",
+     "issue": "7825",
+     "journal": "Nature",
+     "pages": "357-362",
+     "title": "Array programming with NumPy",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41586-020-2649-2",
+     "volume": "585",
+     "year": 2020
+    },
+    "roles": [
+     "software_description"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "route": "original",
+     "software": "numpy",
+     "version": "2.5.5"
+    },
+    "item": {
+     "id": "topomt:reference:numpy:2.5.5",
+     "title": "numpy",
+     "type": "software",
+     "url": "https://numpy.org/",
+     "version": "2.5.5"
+    },
+    "roles": [
+     "executed_software"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "qhull",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "qhull",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "qhull",
+     "version": null
+    },
+    "item": {
+     "authors": [
+      "C. Bradford Barber",
+      "David P. Dobkin",
+      "Hannu Huhdanpaa"
+     ],
+     "doi": "10.1145/235815.235821",
+     "id": "doi:10.1145/235815.235821",
+     "issue": "4",
+     "journal": "ACM Transactions on Mathematical Software",
+     "pages": "469-483",
+     "title": "The quickhull algorithm for convex hulls",
+     "type": "article",
+     "url": "https://doi.org/10.1145/235815.235821",
+     "volume": "22",
+     "year": 1996
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "scipy",
+     "version": "1.18.1"
+    },
+    "item": {
+     "authors": [
+      "Pauli Virtanen",
+      "Ralf Gommers",
+      "Travis E. Oliphant",
+      "Matt Haberland",
+      "Tyler Reddy",
+      "David Cournapeau",
+      "Evgeni Burovski",
+      "Pearu Peterson",
+      "Warren Weckesser",
+      "Jonathan Bright",
+      "St\u00e9fan J. van der Walt",
+      "Matthew Brett",
+      "Joshua Wilson",
+      "K. Jarrod Millman",
+      "Nikolay Mayorov",
+      "Andrew R. J. Nelson",
+      "Eric Jones",
+      "Robert Kern",
+      "Eric Larson",
+      "C J Carey",
+      "\u0130lhan Polat",
+      "Yu Feng",
+      "Eric W. Moore",
+      "Jake VanderPlas",
+      "Denis Laxalde",
+      "Josef Perktold",
+      "Robert Cimrman",
+      "Ian Henriksen",
+      "E. A. Quintero",
+      "Charles R. Harris",
+      "Anne M. Archibald",
+      "Ant\u00f4nio H. Ribeiro",
+      "Fabian Pedregosa",
+      "Paul van Mulbregt",
+      "SciPy 1.0 Contributors",
+      "Aditya Vijaykumar",
+      "Alessandro Pietro Bardelli",
+      "Alex Rothberg",
+      "Andreas Hilboll",
+      "Andreas Kloeckner",
+      "Anthony Scopatz",
+      "Antony Lee",
+      "Ariel Rokem",
+      "C. Nathan Woods",
+      "Chad Fulton",
+      "Charles Masson",
+      "Christian H\u00e4ggstr\u00f6m",
+      "Clark Fitzgerald",
+      "David A. Nicholson",
+      "David R. Hagen",
+      "Dmitrii V. Pasechnik",
+      "Emanuele Olivetti",
+      "Eric Martin",
+      "Eric Wieser",
+      "Fabrice Silva",
+      "Felix Lenders",
+      "Florian Wilhelm",
+      "G. Young",
+      "Gavin A. Price",
+      "Gert-Ludwig Ingold",
+      "Gregory E. Allen",
+      "Gregory R. Lee",
+      "Herv\u00e9 Audren",
+      "Irvin Probst",
+      "J\u00f6rg P. Dietrich",
+      "Jacob Silterra",
+      "James T Webber",
+      "Janko Slavi\u010d",
+      "Joel Nothman",
+      "Johannes Buchner",
+      "Johannes Kulick",
+      "Johannes L. Sch\u00f6nberger",
+      "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+      "Joscha Reimer",
+      "Joseph Harrington",
+      "Juan Luis Cano Rodr\u00edguez",
+      "Juan Nunez-Iglesias",
+      "Justin Kuczynski",
+      "Kevin Tritz",
+      "Martin Thoma",
+      "Matthew Newville",
+      "Matthias K\u00fcmmerer",
+      "Maximilian Bolingbroke",
+      "Michael Tartre",
+      "Mikhail Pak",
+      "Nathaniel J. Smith",
+      "Nikolai Nowaczyk",
+      "Nikolay Shebanov",
+      "Oleksandr Pavlyk",
+      "Per A. Brodtkorb",
+      "Perry Lee",
+      "Robert T. McGibbon",
+      "Roman Feldbauer",
+      "Sam Lewis",
+      "Sam Tygier",
+      "Scott Sievert",
+      "Sebastiano Vigna",
+      "Stefan Peterson",
+      "Surhud More",
+      "Tadeusz Pudlik",
+      "Takuya Oshima",
+      "Thomas J. Pingel",
+      "Thomas P. Robitaille",
+      "Thomas Spura",
+      "Thouis R. Jones",
+      "Tim Cera",
+      "Tim Leslie",
+      "Tiziano Zito",
+      "Tom Krauss",
+      "Utkarsh Upadhyay",
+      "Yaroslav O. Halchenko",
+      "Yoshiki V\u00e1zquez-Baeza"
+     ],
+     "doi": "10.1038/s41592-019-0686-2",
+     "id": "doi:10.1038/s41592-019-0686-2",
+     "issue": "3",
+     "journal": "Nature Methods",
+     "pages": "261-272",
+     "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41592-019-0686-2",
+     "volume": "17",
+     "year": 2020
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "scipy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "scipy",
+     "version": "1.18.1"
+    },
+    "item": {
+     "id": "topomt:reference:scipy:1.18.1",
+     "title": "scipy",
+     "type": "software",
+     "url": "https://scipy.org/",
+     "version": "1.18.1"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "qhull",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "qhull",
+     "version": null
+    },
+    "item": {
+     "id": "topomt:reference:qhull:unreported-44136fa355b3678a",
+     "title": "qhull",
+     "type": "software",
+     "url": "https://www.qhull.org/"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "geometry",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "native",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "TopoMT",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "item": {
+     "authors": [
+      "Diego Prada-Gracia",
+      "Liliana M. Moreno-Vargas"
+     ],
+     "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+     "title": "TopoMT",
+     "type": "software",
+     "url": "https://github.com/uibcdf/topomt",
+     "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "numpy",
+     "version": "2.5.5"
+    },
+    "item": {
+     "authors": [
+      "Charles R. Harris",
+      "K. Jarrod Millman",
+      "St\u00e9fan J. van der Walt",
+      "Ralf Gommers",
+      "Pauli Virtanen",
+      "David Cournapeau",
+      "Eric Wieser",
+      "Julian Taylor",
+      "Sebastian Berg",
+      "Nathaniel J. Smith",
+      "Robert Kern",
+      "Matti Picus",
+      "Stephan Hoyer",
+      "Marten H. van Kerkwijk",
+      "Matthew Brett",
+      "Allan Haldane",
+      "Jaime Fern\u00e1ndez del R\u00edo",
+      "Mark Wiebe",
+      "Pearu Peterson",
+      "Pierre G\u00e9rard-Marchant",
+      "Kevin Sheppard",
+      "Tyler Reddy",
+      "Warren Weckesser",
+      "Hameer Abbasi",
+      "Christoph Gohlke",
+      "Travis E. Oliphant"
+     ],
+     "doi": "10.1038/s41586-020-2649-2",
+     "id": "doi:10.1038/s41586-020-2649-2",
+     "issue": "7825",
+     "journal": "Nature",
+     "pages": "357-362",
+     "title": "Array programming with NumPy",
+     "type": "article",
+     "url": "https://doi.org/10.1038/s41586-020-2649-2",
+     "volume": "585",
+     "year": 2020
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   },
+   {
+    "context": {
+     "identity": {},
+     "method": "numpy",
+     "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+     },
+     "relationship": "reused_geometry",
+     "route": "original",
+     "software": "numpy",
+     "version": "2.5.5"
+    },
+    "item": {
+     "id": "topomt:reference:numpy:2.5.5",
+     "title": "numpy",
+     "type": "software",
+     "url": "https://numpy.org/",
+     "version": "2.5.5"
+    },
+    "roles": [
+     "reused_result"
+    ],
+    "target": "topomt.dfnd.graph.DelaunayFlowNetwork.get_topography"
+   }
+  ],
+  "schema": "topomt.scientific_attribution@1",
+  "status": "recorded"
+ },
+ "input_sha256": "79b5d4367299327b413d4672fcf4e31b6dedffc07068e49344dc370459976f81",
+ "junction_anchors": [
+  {
+   "component": 1,
+   "fit": "free",
+   "mouth": null,
+   "mouths": [
+    "east",
+    "north",
+    "south",
+    "west"
+   ],
+   "name": "junction_0",
+   "point_nm": [
+    "0",
+    "0",
+    "0"
+   ],
+   "region_ids": [
+    7,
+    15,
+    18,
+    39,
+    42
+   ]
+  }
+ ],
+ "model_sha256": "16fd25d4b9ab28d57ee7779886c8553a276b5aca09b0b0ee8eff6f75d7c9d9ec",
+ "mouth_anchors": {
+  "east": {
+   "component": 1,
+   "fit": "free",
+   "mouth": 4,
+   "point_nm": [
+    "3/4",
+    "0",
+    "0"
+   ],
+   "region_ids": [
+    37,
+    38
+   ]
+  },
+  "north": {
+   "component": 1,
+   "fit": "free",
+   "mouth": 3,
+   "point_nm": [
+    "0",
+    "1/2",
+    "0"
+   ],
+   "region_ids": [
+    27,
+    32
+   ]
+  },
+  "south": {
+   "component": 1,
+   "fit": "free",
+   "mouth": 2,
+   "point_nm": [
+    "0",
+    "-1/2",
+    "0"
+   ],
+   "region_ids": [
+    0,
+    2
+   ]
+  },
+  "west": {
+   "component": 1,
+   "fit": "free",
+   "mouth": 1,
+   "point_nm": [
+    "-3/4",
+    "0",
+    "0"
+   ],
+   "region_ids": [
+    13,
+    14
+   ]
+  }
+ },
+ "openings": 4,
+ "probe_nm": 0.09375,
+ "protocol_sha256": "2aefd1554987d30234ac31d9d8c24041fdbf4187136a35ba8a9e5f850cdb3302",
+ "reference_inventory_matches": true,
+ "reference_sha256": "b48341aec8edd64c9a021b0624117991bbb28ff13ebe064c0b70c99a30e5d50d",
+ "region_count": 49,
+ "regions": {
+  "0": {
+   "atom_indices": [
+    29,
+    42,
+    43,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-3/8",
+    "0"
+   ]
+  },
+  "1": {
+   "atom_indices": [
+    29,
+    43,
+    45,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-3/8",
+    "0"
+   ]
+  },
+  "2": {
+   "atom_indices": [
+    42,
+    43,
+    53,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-1/2",
+    "0"
+   ]
+  },
+  "3": {
+   "atom_indices": [
+    29,
+    32,
+    42,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-3/8",
+    "0"
+   ]
+  },
+  "4": {
+   "atom_indices": [
+    29,
+    32,
+    45,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-3/8",
+    "0"
+   ]
+  },
+  "5": {
+   "atom_indices": [
+    32,
+    42,
+    44,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-1/4",
+    "0"
+   ]
+  },
+  "6": {
+   "atom_indices": [
+    32,
+    45,
+    47,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-1/4",
+    "0"
+   ]
+  },
+  "7": {
+   "atom_indices": [
+    32,
+    46,
+    47,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-1/8",
+    "0"
+   ]
+  },
+  "8": {
+   "atom_indices": [
+    32,
+    44,
+    46,
+    56
+   ],
+   "witness_nm": [
+    "0",
+    "-1/4",
+    "0"
+   ]
+  },
+  "9": {
+   "atom_indices": [
+    4,
+    18,
+    21,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "10": {
+   "atom_indices": [
+    4,
+    6,
+    20,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "11": {
+   "atom_indices": [
+    4,
+    7,
+    21,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "12": {
+   "atom_indices": [
+    4,
+    18,
+    20,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "13": {
+   "atom_indices": [
+    4,
+    6,
+    9,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "14": {
+   "atom_indices": [
+    4,
+    7,
+    9,
+    23
+   ],
+   "witness_nm": [
+    "-5/8",
+    "0",
+    "0"
+   ]
+  },
+  "15": {
+   "atom_indices": [
+    37,
+    46,
+    47,
+    61
+   ],
+   "witness_nm": [
+    "0",
+    "1/8",
+    "0"
+   ]
+  },
+  "16": {
+   "atom_indices": [
+    37,
+    47,
+    49,
+    61
+   ],
+   "witness_nm": [
+    "0",
+    "1/4",
+    "0"
+   ]
+  },
+  "17": {
+   "atom_indices": [
+    37,
+    46,
+    48,
+    61
+   ],
+   "witness_nm": [
+    "0",
+    "1/4",
+    "0"
+   ]
+  },
+  "18": {
+   "atom_indices": [
+    32,
+    37,
+    46,
+    47
+   ],
+   "witness_nm": [
+    "-1/8",
+    "0",
+    "0"
+   ]
+  },
+  "19": {
+   "atom_indices": [
+    32,
+    34,
+    37,
+    46
+   ],
+   "witness_nm": [
+    "-1/4",
+    "0",
+    "0"
+   ]
+  },
+  "20": {
+   "atom_indices": [
+    32,
+    35,
+    37,
+    47
+   ],
+   "witness_nm": [
+    "-1/4",
+    "0",
+    "0"
+   ]
+  },
+  "21": {
+   "atom_indices": [
+    18,
+    20,
+    21,
+    37
+   ],
+   "witness_nm": [
+    "-3/8",
+    "0",
+    "0"
+   ]
+  },
+  "22": {
+   "atom_indices": [
+    18,
+    20,
+    34,
+    37
+   ],
+   "witness_nm": [
+    "-3/8",
+    "0",
+    "0"
+   ]
+  },
+  "23": {
+   "atom_indices": [
+    18,
+    32,
+    34,
+    37
+   ],
+   "witness_nm": [
+    "-3/8",
+    "0",
+    "0"
+   ]
+  },
+  "24": {
+   "atom_indices": [
+    18,
+    21,
+    32,
+    37
+   ],
+   "witness_nm": [
+    "-3/8",
+    "0",
+    "0"
+   ]
+  },
+  "25": {
+   "atom_indices": [
+    21,
+    32,
+    35,
+    37
+   ],
+   "witness_nm": [
+    "-1/4",
+    "0",
+    "0"
+   ]
+  },
+  "26": {
+   "atom_indices": [
+    20,
+    21,
+    23,
+    37
+   ],
+   "witness_nm": [
+    "-1/2",
+    "0",
+    "0"
+   ]
+  },
+  "27": {
+   "atom_indices": [
+    37,
+    40,
+    50,
+    64
+   ],
+   "witness_nm": [
+    "0",
+    "3/8",
+    "0"
+   ]
+  },
+  "28": {
+   "atom_indices": [
+    37,
+    50,
+    61,
+    64
+   ],
+   "witness_nm": [
+    "0",
+    "3/8",
+    "0"
+   ]
+  },
+  "29": {
+   "atom_indices": [
+    37,
+    49,
+    61,
+    64
+   ],
+   "witness_nm": [
+    "0",
+    "3/8",
+    "0"
+   ]
+  },
+  "30": {
+   "atom_indices": [
+    37,
+    48,
+    50,
+    61
+   ],
+   "witness_nm": [
+    "0",
+    "1/4",
+    "0"
+   ]
+  },
+  "31": {
+   "atom_indices": [
+    37,
+    49,
+    51,
+    64
+   ],
+   "witness_nm": [
+    "0",
+    "3/8",
+    "0"
+   ]
+  },
+  "32": {
+   "atom_indices": [
+    37,
+    40,
+    51,
+    64
+   ],
+   "witness_nm": [
+    "0",
+    "3/8",
+    "0"
+   ]
+  },
+  "33": {
+   "atom_indices": [
+    72,
+    73,
+    75,
+    84
+   ],
+   "witness_nm": [
+    "5/8",
+    "0",
+    "0"
+   ]
+  },
+  "34": {
+   "atom_indices": [
+    72,
+    75,
+    84,
+    86
+   ],
+   "witness_nm": [
+    "5/8",
+    "0",
+    "0"
+   ]
+  },
+  "35": {
+   "atom_indices": [
+    73,
+    75,
+    84,
+    87
+   ],
+   "witness_nm": [
+    "5/8",
+    "0",
+    "0"
+   ]
+  },
+  "36": {
+   "atom_indices": [
+    70,
+    72,
+    73,
+    84
+   ],
+   "witness_nm": [
+    "1/2",
+    "0",
+    "0"
+   ]
+  },
+  "37": {
+   "atom_indices": [
+    75,
+    84,
+    86,
+    89
+   ],
+   "witness_nm": [
+    "5/8",
+    "0",
+    "0"
+   ]
+  },
+  "38": {
+   "atom_indices": [
+    75,
+    84,
+    87,
+    89
+   ],
+   "witness_nm": [
+    "5/8",
+    "0",
+    "0"
+   ]
+  },
+  "39": {
+   "atom_indices": [
+    46,
+    47,
+    59,
+    61
+   ],
+   "witness_nm": [
+    "1/8",
+    "0",
+    "0"
+   ]
+  },
+  "40": {
+   "atom_indices": [
+    46,
+    58,
+    59,
+    61
+   ],
+   "witness_nm": [
+    "1/8",
+    "0",
+    "0"
+   ]
+  },
+  "41": {
+   "atom_indices": [
+    46,
+    56,
+    58,
+    59
+   ],
+   "witness_nm": [
+    "1/8",
+    "0",
+    "0"
+   ]
+  },
+  "42": {
+   "atom_indices": [
+    46,
+    47,
+    56,
+    59
+   ],
+   "witness_nm": [
+    "1/8",
+    "0",
+    "0"
+   ]
+  },
+  "43": {
+   "atom_indices": [
+    59,
+    72,
+    73,
+    75
+   ],
+   "witness_nm": [
+    "3/8",
+    "0",
+    "0"
+   ]
+  },
+  "44": {
+   "atom_indices": [
+    58,
+    59,
+    72,
+    75
+   ],
+   "witness_nm": [
+    "3/8",
+    "0",
+    "0"
+   ]
+  },
+  "45": {
+   "atom_indices": [
+    58,
+    59,
+    70,
+    72
+   ],
+   "witness_nm": [
+    "3/8",
+    "0",
+    "0"
+   ]
+  },
+  "46": {
+   "atom_indices": [
+    59,
+    70,
+    72,
+    73
+   ],
+   "witness_nm": [
+    "3/8",
+    "0",
+    "0"
+   ]
+  },
+  "47": {
+   "atom_indices": [
+    58,
+    59,
+    61,
+    75
+   ],
+   "witness_nm": [
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "48": {
+   "atom_indices": [
+    56,
+    58,
+    59,
+    70
+   ],
+   "witness_nm": [
+    "1/4",
+    "0",
+    "0"
+   ]
+  }
+ },
+ "result_key": "result-f04f613a837171da110c5af43e73806b65cbc117fc6684cac14f0e63151be9f3"
+}

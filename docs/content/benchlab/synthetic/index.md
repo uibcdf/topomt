@@ -45,6 +45,8 @@ deep_narrow_well/index
 long_pore/index
 flat_slab/index
 branched_tube_y/index
+four_arm_crossing/index
+paired_channel_junctions/index
 u_channel/index
 open_u_channel/index
 conical_channel/index
@@ -111,6 +113,8 @@ Volume definitions and precision <volume_measurements>
 | [Long pore through a slab](long_pore/index.md) | Does a narrow pore connect the two ends of a slab? | Complete exact hull reference and a checked public `Channel` with two `Mouth` children. |
 | [Argon lattice slab](flat_slab/index.md) | Can the probe occupy enclosed gaps between atoms on a flat slab? | Twenty-five exact enclosed regions at 1.4 Å and complete exclusion at 2.2 Å. |
 | [Three-arm tube junction](branched_tube_y/index.md) | Do the three arms stay connected, and can their openings locate the fork? | Three checked exits at both probes. At 2.4 Å compare the [hop estimate](branched_tube_y/junction.ipynb) with the [probability of each exit](branched_tube_y/first_exit.ipynb). Six neighboring pockets disappear. |
+| [Four-arm crossing](four_arm_crossing/index.md) | Can four complete mouths be assigned to a single local junction? | The independent atomic reference and the measured graph cut separate the four terminal arms at one crossing. |
+| [Two nearby junctions](paired_channel_junctions/index.md) | Can four mouths belong to two local forks? | Two degree-three junctions with the correct arms and one inner corridor are resolved at two detour widths. The bands merge at larger widths. |
 | [Catalog U-shaped cut](u_channel/index.md) | Where does the probe actually enter the historical U-shaped input? | One basal opening, one pocket and one enclosed region. |
 | [Open U-shaped channel](open_u_channel/index.md) | Can two mouths on one hull plane attach to one channel? | One connected region with two distinct openings at the top of a 104-atom lattice. |
 | [Tapered tube](conical_channel/index.md) | How far can the probe advance along a progressively narrower tube? | Three checked profiles show decreasing axial reach from the wide entrance and an enclosed region at the two smaller probes. |
