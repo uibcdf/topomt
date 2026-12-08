@@ -38,9 +38,16 @@ now yields a connected, 31-region separator containing the construction
 origin. The three entry-specific walks independently place an immediate
 choice of arms at region 55. Removing it leaves three arms when restricted
 to the 48 regions that survive every entry, and leaves the three mouths
-connected on the 85-region DFN. Trace which of the remaining 37 regions
-allow those bypasses and whether they meet the construction origin.
+connected on the 85-region DFN. Removing 55 adds two hops to the shortest
+east–north route and four to west–north. East–west keeps its 30-hop route.
+The union of shortest bypasses for each pair now has saved region IDs.
 [Three-entry measurements](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
+
+The [channel strategy](#from-mouth-fields-to-local-junctions) specifies how to
+combine the four measurements. The graph-only prototype distinguishes a
+four-way crossing from two successive junctions with the same four mouths.
+Next test the distinction on independently specified atomic geometries,
+retaining the bent tube and the independent Y landmarks alongside them.
 
 To refine the extent of the connected band, one experiment is
 to return individual regions from the band to the graph while preserving
@@ -68,7 +75,7 @@ the two lattices is ready for maintainer review under #180.
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
 | Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
-| Stage 5, branches, cycles and surface passes (#179) | Independent three-arm control, 4.445 Å hop error, five front pieces, connected 31-region detour band, region 55 and 47 arm assignments across the three entries, bent and unequal-arm controls | Trace the full-graph bypasses and test the compactness of the separator. The four-way versus paired-Y and two surface depressions with a known saddle remain open controls. |
+| Stage 5, branches, cycles and surface passes (#179) | Independent Y control, 4.445 Å hop error, connected 31-region detour band, candidate 55, 47 arm assignments, full-graph bypass lengths, bent and unequal-arm controls | Test the degree and extent of local junctions on a four-way crossing versus paired Ys. The two surface depressions with a known saddle remain an open control. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
 | First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |
@@ -555,6 +562,81 @@ unresolved pass retains its band and uncertainty. Stage 4 supplies the wall
 evidence for deciding how much surface relief this observation describes.
 
 ### Corridor and route tests
+
+#### From mouth fields to local junctions
+
+For a channel at a declared probe radius, the result sought is a map of
+connected junction regions and their incident corridors. A corridor can end
+at a mouth, a blind end or another junction, or rejoin a previous corridor.
+Retain each original wet-region ID, its physical crossings and all hull patches
+of each mouth. Work on this graph before considering spatial positions. The
+following procedure is proposed under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+The [Y readouts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#do-the-three-arms-behave-like-corridors-with-one-gateway)
+are measurements on an existing case.
+
+1. **Find where a choice of route changes.** For each entry mouth $s$, compute
+   distances on the original graph. Under equal or increasing distance from
+   $s$, label each region $v$ with the set $R_s(v)$ of other mouths it can
+   reach. All members of a connected equal-depth group have the same set.
+   Contract these groups for this reachability calculation and propagate
+   destination sets from greater to smaller depths, including exits on the
+   group itself. An empty set identifies a trap or a path leading only to
+   traps. Along any admissible edge the set can only shrink. For example,
+   alternatives $\{B\}$ and $\{C,D\}$ indicate a possible first division.
+   A subsequent choice between $\{C\}$ and $\{D\}$ indicates a possible second division.
+   Keep the original shared-side regions, crossing patches, direct absorptions
+   and any overlap between destination sets. Resolve probabilities and counts
+   on the original regions. Reachability itself requires no sampling.
+2. **Check whether the proposed arms behave like corridors.** For remote
+   mouths $i,j$ compare $d_i-d_j$ and $q_i/(q_i+q_j)$ along an arm. Here
+   $q_i$ is the probability of first exiting through $i$ in the unrestricted
+   equal-patch walk. If every route from the arm to either mouth passes
+   through the same gateway, the common distance to it cancels and the
+   probability of first reaching it cancels. Both quantities are constant
+   under that assumption. Report their ranges, with an undefined conditional
+   probability when the denominator is zero. Multiple gateways can give
+   similar ranges. Compare the original regions, the competing entrances
+   and the transition edges before interpreting a narrow range.
+3. **Test degree and bypasses on the full DFN.** Collect connected candidates
+   where alternative routes diverge. Keep disjoint candidates separate. For
+   each, choose inner and outer graph distances in advance and count distinct
+   corridors crossing the band between them. Record their original edges,
+   destinations and any subsequent rejoining. Repeat over the declared widths
+   and from the entries that reach the local event. Restore every pruned
+   region and remove just the proposed junction support in a copy. Preserve
+   the complete mouth supports. For each pair of mouths, report disconnection
+   or the change in shortest distance and the regions on the bypasses.
+   A local fork can retain a more distant bypass. Two terminal mouths alone
+   supply no competing remote exits for this test, so a blind side arm needs
+   a separate interior terminal or tip control and a corridor continuing to it.
+4. **Describe the supported region and its uncertainty.** Record the parent
+   channel, candidate regions and connecting patches, local degree, arm
+   destinations, accessible volume and tested scale. For a uniform hard probe,
+   sum the disjoint volumes over an arm or junction $S$ before reporting
+   $\Delta F_{S,\rm ref}/(k_BT)=-\ln(V_S/V_{\rm ref})$ relative to a declared reference.
+   Record an injected walk's visit profile separately with its starting law.
+   Report ambiguous arms, bypasses and junctions that merge at the available
+   scale. A chamber with several windows also needs independent cross-section
+   or wall evidence. Spatial landmarks and validator certificates evaluate
+   the final support after graph inference.
+
+The [graph controls](../../tests/test_channel_mouth_sets.py) fixed in
+`e4491c3` recover one degree-four vertex in the four-way tree and two
+degree-three vertices in the paired-Y tree, from each of the four entries.
+The same set propagation reproduces every region label of the atomic Y
+from all three entries. A connected level can share two exits while its
+individual regions each offer only one immediate commitment. A blind tip
+can have an empty set under every entry.
+
+Freeze independent atomic references for unequal arms and for the two
+four-mouth geometries. On a four-way crossing expect one connected support
+of degree four. On paired Ys expect two degree-three supports with a
+traversable corridor between them.
+At insufficient separation allow an unresolved pair. The bent two-mouth tube
+must retain its single passage despite a balanced midpoint. A blind arm, two
+routes that rejoin and a chamber with several windows test what can be
+inferred beyond exterior destinations. Keep the route-choice descriptor
+available independently of qualification of a spatial junction motif.
 
 **Junction tests.** At 2.4 Å locate the three-arm junction of the Y tube and
 match each arm to its known corridor, using the reference origin and paths

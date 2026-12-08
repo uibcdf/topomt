@@ -103,10 +103,14 @@ All 10,000 walkers on those regions exit. [Pruning experiment](../pending_propos
 The same experiment from each of the three mouths identifies 55 as the only
 region with an immediate choice of both remaining arms for every entry.
 All 30,000 walkers exit. The three entries agree on 24 eastern, 13 western
-and 10 northern arm regions. Investigate the paths that bypass 55 among the
-37 regions lost in one or more prunings, keeping the original 85-region
-DFN and the independently marked origin 20 available for evaluation.
-[Three-entry comparison](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
+and 10 northern arm regions. On the full DFN the shortest bypasses of 55
+cost two extra hops between east and north, four between west and north
+and zero between east and west. Their complete shortest supports exclude
+the reference region 20. The [combined arm measurements](../pending_proposals/dfnd_channel_junctions.md#comparing-arm-membership-with-the-other-channel-measurements)
+give the conditional exit ranges and equilibrium volumes. The first two
+four-mouth tree controls distinguish a crossing from two successive Ys
+for every entrance. The [channel strategy](feature_and_motif_development_plan.md#from-mouth-fields-to-local-junctions)
+now calls for independent atomic controls and a test of the spatial extent.
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the

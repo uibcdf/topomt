@@ -71,3 +71,21 @@ def test_all_reachability_sets_match_the_independently_frozen_atomic_y():
             sorted(v for v, options in choices.items() if len(options) == 2)
             == run['endpoints_for_both']
         )
+
+
+def test_frozen_bent_channel_keeps_its_two_mouths_separate_from_the_neighboring_pocket():
+    graph = _source(SOURCE, SOURCE_SHA)['cases']['curved_tube_120']['graph']
+    component = next(c for c in graph['components'] if len(c['opening_ids']) == 2)
+    adjacency, mouths = _graph(*_crossings(graph, component))
+    assert len(adjacency) == 120 and len(graph['openings']) == 3
+    for source in mouths:
+        labels, choices = directed_mouth_sets(adjacency, mouths, source)
+        assert frozenset().union(*labels.values()) == mouths.keys() - {source}
+        assert not any(choices.values())
+
+
+def test_invalid_mouth_support_and_disconnected_components_are_rejected():
+    with pytest.raises(ValueError, match='support'):
+        directed_mouth_sets({0: set()}, {1: {0}, 2: {3}}, 1)
+    with pytest.raises(ValueError, match='connected component'):
+        directed_mouth_sets({0: set(), 3: set()}, {1: {0}, 2: {3}}, 1)

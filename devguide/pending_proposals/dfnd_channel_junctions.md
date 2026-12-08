@@ -279,3 +279,33 @@ six distributed cut endpoints and the single point of route choice when
 testing the bypasses on the full graph. A geometric junction motif still
 needs the independent spatial and multi-geometry controls specified above.
 [BenchLab results and both protocols](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-walker-commit-to-one-arm)
+
+## Comparing arm membership with the other channel measurements
+
+Join the stored directed arm assignments to the unrestricted distances,
+first-exit probabilities and disjoint equilibrium volumes by original region
+ID. For a northern-arm start, the range of the east-minus-west hop difference
+is [5, 5], and the conditional eastern exit fraction spans 44.28–44.32%.
+The eastern and western arms have wider ranges for their respective pairs.
+The per-arm volumes in Å³ are 30.532 east, 10.795 west and 10.158
+north. Region 55 offers both outgoing route choices. Region 50 maximizes
+the three-exit entropy and region 20 contains the construction origin.
+Preserve all three observations when comparing candidate supports.
+
+After removing 55 on the full graph, shortest east–north paths lengthen
+from 26 to 28 hops and west–north paths from 21 to 25. East–west stays at
+30. Each pair has shortest bypasses through regions that some prunings
+discarded. Region 20 belongs to none of the three shortest-bypass unions.
+These results test the effect of removing 55 on the graph. Its spatial
+extent remains an open stage 5 decision. [Case tables and complete region sets](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#do-the-three-arms-behave-like-corridors-with-one-gateway)
+
+The [general procedure](../DFND/feature_and_motif_development_plan.md#from-mouth-fields-to-local-junctions)
+uses reachable mouth sets, local corridor counts, pairwise bypasses and the two
+occupation conventions. Propagating the sets through connected equal-depth
+groups reproduces all original Y memberships. For the same four mouths on
+ideal trees it distinguishes one four-way join from two successive three-way
+joins from every entrance. The atomic versions and spatial extent remain
+open. [Executable graph controls](../../tests/test_channel_mouth_sets.py)
+
+Reproduce the joined Y data from the checkout with
+`python -m devtools.benchlab.channel_arm_readouts arm_readouts.json`.

@@ -354,6 +354,46 @@ assignments, crossings and integer counts <route_frontier_v1/three_entries.json>
 to inspect the destinations reachable from each region and the number of
 walkers using each crossing.
 
+## Do the three arms behave like corridors with one gateway?
+
+Consider a probe in the northern arm that eventually exits through the east
+or west. If every such route first passes the same region, its distance to
+that gateway adds equally to the two distances. Likewise, its chance of
+reaching the gateway multiplies both exit probabilities by the same factor.
+We can test these two predictions on the arm regions already identified by
+the directed walks, using distances and unrestricted first-exit probabilities
+on the **full DFN**.
+
+| Arm | Regions | Remote mouths $i,j$ | Range of $d_i-d_j$ (hops) | Range of $q_i/(q_i+q_j)$ | Accessible volume (Å³) |
+| --- | ---: | --- | ---: | ---: | ---: |
+| East | 24 | north, west | −5 to −3 | 53.94–57.60% | 30.532 |
+| West | 13 | east, north | 9 to 10 | 37.38–40.40% | 10.795 |
+| North | 10 | east, west | 5 to 5 | 44.28–44.32% | 10.158 |
+
+The northern arm comes closest to the common-gateway prediction. Its
+range measures the variation between the ten original regions. The directed
+walk starting at the northern mouth gave 49.13% eastern exits under its
+own jump rule. The volume column sums disjoint regions for a uniform
+equilibrium probe. Restricting it to the northern arm gives a configurational
+free-energy change of $-\ln(V_{\rm north}/V_{\rm channel})\simeq 2.05$
+in units of $k_BT$ relative to the entire channel.
+
+To check whether 55 is essential for transit, remove it from the original
+85-region graph and recompute shortest mouth-to-mouth paths. East–west
+still takes **30 hops**. East–north goes from **26 to 28 hops** and
+west–north from **21 to 25**. Thus every original shortest route connecting
+the north to either other mouth used 55, while longer routes let a probe go
+around it. None of the shortest bypasses visits the construction origin
+(region 20). The download preserves the union of regions on *all* equally
+short bypasses for each pair. [Individual-region profiles](profiles.ipynb) ·
+{download}`Arm readings and bypass supports <route_frontier_v1/arm_readouts.json>`.
+
+On two ideal graphs with exactly four mouths, the same destination-set
+calculation distinguishes one four-way crossing from two successive
+three-way junctions, from every entrance. Thick atomic corridors can offer
+several passages between the same arms, as the bypasses on this Y illustrate.
+Testing the two four-mouth geometries with atomic walls is the next control.
+
 ```{toctree}
 :hidden:
 
