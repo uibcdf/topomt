@@ -80,6 +80,12 @@ volume. A volume definition also specifies resident/connectors, atomic exclusion
 radii/probe convention, and numerical accuracy. Recovery and measurement
 capabilities remain distinct.
 
+The [feature extent reference](../docs/content/user/feature_extent.md)
+evaluates a measured selection on shared disjoint primitives, including
+partial overlap of an individual primitive. The result identifies the
+selection, source support, reference, unit and error bounds. It can compare
+a registered feature or a proposed motif wherever those measures exist.
+
 Keep these roles separate:
 
 - **Structural support:** the primitives that define the region or boundary.

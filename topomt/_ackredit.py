@@ -41,6 +41,7 @@ _METHODS = {
     'povme': ('povme', 'povme2'),
     'dfnd': (),  # No published DFND paper exists; cite the executed software.
     'component_analysis': (),
+    'feature_extent': (),
     'maximum_caliber': ('maximum_caliber',),
     'geometry': (),
     'clopper_pearson': ('clopper_pearson',),

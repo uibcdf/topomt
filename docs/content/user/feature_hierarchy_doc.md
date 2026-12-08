@@ -7,6 +7,9 @@ A pocket is a depression in a surface. A mouth marks an opening on its boundary.
 
 `feature_type` gives a scientific name, `shape_type` a shape family and `dimensionality` its catalogue dimension. These dimensions describe the role a feature plays in the map. In the 2D families, concave, convex and mixed describe regional relief. They do not require every point of a surface to have the same curvature. A channel can have a three-dimensional probe-accessible volume and a one-dimensional path even though its catalogue entry is a 2D concavity. A mouth can be located by atoms and supported by faces with measurable area even though its catalogue role is a 1D boundary.
 
+To check how much of a reference a feature covers, choose the relevant
+volume, surface, path or site set. [Comparing feature extents](feature_extent.md)
+
 | Catalogue dimension | Shape family | How to read it | Current examples and availability |
 | --- | --- | --- | --- |
 | 2D region | `concavity` | The surface recedes around empty space. | `Void`, `Pocket`, `Channel`, `OpenConcavity`, `Groove`, `Cleft` and `BranchedChannel` are registered. Their definitions depend on the method. |

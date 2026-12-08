@@ -77,6 +77,7 @@ subprocesses/services are not inferred from imports or automatically observed.
 | Optional nearest-neighbor thickness | scikit-learn software/article | Successful neighbor query; explicit neighbor pairs bypass this credit |
 | Channel skeleton / experimental graph work | NetworkX software/article when a graph is built; Dijkstra/Brandes only at their reached calculations | Successful graph/path/centrality boundary; experimental scientific status is unchanged |
 | Other public geometry/feature helpers | TopoMT and directly used numerical software | Standalone meaningful helper; trivial storage copies and elementary triangle/tetrahedron formulas add no independent literature claim |
+| Feature extent reference | TopoMT's comparison of supplied spatial measures | A completed comparison earns geometry credit. Constructing a reference or reading the output earns none. The BenchLab gate studies retain the native depth and all-atom integration scope separately. |
 
 Native inspiration/adaptation is not execution of upstream software. Do not add
 all catalogue candidates to a workflow bibliography: Zeo++, for example, remains
