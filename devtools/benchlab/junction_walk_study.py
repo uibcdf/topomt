@@ -67,12 +67,14 @@ def _evaluation(comp, result, original, coordinates):
     arms = {}
     for name, info in original.get('arms', {}).items():
         states = info['distal']['region_ids']
+        in_own_arm = bool(states) and set(states).issubset(
+            fronts['arms'][str(names[name])]
+        )
         arms[name] = dict(
             region_ids=states,
             opening=names[name],
-            matched_front_arm=set(states).issubset(fronts['arms'][str(names[name])])
-            if fronts['separates']
-            else None,
+            in_own_residual_component=in_own_arm,
+            matched_front_arm=in_own_arm if fronts['separates'] else None,
         )
 
     def distances(support):

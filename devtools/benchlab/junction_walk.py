@@ -41,7 +41,8 @@ def _fronts(adj, seeds):
         str(o): next((g for g in residual if s.issubset(g)), [])
         for o, s in seeds.items()
     }
-    connected = len(_partition(adj, band)) == 1
+    pieces = _partition(adj, band)
+    connected = len(pieces) == 1
     distinct = all(arms.values()) and len({g[0] for g in arms.values()}) == 3
     separates = connected and distinct and all(f['status'] == 'split' for f in roots)
     return dict(
@@ -49,6 +50,8 @@ def _fronts(adj, seeds):
         roots=roots,
         band_ids=sorted(band),
         connected=connected,
+        connected_pieces=pieces,
+        distinct_terminals_after_removal=distinct,
         separates=separates,
         arms=arms,
     )

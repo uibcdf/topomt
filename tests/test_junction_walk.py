@@ -52,6 +52,22 @@ def test_distinguish_lumpability_from_parallel_crossings_and_check_visits():
     assert biased['fronts']['status'] == 'requires_three_openings'
 
 
+def test_other_exit_odds_are_constant_along_a_tree_arm_with_one_gateway():
+    lengths = (2, 6, 8)
+    fine = _star(lengths)['fine']
+    q = np.asarray(fine['q'])
+    start = 1
+    for mouth, length in enumerate(lengths):
+        other = [j for j in range(3) if j != mouth]
+        arm = q[start : start + length - 1, other]
+        conditional = arm[:, 0] / arm.sum(axis=1)
+        junction = q[0, other]
+        np.testing.assert_allclose(
+            conditional, junction[0] / junction.sum(), atol=1e-12
+        )
+        start += length - 1
+
+
 def test_a_mouth_can_disappear_before_the_other_two_split():
     result = analyze_network([(0, 1), (1, 2)], [(0, 1), (1, 2), (2, 3)])
     assert not result['fronts']['separates']
@@ -74,3 +90,55 @@ def test_component_receiving_keeps_parallel_patches_and_rejects_unqualified_seam
     graph['seams'].append(dict(region_ids=[4, 8]))
     with pytest.raises(ValueError, match='seam'):
         _crossings(graph, comp)
+
+
+def test_frozen_y_and_bend_separate_exit_balance_from_junction_geometry():
+    import json
+
+    from devtools.benchlab.junction_walk_study import CASE, replay
+
+    saved = json.loads((CASE / 'junction_walk_v1/first_exit_results.json').read_bytes())
+    result = replay()
+    assert result['protocol_sha256'] == saved['protocol_sha256']
+    for name, case in result['cases'].items():
+        for key, c in case['components'].items():
+            original = saved['cases'][name]['components'][key]
+            assert (
+                c['groups'] == original['groups'] and c['fronts'] == original['fronts']
+            )
+            for model in ('fine', 'macro'):
+                for field in ('q', 'entropy_nats'):
+                    np.testing.assert_allclose(
+                        c[model][field], original[model][field], atol=1e-10, rtol=0
+                    )
+                for source, visits in c[model]['visits'].items():
+                    np.testing.assert_allclose(
+                        visits, original[model]['visits'][source], atol=1e-10, rtol=0
+                    )
+                assert c[model]['entropy_max_ids'] == original[model]['entropy_max_ids']
+    y = result['cases']['branched_tube_y']['components']['1']
+    assert [len(y['fine']['ids']), len(y['groups']), len(y['nonlumpable_groups'])] == [
+        85,
+        71,
+        13,
+    ]
+    assert y['fine']['entropy_max_ids'] == [50] and y['macro']['entropy_max_ids'] == [
+        82
+    ]
+    assert 0.032 < y['max_lift_error'] < 0.033
+    f = y['fronts']
+    assert not f['separates'] and f['distinct_terminals_after_removal']
+    assert len(f['band_ids']) == 17 and len(f['connected_pieces']) == 5
+    evaluation = y['evaluation']
+    assert evaluation['front_contains_reference']
+    assert 1.06 < evaluation['fine_best_witness_distances_A'][0] < 1.07
+    assert 0.87 < evaluation['macro_best_witness_distances_A'][0] < 0.89
+    for arm in evaluation['distal_arms'].values():
+        assert arm['in_own_residual_component']
+        i = y['fine']['ids'].index(arm['region_ids'][0])
+        assert y['fine']['q'][i][y['openings'].index(arm['opening'])] > 0.5
+    bend = result['cases']['curved_tube_120']['components']
+    assert len(bend['1']['openings']) == 2 and len(bend['2']['openings']) == 1
+    assert all(
+        c['fronts']['status'] == 'requires_three_openings' for c in bend.values()
+    )
