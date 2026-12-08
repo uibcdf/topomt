@@ -1,0 +1,119 @@
+{
+ "anchor_region": {
+  "east": "REG-1",
+  "junction_0": "REG-1",
+  "north": "REG-1",
+  "south": "REG-1",
+  "west": "REG-1"
+ },
+ "atoms": 94,
+ "axial_clearance_nm": "1/32",
+ "blocked_diagonal_contacts": 4,
+ "case": "four_arm_crossing",
+ "cut_pieces": [
+  {
+   "junctions": [
+    0
+   ],
+   "mouths": [
+    "west"
+   ],
+   "sites": [
+    [
+     -3,
+     0,
+     0
+    ],
+    [
+     -2,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "junctions": [
+    0
+   ],
+   "mouths": [
+    "south"
+   ],
+   "sites": [
+    [
+     0,
+     -2,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ]
+  },
+  {
+   "junctions": [
+    0
+   ],
+   "mouths": [
+    "north"
+   ],
+   "sites": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "junctions": [
+    0
+   ],
+   "mouths": [
+    "east"
+   ],
+   "sites": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "free_axial_segments": 10,
+ "input_sha256": "79b5d4367299327b413d4672fcf4e31b6dedffc07068e49344dc370459976f81",
+ "model_sha256": "16fd25d4b9ab28d57ee7779886c8553a276b5aca09b0b0ee8eff6f75d7c9d9ec",
+ "mouth_openings": {
+  "east": "PATCH-4",
+  "north": "PATCH-3",
+  "south": "PATCH-2",
+  "west": "PATCH-1"
+ },
+ "openings": 4,
+ "probe_nm": 0.09375,
+ "reference_half_width_nm": "1/8",
+ "regions": 1,
+ "topology_certificate_sha256": "33ee4afa136a5aa4e2704f8f0e202d36a3237ba06b2c1f4c58b36cbbf146aca3"
+}
