@@ -54,7 +54,7 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`review_python_ecosystem_policy_adoption.md`](review_python_ecosystem_policy_adoption.md) — [#56](https://github.com/uibcdf/topomt/issues/56) — Review TopoMT Python ecosystem policy adoption. *(active, measured)*
 - [`wide_tube_boundary_numerics.md`](wide_tube_boundary_numerics.md) — [#184](https://github.com/uibcdf/topomt/issues/184) — Resolve wide-tube physical boundary ordering within the numerical margin. *(active, measured)*
 
-### Partial (10)
+### Partial (11)
 
 - [`castp3_terminal_oxygen_policy.md`](castp3_terminal_oxygen_policy.md) — [#84](https://github.com/uibcdf/topomt/issues/84) — Determine terminal-oxygen radius and inclusion policy before extending the empirical CASTp profile. *(partial, measured)*
 - [`dfnd_anchored_escape.md`](dfnd_anchored_escape.md) — [#178](https://git.uibcdf.org/MolI/topomt/issues/178) — Distinguish local probe fit from the widest route to the exterior on anchored synthetic controls. *(partial, measured)*
@@ -62,12 +62,13 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`dfnd_channel_wall_evidence.md`](dfnd_channel_wall_evidence.md) — [#180](https://git.uibcdf.org/MolI/topomt/issues/180) — Evaluate which wall and exposure observations justify native catalogue names on the paired cubic lattices. *(partial, measured)*
 - [`dfnd_conformational_msm.md`](dfnd_conformational_msm.md) — [#192](https://git.uibcdf.org/MolI/topomt/issues/192) — Determine which associations between topographic features a conformational state model can recover. *(partial, measured)*
 - [`dfnd_dry_tetrahedron_prefilter.md`](dfnd_dry_tetrahedron_prefilter.md) — [#158](https://git.uibcdf.org/MolI/topomt/issues/158) — Test a cheap certificate for skipping dry tetrahedra before constructing the strict DFN. *(partial, measured)*
+- [`dfnd_patch_first_passage.md`](dfnd_patch_first_passage.md) — [#183](https://git.uibcdf.org/MolI/topomt/issues/183) — Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions. *(partial, measured)*
 - [`dfnd_reference_validation_panel.md`](dfnd_reference_validation_panel.md) — [#76](https://github.com/uibcdf/topomt/issues/76) — Reconcile DFND synthetic reference assumptions and freeze independent validation evidence. *(partial, measured)*
 - [`noarch_distribution_adoption.md`](noarch_distribution_adoption.md) — [#78](https://github.com/uibcdf/topomt/issues/78) — Adopt the distribution policy and a guarded single-file noarch publication route. *(partial, measured)*
 - [`topography_context_and_support.md`](topography_context_and_support.md) — [#60](https://github.com/uibcdf/topomt/issues/60) — Adopt explicit Topography analysis context and spatial support. *(partial, measured)*
 - [`track_python_matrix_evidence.md`](track_python_matrix_evidence.md) — [#16](https://github.com/uibcdf/topomt/issues/16) — Track TopoMT Python matrix evidence before a support or release claim. *(partial, measured)*
 
-### Open (29)
+### Open (28)
 
 - [`annotation_future_import_policy.md`](annotation_future_import_policy.md) — [#57](https://github.com/uibcdf/topomt/issues/57) — Decide TopoMT's future-annotation import rule for Python 3.11–3.13. *(open, inspected)*
 - [`castpfold_pending_jobs.md`](castpfold_pending_jobs.md) — [#168](https://github.com/uibcdf/topomt/issues/168) — Resolve the disposition of retained pending CASTpFold synthetic jobs without resubmitting. *(open, inspected)*
@@ -77,7 +78,6 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`dfnd_comparable_observables.md`](dfnd_comparable_observables.md) — [#188](https://git.uibcdf.org/MolI/topomt/issues/188) — Compare definitions of probe fit, escape and fragment-scale pockets against published methods. *(open, inspected)*
 - [`dfnd_fragment_subpocket_accessibility.md`](dfnd_fragment_subpocket_accessibility.md) — [#191](https://git.uibcdf.org/MolI/topomt/issues/191) — Measure the incremental value of DFND access for ranking experimentally occupied fragment subpockets. *(open, inspected)*
 - [`dfnd_in_hull_funnel.md`](dfnd_in_hull_funnel.md) — [#184](https://git.uibcdf.org/MolI/topomt/issues/184) — Map which exposed landing patches have continuous near-wall access to a pocket and which admit successful excursions. *(open, inspected)*
-- [`dfnd_patch_first_passage.md`](dfnd_patch_first_passage.md) — [#183](https://git.uibcdf.org/MolI/topomt/issues/183) — Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions. *(open, inspected)*
 - [`dfnd_probe_configurational_weights.md`](dfnd_probe_configurational_weights.md) — [#182](https://git.uibcdf.org/MolI/topomt/issues/182) — Bound disjoint probe-center volumes and propagate their uncertainty to chamber weights and entropic free-energy differences. *(open, inspected)*
 - [`dfnd_probe_diffusive_clock.md`](dfnd_probe_diffusive_clock.md) — [#185](https://git.uibcdf.org/MolI/topomt/issues/185) — Determine when a coarse-grained DFN can reproduce independently known diffusion times. *(open, inspected)*
 - [`dfnd_probe_maximum_caliber.md`](dfnd_probe_maximum_caliber.md) — [#186](https://git.uibcdf.org/MolI/topomt/issues/186) — Validate a maximum-caliber path reweighting and determine what independent observations can constrain. *(open, inspected)*

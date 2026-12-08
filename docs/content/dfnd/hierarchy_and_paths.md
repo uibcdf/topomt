@@ -26,6 +26,14 @@ to the same channel. One local region minimizes the sum of their hop counts.
 Its free probe position lies 4.445 Å from the construction origin, outside
 the declared 2.5 Å tolerance for locating the junction.
 
+The [first-exit experiment](../benchlab/synthetic/branched_tube_y/first_exit.ipynb)
+asks which mouth a walker is likely to reach from each region. Its most
+balanced choice falls within that tolerance on the Y. The same criterion
+can favor a point on an arm when arm lengths differ. Distance from each
+mouth provides a second measurement. In the synthetic Y, removing the
+three branch fronts separates the terminal corridors, while the fronts
+themselves occupy five disconnected pieces.
+
 ## Access profiles and the funnel descriptor
 
 At each represented depth $d$, the current descriptor selects the largest

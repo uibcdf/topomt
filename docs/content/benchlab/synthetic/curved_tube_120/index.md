@@ -22,6 +22,11 @@ crosses each cube boundary twice. The remaining opening belongs to the
 separate pocket. A blind side arm would require a different control
 because it has no terminal opening. [Compare the Y junction and inspect the paths](../branched_tube_y/junction.ipynb).
 
+In the equal-patch walk from the bend's reference midpoint the two exit
+probabilities are 49.69% and 50.31%. A balanced choice of destinations
+also occurs inside a simple through-passage. Walkers in the separate pocket
+leave through its single opening. [First-exit comparison with the Y](../branched_tube_y/first_exit.ipynb)
+
 ```{toctree}
 :hidden:
 

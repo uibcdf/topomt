@@ -18,6 +18,23 @@ every described policy and are not exhaustive semantic qualification.
 
 ## Where the Y-junction estimate lands — 2026-12-07
 
+The subsequent [first-exit notebook](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb)
+reads the frozen region walks and their connected depth groups. At the
+Y origin its three exit fractions are close. At the independent distal
+positions each arm strongly favors its own mouth. Ideal trees of equal and
+unequal arm length explain why the entropy maximum alone cannot define
+a branch. The [regressions](../../tests/test_junction_walk.py) check the
+analytic probabilities, the directed fronts, the independent propagation
+and the effect of grouping. [Kinetics record and scope](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+
+In `MolI_dev@3.14` on Ixtlilton, 66 distinct selected source tests passed,
+including the two original backend replays and seven walk controls. Ruff
+and the targeted mypy check passed. A fresh kernel ran the five cells with
+only the downloaded protocol and results. The strict single-worker HTML
+build preserved the notebook, protocol, results and figure byte for byte.
+The [component checkpoint](../pending_proposals/track_python_matrix_evidence.md)
+retains installation and supported-Python coverage.
+
 The [depth chapter](../../docs/content/dfnd/hierarchy_and_paths.md#topological-depth)
 links to the [executed Y and bent-tube notebook](../../docs/content/benchlab/synthetic/branched_tube_y/junction.ipynb).
 The projected paths in its figure come from independent all-atom checks.

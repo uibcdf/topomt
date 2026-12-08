@@ -32,9 +32,11 @@ records a second kind of spatial relationship inside the same convex hull.
 ## Implementation handoff
 
 **Review the stage 5 Y-junction result with the maintainer, Forgejo #179.**
-The first estimator misses its predeclared spatial tolerance. The
-[reference, measured outcome and diagnostic for discussion](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07)
-are frozen for comparison.
+The first hop estimator misses its spatial tolerance. The subsequent
+opening fronts separate the correct arms but form five pieces. A walker
+has its most balanced exits near the reference, with a known unequal-arm
+counterexample. Review how to establish connected support before choosing
+another estimator. [Frozen measurements and decision](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
 
 The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
@@ -55,7 +57,7 @@ the two lattices is ready for maintainer review under #180.
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
 | Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
-| Stage 5, branches, cycles and surface passes (#179) | Independent three-arm separator, hop layers and depth tree, Y location error of 4.445 Å against 2.5 Å, and bent two-arm control | Review how region selection and its representative affect localization. The four-way versus paired-Y and two surface depressions with a known saddle remain open controls. |
+| Stage 5, branches, cycles and surface passes (#179) | Independent three-arm separator, 4.445 Å hop error, fine/grouped maximum exit entropy at 1.067/0.880 Å, five front pieces, bent and unequal-arm controls | Review how to establish one connected junction support. The four-way versus paired-Y and two surface depressions with a known saddle remain open controls. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
 | First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |

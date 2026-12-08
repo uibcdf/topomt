@@ -85,10 +85,56 @@ atoms and geometric witnesses. To run it separately, download the
 {download}`independent certificates <junction_v1/reference.json>` and
 {download}`DFND results <junction_v1/observations.json>` into the same directory.
 
+## Which opening will a probe reach first?
+
+Start a walker in the region containing the construction origin. Each free
+face patch is equally likely, and crossing a hull patch ends the walk.
+The three possible exits are fairly evenly balanced there. At three
+independent points 90% of the way down the arms, each walker instead favors
+its own mouth. The fractions are solutions of the finite absorbing walk.
+
+| Starting position | East | North | West |
+| --- | ---: | ---: | ---: |
+| Construction origin | 30.7% | 37.2% | 32.1% |
+| Eastern arm | **84.2%** | 8.5% | 7.3% |
+| Northern arm | 11.7% | **73.5%** | 14.7% |
+| Western arm | 15.5% | 22.9% | **61.6%** |
+
+```{figure} junction_walk_v1/exit_fields.png
+:alt: Six maps of the Y. Colors show the probability of first exiting through the east, north and west mouths, on the fine graph and on the depth groups. Crosses and rings mark the known origin and the highest exit entropy.
+:width: 100%
+
+The columns track individual mouths. The lower row groups connected regions
+at the same distance from the nearest opening. Each point is a free probe
+position projected onto the input plane.
+```
+
+The free position with the most balanced exits lies **1.07 Å** from the
+origin on the original graph. Grouping shifts the maximum to a different
+region **0.88 Å** from the origin. Both are within the declared 2.5 Å scale.
+In an ideal Y with arms of unequal length the most balanced position shifts
+away from the known junction. On the bent tube, a nearly even choice between
+its two ends occurs near the middle. The balance describes the choice of
+exit under the stated jump rule.
+
+The three fronts launched from individual mouths give complementary evidence.
+Removing their union leaves each distal point in a different arm with its own
+mouth. The union itself contains 17 regions in **five disconnected pieces**.
+It includes the region containing the origin and fails the requirement for a
+single connected junction band. The [first-exit notebook](first_exit.ipynb)
+also compares visit counts under four entry laws and explains what an
+equilibrium free-energy interpretation would require.
+
+To use it separately, download the {download}`notebook <first_exit.ipynb>`,
+{download}`walk results <junction_walk_v1/first_exit_results.json>` and
+{download}`protocol <junction_walk_v1/protocol.md>` together.
+
 ```{toctree}
 :hidden:
 
 system
 dfnd
 junction
+first_exit
+junction_walk_v1/protocol
 ```

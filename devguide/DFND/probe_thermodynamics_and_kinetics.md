@@ -164,6 +164,13 @@ of terminated paths has a different sampling law. [Nonequilibrium free energy an
 
 ## Kinetics from a node to a basin
 
+On the [three-arm Y](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb),
+the splitting probabilities from each distal landmark favor its own mouth.
+The most balanced choice is near the reference origin in the saved fine
+and grouped walks. An unequal-arm tree moves that maximum away from its
+junction. This experiment also measures how much equal-depth aggregation
+changes each exit probability. [Measurements and remaining physical criteria](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+
 **Construct the transitions from physical crossings.** The [strict graph
 builder](../../topomt/dfnd/region_graph.py) records ordinary two-sided face
 patches. Where opposite triangulations share a plane, it records each connected

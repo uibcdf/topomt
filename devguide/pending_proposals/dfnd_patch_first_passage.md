@@ -1,13 +1,13 @@
 ---
 summary: Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions.
 issue: https://git.uibcdf.org/MolI/topomt/issues/183
-status: open
+status: partial
 opened: 2026-12-06
 closed:
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab, validation]
-guard:
+guard: tests/test_junction_walk.py::test_frozen_y_and_bend_separate_exit_balance_from_junction_geometry
 normative:
 blocked_by: []
 supersedes: []
@@ -55,3 +55,41 @@ requires a separately validated transport model.
 - Check linear solutions against independent propagation or sampling with
   stated error. Include sealed, unreachable and successful transit outcomes,
   with an undefined conditional time for zero success.
+
+## First-exit fields on the Y and bend
+
+The [Y study notebook](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb)
+compares the first absorbing hull patch from every region of the frozen Y,
+the bent channel and its separate pocket. Each connected patch contributes
+one unit of conductance. An interior region incident to a hull patch can
+still return to the channel. For the Y at 2.4 Å, the distal east, north
+and west anchors reach their own mouths with probabilities 84.20%, 73.52%
+and 61.64%. At the bent channel's reference midpoint its two probabilities
+are 49.69% and 50.31%. The detached pocket escapes to its one opening.
+
+Grouping connected regions of equal distance from the nearest mouth reduces
+the Y from 85 states to 71. Aggregate each conductance, including both
+directions of a transition within a group as self-transitions. Thirteen
+groups have members with different one-step probabilities to the other
+groups or exits. Assigning a single macro probability to each member
+changes an exit fraction by up to 3.28 percentage points. Comparing to a
+degree-weighted *mean* within each group still gives a maximum difference
+of 2.63 points. The direct solution agrees with accumulated absorption by
+successive propagation to better than 1e-10 in each of the six walks.
+The remaining probability mass is below 1e-12 for every starting state.
+
+Injection uniform over all hull patches makes visit fractions proportional
+to incident conductance. Injecting only at one mouth changes those
+fractions. For example, the eastern distal region receives 3.51% of visits
+from eastern injection and 0.32% from northern injection. Counts of jumps
+cannot supply equilibrium region volumes or a physical free-energy barrier.
+The analytic three-arm controls explain the effect of unequal arm lengths.
+The [geometric report](dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
+gives the spatial tests. Coplanar seams, measured free-area weighting for
+these graphs, sealed classes and physical timing retain their own criteria.
+
+Replay using the frozen source and save the new JSON to a chosen path.
+
+```bash
+python -m devtools.benchlab.junction_walk_study first_exit_results.json
+```

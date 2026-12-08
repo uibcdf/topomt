@@ -136,3 +136,52 @@ for discussion is to bound the distance from the reference origin to the
 metric. Preserve the original thresholds and outcomes when comparing a
 successor. Stage 5 remains partial. There is no public junction motif from
 this experiment.
+
+## Individual opening fronts and competing exits (2026-12-07)
+
+The maintainer selected front tracking and a random-walk comparison on the
+same saved graphs. The [protocol](../../docs/content/benchlab/synthetic/branched_tube_y/junction_walk_v1/protocol.md)
+was fixed in `74b066e` and the inference code in `8714ac7`. Origin, arm
+directions and distal anchors enter only after inference. The Y was already
+known from the v1 experiment. Its frozen 2.5 Å scale remains the spatial
+comparison for individual free witnesses.
+
+Starting at each opening, keep the part of the graph beyond each hop layer
+and follow the complete seed sets of the other two mouths. They separate
+after layers 18 from the east, 13 from the north and 14 from the west.
+The union of the preceding fronts contains the reference-origin region.
+Removing the union sends all three distal anchors to their own mouths in
+separate components. The union has **17 regions in five disconnected
+pieces**. It fails the declared connected-band criterion. On ideal trees
+with three equal or unequal arm lengths the same rule recovers the single
+junction. The bent channel has two terminal mouths and its separate pocket
+has one.
+
+An equal-patch absorbing walk provides a second field. From the origin
+the east, north and west exit probabilities are 30.68%, 37.22% and 32.10%.
+The most balanced fine region (50) has a free witness 1.067 Å from the
+origin. Its entropy exceeds the runner-up by only 0.00026 nats. On the
+connected depth groups the maximum moves to group 82, a single region
+whose witness lies 0.880 Å from the origin. Both pass the spatial scale on
+this Y. In an unequal tree the entropy maximum moves away from the known
+junction. A balance maximum therefore needs independent corridor and
+wall evidence before being interpreted as a branch. The [walk study under #183](dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+records the coarse-graining error, visit laws and numerical checks.
+
+Stage 5 remains partial. The probes favor their corresponding mouths at
+all three distal landmarks, but the available evidence still gives several
+disconnected pieces for the bifurcation. Discuss a definition of connected
+spatial support before changing the geometric estimator or promoting a public
+motif. The [notebook](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb)
+links the original source geometry, and the [guard](../../tests/test_junction_walk.py)
+replays both walks and the front outcomes.
+
+A further graph diagnostic follows from first passage. Suppose every route
+from a point inside arm A to either other mouth passes through the same
+gateway. Conditional on exiting through B or C, the relative chance of B
+is then the gateway's value of `q_B / (q_B + q_C)` everywhere along that
+arm. This remains true for arms of unequal length. The [analytic tree
+test](../../tests/test_junction_walk.py) checks it at every interior arm
+node for lengths 2, 6 and 8. This deduction followed the measured experiment.
+Whether a corridor with several entry patches preserves that conditional
+ratio closely enough to help identify its junction is an open question under #179.

@@ -12,8 +12,8 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The Y has the three expected terminal corridors. Its hop-based position misses the 2.5 Å tolerance. The [localization experiment](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07) and the catalogue choice for the cubes await review. |
-| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. On the Y the most balanced exits occur near the reference, and the three opening fronts separate the arms. The fronts form five pieces. A connected junction support and the cube catalogue decision await review. [Y measurements](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07) |
+| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | Independent shell volume bounds (#182), the two-mouth pilot and the [fine versus grouped exit probabilities](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend) (#183) are available. Disjoint local volume weights, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
 atomic coordinates while the probe moves. Changes of molecular conformation
@@ -71,8 +71,15 @@ of the sum of per-opening hop counts. Its probe position lies 4.445 Å from
 the construction origin, outside the predeclared 2.5 Å tolerance. All four
 graph cuts count three openings, but only the eastern distal position
 retains its expected arm in every cut. The bent control has two channel
-arms. Review [the localization decision under #179](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07)
-with the maintainer before changing the estimator.
+arms.
+
+The follow-up [first-exit experiment](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb)
+finds that each distal anchor favors its own mouth. The most balanced fine
+and grouped positions lie 1.067 Å and 0.880 Å from the Y origin. A control
+with unequal arm lengths separates exit balance from geometric branching.
+The fronts from each Y opening separate the correct three arms, but their
+union is disconnected. Review that support with the maintainer before a new
+localization rule. [Geometric decision under #179](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
 
 The [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
 study needs local volume weights at its own stated supports.
