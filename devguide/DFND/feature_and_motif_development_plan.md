@@ -57,8 +57,11 @@ or adding a public motif. [Full width scan and independent spatial checks](../pe
 The directed walks also measure the cost of a detour. Fourteen Y regions
 are absent from successful uphill routes in all three orientations.
 Witness paths show how a probe can still leave them by taking steps back
-toward the entry. Use this control when interpreting arm boundaries and
-blind side branches. [Original and target-directed walks](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
+toward the entry. Each of these 14 lies on a simple east–west route
+on the undirected Y. Compare a physically capped side arm with a
+matched arm that reconnects to the main passage, retaining two exterior
+mouths in both. [Undirected routes and proposed control](../pending_proposals/dfnd_channel_junctions.md#can-a-trapped-region-still-carry-traffic-between-mouths)
+· [Original and target-directed walks](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
 
 The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape

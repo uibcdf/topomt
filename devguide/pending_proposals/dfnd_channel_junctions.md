@@ -344,3 +344,69 @@ before changing the estimator or publishing a motif. The blind side-arm,
 rejoining-corridor and chamber-window controls remain open under #179.
 [Y spatial comparison](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#how-much-of-the-y-belongs-to-the-fork)
 · [Directed trap analysis](dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
+
+## Can a trapped region still carry traffic between mouths?
+
+On the original undirected Y at 2.4 Å, ask whether a region belongs to
+any path between two different mouths that visits each region at most
+once. Keep the ocean out of the graph. For each pair, attach a terminal
+to the regions touching each named mouth and add one auxiliary edge
+between the terminals. A simple path becomes a cycle through that edge.
+Its biconnected block gives all the possible intervening regions.
+As a separate check, build two internally disjoint paths from each
+candidate to the two terminals and verify the joined path edge by edge.
+[Original graph](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/observations.json)
+· [Directed classifications](../../docs/content/benchlab/synthetic/branched_tube_y/fugitive_walk_v1/trap_results.json)
+
+| Mouth pair | Regions on at least one simple path | Among the 14 that fail uphill from every entrance |
+| --- | ---: | ---: |
+| East–west | 77 | 14 |
+| East–north | 70 | 7 |
+| West–north | 71 | 11 |
+
+The union covers all 85 regions. The counts refer to the existence of a
+path for each region individually. Between 76 and 77 there is both a
+direct crossing and the detour 76 → 80 → 79 → 78 → 77. Along the detour
+the distances from the east are 2, 3, 4, 4 and 3. The last crossing
+explains how 79 can belong to a closed uphill trap and still participate
+in through traffic on the undirected graph.
+
+The counts can be replayed with NetworkX in the development environment.
+
+```python
+from itertools import combinations
+import json
+import networkx as nx
+from devtools.benchlab.graph_arms_study import _graph, _source
+from devtools.benchlab.junction_walk_study import CASE, SOURCE, SOURCE_SHA, _crossings
+
+raw = _source(SOURCE, SOURCE_SHA)['cases']['branched_tube_y']['graph']
+adj, mouths = _graph(*_crossings(raw, raw['components'][0]))
+east = json.loads((CASE / 'fugitive_walk_v1/trap_results.json').read_bytes())
+trapped = set.intersection(*(set(run['outside_downhill_support'])
+                             for run in (east, *east['other_entries'].values())))
+for a, b in combinations(sorted(mouths), 2):
+    graph = nx.Graph(adj)
+    for m in (a, b):
+        graph.add_edges_from((-m, v) for v in mouths[m])
+    graph.add_edge(-a, -b)
+    block, = (s for s in nx.biconnected_components(graph) if {-a, -b} <= s)
+    regions = block - {-a, -b}
+    print(a, b, len(regions), len(regions & trapped))
+```
+
+Use a matched two-mouth control for the next experiment. In the first
+geometry a lateral corridor ends at a solid wall. In the second it
+rejoins the main passage downstream. Freeze axial witnesses, transverse
+sections and atomic walls before measuring DFND. In the blind case,
+a probe entering the arm must return through its entrance section. With
+the return corridor open, the probe can leave through a second section.
+The intended first model has one three-arm junction and one blind tip.
+The second has two three-arm junctions joined by alternative passages
+that form a circuit. Both have two exterior mouths.
+A wide dead end can admit a return through different DFN regions, so a
+simple graph path alone cannot certify a closed physical tip. The
+independent validator should establish the named passage and separator
+in each geometry. Keep the undirected through routes, directed trapping,
+and local number of arms as distinct observations when deciding which
+spatial junction support to report.
