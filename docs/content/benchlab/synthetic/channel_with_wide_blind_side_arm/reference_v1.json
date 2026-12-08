@@ -1,0 +1,946 @@
+{
+ "plugged": {
+  "connected": {
+   "distal_east": false,
+   "distal_west": false,
+   "west_east": true
+  },
+  "free_segments": {
+   "across": false,
+   "left_axis": false,
+   "left_track": false,
+   "middle_axis": false,
+   "middle_track": false
+  },
+  "input_sha256": "7f5ba17944b69acca299280baa0a3ce869ab3084086ab834ee6fc81c444def5f",
+  "locations": {
+   "distal": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-2",
+    "root_point": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "east": {
+    "boundary_patch_id": "PATCH-2",
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "5",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "left_above": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-7",
+      "32"
+     ],
+     [
+      "5",
+      "16"
+     ],
+     [
+      "1",
+      "128"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "left_below": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-7",
+      "32"
+     ],
+     [
+      "3",
+      "16"
+     ],
+     [
+      "1",
+      "128"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "left_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-3",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "left_section": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "middle_above": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-1",
+      "32"
+     ],
+     [
+      "5",
+      "16"
+     ],
+     [
+      "-1",
+      "128"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "middle_below": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-1",
+      "32"
+     ],
+     [
+      "3",
+      "16"
+     ],
+     [
+      "-1",
+      "128"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "middle_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "right_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "right_section": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   },
+   "west": {
+    "boundary_patch_id": "PATCH-1",
+    "length_unit": "nm",
+    "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+    "point": [
+     [
+      "-3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77"
+   }
+  },
+  "model_sha256": "18338881334be629274b408f54fb3016b5effb0e48820db9cd5e8de89814170d",
+  "openings": 2,
+  "protocol_sha256": "a9282a3bf9eb256fcaa2fb5b22775936a0136dff0c834c893c7436a3c0b8cecf",
+  "regions": 2,
+  "section_certificate_sha256": "8a88cedc0b5e7f537159a8d03bfe4d456a244434e54ed840b4cd92d7bf0f9b3b",
+  "state": "plugged",
+  "topology_certificate_sha256": "3616e3174588c9fd93ea9936a994719efcac55411ac199fb899c3c6ca173cc77",
+  "upper_hull_covered": true,
+  "upper_hull_sites": 53,
+  "upper_model_sha256": "8de6347257377a31ea46aeadf5c9471290241d799c02f502bdcfb4a440f82bf6",
+  "upper_regions": 1,
+  "window_centers": {
+   "left": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "8de6347257377a31ea46aeadf5c9471290241d799c02f502bdcfb4a440f82bf6",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "8a88cedc0b5e7f537159a8d03bfe4d456a244434e54ed840b4cd92d7bf0f9b3b"
+   },
+   "middle": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "8de6347257377a31ea46aeadf5c9471290241d799c02f502bdcfb4a440f82bf6",
+    "point": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "8a88cedc0b5e7f537159a8d03bfe4d456a244434e54ed840b4cd92d7bf0f9b3b"
+   }
+  },
+  "window_count": 0
+ },
+ "wide": {
+  "connected": {
+   "distal_east": true,
+   "distal_west": true,
+   "west_east": true
+  },
+  "free_segments": {
+   "across": true,
+   "left_axis": true,
+   "left_track": true,
+   "middle_axis": true,
+   "middle_track": true
+  },
+  "input_sha256": "7f5ba17944b69acca299280baa0a3ce869ab3084086ab834ee6fc81c444def5f",
+  "locations": {
+   "distal": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "east": {
+    "boundary_patch_id": "PATCH-2",
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "5",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "left_above": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-7",
+      "32"
+     ],
+     [
+      "5",
+      "16"
+     ],
+     [
+      "1",
+      "128"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "3",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "left_below": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-7",
+      "32"
+     ],
+     [
+      "3",
+      "16"
+     ],
+     [
+      "1",
+      "128"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "left_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-3",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "left_section": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "middle_above": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-1",
+      "32"
+     ],
+     [
+      "5",
+      "16"
+     ],
+     [
+      "-1",
+      "128"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "3",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "middle_below": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-1",
+      "32"
+     ],
+     [
+      "3",
+      "16"
+     ],
+     [
+      "-1",
+      "128"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "middle_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "right_root": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "right_section": {
+    "boundary_patch_id": null,
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "blocked",
+    "region_id": null,
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   },
+   "west": {
+    "boundary_patch_id": "PATCH-1",
+    "length_unit": "nm",
+    "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+    "point": [
+     [
+      "-3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-3",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7"
+   }
+  },
+  "model_sha256": "b0c7947804bd5db931e6936b34b669b20ab68149e3df5a1d8e13d77a58c6dbdd",
+  "openings": 2,
+  "protocol_sha256": "a9282a3bf9eb256fcaa2fb5b22775936a0136dff0c834c893c7436a3c0b8cecf",
+  "regions": 1,
+  "section_certificate_sha256": "925aae8aa0d12e32950b9e5b39cf3bd46f124a8f166d7563224206179bd6d53c",
+  "state": "wide",
+  "topology_certificate_sha256": "cf32372a4fa047dae14b54069d4c686a349f1fb013f872168bcb2c876474eca7",
+  "upper_hull_covered": true,
+  "upper_hull_sites": 53,
+  "upper_model_sha256": "ab797aa45ad58a9bcf4c626ce94cef2b2ba00a47a7144f20a4df298c7a553dab",
+  "upper_regions": 1,
+  "window_centers": {
+   "left": {
+    "boundary_patch_id": "PATCH-1",
+    "length_unit": "nm",
+    "model_sha256": "ab797aa45ad58a9bcf4c626ce94cef2b2ba00a47a7144f20a4df298c7a553dab",
+    "point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "4"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "925aae8aa0d12e32950b9e5b39cf3bd46f124a8f166d7563224206179bd6d53c"
+   },
+   "middle": {
+    "boundary_patch_id": "PATCH-1",
+    "length_unit": "nm",
+    "model_sha256": "ab797aa45ad58a9bcf4c626ce94cef2b2ba00a47a7144f20a4df298c7a553dab",
+    "point": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "point_state": "free",
+    "region_id": "REG-1",
+    "root_point": [
+     [
+      "-1",
+      "8"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "topology_certificate_sha256": "925aae8aa0d12e32950b9e5b39cf3bd46f124a8f166d7563224206179bd6d53c"
+   }
+  },
+  "window_count": 1
+ }
+}
