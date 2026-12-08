@@ -176,11 +176,15 @@ def _measure(model, anchors, request=None):
 
 def reference(state: str, probe_nm: float) -> dict:
     """Certify the hull and clipped box and retain every connected volume."""
-    model = fixture(state, probe_nm)
+    return measure_model(fixture(state, probe_nm))
+
+
+def measure_model(model: Model) -> dict:
+    """Measure the registered hull, necks and central box of one supplied model."""
     box, tips, necks = registration()
     request = VolumeRequest(absolute_nm3=Fraction(spec()['absolute_volume_width_nm3']))
     return dict(
-        probe_nm=probe_nm,
+        probe_nm=float(model.probe),
         hull=_measure(model, tips),
         central=_measure(replace(model, domain=box), necks, request),
         axial_paths={

@@ -669,3 +669,55 @@ All ran sequentially on one CPU. Peak RSS was below 25 MiB for the
 reference and 174 MiB for the native driver. The Rust companion used the
 current source in `devtools/benchlab/rust_clipping` and was built offline
 for the run.
+
+## Finding the closed remnant and measuring the open chamber
+
+The [preregistered selection](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage_protocol.md)
+in `20eaffe` reserves the reference planes, origin and terminal labels for
+evaluation. One previously unmeasured structure shrinks only the upper cap
+of the crossing. Ten radii include the original eight and two selected from
+the earlier symmetric controls to exercise known fragmentation. The Python
+and Rust predictions for all three structures were frozen in `0b225ff`
+before computing the asymmetric reference.
+
+Across each adjacent pair of probes a strictly free witness identifies the
+unique containing local region on its source tetrahedron. A regression
+using the six-atom separated gates exercises both separate and merged
+parents on the same four atoms. On the four-window structures a single
+one of seven sealed components projects back onto the open junction core.
+At all 27 closed cuts (including dry cuts) the selected descendants match
+the complete independent set inside the sealed window planes. At 1.25 Å
+the asymmetric case has 3.924114 Å³ despite the excluded origin. The
+compact and wide cases each yield four central daughters at a later cut.
+
+The open footprint recovers 98.00–98.69% of central space, with zero
+excess. The ten strictly nearer regions recover 99.00–99.35%, leaving
+0.108298 Å³ in the central box. The five tied regions recover the rest and
+admit 0.072198 Å³ of arm space. Omitting the 1.25 Å cut leaves these masks
+identical. These three variants share arm placement, neck dimensions and the
+same nominal atomic centers. A core/ambiguous-boundary representation and
+a transfer test with different neck placement remain for review under #179.
+The open footprint alone identifies a remnant in the compact crossing too.
+Enlargement, spatial extent and junction degree retain separate evidence.
+[Case and executed notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md)
+
+Replay into private scratch from the development checkout. Predictions need
+both DFND backends. Evaluation reuses the two original eight-cut controls.
+The fourteen additional hull/box references took 224 s on one CPU. Scoring
+the three models took 22 s. Peak RSS was 140 and 162 MiB respectively,
+rounded up, on Ixtlilton.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.chamber_lineage "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/lineage_predictions_v1.json.gz"
+python -m devtools.benchlab.chamber_lineage_evaluation "$out/reference.json"
+python -m devtools.benchlab.chamber_lineage_evaluation "$out/scores.json" --score "$out/reference.json"
+cmp "$out/scores.json" "$case_dir/lineage_scores_v1.json"
+```
+
+The two-backend predictions and the spatial scores reproduced byte for byte
+in this checkout. The [regression checks](../../tests/test_chamber_lineage.py)
+also exercise ambiguous overlaps, a direct jump to a dry cut and the two
+local regions on a single carrier in the six-atom control.

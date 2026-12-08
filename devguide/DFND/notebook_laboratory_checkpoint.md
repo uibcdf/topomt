@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked atomic controls distinguish a crossing from paired forks, and [a blind arm from a return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths). The Y still has two cuts that preserve its arms and miss the reference center. Spatial extent and the cube catalogue decision remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void in three structures and locates the open boundary ambiguity. The two Y cuts, spatial extent and the cube catalogue decision remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -21,6 +21,16 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
 ## Where to resume implementation (2026-12-08)
+
+Under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), review
+the [three-structure chamber notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).
+The open footprint and its strictly nearer regions give successively
+larger supports with zero excess in this family. Five tied regions contain
+both the remaining 0.108298 Å³ of chamber and 0.072198 Å³ of arm space.
+The pending decision concerns that open fringe and transfer to different
+neck geometry. The sealed lineage agrees with the independent validator
+at every sampled cut. A public `Chamber` designation awaits separate
+evidence for enlargement.
 
 Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
 point query now finds the shell origin's opening at 1.4 Å, enclosure at 3.0 Å

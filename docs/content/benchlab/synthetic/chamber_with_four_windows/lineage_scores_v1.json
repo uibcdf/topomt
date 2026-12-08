@@ -1,0 +1,2110 @@
+{
+ "parent_reference_sha256": "27f9aa178cecf3d847327b718f84732d2d1a83f9cf216e8aa17eead56ac26170",
+ "predictions_sha256": "3d76551fcab6541640f6cb157026292b6716931995792b1a69794a35e97765d7",
+ "schema": "topomt.benchlab.chamber-lineage-scores/1",
+ "states": {
+  "chamber": {
+   "checks": [
+    {
+     "central_count": 1,
+     "central_volume_nm3": [
+      "2069386668219/125000000000000",
+      "16555093345753/1000000000000000"
+     ],
+     "hull_agrees": true,
+     "origin_free": true,
+     "probe_nm": 0.09375
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "6139624207947/1000000000000000",
+       "1534906051987/250000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "6139624207947/1000000000000000",
+      "1534906051987/250000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": true,
+     "probe_nm": 0.125,
+     "schedules": {
+      "full": {
+       "captured_nm3": [
+        "6139624207947/1000000000000000",
+        "1534906051987/250000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "286576023911/62500000000000",
+       "4585216382577/1000000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "286576023911/62500000000000",
+      "4585216382577/1000000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": true,
+     "probe_nm": 0.1328125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "286576023911/62500000000000",
+        "4585216382577/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "286576023911/62500000000000",
+        "4585216382577/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "701528834691/250000000000000",
+       "561223067753/200000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "701528834691/250000000000000",
+      "561223067753/200000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": true,
+     "probe_nm": 0.14453125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "701528834691/250000000000000",
+        "561223067753/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "701528834691/250000000000000",
+        "561223067753/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "1551284216357/1000000000000000",
+       "775642108179/500000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "1551284216357/1000000000000000",
+      "775642108179/500000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": true,
+     "probe_nm": 0.15625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "1551284216357/1000000000000000",
+        "775642108179/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "1551284216357/1000000000000000",
+        "775642108179/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "54596883741/250000000000000",
+       "43677506993/200000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "54596883741/250000000000000",
+      "43677506993/200000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": true,
+     "probe_nm": 0.1796875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "54596883741/250000000000000",
+        "43677506993/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "54596883741/250000000000000",
+        "43677506993/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "33344882091/1000000000000000",
+       "8336220523/250000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "33344882091/1000000000000000",
+      "8336220523/250000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.1875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "33344882091/1000000000000000",
+        "8336220523/250000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "33344882091/1000000000000000",
+        "8336220523/250000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "80630331/500000000000000",
+       "161260663/1000000000000000"
+      ],
+      "2": [
+       "80630331/500000000000000",
+       "161260663/1000000000000000"
+      ],
+      "3": [
+       "80630331/500000000000000",
+       "161260663/1000000000000000"
+      ],
+      "4": [
+       "80630331/500000000000000",
+       "161260663/1000000000000000"
+      ]
+     },
+     "central_count": 4,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "645042651/1000000000000000",
+      "161260663/250000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "origin_free": false,
+     "probe_nm": 0.19140625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "80630331/125000000000000",
+        "161260663/250000000000000"
+       ],
+       "chosen_ids": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "80630331/125000000000000",
+        "161260663/250000000000000"
+       ],
+       "chosen_ids": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.203125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.25,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    }
+   ],
+   "open_scores": {
+    "coarse": {
+     "footprint": {
+      "captured": [
+       "65353993191/4000000000000",
+       "16338498297751/1000000000000000"
+      ],
+      "coverage": [
+       "246729178092231/250000000000000",
+       "39476668494757/40000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "2757397295633/200000000000000",
+       "6893493239083/500000000000000"
+      ],
+      "coverage": [
+       "832794245868913/1000000000000000",
+       "416397122934457/500000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "2768106867587/1000000000000000",
+       "692026716897/250000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "16446795821751/1000000000000000",
+       "2055849477719/125000000000000"
+      ],
+      "coverage": [
+       "496729178092231/500000000000000",
+       "993458356184463/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "2069386668219/125000000000000",
+       "16555093345753/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "248914460174003/250000000000000",
+       "995657840696013/1000000000000000"
+      ],
+      "status": "measured"
+     }
+    },
+    "full": {
+     "footprint": {
+      "captured": [
+       "65353993191/4000000000000",
+       "16338498297751/1000000000000000"
+      ],
+      "coverage": [
+       "246729178092231/250000000000000",
+       "39476668494757/40000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "2757397295633/200000000000000",
+       "6893493239083/500000000000000"
+      ],
+      "coverage": [
+       "832794245868913/1000000000000000",
+       "416397122934457/500000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "2768106867587/1000000000000000",
+       "692026716897/250000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "16446795821751/1000000000000000",
+       "2055849477719/125000000000000"
+      ],
+      "coverage": [
+       "496729178092231/500000000000000",
+       "993458356184463/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "2069386668219/125000000000000",
+       "16555093345753/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "248914460174003/250000000000000",
+       "995657840696013/1000000000000000"
+      ],
+      "status": "measured"
+     }
+    }
+   }
+  },
+  "crossing": {
+   "checks": [
+    {
+     "central_count": 1,
+     "central_volume_nm3": [
+      "2701677134347/250000000000000",
+      "10806708537389/1000000000000000"
+     ],
+     "hull_agrees": true,
+     "origin_free": true,
+     "probe_nm": 0.09375
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "6834418113/4000000000000",
+       "1708604528251/1000000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "6834418113/4000000000000",
+      "1708604528251/1000000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.125,
+     "schedules": {
+      "full": {
+       "captured_nm3": [
+        "6834418113/4000000000000",
+        "1708604528251/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "26440828817/40000000000000",
+       "330510360213/500000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "26440828817/40000000000000",
+      "330510360213/500000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.1328125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "26440828817/40000000000000",
+        "330510360213/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "26440828817/40000000000000",
+        "330510360213/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "5": [
+       "3124861211/250000000000000",
+       "2499888969/200000000000000"
+      ],
+      "8": [
+       "3124861211/250000000000000",
+       "2499888969/200000000000000"
+      ],
+      "9": [
+       "3124861211/250000000000000",
+       "2499888969/200000000000000"
+      ],
+      "10": [
+       "3124861211/250000000000000",
+       "2499888969/200000000000000"
+      ]
+     },
+     "central_count": 4,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "49997779379/1000000000000000",
+      "2499888969/50000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      5,
+      8,
+      9,
+      10
+     ],
+     "origin_free": false,
+     "probe_nm": 0.14453125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "3124861211/62500000000000",
+        "2499888969/50000000000000"
+       ],
+       "chosen_ids": [
+        5,
+        8,
+        9,
+        10
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "3124861211/62500000000000",
+        "2499888969/50000000000000"
+       ],
+       "chosen_ids": [
+        5,
+        8,
+        9,
+        10
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.15625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.1796875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.1875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.19140625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.203125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.25,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    }
+   ],
+   "open_scores": {
+    "coarse": {
+     "footprint": {
+      "captured": [
+       "5295056744693/500000000000000",
+       "10590113489387/1000000000000000"
+      ],
+      "coverage": [
+       "244989338167759/250000000000000",
+       "979957352671037/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "549333631039/62500000000000",
+       "70314704773/8000000000000"
+      ],
+      "coverage": [
+       "32532895899673/40000000000000",
+       "406661198745913/500000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "504342610191/250000000000000",
+       "403474088153/200000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "10698411013387/1000000000000000",
+       "2674602753347/250000000000000"
+      ],
+      "coverage": [
+       "494989338167759/500000000000000",
+       "989978676335519/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "2701677134347/250000000000000",
+       "10806708537389/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "24834086388261/25000000000000",
+       "993363455530441/1000000000000000"
+      ],
+      "status": "measured"
+     }
+    },
+    "full": {
+     "footprint": {
+      "captured": [
+       "5295056744693/500000000000000",
+       "10590113489387/1000000000000000"
+      ],
+      "coverage": [
+       "244989338167759/250000000000000",
+       "979957352671037/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "549333631039/62500000000000",
+       "70314704773/8000000000000"
+      ],
+      "coverage": [
+       "32532895899673/40000000000000",
+       "406661198745913/500000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "504342610191/250000000000000",
+       "403474088153/200000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "10698411013387/1000000000000000",
+       "2674602753347/250000000000000"
+      ],
+      "coverage": [
+       "494989338167759/500000000000000",
+       "989978676335519/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "2701677134347/250000000000000",
+       "10806708537389/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "24834086388261/25000000000000",
+       "993363455530441/1000000000000000"
+      ],
+      "status": "measured"
+     }
+    }
+   }
+  },
+  "upper_cap": {
+   "checks": [
+    {
+     "central_count": 1,
+     "central_volume_nm3": [
+      "1368090094157/100000000000000",
+      "13680900941571/1000000000000000"
+     ],
+     "hull_agrees": true,
+     "origin_free": true,
+     "probe_nm": 0.09375
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "1962057184049/500000000000000",
+       "3924114368099/1000000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "1962057184049/500000000000000",
+      "3924114368099/1000000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.125,
+     "schedules": {
+      "full": {
+       "captured_nm3": [
+        "1962057184049/500000000000000",
+        "3924114368099/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "257418296647/100000000000000",
+       "2574182966471/1000000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "257418296647/100000000000000",
+      "2574182966471/1000000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.1328125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "257418296647/100000000000000",
+        "2574182966471/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "257418296647/100000000000000",
+        "2574182966471/1000000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "224749406201/200000000000000",
+       "561873515503/500000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "224749406201/200000000000000",
+      "561873515503/500000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.14453125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "224749406201/200000000000000",
+        "561873515503/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "224749406201/200000000000000",
+        "561873515503/500000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {
+      "1": [
+       "27770120173/125000000000000",
+       "44432192277/200000000000000"
+      ]
+     },
+     "central_count": 1,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "27770120173/125000000000000",
+      "44432192277/200000000000000"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [
+      1
+     ],
+     "origin_free": false,
+     "probe_nm": 0.15625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "27770120173/125000000000000",
+        "44432192277/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "27770120173/125000000000000",
+        "44432192277/200000000000000"
+       ],
+       "chosen_ids": [
+        1
+       ],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.1796875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.1875,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.19140625,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.203125,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    },
+    {
+     "by_inside_id_nm3": {},
+     "central_count": 0,
+     "central_volume_agrees": true,
+     "central_volume_nm3": [
+      "0",
+      "0"
+     ],
+     "component_volumes_agree": true,
+     "hull_agrees": true,
+     "inside_ids": [],
+     "origin_free": false,
+     "probe_nm": 0.25,
+     "schedules": {
+      "coarse": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      },
+      "full": {
+       "captured_nm3": [
+        "0",
+        "0"
+       ],
+       "chosen_ids": [],
+       "excess_nm3": [
+        "0",
+        "0"
+       ],
+       "extra_ids": [],
+       "missed_nm3": [
+        "0",
+        "0"
+       ],
+       "missing_ids": []
+      }
+     }
+    }
+   ],
+   "open_scores": {
+    "coarse": {
+     "footprint": {
+      "captured": [
+       "210379779587/15625000000000",
+       "13464305893569/1000000000000000"
+      ],
+      "coverage": [
+       "984168071318779/1000000000000000",
+       "49208403565939/50000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "11304256450283/1000000000000000",
+       "2826064112571/250000000000000"
+      ],
+      "coverage": [
+       "206570029608477/250000000000000",
+       "826280118433909/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "2376644491287/1000000000000000",
+       "297080561411/125000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "13572603417569/1000000000000000",
+       "1357260341757/100000000000000"
+      ],
+      "coverage": [
+       "992084035659389/1000000000000000",
+       "99208403565939/100000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "1368090094157/100000000000000",
+       "13680900941571/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "994750394234289/1000000000000000",
+       "99475039423429/100000000000000"
+      ],
+      "status": "measured"
+     }
+    },
+    "full": {
+     "footprint": {
+      "captured": [
+       "210379779587/15625000000000",
+       "13464305893569/1000000000000000"
+      ],
+      "coverage": [
+       "984168071318779/1000000000000000",
+       "49208403565939/50000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "216595048001/1000000000000000",
+       "108297524001/500000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "junction": {
+      "captured": [
+       "11304256450283/1000000000000000",
+       "2826064112571/250000000000000"
+      ],
+      "coverage": [
+       "206570029608477/250000000000000",
+       "826280118433909/1000000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "2376644491287/1000000000000000",
+       "297080561411/125000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer": {
+      "captured": [
+       "13572603417569/1000000000000000",
+       "1357260341757/100000000000000"
+      ],
+      "coverage": [
+       "992084035659389/1000000000000000",
+       "99208403565939/100000000000000"
+      ],
+      "excess": [
+       "0",
+       "0"
+      ],
+      "missed": [
+       "27074381/250000000000",
+       "108297524001/1000000000000000"
+      ],
+      "purity": [
+       "1",
+       "1"
+      ],
+      "status": "measured"
+     },
+     "nearer_or_tied": {
+      "captured": [
+       "1368090094157/100000000000000",
+       "13680900941571/1000000000000000"
+      ],
+      "coverage": [
+       "1",
+       "1"
+      ],
+      "excess": [
+       "72198349333/1000000000000000",
+       "36099174667/500000000000000"
+      ],
+      "missed": [
+       "0",
+       "0"
+      ],
+      "purity": [
+       "994750394234289/1000000000000000",
+       "99475039423429/100000000000000"
+      ],
+      "status": "measured"
+     }
+    }
+   }
+  }
+ },
+ "supplemental_reference_sha256": "a7225069a947136e933021479f415823994b01cbd9f082c9a04277e1152deec6",
+ "unit": "nm**3"
+}

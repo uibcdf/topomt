@@ -94,9 +94,18 @@ or backend and inspect the measured support. To run it locally, save the
 notebook and the three result files in the same directory.
 {download}`Notebook <study.ipynb>` · {download}`Both DFND backends <dfnd_v1.json.gz>`
 
+## Can the DFN find the chamber without its four window planes?
+
+Closing the necks leaves seven separate voids. Which one occupied the
+meeting of the four arms? The [chamber-tracking experiment](lineage.md)
+follows free regions across probe radii, then measures how well they recover
+the chamber when the necks reopen. A third structure changes just the upper
+cap and tests the prediction away from the symmetric center.
+
 ```{toctree}
 :hidden:
 
 protocol
 study
+lineage
 ```

@@ -160,9 +160,7 @@ def _schedule(cuts, maps, adjacency, mouths, zone):
                     selection=selection,
                     rows=rows,
                 )
-            previous_owners = {
-                n['id']: n['component_id'] for n in graph['nodes']
-            }
+            previous_owners = {n['id']: n['component_id'] for n in graph['nodes']}
         elif selection is not None:
             previous_owners = {i: previous_owners[p] for i, p in pairs}
         if selection is not None:
