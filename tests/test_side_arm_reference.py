@@ -1,8 +1,10 @@
 """Check the independent physical controls before interpreting DFND."""
 
+import json
+
 import pytest
 
-from devtools.benchlab.side_arm_reference import fixture, reference
+from devtools.benchlab.side_arm_reference import BLIND, REJOINED, fixture, reference
 
 
 def test_matched_interventions_preserve_all_retained_atom_ids_and_radii():
@@ -31,8 +33,18 @@ def test_all_atom_inventory_sections_and_named_routes(
     state, windows, connected, regions
 ):
     ref = reference(state)
+    folder = REJOINED if state.startswith('rejoined') else BLIND
+    name = (
+        'left_blocked_reference_v1.json'
+        if state.endswith('_blocked')
+        else 'reference_v1.json'
+    )
+    assert ref == json.loads((folder / name).read_bytes())
     assert ref['regions'] == regions and ref['openings'] == 2
     assert ref['plane']['windows'] == windows
+    assert len(ref['plane']['covered_tile_atoms']) + len(windows) == 21
+    ends = [ref['locations'][n]['boundary_patch_id'] for n in ('west', 'east')]
+    assert None not in ends and len(set(ends)) == 2
     assert ref['connected'] == {
         'west_east': True,
         'distal_west': connected,

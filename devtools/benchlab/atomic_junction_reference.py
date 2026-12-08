@@ -19,46 +19,56 @@ DIGESTS = {
 }
 
 
-def atomic_fixture(case: str) -> tuple[Model, dict, set]:
-    """Expand the fixed vacancy segments and preserve exact dyadic input units."""
-    raw = (LAB / case / 'input_v1.json').read_bytes()
-    if sha256(raw).hexdigest() != DIGESTS[case]:
-        raise ValueError('The predeclared atomic fixture has changed')
-    cfg = json.loads(raw)
+def vacant_sites(segments: list) -> set[tuple[int, ...]]:
+    """Expand inclusive axial vacancy segments in integer lattice units."""
     holes: set[tuple[int, ...]] = set()
-    for a, b in cfg['vacant_segments']:
+    for a, b in segments:
         if sum(x != y for x, y in zip(a, b)) != 1:
             raise ValueError('Vacant segments must follow one lattice axis')
         holes.update(product(*(range(min(x, y), max(x, y) + 1) for x, y in zip(a, b))))
+    return holes
+
+
+def lattice_model(cfg: dict, holes: set, digest: str) -> Model:
+    """Preserve the source atom numbering and the exact atomic-center hull."""
     h = cfg['half_grid']
-    sites = set(product(*(range(-i, i + 1) for i in h))) - holes
+    sites = list(product(*(range(-i, i + 1) for i in h)))
+    if not holes.issubset(sites):
+        raise ValueError('A vacancy lies outside the lattice')
+    if cfg.get('atom_ids') != 'full_lattice_lexicographic':
+        sites = [site for site in sites if site not in holes]
     scale = Fraction(cfg['spacing_nm'])
     atoms = tuple(
         Atom(i, point([k * scale for k in site]), Fraction(cfg['atom_radius_nm']))
-        for i, site in enumerate(sorted(sites))
+        for i, site in enumerate(sites)
+        if site not in holes
     )
     hull = Box(point([-v * scale for v in h]), point([v * scale for v in h]))
     if not set(hull.vertices) <= {a.center for a in atoms}:
         raise ValueError(
             'Unoccupied bounding corners do not certify the atomic-center hull'
         )
-    return (
-        Model(
-            atoms,
-            Fraction(cfg['probe_radius_nm']),
-            hull,
-            DIGESTS[case],
-            interpretation='received_binary64_nm',
-        ),
-        cfg,
-        holes,
+    return Model(
+        atoms,
+        Fraction(cfg['probe_radius_nm']),
+        hull,
+        digest,
+        interpretation='received_binary64_nm',
     )
 
 
-def reference(case: str) -> dict:
-    """Certify the full-hull inventory, named openings and independent spatial cuts."""
-    model, cfg, holes = atomic_fixture(case)
-    spacing = Fraction(cfg['spacing_nm'])
+def atomic_fixture(case: str) -> tuple[Model, dict, set]:
+    """Expand the fixed vacancy segments and preserve exact dyadic input units."""
+    raw = (LAB / case / 'input_v1.json').read_bytes()
+    if sha256(raw).hexdigest() != DIGESTS[case]:
+        raise ValueError('The predeclared atomic fixture has changed')
+    cfg = json.loads(raw)
+    holes = vacant_sites(cfg['vacant_segments'])
+    return lattice_model(cfg, holes, DIGESTS[case]), cfg, holes
+
+
+def vacancy_corridors(model: Model, holes: set, spacing: Fraction) -> tuple[dict, int]:
+    """Check occupied voxel coverage, face-adjacent routes and diagonal contacts."""
 
     def xyz(site):
         return point([v * spacing for v in site])
@@ -87,9 +97,12 @@ def reference(case: str) -> dict:
                     'A diagonal contact could bypass the face-adjacent corridors'
                 )
             diagonal_contacts += 1
-    junctions = [tuple(v) for v in cfg['junction_centers']]
-    tips = {name: tuple(v) for name, v in cfg['mouth_centers'].items()}
-    remaining = holes - set(junctions)
+    return adj, diagonal_contacts
+
+
+def vacancy_cut(adj: dict, junctions: list, tips: dict) -> list[dict]:
+    """Remove closed junction voxels and return named incidence on the remaining sites."""
+    remaining = adj.keys() - set(junctions)
     pieces = []
     while remaining:
         group = {min(remaining)}
@@ -106,6 +119,21 @@ def reference(case: str) -> dict:
                 junctions=[i for i, v in enumerate(junctions) if adj[v] & group],
             )
         )
+    return pieces
+
+
+def reference(case: str) -> dict:
+    """Certify the full-hull inventory, named openings and independent spatial cuts."""
+    model, cfg, holes = atomic_fixture(case)
+    spacing = Fraction(cfg['spacing_nm'])
+    expanded = model.probe + model.atoms[0].radius
+    adj, diagonal_contacts = vacancy_corridors(model, holes, spacing)
+    junctions = [tuple(v) for v in cfg['junction_centers']]
+    tips = {name: tuple(v) for name, v in cfg['mouth_centers'].items()}
+    pieces = vacancy_cut(adj, junctions, tips)
+
+    def xyz(site):
+        return point([v * spacing for v in site])
 
     checked = CheckedTopology(model, topology_certificate(model))
     anchors = {n: xyz(v) for n, v in tips.items()}
