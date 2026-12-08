@@ -1,0 +1,235 @@
+{
+  "schema": "topomt.benchlab.unequal-necks-reference/1",
+  "input_sha256": "ff4ab2037c8bcd7ece13b2e36200eac39cbfb746aa6f8664fed2b39f3551fa24",
+  "volume_unit": "nm**3",
+  "profiles": [
+    {
+      "probe_radius_nm": 0.236,
+      "model_sha256": "632b42473b8790ef6a8287e449729968333a757509b2b2b1f7313823316f1cc5",
+      "topology_certificate_sha256": "bf32d16537375c791086652a36f24a4b562b3b73b8631a8299c6e1c478a42d59",
+      "n_regions": 3,
+      "n_openings": 2,
+      "end_openings": {
+        "left": "PATCH-1",
+        "right": "PATCH-2"
+      },
+      "sections": {
+        "left_vestibule": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "492204242881/250000000000000",
+            "78752678861/40000000000000"
+          ],
+          "volume_certificate_sha256": "f830af447de6495c0c15b6d49687db45277975eb0b093a602398614b5eedef2e"
+        },
+        "chamber_left": {
+          "ends": [],
+          "region": "REG-2",
+          "fit_nm3": [
+            "752287196251/1000000000000000",
+            "188071799063/250000000000000"
+          ],
+          "volume_certificate_sha256": "bcfcce7cac4d575679266633226c6ef0b786cfe99d78a2fbca736693553feb55"
+        },
+        "chamber_right": {
+          "ends": [],
+          "region": "REG-2",
+          "fit_nm3": [
+            "8177508011/250000000000000",
+            "6542006409/200000000000000"
+          ],
+          "volume_certificate_sha256": "f3ef732baeb06385227ad55b8f61c6e7585a32e5b1cae20c9c71b2b290fcafee"
+        },
+        "right_vestibule": {
+          "ends": [
+            "right"
+          ],
+          "region": "REG-3",
+          "fit_nm3": [
+            "700893616437/1000000000000000",
+            "350446808219/500000000000000"
+          ],
+          "volume_certificate_sha256": "bf116d2f55448833761bad669a68dc0ca6e2a521fdd5540392df94d7add9c658"
+        }
+      }
+    },
+    {
+      "probe_radius_nm": 0.232,
+      "model_sha256": "5704a7f8eac1635bee05202db7cb87efb5bccdd0e97d333da0564b480524b576",
+      "topology_certificate_sha256": "931cdfb10011b460802f3f54dfa35f1b3813046003376bbde757e63bd316a532",
+      "n_regions": 2,
+      "n_openings": 2,
+      "end_openings": {
+        "left": "PATCH-1",
+        "right": "PATCH-2"
+      },
+      "sections": {
+        "left_vestibule": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "237102440809/100000000000000",
+            "2371024408091/1000000000000000"
+          ],
+          "volume_certificate_sha256": "0db9479ec783b4457bf33cbc483aa1172da7a76aefb7cc772b0f6ae6d2b1e9ee"
+        },
+        "chamber_left": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "969877173513/1000000000000000",
+            "484938586757/500000000000000"
+          ],
+          "volume_certificate_sha256": "320155b593f7aa9870f907fc9223a8a70692b67211cea1a0f3fb4ae130642dfa"
+        },
+        "chamber_right": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "56192946479/1000000000000000",
+            "702411831/12500000000000"
+          ],
+          "volume_certificate_sha256": "91db448fec0133b6a0ecd17421c425540157441c8a01fc9b6eeb52962dabca8c"
+        },
+        "right_vestibule": {
+          "ends": [
+            "right"
+          ],
+          "region": "REG-2",
+          "fit_nm3": [
+            "217302894353/250000000000000",
+            "869211577413/1000000000000000"
+          ],
+          "volume_certificate_sha256": "7081a24f034984554fb85db5c02001690b55a68494253c9b11a831ebfe939999"
+        }
+      }
+    },
+    {
+      "probe_radius_nm": 0.188,
+      "model_sha256": "75adc089cfc4bd8dc5b0d685bf5d2c6184da99b092cb9d879567c14cf59af890",
+      "topology_certificate_sha256": "a811f67fa77bf7f91cb0e117e5aa3802d79410cbbfd4f7af159a7769ca29ee3f",
+      "n_regions": 2,
+      "n_openings": 2,
+      "end_openings": {
+        "left": "PATCH-1",
+        "right": "PATCH-2"
+      },
+      "sections": {
+        "left_vestibule": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "10696155213859/1000000000000000",
+            "534807760693/50000000000000"
+          ],
+          "volume_certificate_sha256": "78e31de4d3b3d25b82e96e1a9eeb6b6dbba92954cfa0dfe84762e11410d11ade"
+        },
+        "chamber_left": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "6393041658093/1000000000000000",
+            "3196520829047/500000000000000"
+          ],
+          "volume_certificate_sha256": "1bf1c9a62b9337cebf8b16d55076d58f5b8c3ea8a3e462634769651f0a2b6dc4"
+        },
+        "chamber_right": {
+          "ends": [
+            "left"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "273408056369/200000000000000",
+            "683520140923/500000000000000"
+          ],
+          "volume_certificate_sha256": "9d4bb2a8f7cf7e7713014e503365ff3126c4760d054eef941cc32b1e7ec5719f"
+        },
+        "right_vestibule": {
+          "ends": [
+            "right"
+          ],
+          "region": "REG-2",
+          "fit_nm3": [
+            "967899352841/200000000000000",
+            "2419748382103/500000000000000"
+          ],
+          "volume_certificate_sha256": "5662a97f0e510809d3aa7325cff22bd1e147bb970ecb3a772289a51471d5b73b"
+        }
+      }
+    },
+    {
+      "probe_radius_nm": 0.184,
+      "model_sha256": "f579fe29a24a76d178c79453ba44e8cdb1fc92e7c2cc16a3e68f0bb8dcc1f7a0",
+      "topology_certificate_sha256": "2a5b50d9d7d92ecd9cff1afc3e713536e0266e2728d2d6a9540e858c3068cf1c",
+      "n_regions": 1,
+      "n_openings": 2,
+      "end_openings": {
+        "left": "PATCH-1",
+        "right": "PATCH-2"
+      },
+      "sections": {
+        "left_vestibule": {
+          "ends": [
+            "left",
+            "right"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "5920340383279/500000000000000",
+            "11840680766559/1000000000000000"
+          ],
+          "volume_certificate_sha256": "79b1255254f4be39501dbc4565ea24c12fc6f7abb61e35177781ffe6dfae5670"
+        },
+        "chamber_left": {
+          "ends": [
+            "left",
+            "right"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "718801669559/100000000000000",
+            "7188016695591/1000000000000000"
+          ],
+          "volume_certificate_sha256": "806bca2b59c1326cf40002f74fcfa8ceae2918dfb3c835cc4d2b965626461a51"
+        },
+        "chamber_right": {
+          "ends": [
+            "left",
+            "right"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "1647665728331/1000000000000000",
+            "411916432083/250000000000000"
+          ],
+          "volume_certificate_sha256": "48f22b2c546f161ef3a5660ca7bfd6e7db20860576136f445fdfc791988e5762"
+        },
+        "right_vestibule": {
+          "ends": [
+            "left",
+            "right"
+          ],
+          "region": "REG-1",
+          "fit_nm3": [
+            "2733445000299/500000000000000",
+            "5466890000599/1000000000000000"
+          ],
+          "volume_certificate_sha256": "76ec734d5f23ab061d5e19d1438e9e25c7cc124431970ca3cc64940024371391"
+        }
+      }
+    }
+  ]
+}

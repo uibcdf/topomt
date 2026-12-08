@@ -74,8 +74,10 @@ def test_independent_receipts_and_each_spatial_volume(index):
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())
 def test_native_volume_and_first_access_by_entrance(backend):
+    from devtools.benchlab.unequal_necks_dfnd import observe
+
     ref = json.loads((study.CASE / 'reference_v1.json').read_bytes())
-    observed = study.observe(backend=backend)
+    observed = observe(backend=backend)
     saved = json.loads((study.CASE / 'observations_v1.json').read_bytes())
     assert (
         get_attribution(observed)['status']
