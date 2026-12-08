@@ -9,9 +9,8 @@ from scipy.sparse.linalg import splu  # type: ignore[import-untyped]
 from topomt._ackredit import attributed, scientific_call
 
 
-def _opening_fields(
-    graph: dict, component: dict
-) -> dict[int, dict[int, tuple[int, float]]]:
+def _crossing_kernel(graph: dict, component: dict) -> tuple[dict, dict]:
+    """Count each original finite crossing and absorbing boundary patch once."""
     ids = sorted(component['region_ids'])
     pos = {v: i for i, v in enumerate(ids)}
     neighbors: dict[int, Counter] = {v: Counter() for v in ids}
@@ -20,7 +19,7 @@ def _opening_fields(
         for o in graph['openings']
         if o['component_id'] == component['id']
     }
-    if not mouths or set(mouths) != set(component['opening_ids']):
+    if set(mouths) != set(component['opening_ids']):
         raise ValueError('A tunnel requires the complete set of absorbing mouths')
     boundary: dict[int, Counter[int]] = {m: Counter() for m in mouths}
     mouth_at = {p: m for m, patches in mouths.items() for p in patches}
@@ -55,6 +54,23 @@ def _opening_fields(
         neighbors[a][b] += 1
         neighbors[b][a] += 1
 
+    return neighbors, boundary
+
+
+def _opening_fields(
+    graph: dict, component: dict
+) -> dict[int, dict[int, tuple[int, float]]]:
+    neighbors, boundary = _crossing_kernel(graph, component)
+    return _solve_openings(neighbors, boundary)
+
+
+def _solve_openings(
+    neighbors: dict, boundary: dict
+) -> dict[int, dict[int, tuple[int, float]]]:
+    if not boundary:
+        raise ValueError('An enclosed component has no absorbing mouth')
+    ids = sorted(neighbors)
+    pos = {v: i for i, v in enumerate(ids)}
     # Solve the Dirichlet problem once per mouth with the same sparse factorization.
     degree = np.array([sum(neighbors[v].values()) for v in ids], dtype=float)
     for locations in boundary.values():

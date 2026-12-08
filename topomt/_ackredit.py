@@ -40,6 +40,8 @@ _METHODS = {
     'pisa': ('pisa', 'pisa_enhanced'),
     'povme': ('povme', 'povme2'),
     'dfnd': (),  # No published DFND paper exists; cite the executed software.
+    'component_analysis': (),
+    'maximum_caliber': ('maximum_caliber',),
     'geometry': (),
     'clopper_pearson': ('clopper_pearson',),
     'qhull': ('qhull',),
@@ -244,7 +246,7 @@ def _references(method: str, route: str, target: str, metadata: dict) -> list[di
                     'context': deepcopy(context),
                 }
             )
-    if native and method != 'sasa':
+    if native and method not in {'sasa', 'component_analysis', 'maximum_caliber'}:
         entries.extend(_references('numpy', 'original', target, {}))
     if method == 'qhull':
         entries.extend(_references('scipy', 'original', target, {}))

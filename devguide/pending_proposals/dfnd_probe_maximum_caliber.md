@@ -54,3 +54,8 @@ separately qualified clock.
 - For an empirical claim, record independent fit and hold-out observations,
   uncertainty and sensitivity to the prior. Until these exist, record only the
   analytic result.
+
+The [public two-exit operation](dfn_component_analysis_api.md) receives a
+completed sampled prior and imposed fractions. Tests check normalization,
+per-class hop means, saved-record replay and a zero-support constraint.
+The empirical fit and independent prediction remain open.

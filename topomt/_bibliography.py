@@ -1,6 +1,17 @@
 """Offline bibliographic records verified for #157; see devguide/attribution.md."""
 
 ARTICLES = {
+    'maximum_caliber': {
+        'id': 'doi:10.1103/RevModPhys.85.1115',
+        'type': 'article',
+        'title': 'Principles of maximum entropy and maximum caliber in statistical physics',
+        'authors': ['Steve Pressé', 'Kingshuk Ghosh', 'Julian Lee', 'Ken A. Dill'],
+        'year': 2013,
+        'journal': 'Reviews of Modern Physics',
+        'volume': '85',
+        'doi': '10.1103/RevModPhys.85.1115',
+        'url': 'https://doi.org/10.1103/RevModPhys.85.1115',
+    },
     'pisa_enhanced': {
         'id': 'doi:10.1002/cpz1.70446',
         'type': 'article',

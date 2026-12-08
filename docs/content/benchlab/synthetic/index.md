@@ -48,6 +48,7 @@ branched_tube_y/index
 four_arm_crossing/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
+channel_with_wide_blind_side_arm/index
 channel_with_rejoining_side_arm/index
 u_channel/index
 open_u_channel/index
@@ -119,6 +120,7 @@ Volume definitions and precision <volume_measurements>
 | [Two nearby junctions](paired_channel_junctions/index.md) | Can four mouths belong to two local forks? | Two degree-three junctions with the correct arms and one inner corridor are resolved at two detour widths. The bands merge at larger widths. |
 | [Channel with a blind side arm](channel_with_blind_side_arm/index.md) | Must a probe return through the same window to leave the arm? | Closing the sole interior window leaves the distal point in a void. On the original DFN, 20 side regions attach to a single through-route region. |
 | [Side arm that rejoins the channel](channel_with_rejoining_side_arm/index.md) | Can an uphill trap lie in a true return passage? | A one-atom change opens a second window and a checked circuit. All six distal regions occur on simple through routes and none can exit under either uphill orientation. |
+| [Blind side arm with a wide window](channel_with_wide_blind_side_arm/index.md) | Can a simple mouth-to-mouth route visit a physically blind arm? | Two region-disjoint paths traverse one certified interior window. All 63 wet regions belong to simple through routes. |
 | [Catalog U-shaped cut](u_channel/index.md) | Where does the probe actually enter the historical U-shaped input? | One basal opening, one pocket and one enclosed region. |
 | [Open U-shaped channel](open_u_channel/index.md) | Can two mouths on one hull plane attach to one channel? | One connected region with two distinct openings at the top of a 104-atom lattice. |
 | [Tapered tube](conical_channel/index.md) | How far can the probe advance along a progressively narrower tube? | Three checked profiles show decreasing axial reach from the wide entrance and an enclosed region at the two smaller probes. |

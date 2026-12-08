@@ -1,88 +1,14 @@
 """Finite region distances, depth cuts and terminal corridor candidates."""
 
-from collections import defaultdict, deque
 from fractions import Fraction
 
-
-def _partition(adjacency, members):
-    remaining = set(members)
-    groups = []
-    while remaining:
-        start = min(remaining)
-        remaining.remove(start)
-        group, stack = [start], [start]
-        while stack:
-            neighbors = remaining.intersection(adjacency[stack.pop()])
-            remaining.difference_update(neighbors)
-            stack.extend(neighbors)
-            group.extend(neighbors)
-        groups.append(sorted(group))
-    return groups
-
-
-def _incidence(graph: dict, component: dict) -> tuple[dict, dict, dict]:
-    members = set(component['region_ids'])
-    adjacency: dict[int, set[int]] = {i: set() for i in members}
-    edges: dict[tuple, dict] = {}
-    for kind, records in (
-        ('patch_ids', graph['patches']),
-        ('seam_ids', graph['seams']),
-    ):
-        for record in records:
-            ids = record['region_ids']
-            if len(ids) != 2 or not members.intersection(ids):
-                continue
-            a, b = sorted(ids)
-            if a not in members or b not in members:
-                raise ValueError('A finite transition crosses component ownership')
-            if a == b:
-                continue
-            adjacency[a].add(b)
-            adjacency[b].add(a)
-            edge = edges.setdefault(
-                (a, b), dict(region_ids=[a, b], patch_ids=[], seam_ids=[])
-            )
-            edge[kind].append(record['id'])
-            if kind == 'seam_ids':
-                edge['patch_ids'].extend(record['patch_ids'])
-    for e in edges.values():
-        for kind in ('patch_ids', 'seam_ids'):
-            e[kind] = sorted(set(e[kind]))
-    patches = {p['id']: p for p in graph['patches']}
-    seeds = {}
-    for o in graph['openings']:
-        if o['component_id'] != component['id']:
-            continue
-        hull = [patches[i] for i in o['patch_ids']]
-        support = {v for p in hull for v in p['region_ids']}
-        if not support or not support <= members or not all(p['on_hull'] for p in hull):
-            raise ValueError('An opening has inconsistent hull support')
-        seeds[o['id']] = support
-    if (
-        set(seeds) != set(component['opening_ids'])
-        or len(_partition(adjacency, members)) != 1
-    ):
-        raise ValueError('Invalid finite component or boundary incidence')
-    return adjacency, {e: edges[e] for e in sorted(edges)}, seeds
-
-
-def _distances(adjacency, seeds):
-    distance = dict.fromkeys(seeds, 0)
-    queue = deque(seeds)
-    while queue:
-        i = queue.popleft()
-        for j in adjacency[i]:
-            if j not in distance:
-                distance[j] = distance[i] + 1
-                queue.append(j)
-    return distance
-
-
-def _plateaus(adjacency, distance):
-    levels = defaultdict(list)
-    for i, depth in distance.items():
-        levels[depth].append(i)
-    return {k: _partition(adjacency, levels[k]) for k in sorted(levels)}
+from topomt.dfnd._component_graph import (
+    _depth_tree,
+    _distances,
+    _incidence,
+    _partition,
+    _plateaus,
+)
 
 
 def _layer_record(adjacency, edges, distance, seeds):
@@ -109,27 +35,6 @@ def _layer_record(adjacency, edges, distance, seeds):
         layers=layers,
         layer_edges=[links[p] for p in sorted(links)],
     )
-
-
-def _depth_tree(adjacency, depth):
-    higher = []
-    levels = []
-    plateaus = _plateaus(adjacency, depth)
-    for k in sorted(plateaus, reverse=True):
-        current = []
-        for group in _partition(adjacency, (i for i, v in depth.items() if v >= k)):
-            members = set(group)
-            current.append(
-                dict(
-                    id=group[0],
-                    region_ids=group,
-                    plateaus=[g for g in plateaus[k] if g[0] in members],
-                    higher_group_ids=[g['id'] for g in higher if g['id'] in members],
-                )
-            )
-        levels.append(dict(depth=k, groups=current))
-        higher = current
-    return levels
 
 
 def _cut(adjacency, edges, seeds, positions, center, radius):

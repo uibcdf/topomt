@@ -28,6 +28,9 @@ together. The dendrogram records their mergers and the companion diagram
 counts the regions in each group. An enclosed region has no ocean depth
 in this study.
 
+Use the [component analysis API](component_analysis.md) to apply this
+sweep, absorbing walks and path-ensemble measurements to a captured DFN.
+
 The [three-arm junction experiment](../benchlab/synthetic/branched_tube_y/junction.ipynb)
 measures a separate hop count from each opening of a finite strict component.
 In the Y-shaped tube at a probe radius of 2.4 Å, all three openings belong

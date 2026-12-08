@@ -90,12 +90,26 @@ def _component(graph, row):
 def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
     """Measure graph support without landmarks, then compare all seven held-out points."""
     model, cfg, _ = fixture(state)
+    folder = REJOINED if state.startswith('rejoined') else BLIND
+    name = (
+        'left_blocked_reference_v1.json'
+        if state.endswith('_blocked')
+        else 'reference_v1.json'
+    )
+    ref = _source(folder / name, REF_SHA[state])
+    return _observe_model(state, backend, model, cfg, ref, REF_SHA[state])
+
+
+def _observe_model(state, backend, model, cfg, ref, ref_sha, *, depth_tree=False):
     network, result = native_result(model, backend=backend)
     topo = _topography_from_dfnd_result(None, network, result)
     data = getattr(topo, 'dfnd')
     _check_model(data, model)
     graph = data.dfn.region_graph
     components = [_component(graph, c) for c in graph['components']]
+    if depth_tree:
+        for comp in components:
+            comp['tree'] = data.analyze_component(comp['id']).bottom_up()
     cells = {c['tetrahedron_id']: c['atom_indices'] for c in graph['cells']}
     regions = [
         dict(
@@ -122,13 +136,6 @@ def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
     ]
 
     # The independent reference and coordinates first enter at evaluation.
-    folder = REJOINED if state.startswith('rejoined') else BLIND
-    name = (
-        'left_blocked_reference_v1.json'
-        if state.endswith('_blocked')
-        else 'reference_v1.json'
-    )
-    ref = _source(folder / name, REF_SHA[state])
     anchors = {}
     for label, site in cfg['anchors'].items():
         pos = puw.quantity([v * cfg['spacing_nm'] for v in site], 'nm')
@@ -198,7 +205,7 @@ def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
         state=state,
         backend=backend,
         probe_nm=float(model.probe),
-        reference_sha256=REF_SHA[state],
+        reference_sha256=ref_sha,
         model_sha256=model.digest,
         result_key=data.dfn.parameters['result_key'],
         source_attribution=data.attribution,

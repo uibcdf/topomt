@@ -90,6 +90,7 @@ classification
 dry_topography
 interfaces
 hierarchy_and_paths
+component_analysis
 ```
 
 ## Quantification and changing systems

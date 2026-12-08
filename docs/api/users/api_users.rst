@@ -1,6 +1,8 @@
 Public result operations
 ========================
 
+For native wet regions, see the :doc:`component analysis API </content/dfnd/component_analysis>`.
+
 Use the :doc:`worked tube example </content/user/reading_topography>` for a complete query and the :doc:`feature map </content/user/feature_hierarchy_doc>` for the catalogue.
 
 .. list-table::

@@ -518,5 +518,32 @@ The cuts of the Y and bent control reproduce the earlier stored
 partitions. The side-arm geometry and fixed distal witness come from
 the independent all-atom study. The exact 20- and 21-region equalities
 compare two measurements on the same DFN. Stage 5 remains partial.
-The pending wide-entrance control can test whether such a depth group
-persists when more than one graph route traverses one physical window.
+The [wide-entrance follow-up](#one-broad-window-can-carry-two-disjoint-routes)
+tests the depth group when multiple graph routes traverse one physical window.
+
+## One broad window can carry two disjoint routes
+
+The [wide-window study](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md)
+fixed the one-atom perturbation, plugged control, crossing lanes, held-out
+points and evaluation order in `4a81adc`. Full-hull and upper-box references
+were frozen in `49b63f4` before native measurement. The entire section has
+one window when open and zero when plugged. Restoring the two gate atoms
+isolates the free tip while preserving west–east access. Two region-disjoint
+DFN routes cross the single physical window, 23–25–33–31 and 24–34.
+Both use seams.
+
+All 63 wet regions lie on simple mouth-to-mouth routes, including the four
+distal carriers. Neither uphill orientation lets any of the four reach its
+opposite mouth. The transit complement on the thin controls therefore cannot
+serve as a general detector for blind arms. Physical connectivity, mouth
+assignment, held-out partition and public channel agree for both backends.
+In the plugged model the distal component is a 16-region void.
+
+The [public bottom-up tree](dfn_component_analysis_api.md) has peak plateaus
+at 14, 11 and 8 hops. Its first group with all distal carriers is at 13
+(five regions). A merger at 10 gives 17 regions. At 9 it grows to 24 and
+first touches the central trunk landmark. At 7 it contains carriers of
+all three trunk landmarks. The first trunk contact is growth in an
+existing group. A merger level alone cannot define the physical attachment.
+Decide the evidence for a local motif with the maintainer. The chamber
+with windows remains a pending control.

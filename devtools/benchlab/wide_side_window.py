@@ -9,7 +9,8 @@ from itertools import product
 from pathlib import Path
 
 from devtools.benchlab.atomic_junction_reference import LAB, lattice_model
-from devtools.benchlab.side_arm_reference import PAIRS, fixture as narrow_fixture
+from devtools.benchlab.side_arm_reference import PAIRS
+from devtools.benchlab.side_arm_reference import fixture as narrow_fixture
 from devtools.reference_validator.model import Box, Model, point, record_digest
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.context import CheckedTopology

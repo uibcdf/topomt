@@ -54,9 +54,10 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`review_python_ecosystem_policy_adoption.md`](review_python_ecosystem_policy_adoption.md) — [#56](https://github.com/uibcdf/topomt/issues/56) — Review TopoMT Python ecosystem policy adoption. *(active, measured)*
 - [`wide_tube_boundary_numerics.md`](wide_tube_boundary_numerics.md) — [#184](https://github.com/uibcdf/topomt/issues/184) — Resolve wide-tube physical boundary ordering within the numerical margin. *(active, measured)*
 
-### Partial (12)
+### Partial (13)
 
 - [`castp3_terminal_oxygen_policy.md`](castp3_terminal_oxygen_policy.md) — [#84](https://github.com/uibcdf/topomt/issues/84) — Determine terminal-oxygen radius and inclusion policy before extending the empirical CASTp profile. *(partial, measured)*
+- [`dfn_component_analysis_api.md`](dfn_component_analysis_api.md) — [#194](https://git.uibcdf.org/MolI/topomt/issues/194) — Standardize depth, passage and path-ensemble measurements on an original strict wet DFN component. *(partial, measured)*
 - [`dfnd_anchored_escape.md`](dfnd_anchored_escape.md) — [#178](https://git.uibcdf.org/MolI/topomt/issues/178) — Distinguish local probe fit from the widest route to the exterior on anchored synthetic controls. *(partial, measured)*
 - [`dfnd_channel_junctions.md`](dfnd_channel_junctions.md) — [#179](https://git.uibcdf.org/MolI/topomt/issues/179) — Test whether per-opening distances and connected layers can localize channel junctions and their arms. *(partial, measured)*
 - [`dfnd_channel_wall_evidence.md`](dfnd_channel_wall_evidence.md) — [#180](https://git.uibcdf.org/MolI/topomt/issues/180) — Evaluate which wall and exposure observations justify native catalogue names on the paired cubic lattices. *(partial, measured)*

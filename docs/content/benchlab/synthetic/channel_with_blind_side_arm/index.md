@@ -108,6 +108,10 @@ raise the blade one hop at a time.
 {download}`Download the notebook <bottom_up.ipynb>` ·
 {download}`Download the trees, crossings and source-indexed supports <bottom_up_v1.json.gz>`.
 
+The [wide-window control](../channel_with_wide_blind_side_arm/index.md)
+removes one adjacent atom. It retains a physical blind arm while allowing
+simple through routes to visit all four regions containing the distal point.
+
 ```{toctree}
 :hidden:
 

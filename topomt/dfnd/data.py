@@ -24,7 +24,7 @@ structured views over the existing records.
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional
+from typing import TYPE_CHECKING, Any, Literal, Optional
 
 from topomt._ackredit import attributed, scientific_call
 
@@ -33,6 +33,9 @@ from ..tools.geometry.arrays import _GeometrySnapshot
 from ..topography.input_context import InputContext
 from .components import WetComponent, build_components
 from .config import DFNDQuery
+
+if TYPE_CHECKING:
+    from .component_analysis import ComponentAnalysis
 
 
 def _angstrom_from_nm(value):
@@ -326,6 +329,25 @@ class DFNDData:
         self.mesh = Mesh(network, result['raw'])
         self.dfn = DFN(result, network)
 
+    def analyze_component(
+        self, component_id: int | str | WetComponent
+    ) -> ComponentAnalysis:
+        """Select a finite strict wet component for depth and path-ensemble analysis.
+
+        Parameters
+        ----------
+        component_id
+            Result-local integer ID, registered wet component or its registry ID.
+
+        Returns
+        -------
+        ComponentAnalysis
+            Analysis bound to this probe, query and original regions.
+        """
+        from .component_analysis import analyze_component
+
+        return analyze_component(self, component_id)
+
     @property
     def attribution(self) -> Optional[dict[str, Any]]:
         """Return detached query bibliography, preserving construction versions."""
@@ -421,7 +443,7 @@ class DFNDData:
         (the four vertices *and* non-local intruders), gathered by a spatial query.
         """
         import numpy as np
-        from scipy.spatial import cKDTree
+        from scipy.spatial import cKDTree  # type: ignore[import-untyped]
 
         if region not in {'resident', 'transit'}:
             raise ValueError("region must be 'resident' or 'transit'")

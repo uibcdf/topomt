@@ -123,10 +123,9 @@ The [two-mouth side-arm notebook](../../docs/content/benchlab/synthetic/channel_
 compares four gate configurations with independent whole-hull references.
 Closing the only interior window converts the distal space to a void. With
 the return open, all six distal DFN regions lie on simple through routes
-and none can finish an uphill walk to the opposite mouth. The immediate
-question for review is what physical evidence to require for a blind
-arm with a wide attachment. Keep #179 open for that control, the chamber
-with windows and the spatial junction criteria.
+and none can finish an uphill walk to the opposite mouth. This motivated the wide-attachment
+control below. Keep #179 open for the chamber with windows and the spatial
+junction criteria.
 
 The [bottom-up notebook](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/bottom_up.ipynb)
 raises the cut from the deepest regions to all exterior mouths. One depth
@@ -134,6 +133,13 @@ group recovers the entire off-transit side group at 7 hops (20 regions)
 with the left gate open and at 6 (21 regions) with the right gate open.
 The return loop still has four maximum plateaus. The [study record](../pending_proposals/dfnd_channel_junctions.md#raising-the-cut-through-a-wet-component)
 keeps the depth evidence for #179 separate from the physical window checks.
+
+The [wide-window control](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md)
+now supplies two region-disjoint routes across one certified interior
+window. All 63 wet regions participate in simple through routes. The
+public bottom-up sweep groups all distal carriers at 13 hops and first
+touches the middle trunk landmark at 9. The arm-extent decision and the
+chamber with windows remain with #179.
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the
