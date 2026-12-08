@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.four-window-lineage/1",
+  "parent_input_sha256": "af76cb98082e0ba24a3e8bf1b4d242a5f51f3c3be1a3dcab14992fd86899da6c",
+  "transfer_state": "upper_cap",
+  "changed_atom_center_nm": [0, 0, 0.25],
+  "changed_atom_radius_nm": 0.0625,
+  "extra_probe_radii_nm": [0.14453125, 0.19140625],
+  "omit_for_coarse_schedule_nm": 0.125
+}
