@@ -123,3 +123,45 @@ def test_native_study_matches_the_recorded_outcome(backend):
         assert actual['graph'] == expected['graph']
         assert actual['evaluation'] == expected['evaluation']
         assert actual['model_sha256'] == expected['model_sha256']
+
+
+def test_frozen_hop_estimate_misses_the_y_and_preserves_the_bend():
+    """Keep the v1 counterexample visible when a later estimator is compared."""
+    import json
+    from hashlib import sha256
+
+    from devtools.benchlab.junction_reference import (
+        ARTIFACTS,
+        BEND,
+        PROTOCOL_SHA,
+        Y,
+        input_profile,
+    )
+    from devtools.reference_validator.model import point
+    from devtools.reference_validator.verify.geometry import point_is_free
+
+    observed = json.loads((ARTIFACTS / 'observations.json').read_bytes())
+    assert (
+        observed['reference_sha256']
+        == sha256((ARTIFACTS / 'reference.json').read_bytes()).hexdigest()
+    )
+    assert observed['protocol_sha256'] == PROTOCOL_SHA
+    e = observed['cases'][Y]['evaluation']
+    assert e['status'] == 'outside_protocol'
+    assert e['criteria']['center_fits'] and e['criteria']['terminal_arms_at_both_bands']
+    assert (
+        e['criteria']['distinct_held_out_terminals']
+        and not e['criteria']['location_within_tolerance']
+    )
+    assert F('0.444') ** 2 < F(e['center_error_squared_nm2']) < F('0.445') ** 2
+    assert {k for k, v in e['arms'].items() if v['matches_distal_arm']} == {'east'}
+    cover = e['separation']['cover']
+    assert cover['status'] == 'free_separator_point' and cover['sheet'] == 'east_north'
+    p = point(list(map(F, cover['point_nm'])))
+    center = point(list(map(F, e['center']['point_nm'])))
+    assert p[0] == p[1] > 0 and max(
+        abs(x - y) for x, y in zip(p, center, strict=True)
+    ) >= F(4, 10)
+    assert point_is_free(input_profile(Y)[0], p)
+    bend = observed['cases'][BEND]['evaluation']
+    assert bend['status'] == 'within_protocol' and all(bend['criteria'].values())
