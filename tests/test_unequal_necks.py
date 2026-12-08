@@ -48,6 +48,22 @@ def test_frozen_rings_control_sides_and_axial_necks():
                 assert path is (section['name'] in expected[f'reachable_from_{name}'])
 
 
+def test_other_rings_are_strictly_clear_at_each_exact_ring_threshold():
+    model = study.model_at(0.236)
+    rings = {a.center[0]: a.radius for a in model.atoms}
+    s = abs(model.atoms[0].center[1])
+    for x, own in rings.items():
+        for other_x, other in rings.items():
+            if other_x == x or other <= own:
+                continue
+            # At r = sqrt(2)*s - own, compare squared distances to a
+            # larger ring. The strict margin is positive exactly when
+            # dx² - delta² exceeds 2*sqrt(2)*s*delta.
+            delta = other - own
+            margin = (x - other_x) ** 2 - delta**2
+            assert margin > 0 and margin**2 > 8 * s * s * delta**2
+
+
 @pytest.mark.parametrize('index', range(4))
 def test_independent_receipts_and_each_spatial_volume(index):
     source = study.read_input()
@@ -90,8 +106,14 @@ def test_native_volume_and_first_access_by_entrance(backend):
     for native, exact in zip(observed['profiles'], ref['profiles'], strict=True):
         assert (native['n_regions'], native['n_openings']) == (exact['n_regions'], 2)
         assert native['model_sha256'] == exact['model_sha256']
+        assert len({end['opening'] for end in native['ends'].values()}) == 2
         for section, row in native['sections'].items():
             bound = exact['sections'][section]['fit_nm3']
+            assert [
+                end
+                for end, witness in native['ends'].items()
+                if witness['region'] == native['anchor_regions'][section]
+            ] == exact['sections'][section]['ends']
             for key in ('fit', 'left', 'right'):
                 expected = (
                     bound
@@ -106,6 +128,26 @@ def test_native_volume_and_first_access_by_entrance(backend):
                 )
                 if key != 'fit':
                     assert (a > 0) == (key in exact['sections'][section]['ends'])
+    for changes, (larger, smaller) in zip(
+        observed['gains'], pairwise(ref['profiles']), strict=True
+    ):
+        for name, targets in changes.items():
+            high = larger['sections'][name]
+            low = smaller['sections'][name]
+            a, b = map(Fraction, high['fit_nm3'])
+            c, d = map(Fraction, low['fit_nm3'])
+            for end, gains in targets.items():
+                became_connected = end in low['ends'] and end not in high['ends']
+                expected = {
+                    'newly_connected': (a, b) if became_connected else (0, 0),
+                    'newly_habitable': (c - b, d - a) if end in low['ends'] else (0, 0),
+                }
+                for key, (lo, hi) in expected.items():
+                    left, right = map(Fraction, gains[key])
+                    assert max(lo, left) <= min(hi, right)
+                    assert 0 <= left <= right and right - left <= left * Fraction(
+                        source['requested_relative_width']
+                    )
     for half in ('chamber_left', 'chamber_right'):
         assert observed['first_access'][half] == {
             'left': [0.232, 0.236],
