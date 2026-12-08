@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 4 qualifies local exits and walls on the tube, groove and paired cubic transects. Next locate the three-arm junction at a fixed probe in stage 5. The catalogue decision for the cubes awaits review. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The Y has the three expected terminal corridors. Its hop-based position misses the 2.5 Å tolerance. The [localization experiment](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07) and the catalogue choice for the cubes await review. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -62,11 +62,18 @@ qualifies the tube's sealed central wall and the groove's upward exit over
 a 16 × 4 Å footprint between its middle and top layers. Both cubic lattices
 retain the 49 independently matched openings and local upward exits at all
 seven stations. The [catalogue alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision)
-await maintainer review. The next independent geometry control is the
-[three-arm junction](feature_and_motif_development_plan.md#depth-merge-tree-at-a-fixed-radius)
-under #179. Preserve its three arm exits and freeze the expected junction
-support before measuring depth. Bring any disagreement with the independent
-geometry to the maintainer before changing DFND.
+await maintainer review.
+
+On the [Y-junction control](../../docs/content/benchlab/synthetic/branched_tube_y/junction.ipynb)
+at 2.4 Å, the independent checker proves the terminal arms separate outside
+the central 4 Å half-width cube. Python and Rust agree on the unique minimum
+of the sum of per-opening hop counts. Its probe position lies 4.445 Å from
+the construction origin, outside the predeclared 2.5 Å tolerance. All four
+graph cuts count three openings, but only the eastern distal position
+retains its expected arm in every cut. The bent control has two channel
+arms. Review [the localization decision under #179](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07)
+with the maintainer before changing the estimator.
+
 The [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
 study needs local volume weights at its own stated supports.
 The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).

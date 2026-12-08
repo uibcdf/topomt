@@ -23,9 +23,72 @@ openings at 1.4 Å and their assignment to the channel and pockets. At 2.4 Å
 it verifies that the three remaining mouths have the same parent channel.
 {download}`Reference summary <reference_v1.json>`.
 
+## Can DFND locate the junction from its three openings?
+
+At 2.4 Å the strict DFN correctly puts the east, north and west ends in
+one channel. A second experiment hid the construction origin and the
+three known paths. From each opening we counted the fewest transitions
+through permeable face patches or coplanar seams to every local region.
+We took the region minimizing the sum of the three hop counts and used
+its recorded free probe position as the predicted junction. The location
+tolerance, **2.5 Å from the construction origin**, was fixed in advance.
+
+| Position in the finite graph | East (hops) | North (hops) | West (hops) | Sum |
+| --- | ---: | ---: | ---: | ---: |
+| Region containing the reference origin | 16 | 13 | 15 | 44 |
+| Region minimizing the sum | 18 | 8 | 13 | 39 |
+
+The minimum is unique. Its probe position is at approximately
+$(−2.524, 3.632, 0.439)$ Å, **4.445 Å from the origin**. A probe fits
+there and reaches all three ends. The hop criterion favors this point
+over the reference region. Its witness lies on a face shared by two
+local regions. A region also contains other possible probe positions.
+
+```{figure} junction_v1/junction_positions.png
+:alt: Plan views of the Y and bent channel, showing the inferred points, independent paths and openings, and cubes of half-widths four and six angstroms.
+:width: 92%
+
+Gray points are free-region witnesses. The two squares project the first
+pair of measurement cubes onto the $xy$ plane. All membership and distance
+checks use three coordinates.
+```
+
+**Counting arms is an easier test.** Around the inferred point, cuts at
+cube half-widths of 4, 5, 6 and 7 Å each leave three graph groups that reach
+distinct openings. We also tested positions 90% of the way down the three
+known paths. Only the eastern position's region stays in its own outer arm
+on every cut. For example, the western position is 7.47 Å from the
+inferred center in the cube metric, but its region witness is only 6.69 Å
+away. The 7 Å cut assigns that region to the interior.
+
+**The independent physical check.** Around the construction origin we can
+prove that the three terminal corridors are separate outside the 4 Å cube.
+Any path between their angular sectors must cross one of three vertical
+half-planes. Inside the actual hull and outside the cube, expanded atomic
+balls cover all 245 triangle pieces used to check those planes. Each of
+the three openings lies beyond the 7 Å cube and its free path crosses the
+intervening band. When the cubes are centered on the prediction, the
+east–north plane contains a free probe position near $(1.476,1.476,0.032)$
+Å outside the inner cube. That plane can no longer certify separation there.
+Establishing a bypass would require a connected route between named arms.
+
+In the [bent-tube control](../curved_tube_120/index.md), both bands recover
+two terminal arms. Its verified ten-segment path enters and leaves each
+cube once. The third opening belongs to a separate pocket. Both backends
+reproduce the two experiments. The Y result qualifies connectivity and
+exposes a localization error in this experimental estimator. A general
+junction motif remains under study.
+
+Open the [junction notebook](junction.ipynb) to inspect the graph distances,
+atoms and geometric witnesses. To run it separately, download the
+{download}`notebook <junction.ipynb>`, {download}`protocol <junction_v1/protocol.json>`,
+{download}`independent certificates <junction_v1/reference.json>` and
+{download}`DFND results <junction_v1/observations.json>` into the same directory.
+
 ```{toctree}
 :hidden:
 
 system
 dfnd
+junction
 ```

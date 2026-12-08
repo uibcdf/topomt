@@ -274,7 +274,11 @@ The depth is a count of hops. For a component with no exterior contact,
 `local_capacity` fills it with zeros by convention. Physical distance to an
 exterior opening is undefined there. An internal depth measurement would need
 a named reference, such as a chamber anchor. The [junction study](../pending_proposals/dfnd_channel_junctions.md)
-defines the proposed per-opening fields and how to interpret their levels.
+retains the measured per-opening fields, connected levels and supporting
+patches. On the three-arm tube those fields locate a unique minimum of
+the summed hop counts. Its probe position misses the reference origin by
+4.445 Å against a 2.5 Å tolerance. A count of terminal openings and a
+spatially supported junction require different tests.
 
 ## 4. Capacity Profiles
 
@@ -326,7 +330,7 @@ A motif is an interpretable substructure derived from a `component`.
 | External mouth and depth region | `local_capacity` records both on defined native support. A resolved strict opening has its own patches. |
 | Chamber, subchamber and throat | The local hierarchy proposes comparatively roomy regions and a constriction joining them. A throat can separate two enclosed chambers, both at undefined exterior depth. |
 | Bottleneck along a route | Specify the endpoints and how the route was chosen. The minimum clearance along one prescribed route bounds the radius attainable along the best route from below. |
-| Junction and blind end | The native `branched` flag tests for at least three exterior links. Localizing the region where arms meet, counting its arms and distinguishing an interior terminal are proposed analyses. |
+| Junction and blind end | The native `branched` flag tests for at least three exterior links. At 2.4 Å the experimental hop-based estimator recovers three terminal groups in the Y and misses its spatial tolerance. Localizing the junction and distinguishing blind ends remain open. |
 
 ## 7. Motif identity
 

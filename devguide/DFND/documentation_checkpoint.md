@@ -16,6 +16,32 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Where the Y-junction estimate lands — 2026-12-07
+
+The [depth chapter](../../docs/content/dfnd/hierarchy_and_paths.md#topological-depth)
+links to the [executed Y and bent-tube notebook](../../docs/content/benchlab/synthetic/branched_tube_y/junction.ipynb).
+The projected paths in its figure come from independent all-atom checks.
+The positions and per-opening hop counts come from the finite strict DFN.
+Both backends put the three Y openings in one channel at 2.4 Å. The free
+position selected by the hop estimator is 4.445 Å from the construction
+origin, beyond the frozen 2.5 Å tolerance. On the bend at 1.4 Å, two
+terminal arms belong to the channel and the third opening to a separate pocket.
+
+The [junction tests](../../tests/test_junction_study.py) check both backends
+against the same observations, including the failure. The [open study](../pending_proposals/dfnd_channel_junctions.md#frozen-y-localization-experiment-2026-12-07)
+retains the protocol, independent certificate and interpretation for #179.
+The five notebook code cells ran from a directory containing just the
+downloadable notebook and its three JSON inputs. The reader needs no
+installed native backend to inspect this stored experiment.
+
+On Ixtlilton the serial source check in `MolI_dev@3.14` passed 81 selected
+tests. They cover the junction measurements, anchor and wall controls,
+attribution, public reading and documentation. The Rust extension had the
+same SHA-256 as the local-exit run below. Ruff, the local type check, the
+report index and the comparative-findings register passed. The strict HTML
+build preserved the notebook, three data files and figure byte for byte.
+Installation and the supported-Python matrix retain their [separate checkpoint](../pending_proposals/track_python_matrix_evidence.md).
+
 ## Measuring local escape and lateral enclosure — 2026-12-07
 
 The [classification chapter](../../docs/content/dfnd/classification.md#the-native-signature)

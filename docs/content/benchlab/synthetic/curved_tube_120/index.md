@@ -15,6 +15,13 @@ At 3.0 Å, the sampled bend and its original endpoints are obstructed. The two s
 The [system notebook](system.ipynb) shows the reference geometry. The [DFND notebook](dfnd.ipynb) checks native and public receiving for both backends.
 {download}`Reference summary <reference_v1.json>`.
 
+The bend also tests whether a turn is mistaken for a three-terminal
+junction. At 1.4 Å the per-opening distance study keeps two terminal arms
+in its channel at all four tested cube half-widths. The held-out path
+crosses each cube boundary twice. The remaining opening belongs to the
+separate pocket. A blind side arm would require a different control
+because it has no terminal opening. [Compare the Y junction and inspect the paths](../branched_tube_y/junction.ipynb).
+
 ```{toctree}
 :hidden:
 

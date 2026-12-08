@@ -1,13 +1,13 @@
 ---
 summary: Test whether per-opening distances and connected layers can localize channel junctions and their arms.
 issue: https://git.uibcdf.org/MolI/topomt/issues/179
-status: open
+status: partial
 opened: 2026-12-06
 closed:
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab, validation]
-guard:
+guard: tests/test_junction_study.py::test_frozen_hop_estimate_misses_the_y_and_preserves_the_bend
 normative:
 blocked_by: []
 supersedes: []
@@ -94,3 +94,45 @@ two Y junctions, a blind side arm and a chamber with windows. Report any
 unresolved pair or scale. A branch region remains a native motif candidate
 until its support, identity and any public relation have been reviewed.
 [DFN resources and related studies](../DFND/component_motifs.md)
+
+## Frozen Y localization experiment (2026-12-07)
+
+The [protocol](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/protocol.json)
+was frozen in `2b772a4`, the independent certificates in `9e5fd7c`
+and the hop estimator in `c3edf07`, before the native observation. The
+estimator sees the finite strict graph, its opening patches and a free
+probe position for each local region. The construction origin, three
+free arm paths and distal test positions are held out for evaluation.
+
+At 2.4 Å the independent all-atom checker covers three separating
+half-planes inside the true hull and outside a cube of half-width 4 Å
+around the construction origin. All 245 triangular pieces are covered.
+The east, north and west terminal corridors are therefore separate
+outside that cube. Each still has a clear segment to the origin, and
+each associated opening lies beyond the 7 Å cube. This establishes a
+reference neighborhood for the union of the three routes. Its geometry
+allows a range of possible branch positions.
+
+Both strict backends produce the same 85-region component with all three
+openings. The region containing the origin has 16, 13 and 15 hops to
+east, north and west. Region 55 alone minimizes the sum at 18, 8 and 13.
+Its free position lies on the face shared with region 53, **4.445 Å**
+from the construction origin. The registered tolerance was **2.5 Å**.
+At all four cube sizes, three graph groups reach distinct openings.
+Only the eastern distal test position stays in its matched outer arm
+at every size. A strictly free point on the east–north half-plane
+prevents the same cover from certifying separation around this center.
+An actual bypass would need an entire free route. In the bent control
+at 1.4 Å the verified path crosses each cube twice, with two arms in the
+channel and one opening on a separate pocket. The [BenchLab notebook](../../docs/content/benchlab/synthetic/branched_tube_y/junction.ipynb)
+and its [saved results](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/observations.json)
+retain both cases.
+
+**Decision pending under #179.** The v1 estimator misses its localization
+criterion. How much of that error comes from choosing the region by hops
+and how much from representing it by one point remains open. A diagnostic
+for discussion is to bound the distance from the reference origin to the
+*whole accessible support* of the preferred region before choosing another
+metric. Preserve the original thresholds and outcomes when comparing a
+successor. Stage 5 remains partial. There is no public junction motif from
+this experiment.

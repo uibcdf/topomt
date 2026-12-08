@@ -19,6 +19,13 @@ no starting boundary there. All of its stored node depths are zero. For an
 accessible component, propagation uses the admitted transit graph, including
 enabled connectors; a stored depth is not a count restricted to resident nodes.
 
+The [three-arm junction experiment](../benchlab/synthetic/branched_tube_y/junction.ipynb)
+measures a separate hop count from each opening of a finite strict component.
+In the Y-shaped tube at a probe radius of 2.4 Å, all three openings belong
+to the same channel. One local region minimizes the sum of their hop counts.
+Its free probe position lies 4.445 Å from the construction origin, outside
+the declared 2.5 Å tolerance for locating the junction.
+
 ## Access profiles and the funnel descriptor
 
 At each represented depth $d$, the current descriptor selects the largest
