@@ -292,6 +292,13 @@ def dfnd_to_topography(
         backend=backend,
         workers=workers,
     )
+    return _topography_from_dfnd_result(molecular_system, network, result)
+
+
+def _topography_from_dfnd_result(
+    molecular_system: Any, network: DelaunayFlowNetwork, result: dict[str, Any]
+) -> Topography:
+    """Register an existing DFND result using the public feature catalogue."""
     topography = Topography(
         molecular_system=molecular_system,
         selection=network.mesh_config.selection,

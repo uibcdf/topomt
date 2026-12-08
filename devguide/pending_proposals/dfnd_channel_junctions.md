@@ -409,4 +409,61 @@ simple graph path alone cannot certify a closed physical tip. The
 independent validator should establish the named passage and separator
 in each geometry. Keep the undirected through routes, directed trapping,
 and local number of arms as distinct observations when deciding which
-spatial junction support to report.
+spatial junction support to report. The matched atomic controls below now
+provide this evidence.
+
+## A blind arm and a return passage with two exterior mouths
+
+The [blind arm](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/index.md)
+and [rejoining arm](../../docs/content/benchlab/synthetic/channel_with_rejoining_side_arm/index.md)
+share one atomic fixture. Commit `e6de3b9` fixed the geometry, seven named
+points, transverse section, cut boxes and graph experiment. Commit `a8630f4`
+fixed the four independent reference results before native measurement.
+The all-atom checker certifies the full regional and mouth partition.
+Whole-plane windows, cut-arm incidence, continuous paths and the winding
+about a blocked column establish which local structures that partition contains.
+
+| Open interior gates | Wet regions in the channel | On a simple through route | Distal regions on a through route | Distal access to both mouths |
+| --- | ---: | ---: | ---: | --- |
+| Left | 55 | 35 | 0/4 | Yes, through the left window |
+| Left and right | 59 | 59 | 6/6 | Yes, through either window |
+| Neither | 36 | 36 | 0/4 | No. A separate 16-region void contains the distal point. |
+| Right | 55 | 34 | 0/6 | Yes, through the right window |
+
+Python and Rust agree on the full DFN graph recorded for each state, the
+seven positions and their ownership, both public mouth relationships and
+the physical effect of closing the left gate. The synthetic explicit-radii
+constructor supplies the same network and result to the feature-registration
+routine used by the public molecular entry point. The optional Rust kernel
+was built offline from the checked-out source. The
+[notebook](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/side_arms.ipynb)
+reads both sets of profiles. `tests/test_side_arm_study.py` replays every
+available backend. Graph incidence includes all original face and seam edges.
+
+On Ixtlilton, each state ran in a separate process on one CPU, with a
+3 GiB address-space cap. Including interpreter startup and output, the
+independent references took 27.80–28.95 s with a peak RSS of 24.8 MiB or
+less. The strict network, public registration, graph analysis and seven
+lookups took 2.05–2.13 s with Python and 2.02–2.04 s with Rust, below
+163 MiB peak RSS. These are single runs on the small controls.
+
+In the one-window cases the complement of simple through routes has one
+piece. It contains the distal witness and attaches to one through region
+(20 regions at 42, or 21 at 16). In both one-window controls the attachment
+region contains the corresponding preregistered root point. Its native
+witness lies 1.25 Å towards the side arm from that point. This exploratory
+check was made after the registered through-route test. When both gates open, all six distal
+regions are on through routes, but uphill access to the opposite mouth
+fails for every one of them from either entrance. Both unblocked models
+keep exactly one public channel and two child mouths. There is no public
+motif identifying either the blind tip or the physical circuit. The
+competing-exit criterion has only one possible destination at each
+entrance. Its three-mouth extent estimator is inapplicable here.
+
+The outstanding decision under #179 is how to verify an interior arm or
+return between sections and assign spatial extent. A thin single attachment
+works as a candidate on this pair. A wide blind arm can have a single
+physical entrance represented by multiple DFN regions. Freeze that control
+and a chamber with windows before promoting a candidate or changing a
+junction rule. Preserve the independent circuit witness as a separate
+check whenever a graph route is interpreted as a physical loop.

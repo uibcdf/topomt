@@ -82,7 +82,7 @@ the two lattices is ready for maintainer review under #180.
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
 | Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
-| Stage 5, branches, cycles and surface passes (#179) | Y choice at 55, 47 arm assignments, full-graph bypasses, two thinned separators, and a checked atomic crossing versus two successive forks | Agree on the spatial extent to report for the Y. Test a blind arm, a rejoining corridor and a chamber with windows. The two surface depressions with a known saddle remain open. |
+| Stage 5, branches, cycles and surface passes (#179) | Y choice at 55, full-graph bypasses, two thinned separators, a crossing versus two successive forks, and a [blind arm versus a single-atom return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths) | Agree on spatial extent and the evidence for interior arms. Test a wider blind arm, a chamber with windows and two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
 | First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |
@@ -642,7 +642,10 @@ at the first qualifying detour widths. Record when widening the bands
 merges the pair. At insufficient separation allow an unresolved pair. The bent two-mouth tube
 must retain its single passage despite a balanced midpoint. A blind arm, two
 routes that rejoin and a chamber with several windows test what can be
-inferred beyond exterior destinations. Keep the route-choice descriptor
+inferred beyond exterior destinations. The [matched two-mouth controls](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths)
+now qualify the window-closing intervention and the difference between
+simple through routes and uphill access. Local degree, the spatial extent
+of a tip and automatic circuit assignment remain open. Keep the route-choice descriptor
 available independently of qualification of a spatial junction motif.
 
 **Junction tests.** At 2.4 Å locate the three-arm junction of the Y tube and

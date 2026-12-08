@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The two checked atomic controls distinguish a crossing from a pair of forks. The Y has a reproducible route choice at 55 and two graph cuts that preserve its arms but miss the reference center. Spatial extent and the cube catalogue decision remain open. [Junction measurements](../pending_proposals/dfnd_channel_junctions.md#four-mouth-atomic-controls-and-the-spatial-extent-of-the-y) |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked atomic controls distinguish a crossing from paired forks, and [a blind arm from a return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths). The Y still has two cuts that preserve its arms and miss the reference center. Spatial extent and the cube catalogue decision remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -118,6 +118,15 @@ the distinct roles of 55 and 20 before changing a junction rule. From
 the east, 9,808 of 10,000 original uphill walkers are trapped. In the
 reverse experiment all 20,000 walkers reach the east without pruning.
 [Paths and trap regions](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#which-routes-reverse-and-where-do-walks-get-trapped)
+
+The [two-mouth side-arm notebook](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/side_arms.ipynb)
+compares four gate configurations with independent whole-hull references.
+Closing the only interior window converts the distal space to a void. With
+the return open, all six distal DFN regions lie on simple through routes
+and none can finish an uphill walk to the opposite mouth. The immediate
+question for review is what physical evidence to require for a blind
+arm with a wide attachment. Keep #179 open for that control, the chamber
+with windows and the spatial junction criteria.
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the

@@ -25,9 +25,9 @@ from topomt.dfnd.core.probe_regions import ProbeAtlas, _cap, cross, dot, sub
 from topomt.dfnd.data import DFNDData
 
 
-def native_data(
+def native_result(
     model: Model, *, backend: Literal['auto', 'python', 'rust'] = 'auto'
-) -> DFNDData:
+) -> tuple[DelaunayFlowNetwork, dict]:
     """Build a strict DFN from the exact received coordinates, radii and source IDs."""
     network = DelaunayFlowNetwork.from_coordinates_and_radii(
         puw.quantity([[float(x) for x in a.center] for a in model.atoms], 'nm'),
@@ -37,9 +37,14 @@ def native_data(
     query = DFNDQuery(
         probe_radius=float(model.probe), connectivity_policy='shared_faces'
     )
-    data = DFNDData(
-        network, network.get_topography(query=query, backend=backend, min_size=0)
-    )
+    return network, network.get_topography(query=query, backend=backend, min_size=0)
+
+
+def native_data(
+    model: Model, *, backend: Literal['auto', 'python', 'rust'] = 'auto'
+) -> DFNDData:
+    """Receive a strict result and check its full steric model against the fixture."""
+    data = DFNDData(*native_result(model, backend=backend))
     _check_model(data, model)
     return data
 
