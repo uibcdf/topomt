@@ -79,6 +79,7 @@ three_body_junction/index
 helical_tube/index
 dumbbell/index
 two_chamber_tube/index
+chamber_with_unequal_necks/index
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
 Joint six-case review <six_case_review>
@@ -143,6 +144,7 @@ Volume definitions and precision <volume_measurements>
 | [Three cubic faces on a regular lattice](pathological_perfect_cube/index.md) | How does the zero-wall rule classify a connected region with many hull openings? | At 0.4 Å there are 49 independently matched openings and one public `Percolating` with no `Mouth` children. |
 | [Three cubic faces with displaced atoms](pathological_jittered_cube/index.md) | Which openings and public features survive the displacement? | At 0.4 Å the 49 openings correspond across both lattices. The displaced geometry is catalogued as one `Channel` with 49 `Mouth` children. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
+| [One chamber with unequal necks](chamber_with_unequal_necks/index.md) | Which entrance first gives a probe access to the chamber? | Both mouths stay open at four probes. Two analytic neck thresholds and independent volume bounds explain when each entrance reaches both chamber halves. |
 
 | Part | What the reader can inspect |
 | --- | --- |

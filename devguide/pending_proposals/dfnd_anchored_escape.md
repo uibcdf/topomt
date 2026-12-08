@@ -198,6 +198,21 @@ Both runs gave the same branch volumes. The four additional radii took
 These times include the common bounded-volume integration. Reading the
 saved measurements and changing the plotted section requires no integration.
 
+### Which end first reaches the chamber?
+
+The [sixteen-ball control](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
+fixes four spatial sections and two interior neck planes. Both hull windows
+stay open throughout the sweep. From 2.36 to 2.32 Å the left end reaches
+both chamber halves, gaining 0.7850 Å³ of previously enclosed space and
+0.2411 Å³ of newly habitable space. From 1.88 to 1.84 Å the right end
+gains 7.7601 Å³ that already communicated with the left and 1.0756 Å³
+of newly habitable space. Each vestibule already reaches its nearer end at
+the largest probe. The four-cut reference took 8.54 s on one CPU. The native
+studies took 4.15 s in Python and 3.83 s with the Rust DFN, including section
+integration. The three runs used at most 145 MiB peak RSS.
+
+### Cost of locating many positions
+
 The first implementation scans the mesh for each supplied position and
 reconstructs local power supports where the assignment needs them. Before
 applying it to many sites per trajectory frame, measure the cost of locating
@@ -234,6 +249,8 @@ volumes over the whole hull. Verify its continuous lower bound and trace
 the openings that previously reached a sealed chamber. The four initial
 point sweeps, the independent atomic-radius control and the sampled
 probe-radius tree have passed their static acceptance criteria. Whole-hull
-and section gains on the shell pass. Entry order and its spatial extent
-remain open for a chamber with two independently located unequal necks.
+and section gains on the shell pass. Entrance-specific first access, tied
+sections and first-access volumes pass on the unequal-neck control. Stage 4
+retains the open question of how much of an extended depression lets a probe
+escape locally over a stated radius range.
 [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)

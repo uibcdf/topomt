@@ -4,8 +4,9 @@
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
 opening can it reach? The two strict backends reproduce the shell references
 and the split-gate control. The sampled probe-radius tree now tracks how
-chambers join and gain exits as the probe shrinks. The next stages measure
-where they grow and how deep regions join at a fixed probe radius. The two trees
+chambers join and gain exits as the probe shrinks. Volume measurements now
+locate the gains from each entrance on fixed spatial sections. The next stages
+measure lateral enclosure and how deep regions join at a fixed probe radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
@@ -29,7 +30,7 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Resume with stage 3, Forgejo #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
+**Resume with stage 4, Forgejo #180 and #178.** The [point-query tests](../../tests/test_dfnd_anchor.py)
 recover the shell's three outcomes, both endpoints of its independent escape
 bracket, and the two gates in one tetrahedron. All four initial sweep
 controls now pass, including the thin-tube midpoint through fragmentation.
@@ -37,12 +38,14 @@ The separate atomic-radius experiment reproduces the independently checked
 centroid outcomes at five probes. The sampled tree follows every finite region
 and boundary opening at the tested radii. The two-chamber tube separates
 the mouth and interior events. Branch volumes and the shell's whole-hull
-and section gains now have numerical bounds. Next resolve entry order on a
-chamber with independently located, unequal necks. [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+and section gains have numerical bounds. The [unequal-neck chamber](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
+resolves the entrance order and the tie between the chamber halves. Next compare
+the local exits and lateral walls along a tube and an open groove.
+[Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
-| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree and the [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) | Bracket the first access to fixed sections from each entrance of a chamber with two unequal constrictions. Report ties and include independent window and neck evidence. |
+| Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. Stage 4 tests how far escape extends along an open depression. |
 | Stage 4, local exits and walls (#180) | Upward route from the groove midpoint, two-ended tube, 49 corresponding openings on the paired cubes | Measure enclosure and the extent of the local exit along the support. Bring the two cube classifications to the maintainer with those measurements. |
 | Stage 5, branches, cycles and surface passes (#179) | Y tube, bent tube, toroidal void and finite graph controls | Localize the junction and its arms on the Y. Before claiming generality, freeze the four-way versus paired-Y controls and the two surface depressions with a known saddle. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
@@ -402,9 +405,18 @@ side of the fixed equator is 58.5715 Å³ and on the opposite side it is
 128 exact facets at 2.02 Å and binds the lower volume to the archived
 3 Å receipt. The [capture](../../devtools/benchlab/shell_access_volumes.py)
 retains the branch link and opening IDs. The open groove gives an empty
-previously habitable contribution at its two tested radii. Stage 3 stays
-partial until the entrance-specific timing and spatial order have passed
-the unequal-neck control above.
+previously habitable contribution at its two tested radii.
+
+**Stage 3 acceptance.** In the [chamber with unequal necks](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md),
+both mouths are open at all four probes. The axial geometry independently
+locates the left and right constrictions. Decreasing the probe gives each of
+the two chamber halves access to the left mouth between 2.36 and 2.32 Å
+and to the right mouth between 1.88 and 1.84 Å. Both vestibules reach
+their nearer mouth at the largest probe. The strict Python and Rust DFNs
+agree with the full-hull reference on every entrance-to-section connection.
+The positive section volumes and both kinds of gain agree with the independent
+section bounds at the declared precision. Taking either end at 1.84 Å gives
+the same 8.8357 Å³ of chamber. These controls close stage 3 on fixed models.
 
 **Volume versus probe radius on a selected support.** Keep the user's atomic
 model and center hull fixed throughout the sweep. Put the received probe

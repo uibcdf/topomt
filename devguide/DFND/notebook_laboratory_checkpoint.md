@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **2 of 6 stages (33.3%)** | Stage 3 now measures branch volumes, both kinds of access gain on the shell and its two fixed sections, and the continuum of enclosed volume. Entry order through two unequal constrictions remains open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **3 of 6 stages (50%)** | Stage 3 qualifies branch volumes and the order of entrance-specific gains on the shell and the unequal-neck chamber. Stage 4 starts with local exits and lateral walls on the tube and the open groove. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent whole-region volume bounds (#182). The [two-mouth pilot](../evidence/dfnd_absorbing_walk_v1/README.md) compares two walks and checks them by sampling (#183). Disjoint local volume weights, passage across coplanar seams, the in-hull funnel, a calibrated time scale and maximum-caliber predictions still have open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
@@ -47,10 +47,21 @@ The [shell study](../../docs/content/benchlab/synthetic/shell_with_opening/acces
 now measures 110.1056 Å³ of newly habitable space and 9.8284 Å³ of
 previously enclosed space when the probe shrinks from 3 to 1.4 Å. The
 equatorial sections sum to the whole hull. The groove and the tapered
-tube pass their contrasting support tests. Next freeze or identify a
-chamber with two independently located, unequal constrictions and compare
-the first accessible intervals from its two entrances. Bring a disagreement with the
-independent evidence to the maintainer before changing DFND.
+tube pass their contrasting support tests.
+
+The [chamber with unequal necks](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
+is a second analytic supplement to the frozen PDB catalog. At 2.32 and 1.88 Å
+only the left mouth reaches the chamber. At 1.84 Å both entrances give
+access to the same 8.8357 Å³. The full-hull validator, independent section
+volumes and both DFND backends reproduce the expected spatial order and the
+tie between chamber halves. The fixture and its reference were fixed in
+`64454fa` and `c25f5aa` before the first native run.
+
+For stage 4, use the [local exit and wall study](../pending_proposals/dfnd_channel_wall_evidence.md)
+to compare a fixed stretch of the straight tube with the upward-open groove.
+Then examine both cubic lattices with the same measurements before reviewing
+their public names with the maintainer. Bring any disagreement with the
+independent geometry to the maintainer before changing DFND.
 The [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
 study needs local volume weights at its own stated supports.
 The first trajectory for probe passage will test [two gates opening in sequence](dynamic_topology.md#passage-through-two-gates-in-time-order).

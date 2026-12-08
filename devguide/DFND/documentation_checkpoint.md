@@ -18,6 +18,14 @@ every described policy and are not exhaustive semantic qualification.
 
 ## Following chambers across probe radii — 2026-12-07
 
+The [unequal-neck case](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
+and the scale chapter show how to read a reachable-volume measurement from
+one named entrance. Its two notebooks expose the axial clearance, the
+two spatially located necks and the four section volumes. The
+[case tests](../../tests/test_unequal_necks.py) check the analytical barriers,
+two distinct full-hull windows, both strict backends, the independently
+bounded volumes and each entrance's newly habitable and previously fitting gains.
+
 The [volume notebook](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
 uses the same shell branch to compare reaching the chamber center with reaching
 a mouth. The [scale chapter](../../docs/content/dfnd/scale_and_dynamics.md#how-much-space-becomes-reachable)

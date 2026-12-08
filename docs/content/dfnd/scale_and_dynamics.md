@@ -87,6 +87,14 @@ vertical gap between habitable and reachable volume measures all the enclosed
 space in the selection. The shaded ranges on the shell plot use monotonicity to bound the
 unmeasured radii between successive points.
 
+Choosing a particular mouth can reveal two different access thresholds for
+the same volume. In the [chamber with unequal necks](../benchlab/synthetic/chamber_with_unequal_necks/index.md),
+a 2.32 Å probe fits in both halves of the chamber and can reach the left
+mouth from either half. The right mouth is open at the same radius, but
+its interior neck blocks every route from the chamber. At 1.84 Å each
+mouth reaches the same 8.8357 Å³. The total reachable from either mouth
+counts that space once.
+
 ## Three persistence axes
 
 | Axis | What is varied | What it describes |
