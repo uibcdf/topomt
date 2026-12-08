@@ -18,6 +18,20 @@ every described policy and are not exhaustive semantic qualification.
 
 ## Where the Y-junction estimate lands — 2026-12-07
 
+The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
+compares shortest distances, competing exits and disjoint accessible volumes
+on the same frozen Y. It includes four equilibrium profiles, source-specific
+excursion visits and the effect of grouping 85 regions into 71 connected
+nearest-depth groups. The independent whole-hull integral and the sphere-octant
+control exercise the volumes used in the logarithms.
+[Volume guard and acceptance criteria](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
+
+The Y volume and graph checks, earlier Python and Rust replays, public
+reader, DFND book and governance checks passed together (52 selected
+tests). A separate kernel executed the four profile cells from the
+downloadable JSON. The volume replay reproduced its SHA-256
+`7801014a1bc1f1c7222e897942eb48e5788f5d8b49641635b2d493e5998950b0`.
+
 The subsequent [first-exit notebook](../../docs/content/benchlab/synthetic/branched_tube_y/first_exit.ipynb)
 reads the frozen region walks and their connected depth groups. At the
 Y origin its three exit fractions are close. At the independent distal

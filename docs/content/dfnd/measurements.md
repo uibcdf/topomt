@@ -29,6 +29,15 @@ Current on-demand empty-volume evaluation uses original atomic radii, not radii
 expanded by the query probe. The probe selects the carrier region; that does not
 make its empty-volume integral equal to probe-center-accessible volume.
 
+BenchLab measures the volume available to the center of a neutral hard probe
+in a finite hull by integrating outside the expanded balls of **all** atoms.
+In the three-arm Y, each wet tetrahedron contains one connected free region.
+At fixed radius the equilibrium probability of any group of these regions
+is proportional to its summed free volume. The worked example compares the
+resulting configurational free-energy profile with visits to the same
+regions during excursions from the exterior.
+[Y-channel depth profiles](../benchlab/synthetic/branched_tube_y/profiles.ipynb)
+
 ## Fast local estimation
 
 The bulk pass fixes resolution 8. It enumerates four nonnegative integers

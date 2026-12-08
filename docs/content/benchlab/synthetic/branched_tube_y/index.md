@@ -129,6 +129,66 @@ To use it separately, download the {download}`notebook <first_exit.ipynb>`,
 {download}`walk results <junction_walk_v1/first_exit_results.json>` and
 {download}`protocol <junction_walk_v1/protocol.md>` together.
 
+## Where does a probe have room at equilibrium?
+
+Each region has three shortest distances and three first-exit probabilities,
+one per mouth. It also has a volume in which the center of the 2.4 Å probe
+can move. In this Y each wet tetrahedron contains one connected free region.
+We integrated these volumes against all 88 expanded atomic balls. Their sum
+and an integral over the entire atomic-center hull both give **78.710772 Å³**.
+The latter integral uses the same geometric primitives and omits the
+tetrahedral subdivision.
+
+| Starting region | Hops east / north / west | First exit east / north / west | Accessible volume (Å³) |
+| --- | --- | --- | ---: |
+| Construction origin (20) | 16 / 13 / 15 | 30.7% / 37.2% / 32.1% | 1.029 |
+| Most balanced exits (50) | 14 / 15 / 17 | 34.0% / 35.4% / 30.6% | 0.317 |
+| Outer eastern arm (76) | 2 / 24 / 28 | 84.2% / 8.5% / 7.3% | 3.109 |
+
+The distances end in a region incident to the specified mouth. Reaching
+the ocean through that mouth adds one final crossing. The three first-exit
+probabilities sum to one, so any two determine the third.
+
+For a neutral hard probe at equilibrium in this finite hull, a layer's
+statistical weight is its accessible volume. Take the layer of regions
+incident to a mouth as the reference and count hops to the **nearest** mouth.
+At depth eight, five regions together contain **12.789 Å³**, compared with
+**0.370 Å³** at depth zero. The corresponding configurational free-energy
+difference is $\ln(V_0/V_8)=-3.542$ in units of $k_BT$. Under the equal-patch
+walk with entry through all hull patches, the log visit ratio for those
+same layers is **−0.336**. The former measures available space. The latter
+counts steps accumulated on excursions before the first exit.
+
+```{figure} junction_profiles_v1/depth_profiles.png
+:alt: Depth profiles in the three-arm tube. The equilibrium minimum at nearest-mouth depth eight differs from the jump-visit minima. Individual-mouth distance profiles use their own depth-zero references.
+:width: 100%
+
+Each point represents a depth bin one graph hop wide. A bin can pool
+separate parts of different arms. All points on a curve share the same
+2.4 Å probe radius.
+```
+
+The 71 connected depth groups preserve the summed equilibrium volume of
+every nearest-mouth layer. Within the group containing the construction
+origin, all three members are 13 hops from the north mouth. Their distances
+to the east range from 16 to 17 hops and to the west from 14 to 15. The
+[profile notebook](profiles.ipynb) reports these ranges and the first-exit
+probabilities of the grouped walk. For example, a uniform starting position
+in the accessible volume of the origin group gives a 29.71% eastern exit
+probability when following the original walk. Running the grouped walk
+from the same group gives 30.02%.
+
+Region 50 has the most balanced exits
+on the original graph, yet its equilibrium free energy is **1.177 $k_BT$
+higher** than region 20's because its accessible volume is smaller.
+Establishing a barrier to transit would also require following paths between
+specified arms and testing the effect of the chosen spatial bins.
+
+For offline exploration, download the {download}`notebook <profiles.ipynb>`
+and {download}`profile data <junction_profiles_v1/profiles.json>` together.
+The [frozen protocol](junction_profiles_v1/protocol.md) specifies the
+supports, integration checks, coordinates and reference layers.
+
 ```{toctree}
 :hidden:
 
@@ -137,4 +197,6 @@ dfnd
 junction
 first_exit
 junction_walk_v1/protocol
+profiles
+junction_profiles_v1/protocol
 ```

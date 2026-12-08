@@ -1,13 +1,13 @@
 ---
 summary: Bound disjoint probe-center volumes and propagate their uncertainty to chamber weights and entropic free-energy differences.
 issue: https://git.uibcdf.org/MolI/topomt/issues/182
-status: open
+status: partial
 opened: 2026-12-06
 closed:
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab, validation]
-guard:
+guard: tests/test_junction_profiles.py::test_y_profiles_reproduce_fine_and_grouped_weights_from_original_evidence
 normative:
 blocked_by: []
 supersedes: []
@@ -47,6 +47,40 @@ undetermined.
 
 This study covers the positional entropy of the ideal hard probe. The
 source-dependent occupation of an excursion has its own experiment.
+
+## Configurational weights on the three-arm tube
+
+At 2.4 Å, the 85 wet carriers of the frozen Y have one local region each.
+Clipping the all-atom power cells to their disjoint tetrahedral interiors
+gives positive volumes for all 85. The independent whole-hull integral and
+their sum enclose 78.710772 Å³ to the displayed precision. Their combined
+interval is narrower than $3.2\times10^{-29}$ Å³ for the received binary64
+model. Both integrations use the same analytic face primitive. The octant
+of a sphere in a right tetrahedron provides a separate closed-form control
+for the integral and for subdivision.
+
+The original regions and their 71 depth groups give identical equilibrium
+weights on all 16 nearest-mouth layers. The region of greatest first-exit
+entropy (50) has a higher configurational free energy than the origin
+region (20) by 1.176683 $k_BT$. The matched-entry log visit ratio for that
+pair is 0.405465. The split-carrier and atomic wall-area controls remain
+open. [Executed case and profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-probe-have-room-at-equilibrium)
+
+For the next comparison, fix equal-width spatial sections along a named
+arm using its independently known axis. Cross-reference each section with
+the original regions. A large tetrahedron can dominate one hop bin. A
+persistent constriction in spatial sections and measured reactive paths
+between specified mouths would give a stronger interpretation of a peak.
+
+From the repository root, run
+`python -m devtools.benchlab.junction_profile_study /tmp/y-profiles.json`
+to reproduce the JSON from the frozen graph, walks and original PDB.
+On Ixtlilton in `MolI_dev@3.14` the bounded one-core replay took 208.23 s
+elapsed, 192.05 s user CPU and 150,796 KiB peak RSS. It reproduced the
+retained JSON byte for byte. Each reported local interval rounds outwards
+at 128 binary fractional bits in nm³ before taking sums and logarithms.
+This keeps the certificate readable even when unrelated exact clipping
+fractions give an aggregate denominator thousands of digits long.
 
 ## Acceptance criteria
 

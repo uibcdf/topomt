@@ -93,3 +93,11 @@ Replay using the frozen source and save the new JSON to a chosen path.
 ```bash
 python -m devtools.benchlab.junction_walk_study first_exit_results.json
 ```
+
+The [Y depth profiles](dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
+now compare original and grouped jump visits with the independently checked
+accessible volumes. With matched injection the log visit ratio at nearest
+depth eight relative to zero is −0.336. The equilibrium configurational
+profile over the same bins gives −3.542 in units of $k_BT$. This case
+separates the two ensembles quantitatively. A graph-step clock and a
+positional equilibrium measure describe different observables.

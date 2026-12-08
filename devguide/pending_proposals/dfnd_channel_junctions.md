@@ -185,3 +185,13 @@ test](../../tests/test_junction_walk.py) checks it at every interior arm
 node for lengths 2, 6 and 8. This deduction followed the measured experiment.
 Whether a corridor with several entry patches preserves that conditional
 ratio closely enough to help identify its junction is an open question under #179.
+
+Under the same single-gateway assumption the difference of the two remote
+hop distances also stays constant along arm A. Both shortest routes pass
+through the gateway and share the additive distance to it. In the measured
+Y the conditional chance of north among the two remote exits is 54.0% at
+the eastern distal anchor and 53.7% at the origin. Their north-minus-west
+hop differences are −4 and −2. Two landmarks give a comparison, while a
+test of a common gateway needs the intervening regions and branch controls.
+For a depth group we retain both distance ranges and the fresh grouped-walk
+probabilities. [Paired fields and their physical volumes](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)

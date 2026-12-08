@@ -70,6 +70,18 @@ $(F_i-F_j)/(k_BT)$ run from $-\ln(U_i/L_j)$ to $-\ln(L_i/U_j)$.
 A lower volume bound of zero permits an unbounded endpoint. Record the
 bound and whether zero volume was proved before reporting a logarithm.
 
+**A worked depth profile.** For the Y at 2.4 Å we now have disjoint
+positive volumes for all 85 original regions and a separate integral of
+the complete hull. Summing the volumes at a fixed hop distance before
+taking the logarithm defines a configurational profile on that coordinate.
+At nearest-mouth depth eight the result is −3.542 $k_BT$ relative to
+depth zero. Applying the same projection to visits from matched injection
+gives a dimensionless log ratio of −0.336. The study retains all four
+coordinates, the entry laws and the comparison with the 71 depth groups.
+The coordinate can pool disconnected arms. A bottleneck interpretation
+needs an explicit transition and a check against spatial resolution.
+[BenchLab profiles](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb) · [Configurational-weight record](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
+
 **A worked radius change.** In `shell_with_opening` the verified models for
 1.4 and 3.0 Å differ only in probe radius. In their common finite hull, allowed
 volume falls from approximately 0.119933998 to 0.00982842986 nm³. The one
