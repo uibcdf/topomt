@@ -1,0 +1,12 @@
+{
+  "schema": "topomt.benchlab.atomic-grid-junction/1",
+  "name": "four_arm_crossing",
+  "half_grid": [3, 2, 1],
+  "spacing_nm": 0.25,
+  "atom_radius_nm": 0.125,
+  "probe_radius_nm": 0.09375,
+  "vacant_segments": [[[-3,0,0],[3,0,0]],[[0,-2,0],[0,2,0]]],
+  "mouth_centers": {"west":[-3,0,0],"east":[3,0,0],"north":[0,2,0],"south":[0,-2,0]},
+  "junction_centers": [[0,0,0]],
+  "expected_terminal_groups": [["east","north","south","west"]]
+}
