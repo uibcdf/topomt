@@ -18,6 +18,21 @@ every described policy and are not exhaustive semantic qualification.
 
 ## Where the Y-junction estimate lands — 2026-12-07
 
+The [public channel example](../../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here)
+exercises the on-demand hop and first-exit fields. The
+[terminal-length notebook](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+compares a three-mouth and a two-mouth channel. The independently specified
+[directed walk](../../docs/content/benchlab/synthetic/branched_tube_y/outward_walk_v1/protocol.md)
+adds exact success and trap fractions, integer sample counts and all sampled
+successful routes. The [channel profile tests](../../tests/test_channel_mouth_profile.py)
+and [directed-walk controls](../../tests/test_outward_walk.py) exercise
+both ensembles. In `MolI_dev@3.14` on Ixtlilton, 100 distinct selected tests
+passed, including the Python and Rust graph replays. A fresh kernel ran
+the four terminal-length notebook cells using its downloaded JSON. The
+single-worker strict HTML build preserved the notebook and three new
+data downloads byte for byte. Installed-package and supported-Python
+coverage retain their separate checkpoint.
+
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 compares shortest distances, competing exits and disjoint accessible volumes
 on the same frozen Y. It includes four equilibrium profiles, source-specific

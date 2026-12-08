@@ -51,9 +51,67 @@ def test_arrival_and_exit_at_a_patch_are_distinct_boundary_rules():
 def test_diagnostic_distinguishes_a_level_step_from_a_necessary_retreat():
     from devtools.benchlab.outward_walk import route_costs
 
-    links = {0:{1,2,3}, 1:{0,2}, 2:{0,1,4}, 3:{0}, 4:{2}}
-    depths = {0:0,1:1,2:1,3:1,4:2}
+    links = {0: {1, 2, 3}, 1: {0, 2}, 2: {0, 1, 4}, 3: {0}, 4: {2}}
+    depths = {0: 0, 1: 1, 2: 1, 3: 1, 4: 2}
     costs, towards_mouth = route_costs(links, depths, {4})
-    assert costs[0] == (0,0,2) and costs[4] == (0,0,0)
-    assert costs[1] == (0,1,2) and towards_mouth[1] == 2
-    assert costs[3] == (1,0,3) and towards_mouth[3] == 0
+    assert costs[0] == (0, 0, 2) and costs[4] == (0, 0, 0)
+    assert costs[1] == (0, 1, 2) and towards_mouth[1] == 2
+    assert costs[3] == (1, 0, 3) and towards_mouth[3] == 0
+
+
+def test_saved_y_and_bend_reproduce_exact_probabilities_and_integer_counts():
+    import json
+
+    from devtools.benchlab.outward_walk_study import FOLDER, _rational, diagnose, replay
+
+    primary = json.loads((FOLDER / 'results.json').read_bytes())
+    controls = json.loads((FOLDER / 'controls.json').read_bytes())
+    assert json.loads(json.dumps(replay(), default=_rational)) == primary
+    assert json.loads(json.dumps(diagnose(), default=_rational)) == controls
+    y = primary['cases']['branched_tube_y']
+    expected = {
+        '1': ({'2': 2, '3': 4}, 9994),
+        '2': ({'1': 3, '3': 5}, 9992),
+        '3': ({'1': 0, '2': 2}, 9998),
+    }
+    assert not y['crossing']['front_intersection']
+    assert y['crossing']['front_union'] == [21, 55, 68, 69]
+    for s, row in y['crossing']['entries'].items():
+        assert not row['regions']['20']['destinations']
+        assert y['first_touch']['entries'][s]['exit_mass'] == row['exit_mass']
+        c = controls['cases']['branched_tube_y']['entries'][s]
+        batch = c['sample']
+        assert (batch['exited'], batch['trapped']) == expected[s]
+        assert (
+            sum(batch['exited'].values()) + batch['trapped']
+            == batch['injected']
+            == 10000
+        )
+        assert sum(batch['trap_counts'].values()) == batch['trapped']
+        for m, count in batch['exited'].items():
+            assert (
+                sum(
+                    p['count']
+                    for p in batch['successful_routes']
+                    if p['mouth'] == int(m)
+                )
+                == count
+            )
+        for p in batch['successful_routes']:
+            assert [row['regions'][str(v)]['depth'] for v in p['regions']] == list(
+                range(len(p['regions']))
+            )
+            assert all(
+                F(row['regions'][str(v)]['through'][str(p['mouth'])]) > 0
+                for v in p['regions']
+            )
+        for m, anchors in c['reference_to_mouth'].items():
+            path = anchors['20']
+            down, flat, length = path['inward_level_hops']
+            steps = [b - a for a, b in zip(path['depths'], path['depths'][1:])]
+            assert (down, flat, length) == (steps.count(-1), steps.count(0), len(steps))
+            assert down or flat
+    assert controls['cases']['branched_tube_y']['entries']['1']['reference_to_mouth'][
+        '2'
+    ]['20']['inward_level_hops'] == [0, 1, 15]
+    assert not primary['cases']['curved_tube_120']['crossing']['front_union']

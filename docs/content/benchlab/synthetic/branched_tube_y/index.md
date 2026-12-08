@@ -223,6 +223,49 @@ and {download}`results <graph_arms_v1/results.json>`. The
 [protocol](graph_arms_v1/protocol.md) specifies the intervention and how
 the three-arm tree and bent passage act as controls.
 
+## Can walks directed away from one mouth find the fork?
+
+Choose an entry mouth. Give each region its minimum distance in interior
+hops to that mouth. A walker entering through a hull patch may only move to
+a neighbor at greater distance. Each eligible crossing has equal probability.
+Crossing a patch of either other mouth ends the walk. A walker with no
+eligible crossing is trapped under this rule.
+
+| Entry (10,000 walkers each) | Exited east | Exited west | Exited north | Trapped | Expected successful walks per 10,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| East (α) | — | 2 | 4 | 9,994 | 4.85 |
+| West (β) | 3 | — | 5 | 9,992 | 6.51 |
+| North (γ) | 0 | 2 | — | 9,998 | 3.53 |
+
+The integer columns count individual simulated trajectories. Their seeds
+are 20261209, 20261210 and 20261211, respectively. The final column
+comes from summing over **all** possible routes on the directed graph.
+For the eastern entry, the six successful walkers followed four distinct
+sequences of regions. Region 18 alone traps half of the injected probability
+in the exact calculation.
+
+On an ideal Y, the last shared node before the two destinations become
+exclusive is the branching vertex for every entry. In the measured Y the
+corresponding shared-side boundary nodes are 21 (east entry), 68 and 69
+(west), and 55 (north). Every distal anchor gets its expected arm assignment
+from every entry. The boundary sets have no common node. All three walks
+can visit the construction origin, but every strictly ascending route
+through it subsequently gets trapped.
+
+In the original undirected DFN, a path entering from the east can pass
+through the origin and continue to the west if it takes one level step.
+Reaching the north from that origin requires at least one step back
+toward the eastern mouth. Even in the ordinary bent channel, going through
+the midpoint requires a level step in either direction. These are properties
+of routes in graph layers. The independent geometry still supports the
+passages at these probe radii.
+
+The [protocol](outward_walk_v1/protocol.md) explains how nodes and edges
+receive a share of the successful flow. Download the {download}`exact
+node, edge and trap fractions <outward_walk_v1/results.json>` and the
+{download}`integer samples and paths <outward_walk_v1/controls.json>`
+to inspect the routes.
+
 ```{toctree}
 :hidden:
 
@@ -235,4 +278,5 @@ profiles
 junction_profiles_v1/protocol
 graph_arms
 graph_arms_v1/protocol
+outward_walk_v1/protocol
 ```

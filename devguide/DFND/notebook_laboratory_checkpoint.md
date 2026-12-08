@@ -89,6 +89,12 @@ this result as the baseline for a smaller graph-based support under #179.
 Users can already request the two per-mouth descriptors for any eligible
 strict DFND channel. [First-passage progress](../pending_proposals/dfnd_patch_first_passage.md#per-mouth-descriptors-on-a-public-channel)
 
+The [outward-walk experiment](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)
+qualifies the distal arm assignments, but the three entry-specific boundaries
+do not coincide. The directed rule makes very few walks successful on
+both connected channels. The follow-up records witnessed level steps and
+inward steps needed to route through the original construction landmarks.
+
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the
 same regions. Grouping at fixed nearest-mouth depth conserves layer volumes

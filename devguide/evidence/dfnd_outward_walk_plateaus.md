@@ -21,3 +21,12 @@ steps and zero decreasing steps. Report the injected probability mass that
 arrived at such traps. This is a reachability diagnostic. Predicting exit
 fractions for a walk that actually allows level steps would also require
 specifying its reversible transitions within every level.
+
+Also run one actual batch of 10,000 walkers per Y entry under the original
+equal-crossing rule. Freeze the random seed at 20261208 plus the native
+opening ID. At each draw use Python's `random.Random.randrange` on a list
+of equally weighted patch choices, ordered by region or opening ID, with
+interior moves before absorption. Keep every successful route's ordered
+region IDs and exit, its repetition count and the integer trapped counts.
+This additional sample illustrates the distinction between observed counts
+and the expected number obtained from exact probability.

@@ -225,3 +225,24 @@ and alternative routes, including components detached by a cut. Compare
 it with this band under #179 before interpreting a junction as a public
 motif. A chamber with several windows and successive branch points remain
 important discriminating controls.
+
+## Walkers seeking an exit from the opposite arms
+
+Under the [strictly increasing distance rule](../../docs/content/benchlab/synthetic/branched_tube_y/outward_walk_v1/protocol.md),
+the ideal Y identifies the same branch vertex from every entry. On the
+2.4 Å measured Y, the sets of reachable remote mouths classify all three
+distal anchors consistently. The shared-side boundary has four different
+regions across roots and an empty three-root intersection. On this input
+every DFN contact between shared and exclusive regions carries successful
+flow for the corresponding exit. On the parallel-passage control a
+same-depth contact is present in the DFN and carries zero such flow.
+The known origin receives positive incoming mass but zero successful mass
+for every entry.
+
+The [follow-up](../evidence/dfnd_outward_walk_plateaus.md) tests the amount
+of relaxation a route through the origin needs. From an eastern entry to
+a western exit, a single level step suffices. For east-to-north one
+decreasing step is necessary. This supports testing connected equal-depth
+groups and recording the effect of permitting a bounded retreat. The
+observed faces, the strict-entry run and the earlier 31-region separator
+remain separate results. [BenchLab data and observed counts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)

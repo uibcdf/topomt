@@ -122,3 +122,13 @@ three interventions. These descriptors apply independently of how a
 junction is classified. Area-weighted passage, a physical time scale
 and the other earlier #183 acceptance criteria remain open.
 [Experiment on both tunnels](../../docs/content/benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
+
+In a separate directed walk, inject through one mouth and admit only steps
+of increasing distance from that mouth. The DAG permits exact forward and
+backward probability propagation with rational weights. For eastern entry
+on the Y the probabilities of a western and northern exit are respectively
+13/98304 and 13/36864. Among successful walks this is 3/11 and 8/11.
+Of 10,000 sampled trajectories with seed 20261209, two exited west, four
+exited north and 9,994 got trapped. The unrestricted public first-exit
+profile and this experimental directed walk describe different ensembles.
+[Rule, exact fractions and sampled routes](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)
