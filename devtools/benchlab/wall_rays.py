@@ -98,14 +98,31 @@ def first_event(
 
 
 def check_event(
-    model: Model, origin: tuple, direction: tuple, event: dict, *, bits: int
+    model: Model,
+    origin: tuple,
+    direction: tuple,
+    event: dict,
+    *,
+    bits: int,
+    limit: Fraction,
 ) -> None:
     """Independently check first-contact bounds by closest points on segments."""
     lo, hi = map(Fraction, event['distance_nm'])
-    if not 0 <= hi - lo <= Fraction(1, 2**bits):
+    if not 0 <= lo <= hi <= limit or hi - lo > Fraction(1, 2**bits):
         raise ValueError('Invalid first-contact interval')
     if event['kind'] in ('hull', 'range'):
-        if not segment_is_free(model, origin, along(origin, direction, hi)):
+        end = along(origin, direction, hi)
+        on_boundary = any(
+            _dot(h[:3], end) == h[3] and _dot(h[:3], direction) > 0
+            for h in domain_planes(model)
+        )
+        if (
+            lo != hi
+            or (event['kind'] == 'hull') != on_boundary
+            or (not on_boundary and hi != limit)
+        ):
+            raise ValueError('Ray endpoint does not establish the reported event')
+        if not segment_is_free(model, origin, end):
             raise ValueError('A free ray meets an expanded atom or leaves the hull')
         return
     if event['kind'] != 'wall':

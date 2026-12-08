@@ -119,7 +119,7 @@ def tube_path(model: Model) -> list[tuple]:
         point([F(x) / 10 for x in p])
         for p in record['path_candidate']['points_angstroms']
     ]
-    inside = []
+    inside: list[tuple] = []
     for a, b in zip(points, points[1:]):
         clipped = _clip_segment(a, b, domain_planes(model))
         if clipped is None:

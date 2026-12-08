@@ -5,7 +5,7 @@ from fractions import Fraction as F
 
 import pytest
 
-from devtools.benchlab.wall_rays import first_event
+from devtools.benchlab.wall_rays import check_event, first_event
 from devtools.reference_validator.model import Atom, Box, Model, point
 from topomt.dfnd import available_dfnd_backends
 
@@ -36,6 +36,31 @@ def test_first_contact_ties_tangency_boundary_and_range():
         first_event(Model((), F(0), box, '0' * 64), origin, point((1, 1, 0)), F(1))
 
 
+def test_contact_interval_and_physical_boundary_are_checked_independently():
+    p, axis = point((0, 0, 0)), point((1, 0, 0))
+    model = Model(
+        (Atom(8, point((1, F(1, 3), 0)), F(1, 2)),),
+        F(0),
+        Box(point((-2, -2, -2)), point((2, 2, 2))),
+        '0' * 64,
+    )
+    hit = first_event(model, p, axis, F(1))
+    lo, hi = map(F, hit['distance_nm'])
+    assert hit['atoms'] == [8] and 0 < hi - lo <= F(1, 2**64)
+    assert (1 - hi) ** 2 <= F(1, 4) - F(1, 9) <= (1 - lo) ** 2
+    check_event(model, p, axis, hit, bits=64, limit=F(1))
+    for kind in ('range', 'hull'):
+        with pytest.raises(ValueError, match='endpoint'):
+            check_event(
+                model,
+                p,
+                axis,
+                dict(kind=kind, distance_nm=['1/3'] * 2, atoms=[]),
+                bits=64,
+                limit=F(1),
+            )
+
+
 def test_continuous_groove_and_tube_controls():
     from devtools.benchlab import local_exit_reference as ref
 
@@ -56,6 +81,26 @@ def test_continuous_groove_and_tube_controls():
                 assert len(row['through_path_nm']) >= 3
 
 
+def test_saved_profiles_credit_the_reproducible_measurement():
+    from hashlib import sha256
+
+    from devtools.benchlab.local_exit_reference import ARTIFACTS
+    from topomt import get_attribution
+
+    saved = json.loads((ARTIFACTS / 'observations.json').read_bytes())
+    assert (
+        saved['reference_sha256']
+        == sha256((ARTIFACTS / 'reference.json').read_bytes()).hexdigest()
+    )
+    for profiles in saved['cases'].values():
+        for row in profiles:
+            credit = get_attribution(row)
+            assert credit['status'] == 'recorded'
+            assert 'devtools.benchlab.local_exit_study.observe_profile' in {
+                ref['target'] for ref in credit['references']
+            }
+
+
 @pytest.mark.parametrize('backend', available_dfnd_backends())
 def test_native_local_exits_and_full_hull_opening_ownership(backend):
     from devtools.benchlab import local_exit_reference as ref
@@ -74,6 +119,9 @@ def test_native_local_exits_and_full_hull_opening_ownership(backend):
                 'stations',
                 'openings',
                 'public_features',
+                'public_model_sha256',
+                'survey_atom_radius_nm',
+                'public_atom_radius_nm',
                 'through_opening_ids',
             ):
                 assert actual[key] == recorded[key]
@@ -99,6 +147,12 @@ def test_native_local_exits_and_full_hull_opening_ownership(backend):
                     )
             if case == 'straight_tube_narrow_dense':
                 assert len(set(actual['through_opening_ids'])) == 2
+                assert actual['public_model_sha256'] != actual['model_sha256']
+                assert F(actual['public_atom_radius_nm']) - F(
+                    actual['survey_atom_radius_nm']
+                ) == F(1, 2**55)
+            else:
+                assert actual['public_model_sha256'] == actual['model_sha256']
             if case.startswith('pathological_'):
                 assert len({p['reference_witness'] for p in actual['openings']}) == 49
                 assert all(p['patch_ids'] for p in actual['openings'])
