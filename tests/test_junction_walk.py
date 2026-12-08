@@ -58,3 +58,19 @@ def test_a_mouth_can_disappear_before_the_other_two_split():
     assert any(f['level'] is None for f in result['fronts']['roots'])
     isolated = analyze_network([], [(6, 1), (6, 1), (6, 2)])
     np.testing.assert_allclose(isolated['fine']['q'][0], [2 / 3, 1 / 3])
+
+
+def test_component_receiving_keeps_parallel_patches_and_rejects_unqualified_seams():
+    from devtools.benchlab.junction_walk_study import _crossings
+
+    graph = dict(
+        openings=[dict(id=9, component_id=1, patch_ids=[3])],
+        patches=[dict(id=i, on_hull=False, region_ids=[4, 8]) for i in (1, 2)]
+        + [dict(id=3, on_hull=True, region_ids=[4])],
+        seams=[],
+    )
+    comp = dict(component_id=1, nearest_depth={'4': 0, '8': 1}, opening_ids=[9])
+    assert _crossings(graph, comp) == ([(4, 8), (4, 8)], [(4, 9)])
+    graph['seams'].append(dict(region_ids=[4, 8]))
+    with pytest.raises(ValueError, match='seam'):
+        _crossings(graph, comp)
