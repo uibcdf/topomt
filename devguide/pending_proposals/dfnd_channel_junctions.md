@@ -467,3 +467,56 @@ physical entrance represented by multiple DFN regions. Freeze that control
 and a chamber with windows before promoting a candidate or changing a
 junction rule. Preserve the independent circuit witness as a separate
 check whenever a graph route is interpreted as a physical loop.
+
+## Raising the cut through a wet component
+
+In the bottom-up experiment, every original region incident to a real
+mouth is at depth zero. Assign all other regions their fewest interior
+crossings to any of those starting regions. Plot depth increasing
+downwards. At each blade height retain all regions at or below it,
+including every original face or seam crossing whose endpoints are
+present. This uses the strict graph at a single probe radius. A sealed
+component has undefined ocean depth.
+
+The [notebook and figure](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/index.md#raising-a-cut-from-the-deepest-region-to-the-mouths)
+give two views of the same superlevel components. The dendrogram retains
+all tied birth plateaus and simultaneous joins. One column per original
+region in the second view gives a count-preserving width at every cut.
+Horizontal order is a layout choice. Original contact pairs and their
+patch or seam IDs remain recoverable, including alternative passes at
+the same height. A new plateau touching only one deeper group is growth
+even when another plateau merges groups at the same cut.
+
+The notebook also embeds the same hierarchy as a three-dimensional root
+system. Height is minus the hop depth. The two horizontal coordinates
+separate descendants, and a movable cutting plane selects an observed
+depth. The trunk is the full component at level zero and each tip is a
+connected maximum plateau. Retrieve the regions and crossings from the
+DFN to locate a group in the molecule or to inspect a return route.
+
+| Gate state | Maximum plateaus in the channel | Deepest level | Exact match to the previously measured off-transit group |
+| --- | ---: | ---: | --- |
+| Left window | 4 | 15 | 20 of 20 at level 7, joining the trunk at 6 |
+| Both windows | 4 | 12 | Every channel region has a through route |
+| Neither window | 1 | 9 | Every main-channel region has a through route. The separate distal void has no depth. |
+| Right window | 5 | 15 | 21 of 21 at level 6, joining the trunk at 5 |
+
+In the left-only case the deepest plateau contains three of the distal
+point's four regions. The fourth enters at 14. A second maximum inside
+the side group joins the first at 11. In the right-only case both deepest
+free witnesses lie at the opposite capped end, at (−2.5, 5, 0) Å. The
+original fixed distal point now lies nearer the right entrance. With the
+return open, the group first containing all six distal regions at 8
+already contains two peaks. The Y has six birth plateaus and a simultaneous
+three-way merge at 6. The bent through-channel has three peaks. Leaf count
+alone therefore cannot assign physical tips or junction degree.
+
+`python -m devtools.benchlab.bottom_up_study output.json.gz` reproduces
+the result from three hash-checked source records without rerunning a
+native engine. The small graph with births at 14 and 12 joins at 8.
+The cuts of the Y and bent control reproduce the earlier stored
+partitions. The side-arm geometry and fixed distal witness come from
+the independent all-atom study. The exact 20- and 21-region equalities
+compare two measurements on the same DFN. Stage 5 remains partial.
+The pending wide-entrance control can test whether such a depth group
+persists when more than one graph route traverses one physical window.

@@ -62,9 +62,56 @@ python -m devtools.benchlab.side_arm_reference blind reference.json
 python -m devtools.benchlab.side_arm_study blind dfnd.json --backend python
 ```
 
+## Raising a cut from the deepest region to the mouths
+
+Suspend the DFN from its exterior mouths. Give each region a height of
+$-d$, where $d$ counts the fewest internal hops to any mouth. A blade
+moving upwards admits the deepest regions first. At depth 15 the blind
+arm first appears as three connected regions. All three contain the
+distal probe point. At 14 its fourth incident region joins them. Another
+local maximum appears at 12 and the two groups meet at 11. At 7 their
+group contains exactly the 20 side regions that lie outside every simple
+mouth-to-mouth route on this graph. Raise the blade to 6 and regions 42
+and 9 enter together. Region 42 touches the side group, region 9 touches
+the main passage, and face patch 28 connects the pair. Opening only the
+opposite window gives a 21-region side group at 6. In that case a single
+new region, 16, joins it to the passage at 5.
+
+```{figure} bottom_up.png
+:alt: Bottom-up depth trees and counts, with mouths at the top. The example peaks at 14 and 12 meet at 8. In the blind arm a 20-region group at 7 joins the main passage at 6.
+
+Read upwards from the deepest dots. On the left, each dot is one
+connected maximum plateau. On the right, each column is an original
+region. A band's width counts the regions present at that cut.
+```
+
+The same dendrogram can hang like a root system in three dimensions.
+The trunk at depth zero contains the whole connected channel. Its tips
+are locally deepest groups. Two horizontal coordinates spread the
+descendants around the trunk. Only height measures depth in the DFN.
+
+```{figure} bottom_up_roots.png
+:width: 470px
+:alt: Three-dimensional tree of the blind side arm, with two deep orange tips below the blade at seven hops and two shallower tips on the main passage.
+
+At depth 7 the blade intersects the orange branch while it is still
+separate from the main passage. Raise the blade to 6 in the notebook
+to see the two groups join. The small numbers identify peak plateaus.
+```
+
+The return passage also has four maximum plateaus and the bent through
+channel has three. A depth maximum identifies a deep part at this graph
+resolution. To establish a blind end, check where the arm can reconnect
+and what happens when its interior window closes. The
+[bottom-up notebook](bottom_up.ipynb) lets you select a component and
+raise the blade one hop at a time.
+{download}`Download the notebook <bottom_up.ipynb>` ·
+{download}`Download the trees, crossings and source-indexed supports <bottom_up_v1.json.gz>`.
+
 ```{toctree}
 :hidden:
 
 protocol
 side_arms
+bottom_up
 ```

@@ -545,6 +545,33 @@ Compare with the existing `local_capacity` groups of *equal* depth. A sealed
 component has undefined ocean depth. The local policy's stored zero convention
 must not manufacture a core there. [Current depth convention](../../docs/content/dfnd/hierarchy_and_paths.md#topological-depth) · [Merge trees of scalar fields](https://doi.org/10.4230/LIPIcs.SEA.2026.6)
 
+**Bottom-up study.** Place the mouths at the top and let deeper regions
+hang below them. Raise a horizontal cut from below the deepest region
+to the mouths of one finite wet component at a fixed probe. At each
+height retain all regions at or below the blade. Record every birth
+plateau, the growth of its component
+and all the children of a simultaneous merger. Keep the two-dimensional
+readouts on the same graph. In the dendrogram the vertical axis counts
+hops. In the second plot give each original region one column, arranging
+the columns by tree membership. The width of each connected band at a
+given level counts the active regions it contains. Recover the underlying
+region and crossing IDs. Keep all tied maxima visible.
+The same tree can hang from its trunk like a root system in three
+dimensions. Keep height equal to minus the hop depth, let the reader
+raise the cutting plane and rotate the tree, and label the horizontal
+positions as a drawing choice. Use the original regions for a molecular
+view of a selected branch.
+
+Test a graph with maxima at 14 and 12 hops that meet at 8. Use the four
+frozen side-arm states to ask whether an emerging peak or a growing group
+contains the independent distal point. Build the full tree before locating
+that point. Compare the through channel that survives closing both windows,
+the corresponding enclosed void, the Y and the bent channel. A peak in
+the bend or return passage tests the specificity of a blind-arm interpretation.
+The [executed study](../pending_proposals/dfnd_channel_junctions.md#raising-the-cut-through-a-wet-component)
+matches both one-window side groups at a recorded cut and supplies a
+count-preserving diagram and the original contacts for every merger.
+
 **Graph acceptance.** Reuse the five-node tube at 0.8 Å. Keep the positions
 in the same order along X and plot depth in hops on Y. The profile is
 $0,1,2,1,0$. Its depth dendrogram has a single branch starting at the throat.

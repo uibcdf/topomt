@@ -47,6 +47,12 @@ An uphill trap therefore describes the walk constraint. Deciding whether
 the probe must return through the same physical window takes additional
 evidence. Python and Rust reproduce this distinction on all four controls.
 
+The [bottom-up depth sweep](../channel_with_blind_side_arm/bottom_up.ipynb)
+finds four local maximum plateaus when both windows are open, just as
+in the original blind arm. With the return open, the six regions containing
+the distal point enter at depths 8–10 and belong to one group at 8.
+The independent winding and window checks establish the return passage.
+
 ```bash
 python -m devtools.benchlab.side_arm_reference rejoined reference.json
 python -m devtools.benchlab.side_arm_study rejoined dfnd.json --backend rust

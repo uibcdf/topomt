@@ -19,6 +19,15 @@ no starting boundary there. All of its stored node depths are zero. For an
 accessible component, propagation uses the admitted transit graph, including
 enabled connectors; a stored depth is not a count restricted to resident nodes.
 
+The [bottom-up BenchLab study](../benchlab/synthetic/channel_with_blind_side_arm/bottom_up.ipynb)
+uses the original strict wet regions and every resolved mouth at one
+probe radius. Place the mouths at the top, at zero hops, and deeper
+regions below. As a cut rises, retain everything below it and watch the
+connected groups grow and join. Equally deep adjacent regions enter
+together. The dendrogram records their mergers and the companion diagram
+counts the regions in each group. An enclosed region has no ocean depth
+in this study.
+
 The [three-arm junction experiment](../benchlab/synthetic/branched_tube_y/junction.ipynb)
 measures a separate hop count from each opening of a finite strict component.
 In the Y-shaped tube at a probe radius of 2.4 Å, all three openings belong

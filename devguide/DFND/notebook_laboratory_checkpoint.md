@@ -128,6 +128,13 @@ question for review is what physical evidence to require for a blind
 arm with a wide attachment. Keep #179 open for that control, the chamber
 with windows and the spatial junction criteria.
 
+The [bottom-up notebook](../../docs/content/benchlab/synthetic/channel_with_blind_side_arm/bottom_up.ipynb)
+raises the cut from the deepest regions to all exterior mouths. One depth
+group recovers the entire off-transit side group at 7 hops (20 regions)
+with the left gate open and at 6 (21 regions) with the right gate open.
+The return loop still has four maximum plateaus. The [study record](../pending_proposals/dfnd_channel_junctions.md#raising-the-cut-through-a-wet-component)
+keeps the depth evidence for #179 separate from the physical window checks.
+
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the
 same regions. Grouping at fixed nearest-mouth depth conserves layer volumes
