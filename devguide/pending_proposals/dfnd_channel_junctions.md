@@ -586,3 +586,29 @@ Ixtlilton the five-state run used one CPU, 21.80 s wall time, 21.57 s
 user CPU and 157.4 MiB peak RSS, including interpreter startup. The
 independent section certificates already existed. Reading the stored
 volume intervals in the notebook requires no new integration.
+
+## What the two uphill orientations select
+
+On the saved two-mouth graphs, select regions from which neither
+nondecreasing-distance walk can reach its opposite mouth. This retrospective
+test uses neither the cut depth nor the registered tip. On the wide arm
+the selected set equals the 17-region bottom-up group at 10. It covers
+66.96% of the independently integrated distal volume and includes zero
+trunk volume. The two-window return supplies a counterexample to using
+this criterion to infer blindness. All 22 distal regions in the return
+also satisfy it. The bent through-channel has seven such regions.
+[Five gate states and the selection expression](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md#where-does-an-uphill-fugitive-lose-both-exit-routes)
+
+For the next control, pair the [existing four-arm crossing](../../docs/content/benchlab/synthetic/four_arm_crossing/index.md)
+with an enlarged central chamber reached through the same four arms.
+Keep the mouths, arms and probe convention fixed. Before running DFND,
+register central and neck sections and check the matched four-mouth
+connectivity at the starting radius with the all-atom reference. Over a
+probe-radius sweep, measure whether the necks close while a connected
+central volume still fits the probe, its volume and the radii over which
+it survives in **both** systems. A compact crossing may retain a core too.
+Select candidate regions from the graph before revealing the central
+landmarks and score their spatial support against the reference. Record
+junction degree and central enlargement separately. A chamber can itself
+join four arms. If the two measured profiles cannot be distinguished
+within their bounds, leave the motif decision open for joint review.

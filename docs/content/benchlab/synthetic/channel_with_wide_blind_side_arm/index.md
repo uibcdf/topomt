@@ -97,6 +97,44 @@ bound. The notebook lets you change the gate state, inspect the original IDs
 and compare every cut. {download}`Download all five volume profiles <extent_v1.json.gz>`
 · [Compare another feature's support](../../../user/feature_extent.md).
 
+## Where does an uphill fugitive lose both exit routes?
+
+Stand in any region of the two-mouth channel. Measure distance in graph
+hops from the west mouth. Can you reach the east mouth by staying at the
+same distance or moving farther from the west? Now reverse the mouths
+and ask the same question from the same region. Keep the regions where
+both answers are **no**. The saved graph gives the exact reachable exits,
+including routes over level plateaus. This expression recovers the selected
+IDs from the [notebook](study.ipynb) using only the two exit sets.
+
+```python
+selected = set(channel['region_ids']).difference(*channel['uphill'].values())
+```
+
+The independently measured section tells us where those regions lie.
+The distal side is the part beyond the window, away from the main tube.
+
+| Open interior windows | Regions selected | Distal regions selected | Distal volume recovered | Trunk volume included (Å³) |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow left | 20 | 18 of 18 | 100% | 0.072 |
+| Wide left | 17 | 17 of 22 | 66.96% | 0 |
+| Narrow right | 23 | 19 of 19 | 100% | 0.144 |
+| Both narrow (return) | 26 | 22 of 22 | 100% | 0.144 |
+
+In the wide case the 17 selected regions are precisely the bottom-up
+group at 10 hops. They include every region incident to the tip and
+miss 4.467 Å³ of distal space. Both graph measurements use hop distances.
+The separate volume integral establishes how much of the arm they found.
+
+In the [return passage](../channel_with_rejoining_side_arm/index.md) the
+same rule picks up the whole distal side even though the probe can leave
+by a second window. In the [bent tube](../curved_tube_120/index.md) it
+also selects seven of the 120 channel regions at 1.4 Å. Thus a region can
+require a step back towards the entry to complete a directed escape even
+in a passage that rejoins the trunk. In the plugged control both
+orientations can escape from every region of the main channel. The
+separate distal void has no mouth from which to define this experiment.
+
 ```{toctree}
 :hidden:
 
