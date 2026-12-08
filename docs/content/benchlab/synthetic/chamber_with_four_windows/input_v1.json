@@ -1,0 +1,11 @@
+{
+  "schema": "topomt.benchlab.four-window-pair/1",
+  "parent_case": "four_arm_crossing",
+  "parent_input_sha256": "79b5d4367299327b413d4672fcf4e31b6dedffc07068e49344dc370459976f81",
+  "cap_sites_lattice": [[0, 0, -1], [0, 0, 1]],
+  "chamber_cap_radius_nm": 0.0625,
+  "center_lattice": [0, 0, 0],
+  "neck_offset_lattice": 1,
+  "probe_radii_nm": [0.09375, 0.125, 0.1328125, 0.15625, 0.1796875, 0.1875, 0.203125, 0.25],
+  "absolute_volume_width_nm3": "1/1000000000"
+}
