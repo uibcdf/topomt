@@ -1,0 +1,16 @@
+{
+  "schema": "topomt.benchlab.wide-side-window/1",
+  "parent": "../channel_with_blind_side_arm/input_v1.json",
+  "parent_sha256": "689374bd03a6e6bea82e3b2ba83bc09be056e1e13fa4d11806887963fbf657e4",
+  "base_state": "blind",
+  "additional_vacancy": [0, 1, 0],
+  "plugged_state": "blind_left_blocked",
+  "section_y": 1,
+  "registration_points_lattice": {
+    "left_below": [-0.875, 0.75, 0.03125],
+    "left_above": [-0.875, 1.25, 0.03125],
+    "middle_below": [-0.125, 0.75, -0.03125],
+    "middle_above": [-0.125, 1.25, -0.03125],
+    "middle_root": [0, 0, 0]
+  }
+}
