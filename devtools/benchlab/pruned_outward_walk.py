@@ -30,26 +30,35 @@ def _peel(neighbors, depth, terminals):
         surviving.difference_update(removed)
 
 
-def _sample(choices, starts, targets, trap_of, count, seed):
-    if not starts:
-        return None
+def _sampled_paths(choices, starts, trap_of, count, seed):
+    """Yield one region path and its exit, or None on entry into a closed group."""
     rng = Random(seed)
-    exited = dict.fromkeys(targets, 0)
-    trapped = Counter()
-    longest = 0
     for _ in range(count):
         v = starts[rng.randrange(len(starts))]
-        steps = 0
+        path = [v]
         while v not in trap_of:
             u, mouth = choices[v][rng.randrange(len(choices[v]))]
             if mouth is not None:
-                exited[mouth] += 1
+                yield path, mouth
                 break
             v = u
-            steps += 1
+            path.append(v)
         else:
-            trapped[trap_of[v]] += 1
-        longest = max(longest, steps)
+            yield path, None
+
+
+def _sample(choices, starts, targets, trap_of, count, seed):
+    if not starts:
+        return None
+    exited = dict.fromkeys(targets, 0)
+    trapped = Counter()
+    longest = 0
+    for path, mouth in _sampled_paths(choices, starts, trap_of, count, seed):
+        if mouth is None:
+            trapped[trap_of[path[-1]]] += 1
+        else:
+            exited[mouth] += 1
+        longest = max(longest, len(path) - 1)
     if sum(exited.values()) + sum(trapped.values()) != count:
         raise AssertionError('Every injected walker needs an outcome')
     return dict(
@@ -62,8 +71,7 @@ def _sample(choices, starts, targets, trap_of, count, seed):
     )
 
 
-def _measure(surviving, edges, exits, source, depth, count, seed):
-    targets = sorted({m for _, m in exits if m != source})
+def _nondecreasing_edges(surviving, edges, depth):
     outgoing = {v: [] for v in surviving}
     reverse = {v: set() for v in surviving}
     level = {v: set() for v in surviving}
@@ -76,13 +84,17 @@ def _measure(surviving, edges, exits, source, depth, count, seed):
                 reverse[u].add(v)
             if depth[u] == depth[v]:
                 level[v].add(u)
+    return outgoing, reverse, level
+
+
+def _patch_choices(outgoing, exits, source, targets):
     # Preserve one vote per patch, including parallel crossings and hull patches.
     choices = {v: [(u, None) for u in sorted(adj)] for v, adj in outgoing.items()}
     destination = set()
     starts = []
     patch_counts = dict.fromkeys([source, *targets], 0)
     for v, m in sorted(exits):
-        if v not in surviving:
+        if v not in outgoing:
             continue
         patch_counts[m] += 1
         if m == source:
@@ -90,6 +102,15 @@ def _measure(surviving, edges, exits, source, depth, count, seed):
         else:
             choices[v].append((None, m))
             destination.add(v)
+    return choices, starts, destination, patch_counts
+
+
+def _measure(surviving, edges, exits, source, depth, count, seed):
+    targets = sorted({m for _, m in exits if m != source})
+    outgoing, reverse, level = _nondecreasing_edges(surviving, edges, depth)
+    choices, starts, destination, patch_counts = _patch_choices(
+        outgoing, exits, source, targets
+    )
 
     # Any recurrent class has constant depth. A connected level group is
     # closed precisely when it has neither a higher successor nor a hull exit.
