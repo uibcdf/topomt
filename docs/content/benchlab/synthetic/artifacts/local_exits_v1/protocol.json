@@ -1,0 +1,50 @@
+{
+  "schema": "topomt.benchlab.local-exits-protocol/1",
+  "length_unit": "angstrom",
+  "axial_bands": [[-4.5, -1.5], [-1.5, 1.5], [1.5, 4.5]],
+  "station_coordinates": [-4.5, -3, -1.5, 0, 1.5, 3, 4.5],
+  "axial_padding": 1,
+  "wall_range": 6,
+  "exit_path_range": 12,
+  "distance_bits_nm": 64,
+  "transverse_directions_fifths": [[5,0],[4,3],[3,4],[0,5],[-3,4],[-4,3],[-5,0],[-4,-3],[-3,-4],[0,-5],[3,-4],[4,-3]],
+  "scope": "All reported paths stay in the true atomic-center hull. A local exit must reach a physical hull opening inside the axially padded band. Straight positive witnesses are at most 12 angstroms long. Absence of a sampled ray is inconclusive. The wall survey reports the first expanded-ball contact, free hull crossing or range limit for each of twelve unit directions with a 6 angstrom horizon. Their angular spacing is unequal. Counts refer only to those directions.",
+  "straight_tube_narrow_dense": {
+    "axis": "z",
+    "transverse_axes": ["x", "y"],
+    "probes_A": [1.2, 1.4],
+    "model_file_sha256": ["68207dea251e6b54eccc3acddb83685a2c3e468c7dd33f8deaf9a21837e1ba09", "1a86eb52531c99911a4b1ea5d58ea4bf9a4914bc65f362089fe8930f1bfa5530"],
+    "path_file_sha256": "dfba30cee007d38cebf3f402b5394673aa1a93f343d3fbc5108f0c81b6d39afb",
+    "route": "Use the archived bent path for both probes. Interpret its binary64 angstrom coordinates exactly, divide by ten in rational arithmetic, clip its ends to the verified hull and linearly interpolate at each station.",
+    "prediction": "The full path reaches two different terminal openings. Every lateral hull facet intersecting the padded bands is covered. No local exit exists in the three bands even along a bent or unsampled path."
+  },
+  "surface_groove": {
+    "axis": "x",
+    "transverse_axes": ["y","z"],
+    "probes_A": [1.4, 2.2],
+    "reference_file_sha256": "0675a5d05ecb77096eca67375344339e5ca873aa9e86da5c01adcd6fcd70f78c",
+    "station_yz_A": [0,5.5],
+    "prism_x_A": [-8,8],
+    "prism_y_A": [-2,2],
+    "prism_z": "From the received middle atomic layer to the received top hull plane.",
+    "newly_free_box_center_A": [1,0,3.5],
+    "newly_free_box_half_side_A": 0.05,
+    "prediction": "The vertical segment from each station reaches the same opening. In the stated prism, balls centered at or below its floor recede as z increases. Every higher ball remains laterally clear of the full footprint at the larger probe. Every fitting position, including positions newly freed as the probe shrinks, can escape vertically over the continuous radius interval."
+  },
+  "pathological_perfect_cube": {
+    "axis": "x",
+    "transverse_axes": ["y","z"],
+    "probes_A": [0.4],
+    "reference_file_sha256": "69bc3f12b69fc50653a6624dd773eb65312d235186690047563f9ee8ae45f13a",
+    "station_yz_A": [-2.75,-2.75]
+  },
+  "pathological_jittered_cube": {
+    "axis": "x",
+    "transverse_axes": ["y","z"],
+    "probes_A": [0.4],
+    "reference_file_sha256": "e3fe6966e6698743af28bacf1803bfc3cdbf1d1904b940a3be1e010cc00242c4",
+    "station_yz_A": [-2.75,-2.75]
+  },
+  "cube_control": "Use the same fixed transect, axial neighborhoods, direction set and ranges in both cubes. Test +z for local escape using exact all-atom segments. Measure the directional profiles without assuming that the counts or individual atoms must match after displacement. Recover all 49 openings and their raw owners and patches. Reserve any public classification decision for maintainer review.",
+  "controls": "Require independent all-atom checks for first-wall bounds, tied atoms, tangencies, contact at a hull exit, exclusion, and a finite horizon with no event. A free exit is a point on the original hull. An internal measurement plane never supplies an opening."
+}
