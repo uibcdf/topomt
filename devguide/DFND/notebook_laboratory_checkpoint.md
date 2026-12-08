@@ -95,6 +95,11 @@ do not coincide. The directed rule makes very few walks successful on
 both connected channels. The follow-up records witnessed level steps and
 inward steps needed to route through the original construction landmarks.
 
+Allowing level steps after local pruning leaves one closed two-region
+trap on the eastern-entry Y. Reverse reachability from the western and
+northern exits retains 71 of 85 regions and all four hull patches.
+All 10,000 walkers on those regions exit. [Pruning experiment](../pending_proposals/dfnd_patch_first_passage.md#nondecreasing-walks-after-pruning-the-eastern-entry-graph)
+
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the
 same regions. Grouping at fixed nearest-mouth depth conserves layer volumes

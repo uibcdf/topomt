@@ -266,6 +266,38 @@ node, edge and trap fractions <outward_walk_v1/results.json>` and the
 {download}`integer samples and paths <outward_walk_v1/controls.json>`
 to inspect the routes.
 
+## Does pruning remove the traps for a walker entering through the east mouth?
+
+Start again at the eastern mouth with the 2.4 Å probe. Allow hops to
+neighbors at the **same or greater** distance from α. Repeatedly remove
+regions with no such neighbor. The treatment of a region touching β or γ
+matters because crossing its hull patch is a possible exit.
+
+| Graph for 10,000 walkers entering through α | Regions retained | Exited β (west) | Exited γ (north) | Trapped |
+| --- | ---: | ---: | ---: | ---: |
+| Count only interior neighbors when pruning | 61 | 0 | 0 | 10,000 |
+| Count a β or γ patch as an allowed exit | 74 | 2,376 | 116 | 7,508 |
+| Keep the regions from which β or γ can be reached without retreating | 71 | 9,627 | 373 | 0 |
+
+The interior-only rule deletes every patch of both destination mouths.
+Keeping the exits removes 3, 4, 3 and 1 regions in four successive rounds.
+Regions 78 and 79 survive because each is a legal neighbor of the other.
+Both have depth four. Every route out of this pair would require a step
+back to depth three. A walker that enters region 80 also has to enter the
+pair. We can count a walker as trapped as soon as it enters the pair.
+
+The measured trap count has a simple check. Every walker eventually
+reaches region 76. One of its two choices enters the trap via 80. The
+other reaches region 77, where one of two choices enters the trap via 78.
+The trap probability is therefore $1/2 + (1/2)(1/2)=3/4$.
+
+Traversing the allowed edges **backwards from both exits** identifies
+exactly the three regions to remove from the 74. Every remaining region
+has a route to a mouth. With positive probability for each allowed crossing,
+walkers on this finite graph exit with probability one. All three batches
+used seed 20261209. [Protocol](pruned_walk_v1/protocol.md) and
+{download}`observed counts, pruning rounds and closed groups <pruned_walk_v1/results.json>`.
+
 ```{toctree}
 :hidden:
 
@@ -279,4 +311,5 @@ junction_profiles_v1/protocol
 graph_arms
 graph_arms_v1/protocol
 outward_walk_v1/protocol
+pruned_walk_v1/protocol
 ```

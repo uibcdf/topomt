@@ -132,3 +132,28 @@ Of 10,000 sampled trajectories with seed 20261209, two exited west, four
 exited north and 9,994 got trapped. The unrestricted public first-exit
 profile and this experimental directed walk describe different ensembles.
 [Rule, exact fractions and sampled routes](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)
+
+## Nondecreasing walks after pruning the eastern-entry graph
+
+On the same 85-region Y, preserve the two remote absorbing mouths and
+iteratively delete regions with no equal- or higher-depth successor.
+Four rounds leave 74 regions. Regions 78 and 79 form a closed level-four
+pair. Region 80 feeds it. Exactly three quarters of uniformly injected
+walks enter this trap. The seeded sample gives 7,508 trapped, 2,376 western
+exits and 116 northern exits. A literal interior-neighbor peel instead
+leaves 61 regions and removes every remote hull patch.
+
+Reverse reachability from the remote hull patches removes 78, 79 and 80
+from the 74 survivors. The earlier minimum-retreat calculation on the
+original graph independently recovers those 71 viable regions. Keeping
+their induced graph changes the available choices at each affected region.
+All 10,000 walkers in this second batch exit, 9,627 west and 373 north.
+This experiment supports the reachability interpretation of nondecreasing
+routes and the distinction between a missing move and an absorbing level.
+[Protocol and full evidence](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#does-pruning-remove-the-traps-for-a-walker-entering-through-the-east-mouth)
+
+To reproduce the three batches from the checkout, choose an output path.
+
+```bash
+python -m devtools.benchlab.pruned_outward_walk pruned-walk-results.json
+```
