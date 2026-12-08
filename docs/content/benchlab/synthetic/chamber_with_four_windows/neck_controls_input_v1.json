@@ -1,0 +1,11 @@
+{
+  "parent_state": "chamber",
+  "parent_input_sha256": "af76cb98082e0ba24a3e8bf1b4d242a5f51f3c3be1a3dcab14992fd86899da6c",
+  "lineage_predictions_sha256": "3d76551fcab6541640f6cb157026292b6716931995792b1a69794a35e97765d7",
+  "spacing_nm": 0.25,
+  "probe_radii_nm": [0.09375, 0.125, 0.1328125],
+  "moved_neck": {"reduce_sites": [[1, 0, -1], [1, 0, 1]], "radius_nm": 0.0625, "east_neck_lattice": 2},
+  "long_arm": {"extra_east_layer_lattice": 4, "vacancy_yz": [0, 0], "radius_nm": 0.125},
+  "calibration": {"central_ties": [6, 16, 19], "arm_ties": [47, 48]},
+  "absolute_volume_width_nm3": "1/1000000000"
+}
