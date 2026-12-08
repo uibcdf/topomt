@@ -38,6 +38,10 @@ noncontractible loop for a general input.
 
 ## Why the walkers can miss the return
 
+The [spatial comparison](../channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)
+finds a depth group containing all the distal volume with just 0.072 Å³
+from below the section. The second window still provides a return route.
+
 For an uphill walk, each step must maintain or increase its minimum
 distance from its entry mouth. With both gates open, only 33 of the 59
 regions can reach the opposite mouth under this rule from each respective

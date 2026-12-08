@@ -73,6 +73,14 @@ admission inventory and scientific precision/reference gates #75/#76.
 
 ## Acceptance criteria
 
+The [feature extent comparison](../../docs/content/user/feature_extent.md)
+now accepts an explicitly measured disjoint partition and a named reference
+from any engine. A selection declares its support key. The comparison retains
+the spatial unit, missed and excess measures and dimensionless fractions
+with their bounds. The [five gate states](dfnd_channel_junctions.md#comparing-the-spatial-extent-of-the-five-gate-states)
+use certified regional volumes. Automatic construction of comparable
+partitions from arbitrary features and providers remains with this proposal.
+
 Retain the complete issue acceptance criteria. Remaining work must define and
 test concrete public types/schema, equal lining with distinct support, compatible
 source mapping and frame recovery, Topography setter/registry migration, and

@@ -547,3 +547,42 @@ all three trunk landmarks. The first trunk contact is growth in an
 existing group. A merger level alone cannot define the physical attachment.
 Decide the evidence for a local motif with the maintainer. The chamber
 with windows remains a pending control.
+
+## Comparing the spatial extent of the five gate states
+
+The [protocol](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/extent_protocol.md)
+was fixed in `2f86f96` before integration. Clip the habitable part of
+each original wet tetrahedron to the two sides of the independently
+characterized section. Each carrier on these five inputs has one strict
+region. Per-region enclosures reconcile with the separate whole-half
+integrals, and their two halves with the unsplit integral. Fresh public
+Python depth cuts agree with the saved cuts on the graph shared by the
+two backends. This experiment reuses the frozen all-atom window
+certificates. [Results, bounds and notebook](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)
+
+All five section partitions can be represented with zero volume error by
+unions of original regions. The narrow left and narrow right arms have
+exact bottom-up cuts at 8 and 7 hops. Their off-transit sets extend
+0.072 Å³ below the section in both cases. The return passage has a cut at
+7 recovering every distal region and 0.072 Å³ of trunk despite its two
+independent windows. For the wide single window the physical partition is
+22 distal and 41 trunk regions. No depth cut finds that partition. The
+minimum error over cuts containing all tip carriers is 3.526 Å³ at 9.
+These are measurements on a known section.
+
+After the volume comparison we listed the original edges across each
+exact partition to give future studies explicit target IDs. The one-window
+controls have 2 (left narrow), 4 (right narrow) and 6 (wide) crossing
+region pairs. Both narrow windows together give 8, and the plugged state
+gives 0. Each edge retains its original patch and seam IDs. Counting
+physical windows requires their connected apertures. For joint review:
+what graph or spatial evidence selects an entrance away from a known
+section, and what establishes where the returning passage goes? The
+chamber control and catalogue decision remain open here.
+
+To replay the panel, run
+`python -m devtools.benchlab.side_arm_extent extent_v1.json.gz`. On
+Ixtlilton the five-state run used one CPU, 21.80 s wall time, 21.57 s
+user CPU and 157.4 MiB peak RSS, including interpreter startup. The
+independent section certificates already existed. Reading the stored
+volume intervals in the notebook requires no new integration.

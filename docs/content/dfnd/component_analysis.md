@@ -76,3 +76,5 @@ The [wide blind-arm experiment](../benchlab/synthetic/channel_with_wide_blind_si
 shows why several readings matter. A group grows from the tip as the
 depth cut rises, yet all its regions belong to a simple mouth-to-mouth
 route. The independent section test identifies the single physical entrance.
+Use the [feature extent reference](../user/feature_extent.md) to measure
+the coverage and purity of candidate groups on a known spatial support.

@@ -4,7 +4,8 @@ from fractions import Fraction
 from itertools import combinations
 
 from devtools.benchlab.probe_access_volumes import _clip, _domain, _faces_and_volume
-from devtools.reference_validator.model import Model, Tetrahedron
+from devtools.reference_validator.model import Box, Model, Tetrahedron
+from devtools.reference_validator.power_contracts import _box_planes
 from devtools.reference_validator.verify._interval import _exact, _Interval
 from devtools.reference_validator.verify.edge_volume import triangle_flux
 from devtools.reference_validator.verify.geometry import _squared, contains, volume
@@ -43,9 +44,12 @@ def _integral(raw, scale, atom, probe):
     return geometric, free.clip(Fraction(), geometric)
 
 
-def _supports(model, atlas, carriers):
+def _supports(model, atlas, carriers, section):
     index = {a.source_id: i for i, a in enumerate(model.atoms)}
     supports = {}
+    section_planes = (
+        [(p[:3], p[3] * atlas.scale) for p in _box_planes(section)] if section else []
+    )
     for region, ids in carriers.items():
         corners = tuple(model.atoms[index[i]].center for i in ids)
         tet = Tetrahedron(corners)
@@ -62,7 +66,10 @@ def _supports(model, atlas, carriers):
                 )
                 if intersection:
                     raise ValueError('Carrier interiors overlap')
-        supports[region] = box, planes, volume(tet)
+        geometric = volume(tet)
+        if section_planes:
+            _, geometric = _faces_and_volume(_clip(faces, section_planes), atlas.scale)
+        supports[region] = box, planes, geometric
     return supports
 
 
@@ -70,9 +77,9 @@ def _supports(model, atlas, carriers):
 # primitives. The public geometry route has its own NumPy bibliography.
 @attributed('geometry', route='benchlab', retain=False)
 def free_volume_partition(
-    model: Model, carriers: dict[int, tuple]
+    model: Model, carriers: dict[int, tuple], *, section: Box | None = None
 ) -> tuple[_Interval, dict[int, _Interval]]:
-    """Bound hard-probe volumes on nonoverlapping carriers and on the full domain.
+    """Bound hard-probe volumes on disjoint carriers in a common spatial section.
 
     Parameters
     ----------
@@ -81,11 +88,14 @@ def free_volume_partition(
     carriers
         Four source atom IDs per region. The caller must establish single
         region ownership within each carrier before assigning its volume.
+    section
+        Optional closed box in nm intersected with the model domain and every
+        carrier. A carrier meeting the box only on its boundary has zero volume.
 
     Returns
     -------
     tuple
-        Whole-domain and per-region outward intervals in nm³.
+        Whole-section and per-region outward intervals in nm³.
 
     Raises
     ------
@@ -96,8 +106,13 @@ def free_volume_partition(
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
-    supports = _supports(model, atlas, carriers)
-    hull = _domain(model, atlas.scale, None)
+    supports = _supports(model, atlas, carriers, section)
+    hull = _domain(model, atlas.scale, section)
+    expected_geometry = (
+        volume(model.domain)
+        if section is None
+        else _faces_and_volume(hull, atlas.scale)[1]
+    )
     whole = _exact(0)
     whole_geometry = Fraction()
     free = {r: _exact(0) for r in supports}
@@ -121,7 +136,7 @@ def free_volume_partition(
                 )
                 geometric[region] += part
                 free[region] += val
-    if whole_geometry != volume(model.domain) or any(
+    if whole_geometry != expected_geometry or any(
         geometric[r] != s[2] for r, s in supports.items()
     ):
         raise ValueError('Power cells must exactly partition each geometric support')

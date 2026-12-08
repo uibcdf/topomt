@@ -139,7 +139,11 @@ now supplies two region-disjoint routes across one certified interior
 window. All 63 wet regions participate in simple through routes. The
 public bottom-up sweep groups all distal carriers at 13 hops and first
 touches the middle trunk landmark at 9. The arm-extent decision and the
-chamber with windows remain with #179.
+chamber with windows remain with #179. The
+[five-state spatial comparison](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)
+recovers each narrow arm exactly at one cut. The wide partition exists on
+the DFN but no depth cut reproduces its 22 distal regions. Region IDs,
+crossings, error bounds and the closed control are available in the notebook.
 
 The [depth-profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb)
 puts the volume and two mouth-specific descriptors beside each other on the

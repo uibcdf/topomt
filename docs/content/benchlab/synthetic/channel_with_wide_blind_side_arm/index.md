@@ -58,9 +58,49 @@ and depth groups. Explore the [worked notebook](study.ipynb) or use the
 {download}`Download notebook <study.ipynb>` ·
 {download}`Download both original backend observations <observations_v1.json.gz>`.
 
+## How far does the arm extend?
+
+Use the known transverse section at $y=2.5$ Å as a ruler. The reference
+is the volume that the probe center can occupy on its distal side. For
+every depth group containing the tip, count how much of that volume is
+missing and how much trunk-side volume enters. Their sum is the spatial
+error. The table shows the cut with the smallest error after comparison
+with the reference. Choosing a cut on a new geometry requires its own
+criterion. [Volume comparison protocol](extent_protocol.md)
+
+| Open interior windows | Distal volume (Å³) | Best depth (hops) | Distal volume captured | Trunk volume included (Å³) | Total spatial error (Å³) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Narrow left | 7.498 | 8 | 100% | 0 | 0 |
+| Wide left | 13.518 | 9 | 96.67% | 3.077 | 3.526 |
+| Narrow right | 7.498 | 7 | 100% | 0 | 0 |
+| Both narrow (return) | 10.127 | 7 | 100% | 0.072 | 0.072 |
+| Plugged | 4.868 | Enclosed void | 100% | 0 | 0 |
+
+In the wide case, 22 of the 63 original regions lie on the distal side.
+Their union reproduces its volume exactly. At 10 hops the tree picks up
+66.96% of the distal space, all on the correct side. At 9 it picks up
+96.67%, with 0.450 Å³ still missing and 3.077 Å³ of trunk included. At
+8 it contains the entire distal space and 6.829 Å³ of trunk. No single
+depth cut reproduces the section. The two narrow controls do have an
+exact cut, at different depths.
+
+The return passage illustrates a second distinction. Its best cut
+contains the entire distal volume with just 0.072 Å³ of trunk. The two
+independent windows still allow the probe to enter on one side and leave
+on the other. Agreement in volume evaluates the extent. The window
+intervention establishes whether an arm is blind.
+
+Each volume is enclosed by an all-atom integral on the original region
+intersected with either half. The sum agrees with the separately integrated
+half and full hull within $10^{-6}$ Å³. Zeros in the table have zero upper
+bound. The notebook lets you change the gate state, inspect the original IDs
+and compare every cut. {download}`Download all five volume profiles <extent_v1.json.gz>`
+· [Compare another feature's support](../../../user/feature_extent.md).
+
 ```{toctree}
 :hidden:
 
 protocol
+extent_protocol
 study
 ```

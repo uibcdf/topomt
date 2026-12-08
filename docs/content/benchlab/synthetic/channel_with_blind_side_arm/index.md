@@ -111,6 +111,9 @@ raise the blade one hop at a time.
 The [wide-window control](../channel_with_wide_blind_side_arm/index.md)
 removes one adjacent atom. It retains a physical blind arm while allowing
 simple through routes to visit all four regions containing the distal point.
+The [volume comparison](../channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)
+also distinguishes the 18 regions above the narrow left window (depth 8)
+from the 20 outside every simple through route (depth 7).
 
 ```{toctree}
 :hidden:

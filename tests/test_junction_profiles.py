@@ -4,7 +4,7 @@ from math import pi
 import pytest
 
 from devtools.benchlab.junction_profiles import free_volume_partition
-from devtools.reference_validator.model import Atom, Model, Tetrahedron, point
+from devtools.reference_validator.model import Atom, Box, Model, Tetrahedron, point
 
 
 def _octant():
@@ -33,6 +33,33 @@ def test_overlapping_or_missing_free_carriers_cannot_report_a_profile():
         free_volume_partition(_octant(), {1: (0, 1, 2, 3), 2: (0, 1, 4, 3)})
     with pytest.raises(ValueError, match='whole'):
         free_volume_partition(_octant(), {1: (0, 1, 4, 3)})
+
+
+def test_fixed_sections_split_each_wet_region_and_conserve_the_crossed_carriers():
+    model = _octant()
+    carriers = {11: (0, 1, 4, 3), 12: (0, 4, 2, 3)}
+    bottom = Box(point((0, 0, 0)), point((1, 1, F(1, 2))))
+    top = Box(point((0, 0, F(1, 2))), point((1, 1, 1)))
+    upper, up = free_volume_partition(model, carriers, section=top)
+    lower, down = free_volume_partition(model, carriers, section=bottom)
+    whole, regions = free_volume_partition(model, carriers)
+    # The upper half by height contains a similar tetrahedron at half scale.
+    # Its interior is entirely outside the atom at the origin.
+    assert upper.lower <= F(1, 48) <= upper.upper
+    for i in carriers:
+        assert up[i].lower <= F(1, 96) <= up[i].upper
+        combined = up[i] + down[i]
+        assert max(regions[i].lower, combined.lower) <= min(
+            regions[i].upper, combined.upper
+        )
+    combined = upper + lower
+    assert max(whole.lower, combined.lower) <= min(whole.upper, combined.upper)
+    touching = Box(point((0, 0, 1)), point((1, 1, 2)))
+    empty, parts = free_volume_partition(model, carriers, section=touching)
+    assert empty.lower == empty.upper == 0
+    assert all(v.lower == v.upper == 0 for v in parts.values())
+    with pytest.raises(ValueError, match='whole'):
+        free_volume_partition(model, {11: carriers[11]}, section=top)
 
 
 def test_only_a_completed_volume_integration_credits_geometry():
