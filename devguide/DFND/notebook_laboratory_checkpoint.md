@@ -22,15 +22,16 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation (2026-12-08)
 
-Under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), review
-the [three-structure chamber notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).
-The open footprint and its strictly nearer regions give successively
-larger supports with zero excess in this family. Five tied regions contain
-both the remaining 0.108298 Å³ of chamber and 0.072198 Å³ of arm space.
-The pending decision concerns that open fringe and transfer to different
-neck geometry. The sealed lineage agrees with the independent validator
-at every sampled cut. A public `Chamber` designation awaits separate
-evidence for enlargement.
+Under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), the
+[paired notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_comparison.ipynb)
+now tests the five ties from the [original chamber study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).
+Moving the east neck adds 3.870102 Å³ of central space in the registered
+east strip. Moving only the mouth preserves the chamber. Counting the two
+tied votes from the four relative mouth distances reproduces its spatial
+support in both tests. Excluding them misses 0.072198 Å³ in the long
+arm. Review that boundary uncertainty before testing differently shaped
+junctions or selecting a public rule. Local enlargement retains its own
+acceptance criterion.
 
 Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
 point query now finds the shell origin's opening at 1.4 Å, enclosure at 3.0 Å

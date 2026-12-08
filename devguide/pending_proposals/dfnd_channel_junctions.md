@@ -721,3 +721,57 @@ The two-backend predictions and the spatial scores reproduced byte for byte
 in this checkout. The [regression checks](../../tests/test_chamber_lineage.py)
 also exercise ambiguous overlaps, a direct jump to a dry cut and the two
 local regions on a single carrier in the six-atom control.
+
+## Moving the neck and extending the arm independently
+
+The [paired controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
+use the wide four-window geometry as calibration. The protocol and atoms
+were fixed in `f4960c4`. The regional graphs, two profile rules, calibration
+profiles, votes and masks for both native backends were frozen in `f58d7d5`
+before spatial evaluation. Errors are volumes of habitable probe-center
+space at 0.9375 Å. The independent reference resolves the full domain,
+central box and each axial section within $10^{-6}$ Å³.
+
+* The moved east neck puts the 2.5–5 Å strip inside the registered
+  chamber. The footprint gains its entire 3.870102 Å³. An off-axis
+  segment certified at 1.25 Å crosses the former window. The DFN follows
+  one enclosed central component at that cut and two at 1.328125 Å.
+* Extending the arm preserves the old free space everywhere at the open
+  probe. The new overlap integral intersects both tetrahedral meshes in
+  that common domain, integrates against every expanded atom and checks
+  both volume marginals. The strict selection loses 0.072198 Å³ and gains
+  0.108298 Å³ there. Its net volume change conceals 0.180496 Å³ of changed
+  membership. All masks exclude the final new terminal layer.
+* Direct four-mouth profiles reduce the strict error in the moved
+  structure and increase it in the long arm. Relative profiles subtract
+  the central footprint's minimum distance to each mouth before sorting.
+  They resolve all four hop ties in the moved structure. In the long arm
+  they exclude the northern arm tie and leave both eastern central ties
+  undecided. The conservative support misses 0.072198 Å³ there. Its
+  inclusive version has zero missed and zero excess volume in both
+  controls, and zero symmetric-difference volume on the old hull.
+
+The paired result qualifies one prespecified inclusive support on two
+structures. The two equal votes are both central. A new shape with competing
+inner and outer boundary regions would test the unresolved convention.
+Review this with the maintainer under #179 before changing a DFND estimator
+or promoting a public `Chamber` motif. The candidate's local enlargement
+still requires separate evidence. Stage 5 remains partial.
+
+The [per-arm reader](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_comparison.ipynb)
+uses three portable files. To reproduce them in private scratch, run the
+following commands from the development checkout with both strict backends.
+The scoring driver checks the frozen predictions before evaluating the
+supplied reference. On Ixtlilton, recording the predictions took 9 s,
+independent references 229 s and scoring with the mesh overlay 21 s, on
+one CPU. All three peak process sizes were below 170 MiB.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.neck_control_predictions "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/neck_predictions_v1.json.gz"
+python -m devtools.benchlab.neck_control_reference "$out/reference.json.gz"
+python -m devtools.benchlab.neck_control_scores "$out/reference.json.gz" "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/neck_scores_v1.json"
+```

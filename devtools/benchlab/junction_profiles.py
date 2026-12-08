@@ -73,6 +73,16 @@ def _supports(model, atlas, carriers, section):
     return supports
 
 
+def _clipped_power_cells(atlas, hull):
+    """Yield each source site's power cell clipped to the specified finite hull."""
+    for i in atlas.sites:
+        others = sorted(
+            (j for j in atlas.sites if j != i),
+            key=lambda j: _squared(atlas.xyz[i], atlas.xyz[j]),
+        )
+        yield i, _clip(hull, (atlas.bisector(i, j) for j in others))
+
+
 # The BenchLab integral uses rational predicates and analytic interval
 # primitives. The public geometry route has its own NumPy bibliography.
 @attributed('geometry', route='benchlab', retain=False)
@@ -117,12 +127,7 @@ def free_volume_partition(
     whole_geometry = Fraction()
     free = {r: _exact(0) for r in supports}
     geometric = {r: Fraction() for r in supports}
-    for i in atlas.sites:
-        others = sorted(
-            (j for j in atlas.sites if j != i),
-            key=lambda j: _squared(atlas.xyz[i], atlas.xyz[j]),
-        )
-        raw = _clip(hull, (atlas.bisector(i, j) for j in others))
+    for i, raw in _clipped_power_cells(atlas, hull):
         cell, value = _integral(raw, atlas.scale, model.atoms[i], model.probe)
         if not cell:
             continue

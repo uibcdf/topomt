@@ -102,10 +102,15 @@ follows free regions across probe radii, then measures how well they recover
 the chamber when the necks reopen. A third structure changes just the upper
 cap and tests the prediction away from the symmetric center.
 
+The [paired neck and mouth controls](neck_controls.md) move one physical
+constriction or extend the arm beyond it. They test the resulting change
+in the chamber boundary against independent volumes for each arm.
+
 ```{toctree}
 :hidden:
 
 protocol
 study
 lineage
+neck_controls
 ```

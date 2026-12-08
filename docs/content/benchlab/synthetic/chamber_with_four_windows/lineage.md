@@ -71,8 +71,8 @@ open selections and scores.
 The footprint supplies a way to find and follow the central space even in
 the compact crossing. Its presence alone therefore cannot distinguish the
 compact crossing from a widened chamber. The five tied regions mark the
-remaining boundary question. A test on a different arrangement of arms and
-necks is needed before choosing a general rule for a `Chamber` motif.
+remaining boundary question. The [paired transfer study](neck_controls.md)
+examines those ties when the east neck or its mouth changes position.
 [Open scientific decision](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ## Explore the selections

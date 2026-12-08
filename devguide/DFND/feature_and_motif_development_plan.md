@@ -34,10 +34,13 @@ records a second kind of spatial relationship inside the same convex hull.
 **Refine the stage 5 Y-junction on the graph, Forgejo #179.**
 The [four-window lineage study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md)
 now identifies the central remnant without using its location, including in
-an asymmetric one-cap transfer. Five equidistant open regions carry both
-the last missing central volume and some arm volume. Review how to expose
-that ambiguity and test a different neck arrangement before assigning a
-chamber boundary to a public feature.
+an asymmetric one-cap transfer. In the [paired neck and mouth controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
+the strict-hop selection changes on the old hull when only the mouth
+moves. Relative distances to all four mouths, including tied votes,
+recover the registered chamber in both held-out structures. The two
+unresolved votes occur in a single arm and both are physically central.
+Review how to expose those votes and whether their treatment transfers
+to a geometry with different local surroundings before a public decision.
 
 The first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
@@ -89,7 +92,7 @@ the two lattices is ready for maintainer review under #180.
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
 | Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
-| Stage 5, branches, cycles and surface passes (#179) | Y choice at 55, full-graph bypasses, two thinned separators, a crossing versus two successive forks, and a [blind arm versus a return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths). In three four-window structures a [witnessed central remnant](../pending_proposals/dfnd_channel_junctions.md#finding-the-closed-remnant-and-measuring-the-open-chamber) recovers 98.00–98.69% of the open central volume. | Agree on the open fringe and the evidence for local enlargement and interior arms. The [wide blind arm](../pending_proposals/dfnd_channel_junctions.md#one-broad-window-can-carry-two-disjoint-routes) defeats the simple-route complement. Two surface depressions with a known saddle remain a separate control. |
+| Stage 5, branches, cycles and surface passes (#179) | Y choice at 55, full-graph bypasses, two thinned separators, a crossing versus two successive forks, and a [blind arm versus a return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths). A [central remnant](../pending_proposals/dfnd_channel_junctions.md#finding-the-closed-remnant-and-measuring-the-open-chamber) and [paired transfer controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md) identify the measured chamber in the two held-out four-window models. | Decide how to present unresolved relative-distance votes and qualify enlargement and interior arms. The [wide blind arm](../pending_proposals/dfnd_channel_junctions.md#one-broad-window-can-carry-two-disjoint-routes) defeats the simple-route complement. Two surface depressions with a known saddle remain a separate control. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
 | First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |
