@@ -340,8 +340,9 @@ Under downhill walks to the east it receives every northern arrival and
 392 of 10,000 western arrivals. Region 20 and region 55 have distinct
 uphill fates. Keep the measured route choice and graph cuts available as
 experimental results. Review what physical extent a junction should report
-before changing the estimator or publishing a motif. The blind side-arm,
-rejoining-corridor and chamber-window controls remain open under #179.
+before changing the estimator or publishing a motif. The later side-arm,
+rejoining-corridor and [chamber-window controls](#one-four-way-graph-with-two-different-central-volumes)
+below extend this Y experiment under #179.
 [Y spatial comparison](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#how-much-of-the-y-belongs-to-the-fork)
 · [Directed trap analysis](dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
 
@@ -545,8 +546,8 @@ at 14, 11 and 8 hops. Its first group with all distal carriers is at 13
 first touches the central trunk landmark. At 7 it contains carriers of
 all three trunk landmarks. The first trunk contact is growth in an
 existing group. A merger level alone cannot define the physical attachment.
-Decide the evidence for a local motif with the maintainer. The chamber
-with windows remains a pending control.
+Decide the evidence for a local motif with the maintainer. The later
+[four-window control](#one-four-way-graph-with-two-different-central-volumes) tests central enlargement.
 
 ## Comparing the spatial extent of the five gate states
 
@@ -578,7 +579,8 @@ gives 0. Each edge retains its original patch and seam IDs. Counting
 physical windows requires their connected apertures. For joint review:
 what graph or spatial evidence selects an entrance away from a known
 section, and what establishes where the returning passage goes? The
-chamber control and catalogue decision remain open here.
+[chamber control](#one-four-way-graph-with-two-different-central-volumes)
+has since been measured. The catalogue decision remains open.
 
 To replay the panel, run
 `python -m devtools.benchlab.side_arm_extent extent_v1.json.gz`. On
@@ -599,7 +601,7 @@ this criterion to infer blindness. All 22 distal regions in the return
 also satisfy it. The bent through-channel has seven such regions.
 [Five gate states and the selection expression](../../docs/content/benchlab/synthetic/channel_with_wide_blind_side_arm/index.md#where-does-an-uphill-fugitive-lose-both-exit-routes)
 
-For the next control, pair the [existing four-arm crossing](../../docs/content/benchlab/synthetic/four_arm_crossing/index.md)
+The next control proposed here and [measured below](#one-four-way-graph-with-two-different-central-volumes) pairs the [existing four-arm crossing](../../docs/content/benchlab/synthetic/four_arm_crossing/index.md)
 with an enlarged central chamber reached through the same four arms.
 Keep the mouths, arms and probe convention fixed. Before running DFND,
 register central and neck sections and check the matched four-mouth
@@ -612,3 +614,58 @@ landmarks and score their spatial support against the reference. Record
 junction degree and central enlargement separately. A chamber can itself
 join four arms. If the two measured profiles cannot be distinguished
 within their bounds, leave the motif decision open for joint review.
+
+## One four-way graph with two different central volumes
+
+The [matched chamber and crossing](../../docs/content/benchlab/synthetic/chamber_with_four_windows/index.md)
+change only the radii of the two central cap atoms. The input, eight probe
+radii and candidate rule were fixed in `8f32585`. The complete
+independent hull and central-volume references were frozen in `6579f89`.
+Python and Rust each reproduced the full-hull component and opening counts,
+named memberships, central total and component volumes at every cut.
+The total and component volume intervals meet the requested width of $10^{-6}$ Å³.
+
+At 0.9375 Å both original simple wet graphs agree edge for edge when
+each node is named by its four source atoms. There are 49 nodes, 64 pairs
+and the same four sets of terminal regions. This comparison collapses
+parallel patches to one adjacency. Distances and equal-neighbor walks on
+this graph cannot recover the difference in central volume. The first
+qualifying band and both thinning orders select the same four regions,
+all inside the central box. They account for 81.33% of the compact
+crossing's central volume and 83.28% of the chamber's.
+
+At neck closure (1.25 Å) the compact crossing retains 1.708605 Å³ and
+the widened chamber 6.139624 Å³. Both have a connected off-center
+remainder at their respective origin-contact radii. After the primary
+sweep, whole-central-box bisection narrowed the last fit to within
+0.0001 Å of 1.5451 and 1.9312 Å respectively. The last fitting cuts
+contain four central components in both cases. Python and Rust
+independently locate all four, then zero at the upper endpoints.
+The primary experiment counts 16 physical profiles and 32 native runs.
+The refinement adds 23 all-atom bisections and eight native endpoint
+runs. The notebook reads the recorded intervals and checks their identities.
+
+The comparison supports separate measurements for junction degree,
+habitable volume and persistence with probe radius. A chamber may have a
+degree-four junction. The matched controls supply a geometric example.
+The decision on how to recognize enlargement away from a registered
+central section, and on any public motif, remains open under #179.
+
+From the development checkout, send replay outputs to a temporary directory.
+The reference requires the validator dependencies. The native sweep also
+requires the installed Rust companion alongside the Python backend.
+
+```bash
+out=$(mktemp -d)
+python -m devtools.benchlab.four_window_chamber_reference "$out/reference.json"
+python -m devtools.benchlab.four_window_chamber_reference --extinction "$out/extinction.json"
+python -m devtools.benchlab.four_window_chamber_study "$out/dfnd.json.gz"
+```
+
+On Ixtlilton the independent eight-cut panel took 254 s in total, including
+its reused pilot. The subsequent bisection took 89 s. The final native
+sweep and endpoint comparisons took 30.4 s including spatial integration.
+All ran sequentially on one CPU. Peak RSS was below 25 MiB for the
+reference and 174 MiB for the native driver. The Rust companion used the
+current source in `devtools/benchlab/rust_clipping` and was built offline
+for the run.

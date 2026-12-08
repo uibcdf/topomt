@@ -59,3 +59,16 @@ def test_live_chamber_checks_a_sealed_connected_volume():
     assert (
         row['central']['locations']['center']['free'] and row['central']['regions'] >= 1
     )
+
+
+def test_last_connected_volume_is_bracketed_with_all_atoms():
+    saved = json.loads((ref.CASE / 'extinction_v1.json').read_bytes())
+    assert saved['reference_sha256'] == ref.REFERENCE_SHA
+    for state, row in saved['profiles'].items():
+        probes = row['cuts']
+        lo = max(Fraction(v['probe_nm']) for v in probes if v['regions'])
+        hi = min(Fraction(v['probe_nm']) for v in probes if not v['regions'])
+        assert list(map(str, (lo, hi))) == row['critical_radius_nm']
+        assert 0 < hi - lo <= Fraction(1, 100_000)
+        assert all(len(c['topology_sha256']) == 64 for c in probes)
+        assert (lo > Fraction(3, 16)) == (state == 'chamber')

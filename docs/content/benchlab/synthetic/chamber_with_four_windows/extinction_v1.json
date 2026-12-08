@@ -1,0 +1,158 @@
+{
+ "maximum_width_nm": "1/100000",
+ "profiles": {
+  "chamber": {
+   "critical_radius_nm": [
+    "791/4096",
+    "25313/131072"
+   ],
+   "cuts": [
+    {
+     "probe_nm": "3/16",
+     "regions": 1,
+     "topology_sha256": "e3bfcd82d17c6e3e24a522184434caee4278bc04b6b6368d93647092c64f9a98"
+    },
+    {
+     "probe_nm": "13/64",
+     "regions": 0,
+     "topology_sha256": "baaf035197362f3b3f10bad7237f7ee0a60285ba2bd9598142295a3ee8d72719"
+    },
+    {
+     "probe_nm": "25/128",
+     "regions": 0,
+     "topology_sha256": "9c95a6b5a35811b8a206652c0dffcb4ed5077fa0171eeaac180fb4ffa3459660"
+    },
+    {
+     "probe_nm": "49/256",
+     "regions": 4,
+     "topology_sha256": "4e2f9c9582d9179521b722767d917b4cf01545667b353a25c22c1b23641f7a05"
+    },
+    {
+     "probe_nm": "99/512",
+     "regions": 0,
+     "topology_sha256": "dea2841f2dbaca064cdc3a797abf7e97776558b6ae90d48eb668a1a4b9a1efb6"
+    },
+    {
+     "probe_nm": "197/1024",
+     "regions": 4,
+     "topology_sha256": "e1f12669450bee2f54cf07d1ddf1d7ea39db91c9e1795d6f08a0813577afd025"
+    },
+    {
+     "probe_nm": "395/2048",
+     "regions": 4,
+     "topology_sha256": "3c4d7fd18bb826af39581e184fae8e0a5936f7033376a35be48b46482f9706a4"
+    },
+    {
+     "probe_nm": "791/4096",
+     "regions": 4,
+     "topology_sha256": "650eba25aa8b1b5ee68b0f41818a6906084cdb88c96e9beb3c212648f90b80a2"
+    },
+    {
+     "probe_nm": "1583/8192",
+     "regions": 0,
+     "topology_sha256": "402b1000f73df5a2fe99c6d48a257f514a383ee2061f87f12fdd98d1fb807022"
+    },
+    {
+     "probe_nm": "3165/16384",
+     "regions": 0,
+     "topology_sha256": "dc5a1c2819ff5b216b312a7e90e6a17b3e25e5d9846981cc027cdff0bb4a2c17"
+    },
+    {
+     "probe_nm": "6329/32768",
+     "regions": 0,
+     "topology_sha256": "d66dd99ba588e75acc3049ce9c0ef05b757e23a04fcc935a58d3e169df4bd951"
+    },
+    {
+     "probe_nm": "12657/65536",
+     "regions": 0,
+     "topology_sha256": "ebe45b3ef41701fbe9f648fed106e87db97c0ce53657a919dd4c3cf60b020c0c"
+    },
+    {
+     "probe_nm": "25313/131072",
+     "regions": 0,
+     "topology_sha256": "aca230d1e044787e1605c001aee2bd90af9d34f978498b3a5457208999749a9c"
+    }
+   ]
+  },
+  "crossing": {
+   "critical_radius_nm": [
+    "81005/524288",
+    "5063/32768"
+   ],
+   "cuts": [
+    {
+     "probe_nm": "17/128",
+     "regions": 1,
+     "topology_sha256": "3331baf325265e186f693ac3b68ef64734e9f871bb3519d9de397dfcd8b368a6"
+    },
+    {
+     "probe_nm": "5/32",
+     "regions": 0,
+     "topology_sha256": "65f0671a3f3d272a23b8b64a926a323a0f4266a59017db9337460898a10429a8"
+    },
+    {
+     "probe_nm": "37/256",
+     "regions": 4,
+     "topology_sha256": "bcffc38f74f6300438fc2de2b91df755b531ef1532ebcc452fcf6ccee63cc32b"
+    },
+    {
+     "probe_nm": "77/512",
+     "regions": 4,
+     "topology_sha256": "8bbc69c1107609a03e5aca5a5cfcefa45b881a9f779f947a7eb61ade629600b0"
+    },
+    {
+     "probe_nm": "157/1024",
+     "regions": 4,
+     "topology_sha256": "cdaa94087ce92ef2ed46108f3ce9fe62976ce1ab4b2a8435e3d83102c73b932a"
+    },
+    {
+     "probe_nm": "317/2048",
+     "regions": 0,
+     "topology_sha256": "4633b2d31bcd0b058a68a7c127828fce5063a420bfef1b30c7bc67a0c6dddac4"
+    },
+    {
+     "probe_nm": "631/4096",
+     "regions": 4,
+     "topology_sha256": "c7ca259163d89b86434ebdcb85402ae2eca0630d47f77379362705660c12216a"
+    },
+    {
+     "probe_nm": "1265/8192",
+     "regions": 4,
+     "topology_sha256": "e1f482f53b9680df4c499124dbad859f8303c4a821d9dec8448f94cfc24df185"
+    },
+    {
+     "probe_nm": "2533/16384",
+     "regions": 0,
+     "topology_sha256": "060ab6261dbd07a7873475c9483b5f4c7569d353f521b858dca6c9b6fcdec997"
+    },
+    {
+     "probe_nm": "5063/32768",
+     "regions": 0,
+     "topology_sha256": "aa9118aa2940f937d045603a5623aaa21c0957f48c188ba6111c6b47f4187e1b"
+    },
+    {
+     "probe_nm": "10123/65536",
+     "regions": 4,
+     "topology_sha256": "db33dc5ea2dc43f98baa6eec7cce8eb50bc05ec403aa70eee967d3d8a95e4d82"
+    },
+    {
+     "probe_nm": "20249/131072",
+     "regions": 4,
+     "topology_sha256": "c7ea7d2b0ca76bed78b11da5018d76fe421d66b7996032110797e469243929a9"
+    },
+    {
+     "probe_nm": "40501/262144",
+     "regions": 4,
+     "topology_sha256": "ffaa37faef3375ac4ecacb94bc60b915941182d0cec9ec268001159daa15cfc6"
+    },
+    {
+     "probe_nm": "81005/524288",
+     "regions": 4,
+     "topology_sha256": "0ad74e7190143659adcd3450df3fc464f2c96b7a94df1b55b9d4865a1638a422"
+    }
+   ]
+  }
+ },
+ "reference_sha256": "27f9aa178cecf3d847327b718f84732d2d1a83f9cf216e8aa17eead56ac26170",
+ "schema": "topomt.benchlab.four-window-extinction/1"
+}

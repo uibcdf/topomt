@@ -46,6 +46,7 @@ long_pore/index
 flat_slab/index
 branched_tube_y/index
 four_arm_crossing/index
+chamber_with_four_windows/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
 channel_with_wide_blind_side_arm/index
@@ -117,6 +118,7 @@ Volume definitions and precision <volume_measurements>
 | [Argon lattice slab](flat_slab/index.md) | Can the probe occupy enclosed gaps between atoms on a flat slab? | Twenty-five exact enclosed regions at 1.4 Å and complete exclusion at 2.2 Å. |
 | [Three-arm tube junction](branched_tube_y/index.md) | Do the three arms stay connected, and can their openings locate the fork? | Three checked exits at both probes. At 2.4 Å compare the [hop estimate](branched_tube_y/junction.ipynb) with the [probability of each exit](branched_tube_y/first_exit.ipynb). Six neighboring pockets disappear. |
 | [Four-arm crossing](four_arm_crossing/index.md) | Can four complete mouths be assigned to a single local junction? | The independent atomic reference and the measured graph cut separate the four terminal arms at one crossing. |
+| [Chamber behind four windows](chamber_with_four_windows/index.md) | How much space survives behind the same four closed necks? | Both junctions have degree four. Enlarging the center extends the last connected remnants from about 1.5451 to 1.9312 Å. |
 | [Two nearby junctions](paired_channel_junctions/index.md) | Can four mouths belong to two local forks? | Two degree-three junctions with the correct arms and one inner corridor are resolved at two detour widths. The bands merge at larger widths. |
 | [Channel with a blind side arm](channel_with_blind_side_arm/index.md) | Must a probe return through the same window to leave the arm? | Closing the sole interior window leaves the distal point in a void. On the original DFN, 20 side regions attach to a single through-route region. |
 | [Side arm that rejoins the channel](channel_with_rejoining_side_arm/index.md) | Can an uphill trap lie in a true return passage? | A one-atom change opens a second window and a checked circuit. All six distal regions occur on simple through routes and none can exit under either uphill orientation. |

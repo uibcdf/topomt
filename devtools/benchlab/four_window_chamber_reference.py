@@ -21,6 +21,7 @@ from devtools.reference_validator.volume_request import VolumeRequest
 CASE = LAB / 'chamber_with_four_windows'
 INPUT_SHA = 'af76cb98082e0ba24a3e8bf1b4d242a5f51f3c3be1a3dcab14992fd86899da6c'
 PROTOCOL_SHA = '3308225c08fdea96f5ed53ac45af0a43611885e7aa75f902392cf681175d8ff7'
+REFERENCE_SHA = '27f9aa178cecf3d847327b718f84732d2d1a83f9cf216e8aa17eead56ac26170'
 STATES = ('crossing', 'chamber')
 
 
@@ -38,7 +39,7 @@ def spec() -> dict:
     return cfg
 
 
-def fixture(state: str, probe_nm: float) -> Model:
+def fixture(state: str, probe_nm: float | Fraction) -> Model:
     """Receive one full-hull model, preserving the original source atom IDs."""
     cfg = spec()
     model, parent, _ = atomic_fixture(cfg['parent_case'])
@@ -204,8 +205,65 @@ def study() -> dict:
     )
 
 
+def extinction() -> dict:
+    """Bisect the survival of any central free volume using checked all-atom topology."""
+    raw = (CASE / 'reference_v1.json').read_bytes()
+    if sha256(raw).hexdigest() != REFERENCE_SHA:
+        raise ValueError('Extinction refinement requires the fixed eight-radius sweep')
+    profiles = {}
+    box, _, _ = registration()
+    width = Fraction(1, 100_000)
+    for state, rows in json.loads(raw)['profiles'].items():
+        occupied = max(
+            (r for r in rows if r['central']['regions']), key=lambda r: r['probe_nm']
+        )
+        empty = min(
+            (r for r in rows if not r['central']['regions']),
+            key=lambda r: r['probe_nm'],
+        )
+        low, high = map(Fraction, (occupied['probe_nm'], empty['probe_nm']))
+        if not low < high:
+            raise ValueError(
+                'A decreasing free set must have an occupied-to-empty bracket'
+            )
+        cuts = [
+            dict(
+                probe_nm=str(Fraction(r['probe_nm'])),
+                regions=r['central']['regions'],
+                topology_sha256=r['central']['topology_sha256'],
+            )
+            for r in (occupied, empty)
+        ]
+        model = replace(fixture(state, low), domain=box)
+        while high - low > width:
+            mid = (high + low) / 2
+            trial = replace(model, probe=mid)
+            receipt = verify(trial, topology_certificate(trial))
+            count = receipt['n_components']
+            cuts.append(
+                dict(
+                    probe_nm=str(mid),
+                    regions=count,
+                    topology_sha256=receipt['certificate_sha256'],
+                )
+            )
+            if count:
+                low = mid
+            else:
+                high = mid
+        profiles[state] = dict(critical_radius_nm=[str(low), str(high)], cuts=cuts)
+    return dict(
+        schema='topomt.benchlab.four-window-extinction/1',
+        reference_sha256=REFERENCE_SHA,
+        maximum_width_nm=str(width),
+        profiles=profiles,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--extinction', action='store_true')
     args = parser.parse_args()
-    args.output.write_text(json.dumps(study(), sort_keys=True, indent=1) + '\n')
+    result = extinction() if args.extinction else study()
+    args.output.write_text(json.dumps(result, sort_keys=True, indent=1) + '\n')

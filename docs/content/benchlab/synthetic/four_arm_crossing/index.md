@@ -3,6 +3,8 @@
 Four mouths can surround one crossing or two separate forks. This control
 puts the four corridors through one point. Its [paired-junction companion](../paired_channel_junctions/index.md)
 keeps the same atom count, spacing, sphere radii and number of mouths.
+The [four-window chamber](../chamber_with_four_windows/index.md) keeps the
+same arms and changes only two cap radii to measure central enlargement.
 
 ## The atomic reference
 
