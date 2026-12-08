@@ -1,0 +1,41 @@
+{
+  "case": "chamber_with_unequal_necks",
+  "version": 1,
+  "length_unit": "nm",
+  "domain": "closed convex hull of all sixteen atomic centers",
+  "contact": "strictly positive clearance from every expanded atomic ball",
+  "atom_columns": ["source_id", "x", "y", "z", "radius"],
+  "atoms": [
+    [0, -0.65625, -0.375, -0.375, 0.25],
+    [1, -0.65625, -0.375,  0.375, 0.25],
+    [2, -0.65625,  0.375, -0.375, 0.25],
+    [3, -0.65625,  0.375,  0.375, 0.25],
+    [4, -0.28125, -0.375, -0.375, 0.296875],
+    [5, -0.28125, -0.375,  0.375, 0.296875],
+    [6, -0.28125,  0.375, -0.375, 0.296875],
+    [7, -0.28125,  0.375,  0.375, 0.296875],
+    [8,  0.28125, -0.375, -0.375, 0.34375],
+    [9,  0.28125, -0.375,  0.375, 0.34375],
+    [10, 0.28125,  0.375, -0.375, 0.34375],
+    [11, 0.28125,  0.375,  0.375, 0.34375],
+    [12, 0.65625, -0.375, -0.375, 0.25],
+    [13, 0.65625, -0.375,  0.375, 0.25],
+    [14, 0.65625,  0.375, -0.375, 0.25],
+    [15, 0.65625,  0.375,  0.375, 0.25]
+  ],
+  "mouth_points": {"left": [-0.65625, 0, 0], "right": [0.65625, 0, 0]},
+  "sections": [
+    {"name": "left_vestibule", "x_nm": [-0.65625, -0.28125], "anchor_nm": [-0.5625, 0, 0]},
+    {"name": "chamber_left", "x_nm": [-0.28125, 0], "anchor_nm": [-0.0625, 0, 0]},
+    {"name": "chamber_right", "x_nm": [0, 0.28125], "anchor_nm": [0.03125, 0, 0]},
+    {"name": "right_vestibule", "x_nm": [0.28125, 0.65625], "anchor_nm": [0.5625, 0, 0]}
+  ],
+  "probe_radii_nm": [0.236, 0.232, 0.188, 0.184],
+  "requested_relative_width": "1/16777216",
+  "full_hull_predictions": [
+    {"regions": 3, "open_necks": [], "reachable_from_left": ["left_vestibule"], "reachable_from_right": ["right_vestibule"]},
+    {"regions": 2, "open_necks": ["left"], "reachable_from_left": ["left_vestibule", "chamber_left", "chamber_right"], "reachable_from_right": ["right_vestibule"]},
+    {"regions": 2, "open_necks": ["left"], "reachable_from_left": ["left_vestibule", "chamber_left", "chamber_right"], "reachable_from_right": ["right_vestibule"]},
+    {"regions": 1, "open_necks": ["left", "right"], "reachable_from_left": ["left_vestibule", "chamber_left", "chamber_right", "right_vestibule"], "reachable_from_right": ["left_vestibule", "chamber_left", "chamber_right", "right_vestibule"]}
+  ]
+}
