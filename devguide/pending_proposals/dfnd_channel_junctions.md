@@ -775,3 +775,61 @@ python -m devtools.benchlab.neck_control_reference "$out/reference.json.gz"
 python -m devtools.benchlab.neck_control_scores "$out/reference.json.gz" "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/neck_scores_v1.json"
 ```
+
+## What does a bent arm do to undecided chamber regions?
+
+The [elbow protocol](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_protocol.md)
+fixed two positions for an east-to-north turn on the same lattice before
+either prediction. The five original straight-arm exemplars, probe
+schedule and policies were frozen. Both strict backends agreed on the
+full graph observations and open supports. The prediction archive was
+committed before revealing the spatial reference. The earlier straight
+predictions and scores also reproduce byte for byte after sharing the
+graph and identity checks.
+
+* At 0.9375 Å, the all-atom checker finds one component with four
+  distinct exterior patches and a connected chamber with four windows.
+  Exact path segments certify passage around both bends. The two
+  structures have identical open central free sets because all five
+  changed balls miss the central box. At 1.25 and 1.328125 Å the finite
+  hulls contain eight or nine sealed components depending on the bend
+  position. Cross-radius tracking selects the reference's single central
+  component in all four closed cuts.
+* Near bend (5 Å). Of four hop ties, two have a strict arm vote from
+  their relative mouth distances and both are entirely exterior. The
+  other two have equal votes and together occupy 0.072198 Å³ entirely
+  inside. Raw mouth distances would admit one exterior tie.
+* Far bend (7.5 Å). Both hop ties have equal relative votes and lie
+  wholly inside. In both structures excluding the undecided votes misses
+  0.072198 Å³ and including them gives zero missed and zero excess
+  volume in the independent partition. The upper bounds on these
+  zeros are exactly zero.
+
+All four undecided votes have offsets `[-1, 3, 3, 5]` and nearest-class
+distances 2 and 2. The four source atoms place the pair of near-bend
+regions at the north window, and the far-bend pair at the south window.
+The preceding long straight arm had the same profile at the east window.
+These controls add evidence across arm layouts for that signature. An
+exterior **equal profile vote** remains unobserved. A candidate next
+control under #179 is a lateral enlargement immediately outside one
+window, with a certified separating plane at closure and a separately
+registered open central volume. Keep both policies available for study
+and discuss a public change with the maintainer. Stage 5 remains partial.
+[BenchLab results and reader](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md)
+
+To reproduce the two bends, use a private output directory and one worker.
+The scorer checks the model, graph, sealed component and digest identities.
+On Ixtlilton the two-backend predictions took 8.5 s and the independent
+reference took 151 s for both inputs combined. Each process peaked below
+170 MiB of resident memory.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.four_window_elbows "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/elbow_predictions_v1.json.gz"
+python -m devtools.benchlab.elbow_evaluation reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/elbow_reference_v1.json.gz"
+python -m devtools.benchlab.elbow_evaluation score "$out/reference.json.gz" "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/elbow_scores_v1.json"
+```

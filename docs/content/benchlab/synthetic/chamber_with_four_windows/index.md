@@ -106,8 +106,9 @@ The [paired neck and mouth controls](neck_controls.md) move one physical
 constriction or extend the arm beyond it. They test the resulting change
 in the chamber boundary against independent volumes for each arm.
 
-The [bent-arm protocol](elbow_protocol.md) tests whether including a
-region with equal chamber and arm votes can add space outside the chamber.
+The [bent-arm controls](elbow_controls.md) put two exterior mouths on
+the same face. They show which distance ties lie in the arms and how
+much accessible chamber volume depends on the undecided votes.
 
 ```{toctree}
 :hidden:
@@ -116,5 +117,5 @@ protocol
 study
 lineage
 neck_controls
-elbow_protocol
+elbow_controls
 ```

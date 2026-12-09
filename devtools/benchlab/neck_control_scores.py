@@ -4,6 +4,8 @@ import argparse
 import gzip
 import json
 from collections import defaultdict
+from dataclasses import replace
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
@@ -67,7 +69,7 @@ def _carrier_inputs(data, supports):
     return carriers, masks, groups
 
 
-def _component_checks(state, predicted, ref, base):
+def _component_checks(source, box, predicted, ref, base):
     chosen = {
         r['probe_nm']: r['chosen_ids']
         for r in predicted.get('lineage', {}).get('rows', [])
@@ -76,10 +78,14 @@ def _component_checks(state, predicted, ref, base):
     for native, truth in zip(predicted['cuts'], ref['cuts'], strict=True):
         r = native['probe_nm']
         hull, center = truth['hull'], truth['central']
-        if r != truth['probe_nm'] or native['model_sha256'] != hull['model_sha256']:
+        cut = replace(source, probe=Fraction(r))
+        if (
+            r != truth['probe_nm']
+            or native['model_sha256'] != hull['model_sha256']
+            or cut.digest != hull['model_sha256']
+            or replace(cut, domain=box).digest != center['model_sha256']
+        ):
             raise ValueError('Different models for selection and physical validation')
-        source = model(state, r)
-        box, _, _ = landmarks(state, source)
         row = dict(
             probe_nm=r,
             incidence_agrees=sorted(native['incidence'])
@@ -92,7 +98,7 @@ def _component_checks(state, predicted, ref, base):
             if data.dfn.parameters['result_key'] != native['result_key']:
                 raise ValueError('Wrong closed graph')
             actual = inside_components(
-                source, data.dfn.region_graph, box, central_openings=center['openings']
+                cut, data.dfn.region_graph, box, central_openings=center['openings']
             )
             row.update(
                 chosen=chosen[r],
@@ -256,7 +262,8 @@ def evaluate(reference_file: Path) -> dict:
         open_graph = native_data(source, backend='python')
         if open_graph.dfn.parameters['result_key'] != p['cuts'][0]['result_key']:
             raise ValueError('Wrong open graph for evaluation')
-        checks = _component_checks(state, p, ref, open_graph)
+        box, _, _ = landmarks(state, source)
+        checks = _component_checks(source, box, p, ref, open_graph)
         states[state] = dict(status=p['status'], checks=checks, scores={})
         if p['status'] == 'selected':
             carriers, masks, groups = _carrier_inputs(open_graph, p['supports'])
