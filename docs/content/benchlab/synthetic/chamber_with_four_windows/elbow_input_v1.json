@@ -1,0 +1,16 @@
+{
+  "schema": "topomt.benchlab.four-window-elbow/1",
+  "calibration_predictions_sha256": "b1d2694c70b980e76af5cb114c6d2350c209c8e1b70be97388d13ac4a2f1e38f",
+  "half_grid": [4, 2, 1],
+  "spacing_nm": 0.25,
+  "atom_ids": "full_lattice_lexicographic",
+  "atom_radius_nm": 0.125,
+  "cap_sites_lattice": [[0, 0, -1], [0, 0, 1]],
+  "cap_radius_nm": 0.0625,
+  "probe_radii_nm": [0.09375, 0.125, 0.1328125],
+  "fixed_vacant_segments": [[[-4, 0, 0], [0, 0, 0]], [[0, -2, 0], [0, 2, 0]]],
+  "east_elbows_lattice": {"near_elbow": [2, 0, 0], "far_elbow": [3, 0, 0]},
+  "turned_outlet_y_lattice": 2,
+  "central_half_grid": [1, 1, 1],
+  "absolute_volume_width_nm3": "1/1000000000"
+}
