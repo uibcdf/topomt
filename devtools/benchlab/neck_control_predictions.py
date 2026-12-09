@@ -101,7 +101,16 @@ def class_distances(profile: list, calibration: dict) -> dict:
 def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
     """Track a junction across the three cuts and record its tied mouth profiles."""
     radii = config()['probe_radii_nm']
-    base = native_data(model(state, radii[0]), backend=backend)
+    return _observe_model(model(state, radii[0]), radii, backend=backend)
+
+
+def _observe_model(
+    source: Model, radii: list, *, backend: Literal['python', 'rust']
+) -> dict:
+    """Apply the same graph-only protocol to a fixed structure across probe cuts."""
+    if source.probe != Fraction(radii[0]):
+        raise ValueError('The starting model must use the first registered probe')
+    base = native_data(source, backend=backend)
     cuts = [
         base,
         *(
@@ -117,7 +126,7 @@ def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
             dict(
                 probe_nm=r,
                 result_key=data.dfn.parameters['result_key'],
-                model_sha256=model(state, r).digest,
+                model_sha256=replace(source, probe=Fraction(r)).digest,
                 incidence=[len(c['opening_ids']) for c in graph['components']],
                 regions=len(graph['nodes']),
             )
