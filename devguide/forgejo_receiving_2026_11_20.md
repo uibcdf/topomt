@@ -61,6 +61,8 @@ its resolution keeps the Forgejo tracker and the recovered scientific checkpoint
 with the current receiving record as the entry point. The synchronized common
 guide and existing `ISSUE_TRACKING.md` are retained byte for byte.
 Local safety ref: `checkpoint/forgejo-before-local-receiving-2026-11-20`.
+On 2026-12-10 the same branch name was also saved on Forgejo at the
+pre-integration Forgejo tip `4b4d614`, already an ancestor of `main`.
 
 No claim is made that Forgejo equals GitHub's current HEAD: GitHub was not
 queried. The old `gh-pages` remote-tracking ref is public-documentation history,

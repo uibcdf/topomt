@@ -31,7 +31,8 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Refine the stage 5 Y-junction on the graph, Forgejo #179.**
+**Stage 5, four-window chamber boundary.** The [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+records the verified starting point and next control under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
 The [four-window lineage study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md)
 now identifies the central remnant without using its location, including in
 an asymmetric one-cap transfer. In the [paired neck and mouth controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
@@ -44,7 +45,7 @@ repeat the same undecided profile at two other windows and correctly
 exclude two exterior hop ties. Test a change immediately outside a window
 before deciding how to expose an unknown profile or promote a public rule.
 
-The first hop estimator misses its spatial tolerance. The opening fronts
+On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
 origin. The three entry-specific walks independently place an immediate

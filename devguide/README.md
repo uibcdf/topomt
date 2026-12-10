@@ -1,6 +1,9 @@
 # TopoMT development documentation
 
-For scientific development, start with the [Topography contract](topography_conceptual_contract.md) and the [current BenchLab checkpoint](DFND/notebook_laboratory_checkpoint.md). Superseded proposals are indexed in the [design archive](design_archive/README.md).
+To resume DFND development, start with the [current BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+It identifies the last verified result, the command to check it and the next proposed experiment.
+The [Topography contract](topography_conceptual_contract.md) describes public findings.
+Superseded proposals are indexed in the [design archive](design_archive/README.md).
 
 Use the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
 for the current checkout, recovered local work, private development assets and

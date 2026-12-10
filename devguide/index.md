@@ -5,7 +5,7 @@ The guide separates current contracts and work from dated scientific evidence.
 Repository code, manifests and executed receipts remain authoritative for their
 respective boundaries.
 
-For the public vocabulary start with the [feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography conceptual contract](topography_conceptual_contract.md). The [native object model](DFND/object_model.md) explains the relation to DFND. The [BenchLab checkpoint](DFND/notebook_laboratory_checkpoint.md) owns the active scientific sequence, including the pending decision on promotion in the two cubic lattices.
+For the public vocabulary start with the [feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography conceptual contract](topography_conceptual_contract.md). The [native object model](DFND/object_model.md) explains the relation to DFND. The [BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation) identifies the active experiment, its owning issue and the saved evidence. The same checkpoint tracks other open decisions, including promotion in the two cubic lattices.
 
 **Forgejo receiving — 2026-11-20:** read the
 [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md) and

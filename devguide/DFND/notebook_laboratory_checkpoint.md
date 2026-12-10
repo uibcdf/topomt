@@ -20,23 +20,62 @@ atomic coordinates while the probe moves. Changes of molecular conformation
 across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
-## Where to resume implementation (2026-12-08)
+## Where to resume implementation
 
-Under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), the
-[paired notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_comparison.ipynb)
-now tests the five ties from the [original chamber study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).
-Moving the east neck adds 3.870102 Å³ of central space in the registered
-east strip. Moving only the mouth preserves the chamber. Counting the two
-tied votes from the four relative mouth distances reproduces its spatial
-support in both tests. Excluding them misses 0.072198 Å³ in the long
-arm. In the [bent-arm notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/inspect_elbow.ipynb)
-two more pairs of equal votes lie wholly inside the center. Both pairs
-have the same sorted profile as the original eastern pair, this time
-at the north and south windows. At the nearer bend two further hop ties
-lie outside and receive a strict arm vote. Keep the two profile policies
-visible. A future discriminating control would change the space immediately
-outside one window while retaining a separately verifiable physical
-boundary. Local enlargement retains its own acceptance criterion.
+**Handoff reviewed on 2026-12-10.** The active question in stage 5 is
+whether an equal vote from the four relative mouth distances can assign
+part of an arm to the central chamber. [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+owns the experiment and the decision about a public chamber rule.
+
+**Last completed experiment.** In the two bent-arm controls, the strict
+Python and Rust DFNs agree with the independent all-atom reference on
+the component and mouth counts at all three probe radii. The four regions
+with equal profile votes lie inside the open chamber. Excluding them misses
+0.072198 Å³ in each structure. Including them gives zero missed and zero
+excess volume. The nearer bend also has two exterior regions tied on the
+initial hop distance. Both receive a strict arm vote in the second step.
+All four equal votes repeat the same profile, `[-1, 3, 3, 5]`, observed
+earlier in the straight long arm. [Results and region-by-region notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md)
+
+**Resume from the saved evidence.** The experiment has three fixed revisions.
+[Protocol and atoms](https://git.uibcdf.org/MolI/topomt/commit/5f92e1e8af85ea36859dfc98b45ce92a4a4b9d3d)
+precede the [graph predictions](https://git.uibcdf.org/MolI/topomt/commit/6f9ec3ff1ed9aaf778e127c48bb0fa811f556fc7).
+The [validated result](https://git.uibcdf.org/MolI/topomt/commit/990cae4a9ef98149fcc9bc4fa18f7a1702a3098d)
+includes the reference, scores and executed notebook. The notebook and its
+four input files are versioned together. From the checkout root in
+`MolI_dev@3.14`, run the tests for the saved geometry, artifact
+identities and outcomes.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_four_window_elbows.py
+```
+
+All five tests passed from a clean checkout of `990cae4` on 2026-12-10
+using the versioned case files and the development environment.
+
+For a fresh computation, the [reproduction commands](../pending_proposals/dfnd_channel_junctions.md#what-does-a-bent-arm-do-to-undecided-chamber-regions)
+use one worker, temporary outputs and both strict backends. The
+[Rust companion](../../devtools/benchlab/rust_clipping/README.md) supplies
+the compiled backend. The result revision passed 67 focused tests and a
+strict documentation build covering 292 HTML pages.
+
+**Next proposed control.** Register a lateral enlargement immediately outside
+one of the four windows. Specify the open central volume to measure and the
+window plane that must seal at closure. Freeze the predictions of both
+existing tie policies before revealing the independent reference. Measure
+inside and outside volume for every initial hop tie and report whether any
+equal profile vote has positive exterior volume. A run with no equal votes
+is informative about the geometry and leaves that question open. Review a
+discrepancy with the maintainer before changing DFND or its promotion policy.
+
+### Earlier controls and other open decisions
+
+The [paired straight-arm controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
+tested the five ties from the [original chamber study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).
+Moving the east neck added 3.870102 Å³ of central space in the registered
+east strip. Moving only the mouth preserved the chamber. Excluding equal
+profile votes missed 0.072198 Å³ in the long arm. Local enlargement retains
+its own acceptance criterion.
 
 Under [Forgejo #178](https://git.uibcdf.org/MolI/topomt/issues/178), the internal
 point query now finds the shell origin's opening at 1.4 Å, enclosure at 3.0 Å
