@@ -833,3 +833,47 @@ cmp "$out/reference.json.gz" "$case_dir/elbow_reference_v1.json.gz"
 python -m devtools.benchlab.elbow_evaluation score "$out/reference.json.gz" "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/elbow_scores_v1.json"
 ```
+
+## Widen one or both flanks just outside the window
+
+The [window expansion controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_expansion.md)
+hold the long straight arm's hull, atom centers, source atom IDs and distal
+mouth fixed. At the first station past the east window, one model makes
+a flank atom smaller and the other does the same on both sides. Commit
+`1f52b3d` fixes the geometry and protocol. Commit `df87bd4` fixes the
+matching Python and Rust observations before any spatial evaluation.
+
+At 0.9375 Å the positive lateral path checks and whole-hull volumes
+certify 1.580297 Å³ of new exterior space for one flank and 3.160594 Å³
+for both. Every changed exclusion ball misses the central box. The
+central accessible set and the unweighted open DFN, matched by source
+atoms, coincide with the original long arm's. Four distinct mouths and
+four local windows are independently checked. At 1.25 and 1.328125 Å the
+full-hull component counts are 7 and 8. At both larger radii the
+independent reference and graph lineage locate the same single sealed
+central component in each model.
+
+Both treatments repeat two central equal votes with `[-1, 3, 3, 5]`.
+Their union adds 0.072198 Å³ of captured volume with exactly zero upper
+bound on excess. The initial hop tie on region 37 has 0.036099 Å³
+entirely in an arm and receives a strict arm vote from the relative
+profile. The treatment alters local volumes with no change in unweighted
+connectivity. The question of exterior volume in an equal profile vote
+remains open. Stage 5 remains partial and the handoff under #179 proposes
+a window-adjacent edit that introduces an exterior wet region or adjacency.
+
+Reproduce with both strict backends and a private temporary output
+directory. On one Ixtlilton CPU the prediction, reference and score
+took 8.5, 134.9 and 14.9 seconds for both treatments. Each peak process
+resident size was below 170 MiB.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.window_expansion "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/window_expansion_predictions_v1.json.gz"
+python -m devtools.benchlab.window_expansion_evaluation reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/window_expansion_reference_v1.json.gz"
+python -m devtools.benchlab.window_expansion_evaluation score "$out/reference.json.gz" "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/window_expansion_scores_v1.json"
+```

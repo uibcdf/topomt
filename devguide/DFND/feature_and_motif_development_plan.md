@@ -42,8 +42,11 @@ recover the registered chamber in both held-out structures. The two
 unresolved votes in that pair occur in a single arm and both are physically
 central. The [bent-arm controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md)
 repeat the same undecided profile at two other windows and correctly
-exclude two exterior hop ties. Test a change immediately outside a window
-before deciding how to expose an unknown profile or promote a public rule.
+exclude two exterior hop ties. The [window expansion controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_expansion.md)
+add accessible volume just past the east window while preserving the
+unweighted graph and the central boundary. A local edit that introduces a
+new exterior region or adjacency would test a change in connectivity
+before a public rule is selected.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

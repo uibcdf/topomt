@@ -27,7 +27,37 @@ whether an equal vote from the four relative mouth distances can assign
 part of an arm to the central chamber. [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
-**Last completed experiment.** In the two bent-arm controls, the strict
+**Last completed experiment.** Widening one or both flanks immediately
+outside the east window gained 1.580297 and 3.160594 Å³ in the arm at
+0.9375 Å. Both models preserve the open chamber and the unweighted
+graph matched by source atoms. The two equal votes per treatment repeat
+`[-1, 3, 3, 5]` and lie entirely inside the chamber. Including them
+recovers the complete chamber with zero excess volume. The exterior hop
+tie receives a strict arm vote. The independent reference and DFND also
+locate the same enclosed central component at both larger radii.
+[Window expansion measurements and notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_expansion.md)
+
+**Resume from the window expansion evidence.** The
+[registered inputs and protocol](https://git.uibcdf.org/MolI/topomt/commit/1f52b3dabe2a2100ab625d568402919a31e16aa7)
+and [frozen graph predictions](https://git.uibcdf.org/MolI/topomt/commit/df87bd4d23598c7527f280d564482fd12a62d338)
+precede the checked volumes. Run the saved-evidence checks from the
+checkout root with `MolI_dev@3.14`.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_window_expansion.py
+```
+
+The [developer record](../pending_proposals/dfnd_channel_junctions.md#widen-one-or-both-flanks-just-outside-the-window)
+contains the complete replay commands. The next proposed control under #179
+would introduce a new exterior wet region or shared-face adjacency near one
+window while preserving an independently measurable central volume and
+verified closure. Freeze the treatments and both tie policies before scoring.
+Review any discrepancy with the maintainer before changing DFND or its
+promotion policy.
+
+### Earlier controls and other open decisions
+
+In the two bent-arm controls, the strict
 Python and Rust DFNs agree with the independent all-atom reference on
 the component and mouth counts at all three probe radii. The four regions
 with equal profile votes lie inside the open chamber. Excluding them misses
@@ -37,7 +67,7 @@ initial hop distance. Both receive a strict arm vote in the second step.
 All four equal votes repeat the same profile, `[-1, 3, 3, 5]`, observed
 earlier in the straight long arm. [Results and region-by-region notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md)
 
-**Resume from the saved evidence.** The experiment has three fixed revisions.
+The bent-arm experiment has three fixed revisions.
 [Protocol and atoms](https://git.uibcdf.org/MolI/topomt/commit/5f92e1e8af85ea36859dfc98b45ce92a4a4b9d3d)
 precede the [graph predictions](https://git.uibcdf.org/MolI/topomt/commit/6f9ec3ff1ed9aaf778e127c48bb0fa811f556fc7).
 The [validated result](https://git.uibcdf.org/MolI/topomt/commit/990cae4a9ef98149fcc9bc4fa18f7a1702a3098d)
@@ -58,17 +88,6 @@ use one worker, temporary outputs and both strict backends. The
 [Rust companion](../../devtools/benchlab/rust_clipping/README.md) supplies
 the compiled backend. The result revision passed 67 focused tests and a
 strict documentation build covering 292 HTML pages.
-
-**Next proposed control.** Register a lateral enlargement immediately outside
-one of the four windows. Specify the open central volume to measure and the
-window plane that must seal at closure. Freeze the predictions of both
-existing tie policies before revealing the independent reference. Measure
-inside and outside volume for every initial hop tie and report whether any
-equal profile vote has positive exterior volume. A run with no equal votes
-is informative about the geometry and leaves that question open. Review a
-discrepancy with the maintainer before changing DFND or its promotion policy.
-
-### Earlier controls and other open decisions
 
 The [paired straight-arm controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
 tested the five ties from the [original chamber study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/track_chamber.ipynb).

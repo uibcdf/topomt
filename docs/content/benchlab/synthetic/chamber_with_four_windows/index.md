@@ -110,6 +110,10 @@ The [bent-arm controls](elbow_controls.md) put two exterior mouths on
 the same face. They show which distance ties lie in the arms and how
 much accessible chamber volume depends on the undecided votes.
 
+The [window expansion controls](window_expansion.md) widen one or both
+flanks immediately beyond the east window. They measure whether that
+extra space changes the chamber boundary inferred from the graph.
+
 ```{toctree}
 :hidden:
 
@@ -118,4 +122,5 @@ study
 lineage
 neck_controls
 elbow_controls
+window_expansion
 ```
