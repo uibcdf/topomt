@@ -38,3 +38,12 @@ protocol
 focused_reference_protocol
 inspect
 ```
+
+## Complete hull inventory
+
+The independent exhaustive check finds six wet components and five
+exterior openings. The center belongs to the component with zero
+openings. The component-to-opening inventory and the memberships
+of the three axial anchors agree with the strict native observation.
+
+{download}`Independent full-hull inventory <full_reference_v1.json.gz>`

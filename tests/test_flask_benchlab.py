@@ -7,7 +7,7 @@ import pytest
 
 from devtools.benchlab.catalog_reference import uniform_pdb_model
 from devtools.benchlab.catalog_topology import ROOT, STUDIES
-from devtools.benchlab.flask_necks import PDBS, PROBE, RADIUS
+from devtools.benchlab.flask_necks import PDBS, PROBE, RADIUS, compare_incidence
 
 
 @pytest.mark.parametrize(('case', 'count'), [('narrow', 94), ('wide', 114)])
@@ -43,3 +43,24 @@ def test_flask_public_chamber_matches_the_independent_access(
     assert native['chamber_agrees'] and native['witnesses_free']
     assert native['native']['midpoint_public_type'] == family
     assert native['native']['midpoint_public_children'] == mouths
+
+
+@pytest.mark.parametrize(
+    ('case', 'components', 'openings'), [('narrow', 6, 5), ('wide', 1, 1)]
+)
+def test_full_flask_hull_inventory_matches_the_saved_native_graph(
+    case, components, openings
+):
+    unit = STUDIES / f'flask_neck_{case}'
+    focused = json.loads(gzip.decompress((unit / 'reference_v1.json.gz').read_bytes()))
+    exhaustive = json.loads(
+        gzip.decompress((unit / 'full_reference_v1.json.gz').read_bytes())
+    )
+    native = json.loads(gzip.decompress((unit / 'dfnd_v1.json.gz').read_bytes()))
+    physical = exhaustive['physical']
+    assert physical['model_sha256'] == focused['model_sha256']
+    assert physical['regions'] == components
+    assert physical['openings'] == openings
+    comparison = compare_incidence(physical, native['native'])
+    assert all(comparison['anchor_checks'].values())
+    assert comparison['chamber_agrees'] and comparison['incidence_agrees']

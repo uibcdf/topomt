@@ -32,3 +32,12 @@ native anchors match the checked axial path.
 
 inspect
 ```
+
+## Complete hull inventory
+
+The independent exhaustive check finds one wet component with one
+exterior opening. All three axial anchors belong to that component.
+The incidence and anchor memberships agree with the strict native
+observation.
+
+{download}`Independent full-hull inventory <full_reference_v1.json.gz>`

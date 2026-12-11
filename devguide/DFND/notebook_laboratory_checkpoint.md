@@ -43,6 +43,13 @@ has a verified covered surface around the free center, and DFND
 registers a `Void` there. The [wide neck](../../docs/content/benchlab/synthetic/flask_neck_wide/index.md)
 lets a strict probe-center segment reach the hull and has one
 `Pocket` with one `Mouth`. Python and Rust agree on each case.
+Both exhaustive inventories and the native incidence agree. The
+narrow hull has six components and five exterior openings, with
+zero openings in the chamber. The wide hull has one component
+and one opening. The rerun used one worker and a 900 s CPU limit
+per process, with saved source-cell proposals. The narrow proposal
+and final check took 568.9 s and 57.9 s. The wide stages took
+542.1 s and 65.2 s. Each stage used under 150 MiB peak RSS.
 These controls qualify chamber access, separate from the
 four-mouth boundary-estimation question.
 
