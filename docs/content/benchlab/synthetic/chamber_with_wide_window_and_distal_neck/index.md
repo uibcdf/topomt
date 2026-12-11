@@ -41,6 +41,9 @@ unchanged west window's contact radius, identifies four. In the
 nearby-neck case it detects the blocked window at 2.5 Å. The next
 witness is excluded, so that observation supplies weaker evidence
 for a separation of two occupied spaces.
+The [subsequent span-volume check](../chamber_with_laterally_offset_window/index.md#a-span-retains-free-volume-after-its-witness-is-excluded)
+certifies a small sealed component in that same span despite the
+loss of its fixed witness.
 
 The wide-window control shows why the lateral scale can fail. Its
 east window at 2.5 Å remains open at the lateral cut, and an exact

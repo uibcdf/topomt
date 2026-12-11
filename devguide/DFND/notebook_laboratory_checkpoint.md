@@ -206,6 +206,22 @@ each, with up to two one-core jobs after the pilot and each below
 160 MiB peak RSS. Under #179, compare the sequence of changes in
 access with the section-area profile before promoting either cue.
 
+**Closure order and off-axis access.** The
+[laterally offset window](../../docs/content/benchlab/synthetic/chamber_with_laterally_offset_window/index.md)
+replays five east arms and adds an aperture with four cardinal atoms
+shifted laterally by 0.15625 Å. The first full-plane closure and
+the smallest open area select the same stations and match only two
+of six registered windows. In the offset case straight-segment
+contact occurs near 1.171875 Å and complete coverage near 1.328125 Å.
+The verifier certifies an off-axis path at 1.26953125 Å. The native
+and reference checks agree at both cuts. A targeted volume certificate
+finds 0.00028522 Å³ in the nearby-neck span whose witness is excluded.
+The scan, transfer checks, and targeted reference took about 29 s,
+68 s, and 5 s on one core per job, each below 160 MiB peak RSS.
+Under #179, test how multi-arm incidence and persistent span volumes
+can constrain a common chamber boundary without imposing a radius
+or an area threshold on each arm.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

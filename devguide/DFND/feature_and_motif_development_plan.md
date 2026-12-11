@@ -176,6 +176,16 @@ of occupied space and disappearance of a witness. Study the sequence
 of those events alongside bounded area and volume before treating a
 radius-dependent cut as a chamber boundary.
 
+The [closure-order study](../../docs/content/benchlab/synthetic/chamber_with_laterally_offset_window/index.md)
+finds that earliest closure and smallest open area select the same
+station in six arms, and recover two known windows. A displaced
+passage remains open beyond axial contact. A separate check shows
+that a span can retain positive free volume after its fixed witness
+is excluded. Carry the actual component attachments and clipped
+volumes into the next multi-arm comparison. Require consistent
+support for a common chamber across the arms before publishing
+individual window assignments.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
