@@ -3,7 +3,6 @@
 import argparse
 from dataclasses import replace
 from fractions import Fraction
-from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
 
@@ -13,7 +12,7 @@ from devtools.benchlab.component_scoped_lineage import CONTROLS
 from devtools.benchlab.elbow_evaluation import _four_distinct, _score_open
 from devtools.benchlab.elbow_evaluation import landmarks as elbow_landmarks
 from devtools.benchlab.four_window_chamber_reference import _measure
-from devtools.benchlab.geometric_votes import CASE, INPUT, PROTOCOL, _write, held_out
+from devtools.benchlab.geometric_votes import INPUT, PROTOCOL, _write, held_out
 from devtools.benchlab.neck_control_reference import landmarks
 from devtools.benchlab.neck_control_scores import _component_checks
 from devtools.benchlab.offset_window import config, model
@@ -27,6 +26,7 @@ from devtools.reference_validator.volume_request import VolumeRequest
 NECK_REFERENCE = '02883c7ee647455075085096d20cb84577463ec60b11b5b741e603ca50acefc9'
 ELBOW_REFERENCE = '81c7de222584aef27dbe7be6549e178c4218f54955cdcbe3a35de1482e307181'
 PREDICTIONS = '3163b6e31b61b49019b3a6771677018b98558272038b1f6ad95f7ee10c2d22a8'
+HELD_REFERENCE = '056915c07fe50d373979980636cde4dc1288102fa0e9d2c9eb55b2167ca8bd04'
 
 
 def _predictions() -> dict:
@@ -42,7 +42,10 @@ def reference() -> dict:
     cfg = config()
     h = Fraction(cfg['spacing_nm'])
     path = [
-        point(p) for p in [(0, 0, 0), (h, -3 * h / 16, 0), (2 * h, 0, 0), (4 * h, 0, 0)]
+        point((0, 0, 0)),
+        point((h, -3 * h / 16, 0)),
+        point((2 * h, 0, 0)),
+        point((4 * h, 0, 0)),
     ]
     budget = VolumeRequest(absolute_nm3=Fraction(cfg['absolute_volume_width_nm3']))
     cuts = []
@@ -116,10 +119,10 @@ def _evaluate_case(state, source, box, p, ref, qualified: bool) -> dict:
     return row
 
 
-def evaluate(reference_sha256: str) -> dict:
+def evaluate() -> dict:
     """Score the fixed candidate sets against the seven independently checked cases."""
     p = _predictions()['states']
-    held_reference = _read('geometric_votes_reference_v1.json.gz', reference_sha256)
+    held_reference = _read('geometric_votes_reference_v1.json.gz', HELD_REFERENCE)
     if (
         held_reference['input_sha256'],
         held_reference['protocol_sha256'],
@@ -185,7 +188,7 @@ def evaluate(reference_sha256: str) -> dict:
             neck=NECK_REFERENCE,
             elbow=ELBOW_REFERENCE,
             offset=OFFSET_REFERENCE,
-            held_out=reference_sha256,
+            held_out=HELD_REFERENCE,
         ),
         primary_transfer_passes=transfer,
         unit='nm**3',
@@ -198,10 +201,4 @@ if __name__ == '__main__':
     parser.add_argument('step', choices=('reference', 'score'))
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
-    if args.step == 'reference':
-        _write(args.output, reference())
-    else:
-        digest = sha256(
-            (CASE / 'geometric_votes_reference_v1.json.gz').read_bytes()
-        ).hexdigest()
-        _write(args.output, evaluate(digest))
+    _write(args.output, reference() if args.step == 'reference' else evaluate())

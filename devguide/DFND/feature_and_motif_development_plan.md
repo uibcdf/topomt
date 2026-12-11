@@ -54,7 +54,15 @@ entirely interior region to the arm at the open cut. The
 [whole-region limit](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
 measures that avoidable error separately from the error forced by
 regions crossing the box. Use those two targets when reviewing the
-next open-boundary criterion or a public chamber rule.
+next open-boundary criterion or a public chamber rule. The
+[geometric vote transfer](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md)
+tests two distances between free witnesses on seven matched models.
+The shared closed lineage agrees at all fourteen larger cuts.
+At the open cut both rules miss the north offset's misassigned
+region, include a wholly exterior region on the south offset and
+regress on all five old controls. The south offset misses central
+volume before any hop tie is resolved. Stage 5 needs a criterion
+that can examine the strict-hop assignment as well as the ties.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

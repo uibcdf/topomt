@@ -1058,3 +1058,49 @@ case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
 python -m devtools.benchlab.whole_region_limit "$out/limit.json"
 cmp "$out/limit.json" "$case_dir/whole_region_limit_v1.json"
 ```
+
+## Transfer of geometric votes between displaced windows
+
+The [registered protocol](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes_protocol.md)
+applies witness distances to initial hop ties. One rule weights
+transitions by outward-rounded Euclidean displacement. The other
+uses exact squared distance to the nearest seed witness. The
+relative-profile selection handles ties and unresolved intervals.
+The input and protocol were committed at `2f7d5a0` and the Python
+and Rust predictions at `d6cc574`, before computing the independent
+reference for the held-out south offset.
+
+The physical reference certifies the shifted aperture, four mouths on
+the same open component, four distinct central windows and a sealed
+central region at both larger radii. Four tiny sealed compartments
+coexist with the open component. The closed lineage agrees with the
+checked central identities on both larger cuts for all seven cases.
+
+The two distance rules produce the same seven selections. Both
+retain the north offset's misclassified interior tie and 0.148340 Å³
+total error. They also add an entirely exterior tie of 0.088139 Å³
+in the south offset, increasing total error from 0.104584 Å³ to
+0.192724 Å³. The five earlier controls all regress. The two rules
+fail the registered transfer criterion. The south offset also
+misses 0.096362 Å³ where changing the sole initial tie has no effect.
+Review the strict-hop support and the evidence carried by a window
+crossing before testing another boundary rule. Keep #179 open for
+the boundary and public promotion decision. [BenchLab evidence](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md)
+
+To replay in `MolI_dev@3.14`, use a one-worker Python and Rust build
+and an owned output directory.
+
+```bash
+python -B -m devtools.benchlab.geometric_votes "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/geometric_votes_predictions_v1.json.gz"
+python -B -m devtools.benchlab.geometric_vote_evaluation reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/geometric_votes_reference_v1.json.gz"
+python -B -m devtools.benchlab.geometric_vote_evaluation score "$out/scores.json.gz"
+cmp "$out/scores.json.gz" "$case_dir/geometric_votes_scores_v1.json.gz"
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_geometric_votes.py
+```
+
+The held-out reference took 80.6 s with 142 MiB peak RSS. Scoring all
+seven cases took 66.5 s with 172 MiB peak RSS. Each ran on one CPU on
+Ixtlilton. These measurements describe this bounded BenchLab run.
+The full CI and support matrix remain outside its qualification.

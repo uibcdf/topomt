@@ -22,11 +22,21 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-10.** Stage 5 now has a checked closed
-lineage and an open boundary error at the displaced window. The cost
-of a possible exterior equal vote remains unresolved.
+**Handoff reviewed on 2026-12-10.** Stage 5 has a checked closed
+lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
+
+**Geometric vote transfer.** At 0.9375 Å the held-out south offset
+has four mouths in one component, four separate cavities and a
+sealed central chamber at both larger radii. The two witness distance
+criteria produce the same selections across seven cases. They retain
+the north offset's 0.148340 Å³ error, add 0.088139 Å³ of exterior
+volume on the south offset and regress all five replay controls.
+The south offset already misses 0.096362 Å³ before its only initial
+hop tie is considered. Use both offsets before proposing another
+boundary criterion. The south offset requires examining the strict
+hop assignment as well as the ties. [BenchLab results](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md)
 
 **Current boundary result.** At 0.9375 Å the straight chamber is an
 exact union of whole regions. The offset chamber has a certified
@@ -34,8 +44,8 @@ minimum error of 0.026471 Å³ for a connected union. Correcting the
 vote on region 4 alone reduces the frozen relative-profile error by
 0.121869 Å³. Two other regions cross the north and south central-box
 faces. Recovering the exact physical box would require their partial
-supports. Their measured geometry is the criterion for evaluating
-the next estimator. [Whole-region error bounds](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
+supports. That bound applies to the original offset and its registered
+reference box. [Whole-region error bounds](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
 
 **Closed lineage.** Following the unique four-mouth component resolves
 the offset case's initial abstention. Both closed chamber identities
