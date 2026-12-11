@@ -1,0 +1,8 @@
+{
+  "schema": "topomt.benchlab.geometric-votes/1",
+  "offset_input_sha256": "57becf3611b167730256da48f9a916f7df19470898a677e616d94f8dd8a777a7",
+  "lineage_predictions_sha256": "7d2e97225baaef18f0d491f2d142328d3d28f715405f79692e3bc7056483c791",
+  "calibration_predictions_sha256": "b1d2694c70b980e76af5cb114c6d2350c209c8e1b70be97388d13ac4a2f1e38f",
+  "held_out_translation_lattice": [0, -0.1875, 0],
+  "length_interval_bits": 32
+}
