@@ -75,6 +75,11 @@ the independent components. The component containing the center and
 path endpoint accounts for 31 of those witnesses, all inside the
 registered chamber box.
 
+The [radius-dependent comparison](../chamber_with_wide_window_and_distal_neck/index.md)
+tests this cut alongside arms where the mouth closes first at a distal
+constriction and where the chamber window remains open at the same
+probe radius.
+
 [Inspect the anchor sweep in Jupyter](inspect.ipynb).
 {download}`Exact model <model_v1.json>` ·
 {download}`Start sweep and verified slab volumes <predictions_v1.json.gz>` ·

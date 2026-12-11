@@ -166,6 +166,16 @@ is covered. Test which radius-dependent changes provide independent
 evidence about a candidate window and where that evidence can
 qualify a selection from the area profile.
 
+The [radius-cut comparison](../../docs/content/benchlab/synthetic/chamber_with_wide_window_and_distal_neck/index.md)
+separates first loss of the east mouth anchor from later changes in
+the center-facing blocking plane. A probe scale tied to the west
+window improves the result on similar arms. A wider east window
+remains open at that scale, and a later cut can move past a valid
+boundary into the chamber. Retain the difference between a split
+of occupied space and disappearance of a witness. Study the sequence
+of those events alongside bounded area and volume before treating a
+radius-dependent cut as a chamber boundary.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

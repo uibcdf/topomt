@@ -1,0 +1,8 @@
+{
+  "schema": "topomt.benchlab.wide-window-and-distal-neck/1",
+  "parent_input_sha256": "56d0ca2572941b3397418d2177a2535b1d20e7a73f339648ab1f15066ca48340",
+  "open_probe_nm": "3/32",
+  "east_window_nm": "1/4",
+  "east_window_cardinal_radius_nm": "15/128",
+  "probe_cuts_nm": {"early": "29/256", "lateral": "65/512", "late": "17/128"}
+}

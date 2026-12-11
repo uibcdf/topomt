@@ -189,6 +189,23 @@ RSS, and took about 145 s and 55 s. Under #179, qualify window evidence
 from a radius-dependent loss of access and compare it with the
 area profile before choosing a center-independent boundary rule.
 
+**Loss of access as the probe grows.** The
+[wide-window transfer](../../docs/content/benchlab/synthetic/chamber_with_wide_window_and_distal_neck/index.md)
+and four controls track the center, fixed span witnesses, and whole
+plane coverage. The first sampled loss of the east mouth anchor
+locates two of five windows. The cut just above the unchanged west
+window's contact radius locates four. The nearby-neck case loses
+its witness just beyond the blocked window, so it does not show two
+occupied spaces splitting there. In the reserve the east window
+remains open at that radius and the covered section at 5 Å becomes
+the center-facing block. A later cut reaches the correct window in
+that case and advances to an internal constriction in the moved-neck
+control. Independent and native checks agree on all 12 sampled cuts.
+The native scan took about 18 s. The independent cases took 34–75 s
+each, with up to two one-core jobs after the pilot and each below
+160 MiB peak RSS. Under #179, compare the sequence of changes in
+access with the section-area profile before promoting either cue.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

@@ -58,6 +58,7 @@ chamber_with_tapered_arm/index
 chamber_with_taper_and_local_neck/index
 chamber_with_nearby_tight_neck/index
 chamber_with_two_internal_necks/index
+chamber_with_wide_window_and_distal_neck/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
 channel_with_wide_blind_side_arm/index
