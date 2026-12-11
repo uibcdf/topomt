@@ -42,14 +42,20 @@ def model(state: str, radius: float) -> Model:
     if state == 'straight':
         return base
     cfg = config()
+    return _move_ring(base, cfg, cfg['translation_lattice'], INPUT)
+
+
+def _move_ring(
+    base: Model, cfg: dict, translation_lattice: list[float], source_sha256: str
+) -> Model:
     spacing = Fraction(cfg['spacing_nm'])
     moved = {point([v * spacing for v in p]) for p in cfg['gate_sites_lattice']}
-    delta = point([Fraction(v) * spacing for v in cfg['translation_lattice']])
+    delta = point([Fraction(v) * spacing for v in translation_lattice])
     if not moved <= {a.center for a in base.atoms}:
         raise ValueError('Missing atom in the registered window ring')
     return replace(
         base,
-        source_sha256=INPUT,
+        source_sha256=source_sha256,
         atoms=tuple(
             replace(
                 a, center=point([v + dv for v, dv in zip(a.center, delta, strict=True)])
