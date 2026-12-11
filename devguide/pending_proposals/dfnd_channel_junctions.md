@@ -1104,3 +1104,44 @@ The held-out reference took 80.6 s with 142 MiB peak RSS. Scoring all
 seven cases took 66.5 s with 172 MiB peak RSS. Each ran on one CPU on
 Ixtlilton. These measurements describe this bounded BenchLab run.
 The full CI and support matrix remain outside its qualification.
+
+## Whole-region minimum at the south offset
+
+Use the [registered diagnostic](../../docs/content/benchlab/synthetic/chamber_with_four_windows/south_offset_region_limit_protocol.md)
+at 0.9375 Å on the frozen four-mouth component and independent
+central-box reference. The 65 regions in that component receive
+separate inside and outside volume bounds. Independent checks
+allocate the four regions in two split tetrahedra wholly inside
+the box. The volume inventory reconciles with the two stored
+certificates, including the four separate cavities in the hull.
+
+Region 8 is completely inside and missing from the relative-profile
+support. It is two hops from the closest chamber seed and one from
+the closest competitor. Adding region 8 recovers 0.088139 Å³ and
+changes the error from 0.104584 to 0.016445 Å³. The minimizing
+selection has 22 connected regions and attains the sum of the
+minimum inside or outside costs for all regions. Region 7 stays
+out, missing 0.008223 Å³ on the north side, and region 20 stays in,
+including 0.008223 Å³ outside the south face. The new case reproduces
+the dominant assignment error observed at the north offset, although
+here the excluded interior region never reaches the tie rule.
+[BenchLab results](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md#what-can-whole-regions-recover-at-the-south-offset)
+
+The next boundary criterion should test whether the transitions
+that lose permeability as the probe grows distinguish these two
+omitted regions from neighboring arm regions. Evaluate both offsets
+and the five replay controls before considering a public chamber rule
+or finer spatial support. The measured floor is specific to the
+registered box and whole-region partition.
+
+```bash
+python -B -m devtools.benchlab.whole_region_limit --south-offset "$out/south.json"
+cmp "$out/south.json" "$case_dir/south_offset_region_limit_v1.json"
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_whole_region_limit.py
+```
+
+The south-offset run took 26.6 s and 155 MiB peak RSS on one CPU
+in `MolI_dev@3.14` on Ixtlilton. This is a bounded BenchLab check
+against existing certificates. The original straight and north-offset
+command reproduces its saved JSON byte for byte. Full CI and support
+qualification retain their own gates.

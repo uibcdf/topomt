@@ -63,6 +63,13 @@ region, include a wholly exterior region on the south offset and
 regress on all five old controls. The south offset misses central
 volume before any hop tie is resolved. Stage 5 needs a criterion
 that can examine the strict-hop assignment as well as the ties.
+The [south-offset minimum](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md#what-can-whole-regions-recover-at-the-south-offset)
+is attained by a connected union that restores the wholly interior
+region 8 and removes 84% of the baseline error. The same diagnostic
+on the north offset restores a single wholly interior region and
+removes 82%. Compare an estimator based on closing transitions
+against both measured optima and the five straight and bent controls
+before considering finer boundary support.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

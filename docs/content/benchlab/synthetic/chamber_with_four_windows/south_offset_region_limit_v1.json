@@ -1,0 +1,1742 @@
+{
+ "predictions_sha256": "3163b6e31b61b49019b3a6771677018b98558272038b1f6ad95f7ee10c2d22a8",
+ "previous_scores_sha256": "89e6168bba99b0e9fce33d2fce4942ec7d90c0dcbdff676124aaa20cb940edf5",
+ "probe_nm": 0.09375,
+ "protocol_sha256": "0f0c3aad96af1f1260c8e1464ee7e2b6a74e42e46f3c49a1c83cd49d8e95a264",
+ "reference_sha256": "056915c07fe50d373979980636cde4dc1288102fa0e9d2c9eb55b2167ca8bd04",
+ "result": {
+  "connected_groups": [
+   [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    42,
+    43,
+    44,
+    45
+   ]
+  ],
+  "hop_distances": {
+   "0": {
+    "chamber": 0,
+    "competitors": 3
+   },
+   "1": {
+    "chamber": 1,
+    "competitors": 2
+   },
+   "2": {
+    "chamber": 1,
+    "competitors": 4
+   },
+   "3": {
+    "chamber": 1,
+    "competitors": 1
+   },
+   "4": {
+    "chamber": 2,
+    "competitors": 4
+   },
+   "5": {
+    "chamber": 1,
+    "competitors": 2
+   },
+   "6": {
+    "chamber": 1,
+    "competitors": 4
+   },
+   "7": {
+    "chamber": 3,
+    "competitors": 1
+   },
+   "8": {
+    "chamber": 2,
+    "competitors": 1
+   },
+   "9": {
+    "chamber": 1,
+    "competitors": 2
+   },
+   "10": {
+    "chamber": 2,
+    "competitors": 3
+   },
+   "11": {
+    "chamber": 1,
+    "competitors": 3
+   },
+   "12": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "13": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "14": {
+    "chamber": 0,
+    "competitors": 1
+   },
+   "15": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "16": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "17": {
+    "chamber": 0,
+    "competitors": 1
+   },
+   "18": {
+    "chamber": 0,
+    "competitors": 3
+   },
+   "19": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "20": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "21": {
+    "chamber": 0,
+    "competitors": 3
+   },
+   "22": {
+    "chamber": 6,
+    "competitors": 0
+   },
+   "23": {
+    "chamber": 5,
+    "competitors": 0
+   },
+   "24": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "25": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "26": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "30": {
+    "chamber": 6,
+    "competitors": 0
+   },
+   "31": {
+    "chamber": 5,
+    "competitors": 0
+   },
+   "32": {
+    "chamber": 5,
+    "competitors": 0
+   },
+   "33": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "34": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "35": {
+    "chamber": 6,
+    "competitors": 0
+   },
+   "36": {
+    "chamber": 1,
+    "competitors": 0
+   },
+   "37": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "38": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "39": {
+    "chamber": 1,
+    "competitors": 0
+   },
+   "40": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "41": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "42": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "43": {
+    "chamber": 0,
+    "competitors": 1
+   },
+   "44": {
+    "chamber": 0,
+    "competitors": 1
+   },
+   "45": {
+    "chamber": 0,
+    "competitors": 2
+   },
+   "47": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "48": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "49": {
+    "chamber": 1,
+    "competitors": 0
+   },
+   "50": {
+    "chamber": 1,
+    "competitors": 0
+   },
+   "51": {
+    "chamber": 4,
+    "competitors": 1
+   },
+   "52": {
+    "chamber": 5,
+    "competitors": 0
+   },
+   "53": {
+    "chamber": 6,
+    "competitors": 1
+   },
+   "54": {
+    "chamber": 6,
+    "competitors": 1
+   },
+   "55": {
+    "chamber": 5,
+    "competitors": 0
+   },
+   "56": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "57": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "58": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "59": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "60": {
+    "chamber": 4,
+    "competitors": 0
+   },
+   "61": {
+    "chamber": 2,
+    "competitors": 0
+   },
+   "62": {
+    "chamber": 3,
+    "competitors": 0
+   },
+   "63": {
+    "chamber": 9,
+    "competitors": 0
+   },
+   "64": {
+    "chamber": 9,
+    "competitors": 0
+   },
+   "65": {
+    "chamber": 7,
+    "competitors": 1
+   },
+   "66": {
+    "chamber": 8,
+    "competitors": 0
+   },
+   "67": {
+    "chamber": 7,
+    "competitors": 0
+   },
+   "68": {
+    "chamber": 8,
+    "competitors": 0
+   }
+  },
+  "measured_contained_splits": {
+   "2": {
+    "components": [
+     {
+      "id": "REG-1",
+      "volume_nm3": [
+       "44597550001/1000000000000000",
+       "22298775001/500000000000000"
+      ]
+     },
+     {
+      "id": "REG-2",
+      "volume_nm3": [
+       "85069/40000000000000",
+       "1063363/500000000000000"
+      ]
+     }
+    ],
+    "incidence": {
+     "REG-1": [
+      "PATCH-1"
+     ],
+     "REG-2": [
+      "PATCH-2"
+     ]
+    },
+    "locations": {
+     "1": {
+      "free": true,
+      "opening": "PATCH-1",
+      "region": "REG-1"
+     },
+     "2": {
+      "free": true,
+      "opening": "PATCH-2",
+      "region": "REG-2"
+     }
+    },
+    "model_sha256": "9a292536c6f29b0dcad54e1000aa371601fd5a4980a61c742f56a8403c6ca815",
+    "openings": 2,
+    "regions": 2,
+    "topology_sha256": "65b9c39a655565f1cce9dbe504dfb36b035c1d1270d87902aafdcae91c10e0f1",
+    "volume_certificate_sha256": "343b91a8e2fb22e8f0a5dbaefd89f6a24dc2ca8abff79b642d6691d91a4012b5",
+    "volume_nm3": [
+     "44599676727/1000000000000000",
+     "5574959591/125000000000000"
+    ]
+   },
+   "8": {
+    "components": [
+     {
+      "id": "REG-1",
+      "volume_nm3": [
+       "44597550001/1000000000000000",
+       "22298775001/500000000000000"
+      ]
+     },
+     {
+      "id": "REG-2",
+      "volume_nm3": [
+       "85069/40000000000000",
+       "1063363/500000000000000"
+      ]
+     }
+    ],
+    "incidence": {
+     "REG-1": [
+      "PATCH-1"
+     ],
+     "REG-2": [
+      "PATCH-2"
+     ]
+    },
+    "locations": {
+     "5": {
+      "free": true,
+      "opening": "PATCH-1",
+      "region": "REG-1"
+     },
+     "6": {
+      "free": true,
+      "opening": "PATCH-2",
+      "region": "REG-2"
+     }
+    },
+    "model_sha256": "8b2f710ff9be6b8bffbe7769acf95f25e0430af0f81297fc1ed2020d958d4d76",
+    "openings": 2,
+    "regions": 2,
+    "topology_sha256": "5bf9ef41ef9b56b6b315e3b524ef3d6b63c05915a5501f65f0391f7bbe5573b5",
+    "volume_certificate_sha256": "4bd29d8162fa5073f6f9763132579e3ab4c5a6ecaf6a35a926f414e6317a8508",
+    "volume_nm3": [
+     "44599676727/1000000000000000",
+     "5574959591/125000000000000"
+    ]
+   }
+  },
+  "minimum_error_nm3": [
+   "1644525941/100000000000000",
+   "16445259411/1000000000000000"
+  ],
+  "open_component_id": 1,
+  "policies": {
+   "relative_or_tied": {
+    "avoidable_nm3": [
+     "44069564339/500000000000000",
+     "88139128679/1000000000000000"
+    ],
+    "captured": [
+     "16364975332449/1000000000000000",
+     "8182487666227/500000000000000"
+    ],
+    "excess": [
+     "1644525941/200000000000000",
+     "4111314853/500000000000000"
+    ],
+    "missed": [
+     "6022609899/62500000000000",
+     "19272351677/200000000000000"
+    ],
+    "regions_added": [
+     8
+    ],
+    "regions_removed": [],
+    "symmetric_difference": [
+     "104584388089/1000000000000000",
+     "10458438809/100000000000000"
+    ]
+   }
+  },
+  "reference_key": "795b2daf29d012715bdf3c08ed35c5eb7056b2dad869d41422ded904a7a02a4e",
+  "regions": {
+   "0": {
+    "atoms": [
+     37,
+     46,
+     47,
+     61
+    ],
+    "inside_nm3": [
+     "1874034505381/500000000000000",
+     "3748069010763/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "1": {
+    "atoms": [
+     37,
+     46,
+     48,
+     61
+    ],
+    "inside_nm3": [
+     "44597550001/1000000000000000",
+     "22298775001/500000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "2": {
+    "atoms": [
+     37,
+     46,
+     48,
+     61
+    ],
+    "inside_nm3": [
+     "85069/40000000000000",
+     "1063363/500000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "3": {
+    "atoms": [
+     32,
+     44,
+     45,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "44069564339/500000000000000",
+     "88139128679/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "4": {
+    "atoms": [
+     47,
+     49,
+     61,
+     62
+    ],
+    "inside_nm3": [
+     "93027/100000000000000",
+     "930271/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "5": {
+    "atoms": [
+     37,
+     47,
+     49,
+     61
+    ],
+    "inside_nm3": [
+     "44597550001/1000000000000000",
+     "22298775001/500000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "6": {
+    "atoms": [
+     37,
+     47,
+     49,
+     61
+    ],
+    "inside_nm3": [
+     "85069/40000000000000",
+     "1063363/500000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "7": {
+    "atoms": [
+     48,
+     49,
+     61,
+     64
+    ],
+    "inside_nm3": [
+     "1644525941/200000000000000",
+     "4111314853/500000000000000"
+    ],
+    "location": "mixed",
+    "outside_nm3": [
+     "3956875473/50000000000000",
+     "79137509461/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "8": {
+    "atoms": [
+     37,
+     48,
+     49,
+     61
+    ],
+    "inside_nm3": [
+     "44069564339/500000000000000",
+     "88139128679/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "9": {
+    "atoms": [
+     46,
+     58,
+     60,
+     61
+    ],
+    "inside_nm3": [
+     "874579/250000000000000",
+     "3498317/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "10": {
+    "atoms": [
+     46,
+     48,
+     60,
+     61
+    ],
+    "inside_nm3": [
+     "93027/100000000000000",
+     "930271/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "11": {
+    "atoms": [
+     47,
+     59,
+     61,
+     62
+    ],
+    "inside_nm3": [
+     "874579/250000000000000",
+     "3498317/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "12": {
+    "atoms": [
+     58,
+     61,
+     70,
+     72
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "184702562423/1000000000000000",
+     "23087820303/125000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "13": {
+    "atoms": [
+     59,
+     61,
+     70,
+     73
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "184702562423/1000000000000000",
+     "23087820303/125000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "14": {
+    "atoms": [
+     34,
+     35,
+     37,
+     46
+    ],
+    "inside_nm3": [
+     "241062575683/500000000000000",
+     "482125151367/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "15": {
+    "atoms": [
+     35,
+     37,
+     46,
+     47
+    ],
+    "inside_nm3": [
+     "396815379213/250000000000000",
+     "1587261516853/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "16": {
+    "atoms": [
+     32,
+     35,
+     46,
+     47
+    ],
+    "inside_nm3": [
+     "396815379213/250000000000000",
+     "1587261516853/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "17": {
+    "atoms": [
+     32,
+     34,
+     35,
+     46
+    ],
+    "inside_nm3": [
+     "241062575683/500000000000000",
+     "482125151367/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "18": {
+    "atoms": [
+     32,
+     45,
+     46,
+     47
+    ],
+    "inside_nm3": [
+     "396815379213/250000000000000",
+     "1587261516853/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "19": {
+    "atoms": [
+     32,
+     44,
+     45,
+     46
+    ],
+    "inside_nm3": [
+     "241062575683/500000000000000",
+     "482125151367/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "20": {
+    "atoms": [
+     44,
+     45,
+     47,
+     56
+    ],
+    "inside_nm3": [
+     "551671898203/1000000000000000",
+     "137917974551/250000000000000"
+    ],
+    "location": "mixed",
+    "outside_nm3": [
+     "1644525941/200000000000000",
+     "4111314853/500000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "21": {
+    "atoms": [
+     44,
+     46,
+     47,
+     56
+    ],
+    "inside_nm3": [
+     "1690463510987/1000000000000000",
+     "422615877747/250000000000000"
+    ],
+    "location": "unresolved",
+    "outside_nm3": [
+     "0",
+     "1/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "22": {
+    "atoms": [
+     40,
+     49,
+     51,
+     64
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "23": {
+    "atoms": [
+     40,
+     49,
+     50,
+     64
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "86377447651/100000000000000",
+     "863774476511/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "24": {
+    "atoms": [
+     37,
+     40,
+     49,
+     50
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "122514373279/500000000000000",
+     "245028746559/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "25": {
+    "atoms": [
+     48,
+     49,
+     50,
+     64
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "879570288169/1000000000000000",
+     "87957028817/100000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "26": {
+    "atoms": [
+     37,
+     48,
+     49,
+     50
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y+"
+    ]
+   },
+   "30": {
+    "atoms": [
+     4,
+     6,
+     9,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "31": {
+    "atoms": [
+     4,
+     6,
+     20,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "122514373279/500000000000000",
+     "245028746559/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "32": {
+    "atoms": [
+     4,
+     7,
+     21,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "122514373279/500000000000000",
+     "245028746559/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "33": {
+    "atoms": [
+     4,
+     18,
+     21,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "34": {
+    "atoms": [
+     4,
+     18,
+     20,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "35": {
+    "atoms": [
+     4,
+     7,
+     9,
+     23
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "36": {
+    "atoms": [
+     23,
+     32,
+     34,
+     37
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "37": {
+    "atoms": [
+     20,
+     23,
+     32,
+     34
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "122514373279/500000000000000",
+     "245028746559/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "38": {
+    "atoms": [
+     21,
+     23,
+     32,
+     35
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "122514373279/500000000000000",
+     "245028746559/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "39": {
+    "atoms": [
+     23,
+     32,
+     35,
+     37
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "40": {
+    "atoms": [
+     18,
+     20,
+     23,
+     32
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "41": {
+    "atoms": [
+     18,
+     21,
+     23,
+     32
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "112484206397/250000000000000",
+     "449936825589/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x-"
+    ]
+   },
+   "42": {
+    "atoms": [
+     46,
+     47,
+     59,
+     61
+    ],
+    "inside_nm3": [
+     "351736360001/250000000000000",
+     "281389088001/200000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "43": {
+    "atoms": [
+     46,
+     56,
+     58,
+     59
+    ],
+    "inside_nm3": [
+     "545636666099/1000000000000000",
+     "5456366661/10000000000000"
+    ],
+    "location": "unresolved",
+    "outside_nm3": [
+     "0",
+     "1/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "44": {
+    "atoms": [
+     46,
+     58,
+     59,
+     61
+    ],
+    "inside_nm3": [
+     "209991837311/500000000000000",
+     "419983674623/1000000000000000"
+    ],
+    "location": "central",
+    "outside_nm3": [
+     "0",
+     "0"
+    ],
+    "possible_exterior_planes": []
+   },
+   "45": {
+    "atoms": [
+     46,
+     47,
+     56,
+     59
+    ],
+    "inside_nm3": [
+     "852418458243/500000000000000",
+     "1704836916487/1000000000000000"
+    ],
+    "location": "unresolved",
+    "outside_nm3": [
+     "0",
+     "1/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "47": {
+    "atoms": [
+     61,
+     70,
+     73,
+     75
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "420115793987/1000000000000000",
+     "105028948497/250000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "48": {
+    "atoms": [
+     61,
+     70,
+     72,
+     75
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "420115793987/1000000000000000",
+     "105028948497/250000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "49": {
+    "atoms": [
+     56,
+     58,
+     61,
+     70
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "420115793987/1000000000000000",
+     "105028948497/250000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+",
+     "y-"
+    ]
+   },
+   "50": {
+    "atoms": [
+     56,
+     59,
+     61,
+     70
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "420115793987/1000000000000000",
+     "105028948497/250000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+",
+     "y-"
+    ]
+   },
+   "51": {
+    "atoms": [
+     72,
+     73,
+     75,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "52": {
+    "atoms": [
+     70,
+     72,
+     84,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "16471659937/25000000000000",
+     "658866397481/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "53": {
+    "atoms": [
+     73,
+     84,
+     87,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "54": {
+    "atoms": [
+     72,
+     84,
+     86,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "55": {
+    "atoms": [
+     70,
+     73,
+     84,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "16471659937/25000000000000",
+     "658866397481/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "56": {
+    "atoms": [
+     70,
+     72,
+     73,
+     89
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "86377447651/100000000000000",
+     "863774476511/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "57": {
+    "atoms": [
+     29,
+     42,
+     44,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "49212226799/250000000000000",
+     "196848907197/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "58": {
+    "atoms": [
+     29,
+     32,
+     44,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "506644650433/1000000000000000",
+     "253322325217/500000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "59": {
+    "atoms": [
+     29,
+     42,
+     53,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18489867579/62500000000000",
+     "59167576253/200000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "60": {
+    "atoms": [
+     29,
+     43,
+     53,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18489867579/62500000000000",
+     "59167576253/200000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "61": {
+    "atoms": [
+     29,
+     32,
+     45,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "506644650433/1000000000000000",
+     "253322325217/500000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "62": {
+    "atoms": [
+     29,
+     43,
+     45,
+     56
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "49212226799/250000000000000",
+     "196848907197/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "y-"
+    ]
+   },
+   "63": {
+    "atoms": [
+     86,
+     98,
+     100,
+     103
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "64": {
+    "atoms": [
+     87,
+     98,
+     101,
+     103
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "65": {
+    "atoms": [
+     84,
+     86,
+     87,
+     98
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "18049587333/500000000000000",
+     "36099174667/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "66": {
+    "atoms": [
+     87,
+     89,
+     98,
+     103
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "16471659937/25000000000000",
+     "658866397481/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "67": {
+    "atoms": [
+     86,
+     87,
+     89,
+     98
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "86377447651/100000000000000",
+     "863774476511/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   },
+   "68": {
+    "atoms": [
+     86,
+     89,
+     98,
+     103
+    ],
+    "inside_nm3": [
+     "0",
+     "0"
+    ],
+    "location": "arm",
+    "outside_nm3": [
+     "16471659937/25000000000000",
+     "658866397481/1000000000000000"
+    ],
+    "possible_exterior_planes": [
+     "x+"
+    ]
+   }
+  },
+  "result_key": "result-6f0f65732ba8a47a50d1d4b00cc0d180f6c8676edbfe263c2e5512fb2c6f912a",
+  "selected_regions": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   42,
+   43,
+   44,
+   45
+  ],
+  "selection": {
+   "captured": [
+    "2056639307641/125000000000000",
+    "16453114461133/1000000000000000"
+   ],
+   "excess": [
+    "1644525941/200000000000000",
+    "4111314853/500000000000000"
+   ],
+   "missed": [
+    "1644525941/200000000000000",
+    "4111314853/500000000000000"
+   ],
+   "symmetric_difference": [
+    "1644525941/100000000000000",
+    "16445259411/1000000000000000"
+   ]
+  },
+  "status": "minimum_attained",
+  "unresolved_regions": []
+ },
+ "schema": "topomt.benchlab.south-offset-region-limit/1",
+ "unit": "nm**3"
+}

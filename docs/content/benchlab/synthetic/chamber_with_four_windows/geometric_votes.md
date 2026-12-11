@@ -65,6 +65,40 @@ side can misclassify an entire region, even when the distance
 comparison is numerically decisive. The two offset cases give
 opposite examples of that failure.
 
+## What can whole regions recover at the south offset?
+
+The [regional volume diagnostic](south_offset_region_limit_protocol.md)
+compares every region in the four-mouth component against the
+independently checked central box at 0.9375 Å. Adding **region 8** to
+the relative-profile selection gives the minimum error over all
+whole-region selections. The resulting 22 regions are connected.
+
+| Selection | Central volume missed (Å³) | Exterior volume included (Å³) | Total error (Å³) |
+| --- | ---: | ---: | ---: |
+| Relative profile | 0.096362 | 0.008223 | 0.104584 |
+| Best connected whole-region union | 0.008223 | 0.008223 | 0.016445 |
+
+Region 8 is entirely interior and accounts for **0.088139 Å³**,
+about **84%** of the relative-profile error. It takes two hops to
+reach a chamber seed and one hop to reach a competing seed. The
+initial comparison therefore excludes it before the tie rule is applied.
+
+| Region | Inside (Å³) | Outside (Å³) | Choice at the minimum |
+| --- | ---: | ---: | --- |
+| 7, across the north face | 0.008223 | 0.079138 | Exclude |
+| 8, wholly inside | 0.088139 | 0 | Include |
+| 20, across the south face | 0.551672 | 0.008223 | Include |
+
+The missed part of region 7 and the included part of region 20 account
+for the entire residual. The independent check also allocates the
+volumes of four regions in two split tetrahedra contained inside the
+box. As in the [north offset](whole_region_limit.md), recovering one
+wholly interior region yields most of the possible improvement. The
+positive residual bounds the resolution of a whole-region selection
+against this particular box.
+
+{download}`South offset regional volumes and minimum <south_offset_region_limit_v1.json>`
+
 ## Reproduce the comparison
 
 The registered fixture identifies the displaced
@@ -80,4 +114,5 @@ are exact rational intervals in nm³.
 :hidden:
 
 geometric_votes_protocol
+south_offset_region_limit_protocol
 ```

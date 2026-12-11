@@ -1,9 +1,59 @@
 import json
 from fractions import Fraction as F
 
+from devtools.benchlab import whole_region_limit
+from devtools.benchlab.chamber_lineage_evaluation import _read
 from devtools.benchlab.four_window_chamber_reference import CASE
 from devtools.benchlab.whole_region_limit import PROTOCOL, REFERENCE, _minimum_selection
 from topomt.tools.features import FeatureExtentReference
+
+
+def test_south_offset_uses_the_frozen_open_cut_and_reference(monkeypatch):
+    def measure(source, prediction, cut, saved, *, methods, record_hops):
+        assert source.probe == F(3, 32)
+        assert source.digest == cut['hull']['model_sha256']
+        assert source.digest == prediction['cuts'][0]['model_sha256']
+        assert methods == ('relative_or_tied',)
+        assert record_hops
+        assert (
+            prediction['supports']['nearer']
+            == prediction['supports']['relative_or_tied']
+        )
+        assert F(saved['relative_or_tied']['missed'][0]) > 0
+        return {'status': 'unresolved_split_carriers'}
+
+    monkeypatch.setattr(whole_region_limit, '_case_limit', measure)
+    study = whole_region_limit.evaluate_south_offset()
+    assert study['probe_nm'] == 0.09375
+    assert study['result']['status'] == 'unresolved_split_carriers'
+
+
+def test_saved_south_offset_separates_strict_hop_loss_from_boundary_resolution():
+    study = _read(
+        'south_offset_region_limit_v1.json',
+        '7476f9116215164ef10247d863a5ac3218cbbe8a2ae7a74684facdbdadcd8978',
+    )
+    assert study['protocol_sha256'] == whole_region_limit.SOUTH_PROTOCOL
+    assert study['reference_sha256'] == whole_region_limit.HELD_REFERENCE
+    assert study['predictions_sha256'] == whole_region_limit.GEOMETRIC_PREDICTIONS
+    result = study['result']
+    assert result['status'] == 'minimum_attained'
+    assert result['connected_groups'] == [result['selected_regions']]
+    assert len(result['selected_regions']) == 22
+    assert not result['unresolved_regions']
+    assert result['minimum_error_nm3'] == result['selection']['symmetric_difference']
+    assert 0 < F(result['minimum_error_nm3'][0])
+    baseline = result['policies']['relative_or_tied']
+    assert baseline['regions_added'] == [8]
+    assert not baseline['regions_removed']
+    assert result['regions']['8']['location'] == 'central'
+    assert result['regions']['8']['outside_nm3'] == ['0', '0']
+    assert result['hop_distances']['8'] == {'chamber': 2, 'competitors': 1}
+    mixed = {i for i, row in result['regions'].items() if row['location'] == 'mixed'}
+    assert mixed == {'7', '20'}
+    assert 7 not in result['selected_regions'] and 20 in result['selected_regions']
+    assert result['selection']['missed'] == result['regions']['7']['inside_nm3']
+    assert result['selection']['excess'] == result['regions']['20']['outside_nm3']
 
 
 def test_whole_region_minimum_prefers_the_smaller_spatial_error():

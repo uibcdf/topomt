@@ -27,6 +27,19 @@ lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
+**South-offset regional limit.** The initial hop comparison excludes
+region 8 with a strict preference for the competing seeds. The
+independent volume partition puts 0.088139 Å³ of its volume inside
+the chamber and zero outside. Adding it to the frozen support
+obtains the certified minimum among connected unions of whole regions,
+0.016445 Å³. Regions 7 and 20 cross the north and south box faces
+and account for the residual. At both offsets, recovering one
+entirely interior region yields most of the improvement possible
+with whole regions. The next candidate can focus on the regional
+assignment and use closing transitions and preserved lineage as
+evidence. Discuss the criterion before changing the runtime.
+[Regional comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/geometric_votes.md#what-can-whole-regions-recover-at-the-south-offset)
+
 **Geometric vote transfer.** At 0.9375 Å the held-out south offset
 has four mouths in one component, four separate cavities and a
 sealed central chamber at both larger radii. The two witness distance

@@ -15,6 +15,11 @@ from devtools.benchlab.four_window_chamber_study import (
     _agree,
     _chamber_carrier_partition,
 )
+from devtools.benchlab.geometric_vote_evaluation import HELD_REFERENCE
+from devtools.benchlab.geometric_vote_evaluation import (
+    PREDICTIONS as GEOMETRIC_PREDICTIONS,
+)
+from devtools.benchlab.geometric_votes import held_out
 from devtools.benchlab.neck_control_reference import landmarks
 from devtools.benchlab.offset_window import model
 from devtools.benchlab.offset_window_evaluation import PREDICTIONS as PAIRED_PREDICTIONS
@@ -23,12 +28,14 @@ from devtools.benchlab.unequal_necks import _bounds
 from devtools.reference_validator.model import Box, Model, Tetrahedron, point
 from devtools.reference_validator.verify.geometry import contains
 from devtools.reference_validator.volume_request import VolumeRequest
-from topomt.dfnd._component_graph import _incidence, _partition
+from topomt.dfnd._component_graph import _distances, _incidence, _partition
 from topomt.tools.features import FeatureExtentReference
 
 PROTOCOL = 'e4cc92894dbb5340394278ce302ed7f82f02b357f6fe50e27637b27065c3e307'
 OFFSET_SCORES = '1abc485a0a1b08f6bb498ee5fec3a955b3cbb2076681673868d9e34cb09fb8ae'
 STRAIGHT_SCORES = '7e8037eff5fa7894127d479d8e9f6bc1603dcc44e22a2879d5add06c1ebe0cd2'
+SOUTH_PROTOCOL = '0f0c3aad96af1f1260c8e1464ee7e2b6a74e42e46f3c49a1c83cd49d8e95a264'
+GEOMETRIC_SCORES = '89e6168bba99b0e9fce33d2fce4942ec7d90c0dcbdff676124aaa20cb940edf5'
 
 
 def _minimum_selection(parts: dict) -> tuple[list[int], list[int]]:
@@ -94,8 +101,15 @@ def _contained_split(
     }, receipt
 
 
-def _case_limit(state: str, prediction: dict, cut: dict, saved: dict) -> dict:
-    source = model(state, cut['probe_nm'])
+def _case_limit(
+    source: Model,
+    prediction: dict,
+    cut: dict,
+    saved: dict,
+    *,
+    methods: tuple[str, ...] = ('relative', 'relative_or_tied'),
+    record_hops: bool = False,
+) -> dict:
     box, _, _ = landmarks('long_arm', source)
     data = native_data(source, backend='python')
     key = data.dfn.parameters['result_key']
@@ -178,7 +192,7 @@ def _case_limit(state: str, prediction: dict, cut: dict, saved: dict) -> dict:
     adjacency, _, _ = _incidence(graph, component)
     groups = _partition(adjacency, selected)
     policies = {}
-    for method in ('relative', 'relative_or_tied'):
+    for method in methods:
         old_ids = prediction['supports'][method]
         current = reference.compare(old_ids, support_key=support_key)
         totals = _extent(current)
@@ -213,7 +227,7 @@ def _case_limit(state: str, prediction: dict, cut: dict, saved: dict) -> dict:
                 box, [coordinates[j] for j in atom_ids]
             ),
         )
-    return dict(
+    result = dict(
         status='bounded' if unresolved else 'minimum_attained',
         result_key=key,
         open_component_id=component['id'],
@@ -227,6 +241,15 @@ def _case_limit(state: str, prediction: dict, cut: dict, saved: dict) -> dict:
         regions=regions,
         measured_contained_splits=split_receipts,
     )
+    if record_hops:
+        central = _distances(adjacency, prediction['supports']['footprint'])
+        competitors = _distances(
+            adjacency, prediction['lineage']['selection']['competing']
+        )
+        result['hop_distances'] = {
+            i: dict(chamber=central[i], competitors=competitors[i]) for i in parts
+        }
+    return result
 
 
 def evaluate() -> dict:
@@ -253,7 +276,10 @@ def evaluate() -> dict:
         predictions_sha256=dict(offset=PREDICTIONS, straight=PAIRED_PREDICTIONS),
         states={
             state: _case_limit(
-                state, p, reference['states'][state]['cuts'][0], s['scores']
+                model(state, p['cuts'][0]['probe_nm']),
+                p,
+                reference['states'][state]['cuts'][0],
+                s['scores'],
             )
             for state, p, s in [
                 ('straight', straight, straight_scores),
@@ -263,8 +289,54 @@ def evaluate() -> dict:
     )
 
 
+def evaluate_south_offset() -> dict:
+    """Diagnose the open south-offset error using the frozen DFN and reference."""
+    if (
+        sha256(
+            (CASE / 'south_offset_region_limit_protocol.md').read_bytes()
+        ).hexdigest()
+        != SOUTH_PROTOCOL
+    ):
+        raise ValueError('The south-offset protocol has changed')
+    predictions = _read('geometric_votes_predictions_v1.json.gz', GEOMETRIC_PREDICTIONS)
+    reference = _read('geometric_votes_reference_v1.json.gz', HELD_REFERENCE)
+    comparison = _read('geometric_votes_scores_v1.json.gz', GEOMETRIC_SCORES)
+    if (
+        reference['predictions_sha256'] != GEOMETRIC_PREDICTIONS
+        or comparison['predictions_sha256'] != GEOMETRIC_PREDICTIONS
+        or comparison['references_sha256']['held_out'] != HELD_REFERENCE
+        or not comparison['states']['held_out']['qualified_geometry']
+    ):
+        raise ValueError(
+            'The south-offset receipts must share the same qualified model'
+        )
+    prediction = predictions['states']['held_out']
+    cut = reference['cuts'][0]
+    source = held_out(cut['probe_nm'])
+    result = _case_limit(
+        source,
+        prediction,
+        cut,
+        comparison['states']['held_out']['scores'],
+        methods=('relative_or_tied',),
+        record_hops=True,
+    )
+    return dict(
+        schema='topomt.benchlab.south-offset-region-limit/1',
+        unit='nm**3',
+        probe_nm=cut['probe_nm'],
+        protocol_sha256=SOUTH_PROTOCOL,
+        predictions_sha256=GEOMETRIC_PREDICTIONS,
+        reference_sha256=HELD_REFERENCE,
+        previous_scores_sha256=GEOMETRIC_SCORES,
+        result=result,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--south-offset', action='store_true')
     args = parser.parse_args()
-    args.output.write_text(json.dumps(evaluate(), sort_keys=True, indent=1) + '\n')
+    result = evaluate_south_offset() if args.south_offset else evaluate()
+    args.output.write_text(json.dumps(result, sort_keys=True, indent=1) + '\n')
