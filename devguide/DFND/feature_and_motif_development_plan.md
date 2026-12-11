@@ -87,6 +87,17 @@ paths from paths that cross the opposite seeds when reporting
 connection limits. This distinction explains region 18 and does
 not solve the direct two-sided support of regions 43 and 45.
 
+The [serial-neck experiment](../../docs/content/benchlab/synthetic/chamber_with_serial_necks/index.md)
+tests two questions at the reference boundary. A proximal window can
+delimit the chamber while a narrower distal neck limits through-access.
+A connected set of whole regions can represent this chamber exactly,
+while the two-offset control can require a cut inside a local region.
+Compare the radius-and-area profiles of an enlarged central space and
+its adjoining arms. Require a candidate to recover the moved neck as
+well as the proximal serial neck, maintain the two offset apertures,
+and transfer to an unseen chamber with a nonaxial or asymmetric local
+constriction before promoting a general rule.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

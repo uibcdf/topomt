@@ -53,6 +53,25 @@ and final check took 568.9 s and 57.9 s. The wide stages took
 These controls qualify chamber access, separate from the
 four-mouth boundary-estimation question.
 
+**First chamber boundary checked inside one channel.** The
+[serial-neck study](../../docs/content/benchlab/synthetic/chamber_with_serial_necks/index.md)
+registers a proximal east boundary at 2.5 Å and a narrower distal
+neck at 7.5 Å. Independent central and hull checks match one wet
+component with four mouths at 0.9375 Å. At 1.171875 Å the proximal
+window remains reachable from the center and the complete distal
+plane is covered. The first resolved local minimum matches 15 of
+the 16 reference planes across four cases. It keeps the old east
+position in the moved-neck control. The unique tightest sampled
+section matches ten planes, misplaces the reserved east boundary
+and leaves five ties. The 15-region connected chamber union has
+zero symmetric difference with the independent target in this case.
+The two-offset case still has a positive whole-region error bound.
+Next compare chamber enlargement along the arm with the local
+radius profile, using the moved and serial necks as fixed controls
+and a new shape reserved for transfer. Keep #179 open before public
+promotion. The section scan and verification each used one core,
+under 160 MiB RSS, and took about 39 s and 33 s respectively.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

@@ -49,6 +49,7 @@ branched_tube_y/index
 four_arm_crossing/index
 chamber_with_four_windows/index
 chamber_with_two_offset_windows/index
+chamber_with_serial_necks/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
 channel_with_wide_blind_side_arm/index
