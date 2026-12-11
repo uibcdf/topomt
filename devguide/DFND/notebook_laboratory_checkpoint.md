@@ -23,14 +23,15 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Handoff reviewed on 2026-12-11.** The stage 5
-[moving throat](../../docs/content/benchlab/synthetic/two_chamber_tube/moving_throat.md)
-puts different physical boundaries on identical open graphs. A second
-probe assigns 35 of 36 nodes correctly, leaving one without a descendant.
-Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179),
-test how to find the useful probe interval from graph changes alone.
-Use the [registered pair](../../docs/content/benchlab/synthetic/two_chamber_tube/moving_throat_protocol.md)
-for development, then freeze the rule before testing a different tube.
-Keep track of lost nodes, links and split carriers separately.
+[adaptive search](../../docs/content/benchlab/synthetic/two_chamber_tube/adaptive_throat.md)
+selects the separating probe on three tubes. In the late tube node 15
+vanishes exactly at separation. Keep its side unresolved. Next for
+[Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), use a
+physical negative control with mouth closure before separation.
+Require an explicit unresolved outcome for that competition. Compare
+with a nearby control where the split occurs first. Distinguish links
+between surviving sides from links lost through extinction. The
+single wet region per carrier assumption still needs separate review.
 The staggered chamber still needs a control that changes its local
 crossings. Keep both starting laws, the two targets and the tie rule
 fixed. Compare whole-branch cut costs without forcing a tied decision.
@@ -373,6 +374,30 @@ both figures byte for byte from the five downloads. See the
 [captured graph timings](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md#cost-on-the-captured-graphs)
 for the measured scope. Full-suite, installed-package and interpreter
 matrix checks remain with the regular validation checkpoints.
+
+**Adaptive probe choice.** Starting at 2.15 Å, one doubling and 18
+midpoint queries on a fixed mesh bracket the separation within
+0.00000821 Å in each tube. The [search](../../devtools/benchlab/adaptive_throat.py)
+was frozen at `d32665b` before the five-ring transfer. Its selected
+radius is 2.256432152 Å there, where the former 2.20 Å still passes.
+The [independent checks](../../devtools/benchlab/adaptive_throat_study.py)
+agree on all 119 witnesses and opening counts at the six endpoints.
+The searches take 0.66–0.88 s each, including the 19 extra strict
+Python queries and excluding initial construction and reference checks.
+The endpoints resolve 47 of 48 nonterminal assignments without a
+wrong label. These are three controlled tubes, including two used
+in development. The proof for the late loss uses the limiting ring
+and all four carrier corners. A numerical tie alone cannot establish
+simultaneous events in another model. Neither public assignments nor
+stage acceptance changed.
+
+On Ixtlilton in `MolI_dev@3.14`, 115 focused tests passed in 35.2 s,
+including the adaptive search, the transfer, prior tube and branch
+controls, attribution and reporting. Ruff, scoped mypy, offline
+indexes and single-worker strict HTML passed. Documentation extensions
+came from the local Conda package cache. The downloaded notebook
+reproduced its output byte for byte from the single saved archive.
+The full suite, installed package and Python matrix remain separate.
 
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)

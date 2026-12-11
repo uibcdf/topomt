@@ -826,21 +826,23 @@ automatic detector before the full procedure can be called graph-only.
    solve the same equations. Report flux and effective resistance
    separately and never count the two interpretations as independent
    votes. Compare costs on captured graphs separately from DFN construction.
-2. **Choose radii from connectivity events.** The four-ring control
-   first used a known pair of probes. Next start from an open graph
-   and follow the two original openings up to the first loss of finite
-   communication while both ends still survive. Bracket that change
-   without the reference plane. Report a competing mouth closure,
-   loss of endpoint identity or unresolved ordering explicitly.
-   Keep intervals for both the physical event and the available
-   probe step. Freeze the selection before transfer to a fresh control.
+2. **Choose radii from connectivity events.** The
+   [adaptive search](../../docs/content/benchlab/synthetic/two_chamber_tube/adaptive_throat.md)
+   now brackets the first loss of communication on both four-ring
+   controls and the five-ring transfer. The rule was frozen before
+   transfer. The larger probe from the initial experiment leaves
+   the longer tube connected. The selected probe recovers both
+   sides. Keep a competing mouth closure, loss of endpoint identity
+   and unresolved ordering explicit. Test a physical control where an
+   end closes before an interior split before expanding this scope.
 3. **Transfer the partition.** Track every surviving larger-probe
    region back to its containing open region. A unique carrier works
    for the paired tubes. Resolve actual containment on split carriers.
    Mark conflicting descendants, extinct regions and transitions
-   separately. In the late tube test whether node 15 disappears
-   before or after the two sides separate. Do not assign it by a
-   vote from its surviving neighbors. Retain the two-offset window
+   separately. In the late tube the geometric bound shows that
+   node 15 disappears exactly at separation. Finer sampling cannot
+   provide a surviving descendant. Keep this node undecided and
+   preserve both incident links. Retain the two-offset window
    losses as a separate challenge. Compare errors and abstentions
    on the nonterminal nodes before measuring volume.
 4. **Test additional information only where needed.** For the

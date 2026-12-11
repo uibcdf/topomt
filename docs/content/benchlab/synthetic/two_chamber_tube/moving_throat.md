@@ -69,6 +69,10 @@ An additional all-atom check restricted to tetrahedron (9, 10, 11, 15)
 found one free region at 2.15 Å and none at 2.20 Å. Its open
 assignment remains unresolved.
 
+The [automatic probe search](adaptive_throat.md) follows the mouths
+to their first separation and tests a longer tube. It also explains
+why a smaller probe step cannot rescue node 15.
+
 This experiment supplies the larger radius in advance. For a general
 system we still need to find the useful probe interval automatically
 and track carriers that split or lose occupancy. These results remain
@@ -83,4 +87,5 @@ python -m devtools.benchlab.moving_throat results.json.gz
 
 moving_throat_protocol
 inspect_moving_throat
+adaptive_throat
 ```

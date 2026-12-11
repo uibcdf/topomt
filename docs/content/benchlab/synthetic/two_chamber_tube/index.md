@@ -81,6 +81,8 @@ chamber after cutting that interface in the open partition.
 The [moving throat control](moving_throat.md) asks whether two different
 constrictions can give the same crossing graph. It also tests what a
 second probe can recover.
+The [automatic search](adaptive_throat.md) finds a useful second
+radius on those controls and a five-ring tube.
 
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
