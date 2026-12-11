@@ -832,9 +832,13 @@ automatic detector before the full procedure can be called graph-only.
    controls and the five-ring transfer. The rule was frozen before
    transfer. The larger probe from the initial experiment leaves
    the longer tube connected. The selected probe recovers both
-   sides. Keep a competing mouth closure, loss of endpoint identity
-   and unresolved ordering explicit. Test a physical control where an
-   end closes before an interior split before expanding this scope.
+   sides. The [four competing closures](../../docs/content/benchlab/synthetic/two_chamber_tube/mouth_competition.md)
+   verify both orders, equality and a split hidden between two samples.
+   A missing mouth at the upper probe leaves the order open. Keep the
+   three abstentions in this experiment. Test whether a bounded second
+   pass using only the retained graph groups can reveal a missed
+   two-mouth split. Treat unresolved ordering and ambiguous mouth
+   identity separately. Exhausting the budget cannot establish equality.
 3. **Transfer the partition.** Track every surviving larger-probe
    region back to its containing open region. A unique carrier works
    for the paired tubes. Resolve actual containment on split carriers.

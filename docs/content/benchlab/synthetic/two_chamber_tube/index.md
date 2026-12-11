@@ -83,6 +83,8 @@ constrictions can give the same crossing graph. It also tests what a
 second probe can recover.
 The [automatic search](adaptive_throat.md) finds a useful second
 radius on those controls and a five-ring tube.
+The [competing closure study](mouth_competition.md) tests how to
+recognize when that search has too little evidence to assign sides.
 
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
@@ -99,4 +101,5 @@ and measures the strict DFN before feature classification.
 system
 dfnd
 moving_throat
+mouth_competition
 ```

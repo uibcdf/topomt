@@ -22,21 +22,48 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-11.** The stage 5
+**Handoff reviewed on 2026-12-11.** The [project audit](../project_audit_2026_12_11.md)
+summarizes the coverage, defaults and decisions. The stage 5
 [adaptive search](../../docs/content/benchlab/synthetic/two_chamber_tube/adaptive_throat.md)
 selects the separating probe on three tubes. In the late tube node 15
-vanishes exactly at separation. Keep its side unresolved. Next for
-[Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179), use a
-physical negative control with mouth closure before separation.
-Require an explicit unresolved outcome for that competition. Compare
-with a nearby control where the split occurs first. Distinguish links
-between surviving sides from links lost through extinction. The
-single wet region per carrier assumption still needs separate review.
+vanishes exactly at separation. Keep its side unresolved. The
+[four competing closures](../../docs/content/benchlab/synthetic/two_chamber_tube/mouth_competition.md)
+retain the same search. A mouth closing first leaves one region.
+An earlier throat closure with a resolved interval places all 18 carriers
+on the expected sides, including four mouth seeds. Simultaneous closure
+and an interval of
+2⁻²⁵ nm give identical groups at all 20 radii. Both searches abstain.
+The withheld probe confirms a split with both ends open in the latter.
+The independent reference matches all 234 wet witnesses and 38 hull
+patch witnesses in 13 checks, including both endpoints of abstentions.
+
+**Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+Predeclare a bounded refinement for the ambiguous 1/2 to 2/1 transition
+(regions/openings). Test it without access to the withheld probe or
+atomic radii. Preserve the original four results. Require an explicit
+unresolved outcome at budget exhaustion. Follow with a carrier containing
+several wet regions. Match actual descendants before assigning sides.
+Distinguish links between surviving sides from links lost through extinction.
 The staggered chamber still needs a control that changes its local
 crossings. Keep both starting laws, the two targets and the tie rule
 fixed. Compare whole-branch cut costs without forcing a tied decision.
 The two displaced windows remain a separate spatial transfer test.
 Keep the public chamber policy unchanged pending review.
+
+**Local check of the competing closures.** Protocol revision `538637d`
+preceded the observations. Run [the replay tests](../../tests/test_mouth_competition.py)
+or `python -m devtools.benchlab.mouth_competition results.json.gz`.
+The 122-test regression selection included the original graph search,
+moving throat, graph boundaries, branch attachment, offset events,
+radius tree, reader, attribution and reporting checks. Ruff, scoped
+mypy, report and comparative indexes and strict single-worker HTML
+passed. The build used locally cached Sphinx extensions. The executed
+notebook and its three data files match the HTML downloads byte for byte.
+An isolated replay of those downloads reproduced the printed results
+and plot structure. This is source evidence on Python 3.14 and the
+strict Python backend. Rust, a new wheel, the full suite and the Python
+matrix remain separate. See the [version caveat](../project_audit_2026_12_11.md#how-much-has-actually-been-tested)
+when reading the archived attribution.
 
 **Local extinction and routes.** The [event refinement](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution.md)
 narrows the three occupancy and connection intervals to 2⁻²⁰ nm.

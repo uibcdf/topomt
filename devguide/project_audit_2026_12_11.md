@@ -71,10 +71,39 @@ runtime and memory. Preserve an explicit route to reproduce older queries.
   revisions. Require both backends explicitly at a grouped checkpoint so
   optional skips cannot be mistaken for parity. This audit did not run the
   full suite, new external engines, a fresh wheel or the platform matrix.
+- **Source provenance needs a separate revision check.** The editable
+  import reports `0.5.0+590.g8567b85.dirty` from the tracked
+  [version file](../topomt/_version.py), even on the clean baseline
+  `423a8d3`. The same environment's `importlib.metadata.version('topomt')`
+  reports `0.5.0+581.gf36d4bc.dirty`. Neither identifies the checkout.
+  The [packaging guide](packaging_and_environments.md)
+  explains when that file is regenerated. Keep Ackredit's reported
+  version intact and pair it with the source commit and input hashes.
+  Check the installed version against the built artifact before release.
 - The [two delivery tables](DFND/notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans)
   count 4/6 geometric stages and 0/5 physical probe studies accepted.
   Stage 5 and several probe experiments have evidence. These fractions
   measure completed criteria. They cannot estimate predictive accuracy.
+
+### Repeat the audit selection
+
+Run sequentially with one numerical thread in the development environment.
+The original runs used Pytest Receptor `1.2.3+6.g4687c72`. The first
+selection includes 27 catalogue queries, the second the remaining 50.
+
+```bash
+python -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_topography*.py tests/test_get_topography_api.py \
+  tests/test_reading_topography.py tests/test_dfn_component_analysis.py \
+  tests/test_dfnd_components_registry.py tests/test_dfnd_component_identity.py \
+  tests/test_provider_output.py tests/test_provider_output_persistence.py \
+  tests/test_specialist_provider_contracts.py tests/test_scientific_attribution.py \
+  tests/test_benchlab_catalog_topology.py \
+  -k 'not strict_catalog or (python and (cube or thin_tube or branched_tube_y or surface_groove))'
+python -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_benchlab_catalog_topology.py \
+  -k 'python and not (cube or thin_tube or branched_tube_y or surface_groove)' --maxfail=1
+```
 
 ## Order of work
 
@@ -83,6 +112,7 @@ runtime and memory. Preserve an explicit route to reproduce older queries.
    selected. The [previous experiment](../devtools/benchlab/adaptive_throat_study.py)
    only verifies accepted selections. Retain the same search and distinguish
    an unresolved assignment from an unoccupied region.
+   [Follow-up completed after the audit](../docs/content/benchlab/synthetic/two_chamber_tube/mouth_competition.md).
 2. **Test transfer before inventing another graph operator.** Use the
    staggered chamber with changed local crossings, the two offset windows
    and a split carrier. Freeze target, starting law and tie handling. Score
