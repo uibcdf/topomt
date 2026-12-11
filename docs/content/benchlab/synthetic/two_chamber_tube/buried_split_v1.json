@@ -1,0 +1,22 @@
+{
+  "schema": "topomt.benchlab.buried-split/1",
+  "units": "nm",
+  "parent_input_sha256": "3ccd91f753642a172446a55f1bf3a9dd8814a1204d15ee744dec5bfac60e7178",
+  "parent_results_sha256": "24ba40289c8bd73b369b0671fa42f00ae50d793a563f773475a1706b8d6c3c46",
+  "parent": "early",
+  "left_radius_offset_from_throat_nm": {
+    "throat_first": "-1/1024",
+    "narrow_interval": "-1/33554432",
+    "reverse": "1/33554432",
+    "simultaneous": "0"
+  },
+  "columns": ["source_id", "parent_atom", "x", "y", "z", "radius"],
+  "insertions": [
+    [16, 4, -0.375, -0.3125, -0.3125, 0.15625],
+    [17, 7, -0.375,  0.3125,  0.3125, 0.15625],
+    [18, 5, -0.125, -0.3125,  0.3125, 0.15625],
+    [19, 6, -0.125,  0.3125, -0.3125, 0.15625]
+  ],
+  "local_witness_x_nm": [-0.3125, -0.1875],
+  "axis_yz_nm": [0, 0]
+}
