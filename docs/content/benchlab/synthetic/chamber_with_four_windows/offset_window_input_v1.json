@@ -1,0 +1,12 @@
+{
+  "schema": "topomt.benchlab.offset-window/1",
+  "straight_input_sha256": "1449483bb65b9ee301bf6d6260b9096dea3473aaa7d01550fb09029e89c86a62",
+  "straight_reference_sha256": "02883c7ee647455075085096d20cb84577463ec60b11b5b741e603ca50acefc9",
+  "calibration_predictions_sha256": "b1d2694c70b980e76af5cb114c6d2350c209c8e1b70be97388d13ac4a2f1e38f",
+  "spacing_nm": 0.25,
+  "probe_radii_nm": [0.09375, 0.1328125, 0.140625],
+  "gate_sites_lattice": [[1,-1,-1], [1,-1,0], [1,-1,1], [1,0,-1], [1,0,1], [1,1,-1], [1,1,0], [1,1,1]],
+  "translation_lattice": [0, 0.25, 0],
+  "offset_path_lattice": [[0,0,0], [1,0.25,0], [2,0,0], [4,0,0]],
+  "absolute_volume_width_nm3": "1/1000000000"
+}
