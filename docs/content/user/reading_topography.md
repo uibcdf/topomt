@@ -4,7 +4,14 @@ A `Topography` is a map of the **topographic features** found in a molecular sys
 
 ## Find a channel
 
-Six rings of argon atoms surround a short passage. In the [thin tube study](../benchlab/synthetic/thin_tube_r35/index.md), a spherical probe of radius 1.4 Å fits along the axis from one end to the other. Run the same query on the bundled coordinates.
+Six rings of argon atoms surround a short passage. In the [thin tube study](../benchlab/synthetic/thin_tube_r35/index.md), a spherical probe of radius 1.4 Å fits along the axis from one end to the other.
+
+To follow a continuous passage, keep both choices in the example.
+`method='dfnd'` selects the native probe method and
+`connectivity_policy='shared_faces'` tracks which parts of each cell
+the probe can reach. Omitting the method selects TopoMT's native
+implementation of Pocketeer. Within DFND the default `local_capacity`
+can give a different feature map, even for this tube.
 
 ```python
 import topomt as tpm
@@ -64,4 +71,4 @@ show how lengthening just one route changes these measurements.
 
 Here the input is the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.
 
-`method='dfnd'` selects TopoMT's native method explicitly. Calling `get_topography()` without a method selects Pocketeer with TopoMT's native implementation of that method. Within DFND, omitting `connectivity_policy` selects `local_capacity`. See {ref}`how the shared-face test works <shared-face-dfn>` to investigate the geometry, or [look up the public operations](../../api/users/api_users.rst) to work with other results.
+The [six-carbon example](../benchlab/synthetic/separated_gates/index.md) shows why two open faces can lead to disconnected parts of the same cell. See {ref}`how the shared-face test works <shared-face-dfn>` to investigate the geometry, or [look up the public operations](../../api/users/api_users.rst) to work with other results.

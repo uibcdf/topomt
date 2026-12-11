@@ -16,6 +16,9 @@ now covers both 172/209-atom inputs and three worker counts.
 The old `repos@uibcdf/topomt` checkout has been removed after verified receiving;
 see [the retirement checkpoint](forgejo_retirement_2026_11_20.md).
 
+For a cross-project review of the public defaults, independent coverage,
+open decisions and delivery risks, see the [11 December audit](project_audit_2026_12_11.md).
+
 ## First reading
 
 1. Read the [MolSysSuite guide](../MOLSYSSUITE_GUIDE.md),

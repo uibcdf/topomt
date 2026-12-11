@@ -2,7 +2,9 @@
 
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md) identifies the current cases and decisions. The [public feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography contract](topography_conceptual_contract.md) give current vocabulary and availability.
 
-This ordered technical programme includes the migration review of
+For the December 2026 sequence, start with the [audit priorities](project_audit_2026_12_11.md#order-of-work)
+and [current experiment](DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+The broader programme below preserves the migration review of
 **2026-11-06** and the completed bounded AlphaSpace2 and pyCASTA receiving gates.
 [Status](status.md) describes implemented evidence;
 [the provider plan](provider_handoff_plan.md) defines receiving acceptance;

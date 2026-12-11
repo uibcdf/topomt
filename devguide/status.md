@@ -2,6 +2,9 @@
 
 The [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md) identifies the current cases and decisions. The [public feature map](../docs/content/user/feature_hierarchy_doc.md) and [Topography contract](topography_conceptual_contract.md) give current vocabulary and availability.
 
+The [11 December audit](project_audit_2026_12_11.md) records the current
+Python replay, the scope of strict connectivity and the open promotion decisions.
+
 ## Forgejo receiving and current continuation — 2026-11-20
 
 The maintainer resumed internal development with Forgejo as `origin` and
