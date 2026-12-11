@@ -22,12 +22,30 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-10.** The active question in stage 5 is
-whether an equal vote from the four relative mouth distances can assign
-part of an arm to the central chamber. [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+**Handoff reviewed on 2026-12-10.** Stage 5 now has a checked closed
+lineage and an open boundary error at the displaced window. The cost
+of a possible exterior equal vote remains unresolved.
+[Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
-**Last completed experiment.** Moving the east aperture 0.625 Å north
+**Current result.** Following the unique four-mouth component resolves
+the offset case's initial abstention. Both closed chamber identities
+match the reference and five earlier controls reproduce their
+predictions. On the open cut a region of 0.121869 Å³ wholly inside the
+chamber receives a strict arm vote. The relative rules miss 0.135105 Å³
+and include 0.013235 Å³ of exterior space. There are no equal profile
+votes in this case. Review the open boundary estimator before a
+catalogue promotion. [Recorded scores and reproducible controls](../pending_proposals/dfnd_channel_junctions.md#scope-the-offset-window-lineage-to-its-four-mouth-component)
+
+The tube, groove and cube review in [#180](https://git.uibcdf.org/MolI/topomt/issues/180)
+confirms distinct levels of evidence for physical openings, the native
+topological family and local morphology. The
+[public projection audit](../../docs/content/benchlab/synthetic/public_projection_audit.md)
+checks the six wall profiles and six window profiles. Use the strict
+route for physical connectivity and retain the documented policy
+differences before deciding the public terminology.
+
+**Offset experiment.** Moving the east aperture 0.625 Å north
 preserves four exterior mouths and four central-box windows. The all-atom
 checker verifies the displaced path at 0.9375 Å and sealing at 1.328125
 and 1.40625 Å. The open hull also gains two sealed cavities outside the
@@ -49,15 +67,10 @@ precede independent scoring. Run the saved evidence checks in
 python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_offset_window.py
 ```
 
-Review a component-scoped estimator under #179. The offset case has
-a unique four-mouth component, with two separately identified sealed
-components at the starting radius. A revised study would track
-descendants of the chosen component across radii, retain the other voids
-in the complete DFN, and keep ambiguity explicit if more than one
-component matches. Recheck the straight-arm controls before scoring the
-offset boundary. Its equal-vote question remains unanswered. Discuss this
-decision with the maintainer before changing the estimator or promotion.
-[Developer record and replay](../pending_proposals/dfnd_channel_junctions.md#offset-the-aperture-in-the-east-window)
+Use `tests/test_component_scoped_lineage.py` to check the scoped origin,
+the five control predictions and the retained failure in open scoring.
+The equal-vote question remains open. Discuss the open-boundary error
+before changing the scientific rule.
 
 ### Earlier controls and other open decisions
 

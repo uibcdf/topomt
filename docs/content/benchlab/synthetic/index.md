@@ -87,6 +87,7 @@ dumbbell/index
 two_chamber_tube/index
 chamber_with_unequal_necks/index
 local_exits_and_walls
+public_projection_audit
 DFND and the independent reference on the tubes <tube_reference_comparison>
 Strict concavity checks <strict_concavities>
 Joint six-case review <six_case_review>

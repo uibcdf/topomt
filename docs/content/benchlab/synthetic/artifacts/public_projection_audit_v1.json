@@ -1,0 +1,216 @@
+{
+ "references": {
+  "wall": "974d05a0ddf6dfcdc0027b4b1f88e75a61b3fe4b891537795deab4346e9fce32",
+  "wall_observations": "ace9f188b4ba76ad7ffc8570b05a5bff74306b8882c3fb474c1519e783dbc816",
+  "window": "30f3597c0ee1ddc01b9bdf60257a237f206e8270fad7eb6b5c44f328eb9fdccc"
+ },
+ "schema": "topomt.benchlab.public-projection-audit/1",
+ "walls": {
+  "pathological_jittered_cube": [
+   {
+    "local_exits": 7,
+    "probe_A": 0.4,
+    "same_survey_and_public_model": true,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 77,
+     "native_components": 1,
+     "physical_openings": 49,
+     "registered": {
+      "channel": 1,
+      "mouth": 49
+     },
+     "result_key": "result-e4cccf8f5d3144fdef9a42c72e52f69760b3f190a6607fc171cb86cde166b7a5"
+    }
+   }
+  ],
+  "pathological_perfect_cube": [
+   {
+    "local_exits": 7,
+    "probe_A": 0.4,
+    "same_survey_and_public_model": true,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 118,
+     "native_components": 1,
+     "physical_openings": 49,
+     "registered": {
+      "percolating": 1
+     },
+     "result_key": "result-d6b31464231717be95ced560a9654be22e9418d5e4c8c1afbbed50a609598787"
+    }
+   }
+  ],
+  "straight_tube_narrow_dense": [
+   {
+    "local_exits": 0,
+    "probe_A": 1.2,
+    "same_survey_and_public_model": false,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 2,
+     "native_components": 1,
+     "physical_openings": 2,
+     "registered": {
+      "channel": 1,
+      "mouth": 2
+     },
+     "result_key": "result-f7714f9940997b9868c282c6a9484c5dea7a170bf0a2dd3ce6f3def9c920669e"
+    }
+   },
+   {
+    "local_exits": 0,
+    "probe_A": 1.4,
+    "same_survey_and_public_model": false,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 2,
+     "native_components": 1,
+     "physical_openings": 2,
+     "registered": {
+      "channel": 1,
+      "mouth": 2
+     },
+     "result_key": "result-3ce9a80dd1834a27b508b46cad47fc5bad5faa45b647a52f485e25a60520ddb6"
+    }
+   }
+  ],
+  "surface_groove": [
+   {
+    "local_exits": 7,
+    "probe_A": 1.4,
+    "same_survey_and_public_model": true,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 14,
+     "native_components": 1,
+     "physical_openings": 1,
+     "registered": {
+      "mouth": 1,
+      "pocket": 1
+     },
+     "result_key": "result-07f40910307565358e93c8283e8da22dad75253a8d84224a26fe4c237d27a409"
+    }
+   },
+   {
+    "local_exits": 7,
+    "probe_A": 2.2,
+    "same_survey_and_public_model": true,
+    "stations": 7,
+    "strict": {
+     "boundary_patches": 10,
+     "native_components": 1,
+     "physical_openings": 1,
+     "registered": {
+      "mouth": 1,
+      "pocket": 1
+     },
+     "result_key": "result-5d697de755a6f5f628662169903df2b6b98df8efc21e5193b4d1edf811e7ac8d"
+    }
+   }
+  ]
+ },
+ "window": {
+  "offset": [
+   {
+    "local_capacity": {
+     "channel": 1,
+     "mouth": 4,
+     "void": 2
+    },
+    "probe_nm": 0.09375,
+    "strict": {
+     "boundary_patches": 8,
+     "native_components": 3,
+     "physical_openings": 4,
+     "registered": {
+      "channel": 1,
+      "mouth": 4,
+      "void": 2
+     },
+     "result_key": "result-922a7f5b15c26b0a760e388367bf30b27a0a17b0167a34a59d5c837eee4c811e"
+    }
+   },
+   {
+    "local_capacity": {
+     "percolating": 1,
+     "void": 8
+    },
+    "probe_nm": 0.1328125,
+    "strict": {
+     "boundary_patches": 0,
+     "native_components": 9,
+     "physical_openings": 0,
+     "registered": {
+      "void": 9
+     },
+     "result_key": "result-c083baf38c4b2457a5ba22ddea849a97a2db7c7e31630a15e2dc65ca42cddf8a"
+    }
+   },
+   {
+    "local_capacity": {
+     "void": 7
+    },
+    "probe_nm": 0.140625,
+    "strict": {
+     "boundary_patches": 0,
+     "native_components": 7,
+     "physical_openings": 0,
+     "registered": {
+      "void": 7
+     },
+     "result_key": "result-bd3afd800f611acb70cb66fdc39e3cf63046082cb0a4c59c1fec930a289ecd2a"
+    }
+   }
+  ],
+  "straight": [
+   {
+    "local_capacity": {
+     "channel": 1,
+     "mouth": 4
+    },
+    "probe_nm": 0.09375,
+    "strict": {
+     "boundary_patches": 8,
+     "native_components": 1,
+     "physical_openings": 4,
+     "registered": {
+      "channel": 1,
+      "mouth": 4
+     },
+     "result_key": "result-68e366a8de7ed98b0cc00048afbfe63a64b25a032cd4dcc795d1c4806f0a4013"
+    }
+   },
+   {
+    "local_capacity": {
+     "void": 8
+    },
+    "probe_nm": 0.1328125,
+    "strict": {
+     "boundary_patches": 0,
+     "native_components": 8,
+     "physical_openings": 0,
+     "registered": {
+      "void": 8
+     },
+     "result_key": "result-9d5517dcd5c5df175a55a4064e5903756f8f7d04a2f38bdf0f26a31914c5f1f3"
+    }
+   },
+   {
+    "local_capacity": {
+     "void": 8
+    },
+    "probe_nm": 0.140625,
+    "strict": {
+     "boundary_patches": 0,
+     "native_components": 8,
+     "physical_openings": 0,
+     "registered": {
+      "void": 8
+     },
+     "result_key": "result-02dd07cecce32b598f003021c0c2e6a2efd1daf963d882ed5e68cf3993749209"
+    }
+   }
+  ]
+ }
+}

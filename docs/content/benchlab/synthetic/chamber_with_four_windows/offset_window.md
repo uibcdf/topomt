@@ -29,7 +29,7 @@ component, so the other two full-hull components cannot meet it there.
 At both larger probes the reference certifies the entire central
 boundary sealed and finds a single enclosed region inside it.
 
-## Why the experimental rule abstained
+## Why the first estimator abstained
 
 Python and Rust agree with the reference on all six component and
 mouth inventories. At the offset open cut the independent checker
@@ -47,6 +47,36 @@ operate on the lineage of one component while other sealed components
 coexist. Whether an equal vote can contain exterior volume remains
 open. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
+## Follow the four-mouth component
+
+The [component lineage protocol](component_lineage_protocol.md) starts
+from the unique four-mouth component and tracks its descendants. Python
+and Rust reproduce the five earlier control predictions. On the offset
+case they select exactly the independently located central void at
+both closed cuts. The two small cavities remain in the complete graph.
+
+At 0.9375 Å three regions tie in the initial hop comparison. All three
+receive a strict arm vote from their relative profiles. Regions 9 and
+16 are wholly outside. Region 4 lies wholly inside and contributes
+**0.121869 Å³** of chamber volume. The straight-arm profile therefore
+misclassifies that interior region. There are no equal profile votes in
+this case.
+
+| Open support rule | Central volume missed (Å³) | Exterior volume included (Å³) |
+| --- | ---: | ---: |
+| Strict hop distance | 0.135105 | 0.013235 |
+| Include all initial hop ties | 0.013235 | 0.187071 |
+| Raw mouth profiles | 0.013235 | 0.135105 |
+| Relative mouth profiles, either tie policy | 0.135105 | 0.013235 |
+
+The relative rule also includes a small exterior portion of a region
+it selected before profile voting. This error is distinct from the
+incorrect arm vote. The successful closed lineage establishes the
+identity of the chamber across cuts. Its open boundary still needs a
+more reliable criterion. The straight-arm calibration and its result
+remain versioned alongside this failed transfer.
+{download}`Component-scoped predictions <component_lineage_predictions_v1.json.gz>` · {download}`Component-scoped scores <component_lineage_scores_v1.json>`
+
 ## Inspect the results
 
 The [worked notebook](inspect_offset_window.ipynb) compares the geometry,
@@ -58,5 +88,6 @@ Save the four data files beside it to run it locally.
 :hidden:
 
 offset_window_protocol
+component_lineage_protocol
 inspect_offset_window
 ```

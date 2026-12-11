@@ -100,6 +100,42 @@ scientific statement. Both are locally exposed. A candidate change to the
 public family or the way users inspect openings awaits maintainer review
 under #180.
 
+### Catalogue review of the four controls
+
+The six registered profiles replay on Python and Rust. The tube
+supports a channel interpretation on the measured central interval.
+It has two terminal mouths and a certified lateral barrier across
+the complete padded interval. The groove has one physical opening and
+direct upward access throughout the certified prism. That supports a
+locally exposed depression. Its strict `Pocket` is the one-opening
+topological family and carries no additional morphological finding.
+
+Both cube transects support the same conclusion about local exposure.
+Neither sampled transect can establish the shape of the whole free
+region. Keep the current catalogue outputs as compatibility results
+carrying `scope='topological_family'`. Use three pieces of evidence for
+a future shape decision:
+
+1. Identify which region owns each physical opening and preserve its
+   contributing patches independently of the type assigned.
+2. Identify a section of a verified path or a footprint of a surface
+   and record the directions, distances and probe radius used to test
+   its exposure. A tube designation needs evidence of sustained lateral
+   enclosure across the claimed passage. An exposed depression needs
+   access across the claimed footprint.
+3. Leave the morphology undetermined wherever the evidence covers
+   only stations or part of the feature. Permit exposed and enclosed
+   stretches to coexist on one registered component.
+
+The regular lattice is a direct test for a user-facing opening view:
+49 from the graph, zero promoted `Mouth` objects. The displaced lattice
+has those 49 physical openings and 49 promoted objects. A future
+friendly opening query must recover the same physical incidence and
+patch identity on both, even if their catalogue output differs.
+Decide the API and any catalogue promotion after qualifying a broader
+spatial survey. [BenchLab cross-case evidence](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
+· [Public support and relation checks](../../docs/content/benchlab/synthetic/public_projection_audit.md)
+
 ## Scope and exclusions
 
 Evaluate the topological family, morphological evidence and registration of

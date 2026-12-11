@@ -1,3 +1,7 @@
+import gzip
+import json
+from fractions import Fraction
+from hashlib import sha256
 from types import SimpleNamespace
 
 from devtools.benchlab.chamber_lineage import _schedule
@@ -51,3 +55,40 @@ def test_scoped_lineage_excludes_unrelated_footprints_and_openings():
     assert result['selection']['footprints'] == {10: [0], 11: [2]}
     assert result['selection']['competing'] == [2, 3]
     assert [r['chosen_ids'] for r in result['rows']] == [[10], [20, 21]]
+
+
+def test_offset_lineage_finds_the_sealed_chamber_and_preserves_open_error():
+    from devtools.benchlab.component_scoped_evaluation import PREDICTIONS, REFERENCE
+    from devtools.benchlab.four_window_chamber_reference import CASE
+
+    raw = (CASE / 'component_lineage_predictions_v1.json.gz').read_bytes()
+    scores = json.loads((CASE / 'component_lineage_scores_v1.json').read_bytes())
+    assert sha256(raw).hexdigest() == scores['predictions_sha256'] == PREDICTIONS
+    assert (
+        sha256((CASE / 'offset_window_reference_v1.json.gz').read_bytes()).hexdigest()
+        == (scores['reference_sha256'])
+        == REFERENCE
+    )
+    prediction = json.loads(gzip.decompress(raw))
+    assert len(prediction['controls']) == 5
+    offset = prediction['offset']
+    assert len(offset['other_open_cut_component_ids']) == 2
+    assert offset['status'] == scores['status'] == 'selected'
+    assert all(c['identity_agrees'] for c in scores['checks'][1:])
+    assert all(c['incidence_agrees'] for c in scores['checks'])
+    assert not offset['supports']['equal_votes']
+    assert all(
+        t['relative_vote']['arm'] < t['relative_vote']['central']
+        for t in scores['ties'].values()
+    )
+    assert sorted(t['location'] for t in scores['ties'].values()) == [
+        'arm',
+        'arm',
+        'central',
+    ]
+    (wrong,) = [t for t in scores['ties'].values() if t['location'] == 'central']
+    assert Fraction(wrong['score']['captured'][0]) > 0
+    assert wrong['score']['excess'] == ['0', '0']
+    relative = scores['scores']['relative']
+    assert Fraction(relative['excess'][0]) > 0
+    assert Fraction(relative['missed'][0]) > Fraction(wrong['score']['captured'][1])

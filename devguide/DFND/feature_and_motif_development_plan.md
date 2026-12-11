@@ -48,9 +48,12 @@ unweighted graph and the central boundary. The [blind branch control](../../docs
 changes exterior connectivity beside the window and repeats the original
 equal profile and central inclusion result. The [offset aperture](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md)
 retains the four-mouth component and adds two enclosed exterior cavities at
-the open cut. This exposes the estimator's full-hull single-component
-precondition. Review component-scoped lineage and its competing footprints
-before scoring the offset boundary or selecting a public rule.
+the open cut. Component-scoped lineage recovers both closed central voids
+and the five earlier predictions. The relative profiles assign one
+entirely interior region to the arm at the open cut. Consult the
+[volume scores](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md#follow-the-four-mouth-component)
+before reviewing a more discriminating boundary criterion or a public
+chamber rule.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

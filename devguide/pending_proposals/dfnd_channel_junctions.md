@@ -983,3 +983,39 @@ cmp "$out/reference.json.gz" "$case_dir/offset_window_reference_v1.json.gz"
 python -m devtools.benchlab.offset_window_evaluation score "$out/reference.json.gz" "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/offset_window_scores_v1.json"
 ```
+
+## Scope the offset-window lineage to its four-mouth component
+
+The [registered follow-up](../../docs/content/benchlab/synthetic/chamber_with_four_windows/component_lineage_protocol.md)
+selects the unique four-mouth component and follows its descendants.
+Unrelated voids remain in every full graph. The same five controls replay
+with the original predictions in both backends. For the displaced window,
+the frozen component-scoped prediction selects the independently located
+central void at both closed cuts.
+
+The open boundary shows a different failure. All three initial ties have
+a strict arm vote in the relative-profile classifier. One region is
+wholly within the chamber and contributes 0.121869 Å³. The other two
+are wholly exterior. There are no equal relative-profile votes in this
+geometry. Both relative policies miss 0.135105 Å³ and include 0.013235 Å³
+of exterior volume. The latter portion is already present in the
+strict-hop selection before voting. Keeping every initial hop tie
+reduces missed volume to 0.013235 Å³ and increases exterior volume to
+0.187071 Å³. The two policies expose different costs and neither
+recovers the complete independent boundary.
+
+The component lineage is qualified for these inputs. The relative
+profile rule fails to transfer the open central boundary to the offset
+geometry. Keep the misclassification and the partial overlap from the
+strict-hop support visible in subsequent tests. Stage 5 and the public
+chamber decision remain open. The [result](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md#follow-the-four-mouth-component)
+contains the scores and frozen prediction.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.component_scoped_lineage "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/component_lineage_predictions_v1.json.gz"
+python -m devtools.benchlab.component_scoped_evaluation "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/component_lineage_scores_v1.json"
+```
