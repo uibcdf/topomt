@@ -264,7 +264,7 @@ def measure(locations_path: Path, *, selected_case: str | None = None) -> dict:
     )
 
 
-def _geometry(source: Model) -> dict:
+def _geometry(source: Model, *, window_span: Fraction | None = None) -> dict:
     box, tips, windows = _serial_landmarks(source)
     chamber = _measure(replace(source, domain=box), windows)
     hull = _measure(source, tips)
@@ -275,7 +275,9 @@ def _geometry(source: Model) -> dict:
         hull=hull,
         dfnd=native,
         open_paths=paths,
-        east_window=_neck_certificate(source, 0, windows['east'][0], H),
+        east_window=_neck_certificate(
+            source, 0, windows['east'][0], H, axial_half_width=window_span
+        ),
         qualified_geometry=all(paths.values())
         and _four_distinct(chamber)
         and _center_mouths(hull),

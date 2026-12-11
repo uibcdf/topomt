@@ -64,7 +64,9 @@ matches the window in all 18 comparisons on the six original controls
 and withholds all three decisions in the reserved case. The three
 decisions in each system agree across the grids. The arm directions and the probe are
 fixed. The rule still needs a criterion to assign a window in a mixed
-profile. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+profile. The [nearby tight-neck experiment](../chamber_with_nearby_tight_neck/index.md)
+tests that decision with two local area references and a new geometry.
+[TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 [Inspect three kinds of longitudinal profile in Jupyter](inspect.ipynb).
 {download}`Exact model <model_v1.json>` ·

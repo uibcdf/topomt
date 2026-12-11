@@ -146,6 +146,16 @@ decision when farther restrictions produce opposite changes in width.
 An immediate-span comparison alone would also accept the first
 section of the moved-neck control, which remains inside the chamber.
 
+The [local chamber support study](../../docs/content/benchlab/synthetic/chamber_with_nearby_tight_neck/index.md)
+compares a candidate to the preceding free-area mean and to the
+smaller adjoining mean. Both resolve the earlier mixed profile.
+In the new close-neck transfer, the following span is narrower
+on average than the true window. The two-sided rule selects the
+distal neck. The preceding-span rule recovers all 24 window checks
+with its control-calibrated half-mean criterion. Vary the inner span
+anchor and test a geometry with multiple internal constrictions
+before generalizing chamber selection.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.chamber-with-nearby-tight-neck/1",
+  "parent_input_sha256": "31cefeaac4c964191b5b75e5bec8a30b07deffdb5fcdcb9ddba05f3e627e85fa",
+  "source_plane_nm": "1/2",
+  "nearby_plane_nm": "27/64",
+  "probe_nm": "3/32",
+  "reference_window_nm": "1/4",
+  "reference_axial_neighborhood_half_width_nm": "7/128"
+}

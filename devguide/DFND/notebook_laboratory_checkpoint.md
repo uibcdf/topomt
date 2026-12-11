@@ -156,6 +156,21 @@ independent evaluation used one core, under 160 MiB RSS, and took
 about 93 s and 25 s. Under #179, test how to establish a usable span
 near the chamber in mixed profiles and reserve a new transfer case.
 
+**Local support near adjacent restrictions.** The
+[nearby-tight-neck study](../../docs/content/benchlab/synthetic/chamber_with_nearby_tight_neck/index.md)
+keeps the chamber window at 2.5 Å and moves the tight downstream
+plane to 4.21875 Å. Two area rules recover the prior mixed profile.
+The two-sided rule chooses 4.21875 Å in the new case on all three
+grids because the downstream mean falls to 0.265 Å² below the
+window's 0.405–0.421 Å². Comparing to half the preceding mean
+recovers all 24 window comparisons. The exact factor range on
+this panel is near 0.455–0.582 and the same two-sided factor cannot
+fit the moved and nearby controls. The reference and strict DFN
+agree on the four-mouth channel and four sealed cavities by matching
+all 87 local-region witnesses. The scan and full reference took about
+45 s and 47 s on one core, each below 160 MiB peak RSS. Under #179,
+vary the inner anchor and test multiple constrictions inside the chamber.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

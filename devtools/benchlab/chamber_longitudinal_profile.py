@@ -194,7 +194,7 @@ def _observe(
     )
 
 
-def _mixed_phases(source: Model) -> dict:
+def _refined_phases(source: Model) -> dict:
     terminal: dict[str, dict] = {}
     phases = {}
     for phase in PHASES:
@@ -214,7 +214,7 @@ def predict(*, selected: str | None = None) -> dict:
     for name, source in models.items():
         if selected is not None and name != selected:
             continue
-        prior = _mixed_phases(source) if name == 'mixed' else old[name]
+        prior = _refined_phases(source) if name == 'mixed' else old[name]
         if source.digest != prior['model_sha256']:
             raise ValueError(
                 'The profile and saved input describe different geometries'

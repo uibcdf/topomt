@@ -26,7 +26,14 @@ from devtools.reference_validator.model import Box, Model, point
 from devtools.reference_validator.verify.geometry import _squared, segment_is_free
 
 
-def _neck_certificate(model: Model, axis: int, plane: Fraction, h: Fraction) -> dict:
+def _neck_certificate(
+    model: Model,
+    axis: int,
+    plane: Fraction,
+    h: Fraction,
+    *,
+    axial_half_width: Fraction | None = None,
+) -> dict:
     """Prove the unique local minimum using tiled coverage and the axial line."""
     xyz = [Fraction()] * 3
     xyz[axis] = plane
@@ -54,7 +61,9 @@ def _neck_certificate(model: Model, axis: int, plane: Fraction, h: Fraction) -> 
         raise ArithmeticError(
             'The expanded balls do not cover the reference sleeve at contact'
         )
-    span = h / 4
+    span = h / 4 if axial_half_width is None else axial_half_width
+    if span <= 0:
+        raise ValueError('The axial certificate needs a nonzero neighborhood')
     touching = []
     for atom in model.atoms:
         axial = atom.center[axis]
