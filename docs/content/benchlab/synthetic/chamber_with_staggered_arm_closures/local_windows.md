@@ -98,9 +98,14 @@ window. It should measure whether neighboring chamber regions
 remain part of a common interior even when their local access
 events occur at different radii. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
+The [span history](span_history.md) measures those changes on
+five fixed supports and follows each surviving piece across
+the sampled radii.
+
 ```{toctree}
 :hidden:
 
 local_windows_protocol
 inspect_local_windows
+span_history
 ```

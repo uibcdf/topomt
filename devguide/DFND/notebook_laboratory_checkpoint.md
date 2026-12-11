@@ -258,6 +258,23 @@ transfer took about 3 s, one core per job, below 155 MiB peak RSS.
 Under #179, compare the multiradius ancestry of chamber-side
 regions for these alternatives before promoting a window rule.
 
+**Span history through different attachment losses.** The
+[fixed-span sweep](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/span_history.md)
+classifies each clipped free piece by full-hull access to the
+center and its selected terminal face. Every surviving child
+maps to its preceding clipped parent. The sequence both targets,
+center only, then neither occurs in the first north span and
+the first two east spans. Only the north span is inside the
+registered chamber. At the first east loss the distal span
+still reaches the open east face. At the first north loss the
+north face is completely covered. The independent verifier
+agrees on the 15 clipped representative assignments and opening
+counts at the three checked cuts. The eight-cut sweep took
+34 s, and the full-hull references took 85 s. Both used one core,
+below 172 MiB peak RSS. Under #179, hold the north terminal
+opening open in a matched variant and test which parts of the
+observed history still distinguish the window and distal neck.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

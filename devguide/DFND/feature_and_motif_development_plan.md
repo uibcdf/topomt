@@ -208,6 +208,15 @@ lineage across radii to test whether those alternatives can
 be distinguished. The two-chamber tube qualifies the geometric
 partition on a second shape.
 
+The [span history](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/span_history.md)
+follows each surviving volume to its preceding parent on a fixed
+support. The sequence from both targets to center only and then
+to neither occurs once inside the chamber and twice outside.
+At the first east disconnection its terminal opening survives.
+At the first north loss the entire terminal face is covered.
+Test that difference on a matched north arm whose terminal
+opening stays available after the chamber window closes.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

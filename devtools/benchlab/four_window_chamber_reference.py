@@ -125,6 +125,11 @@ def geometry(state: str) -> dict:
 
 
 def _measure(model, anchors, request=None, *, proof=None):
+    return _measure_with_context(model, anchors, request, proof=proof)[0]
+
+
+def _measure_with_context(model, anchors, request=None, *, proof=None):
+    """Check the volume and retain its topology for in-process point queries."""
     if proof is None:
         proof = topology_certificate(model)
     checked = CheckedTopology(model, proof)
@@ -148,7 +153,7 @@ def _measure(model, anchors, request=None, *, proof=None):
         },
     )
     if request is None:
-        return row
+        return row, checked
     volume = verify(model, edge_volume_proposal(model, proof, request))
     if (
         volume['precision_status'] != 'resolved'
@@ -172,7 +177,7 @@ def _measure(model, anchors, request=None, *, proof=None):
             for r in volume['regions']
         ],
     )
-    return row
+    return row, checked
 
 
 def reference(state: str, probe_nm: float) -> dict:
