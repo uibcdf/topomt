@@ -114,6 +114,9 @@ The [window expansion controls](window_expansion.md) widen one or both
 flanks immediately beyond the east window. They measure whether that
 extra space changes the chamber boundary inferred from the graph.
 
+The [blind branch control](blind_flank.md) opens a side branch at the
+same station and compares its graph and chamber votes with the straight arm.
+
 ```{toctree}
 :hidden:
 
@@ -123,4 +126,5 @@ lineage
 neck_controls
 elbow_controls
 window_expansion
+blind_flank
 ```

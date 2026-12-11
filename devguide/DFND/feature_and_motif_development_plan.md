@@ -44,9 +44,12 @@ central. The [bent-arm controls](../../docs/content/benchlab/synthetic/chamber_w
 repeat the same undecided profile at two other windows and correctly
 exclude two exterior hop ties. The [window expansion controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_expansion.md)
 add accessible volume just past the east window while preserving the
-unweighted graph and the central boundary. A local edit that introduces a
-new exterior region or adjacency would test a change in connectivity
-before a public rule is selected.
+unweighted graph and the central boundary. The [blind branch control](../../docs/content/benchlab/synthetic/chamber_with_four_windows/blind_flank.md)
+changes exterior connectivity beside the window and repeats the original
+equal profile and central inclusion result. A window with a laterally
+offset passage could change which regions compete at the boundary.
+Review its physical reference and any equal votes before selecting a
+public rule.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

@@ -27,7 +27,37 @@ whether an equal vote from the four relative mouth distances can assign
 part of an arm to the central chamber. [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
-**Last completed experiment.** Widening one or both flanks immediately
+**Last completed experiment.** Removing one flank atom 5 Å from the
+center opens a blind branch beyond the east window. The independent
+reference certifies a single attachment and 3.257946 Å³ of exterior
+volume gained at 0.9375 Å. The open DFN goes from 57 to 61 regions and
+84 to 88 adjacency pairs with four exterior mouths. Python and Rust
+agree. The same two relative-profile ties remain entirely central, and
+including them recovers 0.072198 Å³ with zero excess. Both backends follow
+the independently located sealed chamber at 1.25 and 1.328125 Å.
+[Blind branch controls and notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/blind_flank.md)
+
+**Resume from the blind branch evidence.** The
+[registered protocol](https://git.uibcdf.org/MolI/topomt/commit/b4cbd2473fe5119d8c053d76799d5112fe94f9a0)
+and [frozen graph predictions](https://git.uibcdf.org/MolI/topomt/commit/7916b2ab350ca4ee48c4853128ac911b61189f32)
+precede all physical volume measurements. Check the saved case from the
+checkout root with `MolI_dev@3.14`.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_blind_flank.py
+```
+
+The [developer record](../pending_proposals/dfnd_channel_junctions.md#add-a-blind-branch-just-outside-the-east-window)
+contains the complete replay. The branch attachment and tip lie on
+different regions from the three recorded ties, so this control repeats the
+same equal profile as the straight arm. Review a study that places an
+offset passage at the window itself and certifies its closing surface.
+An exterior or mixed equal vote remains unobserved. Discuss any discrepancy
+with the maintainer before changing DFND or its promotion policy.
+
+### Earlier controls and other open decisions
+
+Widening one or both flanks immediately
 outside the east window gained 1.580297 and 3.160594 Å³ in the arm at
 0.9375 Å. Both models preserve the open chamber and the unweighted
 graph matched by source atoms. The two equal votes per treatment repeat
@@ -48,14 +78,7 @@ python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_window_expansi
 ```
 
 The [developer record](../pending_proposals/dfnd_channel_junctions.md#widen-one-or-both-flanks-just-outside-the-window)
-contains the complete replay commands. The next proposed control under #179
-would introduce a new exterior wet region or shared-face adjacency near one
-window while preserving an independently measurable central volume and
-verified closure. Freeze the treatments and both tie policies before scoring.
-Review any discrepancy with the maintainer before changing DFND or its
-promotion policy.
-
-### Earlier controls and other open decisions
+contains the complete replay commands.
 
 In the two bent-arm controls, the strict
 Python and Rust DFNs agree with the independent all-atom reference on

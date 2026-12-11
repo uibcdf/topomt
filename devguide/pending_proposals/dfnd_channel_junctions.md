@@ -877,3 +877,54 @@ cmp "$out/reference.json.gz" "$case_dir/window_expansion_reference_v1.json.gz"
 python -m devtools.benchlab.window_expansion_evaluation score "$out/reference.json.gz" "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/window_expansion_scores_v1.json"
 ```
+
+## Add a blind branch just outside the east window
+
+The [blind branch protocol](../../docs/content/benchlab/synthetic/chamber_with_four_windows/blind_flank_protocol.md)
+removes the regular atom at (5, 2.5, 0) Å in the long straight arm.
+Commit `b4cbd24` fixes the treatment and the scientific tests. Commit
+`7916b2a` freezes the matching Python and Rust predictions before
+independent volume scoring.
+
+* At 0.9375 Å the checker certifies the lateral centerline and one
+  connected free region in the clipped branch box. It measures
+  1.289299 Å³ in that box and exactly one boundary patch. The total
+  increase outside the central chamber is 3.257946 Å³. The whole hull
+  still has four mouths, and the open central accessible set coincides
+  with the straight arm's.
+* The open regions, pairs of neighboring regions and mouth counts go
+  from 57, 84, 4 to 61, 88, 4. Matching by source atoms finds seven
+  new wet carriers fully east of the window and twelve new pairs with
+  both ends east of it. The deleted atom also changes the tessellation.
+  The attachment and blind end map to native regions on carriers east
+  of the window. At 1.25 and 1.328125 Å there are seven sealed
+  components. The central lineage agrees with the independently
+  located component at both radii.
+* The two region votes on `[-1, 3, 3, 5]` tie again. They add 0.072198 Å³
+  strictly inside the chamber. The third initial hop tie receives a
+  strict arm vote and lies entirely outside. Neither branch anchor
+  belongs to the three initial ties. Including the two equal votes
+  recovers the whole chamber with exact zero excess.
+
+These observations test a change in connectivity outside the window.
+The unresolved classification question is whether a different geometry
+can put an equal vote wholly or partly outside. A candidate controlled
+perturbation moves a passage laterally at the window itself while keeping
+an independent closing surface and central volume. Stage 5 and the
+decision about public promotion remain open under #179.
+[BenchLab results and notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/blind_flank.md)
+
+On one Ixtlilton CPU the predictions, reference and scoring took 4.8,
+72.0 and 6.4 seconds, with peak RSS below 170 MiB each. Replay from the
+checkout with both strict backends and disposable scratch.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.blind_flank "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/blind_flank_predictions_v1.json.gz"
+python -m devtools.benchlab.blind_flank_evaluation reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/blind_flank_reference_v1.json.gz"
+python -m devtools.benchlab.blind_flank_evaluation score "$out/reference.json.gz" "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/blind_flank_scores_v1.json"
+```
