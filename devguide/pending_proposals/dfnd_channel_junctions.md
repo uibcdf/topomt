@@ -1019,3 +1019,42 @@ cmp "$out/predictions.json.gz" "$case_dir/component_lineage_predictions_v1.json.
 python -m devtools.benchlab.component_scoped_evaluation "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/component_lineage_scores_v1.json"
 ```
+
+## Bound the error attainable with whole regions
+
+The [whole-region protocol](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit_protocol.md)
+fixes the admissible selection and the error measure. The physical
+partition covers the independently checked hull and central box. Two
+multi-region carriers in the offset graph are entirely inside the box.
+Independent all-atom tetrahedron certificates match both local
+regions of each carrier, assign their individual volumes and
+reconcile their sums.
+
+Summing the smaller of each region's inside and outside volume gives
+the minimum symmetric-difference volume. The straight case attains
+zero. The offset case attains 0.026470856824–0.026470856825 Å³ with
+one connected union of 18 regions. Relative-profile selection had
+0.148339999553–0.148339999554 Å³ of error. The difference comes from
+omitting region 4, which is strictly inside. Adding that region
+removes 0.121869142728–0.121869142729 Å³ of error.
+
+Regions 3 and 59 have certified positive volumes on both sides of
+the boundary. Their carriers cross the south and north box planes,
+respectively. Excluding 3 misses 0.013235428412–0.013235428413 Å³
+and including 59 adds the same bounded volume outside. Three other
+external volumes are bounded above by 10⁻¹² Å³ and have zero lower
+bounds. They do not make their optimal inclusion ambiguous.
+
+The result separates the incorrect arm vote from the best attainable
+whole-region support. The next estimator study can target the
+avoidable part. If recovery below the whole-region bound is required,
+it also needs spatial support for parts of local regions. This
+diagnostic used the independently defined box. It supplies no public
+selection rule. [Volumes and minimizing selection](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.whole_region_limit "$out/limit.json"
+cmp "$out/limit.json" "$case_dir/whole_region_limit_v1.json"
+```

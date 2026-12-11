@@ -77,6 +77,10 @@ more reliable criterion. The straight-arm calibration and its result
 remain versioned alongside this failed transfer.
 {download}`Component-scoped predictions <component_lineage_predictions_v1.json.gz>` · {download}`Component-scoped scores <component_lineage_scores_v1.json>`
 
+The [whole-region error limit](whole_region_limit.md) identifies how much of
+that error can be removed by a better selection and how much comes from
+regions that cross the chamber boundary.
+
 ## Inspect the results
 
 The [worked notebook](inspect_offset_window.ipynb) compares the geometry,
@@ -89,5 +93,6 @@ Save the four data files beside it to run it locally.
 
 offset_window_protocol
 component_lineage_protocol
+whole_region_limit
 inspect_offset_window
 ```

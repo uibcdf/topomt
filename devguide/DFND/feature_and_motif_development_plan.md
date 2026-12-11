@@ -50,10 +50,11 @@ equal profile and central inclusion result. The [offset aperture](../../docs/con
 retains the four-mouth component and adds two enclosed exterior cavities at
 the open cut. Component-scoped lineage recovers both closed central voids
 and the five earlier predictions. The relative profiles assign one
-entirely interior region to the arm at the open cut. Consult the
-[volume scores](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md#follow-the-four-mouth-component)
-before reviewing a more discriminating boundary criterion or a public
-chamber rule.
+entirely interior region to the arm at the open cut. The
+[whole-region limit](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
+measures that avoidable error separately from the error forced by
+regions crossing the box. Use those two targets when reviewing the
+next open-boundary criterion or a public chamber rule.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

@@ -86,7 +86,8 @@ def _carrier_graph(graph):
     return dict(status='measured', sha256=record_digest(record), **record)
 
 
-def _score_bands(model, graph, bands, box, support_key, central):
+def _chamber_carrier_partition(model, graph, box, central):
+    """Integrate whole wet carriers and their intersections with the central box."""
     members = defaultdict(set)
     cells = {c['tetrahedron_id']: tuple(c['atom_indices']) for c in graph['cells']}
     for n in graph['nodes']:
@@ -114,6 +115,11 @@ def _score_bands(model, graph, bands, box, support_key, central):
             (inside[t].lower, inside[t].upper),
             (outside.lower, outside.upper),
         )
+    return members, carriers, partition
+
+
+def _score_bands(model, graph, bands, box, support_key, central):
+    members, _, partition = _chamber_carrier_partition(model, graph, box, central)
     ref = FeatureExtentReference(
         partition,
         unit='nm**3',

@@ -28,7 +28,16 @@ of a possible exterior equal vote remains unresolved.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
-**Current result.** Following the unique four-mouth component resolves
+**Current boundary result.** At 0.9375 Å the straight chamber is an
+exact union of whole regions. The offset chamber has a certified
+minimum error of 0.026471 Å³ for a connected union. Correcting the
+vote on region 4 alone reduces the frozen relative-profile error by
+0.121869 Å³. Two other regions cross the north and south central-box
+faces. Recovering the exact physical box would require their partial
+supports. Their measured geometry is the criterion for evaluating
+the next estimator. [Whole-region error bounds](../../docs/content/benchlab/synthetic/chamber_with_four_windows/whole_region_limit.md)
+
+**Closed lineage.** Following the unique four-mouth component resolves
 the offset case's initial abstention. Both closed chamber identities
 match the reference and five earlier controls reproduce their
 predictions. On the open cut a region of 0.121869 Å³ wholly inside the
