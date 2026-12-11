@@ -26,6 +26,7 @@ from devtools.reference_validator.verify.geometry import contains
 
 SECTIONS_SHA256 = '485d8169c70641b5e86ce74b7fe9a45c488347f5f0a8bff96a78e5bbace3cfa6'
 DEPTH = 9
+Disk = tuple[Fraction, Fraction, Fraction]
 
 
 def area_bounds(
@@ -38,7 +39,6 @@ def area_bounds(
         raise ValueError('Expected a rectangle and a nonnegative subdivision depth')
     (axis,) = fixed
     u, v = [i for i in range(3) if i != axis]
-    limits = [*coordinates[u], *coordinates[v]]
     if (
         len(coordinates[u]) != 2
         or len(coordinates[v]) != 2
@@ -52,6 +52,52 @@ def area_bounds(
         ) ** 2
         if radius_squared > 0:
             disks.append((atom.center[u], atom.center[v], radius_squared))
+    return _free_area((*coordinates[u], *coordinates[v]), disks, depth)
+
+
+def area_bounds_over_slab(
+    source: Model,
+    axis: int,
+    slab: tuple[Fraction, Fraction],
+    half: Fraction,
+    *,
+    depth: int = DEPTH,
+) -> tuple[Fraction, Fraction]:
+    """Enclose the free area of every square section in one axial interval."""
+    a, b = slab
+    if axis not in (0, 1, 2) or a > b or half <= 0 or depth < 0:
+        raise ValueError('Expected a valid axial slab and a positive square half-width')
+    if not all(
+        contains(source.domain, corner)
+        for x in slab
+        for corner in _rectangle(axis, x, half, half)
+    ):
+        raise ValueError('The slab must lie inside the model domain')
+    u, v = [i for i in range(3) if i != axis]
+    largest: list[Disk] = []
+    smallest: list[Disk] = []
+    zero = Fraction()
+    for atom in source.atoms:
+        xyz = atom.center
+        radius = atom.radius + source.probe
+        near = max(a - xyz[axis], xyz[axis] - b, zero)
+        far = max(abs(a - xyz[axis]), abs(b - xyz[axis]))
+        upper_squared = radius**2 - near**2
+        lower_squared = radius**2 - far**2
+        lateral = (
+            max(abs(xyz[u]) - half, zero) ** 2 + max(abs(xyz[v]) - half, zero) ** 2
+        )
+        if upper_squared > lateral:
+            largest.append((xyz[u], xyz[v], upper_squared))
+        if lower_squared > lateral:
+            smallest.append((xyz[u], xyz[v], lower_squared))
+    limits = (-half, half, -half, half)
+    return _free_area(limits, largest, depth)[0], _free_area(limits, smallest, depth)[1]
+
+
+def _free_area(
+    limits: tuple[Fraction, ...], disks: list[Disk], depth: int
+) -> tuple[Fraction, Fraction]:
     # Scale once so all subdivisions and disk predicates use exact integers.
     scale = (2**depth) * lcm(
         *(x.denominator for x in limits), *(x.denominator for d in disks for x in d)

@@ -122,6 +122,23 @@ Under #179, measure section areas over refined position intervals and
 test how to obtain an arm-width reference in short or tapered corridors
 before selecting a chamber automatically.
 
+**Interval areas and variable terminal arms.** The
+[short-arm and taper comparison](../../docs/content/benchlab/synthetic/chamber_with_short_arm/comparison.md)
+bounds the area at every position retained by the minimum refinement.
+The enlarged first section of the moved control has 1.484–1.525 Å².
+The adjacent control's window has 0.405–0.421 Å². Choosing the
+terminal sleeve after the last constriction leaves 1.230469 Å in the
+short arm and correctly retains its window. The raw terminal mean
+misplaces the tapered window at 5 Å on all three grids. The half-area
+stability check avoids that selection and leaves the separated-neck
+control unresolved as well. Across 18 comparisons it returns 12
+matched boundaries and six unresolved boundaries. The independent
+checks and DFND agree on one four-mouth component in both new cases.
+The scan, area and volume measurements, and independent geometry
+checks used one core, under 160 MiB RSS, and took about 79 s, 38 s and
+39 s. Under #179, test a local arm reference that retains width changes
+along the path and distinguishes recovery after a neck from tapering.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

@@ -28,6 +28,10 @@ representative arm segment and bound areas over inferred position
 intervals. Test a short arm or a tapered arm before relying on the
 terminal sleeve as a general reference. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
+The [interval-area comparison](../chamber_with_short_arm/comparison.md)
+now tests this reference with a short arm, a tapered arm and the
+original controls.
+
 {download}`Checked volume and section-area bounds <sustained_width_v1.json.gz>`
 
 ```sh

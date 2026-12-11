@@ -127,6 +127,14 @@ enlarged section of the moved-neck control from the proximal window
 with a narrower downstream constriction. Follow with interval-based
 section areas and a rule for choosing a representative part of the arm.
 
+The [interval-area study](../../docs/content/benchlab/synthetic/chamber_with_short_arm/comparison.md)
+uses distance extremes to enclose area across each position interval.
+It finds a stable clipped terminal segment in the short arm. A scalar
+area reference fails in the tapered arm, while a stability gate
+withholds both that result and the valid separated-neck result. Study a
+longitudinal width profile to distinguish the recovery of ordinary arm
+width after a neck from a sustained change toward the mouth.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
