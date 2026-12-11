@@ -77,14 +77,14 @@ python -m devtools.benchlab.span_history history.json.gz
 python -m devtools.benchlab.span_history reference.json.gz --reference history.json.gz
 ```
 
-A matched control should keep the terminal north opening available
-after the true window closes. That would test whether the
-observed distinction depends on the terminal collar or on the
-location of the window. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+The [matched terminal control](terminal_control.md) widens the
+outer north opening and follows both component trees back to
+the open chamber. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}
 :hidden:
 
 span_history_protocol
 inspect_span_history
+terminal_control
 ```

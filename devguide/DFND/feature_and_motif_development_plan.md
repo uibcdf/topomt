@@ -214,8 +214,23 @@ support. The sequence from both targets to center only and then
 to neither occurs once inside the chamber and twice outside.
 At the first east disconnection its terminal opening survives.
 At the first north loss the entire terminal face is covered.
-Test that difference on a matched north arm whose terminal
-opening stays available after the chamber window closes.
+The [matched terminal edit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/terminal_control.md)
+keeps the north opening available after the chamber window closes.
+It reproduces the distal east signal at a true window. In both
+sampled trees the first east span joins the center before the
+first north span. Retaining the north span by choosing one
+ancestor necessarily keeps the exterior east span.
+
+Next use the radius tree to supply candidate branches. Measure
+their attachments separately on the same open DFN. Compare support
+toward the center and toward the next outward span, retaining both
+a region's identity across cuts and the volume bounds on its fixed
+support. Start with the terminal pair. The known chamber boundary
+stays fixed while the outer north volume and ocean connection change.
+Evaluate E1 and N1 separately and preserve undecided assignments.
+Before any public rule, freeze the descriptor and transfer it to a
+geometry outside this pair. Do not rank volume gains from unequal
+probe steps as if they were measured over equal intervals.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

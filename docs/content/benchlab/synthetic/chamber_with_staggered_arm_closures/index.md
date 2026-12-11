@@ -105,7 +105,9 @@ windows retrospectively. A detection rule still needs to
 choose those cuts without the window labels and link the
 retained spans back to the same chamber at the open probe.
 The [local-window comparison](local_windows.md) tests that selection
-and the attachment of all four arms.
+and the attachment of all four arms. The [terminal control](terminal_control.md)
+shows how widening the outer opening changes the radius tree
+while leaving the order of the central joins intact.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

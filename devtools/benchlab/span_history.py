@@ -212,7 +212,13 @@ def observe(radii: tuple[str, ...] = RADII) -> dict:
     """Measure full-hull access and bounded volumes on constant spatial supports."""
     _verify_protocol()
     base = reserve(tighter_north=True)
-    supports = _supports(base)
+    return _observe_on(base, _supports(base), radii, PROTOCOL)
+
+
+def _observe_on(
+    base: Model, supports: dict, radii: tuple[str, ...], protocol: str
+) -> dict:
+    """Use the same clipped supports and lineage test on a registered control."""
     contexts: dict[str, CheckedTopology] = {}
     cuts = {}
     for radius in radii:
@@ -248,7 +254,7 @@ def observe(radii: tuple[str, ...] = RADII) -> dict:
 
     return dict(
         schema='topomt.benchlab.span-history/1',
-        protocol_sha256=PROTOCOL,
+        protocol_sha256=protocol,
         source_sha256=base.digest,
         radii_nm=list(radii),
         supports_nm={key: list(map(str, ab)) for key, (_, ab, _) in supports.items()},

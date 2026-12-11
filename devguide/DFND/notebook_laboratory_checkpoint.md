@@ -22,10 +22,16 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-11.** Stage 5 has a checked closed
-lineage and unresolved open boundaries at two displaced windows.
-[Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
-owns the experiment and the decision about a public chamber rule.
+**Handoff reviewed on 2026-12-11.** Stage 5 now has a
+[matched terminal control](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/terminal_control.md).
+The next question for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+is how to assign an incoming branch to the chamber or to an arm.
+Use the paired north edits and the fixed east arm as controls. Compare
+each branch's contact with the center and the next outward span on
+the open DFN, conditioning on the same branch across probe radii.
+Keep a possible interval of boundaries when evidence is ambiguous.
+The two displaced windows remain a separate spatial transfer test.
+Keep the public chamber policy unchanged pending review.
 
 **Local extinction and routes.** The [event refinement](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution.md)
 narrows the three occupancy and connection intervals to 2⁻²⁰ nm.
@@ -271,9 +277,41 @@ north face is completely covered. The independent verifier
 agrees on the 15 clipped representative assignments and opening
 counts at the three checked cuts. The eight-cut sweep took
 34 s, and the full-hull references took 85 s. Both used one core,
-below 172 MiB peak RSS. Under #179, hold the north terminal
-opening open in a matched variant and test which parts of the
-observed history still distinguish the window and distal neck.
+below 172 MiB peak RSS. The next experiment isolates the effect
+of the north terminal opening.
+
+**Terminal opening and interior branch order.**
+
+The [terminal control](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/terminal_control.md)
+registered in `7c5d736` decreases four atomic radii at the far end of
+the north arm. The reference window and internal restriction have
+unchanged closure brackets. At 1.26953125 Å the center has lost access
+to the north opening in both models. The widened outer span still
+has 0.435168 Å³ connected to the ocean. This reproduces the distal east
+signal at a true window. With decreasing radius the exterior east
+span joins the center before the interior north span in both models.
+No single ancestor of the center recovers the desired two witnesses.
+
+The eight-level trees differ at the largest probe, where the widened
+north tip retains a separate enclosed region. The seven smaller levels
+have matching interior trees, including unmarked components, and
+different opening counts. This restricted comparison and both extra
+1.5625 Å checks follow the original five registered checks. All seven
+checks agree on 31 component assignments, 10 openings, 39 incoming
+links and 28 clipped witnesses. The eight-level comparison took
+43.4 s and the independent registered and extra checks took 126.1
+and 46.4 s respectively. Each ran on one core below 178 MiB RSS.
+The tree replay with per-cut attribution reproduced the checked
+scientific records byte for byte after separating the attribution.
+See [the experiment](../../devtools/benchlab/terminal_control.py)
+and [its guards](../../tests/test_terminal_control.py).
+
+On Ixtlilton in `MolI_dev@3.14`, 114 targeted checks passed, including
+the chamber, tree, reader and reporting tests. Ruff, the scoped mypy
+check and strict single-worker Sphinx build passed. A fresh kernel
+reproduced the figure byte for byte with only the downloadable notebook
+and its three data archives. This checkpoint leaves the full suite,
+installed package and Python matrix to their own validations.
 
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
