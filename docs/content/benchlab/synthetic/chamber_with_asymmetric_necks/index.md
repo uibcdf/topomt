@@ -40,6 +40,10 @@ single resolved radius minimum and require no area comparison. The
 factor of two was chosen on the controls. The result applies to supplied
 arm directions in this family at the tested probe radius.
 
+The [adjacent-neck challenge](../chamber_with_adjacent_necks/index.md)
+tests what happens when the next constriction is unusually tight and
+when the sampling stations fall between the neck planes.
+
 ## Independent geometry and native support
 
 Exact paths reach all four mouths from the center, including the route

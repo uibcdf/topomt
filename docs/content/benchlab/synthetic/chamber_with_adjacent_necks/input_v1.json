@@ -1,0 +1,11 @@
+{
+  "schema": "topomt.benchlab.chamber-with-adjacent-necks/1",
+  "parent_input_sha256": "56d0ca2572941b3397418d2177a2535b1d20e7a73f339648ab1f15066ca48340",
+  "spacing_nm": "1/4",
+  "probe_nm": "3/32",
+  "intermediate_probe_nm": "15/128",
+  "proximal_east_plane_lattice": 1,
+  "old_distal_east_plane_lattice": 3,
+  "new_distal_east_plane_lattice": 2,
+  "station_phases_in_steps": ["0", "1/4", "1/2"]
+}

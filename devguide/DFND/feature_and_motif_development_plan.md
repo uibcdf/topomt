@@ -108,6 +108,16 @@ regular shaft between them. Test the effect of sampling positions and
 area comparison on that case. Compare conservative geometric support
 with a cut through a split region before public promotion under #179.
 
+The [adjacent-neck challenge](../../docs/content/benchlab/synthetic/chamber_with_adjacent_necks/index.md)
+identifies a window-selection failure even on the aligned grid. The
+moved-neck control needs a smaller area ratio to trigger skipping than
+the new case needs to retain its valid proximal window. Changing that
+factor alone cannot resolve both. A separate half-step grid shift also
+causes tied pairs at genuine minima. Localize those minima with spatial
+brackets first, then distinguish sustained narrowing of the arm from a
+short distal restriction that leaves the standard arm width on either
+side. Assess that distinction before asking for public chamber support.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

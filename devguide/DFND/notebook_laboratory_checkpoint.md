@@ -87,6 +87,23 @@ next challenge the rule with adjacent unequal necks and displace the
 sampling stations relative to the known windows. Add off-axis sections
 before generalizing to curved arms. The area rule remains in BenchLab.
 
+**Adjacent necks expose two different failure modes.** The
+[new case](../../docs/content/benchlab/synthetic/chamber_with_adjacent_necks/index.md)
+retains the chamber window at 2.5 Å and brings the distal neck to 5 Å.
+At 0.9375 Å the reference and strict DFN find one four-mouth component.
+The 15-region support matches the reference chamber exactly. At 1.171875 Å
+the proximal window is reachable and the distal cross-section is covered.
+The frozen area rule chooses the distal neck on the aligned and
+quarter-step grids. A half-step shift makes the sampled minima overlap
+in adjacent pairs and neither rule selects any of the eight boundaries.
+The aligned area-ratio intervals for the moved and adjacent east necks
+are disjoint in the order that precludes a single skip threshold.
+Under #179, first retain a spatial interval for a paired minimum and
+verify convergence under local sampling refinement. Then test chamber
+extent against sustained arm width on the moved and adjacent controls.
+The scans and reference each used one core, under 160 MiB RSS, and
+took about 58 s and 31 s respectively.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

@@ -127,7 +127,13 @@ def _minima(
     ]
 
 
-def profile(source: Model, h: Fraction) -> dict:
+def _stations(end: Fraction, step: Fraction, phase: Fraction) -> list[Fraction]:
+    if not 0 <= phase < 1:
+        raise ValueError('Station phase must be in [0, 1)')
+    return [step * (i + phase) for i in range(4, int(end / step))]
+
+
+def profile(source: Model, h: Fraction, *, phase: Fraction = Fraction()) -> dict:
     """Apply the registered rules without reading the physical target planes."""
     if not isinstance(source.domain, Box):
         raise ValueError('This axial study requires a box hull')
@@ -135,7 +141,7 @@ def profile(source: Model, h: Fraction) -> dict:
     for name, (axis, sign) in DIRECTIONS.items():
         end = source.domain.upper[axis] if sign == 1 else -source.domain.lower[axis]
         step = h / 8
-        stations = [step * i for i in range(4, int(end / step))]
+        stations = _stations(end, step, phase)
         brackets = [
             _radius_bracket(source, _rectangle(axis, sign * s, h / 2, h / 2))
             for s in stations
