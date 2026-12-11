@@ -1,0 +1,14 @@
+{
+  "parent_sha256": "3ccd91f753642a172446a55f1bf3a9dd8814a1204d15ee744dec5bfac60e7178",
+  "length_unit": "nm",
+  "development": ["early", "late"],
+  "transfer": {
+    "name": "long",
+    "ring_x": [-1.0, -0.5, 0.0, 0.5, 1.0],
+    "large_ring": 3,
+    "large_radius": 0.3046875
+  },
+  "start": 0.215,
+  "max_doublings": 4,
+  "width": 0.00000095367431640625
+}
