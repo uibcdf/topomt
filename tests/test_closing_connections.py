@@ -1,5 +1,6 @@
 import pytest
 
+from devtools.benchlab.closing_connection_refinement import _tighten, _touching
 from devtools.benchlab.closing_connections import (
     UnresolvedSweep,
     _additions,
@@ -38,3 +39,19 @@ def test_additions_require_separated_intervals():
 
 def test_probe_schedule_includes_the_exact_sealed_cut_between_grid_points():
     assert _radii(0.09375, 0.09521484375) == [0.09375, 0.0947265625, 0.09521484375]
+
+
+def test_refinement_reuses_old_samples_and_checks_consistency():
+    original = {1: [1, 2], 2: [2, None]}
+    assert _tighten(original, [(1.5, {2})]) == {1: [1, 1.5], 2: [2, None]}
+    with pytest.raises(UnresolvedSweep, match='contradicts'):
+        _tighten(original, [(2.5, {1, 2})])
+
+
+def test_touching_selector_visits_only_excluded_regions_with_adjacent_intervals():
+    regions = {
+        '1': {'chamber': [2, 3], 'competing': [1, 2]},
+        '2': {'chamber': [2, 3], 'competing': [1, 2]},
+        '3': {'chamber': [2, 3], 'competing': [2, 3]},
+    }
+    assert _touching(regions, [1]) == [2]
