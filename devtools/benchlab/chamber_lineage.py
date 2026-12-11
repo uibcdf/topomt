@@ -126,8 +126,7 @@ def open_supports(adjacency: dict, mouths: set, zone: set, footprints: dict) -> 
 
 
 def _schedule(cuts, maps, adjacency, mouths, zone):
-    opened = cuts[0].dfn.region_graph
-    open_ancestor = {n['id']: n['id'] for n in opened['nodes']}
+    open_ancestor = {i: i for i in adjacency}
     previous_owners = {}
     rows, selection = [], None
     for lower, upper in zip(cuts, cuts[1:]):
@@ -142,10 +141,28 @@ def _schedule(cuts, maps, adjacency, mouths, zone):
                 selection=selection,
                 rows=rows,
             )
-        pairs = inclusion['pairs']
+        # Every footprint and later owner stays within the chosen open component.
+        pairs = [(i, p) for i, p in inclusion['pairs'] if p in open_ancestor]
         open_ancestor = {i: open_ancestor[p] for i, p in pairs}
-        components = graph['components']
-        if selection is None and components and not graph['openings']:
+        components = []
+        for component in graph['components']:
+            members = set(component['region_ids'])
+            if not members.intersection(open_ancestor):
+                continue
+            if not members <= open_ancestor.keys():
+                return dict(
+                    status='unresolved_inclusion',
+                    probe_nm=radius,
+                    reason=f'Component {component["id"]} has partial open ancestry',
+                    selection=selection,
+                    rows=rows,
+                )
+            components.append(component)
+        if (
+            selection is None
+            and components
+            and not any(c['opening_ids'] for c in components)
+        ):
             footprints = {
                 c['id']: {open_ancestor[i] for i in c['region_ids']} for c in components
             }
@@ -160,7 +177,7 @@ def _schedule(cuts, maps, adjacency, mouths, zone):
                     selection=selection,
                     rows=rows,
                 )
-            previous_owners = {n['id']: n['component_id'] for n in graph['nodes']}
+            previous_owners = {i: c['id'] for c in components for i in c['region_ids']}
         elif selection is not None:
             previous_owners = {i: previous_owners[p] for i, p in pairs}
         if selection is not None:

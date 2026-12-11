@@ -104,8 +104,20 @@ def observe(state: str, *, backend: Literal['python', 'rust']) -> dict:
     return _observe_model(model(state, radii[0]), radii, backend=backend)
 
 
+def _opening_candidates(
+    components: list[dict], *, component_scoped: bool
+) -> list[dict]:
+    if not component_scoped and len(components) != 1:
+        return []
+    return [c for c in components if len(c['opening_ids']) == 4]
+
+
 def _observe_model(
-    source: Model, radii: list, *, backend: Literal['python', 'rust']
+    source: Model,
+    radii: list,
+    *,
+    backend: Literal['python', 'rust'],
+    component_scoped: bool = False,
 ) -> dict:
     """Apply the same graph-only protocol to a fixed structure across probe cuts."""
     if source.probe != Fraction(radii[0]):
@@ -134,9 +146,24 @@ def _observe_model(
     graph = base.dfn.region_graph
     assert graph is not None
     record = dict(cuts=rows)
-    if rows[0]['incidence'] != [4]:
+    starting = _opening_candidates(
+        graph['components'], component_scoped=component_scoped
+    )
+    if not starting:
         return dict(record, status='missing_open_component')
-    adj, _, mouths = _incidence(graph, graph['components'][0])
+    if len(starting) > 1:
+        return dict(
+            record,
+            status='ambiguous_open_component',
+            candidate_component_ids=[c['id'] for c in starting],
+        )
+    (chosen,) = starting
+    if component_scoped:
+        record['open_component_id'] = chosen['id']
+        record['other_open_cut_component_ids'] = [
+            c['id'] for c in graph['components'] if c['id'] != chosen['id']
+        ]
+    adj, _, mouths = _incidence(graph, chosen)
     band = extent(adj, mouths)['initial']
     if band is None or len(band['zones']) != 1:
         return dict(record, status='missing_or_ambiguous_zone')
