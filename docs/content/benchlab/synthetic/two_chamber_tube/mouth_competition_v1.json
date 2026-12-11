@@ -1,0 +1,21 @@
+{
+  "parent_input_sha256": "3ccd91f753642a172446a55f1bf3a9dd8814a1204d15ee744dec5bfac60e7178",
+  "search_sha256": "e851411b0d65043cce0ba7ef8e6ceab14fd91bf4269316247e0db70c1ece3e03",
+  "parent": "early",
+  "length_unit": "nm",
+  "left_ring_offset_from_throat_nm": {
+    "mouth_first": "1/1024",
+    "throat_first": "-1/1024",
+    "simultaneous": "0",
+    "narrow_interval": "-1/33554432"
+  },
+  "axial_landmarks_nm": {
+    "left": -0.75,
+    "left_room": -0.5,
+    "throat": -0.25,
+    "right_room": 0.0,
+    "right": 0.75
+  },
+  "after_both_nm": 0.22,
+  "narrow_interval_check_nm": 0.2178301
+}
