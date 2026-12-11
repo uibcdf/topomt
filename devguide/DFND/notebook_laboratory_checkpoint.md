@@ -240,6 +240,24 @@ window candidates at different radii and check their joint
 attachment to a common open-probe chamber before assigning
 them to a feature.
 
+**Local windows and their shared open support.** The
+[local-window comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/local_windows.md)
+checks eight station candidates per variant. Each has a bounded
+closure radius and volumes on the two occupied sides. All 12
+window combinations meet the geometric attachment test in both
+models. Local volume and area comparisons retain two combinations
+in the wider model and four in the tighter model. Ranking by
+relative width loss selects four correct windows in the wider
+case and three in the tighter case. The tighter north internal
+constriction has a stronger width loss than the true window
+despite both giving compatible open attachments. Retain their
+ambiguity at the interpretation stage. The two-chamber transfer
+finds the central separator and preserves each chamber's own
+mouth. The wider/tighter experiments took about 50/53 s and the
+transfer took about 3 s, one core per job, below 155 MiB peak RSS.
+Under #179, compare the multiradius ancestry of chamber-side
+regions for these alternatives before promoting a window rule.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

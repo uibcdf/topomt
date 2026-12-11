@@ -73,6 +73,11 @@ and fail at 2.20 Å. These are three different measurements on the same
 fixed geometry. The independent model places both route thresholds inside
 the corresponding measured intervals.
 
+The [local window comparison](../chamber_with_staggered_arm_closures/local_windows.md#transfer-to-two-connected-chambers)
+uses this tube as a reserved transfer. It finds the central separator
+from the clearance profile and preserves the terminal mouth of each
+chamber after cutting that interface in the open partition.
+
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
 [DFND notebook](dfnd.ipynb) checks each backend, follows the two branches

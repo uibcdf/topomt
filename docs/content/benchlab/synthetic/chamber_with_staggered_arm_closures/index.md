@@ -104,6 +104,8 @@ a north cut from the earlier radius give the two reference
 windows retrospectively. A detection rule still needs to
 choose those cuts without the window labels and link the
 retained spans back to the same chamber at the open probe.
+The [local-window comparison](local_windows.md) tests that selection
+and the attachment of all four arms.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}
@@ -111,4 +113,5 @@ retained spans back to the same chamber at the open probe.
 
 protocol
 inspect
+local_windows
 ```

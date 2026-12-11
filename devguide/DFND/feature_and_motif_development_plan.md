@@ -196,6 +196,18 @@ at their own scales, map each retained side back to the common
 open-probe component, and require compatible attachments before
 assembling a chamber.
 
+The [local-window experiment](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/local_windows.md)
+does that assembly with exact face attachments on a spatial
+refinement of the open support. Geometry retains every tested
+combination. A relative drop in the neighboring mean areas
+recovers the wider chamber and prefers an internal north
+constriction in the tighter variant. Both placements in the
+tighter north arm have positive volumes on either side and
+preserve the same hull-mouth incidence. Use chamber-side
+lineage across radii to test whether those alternatives can
+be distinguished. The two-chamber tube qualifies the geometric
+partition on a second shape.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
