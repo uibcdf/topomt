@@ -54,9 +54,9 @@ to the same five components, with no cavity witness in the central box.
 four `Void` features.
 
 The result uses a supplied chamber center, an axial sleeve and one
-probe radius. To test whether the preceding-span reference can be
-used generally, vary the start of that span and challenge it with a
-second constriction inside the chamber. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+probe radius. The [two-internal-neck study](../chamber_with_two_internal_necks/index.md)
+tests the placement of that start and the effect of more than one
+constriction inside the chamber. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 [Compare the window decisions in Jupyter](inspect.ipynb).
 {download}`Exact model <model_v1.json>` ·

@@ -171,6 +171,24 @@ all 87 local-region witnesses. The scan and full reference took about
 45 s and 47 s on one core, each below 160 MiB peak RSS. Under #179,
 vary the inner anchor and test multiple constrictions inside the chamber.
 
+**Sensitivity to the inner span start.** The
+[two-internal-neck case](../../docs/content/benchlab/synthetic/chamber_with_two_internal_necks/index.md)
+and eight controls use the same half-mean factor on three station
+grids. Starting the first span at 1.25 Å recovers all 27 windows.
+Starting it at 0 or 0.625 Å advances the result in the moved-neck
+control and the new case, leaving 21 matches per start. At
+1.875 Å there are six matches, 18 misplacements and three unresolved
+decisions. All grids agree at each start and no result reaches
+agreement across all four starts. At probe radius 1.26953125 Å,
+an independently checked path past both internal constrictions
+and the center belong to the same sealed region. The full east
+window at 7.5 Å is covered. The strict DFN and verifier match all 56
+local-region witnesses across the six closed components at the larger
+probe. The sweep and the full reference used one core, below 160 MiB
+RSS, and took about 145 s and 55 s. Under #179, qualify window evidence
+from a radius-dependent loss of access and compare it with the
+area profile before choosing a center-independent boundary rule.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

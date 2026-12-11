@@ -156,6 +156,16 @@ with its control-calibrated half-mean criterion. Vary the inner span
 anchor and test a geometry with multiple internal constrictions
 before generalizing chamber selection.
 
+The [inner-anchor sweep](../../docs/content/benchlab/synthetic/chamber_with_two_internal_necks/index.md)
+replays the half-mean rule at four starts with the same refined
+constrictions. Moving the start towards the center admits internal
+constrictions. Moving it towards the first constriction can skip
+valid chamber windows. The new chamber retains a continuous path
+past both internal constrictions at a radius where the true window
+is covered. Test which radius-dependent changes provide independent
+evidence about a candidate window and where that evidence can
+qualify a selection from the area profile.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

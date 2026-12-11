@@ -1,0 +1,10 @@
+{
+  "schema": "topomt.benchlab.chamber-with-two-internal-necks/1",
+  "parent_input_sha256": "1449483bb65b9ee301bf6d6260b9096dea3473aaa7d01550fb09029e89c86a62",
+  "open_probe_nm": "3/32",
+  "larger_probe_nm": "65/512",
+  "east_window_nm": "3/4",
+  "east_cap_radii_nm": {"1/4": "1/16", "1/2": "9/128"},
+  "high_probe_path_nm": [["0", "0", "0"], ["0", "0", "3/64"], ["9/16", "0", "3/64"]],
+  "preceding_starts_nm": ["0", "1/16", "1/8", "3/16"]
+}

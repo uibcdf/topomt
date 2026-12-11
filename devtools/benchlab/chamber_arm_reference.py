@@ -264,8 +264,16 @@ def measure(locations_path: Path, *, selected_case: str | None = None) -> dict:
     )
 
 
-def _geometry(source: Model, *, window_span: Fraction | None = None) -> dict:
+def _geometry(
+    source: Model,
+    *,
+    window_span: Fraction | None = None,
+    east_window_nm: Fraction | None = None,
+) -> dict:
     box, tips, windows = _serial_landmarks(source)
+    if east_window_nm is not None:
+        box = Box(box.lower, point((east_window_nm, *box.upper[1:])))
+        windows['east'] = point((east_window_nm, 0, 0))
     chamber = _measure(replace(source, domain=box), windows)
     hull = _measure(source, tips)
     paths = {n: segment_is_free(source, tips['center'], tips[n]) for n in DIRECTIONS}
