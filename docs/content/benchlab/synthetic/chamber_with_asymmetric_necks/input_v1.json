@@ -1,0 +1,14 @@
+{
+  "schema": "topomt.benchlab.chamber-with-asymmetric-necks/1",
+  "parent_input_sha256": "56d0ca2572941b3397418d2177a2535b1d20e7a73f339648ab1f15066ca48340",
+  "spacing_nm": "1/4",
+  "probe_nm": "3/32",
+  "radius_changes_nm": [
+    {"site": [-1,0,-1], "radius": "1/16"},
+    {"site": [-1,0,1], "radius": "5/64"},
+    {"site": [-1,1,0], "radius": "7/64"}
+  ],
+  "west_ring_plane_lattice": -2,
+  "west_ring_y_shift_lattice": "3/32",
+  "reference_bounds_lattice": [[-2,-1,-1],[1,1,1]]
+}

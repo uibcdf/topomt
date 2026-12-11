@@ -98,6 +98,16 @@ well as the proximal serial neck, maintain the two offset apertures,
 and transfer to an unseen chamber with a nonaxial or asymmetric local
 constriction before promoting a general rule.
 
+The [area transfer](../../docs/content/benchlab/synthetic/chamber_with_asymmetric_necks/index.md)
+recovers both shifted boundaries in five systems. The area is bounded
+at 0.9375 Å and conditions the selection among radius minima in known
+arm directions. Preserve the two changed decisions and the arms with
+one candidate as separate checks. The next counterexample places a
+tighter distal neck immediately after the proximal window, with no
+regular shaft between them. Test the effect of sampling positions and
+area comparison on that case. Compare conservative geometric support
+with a cut through a split region before public promotion under #179.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

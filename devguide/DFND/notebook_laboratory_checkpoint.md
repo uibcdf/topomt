@@ -72,6 +72,21 @@ and a new shape reserved for transfer. Keep #179 open before public
 promotion. The section scan and verification each used one core,
 under 160 MiB RSS, and took about 39 s and 33 s respectively.
 
+**Area transfer at the chamber boundary.** The
+[asymmetric-neck study](../../docs/content/benchlab/synthetic/chamber_with_asymmetric_necks/index.md)
+uses bounded free areas at successive sampled clearance minima. The
+control-calibrated factor of two corrects both the moved east window
+and the offset west window in the reserved structure. The first radius
+minimum obtains 18 of 20 planes across five systems and the area rule
+obtains 20. Ten arms have only one resolved minimum. The independent
+hull and box check agree with the native four-mouth component. The
+26-region connected union misses zero volume with at most 10⁻¹² Å³
+of excess volume. The one-core control scan, held-out scan and reference
+took about 5 s, 12 s and 69 s, with peak RSS below 160 MiB. Under #179,
+next challenge the rule with adjacent unequal necks and displace the
+sampling stations relative to the known windows. Add off-axis sections
+before generalizing to curved arms. The area rule remains in BenchLab.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

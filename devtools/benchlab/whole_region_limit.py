@@ -128,8 +128,9 @@ def _case_limit(
     methods: tuple[str, ...] = ('relative', 'relative_or_tied'),
     record_hops: bool = False,
     bound_crossing: bool = False,
+    section: Box | None = None,
 ) -> dict:
-    box, _, _ = landmarks('long_arm', source)
+    box = section if section is not None else landmarks('long_arm', source)[0]
     data = native_data(source, backend='python')
     key = data.dfn.parameters['result_key']
     if (
