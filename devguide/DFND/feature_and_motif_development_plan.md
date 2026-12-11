@@ -228,7 +228,15 @@ in the surviving volume. E1 ties with equal node starts and favors
 the center by volume. The registered joint rule leaves E1 unresolved.
 All three geometries preserve the open crossings and footprints.
 
-Next test the same rule on a different local network. Register a
+The [graph comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md)
+shows why the initial distribution matters. Distances, extreme cuts
+and voltages split both surviving first spans. Requiring a whole
+span on either side recovers N1 and leaves E1 tied. The
+[moving throat](../../docs/content/benchlab/synthetic/two_chamber_tube/moving_throat.md)
+provides a stronger control on what a single graph can reveal. Follow
+the [graph study sequence](#boundaries-from-crossing-graphs) below.
+
+For the staggered chamber, test the same rule on a different local network. Register a
 geometry with independently known windows and three separate components
 along each tested arm (center, first span and next span). A lateral
 offset near the east restriction could break its crossing symmetry.
@@ -800,6 +808,57 @@ control in which a free-volume shortcut connects the basins away from that
 surface pass. Such a join supports a volumetric depth saddle only. A broad or
 unresolved pass retains its band and uncertainty. Stage 4 supplies the wall
 evidence for deciding how much surface relief this observation describes.
+
+### Boundaries from crossing graphs
+
+Under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) separate
+the information available at one radius from the evidence in a family
+of graphs. Keep supplied terminals explicit. Mouth supports come from
+the DFN. A core or branch selected by a spatial anchor needs its own
+automatic detector before the full procedure can be called graph-only.
+
+1. **One finite graph, two terminal sets.** The
+   [first measurements](../../devtools/benchlab/graph_boundaries.py)
+   compare hop fronts, minimum cuts of crossing multiplicity and
+   exact potentials. Preserve equivalent cuts. A midpoint can match
+   a symmetric throat even if all longitudinal links carry identical
+   current. Voltage and the corresponding first-passage probability
+   solve the same equations. Report flux and effective resistance
+   separately and never count the two interpretations as independent
+   votes. Compare costs on captured graphs separately from DFN construction.
+2. **Choose radii from connectivity events.** The four-ring control
+   first used a known pair of probes. Next start from an open graph
+   and follow the two original openings up to the first loss of finite
+   communication while both ends still survive. Bracket that change
+   without the reference plane. Report a competing mouth closure,
+   loss of endpoint identity or unresolved ordering explicitly.
+   Keep intervals for both the physical event and the available
+   probe step. Freeze the selection before transfer to a fresh control.
+3. **Transfer the partition.** Track every surviving larger-probe
+   region back to its containing open region. A unique carrier works
+   for the paired tubes. Resolve actual containment on split carriers.
+   Mark conflicting descendants, extinct regions and transitions
+   separately. In the late tube test whether node 15 disappears
+   before or after the two sides separate. Do not assign it by a
+   vote from its surviving neighbors. Retain the two-offset window
+   losses as a separate challenge. Compare errors and abstentions
+   on the nonterminal nodes before measuring volume.
+4. **Test additional information only where needed.** For the
+   staggered chamber, measure cut costs with a whole candidate
+   footprint held on each side. Compare the result with free cuts
+   and the two starting laws on changed connectivity. If ties
+   persist, compare per-crossing closure intervals or certified
+   patch areas, including seams. A maximum probe radius is a
+   bottleneck along a path. Summing such radii across a cut would
+   require a separate model. Retain coordinate-based sections as
+   independent diagnostics until a spatial estimator is registered.
+
+Further options include removing links to measure bypass costs,
+finding connected communities across scales and following component
+splits as a crossing threshold rises. Require a specific unresolved
+case and a control for mesh sensitivity before adopting a new score.
+These are candidate analyses within stage 5, with stage 6 responsible
+for deciding what a reader can interpret in `Topography`.
 
 ### Corridor and route tests
 

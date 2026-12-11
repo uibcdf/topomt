@@ -110,6 +110,8 @@ shows how widening the outer opening changes the radius tree
 while leaving the order of the central joins intact. The
 [branch walks](branch_attachment.md) compare first passage toward
 the center and toward the next span on the open network.
+[Graph boundaries](graph_boundaries.md) compares those walks with
+flooding, minimum cuts and electrical currents.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

@@ -78,6 +78,10 @@ uses this tube as a reserved transfer. It finds the central separator
 from the clearance profile and preserves the terminal mouth of each
 chamber after cutting that interface in the open partition.
 
+The [moving throat control](moving_throat.md) asks whether two different
+constrictions can give the same crossing graph. It also tests what a
+second probe can recover.
+
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
 [DFND notebook](dfnd.ipynb) checks each backend, follows the two branches
@@ -92,4 +96,5 @@ and measures the strict DFN before feature classification.
 
 system
 dfnd
+moving_throat
 ```

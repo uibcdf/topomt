@@ -123,6 +123,9 @@ python -m devtools.benchlab.branch_attachment observations.json.gz
 python -m devtools.benchlab.branch_attachment checks.json.gz --reference observations.json.gz
 ```
 
+The [graph comparison](graph_boundaries.md) tests whether distances,
+minimum cuts and electrical currents can place these same branches.
+
 [Next experiments and interpretation in TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}
@@ -130,4 +133,5 @@ python -m devtools.benchlab.branch_attachment checks.json.gz --reference observa
 
 branch_attachment_protocol
 inspect_branch_attachment
+graph_boundaries
 ```

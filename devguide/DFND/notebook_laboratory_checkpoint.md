@@ -23,14 +23,17 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Handoff reviewed on 2026-12-11.** The stage 5
-[first-passage study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_attachment.md)
-supports including the first north span in the chamber. The exterior
-east span remains undecided. All five trials share the same open graph.
+[moving throat](../../docs/content/benchlab/synthetic/two_chamber_tube/moving_throat.md)
+puts different physical boundaries on identical open graphs. A second
+probe assigns 35 of 36 nodes correctly, leaving one without a descendant.
 Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179),
-register a control with a different local crossing pattern and independently
-known chamber windows. Check that the graph changes before scoring.
-Keep both starting laws, the two targets and the tie rule fixed.
-Report the interval of possible boundaries when evidence is ambiguous.
+test how to find the useful probe interval from graph changes alone.
+Use the [registered pair](../../docs/content/benchlab/synthetic/two_chamber_tube/moving_throat_protocol.md)
+for development, then freeze the rule before testing a different tube.
+Keep track of lost nodes, links and split carriers separately.
+The staggered chamber still needs a control that changes its local
+crossings. Keep both starting laws, the two targets and the tie rule
+fixed. Compare whole-branch cut costs without forcing a tied decision.
 The two displaced windows remain a separate spatial transfer test.
 Keep the public chamber policy unchanged pending review.
 
@@ -340,6 +343,36 @@ used documentation extensions from the local Conda package cache
 on its temporary import path. A fresh kernel reproduced the figure
 byte for byte with only the three downloads. Full-suite, installed-package
 and Python matrix checks remain separate.
+
+**Two-terminal graph controls.** The [comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md)
+uses two floods, extreme minimum edge cuts and unit-conductance currents
+on the same finite crossing graph. On the symmetric tube, hops and
+voltage place all eight nonterminal nodes correctly. Seven cuts have
+the same minimum cost. On the staggered chamber neither E1 nor N1
+receives unanimous votes from its own nodes. Both terminal pairs
+have effective resistance 7/4 and minimum capacity two. Keeping N1 whole
+costs three crossings toward the center and four outward. E1 costs
+three either way. This last constraint is exploratory.
+
+The [four-ring pair](../../devtools/benchlab/moving_throat.py) has the
+same 18 carriers, crossings and mouth supports at 2.15 Å. The reference
+side changes for six nodes. At 2.20 Å both arms separate. The paired
+graphs recover 27 of 28 nonterminal assignments, with the loss of node
+15 in the late model checked on its full tetrahedron. All four global
+inventories agree on the 71 regional witnesses and opening counts.
+This is a limit on the information in a single crossing graph. The
+larger radius was chosen from the model. No automatic selection,
+physical conductance or public promotion is established.
+
+On Ixtlilton with `MolI_dev@3.14` and one core, 205 focused tests
+passed in 70.2 s, including both new studies, the chamber controls,
+attribution, documentation and reporting. Ruff, scoped mypy and
+the offline indexes passed. The strict HTML build used documentation
+extensions from the local Conda cache. Separate kernels reproduced
+both figures byte for byte from the five downloads. See the
+[captured graph timings](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md#cost-on-the-captured-graphs)
+for the measured scope. Full-suite, installed-package and interpreter
+matrix checks remain with the regular validation checkpoints.
 
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
