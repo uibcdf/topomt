@@ -1,0 +1,7 @@
+{
+  "schema": "topomt.benchlab.chamber-with-taper-and-local-neck/1",
+  "parent_input_sha256": "546bbe1ee5d21266857f9cf14f6f95425b6c97ca43f185523ba65930c94344f5",
+  "east_neck_plane_nm": "1/2",
+  "cardinal_radius_nm": "19/128",
+  "probe_nm": "3/32"
+}

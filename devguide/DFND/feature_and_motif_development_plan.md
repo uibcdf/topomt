@@ -135,6 +135,17 @@ withholds both that result and the valid separated-neck result. Study a
 longitudinal width profile to distinguish the recovery of ordinary arm
 width after a neck from a sustained change toward the mouth.
 
+The [longitudinal comparison](../../docs/content/benchlab/synthetic/chamber_with_taper_and_local_neck/index.md)
+combines constriction and outlet areas with volume means of successive
+spans. It recovers the tapered and separated-neck boundaries on all
+three grids and preserves the remaining controls. In the mixed arm,
+the measured constrictions exhibit both recovery and tapering while
+the span means decrease. Keep this case unresolved for the current
+rule. Test whether chamber-local support provides a stable window
+decision when farther restrictions produce opposite changes in width.
+An immediate-span comparison alone would also accept the first
+section of the moved-neck control, which remains inside the chamber.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction

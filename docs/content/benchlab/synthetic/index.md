@@ -55,6 +55,7 @@ chamber_with_adjacent_necks/index
 chamber_with_shifted_neck_plane/index
 chamber_with_short_arm/index
 chamber_with_tapered_arm/index
+chamber_with_taper_and_local_neck/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
 channel_with_wide_blind_side_arm/index

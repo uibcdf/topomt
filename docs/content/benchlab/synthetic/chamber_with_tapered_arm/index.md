@@ -22,5 +22,10 @@ areas are approximately 0.361 and 0.192 Å². Using their average
 selects the section at 5 Å. The stability check leaves the chamber
 boundary unresolved on each station grid.
 
+The [longitudinal profile](../chamber_with_taper_and_local_neck/index.md)
+recovers the window by comparing the first constriction with its
+immediate downstream span. It also checks a separate geometry with
+local recovery during the overall taper.
+
 {download}`Exact tapered-arm model <model_v1.json>` ·
 [Inspect both new cases in Jupyter](../chamber_with_short_arm/inspect.ipynb).

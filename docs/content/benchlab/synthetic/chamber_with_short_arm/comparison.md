@@ -52,10 +52,10 @@ misplaced selection in this panel. The check tests two equal halves
 at one length scale. A different arm profile or probe can give a
 different result.
 
-The next test can try an arm reference that varies along the corridor.
-Compare a gap between a local bottleneck and a wider shaft with the
-continuous change in width of a tapered arm. Keep the short-arm and
-separated-neck results as checks on reference selection.
+The [longitudinal profile](../chamber_with_taper_and_local_neck/index.md)
+now measures individual constrictions and intervening spans. It checks
+recovery after a localized neck, sustained tapering and a reserved arm
+that combines both patterns.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 [Compare the two new arms in Jupyter](inspect.ipynb).

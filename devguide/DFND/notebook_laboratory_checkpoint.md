@@ -139,6 +139,23 @@ checks used one core, under 160 MiB RSS, and took about 79 s, 38 s and
 39 s. Under #179, test a local arm reference that retains width changes
 along the path and distinguishes recovery after a neck from tapering.
 
+**Longitudinal constriction and span profiles.** The
+[mixed taper and neck](../../docs/content/benchlab/synthetic/chamber_with_taper_and_local_neck/index.md)
+study combines interval area at constrictions with verified mean
+area between them. The tapered case selects its correct first window
+using the following span. Downstream recovery also resolves the
+separated-neck control that the terminal stability check withheld.
+The six earlier controls match on all three grids. The reserved taper
+with a local constriction declines, recovers and declines again at
+the tested stations. Its span means decline throughout, concealing
+that recovery if read alone. The experimental rule leaves its window
+unresolved on all grids and the raw terminal mean misplaces it.
+All-atom geometry and strict DFND agree on the four-mouth channel
+and the independently defined window is at 2.5 Å. The scan and
+independent evaluation used one core, under 160 MiB RSS, and took
+about 93 s and 25 s. Under #179, test how to establish a usable span
+near the chamber in mixed profiles and reserve a new transfer case.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen
