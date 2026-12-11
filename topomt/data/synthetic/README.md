@@ -45,8 +45,8 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
 | `nested_spheres.pdb` | 251 | 1.4 | core void and intershell region with 69 enclosed descendants at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/nested_spheres/index.md) | 2x void |
 | `curved_tube_120.pdb` | 144 | 1.4 | a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1x channel, 1x pocket |
-| `flask_neck_narrow.pdb` | 94 | 1.4 | narrow neck seals chamber -> void + neck pocket (throat gating) | 1x pocket, 1x void |
-| `flask_neck_wide.pdb` | 114 | 1.4 | wide neck -> open pocket (throat open, no void) | 2x pocket |
+| `flask_neck_narrow.pdb` | 94 | 1.4 | paired narrow-neck access at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_narrow/index.md) | 1x pocket, 1x void |
+| `flask_neck_wide.pdb` | 114 | 1.4 | paired wide-neck access at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_wide/index.md) | 2x pocket |
 | `two_openings_pinhole.pdb` | 93 | 1.4 | the off-axis mouth near the small cap is free at 1.0 Å and closes by 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | 1x pocket, 2 dry bodies |
 | `two_openings_open.pdb` | 89 | 1.4 | both mouths register -> channel (2 mouths) | 1x channel, 2 dry bodies |
 | `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers with a certified detour at 1.4 Å and separate voids at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | 2x pocket, 1x void |

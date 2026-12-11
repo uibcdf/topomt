@@ -192,13 +192,15 @@ CATALOG = [
         'flask_neck_narrow',
         lambda: syn.flask(neck_radius=2.5, seed=0),
         1.4,
-        'narrow neck seals chamber -> void + neck pocket (throat gating)',
+        'paired narrow-neck access at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_narrow/index.md)',
     ),
     (
         'flask_neck_wide',
         lambda: syn.flask(neck_radius=5.0, seed=0),
         1.4,
-        'wide neck -> open pocket (throat open, no void)',
+        'paired wide-neck access at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_wide/index.md)',
     ),
     (
         'two_openings_pinhole',

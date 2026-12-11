@@ -64,6 +64,8 @@ curved_tube_120/index
 parallel_plates/index
 oblate_void/index
 flask_cryptic/index
+flask_neck_narrow/index
+flask_neck_wide/index
 swiss_cheese_percolating/index
 argon_cube/index
 pathological_perfect_cube/index
@@ -139,6 +141,8 @@ Volume definitions and precision <volume_measurements>
 | [Parallel plates](parallel_plates/index.md) | When does the gap between two sampled plates remain connected? | A free midplane spans the central region with 63 openings at 0.3 Å. At 1.4 Å the reference finds 21 enclosed regions. |
 | [Flattened cavity](oblate_void/index.md) | Does the sampled shallow chamber form a connected slit? | Two independently separated voids at 1.4 Å give way to complete exclusion at 2.2 Å. |
 | [Cryptic chamber](flask_cryptic/index.md) | Can the probe reach a narrow neck when the axial segment is blocked? | A checked detour connects the chamber to its mouth at 1.0 Å. The chamber is sealed at 1.4 Å. |
+| [Flask with a narrow neck](flask_neck_narrow/index.md) | Does the original catalogue neck seal the chamber at 1.4 Å? | A verified covered surface encloses the center, which belongs to a public `Void`. |
+| [Flask with a wide neck](flask_neck_wide/index.md) | Does the wider neck connect the chamber to the exterior at 1.4 Å? | A certified axial segment reaches the hull. The public chamber is a `Pocket` with one `Mouth`. |
 | [Percolating cavities](swiss_cheese_percolating/index.md) | Can a network of chambers stay connected as exterior openings close? | All 27 nominal chamber centers remain connected as the openings fall from 92 to six. |
 | [Argon cube](argon_cube/index.md) | Where does the enclosed cavity disappear on the frozen input? | The exact closure lies between 1.4005 and 1.4006 Å. Both backends resolve the bracket. |
 | [Asymmetric dumbbell](asymmetric_dumbbell/index.md) | Can a probe cross an offset throat when the axial segment is blocked? | An exact detour joins the two chamber centers at 1.4 Å. The centers belong to separate voids at 2.2 Å. |

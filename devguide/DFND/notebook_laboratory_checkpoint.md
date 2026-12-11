@@ -22,7 +22,7 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-10.** Stage 5 has a checked closed
+**Handoff reviewed on 2026-12-11.** Stage 5 has a checked closed
 lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
@@ -36,6 +36,15 @@ the competing seeds through chamber seed 21. Regions 43 and 45
 retain direct face transitions to both sides until their occupancy
 brackets. The path distinction is useful as a descriptor. It does
 not yet yield a boundary rule that recovers all three regions.
+
+**Catalogue flasks at a matched probe.** At 1.4 Å the
+[narrow neck](../../docs/content/benchlab/synthetic/flask_neck_narrow/index.md)
+has a verified covered surface around the free center, and DFND
+registers a `Void` there. The [wide neck](../../docs/content/benchlab/synthetic/flask_neck_wide/index.md)
+lets a strict probe-center segment reach the hull and has one
+`Pocket` with one `Mouth`. Python and Rust agree on each case.
+These controls qualify chamber access, separate from the
+four-mouth boundary-estimation question.
 
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)

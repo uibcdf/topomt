@@ -124,8 +124,9 @@ def geometry(state: str) -> dict:
     return dict(neck_closure_nm=str(closure), center_contact_nm=str(contact))
 
 
-def _measure(model, anchors, request=None):
-    proof = topology_certificate(model)
+def _measure(model, anchors, request=None, *, proof=None):
+    if proof is None:
+        proof = topology_certificate(model)
     checked = CheckedTopology(model, proof)
     query = checked.query_anchors(anchors=anchors, pairs=[])
     receipt = checked.result

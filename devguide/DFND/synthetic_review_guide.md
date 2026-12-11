@@ -79,8 +79,8 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `branched_tube_y` | Y junction of three tubes | 1.4 | dominant family, mouths | 1 channel, 3 mouths |
 | [`nested_spheres`](../../docs/content/benchlab/synthetic/nested_spheres/index.md) | concentric sampled shells | 1.4 & 2.2 | core and intershell region membership across probes | two `Void` features at 1.4 Å. At 2.2 Å the core survives and the gap divides into 69 closed regions. |
 | [`curved_tube_120`](../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | bent tube (120° arc) | 1.4 | region and mouth ownership | one two-mouth channel and a separate pocket in the checked strict graph |
-| `flask_neck_narrow` | chamber + narrow neck | 1.4 | void presence | chamber sealed -> >=1 void (+ neck pocket) |
-| `flask_neck_wide` | chamber + wide neck | 1.4 | void presence | open -> 0 voids |
+| [`flask_neck_narrow`](../../docs/content/benchlab/synthetic/flask_neck_narrow/index.md) | chamber + narrow neck | 1.4 | chamber escape | A covered surface encloses the center. DFND registers the chamber as a `Void` and five additional exterior pockets. |
+| [`flask_neck_wide`](../../docs/content/benchlab/synthetic/flask_neck_wide/index.md) | chamber + wide neck | 1.4 | chamber escape | A free axial path reaches the checked hull. Both native backends return one `Pocket` with one `Mouth`. |
 | [`two_openings_pinhole`](../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | shell with caps of different sizes | 1.0 & 1.4 | physical clearance and opening ownership | two mouths in one `Channel` at 1.0 Å, including an off-axis exit near the small cap. One `Pocket` at 1.4 Å. |
 | `two_openings_open` | sphere, two real openings | 1.4 | dominant family | channel, >=2 mouths |
 | [`asymmetric_dumbbell`](../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | unequal chambers and an offset throat | 1.4 & 2.2 | center-to-center connection and region membership | certified detour within one `Void` at 1.4 Å. The larger probe fits in each of two isolated `Void` regions. |
