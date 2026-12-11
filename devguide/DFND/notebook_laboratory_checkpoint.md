@@ -222,6 +222,24 @@ Under #179, test how multi-arm incidence and persistent span volumes
 can constrain a common chamber boundary without imposing a radius
 or an area threshold on each arm.
 
+**Shared chamber across staggered cuts.** The
+[four-arm comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/index.md)
+recovers all four windows at the late cut in the wider variant.
+Increasing only the two north cap radii closes an interior north
+plane before the central path across the true east window is
+lost. At 1.318359375 Å both exact predicates hold. Monotonicity
+rules out a single radius for the desired two span attachments
+in that tighter variant. The east sleeve retains 0.283609 Å³
+in the sealed center at the earlier cut. The disconnected
+north sleeve retains 0.162164 Å³ at the late cut. DFND agrees
+with the independent witness partitions and component opening
+counts at all eight cuts. The scans took 17–19 s and the
+references about 120–122 s on one core per job. Peak RSS
+stayed below 160 MiB per job. Under #179, compare local
+window candidates at different radii and check their joint
+attachment to a common open-probe chamber before assigning
+them to a feature.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

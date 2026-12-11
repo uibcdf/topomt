@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.staggered-arm-closures/1",
+  "parent_input_sha256": "d35390cb83316119a7b9bfa31d58d630128d264a33333b19dcb79ede1e9a3708",
+  "north_inner_plane_nm": "1/4",
+  "north_cap_radius_nm": "1/16",
+  "north_new_hull_nm": "3/4",
+  "window_locations_nm": {"east": "1/4", "west": "1/4", "north": "1/2", "south": "1/4"},
+  "probe_cuts_nm": {"mouth_loss": "65/512", "bound": "135/1024", "late": "137/1024"}
+}

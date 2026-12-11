@@ -1,0 +1,5 @@
+{
+  "schema": "topomt.benchlab.staggered-arm-north-restriction/1",
+  "parent_input_sha256": "3dad61e4fcda8031caf8a102f4455e24240ee3539cf223031e5a948011d8104b",
+  "north_cap_radius_nm": "3/32"
+}

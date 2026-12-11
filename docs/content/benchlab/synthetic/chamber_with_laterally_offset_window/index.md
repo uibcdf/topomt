@@ -72,6 +72,9 @@ whose witness is lost. The section and volume measurements retain
 physical scope even where the single station rankings cannot identify
 the chamber window. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
+The [staggered-closure chamber](../chamber_with_staggered_arm_closures/index.md)
+tests whether the same radius can delimit multiple arms together.
+
 [Inspect the measurements in Jupyter](inspect.ipynb).
 {download}`Exact model <model_v1.json>` ·
 {download}`Bounded sections and volumes <measurements_v1.json.gz>` ·

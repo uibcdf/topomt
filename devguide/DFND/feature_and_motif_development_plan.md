@@ -186,6 +186,16 @@ volumes into the next multi-arm comparison. Require consistent
 support for a common chamber across the arms before publishing
 individual window assignments.
 
+The [staggered-arm comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/index.md)
+recovers all four windows at one sampled radius in the wider
+variant. In the tighter north variant, exact monotone predicates
+rule out a common radius for retaining the interior north span
+and separating the exterior east span. Both spans retain free
+volume at their respective cuts. Test local boundary assignments
+at their own scales, map each retained side back to the common
+open-probe component, and require compatible attachments before
+assembling a chamber.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
