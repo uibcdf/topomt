@@ -1,0 +1,7 @@
+{
+  "schema": "topomt.benchlab.north-terminal-control/1",
+  "parent_model_sha256": "7cb2474df03fab93c779bf7a5021c6a2b7b85dd1aad678f169a6b7a79164dbe9",
+  "source_ids": [115, 117, 118, 120],
+  "old_radius_nm": "1/8",
+  "new_radius_nm": "7/64"
+}
