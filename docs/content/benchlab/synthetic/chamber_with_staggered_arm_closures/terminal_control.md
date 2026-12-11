@@ -118,12 +118,13 @@ python -m devtools.benchlab.terminal_control checks.json.gz --reference trees.js
 The next question is which incoming branches belong to the chamber
 at the open probe. A branch can describe an internal narrowing,
 a chamber window or a more distant restriction. The tree constrains
-the order in which they join. Assigning those roles requires further
-evidence. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+the order in which they join. The [first-passage experiment](branch_attachment.md) tests
+whether each branch favors the center or its next outward neighbor. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}
 :hidden:
 
 terminal_control_protocol
 inspect_terminal_control
+branch_attachment
 ```

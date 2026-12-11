@@ -22,14 +22,15 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-11.** Stage 5 now has a
-[matched terminal control](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/terminal_control.md).
-The next question for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
-is how to assign an incoming branch to the chamber or to an arm.
-Use the paired north edits and the fixed east arm as controls. Compare
-each branch's contact with the center and the next outward span on
-the open DFN, conditioning on the same branch across probe radii.
-Keep a possible interval of boundaries when evidence is ambiguous.
+**Handoff reviewed on 2026-12-11.** The stage 5
+[first-passage study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_attachment.md)
+supports including the first north span in the chamber. The exterior
+east span remains undecided. All five trials share the same open graph.
+Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179),
+register a control with a different local crossing pattern and independently
+known chamber windows. Check that the graph changes before scoring.
+Keep both starting laws, the two targets and the tie rule fixed.
+Report the interval of possible boundaries when evidence is ambiguous.
 The two displaced windows remain a separate spatial transfer test.
 Keep the public chamber policy unchanged pending review.
 
@@ -312,6 +313,33 @@ check and strict single-worker Sphinx build passed. A fresh kernel
 reproduced the figure byte for byte with only the downloadable notebook
 and its three data archives. This checkpoint leaves the full suite,
 installed package and Python matrix to their own validations.
+
+**First passage from a surviving branch.** The
+[protocol](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_attachment_protocol.md)
+uses the radius tree to select branches and the 0.9375 Å graph to
+follow the probe. Equal node starts give inward probabilities of 22/35
+for N1 and 1/2 for E1. Starting uniformly in the larger probe's
+available volume gives 69.89–73.12% and 59.72–60.38%, respectively.
+The east walk is symmetric between targets, but its inward starts
+carry more volume. A volume-only rule would include an exterior span.
+The north terminal edit leaves both results unchanged. Widening the
+interior changes the north starting weights on the same network.
+No public assignment follows from this experiment.
+
+The independent reference agrees on 265 regional witnesses, 25 anchor
+assignments and ten fixed-box volume totals across five larger-probe
+cuts. The [walk calculation](../../devtools/benchlab/branch_attachment.py)
+solves the hitting probabilities exactly and checks the sparse solve.
+The reference covers the geometry. It does not calibrate the walk.
+The five observations took 23.1 s and the independent checks took
+148.3 s in three serial batches, each below 170 MiB RSS on one core.
+On Ixtlilton in `MolI_dev@3.14`, 187 focused tests passed, including
+[archive replay and a live attribution check](../../tests/test_branch_attachment.py).
+Ruff and scoped mypy passed. The strict single-worker HTML build
+used documentation extensions from the local Conda package cache
+on its temporary import path. A fresh kernel reproduced the figure
+byte for byte with only the three downloads. Full-suite, installed-package
+and Python matrix checks remain separate.
 
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)

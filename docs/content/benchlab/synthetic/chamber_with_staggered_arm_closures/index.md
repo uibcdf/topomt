@@ -107,7 +107,9 @@ retained spans back to the same chamber at the open probe.
 The [local-window comparison](local_windows.md) tests that selection
 and the attachment of all four arms. The [terminal control](terminal_control.md)
 shows how widening the outer opening changes the radius tree
-while leaving the order of the central joins intact.
+while leaving the order of the central joins intact. The
+[branch walks](branch_attachment.md) compare first passage toward
+the center and toward the next span on the open network.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

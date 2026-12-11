@@ -221,16 +221,22 @@ sampled trees the first east span joins the center before the
 first north span. Retaining the north span by choosing one
 ancestor necessarily keeps the exterior east span.
 
-Next use the radius tree to supply candidate branches. Measure
-their attachments separately on the same open DFN. Compare support
-toward the center and toward the next outward span, retaining both
-a region's identity across cuts and the volume bounds on its fixed
-support. Start with the terminal pair. The known chamber boundary
-stays fixed while the outer north volume and ocean connection change.
-Evaluate E1 and N1 separately and preserve undecided assignments.
-Before any public rule, freeze the descriptor and transfer it to a
-geometry outside this pair. Do not rank volume gains from unequal
-probe steps as if they were measured over equal intervals.
+The [branch walks](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_attachment.md)
+use that tree to choose a source and two targets on the open DFN.
+N1 favors the center with both equal node starts and uniform starts
+in the surviving volume. E1 ties with equal node starts and favors
+the center by volume. The registered joint rule leaves E1 unresolved.
+All three geometries preserve the open crossings and footprints.
+
+Next test the same rule on a different local network. Register a
+geometry with independently known windows and three separate components
+along each tested arm (center, first span and next span). A lateral
+offset near the east restriction could break its crossing symmetry.
+Check the changed graph, anchor ownership and clipped volumes before
+scoring. Keep the two starting laws and unresolved outcomes, including
+overlaps. Report an incorrect assignment separately from an abstention.
+Do not fit a threshold to the observed east and north probabilities.
+Keep public promotion unchanged pending transfer and review.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
