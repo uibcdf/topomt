@@ -67,6 +67,8 @@ squared distances bracket the first event in each model. The initial
 two-mouth assignment still assumes at most one wet region per tetrahedron.
 [Follow a split inside a tetrahedron](../separated_gates/region_transfer.md)
 to see why the restriction matters.
+Then [change the mesh of this tube](buried_split.md) to try the search
+with two distinct wet regions in the same tetrahedron.
 
 From the checkout, regenerate the archive with one Python worker.
 
@@ -79,4 +81,5 @@ python -m devtools.benchlab.closure_refinement_study results.json.gz
 
 closure_refinement_protocol
 inspect_closure_refinement
+buried_split
 ```

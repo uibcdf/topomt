@@ -1316,7 +1316,48 @@ python -B -m pytest --receptor=llm -p no:cacheprovider -q \
   tests/test_closure_refinement*.py tests/test_region_transfer.py
 ```
 
-Keep #179 partial. Combine the two tests on a tube with two persistent
-terminal identities and an internal split before extending a boundary
-claim to channels in general. The one-mouth six-carbon input tests
-region transfer alone.
+The one-mouth six-carbon input tests region transfer alone. The
+combined experiment follows below.
+
+## Two mouths and a split inside one tetrahedron
+
+The [paired tube study](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md)
+preserves all original atomic balls and adds four strictly contained
+ones. The geometry and expected order were registered in `3a065eb`.
+The independent hull and tetrahedron checks in `c3d6a2a` preceded
+the [selector](../../devtools/benchlab/split_mouth_search.py) in
+`ef697a1`. The selector tracks disjoint initial terminal triangles
+by source atom IDs. These triangles identify entrances only. It
+never uses the number of atoms in a wet region to assign a side.
+
+The previous search stops at 0.2284375 nm on all four modified meshes.
+The new observations agree with the old 16-site tubes at 20, 24, 23
+and 28 probes, respectively, for wide throat-first, narrow throat-first,
+reverse and simultaneous closure. The last two controls receive no cut.
+The all-atom check across 12 start and endpoint queries locates all
+265 wet and 44 hull patch witnesses and both fixed local points.
+
+For each selected separation all 23 children return to the same 22
+parents directly and through the last connected probe. Each of 42
+full-dimensional tetrahedra receives an independent query at both
+probes. Two flat rows carry no wet region. Node 7 alone is a separator.
+Its four crossings are apportioned two per child. No parent goes
+extinct. Merging the children gives exactly the original 26 links
+with multiplicities. The 16-site control instead puts the cut across
+two links. Use a region's descendants and their terminal ownership
+when comparing the partitions. A cut cost in edge counts depends on
+the mesh even for this single fixed steric space.
+
+Use one numerical thread and task-owned scratch for the two receipts.
+
+```bash
+python -B -m devtools.benchlab.buried_split_reference "$out/reference.json.gz"
+python -B -m devtools.benchlab.buried_split "$out/results.json.gz"
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_buried_split*.py tests/test_split_mouth_search.py
+```
+
+Keep #179 partial. A repeated or overlapping terminal support cannot
+use this selector. The next transfer changes the local crossings in the
+staggered chamber and checks whether the E1 and N1 whole-branch costs
+remain informative. Keep `Topography` promotion unchanged.

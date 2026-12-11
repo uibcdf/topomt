@@ -85,6 +85,9 @@ The [automatic search](adaptive_throat.md) finds a useful second
 radius on those controls and a five-ring tube.
 The [competing closure study](mouth_competition.md) tests how to
 recognize when that search has too little evidence to assign sides.
+The [same tube on a different mesh](buried_split.md) shows how two
+rooms can separate while every pair of neighbouring tetrahedra keeps
+its crossing.
 
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The

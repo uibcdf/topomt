@@ -847,9 +847,14 @@ automatic detector before the full procedure can be called graph-only.
    a witness in each larger-probe region establishes local containment.
    Both B and D have descendants on distinct sides. Keep such transitions
    separate from extinction and from a single owner with several
-   descendants. Next combine this transfer with the two-mouth search on
-   a fixture with independently identified terminals and an internal
-   split. In the late tube the geometric bound shows that
+   descendants. The [paired mesh experiment](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md)
+   combines this transfer with the two-mouth search. The same physical
+   separation crosses two links in one mesh and splits one region in
+   the other. In the second mesh even the full set of 26 projected
+   adjacencies misses the closure. Preserve terminal identity by
+   disjoint hull triangles where supported. Require independent
+   checks of local inclusion and physical owners before interpreting
+   cut costs on a changed mesh. In the late tube the geometric bound shows that
    node 15 disappears exactly at separation. Finer sampling cannot
    provide a surviving descendant. Keep this node undecided and
    preserve both incident links. Retain the two-offset window

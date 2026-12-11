@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-08.** The indicator counts completed stages or studies. Each row
+**2026-12-11.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -23,18 +23,43 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Keep stage 5 open. Look for an independently checkable two-mouth tube
-with a split *inside* a carrier. Start with a single finite component
-and distinct terminal supports. Verify the two terminal identities, the
-first transition, each region's descendants and the surviving links.
-Compare the separation obtained with region correspondence against the
-original search, which must abstain if a carrier splits. The six-carbon
-gates start with one opening, so they cannot qualify the combined search.
-The staggered chamber still needs a control that changes its local
-crossings. Keep both starting laws, the two targets and the tie rule
-fixed. Compare whole-branch cut costs without forcing a tied decision.
+Keep stage 5 open. Return to the [staggered chamber](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md).
+Freeze a control that changes local crossings around E1 or N1 while
+preserving the independently checked branch identity. Keep both starting
+laws, the two targets and the tie rule fixed. Compare the unconstrained
+cuts with the costs of keeping a whole branch on either side. The baseline
+gives 3 versus 3 for E1 and 3 versus 4 for N1. Keep ties undecided.
+Check whether the result depends on local subdivision before interpreting
+it as a physical boundary.
 The two displaced windows remain a separate spatial transfer test.
 Keep public feature registration unchanged pending review.
+
+**Two mouths and a split within a tetrahedron, 2026-12-11.** In the
+[paired mesh experiment](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md),
+four contained balls preserve the excluded set while forcing a new
+tetrahedron across the throat. The original search abstains on all
+four modified meshes. Following the terminal triangles and keeping
+wet regions distinct reproduces the 95 paired observations and both
+selections. The independent validator agrees at all 12 checked radii
+across the four controls and on all 46 local transfers. In both positive
+cases node 7 alone interrupts passage when removed. At separation its
+two descendants reach different mouths. Collapsing them into their
+parent retains all 26 adjacencies and falsely restores the path.
+
+The protocol `3a065eb`, independent reference `c3d6a2a` and selector
+`ef697a1` preceded the native replay. See the [issue record](../pending_proposals/dfnd_channel_junctions.md#two-mouths-and-a-split-inside-one-tetrahedron)
+for reproduction and limits. Use the regional graph even if carrier
+adjacencies look unchanged. Keep layer counts, edge counts and physical
+measures separate.
+
+In `MolI_dev@3.14` the 105 focused tests passed serially, including
+fresh reconstruction of both archives, local transfer, attribution,
+the dry graph and reporting. Ruff, scoped mypy, the offline indexes
+and a strict single-worker HTML build with cached Sphinx extensions
+passed. A fresh local Jupyter kernel rendered the notebook. Both
+positive cases reproduced its output streams from the HTML downloads.
+These checks cover the Python checkout. Rust parity, an installed build,
+full CI and the interpreter matrix remain with #74 and #81.
 
 **Bounded refinement and split regions, 2026-12-11.** The
 [second pass](../../docs/content/benchlab/synthetic/two_chamber_tube/closure_refinement.md)
