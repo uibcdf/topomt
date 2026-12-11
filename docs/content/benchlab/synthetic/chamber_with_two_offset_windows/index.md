@@ -74,6 +74,10 @@ procedure therefore recovers the sealed chamber lineage and fails the
 open-boundary transfer on this independent geometry. The public
 chamber decision remains open in [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179).
 
+The [event refinement](event_resolution.md) checks these intervals at
+finer resolution and identifies the face transitions and detours that
+remain before local extinction.
+
 [Inspect the geometry and scores in Jupyter](inspect.ipynb).
 {download}`Physical reference <reference_v1.json.gz>` · {download}`Original volume comparison <carrier_scores_v1.json.gz>` · {download}`Independent regional bounds <bounded_scores_v1.json.gz>`
 
@@ -82,5 +86,6 @@ chamber decision remains open in [TopoMT #179](https://git.uibcdf.org/MolI/topom
 
 protocol
 region_bounds_protocol
+event_resolution
 inspect
 ```

@@ -27,6 +27,16 @@ lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
+**Local extinction and routes.** The [event refinement](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution.md)
+narrows the three occupancy and connection intervals to 2⁻²⁰ nm.
+Complementary all-atom checks establish local survival at the lower
+bounds and complete tetrahedral exclusion at the upper bounds.
+Region 18 loses its direct competitor face earlier and reaches
+the competing seeds through chamber seed 21. Regions 43 and 45
+retain direct face transitions to both sides until their occupancy
+brackets. The path distinction is useful as a descriptor. It does
+not yet yield a boundary rule that recovers all three regions.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

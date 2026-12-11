@@ -81,6 +81,11 @@ passes the physical geometry and closed-lineage checks and fails the
 open-boundary transfer. Its three main omissions lose both connections
 in the same sampled interval in which the local regions disappear.
 Keep this as a new control when evaluating any alternative.
+The [targeted event refinement](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution.md)
+confirms local extinction in narrow brackets. Distinguish direct
+paths from paths that cross the opposite seeds when reporting
+connection limits. This distinction explains region 18 and does
+not solve the direct two-sided support of regions 43 and 45.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

@@ -1242,3 +1242,43 @@ independent physical reference took 96.3 s and 143 MiB. The
 supplementary bounds took 68.1 s and 163 MiB. Each stage used one
 CPU on Ixtlilton. This is fixed-case scientific evidence scoped to
 the registered inputs and volumes.
+
+## Local extinction, direct faces and detours in the two-offset chamber
+
+The [targeted protocol](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution_protocol.md)
+bisects occupancy and both connectivity events for regions 18, 43
+and 45 and directly adjacent exterior controls 28, 46 and 47. The
+26 additional cuts agree in Python and Rust and reduce each finite
+event bracket to 2⁻²⁰ nm. The three omitted regions' connection
+and occupancy brackets coincide at that precision. Local independent
+Tetrahedron certificates confirm one free descendant at the last
+passing cut and complete local exclusion at the upper cut.
+
+The all-atom hull at 1.2112522125 Å confirms exterior region 28
+still reaches competing seeds and is separate from the chamber
+region. The direct face 18–28 closes in the earlier bracket,
+as verified by independent clipping. A surviving path from 18
+to a competing seed still reaches it via chamber seed 21.
+Blocking chamber seeds disconnects this route. Regions 43 and
+45 retain both of their direct face transitions until the narrow
+occupancy bracket, with a checked open face at the lower endpoint
+and an impermeable face at the upper endpoint. Their measured
+two-sided routes do not require a detour.
+
+Keep separate intervals for local fit, direct passages and
+reachability. Opposite-seed avoidance distinguishes region 18
+as a local descriptor on this case. It provides no separation
+for regions 43 and 45. The tests support a boundary study while
+these regions still exist and leave the public chamber decision
+open. [Event, path and face receipts](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/event_resolution.md)
+
+```bash
+python -B -m devtools.benchlab.two_offset_events "$out/events.json.gz"
+cmp "$out/events.json.gz" "$case_dir/events_v1.json.gz"
+python -B -m devtools.benchlab.two_offset_event_reference "$out/event_reference.json.gz"
+cmp "$out/event_reference.json.gz" "$case_dir/event_reference_v1.json.gz"
+```
+
+Native bisection took 46.7 s and 162 MiB peak RSS. The independent
+face, occupancy and hull checks took 62.0 s and 168 MiB, on one
+CPU on Ixtlilton.
