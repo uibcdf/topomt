@@ -27,9 +27,7 @@ REGIONAL_LIMIT = '7476f9116215164ef10247d863a5ac3218cbbe8a2ae7a74684facdbdadcd89
 EARLIER_LIMITS = '4556ab0c9b63b53fb504a1b8a0e9724314ea3c0a49cbb20ee398ae0869c88d93'
 
 
-def _regional_measure(
-    saved: dict, old_ids: list, new_ids: list, baseline: dict
-) -> dict:
+def _regional_reference(saved: dict) -> FeatureExtentReference:
     parts = {
         int(i): tuple(
             tuple(map(Fraction, row[k])) for k in ('inside_nm3', 'outside_nm3')
@@ -37,9 +35,16 @@ def _regional_measure(
         for i, row in saved['regions'].items()
     }
     key = saved['result_key'] + '/regions'
-    ref = FeatureExtentReference(
+    return FeatureExtentReference(
         parts, unit='nm**3', support_key=key, reference_key=saved['reference_key']
     )
+
+
+def _regional_measure(
+    saved: dict, old_ids: list, new_ids: list, baseline: dict
+) -> dict:
+    ref = _regional_reference(saved)
+    key = saved['result_key'] + '/regions'
     old = _extent(ref.compare(old_ids, support_key=key))
     if any(not _agree(old[k], baseline[k]) for k in ('captured', 'missed', 'excess')):
         raise ValueError(

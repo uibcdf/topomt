@@ -123,7 +123,8 @@ CATALOG = [
         'slab_pore_r4_t6',
         lambda: syn.slab_with_pore(4.0, 6.0, seed=0),
         1.4,
-        'pore through a slab -> channel (2 mouths)',
+        'one through-pore and two separately verified openings in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/slab_pore_r4_t6/index.md)',
     ),
     (
         'two_voids_gap14',
@@ -683,6 +684,15 @@ def _write_readme(
     ]
     for name, n, probe, note, families in rows:
         lines.append(f'| `{name}.pdb` | {n} | {probe} | {note} | {families} |')
+    lines.extend(
+        [
+            '',
+            '## Exact-model supplements',
+            '',
+            '- [Chamber with two offset windows](../../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md) '
+            'has a downloadable rational coordinate and radius model in nm.',
+        ]
+    )
     (output_dir / 'README.md').write_text('\n'.join(lines) + '\n')
 
 

@@ -72,10 +72,10 @@ def _extent(score: dict) -> dict:
     }
 
 
-def _contained_split(
-    source: Model, corners: tuple, nodes: dict, inside: tuple, expected: set
+def _split_volume(
+    source: Model, corners: tuple, nodes: dict, whole: tuple, expected: set
 ) -> tuple[dict, dict]:
-    """Assign a contained carrier's split regions using an independent tetrahedron check."""
+    """Assign each witnessed native region an independently checked local volume."""
     local = replace(source, domain=Tetrahedron(corners))
     anchors = {
         str(i): point(list(map(Fraction, nodes[i]['witness_nm']))) for i in expected
@@ -89,16 +89,34 @@ def _contained_split(
         len(found) != len(expected)
         or found != volumes.keys()
         or not all(r['free'] for r in locations.values())
-        or not _agree(receipt['volume_nm3'], _bounds(*inside))
+        or not _agree(receipt['volume_nm3'], _bounds(*whole))
     ):
         raise ValueError('Independent tetrahedron did not allocate every split region')
     return {
-        i: (
-            tuple(map(Fraction, volumes[locations[str(i)]['region']])),
-            (Fraction(), Fraction()),
-        )
+        i: tuple(map(Fraction, volumes[locations[str(i)]['region']]))
         for i in sorted(expected)
     }, receipt
+
+
+def _crossing_parts(inside: tuple, outside: tuple, volumes: dict, active: set) -> dict:
+    """Enclose each active region's shares using both carrier totals."""
+    whole_upper = sum(v[1] for v in volumes.values())
+    active_upper = sum(volumes[i][1] for i in active)
+    parts = {}
+    for i in sorted(active):
+        lo, hi = volumes[i]
+        inner = (
+            max(Fraction(), lo - outside[1], inside[0] - (active_upper - hi)),
+            min(hi, inside[1]),
+        )
+        outer = (
+            max(Fraction(), lo - inner[1], outside[0] - (whole_upper - hi)),
+            min(hi - inner[0], outside[1]),
+        )
+        if inner[0] > inner[1] or outer[0] > outer[1]:
+            raise ArithmeticError('Regional and carrier volume bounds are inconsistent')
+        parts[i] = inner, outer
+    return parts
 
 
 def _case_limit(
@@ -109,6 +127,7 @@ def _case_limit(
     *,
     methods: tuple[str, ...] = ('relative', 'relative_or_tied'),
     record_hops: bool = False,
+    bound_crossing: bool = False,
 ) -> dict:
     box, _, _ = landmarks('long_arm', source)
     data = native_data(source, backend='python')
@@ -146,6 +165,7 @@ def _case_limit(
     by_region = {i: t for t, ids in members.items() for i in ids if i in active}
     coordinates = {a.source_id: a.center for a in source.atoms}
     split_receipts, unresolved_splits = {}, []
+    crossing_receipts = {}
     parts = {}
     nodes = {n['id']: n for n in graph['nodes']}
     for t, ids in sorted(members.items()):
@@ -156,22 +176,30 @@ def _case_limit(
             parts[i] = partition[t]
             continue
         corners = tuple(coordinates[i] for i in carriers[t])
-        if not ids <= active or not all(contains(box, xyz) for xyz in corners):
+        if ids <= active and all(contains(box, xyz) for xyz in corners):
+            local, receipt = _split_volume(source, corners, nodes, partition[t][0], ids)
+            parts.update({i: (v, (Fraction(), Fraction())) for i, v in local.items()})
+            split_receipts[t] = receipt
+        elif bound_crossing:
+            inside, outside = partition[t]
+            total = inside[0] + outside[0], inside[1] + outside[1]
+            local, receipt = _split_volume(source, corners, nodes, total, ids)
+            parts.update(_crossing_parts(inside, outside, local, ids & active))
+            crossing_receipts[t] = receipt
+        else:
             unresolved_splits.append(t)
-            continue
-        local_parts, receipt = _contained_split(
-            source, corners, nodes, partition[t][0], ids
-        )
-        parts.update(local_parts)
-        split_receipts[t] = receipt
     if unresolved_splits:
         return dict(
             status='unresolved_split_carriers', unresolved_tetrahedra=unresolved_splits
         )
-    if not _agree(
-        _sum_bounds(_bounds(*v[0]) for v in parts.values()),
-        cut['central']['volume_nm3'],
-    ):
+    inside_bounds = _sum_bounds(_bounds(*v[0]) for v in parts.values())
+    central_bounds = cut['central']['volume_nm3']
+    sums_agree = _agree(inside_bounds, central_bounds)
+    if bound_crossing:
+        a, b = map(Fraction, inside_bounds)
+        c, d = map(Fraction, central_bounds)
+        sums_agree = max(a, c) <= min(b, d)
+    if not sums_agree:
         raise ArithmeticError(
             'The regional measurements do not reconcile with the central box'
         )
@@ -249,6 +277,8 @@ def _case_limit(
         result['hop_distances'] = {
             i: dict(chamber=central[i], competitors=competitors[i]) for i in parts
         }
+    if bound_crossing:
+        result['bounded_crossing_splits'] = crossing_receipts
     return result
 
 

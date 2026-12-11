@@ -2,6 +2,8 @@
 
 import argparse
 from collections import defaultdict
+from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 
 from devtools.benchlab.chamber_lineage import parent_pairs
@@ -15,26 +17,23 @@ from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.neck_control_reference import landmarks
 from devtools.benchlab.offset_window_evaluation import _open_component_receiving
 from devtools.benchlab.probe_access_volumes import native_data
+from devtools.reference_validator.model import Box, Model
 from topomt import pyunitwizard as puw
 
 
-def _endpoint(state: str, prior: dict, cut: dict, targets: list[int]) -> dict:
+def check_endpoint(
+    open_source: Model, box: Box, prior: dict, cut: dict, targets: list[int]
+) -> dict:
+    """Check the frozen shared endpoint against independently enumerated regions."""
     radius = cut['probe_nm']
-    source = source_model(state, radius)
-    base = native_data(
-        source_model(state, prior['cuts'][0]['probe_nm']), backend='python'
-    )
+    source = replace(open_source, probe=Fraction(radius))
+    base = native_data(open_source, backend='python')
     at = base.at_probe(puw.quantity(radius, 'nm'), backend='python', workers=1)
     if (
         base.dfn.parameters['result_key'] != prior['cuts'][0]['result_key']
         or at.dfn.parameters['result_key'] != cut['result_key']
     ):
         raise ValueError('The reference must receive the frozen source and cut')
-    box, _, _ = (
-        elbow_landmarks(state)
-        if state in ('far_elbow', 'near_elbow')
-        else landmarks('moved_neck' if state == 'moved_neck' else 'long_arm', source)
-    )
     hull = _measure(source, {})
     checked = _open_component_receiving(source, box, at, hull)
     if not checked['all_components_match']:
@@ -105,8 +104,16 @@ def reference() -> dict:
         for i in targets:
             query[old['regions'][str(i)]['competing'][1]].append(i)
         by_radius = {c['probe_nm']: c for c in old['cuts']}
+        source = source_model(state, prior[state]['cuts'][0]['probe_nm'])
+        box, _, _ = (
+            elbow_landmarks(state)
+            if state in ('far_elbow', 'near_elbow')
+            else landmarks(
+                'moved_neck' if state == 'moved_neck' else 'long_arm', source
+            )
+        )
         states[state] = [
-            _endpoint(state, prior[state], by_radius[r], ids)
+            check_endpoint(source, box, prior[state], by_radius[r], ids)
             for r, ids in sorted(query.items())
         ]
     return dict(

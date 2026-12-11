@@ -1198,3 +1198,47 @@ refinement took 8.6 s and 173 MiB, and the two reference checks took
 70.0 s and 171 MiB on one CPU on Ixtlilton. These are bounded
 development runs. Full CI and release qualification require their
 separate evidence.
+
+## Independent transfer to two opposite displaced windows
+
+The [new BenchLab unit](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
+moves two opposite aperture rings and changes one west atom radius.
+`796af1e` fixes the model and protocol and `d0248ff` freezes the
+complete adaptive prediction before the reference. The reference
+certifies four open paths and mouths at 0.9375 Å and a sealed central
+cavity at both larger probes. Native Python and Rust agree and reproduce
+the checked incidence and central identity. No region triggers the
+single midpoint refinement, so the 15-region open selection is
+identical to the initial support.
+
+The original carrier comparison withholds the volume for partially
+selected split tetrahedra. The independently checked local volumes
+provide bounds on the shares of four crossing tetrahedra. The
+baseline error lies around 0.132451–0.134013 Å³. Adding regions
+18, 43 and 45 gives a connected candidate with an error no greater
+than about 0.030393 Å³. The sum of individual minimum costs is
+bounded below by about 0.028831 Å³, with undecided costs for regions
+2 and 3. Each of the three candidate additions has at most
+10⁻¹² Å³ outside the box. Both connections and the local free region
+disappear in the same sampled interval for each omitted region.
+This brackets the events and leaves their order in those intervals
+unresolved. The independent transfer has failed at the open boundary.
+Use this case when discussing another estimator for regions that
+vanish at the tested closure scale.
+
+```bash
+python -B -m devtools.benchlab.two_offset_windows "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/predictions_v1.json.gz"
+python -B -m devtools.benchlab.two_offset_window_evaluation "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/reference_v1.json.gz"
+python -B -m devtools.benchlab.two_offset_window_evaluation --score-reference "$out/reference.json.gz" "$out/carrier_scores.json.gz"
+cmp "$out/carrier_scores.json.gz" "$case_dir/carrier_scores_v1.json.gz"
+python -B -m devtools.benchlab.two_offset_window_evaluation --bound-crossing --score-reference "$out/reference.json.gz" "$out/bounded_scores.json.gz"
+cmp "$out/bounded_scores.json.gz" "$case_dir/bounded_scores_v1.json.gz"
+```
+
+The two-backend prediction took 72.8 s and 169 MiB peak RSS. The
+independent physical reference took 96.3 s and 143 MiB. The
+supplementary bounds took 68.1 s and 163 MiB. Each stage used one
+CPU on Ixtlilton. This is fixed-case scientific evidence scoped to
+the registered inputs and volumes.

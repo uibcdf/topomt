@@ -35,7 +35,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `blind_well_d6_r6.pdb` | 135 | 1.4 | shallow bored well with one pocket at 1.4 Å and two at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/blind_well_d6_r6/index.md) | 3x pocket |
 | `blind_well_d8_r6.pdb` | 172 | 1.4 | deep bored well -> pocket (1 mouth) | 1x pocket |
 | `blind_well_d12_r6.pdb` | 209 | 1.4 | very deep bored well -> pocket (depth layers) | 1x pocket |
-| `slab_pore_r4_t6.pdb` | 66 | 1.4 | pore through a slab -> channel (2 mouths) | 1x channel, 2x pocket |
+| `slab_pore_r4_t6.pdb` | 66 | 1.4 | one through-pore and two separately verified openings in [BenchLab](../../../docs/content/benchlab/synthetic/slab_pore_r4_t6/index.md) | 1x channel, 2x pocket |
 | `two_voids_gap14.pdb` | 132 | 1.4 | two enclosed interiors and a separate open gap in [BenchLab](../../../docs/content/benchlab/synthetic/two_voids_gap14/index.md) | 1x pocket, 2x void |
 | `surface_bowl_shallow_d2.pdb` | 92 | 1.4 | shallow dent -> open pocket + surface texture | 1x pocket |
 | `surface_bowl_deep_d6.pdb` | 220 | 1.4 | deeper bowl -> dominant open pocket + surface texture | 1x pocket |
@@ -96,3 +96,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `two_chambers_septum.pdb` | 313 | 1.4 | reference: a 1 A septum correctly keeps two chambers as two voids | 5x pocket, 2x void |
 | `tetrahedron_spike.pdb` | 4 | 1.4 | convexity probe: equilateral triangular base (r=2.17) + a long axial spike at z=10 (a protrusion/knob, not a cavity); no significant wet family | (none significant) |
 | `tetrahedron_spike_2.pdb` | 4 | 1.4 | convexity probe: narrow elongated base + a slightly off-axis spike at z=10 (asymmetric protrusion variant); no significant wet family | (none significant) |
+
+## Exact-model supplements
+
+- [Chamber with two offset windows](../../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md) has a downloadable rational coordinate and radius model in nm.

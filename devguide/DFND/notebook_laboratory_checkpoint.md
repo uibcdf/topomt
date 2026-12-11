@@ -27,6 +27,27 @@ lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
+**New synthetic units.** The four-mouth receiver accepts the
+[two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
+and its independently located sealed descendants. The frozen
+adaptive procedure adds no regions. Independent split-carrier bounds
+put its open error at about 0.132451–0.134013 Å³, while a connected
+whole-region comparison puts the optimum between 0.028831 and
+0.030393 Å³. Three almost entirely interior regions account for
+roughly 0.103620 Å³ of avoidable error. Their chamber and competing
+connections disappear in the same respective sampled intervals as
+their own regional support. The open-boundary transfer criterion
+fails on this independently registered geometry. Discuss how to
+characterize regions that lose occupancy before a separating cut
+is sampled. [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+
+The original [catalogue slab pore](../../docs/content/benchlab/synthetic/slab_pore_r4_t6/index.md)
+now has its own BenchLab unit. The all-atom reference certifies a
+vertical path between two distinct hull openings at 1.4 Å. Both
+strict backends and the public channel agree. This is a through-pore
+control with a focused reference rather than a four-mouth chamber
+test.
+
 **Order of connection loss.** The 255-cut sweep has identical
 Python and Rust results. The only excluded regions with touching
 closure intervals are the north offset's region 4 and the south

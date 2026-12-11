@@ -44,9 +44,11 @@ straight_tube_wide_sparse/index
 deep_narrow_well/index
 long_pore/index
 flat_slab/index
+slab_pore_r4_t6/index
 branched_tube_y/index
 four_arm_crossing/index
 chamber_with_four_windows/index
+chamber_with_two_offset_windows/index
 paired_channel_junctions/index
 channel_with_blind_side_arm/index
 channel_with_wide_blind_side_arm/index
@@ -120,6 +122,8 @@ Volume definitions and precision <volume_measurements>
 | [Three-arm tube junction](branched_tube_y/index.md) | Do the three arms stay connected, and can their openings locate the fork? | Three checked exits at both probes. At 2.4 Å compare the [hop estimate](branched_tube_y/junction.ipynb) with the [probability of each exit](branched_tube_y/first_exit.ipynb). Six neighboring pockets disappear. |
 | [Four-arm crossing](four_arm_crossing/index.md) | Can four complete mouths be assigned to a single local junction? | The independent atomic reference and the measured graph cut separate the four terminal arms at one crossing. |
 | [Chamber behind four windows](chamber_with_four_windows/index.md) | Which void survives at a junction, and where does the open chamber end? | [Following the void](chamber_with_four_windows/lineage.md) recovers its central footprint. [Moving a neck or its mouth](chamber_with_four_windows/neck_controls.md) tests how two four-mouth distance rules delimit the chamber. |
+| [Chamber with two offset windows](chamber_with_two_offset_windows/index.md) | Does closure order recover the open boundary when two opposite apertures move? | Both backends recover the independently checked sealed lineage. The frozen adaptive rule misses three interior regions on the open cut. |
+| [Through-pore in a sampled slab](slab_pore_r4_t6/index.md) | Can a probe cross the original catalogue slab through a single pore? | One independently verified through-path with two distinct ends at 1.4 Å. Both backends agree on one public `Channel` with two `Mouth` children. |
 | [Two nearby junctions](paired_channel_junctions/index.md) | Can four mouths belong to two local forks? | Two degree-three junctions with the correct arms and one inner corridor are resolved at two detour widths. The bands merge at larger widths. |
 | [Channel with a blind side arm](channel_with_blind_side_arm/index.md) | Must a probe return through the same window to leave the arm? | Closing the sole interior window leaves the distal point in a void. On the original DFN, 20 side regions attach to a single through-route region. |
 | [Side arm that rejoins the channel](channel_with_rejoining_side_arm/index.md) | Can an uphill trap lie in a true return passage? | A one-atom change opens a second window and a checked circuit. All six distal regions occur on simple through routes and none can exit under either uphill orientation. |

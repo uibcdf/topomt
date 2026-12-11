@@ -76,6 +76,11 @@ optima on the archived geometries and preserve all five controls.
 The independently checked hull memberships confirm the separation
 at the shared sampled radius. Qualify the adaptive procedure on
 a newly registered window geometry before deciding the public rule.
+The [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
+passes the physical geometry and closed-lineage checks and fails the
+open-boundary transfer. Its three main omissions lose both connections
+in the same sampled interval in which the local regions disappear.
+Keep this as a new control when evaluating any alternative.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
