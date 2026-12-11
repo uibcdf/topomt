@@ -104,6 +104,24 @@ extent against sustained arm width on the moved and adjacent controls.
 The scans and reference each used one core, under 160 MiB RSS, and
 took about 58 s and 31 s respectively.
 
+**Local clearance refinement and sustained arm width.** The
+[shifted plane](../../docs/content/benchlab/synthetic/chamber_with_shifted_neck_plane/index.md)
+tests paired minima without changing the chamber selection policy. A
+common free point excludes an entire slab from the search. The three phase grids in
+each of three systems contain all 63 independently certified minima in
+position enclosures at most 0.0390625 Å wide, with at most nine new
+midpoints per minimum. The shifted east window is at 2.734375 Å and
+the strict graph agrees with its checked four-mouth hull. A separate
+[arm-width diagnostic](../../docs/content/benchlab/synthetic/chamber_with_adjacent_necks/sustained_width.md)
+bounds the mean area using the verified free volume of the terminal
+2.5 Å sleeve. The first east section exceeds that mean in the moved
+control. It lies below the mean in the separated, adjacent and shifted
+controls. All three stages used one core and under 160 MiB RSS. The
+minimum scan, reference and width pilot took about 40 s, 27 s and 15 s.
+Under #179, measure section areas over refined position intervals and
+test how to obtain an arm-width reference in short or tapered corridors
+before selecting a chamber automatically.
+
 **New synthetic units.** The four-mouth receiver accepts the
 [two-offset chamber](../../docs/content/benchlab/synthetic/chamber_with_two_offset_windows/index.md)
 and its independently located sealed descendants. The frozen

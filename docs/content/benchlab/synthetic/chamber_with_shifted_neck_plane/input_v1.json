@@ -1,0 +1,6 @@
+{
+  "schema": "topomt.benchlab.shifted-neck-plane/1",
+  "parent_input_sha256": "0db4f7eab8f2cc7c3874240b03c7c8e83d4fa48669f2365ca506168fc64fd264",
+  "east_plane_lattice": 1,
+  "east_shift_nm": "3/128"
+}

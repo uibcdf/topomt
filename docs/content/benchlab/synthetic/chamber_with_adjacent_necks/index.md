@@ -62,9 +62,10 @@ low enough to skip the moved-neck first section would also skip the
 adjacent-neck first section. The exact, nonoverlapping bounds are in
 the reference archive.
 
-The next study will treat paired minima as bracketed locations and test
-how far the enlarged chamber extends relative to the sustained width
-of the arm. The adjacent and moved necks give distinct checks for that
+The [shifted neck plane](../chamber_with_shifted_neck_plane/index.md)
+tests local refinement of paired minima. The [arm-width study](sustained_width.md)
+tests the contrast between a chamber section and a longitudinal sample
+of the arm. The adjacent and moved necks give separate checks for that
 decision. [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 [Inspect the grid shifts and area comparison in Jupyter](inspect.ipynb).
@@ -83,5 +84,8 @@ python -m devtools.benchlab.adjacent_chamber_necks reference.json.gz --reference
 :hidden:
 
 protocol
+refinement_protocol
+sustained_width_protocol
+sustained_width
 inspect
 ```

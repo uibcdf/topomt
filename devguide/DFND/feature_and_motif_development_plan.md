@@ -118,6 +118,15 @@ brackets first, then distinguish sustained narrowing of the arm from a
 short distal restriction that leaves the standard arm width on either
 side. Assess that distinction before asking for public chamber support.
 
+The [minimum refinement](../../docs/content/benchlab/synthetic/chamber_with_shifted_neck_plane/index.md)
+excludes entire axial intervals with a common free point. It recovers
+all registered minima across the three station phases, including a
+window moved between the original samples. The [terminal sleeve pilot](../../docs/content/benchlab/synthetic/chamber_with_adjacent_necks/sustained_width.md)
+uses a mean from a verified longitudinal volume. It separates the
+enlarged section of the moved-neck control from the proximal window
+with a narrower downstream constriction. Follow with interval-based
+section areas and a rule for choosing a representative part of the arm.
+
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour
 now yields a connected, 31-region separator containing the construction
