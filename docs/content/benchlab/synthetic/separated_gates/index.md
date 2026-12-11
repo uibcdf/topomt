@@ -39,6 +39,10 @@ each reaches its own opening. Moving the points into B, to $z=1.5$ Å with
 the same $x$ and $y$, gives the same component assignments. Both the Python
 and Rust queries reproduce the independent gate-to-gate result.
 
+[Where did the two routes break?](region_transfer.md) follows each
+wet region from 1.0 to 1.4 Å. The four neighboring pairs keep their
+crossings while both routes through the middle close.
+
 
 ## Explore the case
 
@@ -52,6 +56,7 @@ and Rust queries reproduce the independent gate-to-gate result.
 system
 dfnd
 comparisons
+region_transfer
 ```
 
 ## Shared coordinates

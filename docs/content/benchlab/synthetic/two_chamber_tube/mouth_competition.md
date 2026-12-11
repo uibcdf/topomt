@@ -64,6 +64,9 @@ entrance. This point was withheld from the search. At 2.20 Å all four
 tubes have one sealed room and one open room. That later result alone
 cannot tell us which closure happened first.
 
+The [bounded second pass](closure_refinement.md) tests this distinction
+with up to eight additional graph queries and two new controls.
+
 ## What was checked
 
 The independent all-atom reference checked both endpoints and the
@@ -92,4 +95,5 @@ python -m devtools.benchlab.mouth_competition results.json.gz
 
 mouth_competition_protocol
 inspect_mouth_competition
+closure_refinement
 ```

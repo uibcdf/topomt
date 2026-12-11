@@ -22,7 +22,42 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Handoff reviewed on 2026-12-11.** The [project audit](../project_audit_2026_12_11.md)
+**Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+Keep stage 5 open. Look for an independently checkable two-mouth tube
+with a split *inside* a carrier. Start with a single finite component
+and distinct terminal supports. Verify the two terminal identities, the
+first transition, each region's descendants and the surviving links.
+Compare the separation obtained with region correspondence against the
+original search, which must abstain if a carrier splits. The six-carbon
+gates start with one opening, so they cannot qualify the combined search.
+The staggered chamber still needs a control that changes its local
+crossings. Keep both starting laws, the two targets and the tie rule
+fixed. Compare whole-branch cut costs without forcing a tied decision.
+The two displaced windows remain a separate spatial transfer test.
+Keep public feature registration unchanged pending review.
+
+**Bounded refinement and split regions, 2026-12-11.** The
+[second pass](../../docs/content/benchlab/synthetic/two_chamber_tube/closure_refinement.md)
+retains all original observations. Four extra queries resolve the
+2⁻²⁵ nm split. Three resolve a reversed closure. Identical observations
+at all 28 radii leave the simultaneous and 2⁻³⁴ nm cases unresolved.
+The [six-carbon replay](../../docs/content/benchlab/synthetic/separated_gates/region_transfer.md)
+keeps both routes via B and D distinct. All four carrier adjacencies
+survive at 1.4 Å but neither path does. The all-atom checker verifies
+18 local parent assignments across three probe pairs and 17 more on
+the late tube. Carrier 15 has no survivor there.
+
+Protocols `1c52fe7` and graph rule `588d678` preceded the new controls.
+The [issue record](../pending_proposals/dfnd_channel_junctions.md#competing-closures-and-region-correspondence)
+gives the replay commands. In `MolI_dev@3.14`, 161 focused tests, Ruff,
+scoped mypy, offline report and comparative checks and strict single-worker
+HTML passed. The build used cached Sphinx extensions. Both notebooks ran
+in fresh local kernels and reproduced from the four HTML downloads.
+This delivery covers Python, one worker and static synthetic fixtures.
+Rust parity, installed-package testing, full CI and platform coverage
+remain separate checkpoints under #74 and #81.
+
+**Earlier controls.** The [project audit](../project_audit_2026_12_11.md)
 summarizes the coverage, defaults and decisions. The stage 5
 [adaptive search](../../docs/content/benchlab/synthetic/two_chamber_tube/adaptive_throat.md)
 selects the separating probe on three tubes. In the late tube node 15
@@ -31,24 +66,11 @@ vanishes exactly at separation. Keep its side unresolved. The
 retain the same search. A mouth closing first leaves one region.
 An earlier throat closure with a resolved interval places all 18 carriers
 on the expected sides, including four mouth seeds. Simultaneous closure
-and an interval of
-2⁻²⁵ nm give identical groups at all 20 radii. Both searches abstain.
+and an interval of 2⁻²⁵ nm give identical groups at all 20 radii.
+Both first passes abstain.
 The withheld probe confirms a split with both ends open in the latter.
 The independent reference matches all 234 wet witnesses and 38 hull
 patch witnesses in 13 checks, including both endpoints of abstentions.
-
-**Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Predeclare a bounded refinement for the ambiguous 1/2 to 2/1 transition
-(regions/openings). Test it without access to the withheld probe or
-atomic radii. Preserve the original four results. Require an explicit
-unresolved outcome at budget exhaustion. Follow with a carrier containing
-several wet regions. Match actual descendants before assigning sides.
-Distinguish links between surviving sides from links lost through extinction.
-The staggered chamber still needs a control that changes its local
-crossings. Keep both starting laws, the two targets and the tie rule
-fixed. Compare whole-branch cut costs without forcing a tied decision.
-The two displaced windows remain a separate spatial transfer test.
-Keep the public chamber policy unchanged pending review.
 
 **Local check of the competing closures.** Protocol revision `538637d`
 preceded the observations. Run [the replay tests](../../tests/test_mouth_competition.py)

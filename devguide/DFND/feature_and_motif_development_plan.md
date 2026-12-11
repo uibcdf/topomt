@@ -835,15 +835,21 @@ automatic detector before the full procedure can be called graph-only.
    sides. The [four competing closures](../../docs/content/benchlab/synthetic/two_chamber_tube/mouth_competition.md)
    verify both orders, equality and a split hidden between two samples.
    A missing mouth at the upper probe leaves the order open. Keep the
-   three abstentions in this experiment. Test whether a bounded second
-   pass using only the retained graph groups can reveal a missed
-   two-mouth split. Treat unresolved ordering and ambiguous mouth
-   identity separately. Exhausting the budget cannot establish equality.
+   three abstentions in this experiment. The [second pass](../../docs/content/benchlab/synthetic/two_chamber_tube/closure_refinement.md)
+   adds at most eight graph queries only for the jump from one region
+   with two mouths to two regions with one surviving mouth. It recovers
+   both orders on the matched narrow intervals. Treat unresolved
+   ordering and ambiguous mouth identity separately. Exhausting the
+   budget cannot establish equality.
 3. **Transfer the partition.** Track every surviving larger-probe
    region back to its containing open region. A unique carrier works
-   for the paired tubes. Resolve actual containment on split carriers.
-   Mark conflicting descendants, extinct regions and transitions
-   separately. In the late tube the geometric bound shows that
+   for the paired tubes. On the [six-carbon gates](../../docs/content/benchlab/synthetic/separated_gates/region_transfer.md),
+   a witness in each larger-probe region establishes local containment.
+   Both B and D have descendants on distinct sides. Keep such transitions
+   separate from extinction and from a single owner with several
+   descendants. Next combine this transfer with the two-mouth search on
+   a fixture with independently identified terminals and an internal
+   split. In the late tube the geometric bound shows that
    node 15 disappears exactly at separation. Finer sampling cannot
    provide a surviving descendant. Keep this node undecided and
    preserve both incident links. Retain the two-offset window

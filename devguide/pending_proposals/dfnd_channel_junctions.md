@@ -1282,3 +1282,41 @@ cmp "$out/event_reference.json.gz" "$case_dir/event_reference_v1.json.gz"
 Native bisection took 46.7 s and 162 MiB peak RSS. The independent
 face, occupancy and hull checks took 62.0 s and 168 MiB, on one
 CPU on Ixtlilton.
+
+## Competing closures and region correspondence
+
+The [bounded refinement](../../docs/content/benchlab/synthetic/two_chamber_tube/closure_refinement.md)
+resolves both orders for offsets of ±2⁻²⁵ nm by querying the original
+mesh at midpoints of the ambiguous interval. The graph rule sees neither
+atomic radii nor independent check points. The −2⁻³⁴ nm control remains
+indistinguishable from equality at all 28 samples. Both abstain. An
+independent check inside the narrowest nonzero interval confirms a
+two-mouth split. Across 17 queries the independent reference agrees
+on all 306 wet and 56 hull patch witnesses.
+
+The [region transfer](../../docs/content/benchlab/synthetic/separated_gates/region_transfer.md)
+uses the existing witness-based inclusion operation before interpreting
+the graph. A parent with surviving descendants in several components
+is a transition for this probe pair. No surviving descendant means
+extinction. Several descendants reaching a single component give a
+unique owner. The four gate adjacencies survive projection in the
+six-carbon case. In the late tube, 10–12 connects surviving sides,
+while 11–15 and 15–12 involve extinction. Two flat mesh rows in that
+tube have no wet region. They are retained outside the 18 independent
+tetrahedron queries at each radius.
+
+From the checkout, set `out` to task-owned scratch. Reproduce serially
+with one numerical thread. The tests compare the scientific records
+against the saved receipts and check attribution separately.
+
+```bash
+python -B -m devtools.benchlab.closure_refinement_study "$out/refined.json.gz"
+python -B -m devtools.benchlab.region_transfer "$out/regions.json.gz"
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_closure_refinement*.py tests/test_region_transfer.py
+```
+
+Keep #179 partial. Combine the two tests on a tube with two persistent
+terminal identities and an internal split before extending a boundary
+claim to channels in general. The one-mouth six-carbon input tests
+region transfer alone.
