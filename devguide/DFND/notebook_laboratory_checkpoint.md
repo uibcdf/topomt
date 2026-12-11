@@ -27,7 +27,41 @@ whether an equal vote from the four relative mouth distances can assign
 part of an arm to the central chamber. [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
-**Last completed experiment.** Removing one flank atom 5 Å from the
+**Last completed experiment.** Moving the east aperture 0.625 Å north
+preserves four exterior mouths and four central-box windows. The all-atom
+checker verifies the displaced path at 0.9375 Å and sealing at 1.328125
+and 1.40625 Å. The open hull also gains two sealed cavities outside the
+central box, each approximately 0.000132866 Å³. Python and Rust agree
+with all six reference inventories, and the independent checker matches
+all DFN witnesses on the offset open cut to their physical components.
+The experimental estimator abstains on the offset case because its
+guard requires one wet component in the full open hull. The straight
+control still returns both tie policies on the matched probe schedule.
+[Offset window measurements and notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md)
+
+**Resume from the offset window evidence.** The
+[registered protocol](https://git.uibcdf.org/MolI/topomt/commit/0ed385e323fa23eec2b29dd3977bc760bb1b5264)
+and [frozen model predictions](https://git.uibcdf.org/MolI/topomt/commit/ea5b0d0849eb59fabe8ea8a1af0f6727d192563b)
+precede independent scoring. Run the saved evidence checks in
+`MolI_dev@3.14`.
+
+```bash
+python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_offset_window.py
+```
+
+Review a component-scoped estimator under #179. The offset case has
+a unique four-mouth component, with two separately identified sealed
+components at the starting radius. A revised study would track
+descendants of the chosen component across radii, retain the other voids
+in the complete DFN, and keep ambiguity explicit if more than one
+component matches. Recheck the straight-arm controls before scoring the
+offset boundary. Its equal-vote question remains unanswered. Discuss this
+decision with the maintainer before changing the estimator or promotion.
+[Developer record and replay](../pending_proposals/dfnd_channel_junctions.md#offset-the-aperture-in-the-east-window)
+
+### Earlier controls and other open decisions
+
+Removing one flank atom 5 Å from the
 center opens a blind branch beyond the east window. The independent
 reference certifies a single attachment and 3.257946 Å³ of exterior
 volume gained at 0.9375 Å. The open DFN goes from 57 to 61 regions and
@@ -50,12 +84,7 @@ python -B -m pytest --receptor=llm -p no:cacheprovider tests/test_blind_flank.py
 The [developer record](../pending_proposals/dfnd_channel_junctions.md#add-a-blind-branch-just-outside-the-east-window)
 contains the complete replay. The branch attachment and tip lie on
 different regions from the three recorded ties, so this control repeats the
-same equal profile as the straight arm. Review a study that places an
-offset passage at the window itself and certifies its closing surface.
-An exterior or mixed equal vote remains unobserved. Discuss any discrepancy
-with the maintainer before changing DFND or its promotion policy.
-
-### Earlier controls and other open decisions
+same equal profile as the straight arm.
 
 Widening one or both flanks immediately
 outside the east window gained 1.580297 and 3.160594 Å³ in the arm at

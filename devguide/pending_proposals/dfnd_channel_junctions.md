@@ -928,3 +928,58 @@ cmp "$out/reference.json.gz" "$case_dir/blind_flank_reference_v1.json.gz"
 python -m devtools.benchlab.blind_flank_evaluation score "$out/reference.json.gz" "$out/scores.json"
 cmp "$out/scores.json" "$case_dir/blind_flank_scores_v1.json"
 ```
+
+## Offset the aperture in the east window
+
+The [registered offset control](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window_protocol.md)
+translates eight atoms by 0.625 Å north. The two structures share the
+central box and the 0.9375, 1.328125 and 1.40625 Å schedule. Commit
+`0ed385e` freezes the geometry and acceptance checks. Commit `ea5b0d0`
+freezes the two-backend predictions before calculating volumes.
+
+* The shifted aperture reaches the original east terminal along the
+  registered free path. The old point on the east window is obstructed.
+  The center still reaches four distinct hull mouths through four
+  distinct central windows. The single free region in the central
+  box has 16.379056 Å³, compared with 16.555093 Å³ in the control.
+* The offset hull contains two additional enclosed components at
+  the open cut. The independent all-atom bounds put each at approximately
+  0.000132866 Å³. Both are exterior to the central box because the only
+  free region in that box belongs to the four-mouth component. All
+  64 DFN witnesses match their independently enumerated open components.
+* The full hull contains nine then seven sealed components across the
+  two closed cuts, compared with eight and eight in the straight control.
+  All four closed cuts have one independently verified region inside
+  the sealed central box. The native inventories agree at all six cuts.
+
+The straight case reproduces both equal chamber votes and zero excess
+under the inclusive policy. The offset case fails the preregistered
+single-component condition, and the estimator does not attempt a
+boundary prediction. Its `missing_open_component` status comes from
+requiring the whole open hull inventory to be `[4]`. Here it is
+`[4, 0, 0]`. The two zero-mouth components are physically certified.
+The native graph resolves them correctly.
+
+Review an estimator that starts from the unique four-mouth component
+in the offset control and scopes competing closed footprints to its
+descendants. Preserve the other voids in the full graph and preserve
+ambiguity when the starting component is not unique. Keep the original
+calibration and the two tie policies for direct comparison with the
+straight control. The offset case has supplied no measurement for an
+equal vote. Stage 5 and public promotion remain open under #179.
+[BenchLab measurements and notebook](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md)
+
+Replay using both strict backends with a private output directory.
+On one Ixtlilton CPU the predictions, reference and score stages took
+5.8, 105.4 and 24.2 seconds. Each peak RSS was below 170 MiB.
+
+```bash
+out=$(mktemp -d)
+case_dir=docs/content/benchlab/synthetic/chamber_with_four_windows
+python -m devtools.benchlab.offset_window "$out/predictions.json.gz"
+cmp "$out/predictions.json.gz" "$case_dir/offset_window_predictions_v1.json.gz"
+python -m devtools.benchlab.offset_window_evaluation reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/offset_window_reference_v1.json.gz"
+python -m devtools.benchlab.offset_window_evaluation score "$out/reference.json.gz" "$out/scores.json"
+cmp "$out/scores.json" "$case_dir/offset_window_scores_v1.json"
+```

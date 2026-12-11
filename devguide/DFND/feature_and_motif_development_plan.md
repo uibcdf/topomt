@@ -46,10 +46,11 @@ exclude two exterior hop ties. The [window expansion controls](../../docs/conten
 add accessible volume just past the east window while preserving the
 unweighted graph and the central boundary. The [blind branch control](../../docs/content/benchlab/synthetic/chamber_with_four_windows/blind_flank.md)
 changes exterior connectivity beside the window and repeats the original
-equal profile and central inclusion result. A window with a laterally
-offset passage could change which regions compete at the boundary.
-Review its physical reference and any equal votes before selecting a
-public rule.
+equal profile and central inclusion result. The [offset aperture](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md)
+retains the four-mouth component and adds two enclosed exterior cavities at
+the open cut. This exposes the estimator's full-hull single-component
+precondition. Review component-scoped lineage and its competing footprints
+before scoring the offset boundary or selecting a public rule.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

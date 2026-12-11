@@ -117,6 +117,9 @@ extra space changes the chamber boundary inferred from the graph.
 The [blind branch control](blind_flank.md) opens a side branch at the
 same station and compares its graph and chamber votes with the straight arm.
 
+The [offset window control](offset_window.md) moves the passage within
+the plane that separates the chamber and the east arm.
+
 ```{toctree}
 :hidden:
 
@@ -127,4 +130,5 @@ neck_controls
 elbow_controls
 window_expansion
 blind_flank
+offset_window
 ```
