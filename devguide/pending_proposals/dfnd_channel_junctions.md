@@ -1145,3 +1145,56 @@ in `MolI_dev@3.14` on Ixtlilton. This is a bounded BenchLab check
 against existing certificates. The original straight and north-offset
 command reproduces its saved JSON byte for byte. Full CI and support
 qualification retain their own gates.
+
+## Connection loss across probe radii
+
+The [registered sweep](../../docs/content/benchlab/synthetic/chamber_with_four_windows/closing_connections_protocol.md)
+uses 255 sampled cuts for the seven cases, reproduced with Python
+and Rust on fixed meshes. The target descendants retain their
+connection to the chamber at 1.259765625 Å, the same sampled radius
+at which their connection to competing seeds is first absent. The
+strict interval rule withholds both on that grid. No other excluded
+region triggers the subsequent
+[registered midpoint refinement](../../docs/content/benchlab/synthetic/chamber_with_four_windows/closing_connections_refinement_protocol.md).
+
+Four additional cuts across the two cases suffice. The chamber and
+competing closure intervals become disjoint for both omitted
+regions. At the common original endpoint the independent hull
+reference finds eight physical components in each system, all
+matched to the current strict DFN by their free witnesses and mouth
+counts. In both systems the target witnesses share the physical
+component of chamber seed descendants, separate from the surviving
+competing seed descendants.
+
+The refined rule restores region 4 in the north and region 8 in the
+south. The connected selections attain the previous whole-region
+minimum in both cases, and the five earlier controls keep their
+selections. The independent volumes put the errors at 0.026471 Å³
+and 0.016445 Å³, respectively. The candidate has passed the volume
+and connectivity comparison on the existing cases. Independent
+transfer of the adaptive procedure still requires a new geometry.
+The stage and public decision remain open.
+[Results and receipts](../../docs/content/benchlab/synthetic/chamber_with_four_windows/closing_connections.md)
+
+The coarse and refined predictions were frozen at `8ac4444`
+and `c5a820c` before scoring each stage. Replay with the Python
+and Rust backends available in `MolI_dev@3.14`.
+
+```bash
+python -B -m devtools.benchlab.closing_connections "$out/sweep.json.gz"
+cmp "$out/sweep.json.gz" "$case_dir/closing_connections_predictions_v1.json.gz"
+python -B -m devtools.benchlab.closing_connection_refinement "$out/refined.json.gz"
+cmp "$out/refined.json.gz" "$case_dir/closing_connections_refined_v1.json.gz"
+python -B -m devtools.benchlab.closing_connection_evaluation "$out/scores.json.gz"
+cmp "$out/scores.json.gz" "$case_dir/closing_connections_scores_v1.json.gz"
+python -B -m devtools.benchlab.closing_connection_evaluation --refined "$out/refined-scores.json.gz"
+cmp "$out/refined-scores.json.gz" "$case_dir/closing_connections_refined_scores_v1.json.gz"
+python -B -m devtools.benchlab.closing_connection_reference "$out/reference.json.gz"
+cmp "$out/reference.json.gz" "$case_dir/closing_connections_reference_v1.json.gz"
+```
+
+The original two-backend sweep took 438.4 s and 177 MiB peak RSS,
+refinement took 8.6 s and 173 MiB, and the two reference checks took
+70.0 s and 171 MiB on one CPU on Ixtlilton. These are bounded
+development runs. Full CI and release qualification require their
+separate evidence.

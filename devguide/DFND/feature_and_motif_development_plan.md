@@ -69,7 +69,13 @@ region 8 and removes 84% of the baseline error. The same diagnostic
 on the north offset restores a single wholly interior region and
 removes 82%. Compare an estimator based on closing transitions
 against both measured optima and the five straight and bent controls
-before considering finer boundary support.
+before considering finer boundary support. The
+[connection-closure sweep](../../docs/content/benchlab/synthetic/chamber_with_four_windows/closing_connections.md)
+and one registered midpoint refinement recover both whole-region
+optima on the archived geometries and preserve all five controls.
+The independently checked hull memberships confirm the separation
+at the shared sampled radius. Qualify the adaptive procedure on
+a newly registered window geometry before deciding the public rule.
 
 On the three-arm Y, the first hop estimator misses its spatial tolerance. The opening fronts
 separate the correct arms but form five pieces. The worst pairwise detour

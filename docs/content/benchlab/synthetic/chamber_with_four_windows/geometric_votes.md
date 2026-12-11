@@ -99,6 +99,10 @@ against this particular box.
 
 {download}`South offset regional volumes and minimum <south_offset_region_limit_v1.json>`
 
+The [probe-radius sweep](closing_connections.md) follows connections
+in both displaced windows as the probe grows and tests whether their
+closure order can recover the omitted interior regions.
+
 ## Reproduce the comparison
 
 The registered fixture identifies the displaced
@@ -115,4 +119,5 @@ are exact rational intervals in nm³.
 
 geometric_votes_protocol
 south_offset_region_limit_protocol
+closing_connections
 ```

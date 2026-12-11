@@ -27,6 +27,19 @@ lineage and unresolved open boundaries at two displaced windows.
 [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 owns the experiment and the decision about a public chamber rule.
 
+**Order of connection loss.** The 255-cut sweep has identical
+Python and Rust results. The only excluded regions with touching
+closure intervals are the north offset's region 4 and the south
+offset's region 8. One registered midpoint refinement separates
+both pairs of intervals and recovers those two regions. Both
+connected selections attain their measured whole-region minima,
+0.026471 and 0.016445 Å³. The five replay controls retain their
+previous selections. At 1.259765625 Å the independent hull check
+matches all eight components in each offset and confirms the target
+memberships on the chamber side. Next freeze a new window geometry
+and score the complete adaptive rule on it before a public decision.
+[BenchLab sweep and physical checks](../../docs/content/benchlab/synthetic/chamber_with_four_windows/closing_connections.md)
+
 **South-offset regional limit.** The initial hop comparison excludes
 region 8 with a strict preference for the competing seeds. The
 independent volume partition puts 0.088139 Å³ of its volume inside
