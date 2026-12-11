@@ -17,6 +17,7 @@ from devtools.benchlab.closing_connections import (
 )
 from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.probe_access_volumes import native_data
+from devtools.reference_validator.model import Model
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
 from topomt.dfnd._component_graph import _incidence, _partition
@@ -68,16 +69,14 @@ def _tighten(brackets: dict, samples: list) -> dict:
 
 @attributed('dfnd', route='benchlab')
 def _observe(
-    state: str,
+    source: Model,
     prior: dict,
     coarse: dict,
     targets: list[int],
     *,
     backend: Literal['python', 'rust'],
 ) -> dict:
-    base = native_data(
-        source_model(state, prior['cuts'][0]['probe_nm']), backend=backend
-    )
+    base = native_data(source, backend=backend)
     if base.dfn.parameters['result_key'] != prior['cuts'][0]['result_key']:
         raise ValueError('The refinement must reuse the frozen open graph')
     graph = base.dfn.region_graph
@@ -153,6 +152,29 @@ def _observe(
     )
 
 
+def refine_case(source: Model, prior: dict, coarse: dict) -> dict:
+    """Apply the same registered midpoint rule to one frozen open result."""
+    if coarse['status'] != 'measured':
+        return coarse
+    targets = _touching(coarse['regions'], prior['supports']['relative_or_tied'])
+    if not targets:
+        return dict(coarse, targets=[], added_cuts=[])
+    python = _observe(source, prior, coarse, targets, backend='python')
+    rust = _observe(source, prior, coarse, targets, backend='rust')
+    receipts = dict(
+        coarse=coarse.get('scientific_attribution'),
+        python=python.pop('scientific_attribution', None),
+        rust=rust.pop('scientific_attribution', None),
+    )
+    if python != rust:
+        result = dict(
+            status='backend_disagreement', outcomes=dict(python=python, rust=rust)
+        )
+    else:
+        result = python
+    return dict(result, scientific_attribution=receipts)
+
+
 def refine() -> dict:
     """Freeze both-backend predictions at the registered midpoint cuts."""
     if (
@@ -169,31 +191,12 @@ def refine() -> dict:
     ]:
         raise ValueError('Refinement requires the frozen two-backend sweep')
     prior = _read('geometric_votes_predictions_v1.json.gz', BASELINE)['states']
-    results = {}
-    for state, row in coarse['states'].items():
-        if row['status'] != 'measured':
-            results[state] = row
-            continue
-        targets = _touching(
-            row['regions'], prior[state]['supports']['relative_or_tied']
+    results = {
+        state: refine_case(
+            source_model(state, prior[state]['cuts'][0]['probe_nm']), prior[state], row
         )
-        if not targets:
-            results[state] = dict(row, targets=[], added_cuts=[])
-            continue
-        python = _observe(state, prior[state], row, targets, backend='python')
-        rust = _observe(state, prior[state], row, targets, backend='rust')
-        receipts = dict(
-            coarse=row.get('scientific_attribution'),
-            python=python.pop('scientific_attribution', None),
-            rust=rust.pop('scientific_attribution', None),
-        )
-        if python != rust:
-            result = dict(
-                status='backend_disagreement', outcomes=dict(python=python, rust=rust)
-            )
-        else:
-            result = python
-        results[state] = dict(result, scientific_attribution=receipts)
+        for state, row in coarse['states'].items()
+    }
     return dict(
         schema='topomt.benchlab.closing-connections.refinement/1',
         coarse_predictions_sha256=COARSE,
