@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-11.** The indicator counts completed stages or studies. Each row
+**2026-12-12.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -23,14 +23,32 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Keep stage 5 open. Review the [area experiment](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
-with the maintainer. The narrowest cut along an arm can lie beyond
-its chamber window. Distinguish locating a constriction from locating
-the transition to an arm before changing a rule. For a further walk
-comparison hold the absorbing sections fixed in physical space
-across meshes. The earlier projections can change their physical
-extent. Keep the displaced windows as a separate transfer test.
-Public feature registration remains unchanged.
+Keep stage 5 open. Distinguish a throat (local constriction), a
+window (transition between chamber and arm) and a mouth (exterior
+opening in this study). The [reference audit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md#how-much-does-the-reference-tell-us)
+finds four valid partitions with the same attachments in the tighter
+geometry. Review which additional criterion could distinguish the
+labeled transition from another valid partition. Compare a change
+to the distal throat alone with moving the chamber boundary itself.
+Retain the five meshes and the displaced windows as distinct tests.
+Discuss the scientific interpretation before changing DFND or promotion.
+
+**Paired walks, 2026-12-12.** The [fixed sections](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md)
+separate first crossings from eventual arrivals. The area walk
+preserves the north probabilities when only the subdivision of a
+terminal section changes. When the interior changes, the two east
+edits still give opposite east preferences. All 170 node and weight
+combinations agree with separate stepwise propagation. See the
+[study record](../pending_proposals/dfnd_channel_junctions.md#first-crossing-and-later-return-on-the-same-branch)
+for reproduction. Neither endpoint rule qualifies automatic placement.
+
+On Ixtlilton in `MolI_dev@3.14`, 143 focused tests passed in 114 s
+wall time on one worker with peak RSS below 365 MiB. Five separate
+local-window checks exercise the partition audit. A fresh kernel
+ran the notebook. Strict single-worker HTML passed with cached
+extensions. Running the downloaded notebook with its single archive
+reproduced the output streams. Rust, the full suite, package and
+interpreter checks remain separate under #74 and #81.
 
 **Volumes and free areas, 2026-12-11.** The open hull and all five
 boxes agree with the independent reference across five meshes.

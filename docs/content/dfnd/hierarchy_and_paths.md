@@ -139,6 +139,19 @@ when a renderer depicts each as a narrowing.
 The compatibility `bottleneck` motif is a selected/ranked hierarchy descriptor.
 It is not necessarily the minimum clearance of a globally optimal physical path.
 
+## Where a chamber meets an arm
+
+A **throat** describes a local narrowing along a passage. A **chamber
+window** marks the transition from the chamber into an arm. They
+can coincide. In the [staggered chamber](../benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+the narrower of two sections lies at the window in the north arm
+and beyond it in the east arm. The [paired walks](../benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md)
+also distinguish crossing a section from reaching a chamber core.
+
+Here the construction supplies the windows. These internal sections
+are distinct from contacts with the exterior. DFND does not register
+a window as a child in `Topography`.
+
 ## What the current channel skeleton computes
 
 The skeleton helper uses the permeable **resident** subgraph. It ranks native

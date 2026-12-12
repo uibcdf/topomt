@@ -143,6 +143,13 @@ public support and invariants. Passing raw motif dictionaries through dynamic
 attributes is not that promotion contract. Add feature classes only when their
 invariants or behavior justify them; adjectives do not require subclasses.
 
+For example, a **chamber window** in BenchLab specifies the internal
+transition from chamber to arm. A **throat** describes narrowing.
+Assigning both roles to one support requires evidence for each.
+Neither role establishes exterior contact. Preserve the distinction
+between a reference window, a provisional throat and a registered
+`Mouth`. [Example and interpretation](../docs/content/dfnd/hierarchy_and_paths.md#where-a-chamber-meets-an-arm)
+
 ## 5. Molecular participants and geometric banks
 
 A participant refers to an input snapshot and a resolved MolSysMT selection.

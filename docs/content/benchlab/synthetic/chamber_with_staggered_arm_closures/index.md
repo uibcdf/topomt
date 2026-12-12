@@ -116,6 +116,8 @@ The [five meshes](branch_mesh.md) keep the physical space fixed and
 show when the same branch changes sides in the graph analysis.
 The [volume and area study](branch_measures.md) follows the same
 arms to see why the narrowest passage can lie beyond a window.
+The [fixed sections](fixed_sections.md) show how often a walker
+crosses toward the chamber and later reaches the opposite target.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

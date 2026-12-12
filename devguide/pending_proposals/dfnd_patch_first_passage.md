@@ -255,3 +255,32 @@ See the [decision and replay](dfnd_channel_junctions.md#free-volumes-and-crossin
 This control tests competing targets. Entry through each external
 mouth, held-out path statistics, waiting and successful transit
 still have separate acceptance criteria.
+
+## First crossing and eventual target
+
+The [paired walks](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md)
+retain the first plane and the eventual target on the same path.
+For a start $v$ inside the band, let $L_v(u)$ be the chance of first
+leaving it into exterior node $u$ of the finite graph. The chance of
+leaving through plane $s$ and later ending at $t$ is
+$\sum_{u\in s} L_v(u) H_u(t)$, where $H$ is the original competing
+first-hit field with absorbing values on the targets. Conformity,
+connectivity and absence of bypasses make the side unambiguous.
+A start at a landing node already on a target has zero further steps.
+Retain all six combinations, including the ocean, and compare both
+marginals with separate direct solves. Only opposite final outcomes
+measure a side change here. The number of recrossings is unknown.
+
+The [propagation check](../../tests/test_fixed_section_controls.py)
+marks the crossing plane from triangle coordinates and propagates mass
+over individual passages while remembering the first plane. It rounds
+each transition and mass transfer down on a grid of $10^{-21}$.
+The difference between one and total absorbed mass bounds the omitted
+contribution to each event, including the transient tail. It falls below
+$10^{-8}$ for all 85 band nodes under both kernels. All 1,020 joint
+intervals overlap those from harmonic elimination. This numerical
+check shares the graph and the area inventory with the solver.
+[Geometric interpretation and reproduction](dfnd_channel_junctions.md#first-crossing-and-later-return-on-the-same-branch)
+
+Keep the pinhole, conditional times, survival and disconnected controls
+open. These 170 calculations check paired probabilities in graph steps.

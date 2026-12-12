@@ -217,6 +217,13 @@ exits have about 0.141396 Å² of free area apiece at 1.20 Å and 0.00051679 Å�
 at 1.35 Å. A whole triangle's area would miss this change. Keep unresolved
 weights and their effect on the probabilities explicit. [Aperture calculation](../evidence/dfnd_absorbing_walk_v1/README.md#two-controls-for-interpreting-the-result)
 
+The [paired section walks](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md)
+demonstrate why the destination matters. Subdividing the same terminal
+passage preserves its summed area for each source. Changing the internal
+regions can still change the first-hit probabilities. The
+[stepwise check](../pending_proposals/dfnd_patch_first_passage.md#first-crossing-and-eventual-target)
+also measures returns that end on the other side of the first section.
+
 The pilot compares equal weight per connected patch with weight proportional
 to its area free to the probe center. From the origin of `two_openings_pinhole`
 at 1.0 Å, the probability of using the small exit is 30.74% with equal weights

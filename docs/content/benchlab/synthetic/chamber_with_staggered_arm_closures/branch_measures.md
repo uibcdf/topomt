@@ -124,9 +124,12 @@ python -m devtools.benchlab.branch_support volumes.json.gz
 python -m devtools.benchlab.branch_areas areas.json.gz
 ```
 
+Next, [hold the two sections fixed and follow the same walk beyond them](fixed_sections.md).
+
 ```{toctree}
 :hidden:
 
 branch_measures_protocol
 inspect_branch_measures
+fixed_sections
 ```

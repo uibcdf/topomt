@@ -1477,3 +1477,75 @@ python -B -m pytest --receptor=llm -p no:cacheprovider -q \
   tests/test_regional_volumes.py tests/test_branch_support.py \
   tests/test_crossing_area.py tests/test_branch_areas.py
 ```
+
+## First crossing and later return on the same branch
+
+[Protocol](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections_protocol.md)
+at `bf64ea2`, [source](../../devtools/benchlab/fixed_sections.py)
+at `179e433` and [BenchLab results](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md).
+This follow-up separates the two stopping events. Keep the physical
+preparation fixed by using the larger probe's free volume in the first
+box. Compare equal starting nodes and the open-probe volume separately.
+A plane supplied by the construction is a controlled target. It cannot
+establish that the procedure finds a chamber boundary automatically.
+
+For the area walk, stopping on crossing a plane places N1 correctly
+in five cases and E1 in one. In E1 the single success moves from
+the north inner edit to the east inner edit. The north edits give
+57.25% and 66.99% crossing inward with the fixed volume preparation.
+Continuing the walk shifts the two values by −7.50 and +6.41
+percentage points, enough to reverse the first preference. The east
+edits still give 47.45% and 69.99% with fixed sections, despite
+identical physical free space and terminal areas. The same direction
+of reversal survives the open-volume control and equal-node starts.
+
+The post hoc [north control](../../tests/test_fixed_section_controls.py)
+compares the original to both east edits. All six wet regions have
+one-to-one carrier identities, unchanged internal passages and matched
+launch weights. Each of two regions touching the near plane changes
+from two passages to one with the same summed area within bounds.
+The area walk preserves the near probability at every node within
+the intervals. Equal passage votes change the volume average from
+67.57% to 58.56%. For a fixed interior with an absorbing plane, only
+the total outgoing conductance **per source to that plane** matters.
+Preserving an aggregate exit area cannot ensure the same interior
+walk under a change of triangulation.
+
+Retain the throat as a local constriction and the window as a
+chamber-to-arm transition. A section can play both roles. Neither
+the minimum cost nor the hit preference establishes a window.
+See [paired absorption checks](dfnd_patch_first_passage.md#first-crossing-and-eventual-target).
+No public assignment changes. Reproduce on one numerical thread.
+
+```bash
+python -B -m devtools.benchlab.fixed_sections "$out/paired.json.gz"
+python -B -m pytest --receptor=llm -q -p no:cacheprovider \
+  tests/test_fixed_sections.py tests/test_fixed_section_controls.py
+```
+
+## What fixes the reference windows?
+
+After the paired walks, the [partition replay](../../tests/test_local_chamber_windows.py)
+checked the two candidate sections on each of the east and north
+arms, holding west and south at 2.5 Å. These four combinations are
+a subset of the original twelve. The test recomputes the cuts on
+the archived geometric partitions before consulting the construction
+labels. It reuses the frozen volume and section qualifications.
+
+The parent retains its east window at 2.5 Å. The staggered construction
+extends the hull north from 5 to 7.5 Å and designates the former
+hull plane as the north window. Both staggered variants have identical
+centers and hull. Only the two internal north cap radii change, from
+0.625 to 0.9375 Å. Both variants preserve four different connected
+interiors with the required one-to-one arm attachments. Two survive
+the local tests before ranking on the wider geometry, both including
+N1. All four survive on the tighter geometry, including all four
+possible E1/N1 memberships. [Comparison table](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md#how-much-does-the-reference-tell-us)
+
+The validator establishes feasibility under the specified cuts.
+The label identifies the intended construction. These predicates
+alone leave alternatives. This does not prove that the complete
+geometry cannot distinguish them. Before another estimator, agree
+on an observable sign of the transition and a matched control that
+moves a downstream constriction while preserving that sign. Keep
+unresolved alternatives available for review under #179.
