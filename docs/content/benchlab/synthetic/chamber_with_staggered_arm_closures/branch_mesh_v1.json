@@ -1,0 +1,18 @@
+{
+  "schema": "topomt.benchlab.branch-mesh/1",
+  "units": "nm",
+  "parent_open_model_sha256": "659de8e65c3936df85ee62f15b5d2b831152c38e6013833f619cd9d1b1d99032",
+  "parent_selection_model_sha256": "c6de10ed9f931b7be9d2eccfc0bc32bc9f70ec4a6e1aae4e76959faa0b961a20",
+  "branch_checks_sha256": "f035be0fbd3fcbb8ff8d86e0597270259ce6141dd7a0129582e88b548ded859e",
+  "open_probe": "3/32",
+  "selection_probe": "137/1024",
+  "new_id": 131,
+  "new_radius": "1/64",
+  "columns": ["host_id", "x", "y", "z"],
+  "single_insertions": {
+    "east_inner": [58, "5/16", "1/64", "-7/32"],
+    "east_outer": [72, "7/16", "1/64", "-7/32"],
+    "north_inner": [48, "1/64", "5/16", "-7/32"],
+    "north_outer": [50, "1/64", "7/16", "-7/32"]
+  }
+}
