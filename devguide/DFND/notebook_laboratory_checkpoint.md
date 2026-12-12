@@ -23,16 +23,39 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Keep stage 5 open. Return to the [staggered chamber](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/graph_boundaries.md).
-Freeze a control that changes local crossings around E1 or N1 while
-preserving the independently checked branch identity. Keep both starting
-laws, the two targets and the tie rule fixed. Compare the unconstrained
-cuts with the costs of keeping a whole branch on either side. The baseline
-gives 3 versus 3 for E1 and 3 versus 4 for N1. Keep ties undecided.
-Check whether the result depends on local subdivision before interpreting
-it as a physical boundary.
-The two displaced windows remain a separate spatial transfer test.
-Keep public feature registration unchanged pending review.
+Keep stage 5 open. Review the [five-mesh experiment](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh.md)
+with the maintainer before changing an assignment rule. The next
+diagnostic is to measure how much of each fixed physical target and
+launch box the projected open footprints occupy on each mesh. Keep
+partial intersections and unallocated volume explicit. This can
+separate changes in the target itself from changes in the walk.
+Then consider crossing closure intervals or certified areas including
+seams under [#183](../pending_proposals/dfnd_patch_first_passage.md).
+Retest every mesh, including the two north controls. The displaced
+windows remain a separate spatial transfer test. Keep public feature
+registration unchanged pending review.
+
+**Whole-branch costs and first passage, 2026-12-11.** The
+[registered controls](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh_protocol.md)
+change the triangulation without changing the free center space.
+The validator agrees on all 606 wet witnesses and 40 hull patches.
+The free cut costs two throughout. The two north edits make the E1
+costs reverse from 3/2 to 2/3. Both walking preparations also reverse.
+The latter mesh puts E1 inside although the east window is upstream.
+Both east edits put N1 outside by cost, reversing its baseline decision.
+Do not promote either rule. The [issue record](../pending_proposals/dfnd_channel_junctions.md#whole-branch-cuts-on-five-meshes-of-the-same-chamber)
+gives the commands and interpretation.
+
+On Ixtlilton in `MolI_dev@3.14`, one worker reproduced the independent
+archive byte for byte. The native five-mesh run took 30.8 s and the
+independent replay 66.7 s, each below 190 MiB peak RSS. All 120
+focused tests passed, including the live observation replay and
+the previous branch study. Ruff, scoped mypy, offline indexes and
+single-worker strict HTML passed using cached Sphinx extensions.
+A fresh Jupyter kernel ran the notebook. The HTML downloads reproduce
+its output streams. The study covers Python and static synthetic data.
+Rust, full CI, package and interpreter matrix checks remain separate
+under #74 and #81.
 
 **Two mouths and a split within a tetrahedron, 2026-12-11.** In the
 [paired mesh experiment](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md),

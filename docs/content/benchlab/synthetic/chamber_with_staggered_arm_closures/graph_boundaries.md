@@ -86,7 +86,9 @@ gave the cut calculation an extra input, the first footprint itself.
 Joining all of N1 to the center costs three crossings. Joining it to
 the outer span costs four. E1 costs three either way. This exploratory
 constraint favors the correct side for N1 and leaves E1 unresolved.
-It needs a control on another graph with independently located windows.
+The [five-mesh control](branch_mesh.md) now tests that preference on
+changed graphs with the same independently located windows. The
+preference for N1 reverses in two variants.
 
 ## Cost on the captured graphs
 
@@ -115,4 +117,5 @@ python -m devtools.benchlab.graph_boundary_study --time
 
 graph_boundaries_protocol
 inspect_graph_boundaries
+branch_mesh
 ```

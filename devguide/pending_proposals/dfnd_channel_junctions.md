@@ -1357,7 +1357,64 @@ python -B -m pytest --receptor=llm -p no:cacheprovider -q \
   tests/test_buried_split*.py tests/test_split_mouth_search.py
 ```
 
-Keep #179 partial. A repeated or overlapping terminal support cannot
-use this selector. The next transfer changes the local crossings in the
-staggered chamber and checks whether the E1 and N1 whole-branch costs
-remain informative. Keep `Topography` promotion unchanged.
+A repeated or overlapping terminal support cannot use this selector.
+The following transfer tests a different aspect of mesh sensitivity.
+
+## Whole-branch cuts on five meshes of the same chamber
+
+The [protocol](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh_protocol.md)
+and four single insertions were registered in `60f5d4b` before the new
+measurements. The [study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh.md)
+uses 131 original sites and one extra buried site per variant. Exact
+containment and an unchanged hull allow the parent validator to check
+all five meshes with two topology certificates. The independent
+checks cover 377 open wet witnesses, 40 hull patches, 229 selection
+witnesses and 25 anchor assignments. The ten launch sums overlap
+the earlier independent clipped-volume bounds. At 3/32 nm every
+interior has four mouths and one component. At 137/1024 nm each has
+nine sealed components. The original walks and graph comparison
+reproduce their saved scientific fields.
+
+Each of ten arm comparisons uses one free cut and two constrained
+cuts. An independent enumeration matches all thirty capacities. After
+removing fixed targets, sum the independent minima over the remaining
+components plus direct target crossings. A component touching only
+one target stays with it at zero cost. The initial 16-node check
+stopped at a 21-node corridor. The final verifier admits up to 24
+free nodes per two-sided group and prunes partial assignments only
+when their irrevocable crossing count reaches a realizable upper bound.
+This affects verification work only. Targets, walks and preferences
+are unchanged.
+
+The free cost stays at two. Both classifier proposals fail for both
+arms under the registered requirement of a correct, strict choice on
+every mesh. For E1, moving the buried north site changes constrained
+costs from 3/2 to 2/3 and center-first probabilities from 29.82% to
+70.18% for equal nodes and 32.01% to 75.16% for volume starts. In
+the latter mesh both rules include E1 incorrectly. For N1 both
+east edits reverse the baseline 3/4 cost to 3/2, even though the five
+selected N1 tetrahedra still have the same atom IDs. Keep the original
+single-network observations as scoped history.
+
+The post-measurement check finds eight co-spherical east sites in the
+north pair. Each E1 selection has three tetrahedra. None of the
+three atom quadruples is common to both. The spatial subdivision and projected
+targets change while steric access stays fixed. It does not establish the size of the effect on
+nondegenerate protein coordinates.
+
+Reproduce on one numerical thread with `out` set to disposable scratch.
+The checker validates the frozen archive. Tests compare the live
+scientific observations with that archive separately from attribution.
+
+```bash
+python -B -m devtools.benchlab.branch_mesh "$out/observations.json.gz"
+python -B -m devtools.benchlab.branch_mesh_check "$out/checks.json.gz"
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_branch_mesh.py tests/test_branch_attachment.py tests/test_graph_boundaries.py
+```
+
+Keep #179 partial. Retain all five meshes as controls for new placement
+rules. Separate spatial support assignment from transition weighting
+before testing physical crossing measures with [#183](dfnd_patch_first_passage.md).
+Keep the two-offset window test distinct. No change to DFND, public
+descriptors or feature registration follows from these failed criteria.

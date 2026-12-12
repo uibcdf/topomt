@@ -112,6 +112,8 @@ while leaving the order of the central joins intact. The
 the center and toward the next span on the open network.
 [Graph boundaries](graph_boundaries.md) compares those walks with
 flooding, minimum cuts and electrical currents.
+The [five meshes](branch_mesh.md) keep the physical space fixed and
+show when the same branch changes sides in the graph analysis.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

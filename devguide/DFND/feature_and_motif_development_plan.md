@@ -860,11 +860,15 @@ automatic detector before the full procedure can be called graph-only.
    preserve both incident links. Retain the two-offset window
    losses as a separate challenge. Compare errors and abstentions
    on the nonterminal nodes before measuring volume.
-4. **Test additional information only where needed.** For the
-   staggered chamber, measure cut costs with a whole candidate
-   footprint held on each side. Compare the result with free cuts
-   and the two starting laws on changed connectivity. If ties
-   persist, compare per-crossing closure intervals or certified
+4. **Test additional information only where needed.** The staggered
+   chamber [five-mesh comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh.md)
+   gives a free minimum of two in all ten arm comparisons. Both the
+   whole-footprint cost preference and the walk with two starting
+   laws can reverse while physical access is fixed. Keep both as
+   graph descriptors. Neither qualifies as a placement rule. Separate
+   the effect of the physical extent of the target footprints from
+   the effect of weighting crossings. Compare per-crossing closure
+   intervals or certified
    patch areas, including seams. A maximum probe radius is a
    bottleneck along a path. Summing such radii across a cut would
    require a separate model. Retain coordinate-based sections as

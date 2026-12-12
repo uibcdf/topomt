@@ -5,8 +5,9 @@ shrinks, the center picks up E1, a span outside the chamber, before
 it picks up N1, a span inside. Could a walk on the open network
 distinguish them?
 
-**N1 favors the center under both starting rules. E1 has no consistent
-preference.** Equal weight per starting node gives an exact tie in
+**On this graph N1 favors the center under both starting rules. E1 has
+no consistent preference.** The later [change of mesh](branch_mesh.md)
+shows that the N1 preference can reverse. Here equal weight per starting node gives an exact tie in
 E1. A uniform start in habitable space favors the center in both
 spans. Using the latter rule alone would extend the chamber too far
 into the east arm.
@@ -93,11 +94,12 @@ radius, so we compare separate branches at the higher one.
 The wider interior gives more volume to N1's two 6/7 nodes.
 All five trials retain the same open crossing graph and target
 sets. They test sensitivity to geometry and preparation within
-one network. A transfer to a different network remains open.
+one network. The [five-mesh experiment](branch_mesh.md) transfers
+the same walk to different crossing graphs.
 
 The [registered test](branch_attachment_protocol.md) requires
-both preparations and all controls to agree. It supports including
-N1 and leaves E1 unresolved. The relative ordering of the two
+both preparations and all controls to agree. On this one network
+it supports including N1 and leaves E1 unresolved. The relative ordering of the two
 probabilities is interesting. These observations alone give no
 threshold for identifying an individual chamber boundary.
 
