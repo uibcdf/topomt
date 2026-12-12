@@ -265,6 +265,13 @@ def observe(name: str, numerator: int) -> dict:
     large = small.at_probe(
         puw.quantity(float(model.probe), 'nm'), backend='python', workers=1
     )
+    row = _on_mesh(base, model, small, large)
+    _check_history(name, model, row['owners'], row['result_key'])
+    return dict(protocol_sha256=PROTOCOL, name=name, **row)
+
+
+def _on_mesh(base, model, small, large):
+    """Measure the same two preparations on a supplied pair of strict graphs."""
     graph = small.dfn.region_graph
     current = large.dfn.region_graph
     if graph is None or current is None:
@@ -275,7 +282,6 @@ def observe(name: str, numerator: int) -> dict:
     parents = {v: u for v, u in parent_pairs(small, large, backend='python')}
     owners = {key: _native_owner(large, p) for key, p in _anchors().items()}
     key = large.dfn.parameters['result_key']
-    _check_history(name, model, owners, key)
     children = {c['id']: set(c['region_ids']) for c in current['components']}
     carriers = _carriers(current)
     arms: dict[str, dict] = {}
@@ -298,8 +304,6 @@ def observe(name: str, numerator: int) -> dict:
             **_walk(footprints, edges, ocean, weights),
         )
     return dict(
-        protocol_sha256=PROTOCOL,
-        name=name,
         probe_nm=str(model.probe),
         model_sha256=model.digest,
         open_model_sha256=base.digest,
