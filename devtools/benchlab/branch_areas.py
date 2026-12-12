@@ -149,6 +149,31 @@ def _averages(fields, weights):
     )
 
 
+def checked_bounds(edges: dict, ocean: dict, center: set, outer: set) -> dict:
+    """Bound first hits and check the simultaneous midpoint solution."""
+    fields = bounds(edges, ocean, center, outer)
+
+    # The sum of endpoints is twice the midpoint. The common factor
+    # cancels from the walk. Check exact rational and sparse solves.
+    def doubled(w):
+        return w.lower + w.upper
+
+    mid = branch.first_hits(
+        _capacities(edges, doubled),
+        Counter({i: _integer(doubled(w)) for i, w in ocean.items()}),
+        center,
+        outer,
+    )
+    for v, p in fields.items():
+        if any(not x.lower <= y <= x.upper for x, y in zip(p, mid[v], strict=True)):
+            raise ArithmeticError('Midpoint solve outside the enclosure')
+    if all(
+        w.lower == w.upper for row in (*edges.values(), ocean) for w in row.values()
+    ):
+        return {v: tuple(map(_exact, p)) for v, p in mid.items()}
+    return fields
+
+
 def _arm(edges, ocean, arm, count_edges, count_ocean):
     center, first, outer = (
         set(arm['footprints'][k]) for k in ('center', 'first', 'outer')
@@ -168,22 +193,7 @@ def _arm(edges, ocean, arm, count_edges, count_ocean):
         ):
             raise ArithmeticError('Changed launch preparation')
 
-    fields = bounds(edges, ocean, center, outer)
-
-    # The sum of endpoints is twice the midpoint. The common factor
-    # cancels from the walk. Check exact rational and sparse solves.
-    def doubled(w):
-        return w.lower + w.upper
-
-    mid = branch.first_hits(
-        _capacities(edges, doubled),
-        Counter({i: _integer(doubled(w)) for i, w in ocean.items()}),
-        center,
-        outer,
-    )
-    for v, p in fields.items():
-        if any(not x.lower <= y <= x.upper for x, y in zip(p, mid[v], strict=True)):
-            raise ArithmeticError('Midpoint solve outside the enclosure')
+    fields = checked_bounds(edges, ocean, center, outer)
     uniform = _averages(fields, dict.fromkeys(starts, ONE))
     volume = _averages(fields, starts)
     return dict(
