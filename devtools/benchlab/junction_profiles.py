@@ -46,7 +46,7 @@ def _integral(raw, scale, atom, probe):
 
 def _supports(model, atlas, carriers, section):
     index = {a.source_id: i for i, a in enumerate(model.atoms)}
-    supports = {}
+    supports: dict[int, tuple] = {}
     section_planes = (
         [(p[:3], p[3] * atlas.scale) for p in _box_planes(section)] if section else []
     )
@@ -116,6 +116,11 @@ def free_volume_partition(
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
+    return _carrier_volumes(model, atlas, carriers, section)
+
+
+def _carrier_volumes(model, atlas, carriers, section):
+    """Integrate distinct tetrahedra before any assignment to regional nodes."""
     supports = _supports(model, atlas, carriers, section)
     hull = _domain(model, atlas.scale, section)
     expected_geometry = (
