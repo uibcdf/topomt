@@ -13,7 +13,7 @@ denominator and the reason.
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
 | [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. The two Y cuts, spatial extent and the cube catalogue decision remain open. |
-| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). Split wet carriers, atomic wall areas, physical crossing weights including seams, the funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
+| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The immediate priority is static geometry. The second plan also uses fixed
 atomic coordinates while the probe moves. Changes of molecular conformation
@@ -23,17 +23,31 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Keep stage 5 open. Review the [five-mesh experiment](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh.md)
-with the maintainer before changing an assignment rule. The next
-diagnostic is to measure how much of each fixed physical target and
-launch box the projected open footprints occupy on each mesh. Keep
-partial intersections and unallocated volume explicit. This can
-separate changes in the target itself from changes in the walk.
-Then consider crossing closure intervals or certified areas including
-seams under [#183](../pending_proposals/dfnd_patch_first_passage.md).
-Retest every mesh, including the two north controls. The displaced
-windows remain a separate spatial transfer test. Keep public feature
-registration unchanged pending review.
+Keep stage 5 open. Review the [area experiment](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+with the maintainer. The narrowest cut along an arm can lie beyond
+its chamber window. Distinguish locating a constriction from locating
+the transition to an arm before changing a rule. For a further walk
+comparison hold the absorbing sections fixed in physical space
+across meshes. The earlier projections can change their physical
+extent. Keep the displaced windows as a separate transfer test.
+Public feature registration remains unchanged.
+
+**Volumes and free areas, 2026-12-11.** The open hull and all five
+boxes agree with the independent reference across five meshes.
+We checked 36 regional volumes in 13 split tetrahedra and reconciled
+80 seam crossings on both sides. The minimum area places N1 correctly
+and E1 incorrectly on every mesh. The area walk places N1 correctly
+on five and E1 on one. The [study record](../pending_proposals/dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes)
+links the geometry, tests and replay commands. These tests concern
+one synthetic case and discrete walks without a calibrated clock.
+
+One worker in `MolI_dev@3.14` reproduced the original mesh volumes
+and all five area observations. The 153 selected tests took 142 s
+wall time and under 375 MiB peak RSS. A fresh Jupyter kernel ran the
+notebook. Strict HTML passed with cached extensions and the downloaded
+files reproduce all printed results. This is a Python study. Full CI,
+Rust, wheel and interpreter qualification remain separate under #74
+and #81.
 
 **Whole-branch costs and first passage, 2026-12-11.** The
 [registered controls](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_mesh_protocol.md)

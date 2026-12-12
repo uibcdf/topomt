@@ -222,3 +222,36 @@ crossing rates and any calibrated time retain their own definitions.
 python -m devtools.benchlab.fugitive_walk downhill.json --paths paths.jsonl.gz
 python -m devtools.benchlab.fugitive_traps unpruned-uphill.json
 ```
+
+## Free crossings on the staggered chamber
+
+The [five-mesh study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+uses the original open graph at 0.9375 Å, including 80 connected seam
+overlaps and 40 hull exits across the five meshes. Each free piece is
+identified by its exact witness. Within each planar power cell, integrate
+the area outside the projected disk of radius $R$ by the flux of
+$x(1-R^2/|x|^2)/2$ for $|x|>R$, with $x$ relative to the disk center.
+Extend the field by zero inside. It vanishes on the circle. Exact
+predicates select the exterior edge segments. Outward square roots
+and arctangents bound their contributions. When the disk separates
+corners, assign each radial wedge to its free corner. Require positive
+passage bounds, accounting for coincident power cells only once.
+Sum common pieces back to **both** incident free patches before
+replacing their one-sided records by the shared crossings.
+
+The [analytic tests](../../tests/test_crossing_area.py) include a disk
+that produces four free components and opposite square diagonals.
+The [graph tests](../../tests/test_branch_areas.py) preserve parallel
+crossings and compare plane sums with independent square tilings.
+We first reproduce the archived equal-crossing probabilities. For
+area weights we eliminate transient nodes with positive conductances,
+bound all three first hits by interval arithmetic and check the
+midpoint weights by exact elimination and sparse solution. The
+largest reported center-first interval for either start law is
+narrower than $6 \times 10^{-11}$. Ocean escape has zero probability
+before a target from every registered start.
+
+See the [decision and replay](dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
+This control tests competing targets. Entry through each external
+mouth, held-out path statistics, waiting and successful transit
+still have separate acceptance criteria.

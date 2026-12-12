@@ -108,9 +108,12 @@ python -m devtools.benchlab.branch_mesh observations.json.gz
 python -m devtools.benchlab.branch_mesh_check checks.json.gz
 ```
 
+Next, [measure the space covered by the targets and the area of each passage](branch_measures.md).
+
 ```{toctree}
 :hidden:
 
 branch_mesh_protocol
 inspect_branch_mesh
+branch_measures
 ```

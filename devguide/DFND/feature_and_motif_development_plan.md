@@ -865,11 +865,15 @@ automatic detector before the full procedure can be called graph-only.
    gives a free minimum of two in all ten arm comparisons. Both the
    whole-footprint cost preference and the walk with two starting
    laws can reverse while physical access is fixed. Keep both as
-   graph descriptors. Neither qualifies as a placement rule. Separate
-   the effect of the physical extent of the target footprints from
-   the effect of weighting crossings. Compare per-crossing closure
-   intervals or certified
-   patch areas, including seams. A maximum probe radius is a
+   graph descriptors. Neither qualifies as a placement rule. The
+   [physical measurements](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+   compare fixed boxes with moving footprints. Weighting crossings
+   by free area, including seams, stabilizes the cut but places E1
+   inside on every mesh. The walk still reverses. Review what should
+   identify a chamber exit before trying another rule. To isolate
+   transition effects, hold the physical absorbing sections fixed
+   across meshes. Compare closure intervals as a separate diagnostic
+   of a passage. A maximum probe radius is a
    bottleneck along a path. Summing such radii across a cut would
    require a separate model. Retain coordinate-based sections as
    independent diagnostics until a spatial estimator is registered.

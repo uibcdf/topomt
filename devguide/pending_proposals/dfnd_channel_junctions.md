@@ -1418,3 +1418,62 @@ rules. Separate spatial support assignment from transition weighting
 before testing physical crossing measures with [#183](dfnd_patch_first_passage.md).
 Keep the two-offset window test distinct. No change to DFND, public
 descriptors or feature registration follows from these failed criteria.
+
+## Free volumes and crossing areas on the same five meshes
+
+The [registration](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures_protocol.md)
+at `c0d5811` fixes the open and selection radii, comparison boxes,
+footprints, two start laws, decision criteria and scope. The
+[observations and reader notebook](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+retain both inputs to the scoring decision.
+
+**What the nodes represent.** For the open geometry, all five full
+volume bounds intersect the checked parent reference at 37.85865 Å³
+(rounded). Each of 25 sums over clipped nodes agrees with the reference
+for its box. The 13 split carriers contain 36 distinct local regions.
+The five central footprints cover the 12.765 Å³ core and extend an
+additional 5.870 to 6.599 Å³ beyond the cube. At most 8.32% of the
+free E1 box and 16.96% of the N1 box are missed, rounded. The
+unassigned space belongs to wet nodes outside the five projections.
+Its presence does not imply a disconnected region or lost volume.
+
+**What crossing area predicts.** Both preparations now put N1 with
+the center on all meshes. In E1 the walk is correct only for the
+north inner edit. With volume starts the two north edits give
+49.75% and 73.40% center-first probability. The cuts put both spans
+with the center on every mesh. This is correct for N1 and incorrect
+for E1. Agreement across triangulations is insufficient for
+placement. No change to DFND or promotion follows.
+
+**Post hoc geometric check.** Removing all finite passages in the
+plane at 5 Å leaves the first footprint with the center in both arms.
+The sums of both endpoints equal the recorded free and inward cost
+bounds at 0.41165 Å² (rounded). Removal at 2.5 Å leaves the span with
+the second footprint, at 0.65485 Å² in the east and 0.99008 Å² in the
+north. All 20 removals give two components, the expected assignments
+and areas inside the independent square tiling bounds. The check
+does not establish a unique minimizing surface. The registered
+window in the east precedes the narrowest of these two passages.
+
+**Next decision.** Should the reference window be a transition
+between chamber and arm shapes, even when another passage is
+narrower? Keep that decision separate from finding constrictions.
+Before comparing more walks, hold physical absorbing sections fixed
+across meshes and separate their effect from changes in the walk.
+The present projections move with the triangulation. Test the
+displaced windows separately. Keep #179 open for review and retain
+the synthetic counterexample. See also the [volume](dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes)
+and [walk](dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber)
+records.
+
+Reproduce in a scratch directory with one numerical thread and
+`out` set as above. Each CLI reads the frozen five-mesh observations
+and checks its graph identity before measuring.
+
+```bash
+python -B -m devtools.benchlab.branch_support "$out/support.json.gz"
+python -B -m devtools.benchlab.branch_areas "$out/areas.json.gz"
+python -B -m pytest --receptor=llm -p no:cacheprovider -q \
+  tests/test_regional_volumes.py tests/test_branch_support.py \
+  tests/test_crossing_area.py tests/test_branch_areas.py
+```

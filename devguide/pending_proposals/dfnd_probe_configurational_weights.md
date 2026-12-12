@@ -82,6 +82,29 @@ at 128 binary fractional bits in nm³ before taking sums and logarithms.
 This keeps the certificate readable even when unrelated exact clipping
 fractions give an aggregate denominator thousands of digits long.
 
+## Split carriers and fixed boxes
+
+The [staggered chamber](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md)
+now exercises 377 local wet regions across five meshes. Thirteen
+tetrahedra split into two or three components each. An independent
+volume check on each such tetrahedron locates the open witnesses
+bijectively and reproduces all 36 regional contributions within
+outward bounds. The producer and verifier share elementary integration
+primitives. The verifier constructs its own regions and volumes
+without the DFN labels.
+
+For a clipped integration, use the free radial wedges of each
+clipped power cell but locate their owners on the **original**
+tetrahedron. An empty intersection has zero volume. Check the sum
+against the unsplit integral and the global partition against the
+full domain. A two-mouth tube control bisects a split carrier and
+rejects a duplicated witness. The chamber experiment stores both
+the complete and clipped open volumes separately from the earlier
+larger-probe launch weights. See [replay and interpretation](dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
+The measured volume of a projected target can change even at fixed
+steric access. Keep the chamber-weight criterion tied to a fixed
+spatial definition. The wall-area study remains open.
+
 ## Acceptance criteria
 
 - Reproduce the shell ratio within the validator intervals and the

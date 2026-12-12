@@ -114,6 +114,8 @@ the center and toward the next span on the open network.
 flooding, minimum cuts and electrical currents.
 The [five meshes](branch_mesh.md) keep the physical space fixed and
 show when the same branch changes sides in the graph analysis.
+The [volume and area study](branch_measures.md) follows the same
+arms to see why the narrowest passage can lie beyond a window.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}
