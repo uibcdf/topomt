@@ -118,6 +118,8 @@ The [volume and area study](branch_measures.md) follows the same
 arms to see why the narrowest passage can lie beyond a window.
 The [fixed sections](fixed_sections.md) show how often a walker
 crosses toward the chamber and later reaches the opposite target.
+[Window shape](window_shape.md) shows what changes when we tighten
+a distant throat, extend the chamber or enlarge one atom.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
 ```{toctree}

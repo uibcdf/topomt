@@ -888,6 +888,14 @@ automatic detector before the full procedure can be called graph-only.
    when several interpretations fit the geometry. Retain those
    alternatives explicitly. Test any new convention on a held-out
    geometry and the offsets before considering public registration.
+   The [matched shape study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape.md)
+   distinguishes an elongated slot from a balanced section, but
+   three identical contours give no local preference. A single
+   asymmetric wall edit moves the prediction. Next test the change
+   in available space on the two sides of a section, with distance
+   measured in physical units. Keep repeated passages and the
+   one-sided perturbation as controls. Report ties and abstentions
+   separately from unique choices.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component

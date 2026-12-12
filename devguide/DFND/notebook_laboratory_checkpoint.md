@@ -27,11 +27,34 @@ Keep stage 5 open. Distinguish a throat (local constriction), a
 window (transition between chamber and arm) and a mouth (exterior
 opening in this study). The [reference audit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md#how-much-does-the-reference-tell-us)
 finds four valid partitions with the same attachments in the tighter
-geometry. Review which additional criterion could distinguish the
-labeled transition from another valid partition. Compare a change
-to the distal throat alone with moving the chamber boundary itself.
-Retain the five meshes and the displaced windows as distinct tests.
+geometry. Next compare the space on either side of a section over
+a declared physical distance. Register how to distinguish an
+expanding chamber from a repeating arm, when to abstain and a
+separate transfer case. Keep the matched edits, asymmetric windows
+and five triangulations. Retain alternative cuts for review.
 Discuss the scientific interpretation before changing DFND or promotion.
+
+**Section shape, 2026-12-12.** The [matched edits](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape.md)
+separate moving the construction window from tightening a distal
+throat. All five checked hulls agree with DFND and yield one channel
+with four mouths each. Seven of eight unique minima match the
+construction. Twelve of thirteen exact ties recover the design only
+after choosing the first section. Both misses share one asymmetric
+patch. The original arm repeats the same outline three times.
+The [study record](../pending_proposals/dfnd_channel_junctions.md#matched-throat-and-chamber-changes-2026-12-12)
+keeps the numerical checks and transfer conditions. The experimental
+selector stays in BenchLab.
+
+On Ixtlilton in `MolI_dev@3.14` the original run and a separate
+replay agreed on all 56 sections and five pairs of box and hull
+checks (122 and 131 s wall time on one CPU, peak RSS below 169 MiB).
+The focused suite passed 166 tests in 118 s wall time with peak
+RSS below 365 MiB. Ruff and focused mypy passed. Strict single-worker
+HTML used the cached Sphinx extensions. The downloaded notebook
+and archive reproduced the saved output streams and the figure
+matched the executed notebook. This study used the Python backend.
+Rust parity, the full suite and package qualification remain separate
+under #74 and #81.
 
 **Paired walks, 2026-12-12.** The [fixed sections](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md)
 separate first crossings from eventual arrivals. The area walk

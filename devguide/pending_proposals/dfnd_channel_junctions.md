@@ -1549,3 +1549,62 @@ geometry cannot distinguish them. Before another estimator, agree
 on an observable sign of the transition and a matched control that
 moves a downstream constriction while preserving that sign. Keep
 unresolved alternatives available for review under #179.
+
+## Matched throat and chamber changes, 2026-12-12
+
+The [section-shape protocol](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape_protocol.md)
+was frozen in `d24186f` before measuring elongation. Earlier cases
+were already known. The two combinations on the longer arm and the
+one-sided perturbation test whether a local shape rule transfers.
+The [results](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape.md)
+retain the full candidate lists. Every station is specified relative
+to a known axis. The procedure does not locate axes or discover
+candidate planes from the graph.
+
+For each square the power diagram gives a single connected patch.
+A separate disk subdivision bounds its support strictly inside that
+square. For $M_{ij}=\int x^i y^j\,dA$ over the free patch, take
+$a=M_{00}M_{20}-M_{10}^2$, $b=M_{00}M_{02}-M_{01}^2$ and
+$c=M_{00}M_{11}-M_{10}M_{01}$.
+The eigenvalue contrast is $\sqrt{(a-b)^2+4c^2}/(a+b)$.
+The area and moment bounds use rational arithmetic with 128-bit
+dyadic enclosures for square roots. For exact ties we verify that
+quarter turns preserve every disk meeting the support box, keep
+the rotated boxes inside the square and miss all omitted obstacles.
+
+All five matched full-hull results agree with independently checked
+topology. Each has one wet component with four mouths and one public
+channel. The chosen chamber boxes each have one component with four
+windows. Across the 56 sections the shape calculation distinguishes
+the two local north choices on five meshes and finds a three-way
+east tie on each. Moving the transition by changing two cap radii
+eliminates the near plane. Tightening the distal throat preserves
+all candidate sets in the matched pairs. The innermost tie convention
+remains decisive on both pairs.
+
+The one-sided edit moves the prediction by 2.5 Å, although the
+window stays at the original plane in the design. The displaced
+west control is an exact translation of this patch. Count these as
+one failure mechanism. More fundamentally, the original arm has the
+same eight projected disks at all three planes. Even a complete
+description of a single outline lacks the context to identify the
+transition there. Keep elongation as a measured descriptor. Do not
+tune a threshold to these examples or use this selector to assign
+chamber membership.
+
+The next experiment should compare the two neighborhoods of a
+section. Register a physical length scale, an observable and an
+abstention rule before scoring. Distinguish upstream expansion from
+a repeating arm and test whether an asymmetry confined to one
+section can move the predicted boundary. Preserve the same controls
+and require transfer to a separate geometry. Review the scientific
+interpretation before changing DFND or public registration.
+
+The command below regenerates both independent topology checks per
+model. The focused tests replay the sections and native results against
+the frozen reference and check the translated support boxes.
+
+```sh
+python -m devtools.benchlab.window_shape sections.json.gz
+python -m pytest -q tests/test_window_shape.py tests/test_local_chamber_windows.py
+```

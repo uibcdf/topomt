@@ -141,6 +141,9 @@ all four interpretations available in the tighter model. The
 scores above measure recovery of the construction. A different
 assignment can still preserve all physical connections.
 
+Next, [compare the shapes of the openings](window_shape.md) when
+the chamber grows and when a throat tightens farther down the arm.
+
 ## Reproduce and check
 
 For each possible first landing beyond a plane we multiply its
@@ -164,4 +167,5 @@ python -m pytest -q tests/test_fixed_sections.py tests/test_fixed_section_contro
 
 fixed_sections_protocol
 inspect_fixed_sections
+window_shape
 ```
