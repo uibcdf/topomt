@@ -1658,9 +1658,8 @@ All eleven shared matches depend on an innermost tie convention.
 Retain both measurements as descriptors. Neither justifies changes
 to chamber membership or to the native public catalogue.
 
-The next comparison should first quantify membership across the
-admissible cuts, preserving the four alternatives and any dependencies
-among arms. See the [stage 5 plan](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them).
+The [membership comparison below](#volume-shared-by-admissible-cuts-2026-12-14)
+retains the alternatives and their dependencies.
 Reproduce the volume measurements in disposable storage. The
 evaluation uses the frozen archive and repeats the transfer check.
 
@@ -1668,4 +1667,46 @@ evaluation uses the frozen archive and repeats the transfer check.
 python -m devtools.benchlab.window_sides measured.json.gz
 python -m devtools.benchlab.window_side_evaluation checked.json.gz
 python -m pytest -q tests/test_window_sides.py tests/test_window_side_evaluation.py
+```
+
+## Volume shared by admissible cuts, 2026-12-14
+
+The [registered follow-up](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership_protocol.md)
+uses the frozen full partition of each hull. We replayed the
+attachment checks before combining the positive boxes. Every
+assignment retains the center, four disjoint arms and the
+corresponding mouth of each arm. Each arm is indexed by its
+mouth. The [results and notebook](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md)
+retain the joint choices and the volumes on both sides of each
+window. E1W1N2S1 means the first east and west stations, second
+north and first south. Only the first north span then belongs
+to the chamber along with the central box.
+
+With the four original choices, the east and north spans account
+for 6.076 Å³ of variable membership in the tighter model and
+6.895 Å³ in the wider one. Local tests retain all four and two
+choices respectively. The latter both include the first north
+span, leaving 2.770 Å³ variable. Restoring all twelve combinations
+also allows the first west and second east spans to change hands.
+These supports are conditional on the stations. A regression
+keeps just two incompatible assignments and verifies that neither
+their union nor their intersection is a realizable choice.
+
+Checked all 20 positive boxes independently across the two
+chambers and the single-cut tube. In every mesh used here the
+four vertices of each wet tetrahedron belong to one closed box.
+Contraction gives connected groups with the original box links
+and mouth assignments. Each group volume overlaps the reference,
+with a common intersection across the five tighter meshes per
+box. Reused the frozen tighter hull and regional integrals after
+checking mesh keys, witnesses and connectivity. The two halves
+of the control each have 7.962231 Å³ and no variable membership.
+
+The next [stage 5 check](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them)
+uses a throat crossing a wet region. The present assignment routine
+rejects such a carrier. The strict engine and public output are unchanged.
+
+```sh
+python -m devtools.benchlab.cut_membership measured.json.gz
+python -m pytest -q tests/test_cut_membership.py tests/test_branch_support.py tests/test_local_chamber_windows.py
 ```

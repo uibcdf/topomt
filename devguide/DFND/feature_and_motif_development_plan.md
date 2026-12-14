@@ -908,6 +908,22 @@ automatic detector before the full procedure can be called graph-only.
    fixed physical support. These bounds depend on the chosen
    candidates. Do not infer a unique boundary or assign a
    probability to each alternative by counting partitions.
+   The [volume comparison](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md)
+   now covers both models, all twelve attachment-preserving
+   alternatives, the single-cut tube and the five meshes. The
+   tighter center retains 19.483 Å³ across all twelve, with 19
+   to 24 wet nodes. Here the planes respect every wet carrier.
+7. **Test a plane through a wet region.** Reuse the two throat-first
+   controls in the [paired four-ring study](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md).
+   Fix the same physical throat plane on both meshes. Compare
+   volume on each side before separation and at the first
+   certified separated probe. Keep the contribution from each
+   wet region to each side. Require overlap with independently
+   checked volumes on both meshes, conservation for each region
+   and recovery of the corresponding exit on each side. Preserve
+   the parent with two descendants and test both contributions
+   separately. Treat this as a check of a supplied partition.
+   Choosing a chamber window remains a different question.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component

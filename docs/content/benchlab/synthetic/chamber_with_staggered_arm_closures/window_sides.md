@@ -121,6 +121,9 @@ accessible volume changes across it over a stated distance. The
 measurements are useful separately. Neither establishes a unique
 chamber boundary in these controls.
 
+Next, [measure the part of the chamber that the cuts share](cut_membership.md)
+and the volume each arm gains or loses as its window moves.
+
 ## Reproduce the study
 
 The calculation checked 205 complete pairs of boxes. Two pairs
@@ -141,4 +144,5 @@ python -m pytest -q tests/test_window_sides.py tests/test_window_side_evaluation
 
 window_sides_protocol
 inspect_window_sides
+cut_membership
 ```

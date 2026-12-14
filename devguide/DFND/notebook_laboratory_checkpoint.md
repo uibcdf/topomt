@@ -23,17 +23,36 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Keep stage 5 open. Distinguish a throat (local constriction), a
-window (transition between chamber and arm) and a mouth (exterior
-opening in this study). The [reference audit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md#how-much-does-the-reference-tell-us)
-finds four valid partitions with the same attachments in the tighter
-geometry. Next measure the volume common to those four chamber
-interiors and the volume whose membership depends on the cut.
-Preserve each partition and its attachments. Compare the tighter
-and wider models before and after applying the original local tests.
-Include the five meshes and a single-cut control. These bounds
-describe the candidate family only.
+Keep stage 5 open. Next test a physical separator that crosses a
+wet tetrahedron. Use the [two meshes of the four-ring tube](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md).
+At the open probe the same throat lies between nodes on one mesh
+and inside a node on the other. Integrate both sides of the fixed
+plane with `regional_volumes`, accounting for each node and the
+whole. Check each side and its exit against the independent
+geometry. At separation track the two descendants and their
+respective exits. Do not assign a whole node by its witness or
+conflate a throat with a chamber window or an exterior mouth.
 Discuss the scientific interpretation before changing DFND or promotion.
+
+**Shared chamber volume, 2026-12-14.** The [complete partitions](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md)
+preserve the four distinct arm attachments. In the tighter chamber
+the four east/north alternatives agree on 19.483 Å³ of chamber and
+12.299 Å³ of arms. Another 6.076 Å³ can belong to either. Allowing
+all twelve station combinations increases this last volume to
+9.882 Å³. After local checks the wider model retains two choices
+with 2.770 Å³ variable. Every positive box has compatible bounds
+across the reference and all corresponding strict Python meshes.
+All wet tetrahedra in this experiment fit wholly inside individual
+boxes. The [study record](../pending_proposals/dfnd_channel_junctions.md#volume-shared-by-admissible-cuts-2026-12-14)
+keeps the assumptions, control and reproduction commands.
+
+On Ixtlilton in `MolI_dev@3.14`, measurement took 99 s wall time
+on one CPU with peak RSS below 181 MiB. The 139 focused tests
+passed in 112 s wall time below 365 MiB RSS. Strict offline HTML
+with cached Sphinx extensions, both downloads, notebook replay,
+the figure, Ruff, focused mypy and both offline indexes passed.
+Rust parity, full-suite and package checks remain separate under
+#74 and #81. The experiment adds no public classification rule.
 
 **Paired volumes, 2026-12-14.** [The signed volume contrast](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides.md)
 separates three identical contours in the original arm. At a probe
