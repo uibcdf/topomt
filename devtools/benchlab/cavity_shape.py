@@ -17,6 +17,7 @@ from devtools.benchlab.probe_access_volumes import (
     _domain,
     _faces_and_volume,
 )
+from devtools.reference_validator.hull_model import HullLimits
 from devtools.reference_validator.model import Model, point
 from devtools.reference_validator.power_contracts import bounding_box, domain_planes
 from devtools.reference_validator.verify.geometry import _squared, point_is_free, volume
@@ -79,7 +80,12 @@ def profile_at(case: str, radius: float) -> dict:
     (profile,) = [
         row for row in receipt['profiles'] if float(row['probe_angstroms']) == radius
     ]
-    model = catalog_hull_model(catalog.PDBS[case], receipt, profile)
+    limits = (
+        HullLimits(max_triangular_facets=244)
+        if case == 'void_with_island'
+        else HullLimits()
+    )
+    model = catalog_hull_model(catalog.PDBS[case], receipt, profile, hull_limits=limits)
     topo = catalog.run(case, radius, backend='python')
     counts = catalog.inspect(topo, receipt, profile)
     data: DFNDData = getattr(topo, 'dfnd')
@@ -107,6 +113,8 @@ def profile_at(case: str, radius: float) -> dict:
         components={},
         union=None,
     )
+    if limits.max_triangular_facets:
+        result['hull_limits'] = limits.to_record()
     if not components:
         return result
     totals = _component_integrals(model, data, list(components))

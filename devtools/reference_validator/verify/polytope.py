@@ -97,6 +97,14 @@ def _evaluate(plane: tuple[int, ...], p: tuple[Fraction, ...]) -> Fraction:
     return sum((a * x for a, x in zip(plane[:3], p)), Fraction()) - plane[3]
 
 
+def _integer_coordinates(values: tuple[Fraction, ...]) -> tuple[tuple[int, ...], int]:
+    """Scale exact coordinates by a single positive common denominator."""
+    denominator = lcm(*(v.denominator for v in values))
+    return tuple(
+        v.numerator * (denominator // v.denominator) for v in values
+    ), denominator
+
+
 def _vertices(
     planes: tuple[tuple[int, int, int, int], ...],
     limits: HullLimits,
@@ -194,8 +202,11 @@ def _result(
                 for i in range(3)
             ]
         )
+        scaled = [_integer_coordinates(v) for v in vertices]
         for plane in planes:
-            indices = [i for i, p in enumerate(vertices) if _evaluate(plane, p) == 0]
+            indices = [
+                i for i, (p, d) in enumerate(scaled) if _dot(plane, p) == plane[3] * d
+            ]
             if len(indices) < 3:
                 continue
             cycle = _face_order(vertices, indices, plane)

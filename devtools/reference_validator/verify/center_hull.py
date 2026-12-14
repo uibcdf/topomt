@@ -2,7 +2,9 @@
 
 import hashlib
 import sys
+from collections import Counter
 from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +18,32 @@ from ..model import (
     point,
     record_digest,
 )
-from .polytope import _decode_plane, _det, _evaluate, _result, _vertices
+from .polytope import (
+    _decode_plane,
+    _det,
+    _dot,
+    _integer_coordinates,
+    _result,
+    _vertices,
+)
+
+
+def _closed_triangles(triangles: list[tuple[int, ...]]) -> set[int]:
+    """Require the complete boundary of a full-dimensional source hull.
+
+    Each triangle is already a distinct supporting facet with exactly three
+    source positions. Both facets of every ridge must be present. The facet
+    adjacency graph of a convex polytope is connected, so a nonempty closed
+    subset cannot omit any facet.
+    """
+    counts = Counter(
+        edge for face in triangles for edge in combinations(sorted(face), 2)
+    )
+    if any(count != 2 for count in counts.values()):
+        raise ValueError(
+            'Missing hull facet would admit a larger halfspace intersection'
+        )
+    return {i for face in triangles for i in face}
 
 
 def _hull(
@@ -55,8 +82,13 @@ def _hull(
     if _determinant(*edges) == 0:
         raise ValueError('Source witness is not full-dimensional')
     rows = cert['facets']
-    if not isinstance(rows, list) or not 4 <= len(rows) <= limits.max_facets:
+    if not isinstance(rows, list) or not 4 <= len(rows) <= max(
+        limits.max_facets, limits.max_triangular_facets
+    ):
         raise ValueError('Hull facet work limit or schema invalid')
+    scaled = {i: _integer_coordinates(p) for i, p in centers.items()}
+    triangular = len(set(source.centers)) == len(centers)
+    triangles = []
     planes = []
     for row in rows:
         _record(row, {'coefficients', 'source_ids'})
@@ -76,10 +108,19 @@ def _hull(
         )
         if not any(u[i] * v[j] - u[j] * v[i] for i, j in [(0, 1), (0, 2), (1, 2)]):
             raise ValueError('Supporting source points are collinear')
-        if any(_evaluate(plane, centers[i]) != 0 for i in ids) or any(
-            _evaluate(plane, p) > 0 for p in source.centers
-        ):
+        active = []
+        for i, (p, d) in scaled.items():
+            sign = _dot(plane, p) - plane[3] * d
+            if sign > 0:
+                raise ValueError('Plane does not support the complete source hull')
+            if sign == 0:
+                active.append(i)
+        if not set(ids).issubset(active):
             raise ValueError('Plane does not support the complete source hull')
+        if len(active) == 3:
+            triangles.append(tuple(active))
+        else:
+            triangular = False
         planes.append(plane)
     if planes != sorted(set(planes)):
         raise ValueError('Hull planes are duplicated or not canonical')
@@ -105,18 +146,18 @@ def _hull(
         or _det(*(planes[i][:3] for i in rank)) == 0
     ):
         raise ValueError('Normals do not supply a full-rank boundedness witness')
-    # H is inside P by supporting halfspaces. P is nonempty/full-dimensional
-    # by the source witness, and bounded by positive equilibrium + rank.
-    # Enumerating ALL feasible independent triples lists every P vertex.
-    # If each is a source center, P=conv(vertices(P)) is inside H as well.
     fixed = tuple(planes)
-    vertices = _vertices(fixed, limits)
-    owners = {
-        p: min(i for i, q in centers.items() if q == p) for p in set(source.centers)
-    }
-    if not vertices or any(p not in owners for p in vertices):
-        raise ValueError('Halfspaces describe a larger or invalid source hull')
-    expected = sorted(owners[p] for p in vertices)
+    if triangular:
+        expected = sorted(_closed_triangles(triangles))
+        vertices = tuple(sorted(centers[i] for i in expected))
+    else:
+        # Reconstruct the full intersection within the general budget.
+        # Its vertices must all be original source centers.
+        vertices = _vertices(fixed, limits)
+        owners = {centers[i]: i for i in sorted(centers, reverse=True)}
+        if not vertices or any(p not in owners for p in vertices):
+            raise ValueError('Halfspaces describe a larger or invalid source hull')
+        expected = sorted(owners[p] for p in vertices)
     vertex_ids = cert['vertex_source_ids']
     if (
         not isinstance(vertex_ids, list)
@@ -131,6 +172,8 @@ def _hull(
     ):
         raise ValueError('Full-dimensional hull has inconsistent geometric support')
     result['hull_equality_status'] = 'resolved'
+    if triangular:
+        result['trusted_geometry'] = 'rational-triangular-incidence/1'
     return result, fixed
 
 
@@ -229,7 +272,9 @@ def verify_hull(
             'kind': kind,
             'source_sha256': source.digest,
             'certificate_sha256': record_digest(certificate),
-            'trusted_geometry': 'rational-halfspace-vertices/1',
+            'trusted_geometry': result.get(
+                'trusted_geometry', 'rational-halfspace-vertices/1'
+            ),
             'checker_limits': limits.to_record(),
             'python_version': sys.version,
             'verifier_files_sha256': {

@@ -78,14 +78,21 @@ def hull_certificate(
     Returns
     -------
     dict
-        A hull certificate. Its equality to the source convex hull is checked
-        by exhaustive feasible plane triples, not by trusting this mesh.
+        A hull certificate checked by exact source incidence or exhaustive
+        feasible plane triples.
 
     Raises
     ------
     ValueError
         Input is lower-dimensional, over budget or a proposed proof is invalid.
     """
+    cert = _propose_hull(source, limits)
+    verify_hull(source, cert, limits=limits)
+    return cert
+
+
+def _propose_hull(source: CenterSource, limits: HullLimits) -> dict[str, Any]:
+    """Construct an untrusted proposal for immediate checking by the receiver."""
     if len(source.centers) > limits.max_centers:
         raise ValueError('Hull center work limit exceeded')
     points = dict(zip(source.source_ids, source.centers))
@@ -144,8 +151,7 @@ def hull_certificate(
         p: min(i for i, q in points.items() if q == p) for p in set(points.values())
     }
     # The proposal lists source centers with full-rank active planes. The
-    # checker independently enumerates ALL feasible plane triples, including
-    # potential vertices outside the source, to prove hull equality.
+    # checker must prove that the facet and vertex lists are complete.
     vertex_ids = []
     for p, owner in owners.items():
         active = [plane for plane in planes if _evaluate(plane, p) == 0]
@@ -172,7 +178,6 @@ def hull_certificate(
         'affine_witness': seed,
         'vertex_source_ids': sorted(vertex_ids),
     }
-    verify_hull(source, cert, limits=limits)
     return cert
 
 

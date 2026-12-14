@@ -7,7 +7,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import product
-from typing import Any, Optional
+from typing import TYPE_CHECKING, Any, Optional
+
+if TYPE_CHECKING:
+    from .hull_model import HullLimits
 
 
 def scalar(value: int | float | Fraction) -> Fraction:
@@ -200,6 +203,8 @@ class HullDomain:
         Complete center-source record in exact nm, with row/frame/file identity.
     certificate : object
         Original center-hull equality proof; clipped substitutes are rejected.
+    hull_limits : HullLimits, optional
+        Explicit checking budget. External records cannot raise it.
 
     Raises
     ------
@@ -214,10 +219,16 @@ class HullDomain:
     planes: tuple[tuple[int, int, int, int], ...]
     geometric_volume: Fraction
 
-    def __init__(self, source_record: object, certificate: object) -> None:
+    def __init__(
+        self,
+        source_record: object,
+        certificate: object,
+        *,
+        hull_limits: Optional['HullLimits'] = None,
+    ) -> None:
         # Local imports keep the primitive model independently importable. The
         # saved reader reaches the checker, never the incremental constructor.
-        from .hull_model import CenterSource
+        from .hull_model import CenterSource, HullLimits
         from .verify.center_hull import verify_hull
         from .verify.polytope import _decode_plane
 
@@ -228,7 +239,11 @@ class HullDomain:
             raise ValueError('HullDomain requires an original center_hull proof')
         source = CenterSource.from_record(source_record)
         encoded = json.dumps(certificate, sort_keys=True, allow_nan=False)
-        checked = verify_hull(source, json.loads(encoded))
+        checked = verify_hull(
+            source,
+            json.loads(encoded),
+            limits=hull_limits if hull_limits is not None else HullLimits(),
+        )
         object.__setattr__(
             self, '_source_json', json.dumps(source.to_record(), sort_keys=True)
         )
@@ -255,12 +270,14 @@ class HullDomain:
         }
 
     @classmethod
-    def from_record(cls, value: object) -> 'HullDomain':
+    def from_record(
+        cls, value: object, *, hull_limits: Optional['HullLimits'] = None
+    ) -> 'HullDomain':
         """Recheck complete hull equality before admitting a serialized domain."""
         data = _record(value, {'kind', 'source', 'certificate'})
         if data['kind'] != 'center_hull':
             raise ValueError('Unsupported hull domain kind')
-        return cls(data['source'], data['certificate'])
+        return cls(data['source'], data['certificate'], hull_limits=hull_limits)
 
 
 @dataclass(frozen=True)
@@ -356,7 +373,10 @@ class Model:
         return record_digest(self.to_record())
 
     def with_center_hull(
-        self, *, certificate: Optional[dict[str, Any]] = None
+        self,
+        *,
+        certificate: Optional[dict[str, Any]] = None,
+        hull_limits: Optional['HullLimits'] = None,
     ) -> 'Model':
         """Explicitly change the observation domain to the hull of all atom centers.
 
@@ -365,6 +385,8 @@ class Model:
         certificate : dict, optional
             Original center-hull equality proof for this source. If omitted,
             construct a new exact proof within the bounded hull envelope.
+        hull_limits : HullLimits, optional
+            Work limits for construction and verification of this domain.
 
         Returns
         -------
@@ -377,17 +399,19 @@ class Model:
         ValueError
             Source equality, full dimensionality or bounded work admission fails.
         """
-        from .hull_model import CenterSource
+        from .hull_model import CenterSource, HullLimits
 
         source = CenterSource.from_model(self)
         if certificate is None:
-            from .center_hull import hull_certificate
+            from .center_hull import _propose_hull
 
-            certificate = hull_certificate(source)
+            certificate = _propose_hull(
+                source, hull_limits if hull_limits is not None else HullLimits()
+            )
         return Model(
             self.atoms,
             self.probe,
-            HullDomain(source.to_record(), certificate),
+            HullDomain(source.to_record(), certificate, hull_limits=hull_limits),
             self.source_sha256,
             self.frame_index,
             self.interpretation,
@@ -447,7 +471,9 @@ class Model:
         return cls(atoms, scalar(probe_nm), domain, record_digest(source))
 
     @classmethod
-    def from_record(cls, value: object) -> 'Model':
+    def from_record(
+        cls, value: object, *, hull_limits: Optional['HullLimits'] = None
+    ) -> 'Model':
         """Read a strict model record; reject unknown fields and conventions."""
         data = _record(
             value,
@@ -482,7 +508,7 @@ class Model:
                 raise ValueError('Invalid tetrahedron vertices')
             domain = Tetrahedron(tuple(decode_point(v) for v in d['vertices']))
         elif d.get('kind') == 'center_hull':
-            domain = HullDomain.from_record(d)
+            domain = HullDomain.from_record(d, hull_limits=hull_limits)
         else:
             raise ValueError('Unsupported domain kind')
         if not isinstance(data['atoms'], list):

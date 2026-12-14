@@ -121,13 +121,23 @@ class CenterSource:
 
 @dataclass(frozen=True)
 class HullLimits:
-    """Finite pilot work ceilings, never geometric tolerances."""
+    """Bound general work and optional larger, strictly triangular source hulls.
+
+    The additional allowance applies only to verified source incidences.
+    Intersections and degenerate inputs retain the ordinary facet budget.
+    """
 
     max_centers: int = 256
     max_facets: int = 192
     max_plane_triples: int = 1200000
+    max_triangular_facets: int = 0
 
     def __post_init__(self) -> None:
+        if (
+            type(self.max_triangular_facets) is not int
+            or not 0 <= self.max_triangular_facets <= 244
+        ):
+            raise ValueError('Triangular hull allowance outside the bounded pilot')
         for value, maximum in [
             (self.max_centers, 256),
             (self.max_facets, 192),
@@ -140,8 +150,11 @@ class HullLimits:
 
     def to_record(self) -> dict[str, int]:
         """Record resource ceilings separately from numerical geometry."""
-        return {
+        result = {
             'max_centers': self.max_centers,
             'max_facets': self.max_facets,
             'max_plane_triples': self.max_plane_triples,
         }
+        if self.max_triangular_facets:
+            result['max_triangular_facets'] = self.max_triangular_facets
+        return result
