@@ -39,11 +39,11 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stage 5, current experiment.** Start with [shape on a fixed support](spatial_characterization_itinerary.md#3-describe-a-region-of-interest)
+**Stage 5, current experiment.** Resume [shape on a fixed support](shape_measurements.md#resume-here)
 and the [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
 under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
-Measure the same physical supports across meshes before comparing
-alternative boundaries. Preserve the graph predictions for every case.
+The five-mesh comparison is recorded. Keep the island and the two
+box seams open. Preserve the graph predictions for every case.
 
 **Evidence leading to this experiment.** The sequence below records
 the questions as they arose and the controls that followed.

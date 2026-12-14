@@ -28,16 +28,13 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Start [step 3, shape on a fixed support](spatial_characterization_itinerary.md#3-describe-a-region-of-interest).
-Register unequal splits of an elongated box and a box with repeated
-principal spreads. Combine the raw moments before normalization.
-Require positive volume, bound the centroid and covariance and
-keep unresolved directions explicit. Verify clearance and membership
-before using a centroid as a witness. Reuse the [step 2 archives](local_moments.md#observations-and-cost)
-and then compare the five staggered meshes and complete alternative
-partitions. Keep the flattened void and island controls. Stop for
-discussion on a conflict with independent geometry. Keep both Y cuts
-and automatic chamber boundaries open.
+Resume [step 3 at the island and the two box seams](shape_measurements.md#resume-here).
+The [validator review](reference_validator_review_2026_12_14.md)
+explains the ordinary 192-facet refusal and the prior bounded
+244-facet run. The shape study has archived gates, tubes, both
+staggered models and the flattened void. The BenchLab reader is
+still pending. Stop for discussion on a conflict with independent
+geometry. Keep both Y cuts and automatic chamber boundaries open.
 
 **Signed moments, 2026-12-14.** [Step 2 in BenchLab](../../docs/content/benchlab/synthetic/separated_gates/local_moments.md)
 passed on the analytic controls, six-carbon gates and paired throats.

@@ -1814,3 +1814,11 @@ Next compare [centroids, spreads and identifiable directions](../DFND/spatial_ch
 Keep both the signed contributions and the membership of the
 original nodes. The two Y cuts, chamber definition and any public
 motif decision remain open.
+
+## Shape on fixed supports, 2026-12-14
+
+The [partial measurement record](../DFND/shape_measurements.md)
+distinguishes variation across five equivalent meshes from the effect
+of moving the chamber limits. The island and two arm centroid checks
+remain open at the [validator review](../DFND/reference_validator_review_2026_12_14.md).
+No change to chamber selection or public features follows.
