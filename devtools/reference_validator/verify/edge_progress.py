@@ -17,7 +17,7 @@ from ..model import (
 )
 from ..volume_request import VolumeRequest
 from ._interval import _Interval
-from .edge_volume import assigned_faces, exact_result, prepare, triangle_flux
+from .edge_volume import exact_result, prepare, triangle_flux
 
 BUNDLE_SCHEMA = 'topomt.reference-validator.edge-work-bundle/1'
 WORK_SCHEMA = 'topomt.reference-validator.edge-work/1'
@@ -71,29 +71,36 @@ class _Plan:
     model_sha256: str
 
 
-def prepare_work(model: Model, certificate: object) -> _Plan:
-    """Admit all geometry once; freeze a complete, nonadaptive signed frontier."""
-    cert, checked, request = prepare(model, certificate)
-    exact = exact_result(model, checked, request, cert['bits'])
-    pieces = (
-        tuple(assigned_faces(model, cert['topology_certificate'], checked))
-        if exact is None
-        else ()
-    )
-    frontier = record_digest(
-        {
-            'length_unit': 'nm',
-            'pieces': [
-                {
-                    'center': encode_point(c),
-                    'radius': encode_scalar(r),
-                    'triangle': [encode_point(p) for p in tri],
-                    'region_id': region,
-                }
-                for c, r, tri, region in pieces
-            ],
+def _frontier_digest(pieces: tuple) -> str:
+    """Hash the canonical JSON record with one encoded triangle in memory."""
+    digest = hashlib.sha256(b'{"length_unit":"nm","pieces":[')
+    for i, (c, r, tri, region) in enumerate(pieces):
+        if i:
+            digest.update(b',')
+        row = {
+            'center': encode_point(c),
+            'radius': encode_scalar(r),
+            'triangle': [encode_point(p) for p in tri],
+            'region_id': region,
         }
-    )
+        digest.update(
+            json.dumps(
+                row,
+                sort_keys=True,
+                separators=(',', ':'),
+                ensure_ascii=True,
+                allow_nan=False,
+            ).encode('ascii')
+        )
+    digest.update(b']}')
+    return digest.hexdigest()
+
+
+def prepare_work(model: Model, certificate: object) -> _Plan:
+    """Admit all geometry once and freeze a complete nonadaptive signed frontier."""
+    cert, checked, request, pieces = prepare(model, certificate)
+    exact = exact_result(model, checked, request, cert['bits'])
+    frontier = _frontier_digest(pieces)
     kernel = kernel_identity()
     model_sha = model.digest
     binding = record_digest(

@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from fractions import Fraction as F
+from typing import Literal
 
 import pytest
 
@@ -28,7 +29,9 @@ def test_edge_formula_passes_k32_and_matches_independent_analytic_controls(
     proof = topology_certificate(m)
     req = VolumeRequest(F(8, 2**32), F(1, 2**32))
     a = verify(m, edge_volume_certificate(m, proof, req))
-    method = 'analytic_corner_regions' if count == 8 else 'analytic_single_region'
+    method: Literal['analytic_corner_regions', 'analytic_single_region'] = (
+        'analytic_corner_regions' if count == 8 else 'analytic_single_region'
+    )
     b = verify(m, region_volume_certificate(m, proof, req, method=method))
     assert a['precision_status'] == 'resolved'
     assert len(a['regions']) == count
@@ -291,7 +294,7 @@ def test_declarative_proposal_does_not_claim_or_skip_independent_checking(monkey
             'Preparing a symbolic proposal must not execute verification'
         )
 
-    monkeypatch.setattr(producer, 'verify', forbidden)
+    monkeypatch.setattr(producer, 'checked_frontier', forbidden)
     request = VolumeRequest(F(8, 2**32), F(1, 2**32))
     proposal = producer.edge_volume_proposal(m, topology, request, bits=128)
     assert 'verification_status' not in proposal and 'precision_status' not in proposal

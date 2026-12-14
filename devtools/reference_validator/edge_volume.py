@@ -4,8 +4,7 @@ from copy import deepcopy
 from typing import Any
 
 from .model import Model
-from .verify import verify
-from .verify.edge_volume import BITS, SCHEME, evaluate
+from .verify.edge_volume import BITS, SCHEME, checked_frontier, evaluate
 from .volume_request import VolumeRequest
 
 
@@ -88,18 +87,15 @@ def edge_volume_certificate(
     """
     if type(max_bits) is not int or max_bits not in BITS:
         raise ValueError('Unsupported maximum dyadic precision')
-    proof = deepcopy(topology_certificate)
-    checked = verify(model, proof)
-    if not isinstance(proof, dict) or checked['kind'] != 'power_cell_topology':
-        raise ValueError('Complete power-cell topology is required')
-    cert = edge_volume_proposal(model, proof, request, bits=64)
+    cert = edge_volume_proposal(model, topology_certificate, request, bits=64)
+    checked, pieces = checked_frontier(model, cert['topology_certificate'])
     last = None
     for bits in BITS:
         if bits > max_bits:
             break
         cert['bits'] = bits
         try:
-            result = evaluate(model, proof, checked, request, bits)
+            result = evaluate(model, pieces, checked, request, bits)
         except ArithmeticError as exc:
             last = exc
             continue

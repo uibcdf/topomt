@@ -17,7 +17,7 @@ from .boundary_volume import aggregate, coefficient
 from .edge_math import BITS, atan_dyadic
 from .geometry import _squared, cell_is_free, volume
 from .polytope import _cross, _dot, _result
-from .power_cells import _planes
+from .power_cells import _check_with_geometry
 
 SCHEME = 'power-face-edge-antiderivative/1'
 
@@ -193,7 +193,7 @@ def _face_minimum(center: tuple, vertices: tuple) -> tuple:
 
 
 def assigned_faces(
-    model: Model, proof: dict[str, Any], checked: dict[str, Any]
+    model: Model, cells: list[dict[str, Any]], checked: dict[str, Any]
 ) -> list[tuple]:
     """Reconstruct complete oriented face pieces with proved global region labels."""
     labels = {
@@ -204,15 +204,15 @@ def assigned_faces(
     atoms = {a.source_id: a for a in model.atoms}
     seen: dict[tuple, tuple] = {}
     pieces: list[tuple] = []
-    for cell in proof['cells']:
-        if 'coincident_dominator' in cell:
+    for cell in cells:
+        # A closed ball containing all vertices contains their convex hull.
+        if not cell['free_vertices']:
             continue
-        vertices = tuple(decode_point(p) for p in cell['vertices'])
+        vertices = cell['vertices']
         atom = atoms.get(cell['atom_id'])
         center = point((0, 0, 0)) if atom is None else atom.center
         radius = Fraction() if atom is None else atom.radius + model.probe
-        planes = _planes(model, atom)
-        poly = _result(vertices, tuple(planes[i] for i in cell['support']))
+        poly = _result(vertices, cell['support_planes'])
         if poly['geometric_dimension'] != 3:
             continue
         if vertices in seen:
@@ -222,7 +222,7 @@ def assigned_faces(
         seen[vertices] = (center, radius)
         for facet in poly['facets']:
             face = tuple(vertices[i] for i in facet['vertex_indices'])
-            free = [p for p in face if _squared(p, center) > radius * radius]
+            free = [p for p in face if p in labels]
             if not free:
                 continue
             ids = {labels[p] for p in free}
@@ -239,9 +239,7 @@ def assigned_faces(
                     )
                 triangles = []
                 for a, b in zip(face, face[1:] + face[:1]):
-                    free_edge = [
-                        v for v in (a, b) if _squared(v, center) > radius * radius
-                    ]
+                    free_edge = [v for v in (a, b) if v in labels]
                     edge_ids = {labels[v] for v in free_edge}
                     if not edge_ids:
                         continue
@@ -312,9 +310,19 @@ def reduce_bounds(
     return result
 
 
+def checked_frontier(model: Model, proof: object) -> tuple[dict, tuple]:
+    """Build one immutable frontier after complete fresh topology verification."""
+    checked, cells = _check_with_geometry(model, proof)
+    if not checked['regions'] or (
+        len(checked['regions']) == 1 and cell_is_free(model, model.domain)
+    ):
+        return checked, ()
+    return checked, tuple(assigned_faces(model, cells, checked))
+
+
 def evaluate(
     model: Model,
-    proof: dict[str, Any],
+    pieces: tuple,
     checked: dict[str, Any],
     request: VolumeRequest,
     bits: int,
@@ -323,7 +331,6 @@ def evaluate(
     shortcut = exact_result(model, checked, request, bits)
     if shortcut is not None:
         return shortcut
-    pieces = assigned_faces(model, proof, checked)
     bounds = [
         (triangle_flux(center, radius, tri, bits), region)
         for center, radius, tri, region in pieces
@@ -331,7 +338,9 @@ def evaluate(
     return reduce_bounds(model, checked, request, bits, bounds)
 
 
-def prepare(model: Model, certificate: object) -> tuple[dict, dict, VolumeRequest]:
+def prepare(
+    model: Model, certificate: object
+) -> tuple[dict, dict, VolumeRequest, tuple]:
     """Admit symbolic headers and complete topology without evaluating volume.
 
     Parameters
@@ -344,15 +353,13 @@ def prepare(model: Model, certificate: object) -> tuple[dict, dict, VolumeReques
     Returns
     -------
     tuple
-        Detached admitted certificate, independently checked topology and request.
+        Detached certificate, checked topology, request and signed pieces.
 
     Raises
     ------
     ValueError, ArithmeticError
         Bad proof/scheme/units or the admitted numerical envelope is insufficient.
     """
-    from . import verify
-
     cert = _record(
         deepcopy(certificate),
         {
@@ -377,10 +384,8 @@ def prepare(model: Model, certificate: object) -> tuple[dict, dict, VolumeReques
     ):
         raise ValueError('Unsupported analytic edge scheme or precision')
     request = VolumeRequest.from_record(cert['request'])
-    topology = verify(model, cert['topology_certificate'])
-    if topology['kind'] != 'power_cell_topology':
-        raise ValueError('Complete power-cell topology is required')
-    return cert, topology, request
+    topology, pieces = checked_frontier(model, cert['topology_certificate'])
+    return cert, topology, request, pieces
 
 
 def check(model: Model, certificate: object) -> dict[str, Any]:
@@ -403,7 +408,5 @@ def check(model: Model, certificate: object) -> dict[str, Any]:
     ValueError, ArithmeticError
         Invalid input/proof or insufficient admitted numerical envelope.
     """
-    cert, topology, request = prepare(model, certificate)
-    return evaluate(
-        model, cert['topology_certificate'], topology, request, cert['bits']
-    )
+    cert, topology, request, pieces = prepare(model, certificate)
+    return evaluate(model, pieces, topology, request, cert['bits'])

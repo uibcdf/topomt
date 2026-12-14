@@ -4,10 +4,10 @@ Completeness uses the documented convex-cap/polytope-skeleton lemma, not a
 sampled graph heuristic. Producer clipping and graph search are never imported.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from fractions import Fraction
 from itertools import combinations
-from math import comb, lcm
+from math import comb, gcd
 from typing import Any, Optional
 
 from ..hull_model import HullLimits
@@ -23,30 +23,47 @@ from ..model import (
 )
 from ..power_contracts import PowerLimits, bounding_planes, domain_planes
 from .geometry import _squared, contains, point_is_free, segment_is_free, volume
-from .polytope import _canonical, _cross, _evaluate, _vertices
+from .polytope import (
+    _cross,
+    _dot,
+    _evaluate,
+    _integer_coordinates,
+    _vertices,
+)
+
+
+def _power_forms(model: Model) -> dict[int, tuple[tuple[int, ...], int]]:
+    """Scale the linear coefficients and negated constant of each power."""
+    return {
+        atom.source_id: _integer_coordinates(
+            (
+                *(-2 * x for x in atom.center),
+                (atom.radius + model.probe) ** 2 - _dot(atom.center, atom.center),
+            )
+        )
+        for atom in model.atoms
+    }
 
 
 def _planes(
-    model: Model, atom: Optional[Atom]
+    model: Model,
+    atom: Optional[Atom],
+    *,
+    forms: Optional[dict[int, tuple[tuple[int, ...], int]]] = None,
 ) -> tuple[tuple[int, int, int, int], ...]:
     """Independently expand each q_i-q_j affine polynomial."""
     planes = set(domain_planes(model)) | set(bounding_planes(model))
     if atom is not None:
-        own = (
-            *(-2 * x for x in atom.center),
-            sum((x * x for x in atom.center), Fraction())
-            - (atom.radius + model.probe) ** 2,
-        )
+        if forms is None:
+            forms = _power_forms(model)
+        own, da = forms[atom.source_id]
         for other in model.atoms:
             if other.center == atom.center:
                 continue
-            theirs = (
-                *(-2 * x for x in other.center),
-                sum((x * x for x in other.center), Fraction())
-                - (other.radius + model.probe) ** 2,
-            )
-            difference = tuple(a - b for a, b in zip(own, theirs))
-            planes.add(_canonical((*difference[:3], -difference[3])))
+            theirs, db = forms[other.source_id]
+            x, y, z, rhs = (a * db - b * da for a, b in zip(own, theirs, strict=True))
+            divisor = gcd(x, y, z, rhs)
+            planes.add((x // divisor, y // divisor, z // divisor, rhs // divisor))
     return tuple(sorted(planes))
 
 
@@ -79,11 +96,14 @@ def _pairs(raw: object, size: int) -> list[tuple[int, int]]:
 
 
 def _geometric_edges(
-    vertices: tuple[tuple[Fraction, Fraction, Fraction], ...],
+    vertices: list[tuple[tuple[int, ...], int]],
     planes: tuple[tuple[int, int, int, int], ...],
 ) -> list[tuple[int, int]]:
     """Enumerate plane-pair lines, independently of producer vertex-pair ranks."""
-    on = [{i for i, v in enumerate(vertices) if _evaluate(p, v) == 0} for p in planes]
+    on = [
+        {i for i, (v, d) in enumerate(vertices) if _dot(p, v) == p[3] * d}
+        for p in planes
+    ]
     edges = set()
     for a, b in combinations(range(len(planes)), 2):
         if not any(_cross(planes[a][:3], planes[b][:3])):
@@ -125,11 +145,35 @@ def _partition(raw: object, expected: list[list[int]], size: int) -> None:
         raise ValueError('Component partition differs from complete checked incidence')
 
 
-def _integer_coordinates(values: tuple[Fraction, ...]) -> tuple[tuple[int, ...], int]:
-    denominator = lcm(*(v.denominator for v in values))
-    return tuple(
-        v.numerator * (denominator // v.denominator) for v in values
-    ), denominator
+def _edge_clear(
+    start: tuple[tuple[int, ...], int],
+    end: tuple[tuple[int, ...], int],
+    balls: Iterable[tuple[tuple[int, ...], int]],
+) -> bool:
+    """Check every ball on a segment already admitted to the convex domain."""
+    (x, y, z), da = start
+    (bx, by, bz), db = end
+    ax, ay, az = x * db, y * db, z * db
+    dx, dy, dz = bx * da - ax, by * da - ay, bz * da - az
+    length2 = dx * dx + dy * dy + dz * dz
+    scale = da * db
+    for (cx, cy, cz, r), dc in balls:
+        # Displacement to the atom in units of 1/(da db dc). The
+        # segment direction still uses 1/(da db), so dc cancels
+        # from the strict interior distance comparison.
+        u, v, w = cx * scale - ax * dc, cy * scale - ay * dc, cz * scale - az * dc
+        power = u * u + v * v + w * w - (r * scale) ** 2
+        if power <= 0:
+            return False
+        projection = u * dx + v * dy + w * dz
+        if projection <= 0:  # Also covers zero length.
+            continue
+        if projection >= length2 * dc:
+            if power + (length2 * dc - 2 * projection) * dc <= 0:
+                return False
+        elif power * length2 <= projection**2:
+            return False
+    return True
 
 
 def _power_numerator(
@@ -146,15 +190,14 @@ def _power_numerator(
 
 
 def _checked_free_vertices(
-    vertices: tuple[tuple[Fraction, Fraction, Fraction], ...],
+    vertices: list[tuple[tuple[int, ...], int]],
     planes: tuple[tuple[int, int, int, int], ...],
     owner: Optional[int],
     expanded_balls: dict[int, tuple[tuple[int, ...], int]],
 ) -> list[int]:
     """Check all halfspaces and independently compare quadratic powers."""
     free = []
-    for index, vertex in enumerate(vertices):
-        (x, y, z), denominator = _integer_coordinates(vertex)
+    for index, ((x, y, z), denominator) in enumerate(vertices):
         if any(a * x + b * y + c * z > d * denominator for a, b, c, d in planes):
             raise ValueError('Supporting subset enlarges the true source power cell')
         if owner is None:
@@ -236,6 +279,8 @@ def checked_cells(
         for a in sorted_atoms
     }
     cells = []
+    forms = _power_forms(model)
+    box = set(bounding_planes(model))
     total_vertices = total_edges = steps = 0
     for atom, row in zip(owners, rows):
         if stop_check is not None:
@@ -283,7 +328,7 @@ def checked_cells(
             raise ValueError(
                 'A strictly dominated coincident cell needs its infeasibility witness'
             )
-        planes = _planes(model, atom)
+        planes = _planes(model, atom, forms=forms)
         steps += len(planes)
         if steps > limits.max_clip_steps:
             raise ValueError('Power-cell constraint budget exceeded')
@@ -291,7 +336,7 @@ def checked_cells(
         if not 6 <= len(ids) <= limits.max_support_planes:
             raise ValueError('Power-cell support budget exceeded')
         kept = tuple(planes[i] for i in ids)
-        if not set(bounding_planes(model)) <= set(kept):
+        if not box <= set(kept):
             raise ValueError('Cell boundedness enclosure is omitted')
         vertices = _vertices(
             kept,
@@ -306,10 +351,11 @@ def checked_cells(
             or tuple(decode_point(v) for v in row['vertices']) != vertices
         ):
             raise ValueError('Complete power-cell vertex inventory differs')
+        scaled = [_integer_coordinates(v) for v in vertices]
         free = _checked_free_vertices(
-            vertices, planes, None if atom is None else atom.source_id, expanded_balls
+            scaled, planes, None if atom is None else atom.source_id, expanded_balls
         )
-        edges = _geometric_edges(vertices, kept)
+        edges = _geometric_edges(scaled, kept)
         if _pairs(row['edges'], len(vertices)) != edges:
             raise ValueError('Complete geometric edge inventory differs')
         if _indices(row['free_vertices'], len(vertices)) != free:
@@ -320,7 +366,7 @@ def checked_cells(
             for i, j in edges
             if i in available
             and j in available
-            and segment_is_free(model, vertices[i], vertices[j])
+            and _edge_clear(scaled[i], scaled[j], expanded_balls.values())
         ]
         if _pairs(row['free_edges'], len(vertices)) != free_edges:
             raise ValueError('Free whole-edge inventory differs')
@@ -338,6 +384,7 @@ def checked_cells(
                 'vertices': vertices,
                 'free_vertices': free,
                 'free_edges': free_edges,
+                'support_planes': kept if free else (),
             }
         )
     return cells
@@ -347,6 +394,14 @@ def check(
     model: Model, certificate: object, *, limits: PowerLimits = PowerLimits()
 ) -> dict[str, Any]:
     """Check complete all-atom cells, edges, free regions and boundary incidences."""
+    result, _ = _check_with_geometry(model, certificate, limits=limits)
+    return result
+
+
+def _check_with_geometry(
+    model: Model, certificate: object, *, limits: PowerLimits = PowerLimits()
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Return fresh geometry only after checking the entire partition."""
     cert = _record(
         certificate,
         {
@@ -390,7 +445,8 @@ def check(
     _partition(cert['components'], groups, len(points))
     boundary = domain_planes(model)
     faces = [
-        {i for i, p in enumerate(boundary) if _evaluate(p, v) == 0} for v in points
+        {i for i, p in enumerate(boundary) if _dot(p, v) == p[3] * d}
+        for v, d in map(_integer_coordinates, points)
     ]
     patches = _parts(
         [i for i, f in enumerate(faces) if f],
@@ -406,21 +462,20 @@ def check(
         node_set = set(nodes)
         supports = []
         for cell in cells:
-            for face_index, plane in enumerate(boundary):
-                local = [
-                    i
-                    for i in cell['free_vertices']
-                    if node_id[cell['vertices'][i]] in node_set
-                    and _evaluate(plane, cell['vertices'][i]) == 0
-                ]
-                if local:
-                    supports.append(
-                        {
-                            'atom_id': cell['atom_id'],
-                            'domain_plane_index': face_index,
-                            'local_free_vertex_ids': local,
-                        }
-                    )
+            by_face: dict[int, list[int]] = {}
+            for i in cell['free_vertices']:
+                node = node_id[cell['vertices'][i]]
+                if node in node_set:
+                    for face_index in faces[node]:
+                        by_face.setdefault(face_index, []).append(i)
+            for face_index, local in sorted(by_face.items()):
+                supports.append(
+                    {
+                        'atom_id': cell['atom_id'],
+                        'domain_plane_index': face_index,
+                        'local_free_vertex_ids': local,
+                    }
+                )
         boundary_patches.append(
             {
                 'patch_id': f'PATCH-{index + 1}',
@@ -477,7 +532,7 @@ def check(
         'precision_status': 'not_requested',
         'construction': 'power-skeleton-caps/1',
         'power_limits': limits.to_record(),
-    }
+    }, cells
 
 
 def _locate(
