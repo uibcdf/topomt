@@ -89,3 +89,60 @@ def test_offset_sphere_subdivision_contains_all_ten_analytic_integrals():
         assert result.values[i].upper < 0
     for i in (2, 5, 8):
         assert result.values[i].lower > 0
+
+
+def test_power_flux_and_signed_origin_shift_recover_the_two_hemispheres():
+    from devtools.benchlab import moment_flux as flux
+
+    cut = CENTER[0]
+    left = Box(BOX.lower, point((cut, *BOX.upper[1:])))
+    right = Box(point((cut, *BOX.lower[1:])), BOX.upper)
+    total = flux.integrate(SPHERE)
+    west = flux.integrate(SPHERE, left)
+    east = flux.integrate(SPHERE, right)
+    encloses(total, analytic())
+    encloses(west, analytic(hi=cut))
+    encloses(east, analytic(lo=cut))
+    encloses(flux.add(west, east), analytic())
+    for row in (west, east, total):
+        bounds.require_width(row, F(1, 10**12))
+    origin = point((-0.125, 0.25, -0.375))
+    shifted = flux.integrate(SPHERE, origin=origin)
+    encloses(flux.translate(shifted, origin), analytic())
+
+
+def test_empty_full_and_very_thin_finite_supports():
+    from devtools.benchlab import moment_flux as flux
+
+    encloses(flux.integrate(FREE), analytic(sphere=False))
+    assert flux.integrate(COVERED) == bounds.ZERO
+    assert (
+        flux.integrate(SPHERE, Box(point((2, 2, 2)), point((3, 3, 3)))) == bounds.ZERO
+    )
+    thin = flux.integrate(SPHERE, THIN)
+    encloses(thin, analytic(hi=THIN.upper[0], sphere=False))
+    assert thin[0].lower > 0 and thin[1].upper < 0
+
+
+def test_triangle_in_a_center_plane_still_carries_moment_flux():
+    from devtools.benchlab import moment_flux as flux
+
+    triangle = (point((0, 0, 0)), point((0, 1, 0)), point((0, 0, 1)))
+    forward = flux.triangle_moments(ORIGIN, F(1, 4), triangle)
+    back = flux.triangle_moments(ORIGIN, F(1, 4), triangle[::-1])
+    assert forward[0] == _exact(0)
+    assert forward[1].lower > 0
+    encloses(flux.add(forward, back), bounds.ZERO)
+
+
+def test_octant_cut_by_three_center_planes_has_known_cross_moments():
+    from devtools.benchlab import moment_flux as flux
+
+    cube = Box(ORIGIN, point((1, 1, 1)))
+    model = replace(SPHERE, atoms=(Atom(0, ORIGIN, F(7, 8)),), domain=cube)
+    pi = _pi(90)
+    v = _exact(1) - pi * _exact(F(1, 6))
+    m = _exact(F(1, 2)) - pi * _exact(F(1, 16))
+    d = _exact(F(1, 3)) - pi * _exact(F(1, 30))
+    xy = _exact(F(1, 4) - F(1, 15))
+    encloses(flux.integrate(model), [v, m, m, m, d, xy, xy, d, xy, d])
