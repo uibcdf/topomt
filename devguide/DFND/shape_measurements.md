@@ -62,11 +62,13 @@ This uncertainty pertains to arithmetic at fixed input.
 
 ## Resume here
 
-1. The island's 244 supporting planes exceed the standard hull limit
-   before measurements start. Its previous topology evidence remains
-   valid. Follow the [review](reference_validator_review_2026_12_14.md#island-and-the-cost-of-validating-a-hull)
-   and preserve the registered hull identity and both probe radii.
-   No island shape archive was produced.
+1. Run `shape_study` on `void_with_island` at both registered probe
+   radii. Its 244 triangular facets now pass the [bounded incidence
+   proof](reference_validator_exact_geometry.md#the-triangular-case).
+   The [two topology replays](../evidence/reference_validator_geometry_2026_12_14/README.md)
+   preserve the registered model identities. The standard 192-plane
+   limit remains in force elsewhere. Check the centroid, free witnesses
+   and directions before accepting an island shape archive.
 2. The centroid enclosures of `east_2+east_3` and `west_1+west_2`
    straddle the internal x planes at 7.5 and −5 Å on both models.
    The single-box inclusion test conservatively returns `unresolved`.

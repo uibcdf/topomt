@@ -29,12 +29,13 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Resume [step 3 at the island and the two box seams](shape_measurements.md#resume-here).
-The [validator review](reference_validator_review_2026_12_14.md)
-explains the ordinary 192-facet refusal and the prior bounded
-244-facet run. The shape study has archived gates, tubes, both
-staggered models and the flattened void. The BenchLab reader is
-still pending. Stop for discussion on a conflict with independent
-geometry. Keep both Y cuts and automatic chamber boundaries open.
+The [checked triangular hull](reference_validator_exact_geometry.md)
+now admits the island's 244 facets under an explicit allowance. Both
+archived topology certificates pass. The island still needs its own
+shape measurement. The shape study has archived gates, tubes, both
+staggered models and the flattened void. The BenchLab reader is still
+pending. Stop for discussion on a conflict with independent geometry.
+Keep both Y cuts and automatic chamber boundaries open.
 
 **Signed moments, 2026-12-14.** [Step 2 in BenchLab](../../docs/content/benchlab/synthetic/separated_gates/local_moments.md)
 passed on the analytic controls, six-carbon gates and paired throats.

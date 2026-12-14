@@ -7,6 +7,12 @@ have complete topology and satisfied k=24 total/per-region requests. This is
 not a supported public detector or universal per-region admission. The [implementation plan](../../devguide/DFND/physical_reference_validator_implementation.md)
 retains the remaining scientific gates.
 
+The [14 December geometry checks](../../devguide/DFND/reference_validator_exact_geometry.md)
+cover the optional 244-facet triangular source hull, integer all-atom
+edge clearance and reuse of checked geometry within an analytic solve.
+The [single-case replay](../../devguide/evidence/reference_validator_geometry_2026_12_14/README.md)
+compares a fresh reader with archived scientific fields.
+
 The [performance continuation](../../devguide/DFND/reference_validator_performance_plan.md)
 now includes `verify.context.CheckedTopology` for immutable in-process queries
 and `power_runs.PowerSession` for incrementally checked source cells. Both
@@ -461,6 +467,10 @@ empty, point, edge, face and full-dimensional outcomes. Returned geometric
 volume is not probe-accessible volume; physical free topology is not computed.
 
 See the [proof, receiving and scope](../../devguide/DFND/reference_validator_hull_checkpoint.md).
+For the island, pass `hull_limits=HullLimits(max_triangular_facets=244)`
+to `Model.with_center_hull` or `Model.from_record`. Only a verified
+triangular source boundary qualifies. General halfspace intersections,
+box clipping and ordinary commands keep the original ceilings.
 The center-only route consumes coordinates. The separate steric integration
 below retains all atoms/radii/probe while using that independently checked hull.
 The complete subdivision engine still admits only boxes/tetrahedra.

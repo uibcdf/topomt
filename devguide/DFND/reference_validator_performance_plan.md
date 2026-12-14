@@ -1,9 +1,9 @@
 # Reference validator: performance implementation plan
 
 **14 December 2026.** The [serial review](reference_validator_review_2026_12_14.md)
-updates S1 and proposes the next S3/S5 experiments. Reproduce the large
-hull within an explicit budget, keep independent all-atom predicates and
-measure end-to-end cost and memory before revisiting worker counts.
+led to [exact geometry changes](reference_validator_exact_geometry.md)
+and a [fresh saved-proof comparison](../evidence/reference_validator_geometry_2026_12_14/README.md).
+S1, S3 and S5 have additional evidence. The broader acceptance gates remain.
 
 **Forgejo continuation — 2026-11-20.** Follow the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) with
@@ -204,9 +204,9 @@ deferred with its measured reason and revisit condition in #76.
 | --- | --- | --- | --- |
 | S1 | Reproducible cost breakdown and equivalence protocol | Existing serial baseline | Partial: matched phase/call pilot; full accounting pending |
 | S2 | Checked immutable context and incremental progress reuse | S1 | Delivered for tested in-process query/session scope |
-| S3 | Exact invariant reuse and incremental volume accounting | S1/S2 | Partial: volume ledger delivered; wider invariants pending |
+| S3 | Exact invariant reuse and incremental volume accounting | S1/S2 | Partial. Volume ledger, prepared affine forms and reuse of verified faces across precision increases |
 | S4 | General certified boundary integration and precision receiving | A--F D/E; S1 measurements | Delivered: all 19 original total/per-region requests and selected controls; wider admission separate |
-| S5 | Measured exact geometry acceleration, optionally Rust | S1--S4 serial gates | Partial: denominator control and measured integer dyadic atan; optional Rust deferred |
+| S5 | Measured exact geometry acceleration, optionally Rust | S1--S4 serial gates | Partial. Triangular incidence, all-atom integer edges, denominator control and integer dyadic atan. Rust remains optional |
 | S6 | Bounded parallel power-cell construction/checking | Qualified serial route; S1/S2 | Delivered for controlled failures/resume and three original one/two-worker Models; full parallel panel/four workers separate |
 | S7 | Bounded parallel integration with verified ownership | S4/S6 | Delivered: canonical analytic frontier and selected failure/resume controls; later saved-proof verification covers 19 originals/25 controls in serial/two-worker modes; wider construction/resume separate |
 | S8 | End-to-end qualification, evidence and operating guide | Selected preceding stages | Partial: 19 original saved proofs in serial/two-worker modes; selected repeated four-worker analytic pilot/controls, fresh reading and storage reliability delivered; broader construction/resume/panel and public gates open |

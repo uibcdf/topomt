@@ -1,5 +1,9 @@
 # Reference validator review, 14 December 2026
 
+**Historical review.** See the [subsequent implementation](reference_validator_exact_geometry.md)
+and its [measured scope](../evidence/reference_validator_geometry_2026_12_14/README.md)
+for the current reader.
+
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41) ·
 [Performance plan](reference_validator_performance_plan.md) ·
 [Current BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)

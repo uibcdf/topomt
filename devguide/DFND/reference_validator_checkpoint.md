@@ -1,9 +1,10 @@
 # Exact reference-validator foundation: source checkpoint
 
 **14 December 2026.** The [reader and performance review](reference_validator_review_2026_12_14.md)
-records a fresh 209-atom replay, the island's separate hull envelope and
-isolated tests of exact segment and facet checks. The ordinary reader and
-the scope of accepted evidence remain unchanged.
+is followed by [implemented geometry checks](reference_validator_exact_geometry.md)
+and [saved-proof replay](../evidence/reference_validator_geometry_2026_12_14/README.md).
+The island's 244 triangular facets can now be checked with an explicit
+allowance. The ordinary 192-plane budget and the precision requests stand.
 
 **Forgejo continuation — 2026-11-20:** read the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) and
@@ -12,8 +13,9 @@ GitHub remains unavailable. Both additional 172/209-atom cell inventories
 were recovered. The [larger-system checkpoint](../evidence/reference_validator_larger_systems_v1/README.md)
 now records both independently checked complete references and 20 accepted
 benchmark commands. Four workers reduce elapsed medians by about 9–10% over
-serial on these fixed inputs. Geometry and frontier admission still dominate
-the cost. Earlier receiving below retains its original source and evidence
+serial on these fixed inputs. Geometry and frontier admission dominated
+that earlier run. The new serial read of the deeper well spends most of
+its time integrating. Earlier receiving below retains its original source and evidence
 scope. The current validator tracker is
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41).
 

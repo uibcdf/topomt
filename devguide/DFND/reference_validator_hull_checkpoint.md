@@ -40,7 +40,13 @@ halfspaces `n_i*x <= d_i`. It supplies source anchors and boundedness witnesses.
 No Qhull, SciPy, CGAL or cddlib code executes in this route. Existing public
 TopoMT convex-hull metrics retain their own behavior and attribution.
 
-The checker does not import that incremental constructor. It proves:
+The independent reader first checks full dimension, containment and
+boundedness. As of 14 December 2026 it can prove completeness by
+[triangular incidence](reference_validator_exact_geometry.md#the-triangular-case)
+when all centers are distinct and each supporting plane has exactly
+three source positions. In this case an incomplete adjacency rejects
+the hull. The following full intersection argument remains the general
+proof for other inputs and the basis for clipping.
 
 1. **Full dimensionality and containment.** Four original centers have a
    nonzero affine determinant. Each supporting plane contains three

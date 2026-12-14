@@ -130,9 +130,10 @@ power has numerator $\lVert sX-dC\rVert^2-(dR)^2$ over $d^2s^2$. Compare two
 balls by cancelling the common $d^2$ and cross multiplying by their $s^2$
 factors. This independently checks the power ordering against every atom,
 including ties. Once the owner is verified to minimize the power, its
-positive sign gives strict free-vertex membership. Whole edges still use
-the independent all-atom segment predicate. This avoids repeated rational
-reductions without introducing a tolerance or omitting any source atom.
+positive sign gives strict free-vertex membership. Verified convex cells
+admit the [integer all-atom segment test](reference_validator_exact_geometry.md#independent-segment-and-face-checks).
+General point-to-point paths retain explicit domain tests and rational
+projection. Both exclude tangency.
 
 Region supports are recoverable through source cells, strict sphere exclusion
 and vertex-component membership. A free anchor is assigned using the checked
