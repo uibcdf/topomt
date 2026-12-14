@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-12.** The indicator counts completed stages or studies. Each row
+**2026-12-14.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,12 +27,36 @@ Keep stage 5 open. Distinguish a throat (local constriction), a
 window (transition between chamber and arm) and a mouth (exterior
 opening in this study). The [reference audit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/fixed_sections.md#how-much-does-the-reference-tell-us)
 finds four valid partitions with the same attachments in the tighter
-geometry. Next compare the space on either side of a section over
-a declared physical distance. Register how to distinguish an
-expanding chamber from a repeating arm, when to abstain and a
-separate transfer case. Keep the matched edits, asymmetric windows
-and five triangulations. Retain alternative cuts for review.
+geometry. Next measure the volume common to those four chamber
+interiors and the volume whose membership depends on the cut.
+Preserve each partition and its attachments. Compare the tighter
+and wider models before and after applying the original local tests.
+Include the five meshes and a single-cut control. These bounds
+describe the candidate family only.
 Discuss the scientific interpretation before changing DFND or promotion.
+
+**Paired volumes, 2026-12-14.** [The signed volume contrast](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides.md)
+separates three identical contours in the original arm. At a probe
+diameter it matches 16 of 24 measured labels including repeated meshes,
+12 of 16 counting the tighter chamber once. The short arm has incomplete
+support and the separate uniform tube has no selection. A change to
+the distal throat can move the chosen plane. Three of four stable
+choices over all lengths miss the design. In the reserved geometry
+the independent hull check agrees with the strict Python DFN and
+the public result contains one channel and four mouths.
+The [study record](../pending_proposals/dfnd_channel_junctions.md#equal-lengths-on-either-side-2026-12-14)
+keeps the checks, interpretation and reproduction commands.
+
+On Ixtlilton in `MolI_dev@3.14`, measuring the paired volumes took
+162 s wall time on one CPU and checking the reserved geometry took
+32 s. Both peaked below 164 MiB RSS. The 118 focused tests passed
+in 83 s wall time below 362 MiB RSS. They replay selected volume
+calculations and the native transfer against frozen evidence.
+Ruff, focused mypy and both offline indexes passed. Strict HTML
+used cached Sphinx extensions. The four downloads reproduced the
+notebook output streams and the figure matched the executed kernel
+output. Rust parity, full-suite and package checks remain separate
+under #74 and #81.
 
 **Section shape, 2026-12-12.** The [matched edits](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape.md)
 separate moving the construction window from tightening a distal

@@ -99,6 +99,9 @@ we still need to examine **what lies on either side of the section**.
 In particular, the [four admissible partitions](fixed_sections.md#how-much-does-the-reference-tell-us)
 remain available for review.
 
+Next, [measure the connected volume on both sides](window_sides.md)
+and see how the choice changes with the distance from each plane.
+
 ## Reproduce the study
 
 The figure uses a grid for display. The measurements enclose area
@@ -117,4 +120,5 @@ python -m pytest -q tests/test_window_shape.py
 
 window_shape_protocol
 inspect_window_shape
+window_sides
 ```

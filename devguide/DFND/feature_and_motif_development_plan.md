@@ -891,11 +891,23 @@ automatic detector before the full procedure can be called graph-only.
    The [matched shape study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_shape.md)
    distinguishes an elongated slot from a balanced section, but
    three identical contours give no local preference. A single
-   asymmetric wall edit moves the prediction. Next test the change
-   in available space on the two sides of a section, with distance
-   measured in physical units. Keep repeated passages and the
-   one-sided perturbation as controls. Report ties and abstentions
-   separately from unique choices.
+   asymmetric wall edit moves the prediction. [Equal lengths on both
+   sides](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides.md)
+   recover both asymmetric windows at one probe diameter. In the
+   extended chamber, tightening the distal throat changes the chosen
+   plane without moving the window. Even a stable choice at three
+   lengths can select an internal neck.
+6. **Measure what the admissible cuts share.** For the four original
+   east/north combinations, retain the alternatives before and
+   after the local tests. Intersect their chamber supports and
+   compare with the union. Carry through arm attachments, the
+   ambiguous spans and their bounded volumes. A union can contain
+   incompatible choices. Keep the actual set of partitions and
+   identify which admit each span together. Verify a single
+   admissible cut as a control and check the five meshes at
+   fixed physical support. These bounds depend on the chosen
+   candidates. Do not infer a unique boundary or assign a
+   probability to each alternative by counting partitions.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component

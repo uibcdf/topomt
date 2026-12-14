@@ -1608,3 +1608,64 @@ the frozen reference and check the translated support boxes.
 python -m devtools.benchlab.window_shape sections.json.gz
 python -m pytest -q tests/test_window_shape.py tests/test_local_chamber_windows.py
 ```
+
+## Equal lengths on either side, 2026-12-14
+
+The [protocol](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides_protocol.md)
+was frozen in `33dabcb` and the [measurements](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides_v1.json.gz)
+in `30551b1` before scoring. The [BenchLab study](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides.md)
+uses known axes and internal layers, with the same 56 planes on the
+previous panel. It adds the shifted, tapered and short arms, a uniform
+negative control and a new combination with an asymmetric window at
+5 Å. The primary length is one probe diameter, fixed in advance.
+
+For each plane, require a single free patch in the square. If its
+axis point is blocked, use an exact free patch witness. Check the
+two boxes with that same witness. Retain only the connected volume
+incident to the witness on each side and report total free volume
+separately. The boxes can overlap those of other candidates. Their
+volumes cannot be summed to recover a chamber volume.
+
+Of 207 plane and length pairs, 205 have complete support. Source IDs
+map to the sorted atoms of each directed box after exclusion of
+disjoint balls, translation, axial reflection and coordinate
+permutation. The 410 sides require 151 distinct local checks with
+identical geometry and witness reused. The tests compare original
+and local coordinates in the north and displaced west arms, and
+exercise a separate box with disconnected corners. The paired
+contrast takes opposite volume endpoints. We report a positive
+choice only on strict separation.
+
+At a diameter the registered selector recovers 16 of 24 measured
+window labels, or 12 of 16 after dropping the four extra meshes.
+The short arm cannot admit the outer box. In the uniform tube all
+nine intervals contain zero. The five meshes agree in choice and
+have intersecting volume bounds on both arms at all three lengths.
+Only one of the four scale-stable choices matches its design.
+
+In the extended chamber the two boxes at 2.5 Å and the inner box
+at 5 Å have identical local inputs before and after tightening
+the throat at 7.5 Å. The 5 Å outer volume falls from 1.976 to
+1.427 Å³, changing the chosen plane from 2.5 to 5 Å. Both designs
+put the window at 5 Å. The new transfer selects 5 Å at a diameter
+and 2.5 Å at both shorter lengths. Its independent box and hull
+have one component and four openings each. The Python DFN and
+public result retain one four-mouth channel with 61 local regions.
+
+A retrospective comparison on the previous 21 arm observations
+finds no agreement where elongation alone selected a unique plane.
+All eleven shared matches depend on an innermost tie convention.
+Retain both measurements as descriptors. Neither justifies changes
+to chamber membership or to the native public catalogue.
+
+The next comparison should first quantify membership across the
+admissible cuts, preserving the four alternatives and any dependencies
+among arms. See the [stage 5 plan](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them).
+Reproduce the volume measurements in disposable storage. The
+evaluation uses the frozen archive and repeats the transfer check.
+
+```sh
+python -m devtools.benchlab.window_sides measured.json.gz
+python -m devtools.benchlab.window_side_evaluation checked.json.gz
+python -m pytest -q tests/test_window_sides.py tests/test_window_side_evaluation.py
+```
