@@ -103,3 +103,34 @@ def test_unresolved_line_is_not_created_by_rounding_the_report():
     lo, hi = result['variance_nm2'][:2]
     if F(lo[0]) <= F(hi[1]):
         assert result['axes'][:2] == [None, None]
+
+
+def test_closed_union_must_cover_the_entire_centroid_enclosure():
+    model = _cube((1, 1, 1))
+    center = [['-1/2', '1/2'], ['-1/3', '1/3'], ['-1/7', '1/7']]
+
+    def column(x0, x1, y0=-1, y1=1):
+        return Box(point((x0, y0, -1)), point((x1, y1, 1)))
+
+    left, right = column(-1, 0), column(0, 1)
+    for boxes in (
+        [right, left],
+        [left, column(0, 1, -1, 0), column(0, 1, 0, 1)],
+        [left, left, column(F(-1, 7), 1)],
+    ):
+        assert shape.clearance(model, center, boxes) == 'free'
+    # Even all eight corners and the midpoint can miss a narrow gap.
+    for boxes in (
+        [left, column(F(1, 2**110), 1)],
+        [left, column(0, 1, -1, F(1, 4))],
+        [left, column(0, 1, -1, 0), column(0, 1, F(1, 5), 1)],
+        [left],
+    ):
+        assert shape.clearance(model, center, boxes) == 'unresolved'
+    assert shape.clearance(model, center, []) == 'outside'
+    assert shape.clearance(model, center, [column(F(3, 4), 1)]) == 'outside'
+    assert shape.clearance(model, [['0', '0']] * 3, [left]) == 'free'
+    assert shape.clearance(model, [*center[:2], ['0', '0']], [left, right]) == 'free'
+    assert (
+        shape.clearance(model, [*center[:2], ['0', '2']], [left, right]) == 'unresolved'
+    )

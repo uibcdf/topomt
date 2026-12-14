@@ -147,6 +147,25 @@ def describe(raw: tuple) -> dict:
     )
 
 
+def _covered(xyz: list[_Interval], boxes: list[Box], axis: int = 0) -> bool:
+    """Cover a closed enclosure by exact slabs, retaining degenerate axes."""
+    if not boxes:
+        return False
+    if axis == len(xyz):
+        return True
+    lo, hi = xyz[axis].lower, xyz[axis].upper
+    # Within each open slab the active boxes are constant. As boxes are
+    # closed, the same boxes cover both endpoints. A point needs its own test.
+    cuts = sorted(
+        {x for box in boxes for x in (box.lower[axis], box.upper[axis]) if lo < x < hi}
+    )
+    for a, b in zip([lo, *cuts], [*cuts, hi], strict=True):
+        active = [box for box in boxes if box.lower[axis] <= a and b <= box.upper[axis]]
+        if not _covered(xyz, active, axis + 1):
+            return False
+    return True
+
+
 def clearance(model: Model, center_nm: list, boxes: list[Box] | None = None) -> str:
     """Test a full centroid enclosure against a hull, optional boxes and every ball.
 
@@ -170,15 +189,10 @@ def clearance(model: Model, center_nm: list, boxes: list[Box] | None = None) -> 
                 for x, lo, hi in zip(xyz, box.lower, box.upper, strict=True)
             )
 
-        def contains(box):
-            return all(
-                lo <= x.lower and x.upper <= hi
-                for x, lo, hi in zip(xyz, box.lower, box.upper, strict=True)
-            )
-
-        if not any(map(overlaps, boxes)):
+        candidates = [box for box in boxes if overlaps(box)]
+        if not candidates:
             return 'outside'
-        inside &= any(map(contains, boxes))
+        inside &= _covered(xyz, candidates)
     for a in model.atoms:
         r2 = (a.radius + model.probe) ** 2
         d2 = sum(
