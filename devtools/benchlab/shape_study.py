@@ -173,8 +173,12 @@ def paired() -> dict:
     return result
 
 
-def run(case: str) -> dict:
+def run(case: str, *, probe: float | None = None) -> dict:
     """Bind one observation to the shape study protocol."""
+    if probe is not None and (
+        case not in ('oblate_void', 'void_with_island') or probe not in (1.4, 2.2)
+    ):
+        raise ValueError('Only a registered cavity probe may be selected')
     protocol = Path(__file__).resolve().parents[2] / 'devguide/DFND/shape_protocol.md'
     if sha256(protocol.read_bytes()).hexdigest() != PROTOCOL:
         raise ValueError('Changed shape protocol')
@@ -184,10 +188,14 @@ def run(case: str) -> dict:
         from devtools.benchlab.chamber_shape import chamber
 
         result = chamber(case)
+    elif case == 'seams':
+        from devtools.benchlab.chamber_shape import seams
+
+        result = seams()
     else:
         from devtools.benchlab.cavity_shape import cavity
 
-        result = cavity(case)
+        result = cavity(case, probe=probe)
     return dict(
         schema='topomt.benchlab.shape/1',
         case=case,
@@ -203,8 +211,12 @@ def run(case: str) -> dict:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        'case', choices=['paired', 'wide', 'tight', 'oblate_void', 'void_with_island']
+        'case',
+        choices=['paired', 'wide', 'tight', 'seams', 'oblate_void', 'void_with_island'],
     )
     parser.add_argument('output', type=Path)
+    parser.add_argument(
+        '--probe', type=float, choices=(1.4, 2.2), help='Cavity probe radius in Å'
+    )
     args = parser.parse_args()
-    _write(args.output, run(args.case))
+    _write(args.output, run(args.case, probe=args.probe))

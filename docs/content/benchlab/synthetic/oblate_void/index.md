@@ -12,6 +12,10 @@ At 1.4 Å the exact model contains two enclosed regions. The nominal disk center
 
 At 2.2 Å expanded atom balls cover the entire hull. DFND retains all 1,063 full-dimensional dry tetrahedra for analysis of the solid side.
 
+Each void can hold the smaller probe at its own centroid. Their
+volume-weighted mean is blocked. [Compare the two centroids with the
+island case](../void_with_island/shape.md).
+
 The [system notebook](system.ipynb) shows the reference geometry. The [DFND notebook](dfnd.ipynb) checks native and public receiving for both backends.
 {download}`Reference summary <reference_v1.json>`.
 

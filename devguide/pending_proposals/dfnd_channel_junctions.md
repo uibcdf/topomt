@@ -1817,8 +1817,10 @@ motif decision remain open.
 
 ## Shape on fixed supports, 2026-12-14
 
-The [partial measurement record](../DFND/shape_measurements.md)
-distinguishes variation across five equivalent meshes from the effect
-of moving the chamber limits. The island and two arm centroid checks
-remain open at the [validator review](../DFND/reference_validator_review_2026_12_14.md).
-No change to chamber selection or public features follows.
+The [measurement record](../DFND/shape_measurements.md) distinguishes
+variation across five equivalent meshes from the effect of moving the
+chamber limits. The [island and arm checks](../../docs/content/benchlab/synthetic/void_with_island/shape.md)
+complete spatial step 3. The two island centroids are blocked and all
+40 chamber or arm centroids pass the union and clearance checks. The
+accepted measurements leave chamber selection and public features
+unchanged. Continue with [checked paths on the four-ring tube](../DFND/spatial_characterization_itinerary.md#4-follow-a-corridor).

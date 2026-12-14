@@ -14,6 +14,10 @@ At 1.4 Å the island obstructs the chord between the two sides. The independent 
 
 At 2.2 Å all three selected positions are blocked. The complete partition still finds one enclosed region, marked by its independent representative.
 
+The [shape study](shape.md) checks a different position, the centroid
+of the allowed probe centers. Both probes collide there. Compare the two
+sections and inspect the separate free witness at each radius.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 
@@ -22,4 +26,5 @@ The [system notebook](system.ipynb) shows the independent geometry. The [DFND no
 
 system
 dfnd
+shape
 ```

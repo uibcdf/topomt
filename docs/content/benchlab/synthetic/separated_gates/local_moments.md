@@ -62,8 +62,9 @@ The notebook also checks the sum of each node's two parts against
 its full integral. An independent subdivision into small boxes
 provides a coarser check of each physical half. The tighter bounds
 come from integrating over clipped power cells. These are measurements
-of supplied regions at fixed probe radii. Automatic chamber boundaries
-and principal directions remain open questions.
+of supplied regions at fixed probe radii. The [shape study](../void_with_island/shape.md)
+uses these moments to identify the long principal line of each tube.
+Automatic chamber boundaries remain open.
 
 ```{toctree}
 :hidden:

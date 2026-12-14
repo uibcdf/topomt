@@ -211,3 +211,58 @@ def chamber(variant: str) -> dict:
         families=families,
         supports=supports,
     )
+
+
+SHAPE_INPUTS = {
+    'tight': '7a2fe2636232e37310bb20642e5a5d35d07459db0469a59cfac0dd86b0320d9e',
+    'wide': '2dbfbc9c10d384eef5ac00819d5dbb712f9bc5366a46be5175166d6b8ad061a2',
+}
+
+
+def recheck(variant: str) -> dict:
+    """Recheck all fixed supports on the original graph without reintegration."""
+    digest = SHAPE_INPUTS[variant]
+    archive = _read(cuts.CASE / f'shape_{variant}_v1.json.gz', digest)
+    saved = archive['results']
+    model = cuts.reserve(tighter_north=variant == 'tight')
+    data = native_data(model, backend='python')
+    original = saved['meshes']['original']
+    if (
+        archive['protocol_sha256'] != study.PROTOCOL
+        or saved['source_sha256'] != SOURCE
+        or original['model_sha256'] != model.digest
+        or original['key'] != data.dfn.parameters['result_key']
+    ):
+        raise ValueError('Changed chamber inputs')
+    _, boxes = cuts.clips(cuts.inputs(variant)['partition'])
+    for tag, box in boxes.items():
+        prior = saved['witnesses'][tag]
+        anchor = study.witness(model, data, prior['node'])
+        if anchor != prior or not contains(
+            box, point(list(map(F, anchor['point_nm'])))
+        ):
+            raise ValueError('Changed chamber witness or support')
+    locations = {}
+    for tag, row in saved['supports'].items():
+        raw = moments._load(row['moments'])
+        clips = [boxes[k] for k in row['clips']]
+        obs = study.observation(model, data, raw, boxes=clips)
+        study.agree([row['shape'], obs['shape']])
+        if row['shape']['center_nm'] != obs['shape']['center_nm']:
+            raise ValueError('Changed centroid enclosure')
+        locations[tag] = obs['location']
+    return dict(
+        archive_sha256=digest,
+        key=original['key'],
+        boxes_nm={
+            tag: [list(map(str, box.lower)), list(map(str, box.upper))]
+            for tag, box in boxes.items()
+        },
+        locations=locations,
+    )
+
+
+@attributed('dfnd', route='benchlab')
+def seams() -> dict:
+    """Retain the new location test separately from the frozen shape archives."""
+    return {variant: recheck(variant) for variant in SHAPE_INPUTS}

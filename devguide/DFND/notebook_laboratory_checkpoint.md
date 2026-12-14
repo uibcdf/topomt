@@ -28,14 +28,20 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Resume [step 3 at the island and the two box seams](shape_measurements.md#resume-here).
-The [checked triangular hull](reference_validator_exact_geometry.md)
-now admits the island's 244 facets under an explicit allowance. Both
-archived topology certificates pass. The island still needs its own
-shape measurement. The shape study has archived gates, tubes, both
-staggered models and the flattened void. The BenchLab reader is still
-pending. Stop for discussion on a conflict with independent geometry.
-Keep both Y cuts and automatic chamber boundaries open.
+Start [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
+on the four-ring tube. Register predictions and use supplied endpoints
+and axis before hiding the landmarks. Verify every segment against
+every atom, the selected support and the passage sequence. Stop for
+discussion on any conflict with independent geometry. Keep both Y
+cuts and automatic chamber boundaries open.
+
+**Shape on fixed supports, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/void_with_island/shape.md)
+and the [measurement record](shape_measurements.md) complete step 3
+on the registered controls. Both island centroids are blocked within
+one closed component. A free witness survives at each probe. Checking
+the full union of adjacent boxes resolves the four remaining arm
+centroids without moving any cut. The original archives remain intact.
+The two delivery counts above are unchanged.
 
 **Signed moments, 2026-12-14.** [Step 2 in BenchLab](../../docs/content/benchlab/synthetic/separated_gates/local_moments.md)
 passed on the analytic controls, six-carbon gates and paired throats.

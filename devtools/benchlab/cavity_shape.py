@@ -134,9 +134,10 @@ def profile_at(case: str, radius: float) -> dict:
 
 
 @attributed('dfnd', route='benchlab')
-def cavity(case: str) -> dict:
-    """Compare the two published probes without presupposing a nonempty cavity."""
+def cavity(case: str, *, probe: float | None = None) -> dict:
+    """Measure one or both registered probes, including empty free sets."""
+    radii = (1.4, 2.2) if probe is None else (probe,)
     return dict(
         source_sha256=SOURCES[case],
-        profiles={str(r): profile_at(case, r) for r in (1.4, 2.2)},
+        profiles={str(r): profile_at(case, r) for r in radii},
     )

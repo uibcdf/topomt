@@ -1,6 +1,9 @@
 """Check spatial shape measurements against their frozen supports."""
 
 from fractions import Fraction as F
+from typing import Any
+
+import pytest
 
 from devtools.benchlab import shape_study as study
 
@@ -57,6 +60,18 @@ def test_empty_flattened_void_has_no_shape_or_witness():
 
 
 ARCHIVES = {
+    'seams': (
+        'chamber_with_staggered_arm_closures',
+        '31c6d64da2a0bcd36a196afde4050d33823a5cbb29f4db958bb5efb8e9d5fa04',
+    ),
+    'void_with_island_1_4': (
+        'void_with_island',
+        'ddf6ac270e1a5c18151db76f48c14faf2457e9f55b6f2e7f46c6caac4ae56615',
+    ),
+    'void_with_island_2_2': (
+        'void_with_island',
+        '999e38ceb3a79fe000ae6220b73dc463cf1fe81106fd08dd346aa5253ed46d1a',
+    ),
     'paired': (
         'separated_gates',
         '112503b4ea5474ce38d50be868120fd3feb3248aade410d0bed34811dc7cf212',
@@ -81,7 +96,8 @@ def _saved(name):
 
     directory, digest = ARCHIVES[name]
     record = study._read(STUDIES / directory / f'shape_{name}_v1.json.gz', digest)
-    assert record['case'] == name and record['schema'] == 'topomt.benchlab.shape/1'
+    case = directory if name.startswith('void_with_island_') else name
+    assert record['case'] == case and record['schema'] == 'topomt.benchlab.shape/1'
     assert record['protocol_sha256'] == study.PROTOCOL
     assert record['origin_nm'] == [0, 0, 0] and record['backend'] == 'python'
     assert record['results']['scientific_attribution']['references']
@@ -157,3 +173,109 @@ def test_flattened_void_centroids_and_union_are_distinct_questions():
             ]
         )
     assert record['profiles']['2.2']['union'] is None
+
+
+def test_only_registered_cavity_profiles_can_run_separately():
+    for case, probe in [('paired', 2.2), ('tight', 1.4), ('void_with_island', 1.5)]:
+        with pytest.raises(ValueError, match='probe'):
+            study.run(case, probe=probe)
+    single = study.run('oblate_void', probe=2.2)
+    assert single['results']['profiles'] == {
+        '2.2': _saved('oblate_void')['profiles']['2.2']
+    }
+
+
+def test_island_centroid_and_free_witness_on_each_original_hull():
+    from devtools.benchlab import cavity_shape as cavity
+    from devtools.reference_validator.model import point
+    from devtools.reference_validator.verify.geometry import point_is_free
+
+    name = 'void_with_island'
+    receipt = cavity.catalog.read_reference(name)
+    limits = cavity.HullLimits(max_triangular_facets=244)
+    assert [r['probe_angstroms'] for r in receipt['profiles']] == [1.4, 2.2]
+    for profile in receipt['profiles']:
+        key = str(profile['probe_angstroms'])
+        record = _saved(name + '_' + key.replace('.', '_'))
+        assert record['source_sha256'] == cavity.SOURCES[name]
+        assert list(record['profiles']) == [key]
+        row = record['profiles'][key]
+        assert row['hull_limits'] == limits.to_record()
+        model = cavity.catalog_hull_model(
+            cavity.catalog.PDBS[name], receipt, profile, hull_limits=limits
+        )
+        assert row['model_sha256'] == model.digest
+        assert row['pdb_sha256'] == receipt['pdb_sha256']
+        assert row['counts']['public_families'] == {'void': 1}
+        topo = cavity.catalog.run(name, profile['probe_angstroms'], backend='python')
+        assert row['counts'] == cavity.catalog.inspect(topo, receipt, profile)
+        data = getattr(topo, 'dfnd')
+        assert row['key'] == data.dfn.parameters['result_key']
+        (reference,) = profile['regions']
+        (identity,) = row['components']
+        assert identity == reference['region_id']
+        part = row['components'][identity]
+        assert all(part[k] == v for k, v in row['union'].items())
+        assert part['location']['status'] == 'blocked'
+        center = part['shape']['center_nm']
+        assert study.shape_bounds.clearance(model, center) == 'blocked'
+        raw = study.inputs._load(part['moments'])
+        study.agree([part['shape'], study.shape_bounds.describe(raw)])
+        assert all(
+            axis and F(axis['sin_max']) <= study.shape_bounds.SIN_LIMIT
+            for axis in part['shape']['axes']
+        )
+        anchor = part['witness']
+        assert anchor == study.witness(model, data, anchor['node'])
+        assert anchor['component'] == part['component']
+        assert point_is_free(model, point(list(map(F, anchor['point_nm']))))
+
+
+def test_all_frozen_chamber_centroids_have_checked_membership():
+    from devtools.benchlab import chamber_shape as chambers
+
+    archive = _saved('seams')
+    for variant in ('tight', 'wide'):
+        previous = _saved(variant)
+        reviewed = chambers.recheck(variant)
+        assert archive[variant] == reviewed
+        assert reviewed['archive_sha256'] == ARCHIVES[variant][1]
+        assert len(reviewed['locations']) == len(previous['supports']) == 20
+        changed = set()
+        for tag, location in reviewed['locations'].items():
+            assert location['status'] == 'free'
+            original = previous['supports'][tag]
+            if original['location'] != location:
+                assert original['location'] == {'status': 'unresolved'}
+                changed.add(tag)
+            for label in original['clips']:
+                assert (
+                    location['component'] == previous['witnesses'][label]['component']
+                )
+        assert changed == {'east_2+east_3', 'west_1+west_2'}
+
+
+def test_offline_shape_notebook_accepts_only_the_seven_bound_archives(
+    tmp_path, monkeypatch
+):
+    import json
+    import shutil
+
+    from devtools.benchlab.catalog_topology import STUDIES
+
+    case = STUDIES / 'void_with_island'
+    notebook = json.loads((case / 'inspect_shape.ipynb').read_text())
+    for name, (folder, _) in ARCHIVES.items():
+        filename = f'shape_{name}_v1.json.gz'
+        shutil.copyfile(STUDIES / folder / filename, tmp_path / filename)
+    monkeypatch.chdir(tmp_path)
+    namespace: dict[str, Any] = {}
+    cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
+    for index, cell in enumerate(cells, 1):
+        assert cell['execution_count'] == index
+        assert cell['outputs']
+        exec(''.join(cell['source']), namespace)
+    assert namespace['sources'] == ARCHIVES
+    (tmp_path / 'shape_seams_v1.json.gz').write_bytes(b'changed')
+    with pytest.raises(ValueError, match='Different archive'):
+        namespace['read_shape']('seams')

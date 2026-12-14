@@ -10,6 +10,10 @@ cap radii start at 0.625 Å. After the initial geometry check we
 made a paired variant with those two radii increased to 0.9375 Å.
 Both use the same chamber, arm and witness positions.
 
+The [shape study](../void_with_island/shape.md) compares principal
+spreads across five meshes and twelve chamber boundaries. It also
+checks centroids that straddle an interior measuring plane.
+
 The [protocol](protocol.md) compares full-plane coverage and
 component membership. The candidate positions come from the
 aligned station scan. The independent reference locates the
