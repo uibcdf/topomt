@@ -1846,3 +1846,14 @@ reaches the 2.88645 Å radius bound from the supplied entrance. The
 automatic exit witness still caps the original route at 1.76424 Å.
 Next bound and select points on the two distinct openings. Keep the
 junction question and spatial step 4 open.
+
+## Automatic endpoints and a separating cut, 2026-12-14
+
+The [two opening study](../DFND/automatic_corridor.md) verifies a
+2.93295323 Å limit in the 120° bend. The certificate covers the two
+complete terminal supports at 1.4 Å. The [standalone reader](../../docs/content/benchlab/synthetic/two_chamber_tube/inspect_openings.ipynb)
+checks all 73 separating faces and 6,336 atom–segment distances.
+The viewer also shows three supplied Y arms sharing one point.
+Automatic junction location and both spatial cuts remain open.
+Next register the helix transfer control with both probe sizes and
+distinct routes. Keep step 4 partial.

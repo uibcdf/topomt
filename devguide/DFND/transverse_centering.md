@@ -116,6 +116,9 @@ that the entrance is a constriction when its point is free to move.
 
 ## Next experiment under #179
 
+**Update, 14 December 2026.** The [automatic endpoint and cut study](automatic_corridor.md)
+completed the square and bend controls below. Transfer remains open.
+
 Recover endpoints without the supplied curve. Start with the four
 square rings, then the bend with its original two openings. Keep
 the original trial seeds and the matched-end diagnostic separate.

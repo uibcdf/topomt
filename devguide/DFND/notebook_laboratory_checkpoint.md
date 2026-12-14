@@ -29,11 +29,21 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with [automatic endpoint selection](transverse_centering.md#next-experiment-under-179).
-Register predictions for the two openings and the connecting
-segments. Start with the four square rings, then the 120° bend.
+with the [helical transfer control](automatic_corridor.md#next-control).
+Register both probes, terminal incidence and alternative routes before
+trying to maximize clearance. Do not assume that a single axis
+through the successive turns describes all feasible travel.
 Stop for discussion on any conflict with independent geometry. Keep
 both Y cuts and automatic chamber boundaries open.
+
+**Automatic endpoints and an interior bound, 2026-12-14.**
+[BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/opening_points.md)
+recovers the four-ring centers and an automatic 2.88658 Å bend
+route. A separating cut and a second route establish a 2.93295 Å
+limit for the complete pair of opening supports. The [replay and
+viewer notes](automatic_corridor.md) distinguish these checked paths
+from the supplied Y arms and the current drawing skeleton. Both plan
+counts and public behavior remain unchanged.
 
 **Transverse centering, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/centering.md)
 and the [numerical record](transverse_centering.md) give a fixed-end
