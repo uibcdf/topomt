@@ -1,5 +1,10 @@
 # Exact reference-validator foundation: source checkpoint
 
+**14 December 2026.** The [reader and performance review](reference_validator_review_2026_12_14.md)
+records a fresh 209-atom replay, the island's separate hull envelope and
+isolated tests of exact segment and facet checks. The ordinary reader and
+the scope of accepted evidence remain unchanged.
+
 **Forgejo continuation — 2026-11-20:** read the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) and
 [issue mapping](../ISSUE_TRACKING.md). Internal work resumes via Forgejo;

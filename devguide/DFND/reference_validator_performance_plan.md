@@ -1,5 +1,10 @@
 # Reference validator: performance implementation plan
 
+**14 December 2026.** The [serial review](reference_validator_review_2026_12_14.md)
+updates S1 and proposes the next S3/S5 experiments. Reproduce the large
+hull within an explicit budget, keep independent all-atom predicates and
+measure end-to-end cost and memory before revisiting worker counts.
+
 **Forgejo continuation — 2026-11-20.** Follow the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) with
 [Forgejo #41](https://git.uibcdf.org/MolI/topomt/issues/41) as the current tracker.
