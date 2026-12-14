@@ -5,6 +5,7 @@ from fractions import Fraction as F
 import pytest
 
 from devtools.benchlab import throat_volumes as study
+from devtools.benchlab.junction_profile_study import log_volume_ratio
 from devtools.reference_validator.verify._interval import _exact, _Interval
 
 
@@ -146,3 +147,23 @@ def test_whole_node_ownership_fails_conservation_and_cross_mesh_agreement():
     parts['left']['7'] = parts['whole']['7']
     with pytest.raises(ArithmeticError, match='common'):
         study.reconcile(rows)
+
+
+def test_prepared_log_ratio_agrees_across_meshes_and_independent_rooms():
+    for case in _frozen().values():
+        for k, agreed in case['agreement'].items():
+            # ln(V_right/V_left) is (F_left - F_right) / kBT.
+            def bounds(data):
+                right, left = [study._interval(data[s]) for s in ('right', 'left')]
+                return tuple(map(F, log_volume_ratio(right, left)))
+
+            estimates = [bounds(agreed['weights'])]
+            for mesh in case['meshes'].values():
+                row = mesh['states'][k]
+                estimates.append(bounds(row['totals_nm3']))
+                estimates.append(
+                    bounds({s: row['reference'][s]['volume_nm3'] for s in study.SIDES})
+                )
+            assert (
+                0 < max(lo for lo, hi in estimates) <= min(hi for lo, hi in estimates)
+            )

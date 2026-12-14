@@ -82,6 +82,10 @@ the number of nodes measures its physical size. These artificial
 nested balls test the strict Python DFN on one tube family. Chamber
 boundaries in `Topography` remain an open question.
 
+The [volume experiment](throat_volumes.md) follows the same parent
+and both children to measure how much space each room gains or loses
+when a whole node is assigned to one side.
+
 Reproduce the two records from the checkout with one worker.
 
 ```sh
@@ -94,4 +98,5 @@ python -m devtools.benchlab.buried_split results.json.gz
 
 buried_split_protocol
 inspect_buried_split
+throat_volumes
 ```

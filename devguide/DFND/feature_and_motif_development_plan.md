@@ -3,7 +3,8 @@
 **Status, 2026-12-14.** Stages 1–4 have passed on their declared
 controls. Stage 5 now combines graph evidence with measurements on
 physical supports. Follow the [spatial characterization itinerary](spatial_characterization_itinerary.md)
-for the order of experiments, starting with a plane through a wet node.
+for the order of experiments. A plane through a wet node now has
+paired measurements. Local moments are next.
 Stage 6 retains responsibility for public interpretation.
 
 The first internal query answers a question on
@@ -37,7 +38,7 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stage 5, current experiment.** Start with the [paired throat calculation](spatial_characterization_itinerary.md#1-divide-a-wet-region)
+**Stage 5, current experiment.** Start with [local moments](spatial_characterization_itinerary.md#2-measure-local-moments)
 and the [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
 under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
 Measure the same physical supports across meshes before comparing
@@ -936,9 +937,11 @@ automatic detector before the full procedure can be called graph-only.
    the parent with two descendants and test both contributions
    separately. Treat this as a check of a supplied partition.
    Choosing a chamber window remains a different question.
-   The [paired protocol and acceptance tests](spatial_characterization_itinerary.md#calculation-and-acceptance)
-   specify which observations are still missing. Continue with
-   additive moments and checked routes on the same supports.
+   The [paired study](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
+   meets the [acceptance tests](spatial_characterization_itinerary.md#calculation-and-acceptance)
+   on all twelve observations. Only the modified mesh needs partial
+   node volumes at the connected probes. Continue with additive
+   moments and checked routes on the same supports.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component

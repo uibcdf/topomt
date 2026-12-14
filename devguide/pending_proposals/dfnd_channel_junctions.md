@@ -1702,16 +1702,85 @@ box. Reused the frozen tighter hull and regional integrals after
 checking mesh keys, witnesses and connectivity. The two halves
 of the control each have 7.962231 Å³ and no variable membership.
 
-The next [stage 5 check](../DFND/spatial_characterization_itinerary.md#1-divide-a-wet-region)
-uses a throat crossing a wet region. The present whole-carrier
-assignment routine rejects such a carrier. The [clipped volume
-regression](../../tests/test_regional_volumes.py) already exercises
-the modified tube after separation. Extend it to the open parent and
-both meshes. [Step 5](../DFND/spatial_characterization_itinerary.md#5-locate-and-review-motifs)
-retains the graph baseline for testing automatic localization. The
-strict engine and public output are unchanged.
+The whole-carrier assignment routine rejects a throat crossing a
+wet region. The following experiment uses clipped regional volumes
+to handle that geometry.
 
 ```sh
 python -m devtools.benchlab.cut_membership measured.json.gz
 python -m pytest -q tests/test_cut_membership.py tests/test_branch_support.py tests/test_local_chamber_windows.py
+```
+
+## Dividing one wet region, 2026-12-14
+
+The [protocol](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes_protocol.md)
+at `86491f5` fixes the two selected cases, three probes per case and
+two meshes per probe. At `c67187a` the 25 starting tests for regional
+volumes, both split records and the whole-node cuts passed in 105 s
+on one CPU below 205 MiB RSS. The [new comparison](../../devtools/benchlab/throat_volumes.py)
+reuses the recorded decisions, including abstention on `reverse`
+and `simultaneous`. No plane enters the search. All twelve strict
+Python graph keys match. The case [page and notebook](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
+give volumes in Å³. The [archive](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes_v1.json.gz)
+keeps rational bounds in nm³ for the received binary64 probes.
+
+For each of 242 wet node observations, the sum of the two clipped
+volumes agrees with the whole. For all 36 domains the direct
+integral, local sum and reference admit a common value across
+meshes for the same physical support. The validator reconstructs
+the regions and openings independently. The elementary volume
+primitives are shared. The ring coverage and central carrier
+checks constrain where any crossing can occur. Only after excluding
+a crossing can a witness identify the side of an entire node.
+At closure both original exits survive. The upper children 7 and 8
+in the 20-site mesh map to starting node 7 directly and through
+the lower endpoint. They lead to the left and right rooms respectively.
+
+Each of the 16 candidate cuts gives connected sides with the
+original mouths. At 2.15 Å in both cases the modified mesh has a
+minimum symmetric difference of 0.03526180 Å³. Either choice
+for node 7 is within $2.5\times10^{-34}$ Å³ of the minimum.
+The bounds do not resolve an exact tie. The aligned mesh and
+both separated meshes have a proved zero. This measures the
+representational cost of selecting whole regions for a fixed plane.
+[Step 5](../DFND/spatial_characterization_itinerary.md#5-locate-and-review-motifs)
+retains the graph baseline for testing automatic localization.
+
+The first study writer rounded a positive lower bound to zero
+on a 96-bit fractional grid. Node 13 at the narrow upper probe
+on the modified mesh occupies about $2.112\times10^{-30}$ nm³.
+The [regression](../../tests/test_throat_volumes.py) protects
+the new outward rounding at 160 fractional bits and the writer
+stops on loss of a strict sign. A zero still needs a geometric
+exclusion. All delivered volume intervals meet the absolute
+$10^{-9}$ nm³ request. The largest individual node interval
+is narrower than $3.70\times10^{-28}$ Å³. The strict engine and
+public results are unchanged.
+
+On Ixtlilton in `MolI_dev@3.14`, one CPU, the CLI took 98.81 s
+wall time and 95.89 s user CPU, with peak RSS 166736 KiB. The
+following breakdown uses a second instrumented replay (88.00 s
+wall, 86.87 s user CPU). RSS is the process reading at function
+boundaries and sampled every 0.1 s, including previously allocated
+memory. Entries exclude time spent in nested phases.
+
+| Phase across both cases | Wall seconds | Maximum observed RSS (KiB) |
+| --- | ---: | ---: |
+| Read and check the saved selection | 0.030 | 155996 |
+| Build meshes and replay graph queries | 0.762 | 167092 |
+| Construct and check the three reference domains per graph | 38.170 | 166956 |
+| Allocate volumes and evaluate cuts | 44.741 | 166964 |
+| Transfer and measure losses | 2.128 | 167092 |
+| Reconcile both meshes | 0.033 | 167092 |
+
+The replay used the imported function. The decompressed records
+match byte for byte after accounting for Ackredit recording
+`devtools.benchlab.throat_volumes.pair` there and `__main__.pair`
+in the CLI run. The retained record is the unmodified CLI output.
+The [weight check](dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+reuses those volumes. Continue with [signed moments](../DFND/spatial_characterization_itinerary.md#2-measure-local-moments).
+
+```sh
+python -m devtools.benchlab.throat_volumes measured.json.gz
+python -m pytest -q tests/test_throat_volumes.py tests/test_regional_volumes.py tests/test_buried_split_reference.py tests/test_buried_split.py tests/test_cut_membership.py
 ```

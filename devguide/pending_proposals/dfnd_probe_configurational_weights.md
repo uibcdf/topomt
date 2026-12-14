@@ -63,8 +63,8 @@ The original regions and their 71 depth groups give identical equilibrium
 weights on all 16 nearest-mouth layers. The region of greatest first-exit
 entropy (50) has a higher configurational free energy than the origin
 region (20) by 1.176683 $k_BT$. The matched-entry log visit ratio for that
-pair is 0.405465. The split-carrier and atomic wall-area controls remain
-open. [Executed case and profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-probe-have-room-at-equilibrium)
+pair is 0.405465. The following controls extend the split-carrier
+evidence. Atomic wall areas remain open. [Executed case and profile notebook](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-probe-have-room-at-equilibrium)
 
 For the next comparison, fix equal-width spatial sections along a named
 arm using its independently known axis. Cross-reference each section with
@@ -105,12 +105,36 @@ The measured volume of a projected target can change even at fixed
 steric access. Keep the chamber-weight criterion tied to a fixed
 spatial definition. The wall-area study remains open.
 
-Next reuse the [paired throat experiment](../DFND/spatial_characterization_itinerary.md#1-divide-a-wet-region)
-to compare left and right weights at each fixed radius across both
-meshes. Use the entire finite free volume as the common denominator
-for that radius. At separation explicitly declare a preparation that
-includes both sides. [Spatial inputs to the probe studies](../DFND/probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn)
-distinguish this calculation from assigning visits to part of a node.
+## Two sides of the same throat, 2026-12-14
+
+The [paired throat experiment](dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
+compares two meshes of each tube at three radii. For uniform
+preparation on **all** free positions in the finite hull at a
+given radius, $p_L=V_L/(V_L+V_R)$ and
+$(F_L-F_R)/(k_BT)=\ln(V_R/V_L)$. Both rooms are populated
+even after separation. Each has strictly positive volume. The
+[notebook](../../docs/content/benchlab/synthetic/two_chamber_tube/inspect_throat_volumes.ipynb)
+propagates the ratio bounds through the logarithm with outward
+rounding. The [regression](../../tests/test_throat_volumes.py)
+also uses the Y study's log-ratio routine. For each probe the
+intervals from both direct integrations, both reference pairs
+and the common weights intersect.
+
+| Tube | Probe sample | Left fraction | $(F_L-F_R)/(k_BT)$ |
+| --- | --- | ---: | ---: |
+| Narrow interval | Start | 0.065385984 | 2.65982570 |
+| | Lower | 0.060200657 | 2.74798313 |
+| | Upper | 0.060200565 | 2.74798475 |
+| Throat first | Start | 0.067105276 | 2.63202969 |
+| | Lower | 0.061845059 | 2.71928291 |
+| | Upper | 0.061843566 | 2.71930864 |
+
+The small changes in these weights across closure coexist with
+a loss of all interior paths between the rooms. Splitting one
+node's volume between spatial bins does not determine the first
+hit of a bin by a walk on the original graph. Keep the
+[preparation and stopping rule](../DFND/probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn)
+explicit. The atomic wall-area check below remains open.
 
 ## Acceptance criteria
 

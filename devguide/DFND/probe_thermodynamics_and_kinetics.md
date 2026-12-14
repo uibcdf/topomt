@@ -33,6 +33,15 @@ from density per unit length. Include all admissible partitions when a
 boundary is ambiguous. Compute each ratio within one complete partition
 before reporting its range.
 
+In the [paired tube](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
+the same plane follows faces or divides a wet node, depending on
+the mesh. Including the two partial volumes recovers the same side
+weights on both meshes. Across the narrow closure bracket the left
+fraction changes from 0.060200657 to 0.060200565. The latter refers
+to an ensemble prepared in both rooms. A probe starting on the
+right has zero probability of reaching the left inside the hull
+after closure. [Intervals and free energy](../pending_proposals/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+
 A walk on the original DFN observes a **node**. Assigning its visits
 to subvolumes in proportion to their sizes would assume uniform mixing
 within that node. Even with that assumption, occupation fractions do

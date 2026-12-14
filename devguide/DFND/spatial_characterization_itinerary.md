@@ -17,8 +17,8 @@ The steps below subdivide open work. They earn no additional percentage.
 
 | Step | Question | First delivery | State |
 | --- | --- | --- | --- |
-| [1. Divide a wet region](#1-divide-a-wet-region) | Can the same physical cut pass between nodes or through one? | Volumes on both sides, lineage and exits on paired meshes | Next. A single split already has a regression |
-| [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | Proposed |
+| [1. Divide a wet region](#1-divide-a-wet-region) | Can the same physical cut pass between nodes or through one? | Volumes on both sides, lineage and exits on paired meshes | [Passed on the two controls](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md) |
+| [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | Next. Start with the analytic box and sphere controls |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | Proposed |
 | [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Proposed |
 | [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Proposed |
@@ -86,7 +86,7 @@ used a different tube and $x=0$. Keep the two fixtures distinct.
 The [existing regression](../../tests/test_regional_volumes.py) clips
 the 20-site narrow case at its upper endpoint and checks two local
 owners and a duplicate witness. The [paired replay](../../tests/test_buried_split.py)
-checks connectivity and descendants. The missing result combines
+checks connectivity and descendants. The [paired volume study](../../tests/test_throat_volumes.py) combines
 physical side volumes, ownership and exits across **both** meshes,
 including the still connected parent.
 
@@ -169,6 +169,17 @@ at both connected probes and zero after closure because the covered
 plane separates every surviving connected region by side. The physical
 left and right volumes should agree across meshes at each radius
 even where the error floors differ. Report this contrast explicitly.
+
+**Result, 2026-12-14.** All twelve observations meet the
+[registered predictions](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes_protocol.md).
+Each open parent on the modified mesh contributes to both sides.
+At the start either whole-node choice misplaces 0.035262 Å³ to
+the precision shown. After closure the two children can be assigned
+exactly. The [case](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
+and [measurement record](../pending_proposals/dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
+give exit ownership, numerical limits and cost. Keep the measured
+pieces as volume controls for step 2. Their witnesses alone give
+no first or second moments.
 
 ## 2. Measure local moments
 

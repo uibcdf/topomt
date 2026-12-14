@@ -28,26 +28,37 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Start with [step 1 of the spatial itinerary](spatial_characterization_itinerary.md#1-divide-a-wet-region).
-Freeze the BenchLab protocol for the [four-ring tube](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md).
-First compare the two meshes of `narrow_interval` at 0.215 nm with
-the same plane at $x=-0.25$ nm. Test the contributions of the open
-parent to both sides before examining its two descendants. The
-existing clipped-node regression covers the split at the upper
-endpoint on just the modified mesh. Run the starting checks with
-one worker from the repository root.
+Start [step 2, local moments](spatial_characterization_itinerary.md#2-measure-local-moments).
+Register a rectangular box, an internal sphere with mixed-sign
+offsets, a covered box and a thin positive piece. Fix the origin,
+length scale and absolute budgets for nm³, nm⁴ and nm⁵ before
+measuring. First test signed bounds and subdivision against analytic
+integrals. Keep the independent box check when extending the
+power-cell integration. Then return to the separated gates and
+paired throat. Stop for discussion on a conflict with independent
+geometry. Keep the two Y cuts and the chamber boundaries open.
 
-```sh
-python -m pytest --receptor=llm -q tests/test_regional_volumes.py tests/test_buried_split_reference.py tests/test_buried_split.py tests/test_cut_membership.py
-```
+**A plane through a wet region, 2026-12-14.** [Step 1 in BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
+passed on two tubes at three frozen probes on each of two meshes.
+All 12 strict Python observations agreed with the validator on
+volumes and exit ownership. At 2.15 Å the left side cuts through
+one wet node on the 20-site mesh. The minimum error for a selection
+of whole nodes is 0.035262 Å³, versus zero with 16 sites. Both
+meshes recover the same physical volumes. At separation each child
+belongs to one side and the whole-node error vanishes. This checks
+a supplied partition. The [measurement record](../pending_proposals/dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
+keeps the precision failure and its correction in the study writer,
+costs, limitations and replay commands. The [prepared weights](../pending_proposals/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+also agree across meshes. Wall areas remain open.
 
-On 2026-12-14 the two input pairs and recorded radii matched the
-frozen search and ring coverage condition. All 25 starting tests
-passed on Ixtlilton in `MolI_dev@3.14` at source `c67187a` with one
-CPU in 105 s wall time and peak RSS below 205 MiB. The twelve
-volume observations across the two meshes are pending. Stop for discussion
-if DFND and the independently checked geometry disagree. A supplied
-partition does not settle automatic localization or promotion.
+On Ixtlilton in `MolI_dev@3.14` the CLI run took 98.81 s on one CPU
+with peak RSS below 163 MiB. The 112 focused checks passed in
+146 s wall time below 361 MiB RSS. A separate log-ratio regression
+also passed. Strict offline HTML with cached Sphinx extensions,
+both downloads, the figure, notebook replay, Ruff, focused mypy and
+both offline indexes passed. No public contract or classifier changed.
+Rust parity, full-suite and package checks remain separate under
+#74 and #81.
 
 **Shared chamber volume, 2026-12-14.** The [complete partitions](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md)
 preserve the four distinct arm attachments. In the tighter chamber
