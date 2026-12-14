@@ -90,6 +90,8 @@ limits the probe to 1.76424 Å before and after centering. The next
 question is how to choose the two points on the mouths themselves.
 A different choice can change the answer. The experiment establishes
 neither a unique centerline nor a limit across all entrance choices.
+The [automatic opening study](opening_points.md) lets both endpoints
+move and checks the limit imposed by the interior of the tube.
 
 ## Inspect the evidence
 
@@ -107,4 +109,5 @@ four trials. The independent entrance proof followed selection.
 
 centering_protocol
 inspect_centering
+opening_points
 ```

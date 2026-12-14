@@ -23,6 +23,16 @@ openings at 1.4 Å and their assignment to the channel and pockets. At 2.4 Å
 it verifies that the three remaining mouths have the same parent channel.
 {download}`Reference summary <reference_v1.json>`.
 
+```{figure} reference_arms.png
+:alt: Three separate lines connect the common center to the west, north and east openings through translucent atoms.
+:width: 620px
+
+The three reference arms at 2.4 Å in MolSysViewer. Each line runs
+from the supplied junction at the origin to one opening. The colors
+distinguish branches. All three lines have the same drawing width.
+Compare the [automatic two-mouth route](../two_chamber_tube/opening_points.md).
+```
+
 ## Can DFND locate the junction from its three openings?
 
 At 2.4 Å the strict DFN correctly puts the east, north and west ends in

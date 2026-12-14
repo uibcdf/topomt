@@ -22,6 +22,9 @@ after matching their endpoints.
 The [next experiment](../two_chamber_tube/centering.md) centers the
 probe in transverse sections and establishes a limiting radius for
 those fixed endpoints.
+With both ends free, the [widest route](../two_chamber_tube/opening_points.md)
+reaches the interior limit of 2.93295323 Å (rounded). See the
+[three simultaneous contacts](../two_chamber_tube/inspect_openings.ipynb).
 
 The bend also tests whether a turn is mistaken for a three-terminal
 junction. At 1.4 Å the per-opening distance study keeps two terminal arms
