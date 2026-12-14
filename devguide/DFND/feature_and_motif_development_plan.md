@@ -4,7 +4,8 @@
 controls. Stage 5 now combines graph evidence with measurements on
 physical supports. Follow the [spatial characterization itinerary](spatial_characterization_itinerary.md)
 for the order of experiments. A plane through a wet node now has
-paired measurements. Local moments are next.
+paired measurements. [Local moments](local_moments.md) now give
+additive inputs to the shape comparison.
 Stage 6 retains responsibility for public interpretation.
 
 The first internal query answers a question on
@@ -38,7 +39,7 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stage 5, current experiment.** Start with [local moments](spatial_characterization_itinerary.md#2-measure-local-moments)
+**Stage 5, current experiment.** Start with [shape on a fixed support](spatial_characterization_itinerary.md#3-describe-a-region-of-interest)
 and the [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
 under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
 Measure the same physical supports across meshes before comparing
@@ -940,8 +941,9 @@ automatic detector before the full procedure can be called graph-only.
    The [paired study](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
    meets the [acceptance tests](spatial_characterization_itinerary.md#calculation-and-acceptance)
    on all twelve observations. Only the modified mesh needs partial
-   node volumes at the connected probes. Continue with additive
-   moments and checked routes on the same supports.
+   node volumes at the connected probes. The [signed moments](local_moments.md)
+   also agree across meshes. Compare centroids and spreads before
+   deriving checked routes on the same supports.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component

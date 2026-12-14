@@ -94,6 +94,10 @@ integration routines. A common numerical error could survive these
 checks. The test establishes how to measure this supplied boundary.
 Finding a chamber boundary automatically remains open.
 
+The [signed moment experiment](../separated_gates/local_moments.md#does-the-answer-depend-on-the-triangulation)
+checks where that volume lies on both meshes. It reuses all six
+pairs of graphs and the same physical plane.
+
 ## Reproduce the comparison
 
 The archive contains the received probe radii in nm, graph keys,

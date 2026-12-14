@@ -1778,9 +1778,39 @@ match byte for byte after accounting for Ackredit recording
 `devtools.benchlab.throat_volumes.pair` there and `__main__.pair`
 in the CLI run. The retained record is the unmodified CLI output.
 The [weight check](dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
-reuses those volumes. Continue with [signed moments](../DFND/spatial_characterization_itinerary.md#2-measure-local-moments).
+reuses those volumes. The following study extends the measurement
+to signed moments.
 
 ```sh
 python -m devtools.benchlab.throat_volumes measured.json.gz
 python -m pytest -q tests/test_throat_volumes.py tests/test_regional_volumes.py tests/test_buried_split_reference.py tests/test_buried_split.py tests/test_cut_membership.py
 ```
+
+## Signed moments, 2026-12-14
+
+[Spatial step 2](../DFND/spatial_characterization_itinerary.md#2-measure-local-moments)
+passed the [controls registered at f61d2ea](../DFND/local_moments_protocol.md).
+The [derivation and record](../DFND/local_moments.md) give the
+two divergence identities, interval budgets, three versioned
+tables, costs and reproduction commands. Faces through an atom
+center require care. Even when the radial volume flux vanishes
+they can carry nonzero first and second moment contributions.
+The analytic hemisphere, octant and signed translation regressions
+exercise that distinction.
+
+In the [six-carbon example](../../docs/content/benchlab/synthetic/separated_gates/local_moments.md)
+the two halves of B have opposite signed first and mixed moments.
+Their sums still cancel when each side has its own wet node.
+Interchanging those mixed entries passes a total-volume check
+and fails the per-node moment check. All six paired tube settings
+have common bounds for the ten physical integrals on each of
+the three supports. The independent subdivision tests use both
+physical halves and additional local clips of B and the buried
+carrier. The primary and subdivision routes have different
+precision budgets. No automatic localization follows from this
+agreement.
+
+Next compare [centroids, spreads and identifiable directions](../DFND/spatial_characterization_itinerary.md#3-describe-a-region-of-interest).
+Keep both the signed contributions and the membership of the
+original nodes. The two Y cuts, chamber definition and any public
+motif decision remain open.

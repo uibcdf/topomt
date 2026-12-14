@@ -95,8 +95,8 @@ separately can destroy the relative position information.
   an unequal split, changing origin and an insufficient cell budget.
 - [Regional integration](../../devtools/benchlab/regional_moments.py)
   locates free face vertices on the original tetrahedron. The
-  original witnesses must name each region exactly once. The area
-  of an individual patch is irrelevant for these volume integrals.
+  original witnesses must name each region exactly once. A shared
+  face contributes no volume when adding neighboring regions.
   A clipped node may contain several disconnected pieces. Its
   integral is additive over those pieces and supplies no path test.
 - [Replay](../../devtools/benchlab/local_moments.py) compares every
@@ -111,3 +111,66 @@ separately can destroy the relative position information.
   (depth 8) and require positive independent lower bounds. This
   covers 16 local halves. The signs of the two mixed terms in B
   also have a negative control that swaps their owners.
+
+## Observations and cost
+
+The [six-carbon results](../../docs/content/benchlab/synthetic/separated_gates/moments_separated_gates_v1.json.gz)
+recover both opposite signs in B. At 1.0 Å node 0 has left and
+right mixed moments of −17.591881 and +17.591881 Å⁵ about the
+original origin. At 1.4 Å they belong to nodes 0 and 1 respectively,
+now −13.646057 and +13.646057 Å⁵. Their sum is compatible with zero
+in both cases. This cancellation cannot locate the change in
+connectivity.
+
+The [narrow interval](../../docs/content/benchlab/synthetic/two_chamber_tube/moments_narrow_interval_v1.json.gz)
+and [throat-first](../../docs/content/benchlab/synthetic/two_chamber_tube/moments_throat_first_v1.json.gz)
+tables retain both meshes. At each of six settings the two meshes
+agree on all ten entries over the hull and each physical half.
+The modified mesh resolves the narrow upper node 13 even at about
+$2.112\times10^{-30}$ nm³, including a strictly negative first
+moment along $x$ and three strictly positive diagonal entries.
+
+Across 14 graphs there are 252 wet node observations. Each has
+three vectors, one for the whole node and one for each half.
+The 42 direct domain integrals give 798 vectors in total. Each
+entry is a pair of rational strings. The largest stored interval
+widths below use the units of the corresponding columns. The
+cell check uses 16 physical halves, including both probes for
+the gates and one representative of each equivalent tube pair.
+
+| Route | Volume (nm³) | First (nm⁴) | Second (nm⁵) |
+| --- | ---: | ---: | ---: |
+| Face reduction, upper bounds on widths | $8\times10^{-70}$ | $3\times10^{-70}$ | $2\times10^{-70}$ |
+| Independent boxes, upper bounds on widths | 0.0071 | 0.0026 | 0.0013 |
+
+The first row measures arithmetic enclosure for the supplied
+binary64 inputs. It excludes coordinate and radius uncertainty,
+incorrect labeling, shared implementation errors and errors in the
+physical model. The second row checks agreement at much lower
+resolution. All registered widths passed. This diagnostic has no
+effect on the strict backend, shape descriptors or public features.
+
+Runs used one CPU on Ixtlilton in `MolI_dev@3.14`. The box column
+includes coarser attempts. The flux column includes integration,
+allocation and checks of regional sums. Elapsed time also includes
+startup, graph queries, frozen-input checks and serialization. Peak
+RSS covers the process across all phases. Selection reused frozen
+probes. The measurement involved no walks or parameter search.
+
+| Input | Graphs | Boxes (s) | Flux and sums (s) | Elapsed (s) | User CPU (s) | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Six-carbon gates | 2 | 0.547 | 5.793 | 9.03 | 8.69 | 274808 |
+| Narrow interval | 6 | 2.016 | 68.063 | 72.83 | 72.24 | 165888 |
+| Throat first | 6 | 1.955 | 69.117 | 73.57 | 73.08 | 166088 |
+
+To reproduce in an empty task directory from the source checkout,
+set `work` to its path and use the commands below sequentially.
+Inspect the bounds before comparing archive hashes across Python
+environments. Ackredit records the invocation route.
+
+```sh
+python -m devtools.benchlab.local_moments separated_gates "$work/moments_separated_gates_v1.json.gz"
+python -m devtools.benchlab.local_moments narrow_interval "$work/moments_narrow_interval_v1.json.gz"
+python -m devtools.benchlab.local_moments throat_first "$work/moments_throat_first_v1.json.gz"
+python -m pytest --receptor=llm -q tests/test_local_moments.py tests/test_regional_moments.py
+```

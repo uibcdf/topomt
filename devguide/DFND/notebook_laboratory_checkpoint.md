@@ -28,15 +28,34 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Start [step 2, local moments](spatial_characterization_itinerary.md#2-measure-local-moments).
-Register a rectangular box, an internal sphere with mixed-sign
-offsets, a covered box and a thin positive piece. Fix the origin,
-length scale and absolute budgets for nm³, nm⁴ and nm⁵ before
-measuring. First test signed bounds and subdivision against analytic
-integrals. Keep the independent box check when extending the
-power-cell integration. Then return to the separated gates and
-paired throat. Stop for discussion on a conflict with independent
-geometry. Keep the two Y cuts and the chamber boundaries open.
+Start [step 3, shape on a fixed support](spatial_characterization_itinerary.md#3-describe-a-region-of-interest).
+Register unequal splits of an elongated box and a box with repeated
+principal spreads. Combine the raw moments before normalization.
+Require positive volume, bound the centroid and covariance and
+keep unresolved directions explicit. Verify clearance and membership
+before using a centroid as a witness. Reuse the [step 2 archives](local_moments.md#observations-and-cost)
+and then compare the five staggered meshes and complete alternative
+partitions. Keep the flattened void and island controls. Stop for
+discussion on a conflict with independent geometry. Keep both Y cuts
+and automatic chamber boundaries open.
+
+**Signed moments, 2026-12-14.** [Step 2 in BenchLab](../../docs/content/benchlab/synthetic/separated_gates/local_moments.md)
+passed on the analytic controls, six-carbon gates and paired throats.
+The 14 strict Python graphs contain 252 wet node observations.
+All ten entries recombine at the original node and agree across
+meshes on the same physical support. The coarse box check uses
+independent geometry and a separate width budget. The
+[derivation, scope and timings](local_moments.md) and the
+[owning record](../pending_proposals/dfnd_channel_junctions.md#signed-moments-2026-12-14)
+retain the limitations. The two plan counts stay unchanged.
+
+On one CPU in `MolI_dev@3.14`, 99 focused calculation and regression
+tests passed in 88.60 s elapsed below 303 MiB RSS. A separate set
+of 28 documentation and tracking tests passed. Strict offline
+HTML with cached Sphinx extensions, four downloads, the figure and
+the notebook output replay passed. Ruff, focused mypy and both
+offline indexes passed. Rust parity, the full suite and package
+checks remain separate under #74 and #81.
 
 **A plane through a wet region, 2026-12-14.** [Step 1 in BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md)
 passed on two tubes at three frozen probes on each of two meshes.

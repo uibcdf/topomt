@@ -42,6 +42,8 @@ and Rust queries reproduce the independent gate-to-gate result.
 [Where did the two routes break?](region_transfer.md) follows each
 wet region from 1.0 to 1.4 Å. The four neighboring pairs keep their
 crossings while both routes through the middle close.
+The [signed moment study](local_moments.md) measures where the free
+volume lies on each side of B before and after closure.
 
 
 ## Explore the case
@@ -57,6 +59,7 @@ system
 dfnd
 comparisons
 region_transfer
+local_moments
 ```
 
 ## Shared coordinates
