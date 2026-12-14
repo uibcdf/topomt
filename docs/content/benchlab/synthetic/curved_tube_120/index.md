@@ -15,6 +15,11 @@ At 3.0 Å, the sampled bend and its original endpoints are obstructed. The two s
 The [system notebook](system.ipynb) shows the reference geometry. The [DFND notebook](dfnd.ipynb) checks native and public receiving for both backends.
 {download}`Reference summary <reference_v1.json>`.
 
+The [route study](../two_chamber_tube/axial_path.md#recover-a-turn-from-the-two-mouths)
+finds a path using both mouth distances without supplying this curve.
+[Compare the two radius profiles](../two_chamber_tube/inspect_axial_path.ipynb)
+after matching their endpoints.
+
 The bend also tests whether a turn is mistaken for a three-terminal
 junction. At 1.4 Å the per-opening distance study keeps two terminal arms
 in its channel at all four tested cube half-widths. The held-out path

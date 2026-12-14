@@ -1824,3 +1824,15 @@ complete spatial step 3. The two island centroids are blocked and all
 40 chamber or arm centroids pass the union and clearance checks. The
 accepted measurements leave chamber selection and public features
 unchanged. Continue with [checked paths on the four-ring tube](../DFND/spatial_characterization_itinerary.md#4-follow-a-corridor).
+
+## First straight and bent paths, 2026-12-14
+
+The [corridor study](../DFND/corridor_paths.md) recovers a straight
+route through the same physical throat in two different meshes.
+The [bend comparison](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_path.md)
+uses both mouth distances to propose a feasible eight-segment route.
+After matching endpoints the minimum falls at the same atom as on
+the supplied route with 0.92 Å less clearance. Continue with
+[transverse refinement](../DFND/corridor_paths.md#next-experiment-under-179).
+This leaves step 4 partial. No change to either proposed fork or
+public classification follows from these two-terminal controls.

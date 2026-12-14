@@ -20,7 +20,7 @@ The steps below subdivide open work. They earn no additional percentage.
 | [1. Divide a wet region](#1-divide-a-wet-region) | Can the same physical cut pass between nodes or through one? | Volumes on both sides, lineage and exits on paired meshes | [Passed on the two controls](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md) |
 | [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | [Passed on analytic controls, gates and paired tubes](local_moments.md) |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | [Passed on the registered controls](shape_measurements.md) |
-| [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Next. Start with supplied endpoints on the four-ring tube |
+| [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. [Straight and bent routes](corridor_paths.md) checked. Centering and sections next |
 | [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Proposed |
 
 ### What we already have
@@ -272,10 +272,13 @@ determined centroid and no preferred axis.
 
 ## 4. Follow a corridor
 
-Start with independently supplied endpoints and axis on the four-ring
-tube. Then infer a route using the graph and the atomic geometry, with
-the reference landmarks hidden. For each terminal pair retain alternative
-routes, dead ends and circuits. A single line cannot encode a fork.
+The [first path checks](corridor_paths.md) recover the supplied axis
+on the four-ring tube using the graph and atomic geometry with the
+reference landmarks hidden. On the bend, two distance fields give a
+feasible route. Next [refine the route within its connected sections](corridor_paths.md#next-experiment-under-179)
+and compare the whole-segment radius profile with matched endpoints.
+For each terminal pair retain alternative routes, dead ends and
+circuits. A single line cannot encode a fork.
 
 1. **Path.** Form a candidate from incident regions and passage
    witnesses. Check every segment for strict all-atom clearance,

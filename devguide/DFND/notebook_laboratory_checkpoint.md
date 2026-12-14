@@ -28,12 +28,20 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Start [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-on the four-ring tube. Register predictions and use supplied endpoints
-and axis before hiding the landmarks. Verify every segment against
-every atom, the selected support and the passage sequence. Stop for
-discussion on any conflict with independent geometry. Keep both Y
-cuts and automatic chamber boundaries open.
+Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
+with [deterministic centering](corridor_paths.md#next-experiment-under-179).
+Register section, tangent and error controls before refinement. Start
+with the four square rings, then the 120° bend with matched endpoints.
+Stop for discussion on any conflict with independent geometry. Keep
+both Y cuts and automatic chamber boundaries open.
+
+**Checked paths, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_path.md)
+recovers the exact axis in the eight open straight controls and
+confirms the four closures. On the bend, two mouth distances guide a
+1.4 Å probe around the turn without supplied points. With identical
+endpoints the trial still gives 0.92 Å less room than the supplied
+curve at the same limiting atom. See the [protocols and replay](corridor_paths.md).
+These measurements leave both delivery counts unchanged.
 
 **Shape on fixed supports, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/void_with_island/shape.md)
 and the [measurement record](shape_measurements.md) complete step 3

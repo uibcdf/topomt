@@ -89,6 +89,8 @@ The [same tube on a different mesh](buried_split.md) shows how two
 rooms can separate while every pair of neighbouring tetrahedra keeps
 its crossing. [Measuring both rooms](throat_volumes.md) shows how
 much of a single wet node can belong to each side before closure.
+The [route study](axial_path.md) finds the same limiting radius on
+both meshes and tests a turn in a second tube.
 
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
@@ -106,4 +108,5 @@ system
 dfnd
 moving_throat
 mouth_competition
+axial_path
 ```
