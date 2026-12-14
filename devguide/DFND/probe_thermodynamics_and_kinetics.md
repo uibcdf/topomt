@@ -6,11 +6,39 @@ Likewise, two points on the same exposed wall can both have a route into a
 pocket and give very different chances of reaching it before escape.
 This study asks what geometry alone can tell us about these observations.
 
-**Development plan, 2026-12-06.** The two-mouth walk has been calculated on a
-frozen strict DFN. The shell volumes below come from the independent geometric
-validator. Rates in seconds, capture maps and maximum-caliber inference are
-proposed studies. The [feature and motif plan](feature_and_motif_development_plan.md)
-provides the anchors, volumes and routes on which those studies depend.
+**Development plan, updated 2026-12-14.** The two-mouth and Y studies
+give graph observations. The shell and staggered chamber supply bounded
+volumes. The five [acceptance decisions](#how-to-carry-the-study-into-benchlab)
+remain open. The [feature and motif plan](feature_and_motif_development_plan.md)
+provides anchors, volumes and routes.
+
+## Spatial inputs from the DFN
+
+Use the [spatial itinerary](spatial_characterization_itinerary.md) to
+compare the following quantities on the same physical selection. Preserve
+the original node and patch records alongside each spatial projection.
+
+| Study | What to take from the geometry | Check before interpretation |
+| --- | --- | --- |
+| Equilibrium (#182) | The two sides of the [paired throat](spatial_characterization_itinerary.md#1-divide-a-wet-region), including partial node volumes | Normalize on a declared finite domain at each radius. Compare side weights and their log ratio across meshes. Verify exposed atomic wall areas separately. |
+| First passage (#183) | Physical terminal sets, passage areas and disjoint bins along a route | Compare equal-crossing, area-weighted and directed walks on their own terms. A region straddling a target needs a resolved transition model or an unresolved first hit. |
+| Funnel (#184) | Connected near-wall support with an assigned wall, core and exits | Preserve detachment and exterior escape separately. A short Euclidean gap across a blocked wall supplies no passage. |
+| Clock (#185) | Resolved volumes, physical path lengths and cross-sections | Test conductances, waiting laws and sensitivity to the entry patch against independent transit times before using seconds. |
+| Maximum caliber (#186) | Matched regions and observables under a declared prior | Keep fitting and prediction sets separate. Preserve transitions of zero prior probability and report incompatible constraints. |
+
+For a spatial bin $B$ and disjoint regions $D_i$, equilibrium mass is
+proportional to $\sum_i V(D_i\cap B)$ under the uniform hard-probe model.
+For unequal path bins report the bin widths and distinguish mass per bin
+from density per unit length. Include all admissible partitions when a
+boundary is ambiguous. Compute each ratio within one complete partition
+before reporting its range.
+
+A walk on the original DFN observes a **node**. Assigning its visits
+to subvolumes in proportion to their sizes would assume uniform mixing
+within that node. Even with that assumption, occupation fractions do
+not determine which side was hit first. Test a refined graph and its
+crossing law or retain the original resolution. Keep the resulting
+visit profiles separate from equilibrium free energies.
 
 ## Set up the experiment
 

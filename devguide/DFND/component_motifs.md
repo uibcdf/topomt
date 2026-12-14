@@ -29,8 +29,10 @@ on their parent. [Native object model](object_model.md) · [Public feature map](
 | What physical wall evidence warrants a channel or exposed-region name? | The regular and displaced cubic lattices with 49 matched openings, compared with a laterally enclosed tube | [Wall evidence and catalogue promotion, Forgejo #180](../pending_proposals/dfnd_channel_wall_evidence.md) |
 
 The [development plan](feature_and_motif_development_plan.md) turns these proposals
-into six implementation stages, starting with a test for the origin of the shell
-with an opening. Each stage names its deliverable, controls and acceptance criteria.
+into six implementation stages. The [spatial itinerary](spatial_characterization_itinerary.md)
+connects graph candidates to partial volumes, moments, traversable paths and
+wall measurements. Keeping the physical support fixed lets us ask whether a
+change of mesh moves the measured boundary or merely redistributes nodes.
 The [laboratory checkpoint](notebook_laboratory_checkpoint.md) retains the case
 sequence and the maintainer's pending catalogue decision.
 

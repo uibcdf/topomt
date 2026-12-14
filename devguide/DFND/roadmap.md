@@ -1,9 +1,11 @@
 # DFND Roadmap
 
-The [feature and motif development plan](feature_and_motif_development_plan.md)
-of 2026-12-06 defines the implementation order and case-level tests for anchored
-escape, chamber growth, local exits, junctions and wall evidence. Its first
-deliverable uses the frozen shell with an opening.
+**Current work, 2026-12-14.** Start with the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+The [spatial characterization itinerary](spatial_characterization_itinerary.md)
+orders the experiments within the open [feature and motif stages](feature_and_motif_development_plan.md)
+and identifies inputs to the [probe studies](probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn).
+Static synthetic systems take priority. The dated entries below trace how
+the earlier work led here.
 
 Active scheduling (2026-11-07): the user resumed
 [case-by-case synthetic development](notebook_laboratory_checkpoint.md).

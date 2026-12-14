@@ -1,13 +1,19 @@
 # Development plan for topographic features and motifs from the DFN
 
-**Status, 2026-12-07.** The first internal query answers a question on
+**Status, 2026-12-14.** Stages 1–4 have passed on their declared
+controls. Stage 5 now combines graph evidence with measurements on
+physical supports. Follow the [spatial characterization itinerary](spatial_characterization_itinerary.md)
+for the order of experiments, starting with a plane through a wet node.
+Stage 6 retains responsibility for public interpretation.
+
+The first internal query answers a question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
 opening can it reach? The two strict backends reproduce the shell references
 and the split-gate control. The sampled probe-radius tree now tracks how
 chambers join and gain exits as the probe shrinks. Volume measurements now
 locate the gains from each entrance on fixed spatial sections. Local-exit
 measurements distinguish the central tube wall from the open roof of the
-groove. The next stage studies how deep regions join at a fixed probe radius. The two trees
+groove. The depth tree follows how deep regions join at a fixed probe radius. The two trees
 give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
@@ -31,8 +37,14 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stage 5, four-window chamber boundary.** The [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
-records the verified starting point and next control under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
+**Stage 5, current experiment.** Start with the [paired throat calculation](spatial_characterization_itinerary.md#1-divide-a-wet-region)
+and the [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
+Measure the same physical supports across meshes before comparing
+alternative boundaries. Preserve the graph predictions for every case.
+
+**Evidence leading to this experiment.** The sequence below records
+the questions as they arose and the controls that followed.
 The [four-window lineage study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md)
 now identifies the central remnant without using its location, including in
 an asymmetric one-cap transfer. In the [paired neck and mouth controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md)
@@ -296,7 +308,7 @@ the two lattices is ready for maintainer review under #180.
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
 | Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
-| Stage 5, branches, cycles and surface passes (#179) | Y choice at 55, full-graph bypasses, two thinned separators, a crossing versus two successive forks, and a [blind arm versus a return passage](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths). A [central remnant](../pending_proposals/dfnd_channel_junctions.md#finding-the-closed-remnant-and-measuring-the-open-chamber) and [straight](../../docs/content/benchlab/synthetic/chamber_with_four_windows/neck_controls.md) and [bent controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) qualify the measured chamber on four held-out structures. | Test a different local window geometry, decide how to present unresolved relative-distance votes and qualify enlargement and interior arms. The [wide blind arm](../pending_proposals/dfnd_channel_junctions.md#one-broad-window-can-carry-two-disjoint-routes) defeats the simple-route complement. Two surface depressions with a known saddle remain a separate control. |
+| Stage 5, branches, cycles and surface passes (#179) | Two Y cuts, paired forks, [blind and returning arms](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths), a [central remnant](../pending_proposals/dfnd_channel_junctions.md#finding-the-closed-remnant-and-measuring-the-open-chamber) and [alternative chamber volumes](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md). | Follow the [spatial itinerary](spatial_characterization_itinerary.md#order-of-work) through partial volumes, moments, spatial profiles and joint inference. Keep the [wide blind arm](../pending_proposals/dfnd_channel_junctions.md#one-broad-window-can-carry-two-disjoint-routes), the two offsets and the two-depression saddle as distinct tests. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
 | First synthetic trajectory for probe passage ([#187](https://git.uibcdf.org/MolI/topomt/issues/187)), after the static controls | The matched-frame work supplies atomic identities. The two continuous gate schedules still need to be frozen. | Demonstrate [passage through sequential gates](dynamic_topology.md#passage-through-two-gates-in-time-order) in opening order and certify its failure in reverse within the same time window. |
@@ -924,6 +936,9 @@ automatic detector before the full procedure can be called graph-only.
    the parent with two descendants and test both contributions
    separately. Treat this as a check of a supplied partition.
    Choosing a chamber window remains a different question.
+   The [paired protocol and acceptance tests](spatial_characterization_itinerary.md#calculation-and-acceptance)
+   specify which observations are still missing. Continue with
+   additive moments and checked routes on the same supports.
 
 Further options include removing links to measure bypass costs,
 finding connected communities across scales and following component
@@ -940,7 +955,9 @@ For a channel at a declared probe radius, the result sought is a map of
 connected junction regions and their incident corridors. A corridor can end
 at a mouth, a blind end or another junction, or rejoin a previous corridor.
 Retain each original wet-region ID, its physical crossings and all hull patches
-of each mouth. Work on this graph before considering spatial positions. The
+of each mouth. Save a graph-only baseline. In the [spatial comparison](spatial_characterization_itinerary.md#5-locate-and-review-motifs)
+allow the detector to use atomic coordinates and measured geometry.
+Keep evaluation landmarks and independent labels hidden in both runs. The
 following procedure is proposed under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 The [Y readouts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#do-the-three-arms-behave-like-corridors-with-one-gateway)
 are measurements on an existing case.
@@ -988,8 +1005,8 @@ are measurements on an existing case.
    Record an injected walk's visit profile separately with its starting law.
    Report ambiguous arms, bypasses and junctions that merge at the available
    scale. A chamber with several windows also needs independent cross-section
-   or wall evidence. Spatial landmarks and validator certificates evaluate
-   the final support after graph inference.
+   or wall evidence. Reserved spatial landmarks and validator certificates
+   evaluate each prediction after inference.
 
 The [graph controls](../../tests/test_channel_mouth_sets.py) fixed in
 `e4491c3` recover one degree-four vertex in the four-way tree and two

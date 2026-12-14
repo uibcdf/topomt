@@ -1702,9 +1702,14 @@ box. Reused the frozen tighter hull and regional integrals after
 checking mesh keys, witnesses and connectivity. The two halves
 of the control each have 7.962231 Å³ and no variable membership.
 
-The next [stage 5 check](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them)
-uses a throat crossing a wet region. The present assignment routine
-rejects such a carrier. The strict engine and public output are unchanged.
+The next [stage 5 check](../DFND/spatial_characterization_itinerary.md#1-divide-a-wet-region)
+uses a throat crossing a wet region. The present whole-carrier
+assignment routine rejects such a carrier. The [clipped volume
+regression](../../tests/test_regional_volumes.py) already exercises
+the modified tube after separation. Extend it to the open parent and
+both meshes. [Step 5](../DFND/spatial_characterization_itinerary.md#5-locate-and-review-motifs)
+retains the graph baseline for testing automatic localization. The
+strict engine and public output are unchanged.
 
 ```sh
 python -m devtools.benchlab.cut_membership measured.json.gz

@@ -105,6 +105,13 @@ The measured volume of a projected target can change even at fixed
 steric access. Keep the chamber-weight criterion tied to a fixed
 spatial definition. The wall-area study remains open.
 
+Next reuse the [paired throat experiment](../DFND/spatial_characterization_itinerary.md#1-divide-a-wet-region)
+to compare left and right weights at each fixed radius across both
+meshes. Use the entire finite free volume as the common denominator
+for that radius. At separation explicitly declare a preparation that
+includes both sides. [Spatial inputs to the probe studies](../DFND/probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn)
+distinguish this calculation from assigning visits to part of a node.
+
 ## Acceptance criteria
 
 - Reproduce the shell ratio within the validator intervals and the
