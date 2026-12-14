@@ -29,11 +29,18 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with [deterministic centering](corridor_paths.md#next-experiment-under-179).
-Register section, tangent and error controls before refinement. Start
-with the four square rings, then the 120° bend with matched endpoints.
+with [automatic endpoint selection](transverse_centering.md#next-experiment-under-179).
+Register predictions for the two openings and the connecting
+segments. Start with the four square rings, then the 120° bend.
 Stop for discussion on any conflict with independent geometry. Keep
 both Y cuts and automatic chamber boundaries open.
+
+**Transverse centering, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/centering.md)
+and the [numerical record](transverse_centering.md) give a fixed-end
+limit of 2.88645 Å in the bend. An independent check covers all
+2,304 atom–segment pairs. With the original automatic end witnesses,
+the exit still limits the probe to 1.76424 Å. Keep that control.
+The result leaves both delivery counts unchanged.
 
 **Checked paths, 2026-12-14.** [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_path.md)
 recovers the exact axis in the eight open straight controls and

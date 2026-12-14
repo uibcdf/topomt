@@ -82,6 +82,12 @@ simultaneous contacts or a unique path in a branched graph.
 
 ## Next experiment under #179
 
+**Follow-up, 14 December 2026.** The [fixed-end investigation](transverse_centering.md)
+now covers the first section search, two tangent scales and a
+continuous deformation check. The [next experiment](transverse_centering.md#next-experiment-under-179)
+addresses endpoint selection. The broader design below remains the
+reference for later transfers and comparisons.
+
 [HOLE](https://pubmed.ncbi.nlm.nih.gov/9195488/) uses Monte Carlo
 simulated annealing to place a variable sphere.
 [CHAP](https://pmc.ncbi.nlm.nih.gov/articles/PMC6699600/) optimizes

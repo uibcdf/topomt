@@ -19,6 +19,9 @@ The [route study](../two_chamber_tube/axial_path.md#recover-a-turn-from-the-two-
 finds a path using both mouth distances without supplying this curve.
 [Compare the two radius profiles](../two_chamber_tube/inspect_axial_path.ipynb)
 after matching their endpoints.
+The [next experiment](../two_chamber_tube/centering.md) centers the
+probe in transverse sections and establishes a limiting radius for
+those fixed endpoints.
 
 The bend also tests whether a turn is mistaken for a three-terminal
 junction. At 1.4 Å the per-opening distance study keeps two terminal arms

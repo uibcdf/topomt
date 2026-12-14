@@ -1836,3 +1836,13 @@ the supplied route with 0.92 Å less clearance. Continue with
 [transverse refinement](../DFND/corridor_paths.md#next-experiment-under-179).
 This leaves step 4 partial. No change to either proposed fork or
 public classification follows from these two-terminal controls.
+
+## Fixed-end refinement, 2026-12-14
+
+The [transverse search](../DFND/transverse_centering.md) resolves the
+registered square sections and the bend. The [selected 16-segment
+route](../../docs/content/benchlab/synthetic/two_chamber_tube/centering.md)
+reaches the 2.88645 Å radius bound from the supplied entrance. The
+automatic exit witness still caps the original route at 1.76424 Å.
+Next bound and select points on the two distinct openings. Keep the
+junction question and spatial step 4 open.

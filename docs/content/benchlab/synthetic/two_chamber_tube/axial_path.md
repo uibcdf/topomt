@@ -85,6 +85,9 @@ the sphere about **0.92 Å more room**. This is a reason to refine the
 interior points before calling a path a centerline. Neither route
 establishes the largest possible radius in the bend.
 
+The [centering experiment](centering.md) moves the interior points
+and checks whether the entrance itself can become the limiting point.
+
 ## Reproduce the comparison
 
 Place these three files in one directory and run the notebook. The
@@ -107,4 +110,5 @@ measurements on the strict Python DFN. No new feature is registered in
 
 axial_path_protocol
 inspect_axial_path
+centering
 ```
