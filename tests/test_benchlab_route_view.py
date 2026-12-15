@@ -49,3 +49,23 @@ def test_route_geometry_keeps_stations_and_never_joins_unrelated_ends(case, size
 def test_unknown_case_is_rejected():
     with pytest.raises(ValueError):
         route_view.paths('other')
+
+
+def test_two_checked_helical_paths_share_both_ends():
+    view = route_view.scene('helix')
+    try:
+        messages = [
+            m['options'] for m in view._shape_history if m['op'] == 'add_channel_tube'
+        ]
+        assert [len(m['centers']) for m in messages] == [31, 8]
+        assert messages[0]['colors'] != messages[1]['colors']
+        for i in (0, -1):
+            np.testing.assert_allclose(
+                messages[0]['centers'][i], messages[1]['centers'][i]
+            )
+        assert all(
+            m['tube_style'] == 'segments' and not m['smoothing_subdivisions']
+            for m in messages
+        )
+    finally:
+        view.close()

@@ -16,6 +16,10 @@ At 2.2 Å nine segments of the nominal spine are blocked. An 87.93 Å route stil
 
 All three direct chords between turns are blocked at both radii. At 1.4 Å the search finds certified paths with zero net projected winding between those stations. Their lengths range from 61.74 to 62.32 Å, compared with 50.93 Å along the nominal turn. Every hull opening found at either probe has a supporting plane incident to a terminal ring.
 
+The [route study](routes.md) compares an interior shortcut with a
+widest passage between the same two points. Follow both curves in
+the [clearance notebook](inspect_routes.ipynb).
+
 The [system notebook](system.ipynb) shows the reference geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 
@@ -24,4 +28,5 @@ The [system notebook](system.ipynb) shows the reference geometry. The [DFND note
 
 system
 dfnd
+routes
 ```

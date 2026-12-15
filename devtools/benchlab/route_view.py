@@ -1,4 +1,4 @@
-"""Draw the checked bend and the three supplied Y arms with the TopoMT addon."""
+"""Draw checked bend and helix routes and the supplied Y arms with the TopoMT addon."""
 
 import argparse
 from pathlib import Path
@@ -23,7 +23,14 @@ ARCHIVES = {
         '415a5870053284c07b0547820ac1c98332562283d6506d03929a5b9f9122d40b',
     ),
 }
-COLORS = {'bend': 0x007D78, 'north': 0x006D77, 'east': 0xDF7724, 'west': 0x375BBC}
+COLORS = {
+    'bend': 0x007D78,
+    'north': 0x006D77,
+    'east': 0xDF7724,
+    'west': 0x375BBC,
+    'widest': 0x007D78,
+    'shortcut': 0xDF7724,
+}
 
 
 def paths(case: str) -> tuple[Model, dict]:
@@ -41,6 +48,21 @@ def paths(case: str) -> tuple[Model, dict]:
             else bend['metrics']
         )
         routes = {'bend': study._path(metrics)}
+    elif case == 'helix':
+        from devtools.benchlab import helical_receiving as helix
+
+        source = helix.study.receipt()
+        model = helix.study.model_for(source, source['profiles'][0])
+        saved = helix.archive()
+        row = saved['profiles']['1_4']
+        if saved['length_unit'] != 'nm' or row['model_sha256'] != model.digest:
+            raise ValueError('Different path units or model')
+        choices = row['automatic']['trials']
+        short = helix.inward(model, study._path(choices['ray_0']['metrics']), 1024)
+        routes = {
+            'widest': study._path(choices['widest']['metrics']),
+            'shortcut': study._path(short['metrics']),
+        }
     elif case == 'y':
         model, profile = input_profile(Y)
         pts = {k: decode_point(a['point']) for k, a in profile['anchors'].items()}
@@ -48,7 +70,7 @@ def paths(case: str) -> tuple[Model, dict]:
             name: [pts['junction'], pts[name]] for name in ('north', 'east', 'west')
         }
     else:
-        raise ValueError('Expected bend, automatic, widest or y')
+        raise ValueError('Expected bend, automatic, widest, helix or y')
     if not all(
         segment_is_free(model, a, b)
         for path in routes.values()
@@ -68,7 +90,8 @@ def scene(case: str):
 
     model, routes = paths(case)
     register_with_molsysviewer()
-    view = mv.new_view(str(study.catalog.PDBS[Y if case == 'y' else study.CASE]))
+    pdb_case = {'y': Y, 'helix': 'helical_tube'}.get(case, study.CASE)
+    view = mv.new_view(str(study.catalog.PDBS[pdb_case]))
     try:
         view.whole.hide()
         atoms = SphereGeometry(
@@ -102,18 +125,18 @@ def scene(case: str):
                 alpha=1.0,
                 tag=f'benchlab-axis-{name}',
                 layer_tag=f'benchlab-{case}-axes',
-                name=f'Reference arm {name}'
-                if case == 'y'
-                else f'Refined bend ({case})',
+                name={'y': f'Reference arm {name}', 'helix': f'Helix {name}'}.get(
+                    case, f'Refined bend ({case})'
+                ),
             )
-            if name == 'bend':
+            if case != 'y':
                 # Round the ends of the cylinders without changing any segment.
                 add_sphere_set(
                     view,
                     tube,
                     color_alpha_spheres=COLORS[name],
                     alpha_alpha_spheres=1.0,
-                    tag='benchlab-bend-joints',
+                    tag=f'benchlab-{name}-joints',
                     layer_tag=f'benchlab-{case}-axes',
                 )
         return view
@@ -126,7 +149,7 @@ if __name__ == '__main__':
     import molsysviewer as mv
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('case', choices=(*ARCHIVES, 'y'))
+    parser.add_argument('case', choices=(*ARCHIVES, 'y', 'helix'))
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     viewer = scene(args.case)
@@ -135,10 +158,8 @@ if __name__ == '__main__':
             viewer,
             str(args.output),
             title='TopoMT · '
-            + (
-                'Reference Y arms'
-                if args.case == 'y'
-                else 'Refined path through the bend'
+            + {'y': 'Reference Y arms', 'helix': 'Two routes through the helix'}.get(
+                args.case, 'Refined path through the bend'
             ),
             apply_project_config=False,
             prepare_addons=False,

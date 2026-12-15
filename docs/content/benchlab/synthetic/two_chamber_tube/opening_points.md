@@ -70,7 +70,8 @@ the recorded spherical model. Other paths may be equally wide.
 The 16-segment alternative saves 1.55 Å of travel for a loss of
 0.04637 Å in limiting radius. Which path to draw depends on the
 question. A [fork](../branched_tube_y/index.md) also needs more than
-a single line to show all its arms.
+a single line to show all its arms. On the [helix](../helical_tube/routes.md)
+even one pair of openings admits very different routes.
 
 ## Repeat the checks
 
