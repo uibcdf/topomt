@@ -198,9 +198,9 @@ print(len({r['dry_interface_id'] for r in rows if r['status'] == 'reached'}))
 
 The [passage regression](../../tests/test_dfnd_contact_review.py) includes
 the near-boundary example and a tube placement. Keep the full replay
-separate from routine unit tests. Next, compare the union of local
-sweeps with coverage by the complete component, including remote
-centers and overlapping contributions. Preserve separate evidence for
+separate from routine unit tests. The [component replay](component_shore_reach.md)
+extends the search to other carriers in the same component and tests
+overlapping contributions. Preserve separate evidence for
 limiting atom contacts before using any of these observations for
 confinement.
 

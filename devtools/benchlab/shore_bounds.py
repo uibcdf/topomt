@@ -32,6 +32,11 @@ from devtools.reference_validator.verify.power_cells import (
 )
 
 
+def _gap_distance(probe):
+    """Enlarge only the search neighborhood while keeping the center set fixed."""
+    return probe * F(65537, 65536)
+
+
 def _checked_local(model, domain):
     """Discard only sites strictly dominated at every corner by one site."""
     rows = [
@@ -93,10 +98,14 @@ def _outer_plane(polygon, normal, distance):
 
 
 def _placement(model, wet, dry, polygon, x, q):
-    # A free vertex may be just outside the actual offset. First move
-    # toward q. The later inward perturbations are of smaller order.
+    # A remote cell may not contain q. In that case choose the vertex
+    # giving the steepest first-order decrease along a feasible segment.
+    target = q
+    if not contains(wet, q):
+        radial = _minus(x, q)
+        target = min(wet.vertices, key=lambda v: _dot(radial, v))
     for k in (8, 16, 32, 64, 128):
-        center = _inward(_inward(x, [q], k), wet.vertices, 2 * k)
+        center = _inward(_inward(x, [target], k), wet.vertices, 2 * k)
         beach = _inward(q, polygon, 2 * k)
         beyond = _inward(beach, dry.vertices, 2 * k)
         if max(
@@ -128,7 +137,7 @@ def _inspect_cell(
 ):
     """Separate spurious corners until a placement, exclusion or budget stop."""
     radius2 = (atom.radius + model.probe) ** 2
-    normals = [initial]
+    normals = list(initial)
     for step in range(max_cuts + 1):
         planes = tuple(_outer_plane(polygon, n, model.probe) for n in normals)
         vertices = _vertices(cell['support_planes'] + planes, HullLimits())
@@ -154,7 +163,7 @@ def _inspect_cell(
             if limit:
                 return dict(status='threshold', distance_lower_nm=model.probe, **limit)
             # A second exclusion with a wider offset certifies an actual gap.
-            wider = model.probe * F(65537, 65536)
+            wider = _gap_distance(model.probe)
             planes = tuple(_outer_plane(polygon, n, wider) for n in normals)
             enlarged = _vertices(cell['support_planes'] + planes, HullLimits())
             if all(
@@ -177,16 +186,9 @@ def _inspect_cell(
     return dict(status='unresolved')
 
 
-def _bound_shore(
-    model, wet, dry, polygon, witnesses, *, max_cuts=8, lookup=_checked_local
-):
-    """Decide strict reach separately for each local wet owner of one polygon."""
-    if model.probe <= 0 or type(max_cuts) is not int or not 0 <= max_cuts <= 16:
-        raise ValueError('Expected positive radius and 0 to 16 refinement cuts')
-    triangle, normal = _contact_plane(wet, dry, polygon)
-    if lookup(model, dry)[2]['n_components']:
-        raise ValueError('The proposed dry neighbor admits a center')
-    local, cert, checked, cells = lookup(model, wet)
+def _region_labels(partition, witnesses):
+    """Match the complete local partition to the supplied region anchors."""
+    local, cert, checked, _ = partition
     mapping = {
         _locate(local, cert, checked, x)['region_id']: key
         for key, x in witnesses.items()
@@ -204,35 +206,63 @@ def _bound_shore(
         for r in checked['regions']
         for i in r['node_ids']
     }
-    full = replace(model, domain=wet)
+    return mapping, labels
+
+
+def _combine(parts):
+    """One witness suffices. Exclusion requires every relevant part."""
+    order = ['reached', 'unresolved', 'threshold', 'excluded', 'gap']
+    return min(parts, key=lambda r: order.index(r['status']))
+
+
+def _region_bound(model, dry, polygon, triangle, normals, cells, labels, key, max_cuts):
+    """Bound one region in a checked source cell against the given polygon."""
     atoms = {a.source_id: a for a in model.atoms}
-    results = {}
-    for key in witnesses:
-        parts = []
-        for cell in cells:
-            if not any(
-                labels[cell['vertices'][i]] == key for i in cell['free_vertices']
-            ):
-                continue
-            part = _inspect_cell(
-                full,
-                dry,
-                polygon,
-                triangle,
-                normal,
-                cell,
-                atoms[cell['atom_id']],
-                labels,
-                key,
-                max_cuts,
-            )
-            parts.append(part)
-            if part['status'] == 'reached':
-                break
-        # One witness suffices. Exclusion requires every relevant cell.
-        order = ['reached', 'unresolved', 'threshold', 'excluded', 'gap']
-        results[key] = min(parts, key=lambda r: order.index(r['status']))
-    return results
+    parts = []
+    for cell in cells:
+        if not any(labels[cell['vertices'][i]] == key for i in cell['free_vertices']):
+            continue
+        part = _inspect_cell(
+            model,
+            dry,
+            polygon,
+            triangle,
+            normals,
+            cell,
+            atoms[cell['atom_id']],
+            labels,
+            key,
+            max_cuts,
+        )
+        if part['status'] == 'reached':
+            return part
+        parts.append(part)
+    return _combine(parts)
+
+
+def _checked_shore(model, wet, dry, polygon, max_cuts, lookup):
+    if model.probe <= 0 or type(max_cuts) is not int or not 0 <= max_cuts <= 16:
+        raise ValueError('Expected positive radius and 0 to 16 refinement cuts')
+    triangle, normal = _contact_plane(wet, dry, polygon)
+    if lookup(model, dry)[2]['n_components']:
+        raise ValueError('The proposed dry neighbor admits a center')
+    return triangle, normal
+
+
+def _bound_shore(
+    model, wet, dry, polygon, witnesses, *, max_cuts=8, lookup=_checked_local
+):
+    """Decide strict reach separately for each local wet owner of one polygon."""
+    triangle, normal = _checked_shore(model, wet, dry, polygon, max_cuts, lookup)
+    partition = lookup(model, wet)
+    _, labels = _region_labels(partition, witnesses)
+    full = replace(model, domain=wet)
+    return {
+        key: _region_bound(
+            full, dry, polygon, triangle, [normal], partition[3], labels, key, max_cuts
+        )
+        for key in witnesses
+    }
 
 
 def _bounded_reach(model, data, *, interface_id=None, max_cuts=8):

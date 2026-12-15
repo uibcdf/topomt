@@ -34,10 +34,13 @@ shores and separate wet and hull depths. Other policies keep their
 earlier semantics. The [local reach study](shore_reach_bounds.md)
 settles the five-atom threshold and split ownership on a common face.
 For 280 incident pairs across the four groove and tube queries it finds
-130 strict placements and 150 certified gaps. Next, test whether a
-remote center in the same component covers a locally missed shore.
-Check overlapping sweeps and limiting atom contacts before reporting
-area or volume. Keep confinement and public promotion under review in
+130 strict placements and 150 certified gaps. Grouping those local
+regions by incident parent gives 129 reached polygons. The
+[component study](component_shore_reach.md) finds 22 more from other
+carriers and verifies overlap on 107 of the 127 polygons reached from
+both sources. Next, bound the union on a fixed polygon and a dry cell,
+including the 20 open overlap cases. Check limiting atom contacts
+separately. Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.

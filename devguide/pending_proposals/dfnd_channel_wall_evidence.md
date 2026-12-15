@@ -23,8 +23,11 @@ dry cell while preserving the two openings. The morphological rule still
 requires independent evidence of lateral confinement. The [whole-region
 reach study](../DFND/shore_reach_bounds.md) resolves all 280 local
 shore–region pairs on the groove and tube at the four selected settings.
-It separates blocked center paths from strict body penetration. This
-leaves component-wide swept area and lateral escape as separate questions.
+It separates blocked center paths from strict body penetration. The
+[component replay](../DFND/component_shore_reach.md) finds 22 additional
+polygons reached exclusively from other carriers of the same parent.
+It proves overlapping coverage on 107 polygons. Measuring the union
+and assessing lateral escape remain separate questions.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence
