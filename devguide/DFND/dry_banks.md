@@ -106,7 +106,7 @@ lengths and unresolved axes at ties. These are variance-equivalent
 lengths. An actual section width or wall thickness needs a local
 measurement. Equivalent lengths can exceed the coordinate range.
 
-## Decision for the next comparison
+## Follow-up on the tube and groove
 
 Retain dry components to track source atoms, adjacency and mergers.
 Assess actual confinement on the boundary of the expanded balls
@@ -116,7 +116,9 @@ measured interval, section convention and lateral range on each
 control. Seek obstacles that can be bypassed and continuous barriers
 that prevent lateral exit. Report the unsupported stretches. Preserve
 both dry and wet evidence and the current public results under #180.
-No global volume or dimension cutoff has been adopted.
+The [completed local comparison](passage_banks.md) shows that
+bypass and lateral confinement can coexist. No global volume
+or dimension cutoff has been adopted.
 
 ## Delivery checks
 

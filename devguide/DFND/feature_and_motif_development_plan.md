@@ -1115,6 +1115,13 @@ measures the distribution of opening area, curved wall by atom and
 shape on the two depressions and narrow tube. The public interpretation
 of these measurements and the cube decision are still open.
 
+**15 December 2026, #180.** The [dry components](dry_banks.md) and
+[passage controls](passage_banks.md) separate face adjacency, surface
+contact and physical exclusion. Preserve the dry graph alongside
+the wet graph. Use the tube and groove to check the distinction
+between a local detour and lateral escape. Review the contact rule
+and catalogue separately before promoting any new descriptor.
+
 For each passing stage, add its input identity, query settings, independent
 reference, actual native output and remaining uncertainty to the relevant
 BenchLab unit. Run the focused tests through the selected Python and Rust

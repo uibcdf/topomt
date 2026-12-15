@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-14.** The indicator counts completed stages or studies. Each row
+**2026-12-15.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,15 +27,27 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
+**Dry contacts and lateral confinement, 2026-12-15.**
+[BenchLab](../../docs/content/benchlab/synthetic/surface_groove/passage_banks.md)
+and [replay record](passage_banks.md). At both groove radii the same
+dry nodes form nine components by face and one by edge. Adding only
+positive-area contacts across mismatched triangles already connects
+all nine. Keep the original graphs. Discuss the additional contact
+relation under [#180](https://git.uibcdf.org/MolI/topomt/issues/180)
+before any change to native adjacency or the catalogue. In the tube
+at 1.4 Å, six blocked chords admit detours within 11 Å of lateral
+enclosure. In the groove at 1.4 Å an upward exit at least 2 Å wide
+spans the same length. Next assign disjoint volumes and actual
+wall patches to intervals of a supplied route in spatial step 4.
+Count contact on the local wet region before extending beyond
+single-parent systems.
+
 **Dry support, 2026-12-15, [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
 The [dry comparison](dry_banks.md) and [BenchLab reader](../../docs/content/benchlab/synthetic/pathological_jittered_cube/dry_banks.md)
 check 261 fully dry tetrahedron occurrences. The four queries each
 have one physical excluded set and one wet component. The dry graph
 has zero to three banks. At 0.4 Å the two displaced banks come from
 collinear sites and account for 0.00587% of the excluded volume.
-Next pair local wall support and the ability to bypass obstacles on
-the tube and groove with the spatial work below. Count a contact on
-its actual local region before extending beyond single-parent cases.
 
 **Decision for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
 Review the [paired measurements and alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

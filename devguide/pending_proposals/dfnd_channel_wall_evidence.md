@@ -229,3 +229,26 @@ also contain excluded volume, so a bank-size filter alone would
 miss obstacles. Keep the present catalogue and test local confinement
 and bypass on matched lengths of the tube and groove. The question
 of a general morphological designation remains open.
+
+## Dry contact and local passage, 15 December 2026
+
+The [matched controls](../DFND/passage_banks.md) and
+[BenchLab notebook](../../docs/content/benchlab/synthetic/surface_groove/inspect_passage.ipynb)
+check 2169 fully dry tetrahedron occurrences across four queries.
+The groove has nine dry components by face and one by edge at
+both radii. Counting positive-area overlaps of differently triangulated
+interfaces already joins the nine. At 2.2 Å four components smaller
+than a probe volume share surface with the largest. Keep these
+contacts visible when interpreting a collection of small obstacles.
+
+At 1.4 Å a 2 Å wide strip admits upward escape along 11 Å of the
+groove. Across the same length of the tube, the probe can go around
+six obstructed chords while remaining laterally confined. A bypass
+alone cannot characterize percolation. Wet geometry and openings
+agree across the two native dry policies in all four cases.
+
+**For review.** Preserve the face graph and the optional edge
+grouping. Decide whether a separate surface-contact relation should
+also be available on the dry components. Test a second triangulation
+on unchanged support and a pure line contact before changing native
+behavior. Keep this issue open for the catalogue decision.
