@@ -1,4 +1,4 @@
-"""Draw checked bend and helix routes and the supplied Y arms with the TopoMT addon."""
+"""Draw checked passages, an enclosed circuit and the supplied Y arms."""
 
 import argparse
 from pathlib import Path
@@ -30,6 +30,7 @@ COLORS = {
     'west': 0x375BBC,
     'widest': 0x007D78,
     'shortcut': 0xDF7724,
+    'circuit': 0x007D78,
 }
 
 
@@ -63,6 +64,14 @@ def paths(case: str) -> tuple[Model, dict]:
             'widest': study._path(choices['widest']['metrics']),
             'shortcut': study._path(short['metrics']),
         }
+    elif case == 'torus':
+        from devtools.benchlab import toroidal_dfn as torus
+
+        _, (model, _) = torus.circuit.inputs()
+        record = torus.geometry()
+        if record['models'][0] != model.digest:
+            raise ValueError('Different circuit model')
+        routes = {'circuit': study._path(record['selected'])}
     elif case == 'y':
         model, profile = input_profile(Y)
         pts = {k: decode_point(a['point']) for k, a in profile['anchors'].items()}
@@ -70,7 +79,7 @@ def paths(case: str) -> tuple[Model, dict]:
             name: [pts['junction'], pts[name]] for name in ('north', 'east', 'west')
         }
     else:
-        raise ValueError('Expected bend, automatic, widest, helix or y')
+        raise ValueError('Expected bend, automatic, widest, helix, torus or y')
     if not all(
         segment_is_free(model, a, b)
         for path in routes.values()
@@ -90,7 +99,9 @@ def scene(case: str):
 
     model, routes = paths(case)
     register_with_molsysviewer()
-    pdb_case = {'y': Y, 'helix': 'helical_tube'}.get(case, study.CASE)
+    pdb_case = {'y': Y, 'helix': 'helical_tube', 'torus': 'toroidal_void'}.get(
+        case, study.CASE
+    )
     view = mv.new_view(str(study.catalog.PDBS[pdb_case]))
     try:
         view.whole.hide()
@@ -125,9 +136,11 @@ def scene(case: str):
                 alpha=1.0,
                 tag=f'benchlab-axis-{name}',
                 layer_tag=f'benchlab-{case}-axes',
-                name={'y': f'Reference arm {name}', 'helix': f'Helix {name}'}.get(
-                    case, f'Refined bend ({case})'
-                ),
+                name={
+                    'y': f'Reference arm {name}',
+                    'helix': f'Helix {name}',
+                    'torus': 'Circuit inside a void',
+                }.get(case, f'Refined bend ({case})'),
             )
             if case != 'y':
                 # Round the ends of the cylinders without changing any segment.
@@ -149,7 +162,7 @@ if __name__ == '__main__':
     import molsysviewer as mv
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('case', choices=(*ARCHIVES, 'y', 'helix'))
+    parser.add_argument('case', choices=(*ARCHIVES, 'y', 'helix', 'torus'))
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     viewer = scene(args.case)
@@ -158,9 +171,11 @@ if __name__ == '__main__':
             viewer,
             str(args.output),
             title='TopoMT · '
-            + {'y': 'Reference Y arms', 'helix': 'Two routes through the helix'}.get(
-                args.case, 'Refined path through the bend'
-            ),
+            + {
+                'y': 'Reference Y arms',
+                'helix': 'Two routes through the helix',
+                'torus': 'Circuit inside a void',
+            }.get(args.case, 'Refined path through the bend'),
             apply_project_config=False,
             prepare_addons=False,
         )

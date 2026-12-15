@@ -69,3 +69,17 @@ def test_two_checked_helical_paths_share_both_ends():
         )
     finally:
         view.close()
+
+
+def test_toroidal_scene_closes_without_interpolating():
+    view = route_view.scene('torus')
+    try:
+        (tube,) = [
+            m['options'] for m in view._shape_history if m['op'] == 'add_channel_tube'
+        ]
+        assert tube['tube_style'] == 'segments' and not tube['smoothing_subdivisions']
+        assert len(tube['centers']) == 10
+        np.testing.assert_array_equal(tube['centers'][0], tube['centers'][-1])
+        assert len({tuple(v) for v in tube['centers']}) == 9
+    finally:
+        view.close()

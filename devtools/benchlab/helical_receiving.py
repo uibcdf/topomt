@@ -110,7 +110,9 @@ class _Index:
 
 
 @attributed('dfnd', route='benchlab', retain=False)
-def passage(model: Model, data: DFNDData, path: list) -> dict:
+def passage(
+    model: Model, data: DFNDData, path: list, *, enclosed_cycle: bool = False
+) -> dict:
     """Check strict all-atom clearance and both directions of the passage."""
     route._check_model(data, model)
     if len(path) < 2 or any(
@@ -142,7 +144,20 @@ def passage(model: Model, data: DFNDData, path: list) -> dict:
         route._opening(index.graph, dict(patch_ids=hit['patches']))
         for hit in (segments[0][0], segments[-1][-1])
     ]
-    if None in openings or len(set(openings)) != 2:
+    if enclosed_cycle:
+        if (
+            len(path) < 4
+            or path[0] != path[-1]
+            or any(
+                segments[0][0][k] != segments[-1][-1][k] for k in ('regions', 'patches')
+            )
+        ):
+            raise ValueError('Expected a closed passage')
+        (component,) = [c for c in index.graph['components'] if c['id'] == owner]
+        if component['opening_ids'] or openings != [None, None]:
+            raise ValueError('Expected an enclosed component')
+        openings = []
+    elif None in openings or len(set(openings)) != 2:
         raise ValueError('Expected two openings')
     return dict(component=owner, openings=openings, segments=segments)
 
