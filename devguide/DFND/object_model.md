@@ -19,6 +19,7 @@ Follow the [network derivation](../../docs/content/dfnd/network_and_decompositio
 | What molecular geometry and frame entered this calculation? | `topography.input_context` on routes that captured it. |
 | Which cells, atoms and face neighbors form the probe-independent substrate? | `topography.dfnd.mesh`, including `mesh.neighbors(tetrahedron_id)`. |
 | What belongs to the probe-specific network? | `topography.dfnd.dfn.graph` and `dfn.components`. Use `graph.region_neighbors(region_id)` for strict region adjacency. |
+| Where are dry contacts across different triangulations of one interface? | With [positive-area adjacency](strict_contact_contract.md), inspect `dfn.components.interfaces` for shores and hull contacts and each dry bank's `raw_record['dry_edges']` for neighboring dry cells. |
 | Which native record supports this result? | `topography.dfnd.raw`, the component's contextual key and its source indices. |
 | What happens at another probe radius? | `topography.dfnd.at_probe(...)` reuses compatible mesh data and returns a new query. |
 | Which scientific objects did the catalogue admit? | Iterate over `topography.values()`, query `get_features`, then follow the public parent/child links. |

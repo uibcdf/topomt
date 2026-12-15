@@ -16,6 +16,62 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Strict contacts and two dry depths — 2026-12-15
+
+Implementation and public book at `0c9f93c422236fd643439c32c223023a6e402464`,
+under [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).
+The [method contract](strict_contact_contract.md) records the reasoning,
+alternate triangulations, limiting atom contact and remaining work.
+The [dry chapter](../../docs/content/dfnd/dry_topography.md#read-the-two-depths)
+uses the bundled parallel passages at 3 Å. One bank has 28 solid cells,
+24 blocked hull contacts and no wet depth reference. The test repeats at
+1.4 Å on the same network, preserving the policy. The
+[measurement chapter](../../docs/content/dfnd/measurements.md#when-the-body-crosses-a-blocked-face)
+distinguishes the reach targets from the older volume proxy. The local
+capacity derivation and [worked example](../../docs/content/dfnd/worked_tetrahedron.md)
+keep the original defaults.
+
+Ixtlilton, `MolI_dev@3.14`, one CPU, single-threaded numerical libraries,
+5 GiB address-space limit per process. Built the companion from
+`devtools/benchlab/rust_clipping` with Cargo offline and locked,
+release mode, one job, `extension-module,abi3-py311`. Loaded the shared
+object in a temporary package. Both clipping backends were present.
+The passage depth and body replay uses Python. The pyramid tests
+select both backends. The selected source checks ran as follows.
+
+```bash
+python -m pytest -p no:cacheprovider -o addopts='' -q -rs --tb=short \
+  tests/test_dfnd_contact_{controls,review}.py tests/test_dfnd_graph_contract.py \
+  tests/test_dfnd_{shared_faces,native_backend,query_contract,query_gateway}.py \
+  tests/test_dfnd_{boundary,classify,documentation}.py tests/test_reading_topography.py \
+  tests/test_passage_banks.py \
+  tests/test_scientific_attribution.py::test_cached_dfnd_query_retains_mesh_references_without_claiming_qhull_execution \
+  tests/test_reporting_protocol.py tests/test_comparative_findings.py
+```
+
+173 passed, one pre-existing skip for the missing end-to-end
+`nonresident_passage` fixture. Process elapsed time 133.28 s, peak RSS
+500952 KiB. Repository Ruff and formatting passed, as did both offline
+indexes. Bounded mypy with `--check-untyped-defs --follow-imports=skip
+--ignore-missing-imports` passed on seven files including both new
+modules. A comparison against `5ff4aec` with the same flags on modified
+Python files found 93 earlier diagnostics and 81 remaining in
+`components.py`, `graph.py` and `region_graph.py`, with no added diagnostic
+after ignoring line numbers. Full typing remains open.
+
+Built HTML with `make -C docs html BUILDDIR=<scratch> SPHINXOPTS="-j 1 -W -q --keep-going"`.
+The active environment lacks several Sphinx extensions. Exposing the
+whole auxiliary prefix selected an older MolSysMT reader that failed on
+the bundled PDB. Restrict temporary import paths to missing documentation
+dependencies from `topomt-dev`, including BibTeX, MyST-NB, the theme
+and their dependencies. Verify both TopoMT and MolSysMT resolve to the
+active development clones. The clean repeat passed, including
+`devtools/docs_site.py` (461 pages and 162578 local links, notebooks off)
+and separate execution of the new Python example. The site build took
+62.30 s and peaked at 422544 KiB. Retired temporary builds and import
+paths. The [regular validation checkpoint](../forgejo_receiving_2026_11_20.md)
+retains the full suite, package and platform checks. No live deployment.
+
 ## Feature depth and physical openings — 2026-12-14
 
 The [public example](../../docs/content/user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)

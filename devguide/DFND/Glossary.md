@@ -20,9 +20,18 @@ A **component** is a connected part of a native network. It has graph membership
 
 The capacity and gate tests below describe `local_capacity`. Under
 `shared_faces` use the connected free regions and patches of each
-full-dimensional carrier. A flat row has no volume. The [contact
-review](dry_contacts_and_probe_reach.md) explains the distinction and
-the open question about extending the shore and beach vocabulary.
+full-dimensional carrier. A flat row has no volume. The [strict contract](strict_contact_contract.md)
+defines the following terms for that model.
+
+* **Coast** is a carrier with one to three admitted original faces,
+  independent of which regions own the openings on those faces.
+* **Shore** is a positive-area wet–dry polygon. The `positive_area`
+  dry policy reports each one, including blocked pieces across different
+  diagonals. The wet neighbor can be sealed.
+* **Beach** is the part of a shore reached by the sphere from a specified
+  incident region. **Past-beach** is the part of a component's swept volume
+  inside dry cells. These are physical measurement targets. The historical
+  local labels below have different predicates.
 
 *   **Dry tetrahedron:**
     *   A tetrahedron where the probe cannot fit as a resident sphere.
@@ -76,7 +85,7 @@ Faces should be called permeable or non-permeable. Wet and dry are reserved for 
 *   **Beach face:**
     *   An admitted wet–bank incidence in the local-capacity model (`coast_faces[kind='beach']`). The [past-beach proxy](metrics_contract.md) contributes to `volume_solvent_accessible`. Strict centre passage and swept volume require separate checks.
 
-(coast = the boundary *tetrahedron*; shore + beach = the two kinds of wet-dry *face* on it.)
+The exclusive incidence labels in this section apply to `local_capacity`.
 
 ## Geometric Metrics
 

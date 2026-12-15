@@ -254,6 +254,12 @@ Later possible metrics:
 
 ### 2.5. Surface/contact area
 
+The [strict contact contract](strict_contact_contract.md) separates
+structural area, the subset reached by the probe body and the exposed
+atomic surface. The positive-area policy reports the exact square of
+the structural polygon area in nm⁴. The decision below concerns the
+physical feature boundary. It remains open.
+
 Definition:
 
 - area of feature boundary faces against solid or non-throughput regions.

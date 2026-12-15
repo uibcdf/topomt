@@ -27,7 +27,20 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Review before changing DFND, 2026-12-15.** Start with
+**Strict DFND, 2026-12-15.** Start with the [three descriptions and
+remaining checks](strict_contact_contract.md). The explicit
+`shared_faces` + `positive_area` policy now records geometric banks,
+shores and separate wet and hull depths. Other policies keep their
+earlier semantics. The local witness replay yields positive cases and
+unresolved cases. Next, certify bounds for an entire incident region,
+starting with the five-atom threshold and the opposite dry vertex.
+Then test split ownership, unions and limiting contact before quantifying
+reach. Keep confinement and public promotion under review in
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
+stage with the derivation, decision, counterexamples and public scope
+in the contract and method book.
+
+**Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
 under [#180](https://git.uibcdf.org/MolI/topomt/issues/180).
 The five-atom control separates centre passage from body reach.
@@ -38,19 +51,15 @@ unchanged. In the groove 227 and 248 dry depths differ at the two
 radii. In [separated gates](dry_contacts_and_probe_reach.md#an-open-face-can-be-unavailable-to-one-parent),
 each parent misses two gates owned by the other. The [split pyramid
 control](dry_contacts_and_probe_reach.md#split-regions-on-a-subdivided-face)
-keeps four exits paired across two tilings. Discuss how to record
-the geometric neighbours and seed dry depth before implementation.
-Then test which regions can reach a blocked piece. Keep the two dry
-policies, local-capacity labels and catalogue unchanged during review.
+keeps four exits paired across two tilings. These checks support the
+explicit geometric policy above.
 
 **Dry contacts and lateral confinement, 2026-12-15.**
 [BenchLab](../../docs/content/benchlab/synthetic/surface_groove/passage_banks.md)
 and [replay record](passage_banks.md). At both groove radii the same
 dry nodes form nine components by face and one by edge. Adding only
 positive-area contacts across mismatched triangles already connects
-all nine. Keep the original graphs. Discuss the additional contact
-relation under [#180](https://git.uibcdf.org/MolI/topomt/issues/180)
-before any change to native adjacency or the catalogue. In the tube
+all nine. The original graphs remain available. In the tube
 at 1.4 Å, six blocked chords admit detours within 11 Å of lateral
 enclosure. In the groove at 1.4 Å an upward exit at least 2 Å wide
 spans the same length. After the contact review assign disjoint

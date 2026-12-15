@@ -24,6 +24,11 @@ The local nonresident diagnostic families are `degenerate_subprobe`, `surface_co
 
 ## Solid side: convexity + buried cores (the dry components) ⏳
 
+The [strict contract](strict_contact_contract.md) adds geometric bank
+adjacency and two depth sources. A shore belongs to the structural
+description. Its incident wet region IDs are candidates for a reach test.
+These observations leave the feature and motif promotion rules unchanged.
+
 Component correspondence: the **dry side** (dry banks). It carries two generics: a
 surface **convexity** (relief bulging out) and an internal **buried core** (solid,
 *not* convex, not a cavity). Neither is promoted to a feature yet.

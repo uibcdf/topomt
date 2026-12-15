@@ -170,6 +170,13 @@ between a reference window, a provisional throat and a registered
 
 ## 5. Molecular participants and geometric banks
 
+For [strict DFND contacts](DFND/strict_contact_contract.md), retain
+carrier support, region membership, physical reach and limiting atom
+contact as separate evidence. Geometric shores and dry depths remain
+available under `topography.dfnd` with the positive-area policy. A
+change of bank grouping alone cannot promote a topographic feature,
+select molecular participants or certify a wall.
+
 A participant refers to an input snapshot and a resolved MolSysMT selection.
 Retain the selection expression, syntax, selected atom identities/order, and
 mapping. A participant may be a whole molecule, chain, domain, small molecule,

@@ -26,6 +26,11 @@ Inspect the method's exterior links, physical opening records and registered `Mo
 
 ### 6.1 Coast, shore and beach
 
+For strict results follow the [three descriptions](strict_contact_contract.md).
+The positive-area option records shores. The strict beach is the part
+reached by a probe body from a specified incident region. Its area and
+the swept volume behind it remain measurement targets.
+
 For local-capacity results, coast characterizes mixed face permeability on a carrier. Shore and beach label nonpermeable and permeable wet–bank face incidences. A constriction in probe space and a solid septum can be near one another. Identifying one does not supply the support of the other.
 
 ### 6.2 Past-beach contact

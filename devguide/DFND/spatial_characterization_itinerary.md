@@ -300,8 +300,8 @@ study](passage_banks.md) verifies a continuous lateral barrier and
 six detours on the same tube interval at 1.4 Å, with a continuous
 upward exit on the matched groove. Retain both dry partitions and
 the separate area contacts when testing a change of triangulation.
-Before assigning walls to route intervals, review the [contact
-controls](dry_contacts_and_probe_reach.md). Distinguish a mesh
+Before assigning walls to route intervals, use the [strict contract](strict_contact_contract.md)
+and [contact controls](dry_contacts_and_probe_reach.md). Distinguish a mesh
 neighbour, a patch admitting the centre, a point reached by the
 probe body and a curved wall limiting the centre.
 The strips assign hull area. Dividing the interior volume and curved

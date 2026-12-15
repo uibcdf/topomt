@@ -15,6 +15,13 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**15 December 2026.** The [strict contact decision](../DFND/strict_contact_contract.md)
+separates the mesh, center paths and swept body. The optional geometric
+bank policy and local reach witnesses address structural contacts.
+Retracing the same six atoms with different diagonals can remove every
+dry cell while preserving the two openings. The morphological rule still
+requires independent evidence of lateral confinement.
+
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence
 back to the catalogue decision for the paired cubes.

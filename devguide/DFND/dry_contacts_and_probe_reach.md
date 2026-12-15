@@ -1,10 +1,12 @@
 # Wet and dry contacts, coast and probe reach
 
-**Design review in progress, 15 December 2026.** [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180)
+**Evidence from the design review, 15 December 2026.** [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180)
 owns the [wall decision](../pending_proposals/dfnd_channel_wall_evidence.md).
-This note records the hypotheses and counterexamples before a decision.
-The observations use `d4527e8`. The native policies, names, feature
-catalog and both plan counts remain unchanged.
+This record preserves the hypotheses, questions and observations before
+the decision, using `d4527e8`. For current definitions, the new explicit
+`positive_area` option, the opposite-vertex proof and the three-tiling
+counterexample, follow the [strict contract](strict_contact_contract.md).
+The wall and catalogue questions remain open.
 
 A probe can extend into a dry tetrahedron while its center stays on the
 wet side. What should we record when that happens? We need four answers.
