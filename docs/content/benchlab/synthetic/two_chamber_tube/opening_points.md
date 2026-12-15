@@ -73,6 +73,10 @@ question. A [fork](../branched_tube_y/index.md) also needs more than
 a single line to show all its arms. On the [helix](../helical_tube/routes.md)
 even one pair of openings admits very different routes.
 
+How much room is there to move sideways along the widest route?
+The [transverse sections](apertures.md) show why a wall matters
+even when the route crosses the plane only once.
+
 ## Repeat the checks
 
 Place these files together. The two [opening](opening_points_protocol.md)
@@ -91,4 +95,5 @@ uniform atomic radii. The curve and certificate are BenchLab results.
 opening_points_protocol
 interior_bound_protocol
 inspect_openings
+apertures
 ```
