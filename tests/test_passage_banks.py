@@ -179,3 +179,22 @@ def test_dry_graph_and_passage(case, radius, backend):
             len({tuple(sorted((owners[i], owners[j]))) for i, j in cross & surfaces})
             == 12
         )
+
+
+def test_opposite_dry_quarters_of_an_octahedron_only_share_an_edge():
+    from devtools.reference_validator.model import point
+
+    # Four tetrahedra around a common axis. Intervening quarters stay wet.
+    coords = {
+        10: point((0, 0, -1)),
+        11: point((0, 0, 1)),
+        12: point((1, 0, 0)),
+        13: point((0, 1, 0)),
+        14: point((-1, 0, 0)),
+        15: point((0, -1, 0)),
+    }
+    mesh = [(10, 11, 12, 13), (10, 11, 13, 14), (10, 11, 14, 15), (10, 11, 12, 15)]
+    dry = mesh[::2]
+    assert study._partition(dry, 3) == ([[0], [1]], [])
+    assert study._seams(coords, mesh, dry) == []
+    assert study._partition(dry, 2) == ([[0, 1]], [(0, 1)])
