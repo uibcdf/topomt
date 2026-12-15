@@ -21,6 +21,10 @@ At 0.4 Å the upward path reaches an opening from all seven stations on the
 central transect. Within 6 Å, the twelve cross-sectional directions reach
 five distinct openings along it. [Compare the same transect in the displaced lattice](../local_exits_and_walls.md).
 
+The [paired area study](../pathological_jittered_cube/lattice_exposure.md)
+finds 691.36 Å² of atom-facing wall at 0.4 Å and compares each
+physical window with its counterpart after displacement.
+
 ```{toctree}
 :hidden:
 

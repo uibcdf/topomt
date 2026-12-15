@@ -86,6 +86,10 @@ seven positions provide evidence for locally exposed passage in both. They
 leave open whether either component contains a laterally enclosed channel
 elsewhere. [How the current catalog assigns a family](../../dfnd/classification.md)
 
+The [paired lattice study](pathological_jittered_cube/lattice_exposure.md)
+extends the seven stations to a continuous volume of directly exposed
+positions and measures all 49 openings in each structure.
+
 ## Inspect or reproduce a measurement
 
 For a complementary [whole-component survey](surface_groove/opening_shape.md),
