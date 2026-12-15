@@ -12,6 +12,7 @@ import topomt as tpm
 from devtools.benchlab import passage_banks as passage
 from devtools.benchlab.catalog_topology import _received_model
 from devtools.benchlab.local_exit_reference import GROOVE, TUBE
+from devtools.benchlab.shore_bounds import _bounded_reach
 from devtools.benchlab.shore_reach import _local_reach
 from devtools.reference_validator.model import Tetrahedron
 from devtools.reference_validator.power_cells import topology_certificate
@@ -184,6 +185,17 @@ def test_contact_support_on_single_wet_parent(
         with pytest.raises(ValueError, match='received model'):
             _local_reach(replace(model, probe=model.probe / 2), geometric)
         rows = _local_reach(model, geometric)
+        with pytest.raises(ValueError, match='received model'):
+            next(_bounded_reach(model, data))
+        # The groove has a free vertex in the outer approximation just
+        # outside the actual offset. A short inward step gives a strict pose.
+        selected = 17 if case == GROOVE else rows[0]['dry_interface_id']
+        (bounded,) = _bounded_reach(model, geometric, interface_id=selected)
+        assert bounded['dry_interface_id'] == selected
+        assert bounded['region_id'] == (33 if case == GROOVE else rows[0]['region_id'])
+        assert bounded['status'] == 'reached'
+        assert point_is_free(model, bounded['center_nm'])
+        assert _squared(bounded['center_nm'], bounded['past_beach_nm']) < model.probe**2
         pairs = {
             (r['dry_interface_id'], n)
             for r in geometric.raw['dry_interfaces']

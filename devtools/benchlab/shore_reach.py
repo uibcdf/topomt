@@ -70,8 +70,8 @@ def _trial(model, wet, dry, triangle, polygon, examples):
     return dict(status='unresolved')
 
 
-def _local_reach(model, data):
-    """Inspect all shore–region pairs from a matched passage receipt."""
+def _shore_inputs(model, data):
+    """Recover the actual polygons and carriers of a matched passage receipt."""
     received = _received_model(data, model.source_sha256)
     if (
         data.dfn.query.dry_adjacency != 'positive_area'
@@ -86,7 +86,6 @@ def _local_reach(model, data):
     def cell(i):
         return Tetrahedron(tuple(xyz[a] for a in graph['cells'][i]['atom_indices']))
 
-    rows = []
     for row in raw['dry_interfaces']:
         if row['interface_kind'] != 'shore':
             continue
@@ -98,6 +97,14 @@ def _local_reach(model, data):
             if 'polygon_nm' in row
             else triangle
         )
+        yield row, wet, dry, triangle, polygon
+
+
+def _local_reach(model, data):
+    """Inspect all shore–region pairs from a matched passage receipt."""
+    rows = []
+    graph = data.raw['region_graph']
+    for row, wet, dry, triangle, polygon in _shore_inputs(model, data):
         for i in row['target_region_ids']:
             node = graph['nodes'][i]
             examples = [

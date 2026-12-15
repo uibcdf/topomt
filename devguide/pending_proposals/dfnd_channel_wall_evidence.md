@@ -20,7 +20,11 @@ separates the mesh, center paths and swept body. The optional geometric
 bank policy and local reach witnesses address structural contacts.
 Retracing the same six atoms with different diagonals can remove every
 dry cell while preserving the two openings. The morphological rule still
-requires independent evidence of lateral confinement.
+requires independent evidence of lateral confinement. The [whole-region
+reach study](../DFND/shore_reach_bounds.md) resolves all 280 local
+shore–region pairs on the groove and tube at the four selected settings.
+It separates blocked center paths from strict body penetration. This
+leaves component-wide swept area and lateral escape as separate questions.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence

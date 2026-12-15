@@ -31,11 +31,13 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 remaining checks](strict_contact_contract.md). The explicit
 `shared_faces` + `positive_area` policy now records geometric banks,
 shores and separate wet and hull depths. Other policies keep their
-earlier semantics. The local witness replay yields positive cases and
-unresolved cases. Next, certify bounds for an entire incident region,
-starting with the five-atom threshold and the opposite dry vertex.
-Then test split ownership, unions and limiting contact before quantifying
-reach. Keep confinement and public promotion under review in
+earlier semantics. The [local reach study](shore_reach_bounds.md)
+settles the five-atom threshold and split ownership on a common face.
+For 280 incident pairs across the four groove and tube queries it finds
+130 strict placements and 150 certified gaps. Next, test whether a
+remote center in the same component covers a locally missed shore.
+Check overlapping sweeps and limiting atom contacts before reporting
+area or volume. Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
