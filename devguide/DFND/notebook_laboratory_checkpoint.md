@@ -27,16 +27,26 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Next for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
-Return to the regular and displaced cubes. Compare the areas of the
-49 physical openings, spatial distribution on the six sides and
-atom-facing walls. Keep physical openings separate from registered
-mouths. Neither a wall count nor total wall area proves a channel.
-Bring the evidence to the maintainer before any family change. Retain
+**Decision for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+Review the [paired measurements and alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
+with the maintainer. The proposed reading keeps both sets of physical
+openings accessible regardless of family, records the direct exposure
+and requires local support for any claim of an enclosed passage.
+The current families and child counts remain in force. Retain
 [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
 for disjoint volume and wall support under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 Both Y cuts and automatic chamber boundaries stay open. Stop for
 discussion before changing the classification or resolving a physical conflict.
+
+**Paired lattices, 2026-12-14.** [Reader and notebook](../../docs/content/benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+and [replay record](lattice_exposure.md). At 0.4 Å the shared opening
+accounts for 97.63% and 97.30% of the free hull area. The 48 smaller
+windows match by side and square across the two lattices.
+Every direction in the positive octant allows escape from a verified
+subvolume (40.79% and 41.25% of free volume). At 1.4 Å only the
+shared opening survives on both. These are finite, fixed geometries.
+The regular hull has an additional oblique face. Use the seven sectors
+in the protocol to compare its area with that of the 54-plane hull.
 
 **Shape, openings and walls, 2026-12-14.** [Study, code and checks](opening_shape.md)
 and [reader](../../docs/content/benchlab/synthetic/surface_groove/opening_shape.md).

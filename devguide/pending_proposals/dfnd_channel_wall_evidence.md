@@ -176,6 +176,38 @@ groove retains opening area on both grids. The two tube openings
 remain at the ends. At a second radius the well splits, and the
 separate areas still match the two registered parents. The
 [measurement record](../DFND/opening_shape.md) describes the checks,
-cost and scope. Apply these observations next to the paired lattices
-without assuming that every physical opening is a `Mouth`. No
-classification decision has been made.
+cost and scope.
+
+## Paired lattice decision
+
+**14 December 2026, awaiting maintainer review.** [Areas, direct exits
+and notebook](../../docs/content/benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+· [derivation and replay](../DFND/lattice_exposure.md).
+
+At 0.4 Å both parents expose 49 matched physical openings through
+`get_feature_depth_profile`. In the regular and displaced cases one
+opening covers 97.63% and 97.30% of the open area. Curved walls cover
+691.36 and 714.99 Å² even though the mesh has zero and 19 nonpermeable
+boundary faces. A positive octant of unobstructed directions is
+guaranteed from subvolumes of 574.67 and 591.82 Å³. At 1.4 Å both
+parents receive `Pocket` and retain that same range of directions
+from the same subvolumes.
+
+The present rule is reproducible as a mesh classification. Its
+zero-face test does not distinguish the measured broad exposure in
+this pair. Switching to positive curved area would admit both as
+channels without identifying a corridor. A threshold on the dominant
+opening would need controls such as an enclosed tube with very unequal
+ends. Area dominance alone cannot exclude an enclosed stretch.
+
+**Recommendation for discussion.** Keep the original families as
+the record of this query. Describe both regions as multiply open
+with direct exposure on the certified support. Leave whole-region
+morphology undetermined. Require a path between distinct openings
+and evidence of sustained lateral enclosure on a stated interval
+before claiming a morphological channel. This permits an exposed
+entrance and a confined passage in one component. Keep each opening
+available with its owner, patches and optional mouth. Decide whether
+the public name `Channel` should continue to describe a topological
+family or be reserved for that stronger spatial interpretation.
+No new type, threshold or registration rule has been adopted.

@@ -101,8 +101,9 @@ component as confined.
   partially covered depressions. These examples cannot set a generic
   `Groove` threshold.
 - **Enclosure and exposure.** Keep the tetrahedron and two-shell controls
-  for zero versus undefined depth. Revisit the regular and displaced
-  cubes using the corresponding 49 openings and actual lateral walls.
+  for zero versus undefined depth. The [paired cube study](lattice_exposure.md)
+  matches 49 openings, measures curved walls and certifies directly
+  exposed subvolumes despite maximum hop depths of two and eight.
   Separate the public family decision from retaining physical access.
 - **Boundary and relief.** Under #179 retain both Y cuts, test disjoint
   volume bins and attribute wall areas to source atoms. Dry banks

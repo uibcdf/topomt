@@ -99,11 +99,10 @@ source atom 89, while the verified position B inside it still admits a
 probe.
 
 Keep the topological family, ability to trap a larger probe at a fixed
-position and spatial description separate. The next comparison under
-#180 is the pair of cubic controls. Compare the 49 physical openings on
-each lattice, including their respective free areas, their positions on
-the six sides and the atom-facing walls. Retain the original parent and
-child policy during the measurement. A nonzero global wall area alone
+position and spatial description separate. The [paired cube study](lattice_exposure.md)
+under #180 matches all 49 physical openings on both lattices. It includes
+the oblique face of the regular hull and preserves the original parent and
+child policy. A nonzero global wall area alone
 cannot prove a laterally enclosed corridor. Discuss any promotion with
 the maintainer. Test curved, partially covered and deep depressions before
 proposing a generic morphology threshold. The supplied axes are part

@@ -45,6 +45,9 @@ show how that rule affects interpretation. At 0.4 Å both lattices have one
 free region with 49 matched openings. Displacing the atoms changes the native
 wall-face count from zero to 19. The public family changes from `Percolating`
 to `Channel`, with zero and 49 promoted `Mouth` children, respectively.
+In each lattice a single opening accounts for over 97% of the free
+hull area. Both have substantial [curved wall area](../benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+where a probe touches an expanded atom.
 
 What can a probe actually do in the middle of these regions? At seven
 corresponding positions in each lattice it can leave directly upwards.
