@@ -140,6 +140,7 @@ view
 | `automatic` | Automatic 16-segment transverse refinement |
 | `bend` | Earlier 16-segment route with supplied endpoints |
 | `y` | Three supplied reference arms sharing the origin at 2.4 Å |
+| `helix` | [Widest route and interior shortcut](helical_corridor.md) with common endpoints at 1.4 Å |
 
 The [existing skeleton](../../topomt/dfnd/centerline.py) selects a
 short route on the resident graph. The [addon](../../molsysviewer_topomt/render/_components.py)
@@ -197,6 +198,9 @@ and figure byte for byte. Full-suite, package and platform checks
 remain with the [normal validation cycle](../forgejo_receiving_2026_11_20.md).
 
 ## Next control
+
+**Update, 14 December 2026.** The [helical transfer](helical_corridor.md)
+below has been checked. Continue with the toroidal circuit.
 
 Register the [helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md)
 before transfer. At 1.4 Å distinguish the short hull route from the

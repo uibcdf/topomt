@@ -1857,3 +1857,13 @@ The viewer also shows three supplied Y arms sharing one point.
 Automatic junction location and both spatial cuts remain open.
 Next register the helix transfer control with both probe sizes and
 distinct routes. Keep step 4 partial.
+
+## Helical routes with common endpoints, 2026-12-14
+
+The [transfer study](../DFND/helical_corridor.md) retains one channel
+with an interior shortcut at 1.4 Å and a winding path at both radii.
+Clipping the nearest-site cells to the hull recovers the short
+passage and closes the upper bound on clearance. Both displayed
+paths trace to the same opening pair. Preserve route alternatives
+within the channel. Next check a circuit with no openings on the
+toroidal cavity. Keep spatial step 4 and #179 open.

@@ -29,12 +29,21 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with the [helical transfer control](automatic_corridor.md#next-control).
-Register both probes, terminal incidence and alternative routes before
-trying to maximize clearance. Do not assume that a single axis
-through the successive turns describes all feasible travel.
+with the [toroidal circuit](helical_corridor.md#next-control).
+Register the two probes before seeking a cycle in a void with no
+mouths. Require a physical loop at 0.53 Å and respect the verified
+half-plane obstruction at 1.4 Å. Then resume sections and walls.
 Stop for discussion on any conflict with independent geometry. Keep
 both Y cuts and automatic chamber boundaries open.
+
+**Two paths through the helix, 2026-12-14.**
+[BenchLab](../../docs/content/benchlab/synthetic/helical_tube/routes.md)
+checks a 31.7383 Å interior shortcut at 1.4 Å and an 83.7941 Å
+widest passage at both probes. The [clipped cell check](helical_corridor.md)
+establishes a limiting radius of 2.365489 Å. The Python strict DFN
+agrees with the reference, including the separate pocket and void at
+2.2 Å. Both displayed routes have the same two ends. Keep the choice
+of route objective separate from feature identity.
 
 **Automatic endpoints and an interior bound, 2026-12-14.**
 [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/opening_points.md)
