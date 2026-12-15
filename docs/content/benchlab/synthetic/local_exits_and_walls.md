@@ -92,6 +92,11 @@ positions and measures all 49 openings in each structure.
 
 ## Inspect or reproduce a measurement
 
+The [dry components and escape study](surface_groove/passage_banks.md)
+revisits the seven tube and groove stations. It separates a detour
+along the route from a way out through the side and checks which dry
+components share a surface.
+
 For a complementary [whole-component survey](surface_groove/opening_shape.md),
 compare the free hull area by strip, volume-weighted shape and the curved
 wall facing the probe in the tube, groove and shallow well.

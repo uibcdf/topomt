@@ -11,6 +11,11 @@ leave through the side? The [local-exit study](../local_exits_and_walls.md)
 checks the whole central hull boundary and measures how far a probe can
 move in twelve transverse directions before hitting an atom.
 
+The [dry components and escape study](../surface_groove/passage_banks.md)
+places a second barrier inside the hull. At 1.4 Å the probe can
+detour around six blocked straight segments while remaining laterally
+confined. [Inspect the paths](../surface_groove/inspect_passage.ipynb).
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

@@ -33,6 +33,12 @@ and carry no three-dimensional bank membership.
 
 ## Bank connectivity
 
+A dry bank is a connected component of the dry graph. Even a single
+dry node without a neighbor forms a component before size filtering.
+For the strict `shared_faces` query, two fully dry tetrahedra with
+the same triangular face have a link. Here the same face means the
+same three source atoms.
+
 Under the default `dry_adjacency='face'`, two bank nodes connect only when
 **both owner incidences** of their shared face are nonpermeable. Incidence
 states can differ under `block_suspect`; a mixed pair therefore supplies neither
@@ -43,6 +49,14 @@ Those alternatives answer different grouping questions. The
 [neighbor selectors](network_and_decomposition.md#advanced-inspection-residence-and-component-side-neighbors)
 also distinguish residence-state filtering from actual wet-carrier/bank membership;
 nonresident connectors belong to the former nonresident set and the latter wet set.
+
+The [groove experiment](../benchlab/synthetic/surface_groove/passage_banks.md)
+shows why the choice matters. The same 675 dry nodes form nine
+components by face and one by edge at 1.4 Å. Opposite sides of a
+planar interface can use different diagonals. Their triangles then
+overlap in area even though their atom triples differ. Counting
+these overlaps separately connects all nine components in this
+example. This geometric check is confined to the study.
 
 Connected bank components retain atom-defined tetrahedral support. Their
 interfaces record hull exposure and contacts with resident/transit cells or
