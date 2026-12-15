@@ -1,5 +1,6 @@
 """Measure whole enclosed components and their union on the catalog hull."""
 
+from collections.abc import Callable
 from dataclasses import replace
 from fractions import Fraction as F
 from functools import cache, reduce
@@ -18,8 +19,9 @@ from devtools.benchlab.probe_access_volumes import (
     _faces_and_volume,
 )
 from devtools.reference_validator.hull_model import HullLimits
-from devtools.reference_validator.model import Model, point
+from devtools.reference_validator.model import Atom, Model, point
 from devtools.reference_validator.power_contracts import bounding_box, domain_planes
+from devtools.reference_validator.verify._interval import _Interval
 from devtools.reference_validator.verify.geometry import _squared, point_is_free, volume
 from topomt._ackredit import attributed
 from topomt.dfnd.core.probe_regions import ProbeAtlas
@@ -32,7 +34,11 @@ SOURCES = {
 
 
 def _component_integrals(
-    model: Model, data: DFNDData, ids: list[int]
+    model: Model,
+    data: DFNDData | None,
+    ids: list[int],
+    *,
+    on_face: Callable[[Atom, int, tuple, _Interval], None] | None = None,
 ) -> dict[int, tuple]:
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
@@ -46,6 +52,8 @@ def _component_integrals(
     def owner(p):
         if len(ids) == 1:
             return ids[0]
+        if data is None:
+            raise ValueError('Separate components need a strict graph')
         return study.locate(data, p)['component_id']
 
     covered = F()
@@ -61,6 +69,8 @@ def _component_integrals(
             labels = {p: owner(p) for p in face if _squared(p, center) > radius**2}
             for tri, cid in _assigned_triangles(face, center, labels):
                 part = flux.triangle_moments(center, radius, tri)
+                if on_face is not None:
+                    on_face(atom, cid, tri, part[0])
                 local[cid] = flux.add(local.get(cid, flux.ZERO), part)
         for cid, row in local.items():
             totals[cid] = flux.add(totals[cid], flux.translate(row, center))
