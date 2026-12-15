@@ -208,15 +208,17 @@ with `verify`. The local region and connected boundary counts agree
 with the table, with zero boundary patches below. The analytic argument
 establishes body reach. The validator checked center geometry only.
 
-This example is a candidate regression fixture. Freeze the rational
-inputs, the threshold and the pair with identical expanded radii
-before implementing a reach estimator.
+The [contact controls](../../tests/test_dfnd_contact_controls.py) freeze
+the six inputs, exact threshold and two interior witnesses. The tests
+also certify the hull of all five centers independently of DFND and
+check the local counts on each side. A general reach estimator remains
+open.
 
 ## Further checks against the current implementation
 
-These exploratory measurements ran in memory on the Python path.
-The [passage study](passage_banks.md) has a saved replay. The additional
-checks below still need independent fixtures before a rule can change.
+The [passage study](passage_banks.md) has a saved replay. The small
+synthetic controls and the four depth comparisons below now have
+executable tests. The wider body witness survey remains exploratory.
 
 ### Change a diagonal while keeping the shape fixed
 
@@ -227,11 +229,26 @@ uses diagonal 02, the lower uses 02 or 13. Compare dry membership by
 original triangles and by adding the overlaps from
 [`_seams`](../../devtools/benchlab/passage_banks.py).
 
-At $p=3/8,7/16,1/2$ both meshes give 1, 2 and 0 wet components,
-respectively. At $1/2$ the four dry tetrahedra form one group by
+The [whole-hull check](../../tests/test_dfnd_contact_controls.py)
+uses the exact power-cell validator on all six atoms. The validator
+receives neither diagonal. Both strict backends on each supplied mesh
+agree with these counts.
+
+| Probe | Finite wet components | Openings | Free overlaps across crossed diagonals |
+| ---: | ---: | ---: | ---: |
+| 1/4 | 1 | 8 | 4 |
+| 3/8 | 1 | 0 | 4 |
+| 7/16 | 2 | 0 | 0 |
+| 1/2 | 0 | 0 | 0 |
+
+The first two rows connect all four pairs of opposite carriers across
+the square. The third retains one sealed region on each side. At
+$1/2$ the four dry tetrahedra form one group by
 triangle on matched diagonals and two on crossed diagonals. Adding
 area contacts gives one in both. The [octahedron control](../../tests/test_passage_banks.py)
 keeps opposite dry quarters sharing just an edge separate by area.
+Opposite octants sharing only a central vertex also stay separate.
+These last two controls supply the dry subset explicitly.
 Demand invariance under equivalent subdivisions of the same support.
 A different mesh can change which whole cells are dry.
 
@@ -267,9 +284,126 @@ Use atom sets for replay since row numbers refer to this mesh only.
 
 Several incidences may describe the same physical support. A mixed target
 cannot be repaired by replacing one neighbor ID with another.
-Audit lining, dry depth and `n_wall_faces` separately. The last count
-participates in the `Percolating` decision. The table establishes no
-change to the public classification.
+
+### Which measurements depend on the flat neighbor?
+
+The [contact replay](../../tests/test_dfnd_contact_review.py) resolves
+the four triangles through atoms 195, 196, 219 and 220. Each has two
+dry neighbors across its area. There is no wet carrier on the opposite
+side of any of the four triangles. For the full comparison, reuse the
+frozen passage inputs and the DFND subdivision operator. This part is a
+sensitivity study of dry descriptors. The reference validator does
+not certify a choice of dry graph.
+
+Count each dry cell once per column. Compare the native
+`dry_resident_lining` motif to cells sharing positive area with
+any wet carrier. Compare `touches_hull` to geometrically exposed dry
+cells. A dry cell can belong to both sets. Their union seeds the
+[depth calculation](checkpoint_dry_interfaces_depth.md). A hull
+contact says nothing about crossing into OCEAN.
+
+| Case | Probe (Å) | Dry cells | Lining / facing W by area | Hull flag / hull by geometry | Depth zero before / after | Changed depths |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Groove | 1.4 | 675 | 451 / 59 | 242 / 335 | 582 / 377 | 227 |
+| Groove | 2.2 | 704 | 461 / 37 | 242 / 338 | 597 / 374 | 248 |
+| Tube | 1.4 | 402 | 58 / 58 | 37 / 37 | 92 / 92 | 0 |
+| Tube | 1.2 | 388 | 66 / 66 | 36 / 36 | 98 / 98 | 0 |
+
+**Separate the starting cells from the links.** Use the same dry
+tetrahedra in four breadth-first searches. Start with a triangle link
+for each shared dry face and depth zero on cells with fewer than four
+dry face neighbors. Compare that baseline to the following choices.
+
+1. Add positive-area dry links only. All distances stay identical,
+   even where nine components merge. Both ends of every added link
+   already have depth zero. A path using such a link can start at its
+   far endpoint and omit the entire prefix.
+2. Replace the starting cells with the geometric union above, keeping
+   triangle links. In the groove some added links would now connect
+   cells of positive depth. The old argument no longer applies.
+3. Use both the geometric starting cells and the extra links. Compared
+   with step 2, 59 and 68 groove cells get shorter paths at 1.4 and
+   2.2 Å respectively. Compared with the original baseline, depths rise
+   by one hop for 210 and 227 cells and by two for 17 and 21 cells.
+   Neither tube depth map changes. These are graph distances on the
+   given cells. A different mesh can change hop counts.
+
+**What reaches the wet family decision?** All four queries have one
+wet parent. Count original wet carrier faces with a hull or dry
+neighbor and no free patch of the parent. This gives the native
+`n_wall_faces` counts of 62 and 40 for the groove and 80 and 88 for
+the tube in table order. Three further wet faces per groove query
+have an admitted patch and a blocked piece facing a dry neighbor.
+Thus a count can agree while omitting contact detail. There is no
+observed family switch in this comparison.
+
+### An open face can be unavailable to one parent
+
+The [six-atom replay](../../tests/test_dfnd_contact_review.py) uses
+[separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md)
+at 1.4 Å. The validator certifies two finite components and two
+boundary patches on the hull of the received centers. All four
+tetrahedra are wet. Each of the twelve distinct triangles carries at
+least one free patch. The two public `Pocket` records retain separate
+region sets, even though both use carriers 0124 and 0135.
+
+| Additional carrier in this parent | Boundary triangles whose free patches belong to the other parent | Native `n_wall_faces` |
+| --- | --- | ---: |
+| 0123 | 014 and 015 | 2 |
+| 0145 | 012 and 013 | 2 |
+
+Here each digit denotes one source atom. For example, the free gate
+014 joins the region in 0124 on the 0145 side to 0145. The other
+region in 0124 cannot use that gate. A global permeability test or a
+count of dry neighbors alone would give zero for both parents and
+lose the distinction that keeps them out of the `Percolating` override.
+The validator checks connectivity. The family names and carrier
+counts are observations of the current DFND catalogue.
+
+For each incident region, ask first whether it owns a free patch
+on the specified support. If it does not, distinguish a face blocked
+for all centers from a face admitting only another region. Keep
+this distinction when several regions of one carrier reconnect
+elsewhere. A missed gate alone gives no physical wall area.
+
+### Split regions on a subdivided face
+
+Reuse the six pyramid centers and both meshes above. Give the four
+square vertices radius 1/2, both tips radius 7/4 and the probe radius
+3/8, all in nm. The expanded tip disks on the square have radius
+$\sqrt{33}/8$. They block the middle while the midpoint of every
+side stays free. At each midpoint the distances to the closest base
+atoms and the tips are $1$ and $\sqrt{5}$, exceeding $7/8$ and
+$17/8$ respectively.
+
+The [combined control](../../tests/test_dfnd_contact_controls.py)
+checks each full-dimensional tetrahedron with all six atoms. Each
+has two local regions. The independently verified hull has four
+components and four openings. The wet graph recovers the same
+partition in Python and Rust with either diagonal choice.
+
+| Common square | Internal connections | Ownership check |
+| --- | --- | --- |
+| Matched diagonals | Two free patches per base triangle | Two components can use the same pair of carrier IDs. |
+| Crossed diagonals | Four free seams | Each upper carrier connects to both lower carriers through different regions. |
+
+For each square side 01, 12, 23 and 03 the same finite component
+owns both corresponding hull triangles, one at each tip. Verify this
+pairing as well as the counts. Counting by carrier pair would merge
+distinct passages on the matched mesh. Joining all incident paths
+inside each carrier would also merge separate components on the
+crossed mesh. The observation is specific to these two tilings.
+
+**Decision for discussion.** Retain triangle and optional edge
+adjacency as reproducible mesh observations. Evaluate geometric
+neighbors separately for dry lining and boundary membership, recording
+all opposing pieces. Compute depth with an explicit choice of both
+starting cells and links. Keep probe-body reach independent of these
+decisions. Retain the local meaning of `beach` during review. For a
+strict result, recording the reached subset explicitly would avoid
+confusing a placement in a sealed region with entry through a gate.
+The combined control checks free passages. Assigning a blocked
+piece to one or more regions by body reach is still an open question.
 
 ### Compare legacy beach labels with body witnesses
 
@@ -305,12 +439,14 @@ area nor the amount of swept volume.
 
 ## Order of review and conditions for acceptance
 
-1. Freeze the two triangulations, line-only, vertex-only, isolated and
-   flat controls. Check coverage, orientation, reciprocity, hull and
-   total area. Preserve wet region ownership, parallel links, openings
-   and both native dry graphs. Resolve the flat target discrepancy with
-   the maintainer before changing any adjacency or interface builder.
-2. Test the five-atom threshold, split regions and nonvertex blockers.
+1. The two triangulations, line-only, vertex-only, isolated and flat
+   controls now have tests. Preserve coverage, orientation, area,
+   reciprocity, hull, wet region ownership, parallel links, openings and
+   both native dry graphs. The combined split and seam control checks
+   the component and opening owners around all four sides.
+   Resolve the flat target discrepancy with the maintainer before
+   changing any adjacency or interface builder.
+2. Retain the five-atom threshold, split regions and nonvertex blockers.
    Require a bound or a witness per requested support. Test nesting on
    a fixed face across radii, union under subdivision and overlapping
    sweeps, and access from a sealed region. Keep missing measurements
@@ -328,3 +464,29 @@ area nor the amount of swept volume.
    4](spatial_characterization_itinerary.md#4-follow-a-corridor) under
    [#179](https://git.uibcdf.org/MolI/topomt/issues/179). Leave #180
    open while the wall and catalog decision is pending.
+
+## Replay checkpoint, 15 December 2026
+
+Run the focused controls from the repository root, sequentially.
+
+```bash
+python -m pytest -q tests/test_dfnd_contact_controls.py tests/test_dfnd_contact_review.py
+```
+
+The pyramid and five-atom cases select all available strict backends.
+Check `topomt.dfnd.available_dfnd_backends()` before reporting coverage.
+The tube and groove replay uses Python and the pinned passage inputs.
+The public split-pocket query uses the default strict backend.
+The baseline lining and hull flags above were read from
+`dry_resident_lining` and `touches_hull` at `d4527e8`. The tests keep
+the geometric controls reproducible without requiring future versions
+to report a resident at a flat row.
+
+With the [Rust companion](../../devtools/benchlab/rust_clipping/README.md)
+built offline in disposable scratch and Python available, 81 selected
+tests passed including the new controls, existing adjacency, shared-face,
+past-beach, reporting and comparative checks. Ruff, bounded mypy on
+both test files and the offline indexes passed. The test process used
+one CPU, 33.48 s elapsed and 339596 KiB peak RSS on Ixtlilton. The
+[regular checkpoint](../forgejo_receiving_2026_11_20.md) retains full
+suite, packaging and platform validation. No runtime changes.

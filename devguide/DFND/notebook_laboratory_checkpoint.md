@@ -32,8 +32,15 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 under [#180](https://git.uibcdf.org/MolI/topomt/issues/180).
 The five-atom control separates centre passage from body reach.
 In the groove, a flat row can appear as a resident target in dry
-interfaces. First freeze the contact controls and discuss how to
-represent multiple neighbours across one face. Keep the two dry
+interfaces. [Contact and depth controls](dry_contacts_and_probe_reach.md#which-measurements-depend-on-the-flat-neighbor)
+now separate starting cells from links. Both tube depth maps are
+unchanged. In the groove 227 and 248 dry depths differ at the two
+radii. In [separated gates](dry_contacts_and_probe_reach.md#an-open-face-can-be-unavailable-to-one-parent),
+each parent misses two gates owned by the other. The [split pyramid
+control](dry_contacts_and_probe_reach.md#split-regions-on-a-subdivided-face)
+keeps four exits paired across two tilings. Discuss how to record
+the geometric neighbours and seed dry depth before implementation.
+Then test which regions can reach a blocked piece. Keep the two dry
 policies, local-capacity labels and catalogue unchanged during review.
 
 **Dry contacts and lateral confinement, 2026-12-15.**

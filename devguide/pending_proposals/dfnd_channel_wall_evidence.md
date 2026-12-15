@@ -266,3 +266,16 @@ targets before changing the graph or deriving wall evidence from it.
 Local-capacity beach labels cannot certify strict passage or body
 reach. Keep the proposed strict terminology open. The review adds
 observations and leaves the catalogue decision pending.
+
+The [depth comparison](../DFND/dry_contacts_and_probe_reach.md#which-measurements-depend-on-the-flat-neighbor)
+separates the boundary and the links. Adding surface links alone
+preserves every dry depth. Revising both changes 227 and 248 groove
+depths and leaves the tube unchanged. The four wet wall counts agree
+at the original triangle resolution. Three mixed faces per groove
+query have a free patch and a blocked piece facing a dry neighbor.
+On [separated gates](../DFND/dry_contacts_and_probe_reach.md#an-open-face-can-be-unavailable-to-one-parent)
+all triangles admit some region, yet each pocket misses two gates
+belonging to the other parent. The [split pyramid control](../DFND/dry_contacts_and_probe_reach.md#split-regions-on-a-subdivided-face)
+checks four separate openings on two tilings, with two regions per
+carrier. Keep evidence by region. Native changes and the assignment
+of blocked pieces remain pending discussion.
