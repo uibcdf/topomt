@@ -197,11 +197,11 @@ atoms. It also moves the shared point inside the polygon and verifies
 strict coverage of that point and the point inside the dry tetrahedron.
 A failed search alone would leave the overlap question open.
 
-The result remains a developer study. Before reporting component totals,
-require independent precision targets, refinement of the center enclosure
-and disjoint support accounting across dry cells. Preserve the separate
-question of limiting atom contacts. No catalogue change follows from
-the presence of overlap alone.
+The [follow-up study](sweep_refinement.md) refines the center enclosures,
+checks requested precision and sums across disjoint dry cells on small
+hulls, including a target with no shore. Limiting atom contacts remain
+a separate question. No catalogue change follows from the presence of
+overlap alone.
 
 Local verification under #180 covered 61 focused tests of the sweep,
 component reach, local bounds, contact and reporting, the four Python

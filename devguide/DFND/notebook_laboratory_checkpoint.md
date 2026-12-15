@@ -40,9 +40,14 @@ regions by incident parent gives 129 reached polygons. The
 carriers. The [sweep study](swept_union.md) verifies overlap on all
 127 polygons reached from both sources, resolving the previous 20
 open cases. It bounds the union on one polygon and dry cell in each
-system. Next, refine the source enclosures as well as the target and
-check requested precision on known controls. Count each dry cell
-once per parent and check limiting atom contacts separately.
+system. [Refining the sweep](sweep_refinement.md) now checks the source
+and target budgets against known measures and sums over every dry
+cell once per finite parent on three small hulls. One dry cell reached
+by the probe has no shore. Keep the volume conditional on the mesh.
+Next, check limiting atom contacts on the five-atom control, including
+the opposite tip, approach from the correct region and the difference
+between an isolated contact and a patch. Before whole-passage totals,
+set meaningful width targets and measure cost on representative subsets.
 Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope

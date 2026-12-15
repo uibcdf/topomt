@@ -70,8 +70,8 @@ def _trial(model, wet, dry, triangle, polygon, examples):
     return dict(status='unresolved')
 
 
-def _shore_inputs(model, data):
-    """Recover the actual polygons and carriers of a matched passage receipt."""
+def _check_received(model, data):
+    """Bind the physical model and probe to the positive-area receipt."""
     received = _received_model(data, model.source_sha256)
     if (
         data.dfn.query.dry_adjacency != 'positive_area'
@@ -79,6 +79,11 @@ def _shore_inputs(model, data):
         or received.atoms != model.atoms
     ):
         raise ValueError('Expected the positive-area query on the received model')
+
+
+def _shore_inputs(model, data):
+    """Recover the actual polygons and carriers of a matched passage receipt."""
+    _check_received(model, data)
     raw = data.raw
     graph = raw['region_graph']
     xyz = {a.source_id: a.center for a in model.atoms}

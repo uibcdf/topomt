@@ -131,7 +131,9 @@ This set includes portions of wet cells.
   $S_p(C)\cap\operatorname{int}(\bigcup_{T\in D}T)$ for the declared mesh.
   A local witness on a shore guarantees some positive penetration.
   More distant centers can contribute to the component total. Union
-  overlapping sweeps before measuring. Assigning volume to a particular
+  overlapping sweeps before measuring. The [six-atom control](sweep_refinement.md#a-body-can-reach-past-an-edge)
+  has a positive contribution from a dry cell without any shore. Include
+  every dry target once per component. Assigning volume to a particular
   shore needs an additional ownership rule.
 * Preserve the [legacy local-capacity labels](metrics_contract.md#23-solvent-volume-estimate)
   separately. They use two exclusive incidence labels and a volume proxy.
@@ -226,6 +228,7 @@ The existing zero-wall `Percolating` override remains a topological rule.
 | Trial placements | [Witness replay](../../devtools/benchlab/shore_reach.py) checks node, patch and seam examples. Move toward wet, polygon and dry barycenters with weights $2^{-k}$ for $k=8,16,32,64,128$. Verify the complete center segment against all atoms and strict coverage of both points. At 1.4 Å the lower counts were 8/74 groove and 38/76 tube shores. The two depth maps differ on 595/675 and 341/402 dry cells respectively. |
 | Local reach | [Whole-region bounds](shore_reach_bounds.md) settle all 280 pairs in four passage queries. At 1.4 Å the body reaches 14/74 groove and 46/76 tube shores from incident regions. Controls cover equality, a positive gap, sealed components, split ownership and subdivision. Keep unresolved decisions explicit on new inputs. |
 | Component coverage | [Remote centers](component_shore_reach.md) add 22 polygons to the 129 with local reach across the same four queries. The [wider search](swept_union.md) proves overlap on all 127 reached from both sources, including 20 missed by the first test. |
-| Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound the union and overlap on two polygons and two dry tetrahedra. Next, refine the source enclosures, check requested precision and prevent repeated dry-cell contributions across shores. Keep limiting physical contacts separate from mesh vertices. |
+| Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound the union and overlap on two polygons and two dry tetrahedra. [Source refinement and dry totals](sweep_refinement.md) check known area and volume, full interval widths and disjoint carrier accounting on small hulls. Establish useful precision and costs before extending to whole passages. |
+| Limiting contacts | Verify the five-atom tip example above, retaining the source region, limiting pose, approach and physical contact. Separate positive wall area from isolated tangency and mesh membership. |
 | Confinement and promotion | Follow [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor) and #180. Compare the tube, groove and paired cubes on stated supports. Discuss discrepancies and catalogue changes with the maintainer. Preserve unresolved morphology. |
 | Final method record | Before closing the redesign, reconcile this decision, derivations, source paths, examples, glossary, units, migration of legacy names, negative controls and remaining limitations with the [method book](../../docs/content/dfnd/index.md), [documentation checkpoint](documentation_checkpoint.md) and the owning issues. Recheck public readers and saved results. Record what changed and why for each adopted rule. |
