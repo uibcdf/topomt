@@ -195,9 +195,15 @@ Makes pocket/void/channel distinguishable using mostly existing primitives.
 - **Branches (D3)**: `channel_branch_skeletons(raw, component)` connects every
   additional mouth to the primary two-mouth path by shortest distance. These are
   visual topology cues, not max-capacity paths.
-- **Render**: `add_channel_tube(centers, radii, color_by='clearance',
-  color_map=…)`; **bottleneck ring** at the minimum-radius station / lowest gate
-  along the primary path; secondary branches render as lower-opacity tubes.
+- **Render**: `add_channel_tube` follows the sampled radii. The bottleneck
+  ring marks the minimum-radius station. Edge gates are measured separately.
+  Secondary branches render as lower-opacity tubes.
+- **Selection**: When MolSysViewer exposes `entity_refs` on the drawing method,
+  a tube or ring pick returns the corresponding TopoMT `entity_ref`. Use its
+  `component_key`, `kind` and `entity_id` to find the source station or mouth.
+  Secondary stations retain their branch metadata. A bottleneck ring shares
+  its station reference with the path. MolSysViewer 0.26.0 accepts the geometry
+  without these references. See the [station and mouth test](../../tests/test_molsysviewer_topomt_addon.py).
 - **Degenerate**: no path / single resident node → fall back to `cloud` and flag.
 - **Tests**: a synthetic two-mouth channel (`straight_tube_narrow_dense`) yields one
   `add_channel_tube` with ≥2 centers and radii bounded by `R_residence`; the

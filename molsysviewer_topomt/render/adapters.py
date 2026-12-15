@@ -1,5 +1,7 @@
 """Small final-boundary adapters from viewer-neutral geometry to MolSysViewer."""
 
+from inspect import signature
+
 import numpy as np
 
 from topomt import pyunitwizard as puw
@@ -11,6 +13,7 @@ from ..geometry import (
     SegmentGeometry,
     SphereGeometry,
     TetrahedraGeometry,
+    entity_ref_payload,
 )
 
 
@@ -94,10 +97,19 @@ def add_uniform_spheres(view, geometry: SphereGeometry, **kwargs):
     )
 
 
+def _profile_method(view, manager_name, method_name, geometry, kwargs):
+    """Forward identities only when the destination declares station picks."""
+    method = _shape_method(view, manager_name, method_name)
+    kwargs.pop('skip_digestion', None)
+    if 'entity_refs' not in kwargs and 'entity_refs' in signature(method).parameters:
+        kwargs['entity_refs'] = [entity_ref_payload(ref) for ref in geometry.refs]
+    return method
+
+
 def add_channel_tube(view, geometry: SphereGeometry, **kwargs):
     """Render an ordered variable-radius path at the final viewer boundary."""
-    kwargs.pop('skip_digestion', None)
-    return _shape_method(view, 'tubes', 'add_channel_tube')(
+    method = _profile_method(view, 'tubes', 'add_channel_tube', geometry, kwargs)
+    return method(
         centers=puw.quantity(np.asarray(geometry.centers), geometry.unit),
         radii=puw.quantity(np.asarray(geometry.radii), geometry.unit),
         skip_digestion=True,
@@ -107,8 +119,8 @@ def add_channel_tube(view, geometry: SphereGeometry, **kwargs):
 
 def add_rings(view, geometry: RingGeometry, **kwargs):
     """Render oriented rings at the final viewer boundary."""
-    kwargs.pop('skip_digestion', None)
-    return _shape_method(view, 'rings', 'add_rings')(
+    method = _profile_method(view, 'rings', 'add_rings', geometry, kwargs)
+    return method(
         centers=puw.quantity(np.asarray(geometry.centers), geometry.unit),
         normals=geometry.normals,
         radii=puw.quantity(np.asarray(geometry.radii), geometry.unit),

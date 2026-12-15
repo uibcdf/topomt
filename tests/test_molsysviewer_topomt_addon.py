@@ -1673,6 +1673,58 @@ def test_pipe_renders_secondary_branches_for_three_mouth_channel():
     assert all(message['options']['alpha'] < 0.5 for message in branch_msgs)
 
 
+def test_channel_and_ring_pick_references_follow_the_dfnd_path(tmp_path):
+    from inspect import signature
+
+    from molsysviewer_topomt.geometry import (
+        component_branch_geometries,
+        component_centerline_geometry,
+        entity_ref_payload,
+        mouth_ring_geometry,
+    )
+    from molsysviewer_topomt.render import show_dfnd_components
+
+    topo = _build_dfnd_topo('branched_tube_y.pdb')
+    component = next(c for c in topo.dfnd.dfn.components.wet if c.family == 'channel')
+    path, neck = component_centerline_geometry(topo, component)
+    branches = component_branch_geometries(topo, component)
+    mouths = mouth_ring_geometry(topo, component)
+    assert branches and mouths.refs and neck >= 0
+    data = Path(__file__).resolve().parents[1] / 'topomt' / 'data' / 'synthetic'
+    with molsysviewer.new_view(str(data / 'branched_tube_y.pdb')) as view:
+        for mode in ('pipe', 'mouth_rings'):
+            show_dfnd_components(
+                view,
+                topo,
+                representation=mode,
+                component_ids=[component.component_id],
+                tag_prefix=mode,
+            )
+        expected = {
+            f'pipe:{component.component_id}': path.refs,
+            f'mouth_rings:{component.component_id}': mouths.refs,
+            f'pipe:{component.component_id}-bottleneck': (path.refs[neck],),
+            **{
+                f'pipe:{component.component_id}-branch-{i}': geometry.refs
+                for i, geometry in enumerate(branches, start=1)
+            },
+        }
+        records = view.shapes.records()
+        assert {r['options']['tag'] for r in records} == set(expected)
+        for record in records:
+            options = record['options']
+            method = getattr(view.shapes, record['op'])
+            if 'entity_refs' in signature(method).parameters:
+                refs = expected[options['tag']]
+                assert options['entity_refs'] == [entity_ref_payload(r) for r in refs]
+            else:
+                assert 'entity_refs' not in options
+        view.save_session(tmp_path / 'channel.msv')
+        saved = view.export_state()['shapes']
+    with molsysviewer.load_session(tmp_path / 'channel.msv') as restored:
+        assert restored.export_state()['shapes'] == saved
+
+
 def test_channel_representation_aliases_emit_expected_shapes():
     from molsysviewer_topomt.render import show_dfnd_components
 
