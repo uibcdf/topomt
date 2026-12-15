@@ -34,6 +34,8 @@ receives `Percolating`. The displaced one has 19 such faces. Its
 multiple openings give `Channel`. Both structures have substantial
 curved wall area where the probe touches an expanded atom. Even a
 triangle with a tiny free window can be permeable.
+The [dry graph study](dry_banks.md) finds that seven of the 19
+closed boundary faces touch a fully dry tetrahedron.
 
 Inspect [the parent's opening records](../public_projection_audit.md#depth-and-opening-ownership-across-features)
 to recover every physical opening in either result. The

@@ -24,6 +24,8 @@ paths alongside the 49 openings of the full component.
 
 The [area comparison and window maps](lattice_exposure.md) show how
 the shared exit accounts for 97.30% of the open area at 0.4 Å.
+The [dry component study](dry_banks.md) traces two thin groups of
+tetrahedra back to straight rows of atoms in the regular lattice.
 
 ```{toctree}
 :hidden:
@@ -31,4 +33,5 @@ the shared exit accounts for 97.30% of the open area at 0.4 Å.
 system
 dfnd
 lattice_exposure
+dry_banks
 ```

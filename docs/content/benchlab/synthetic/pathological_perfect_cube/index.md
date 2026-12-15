@@ -24,6 +24,9 @@ five distinct openings along it. [Compare the same transect in the displaced lat
 The [paired area study](../pathological_jittered_cube/lattice_exposure.md)
 finds 691.36 Å² of atom-facing wall at 0.4 Å and compares each
 physical window with its counterpart after displacement.
+The [dry graph comparison](../pathological_jittered_cube/dry_banks.md)
+explains how the atoms can exclude 877.71 Å³ without a single fully
+dry tetrahedron at this probe radius.
 
 ```{toctree}
 :hidden:

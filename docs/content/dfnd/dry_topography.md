@@ -20,6 +20,11 @@ centers; it is not literally a piece of atomic material. Likewise, a wet carrier
 tetrahedron is not entirely solvent. Their complementary node sets do not prove
 a physical partition into molecular solid and accessible liquid.
 
+The [paired lattice measurements](../benchlab/synthetic/pathological_jittered_cube/dry_banks.md)
+illustrate this distinction. At 0.4 Å the regular lattice has zero banks
+and the displaced lattice has two. Each structure has a single connected
+set of positions excluded by the expanded atomic spheres.
+
 With `connectivity_policy='shared_faces'`, every full-dimensional tetrahedron
 with zero accessible probe-center regions belongs to a dry bank. Even when a
 short geometric test proves it dry, its mesh ID, four source atoms and shared
@@ -52,6 +57,12 @@ Native records include bank components, interface faces, boundary/exposed shells
 lining-related supports and depth/core candidates. Wet and dry typed components
 can inspect complementary lining relationships. These are useful observations
 without requiring a public protrusion class.
+
+For `shared_faces` the registry leaves the older lining dictionaries
+unpopulated because a carrier can contain multiple local regions.
+An empty dictionary in that mode gives no contact count. The paired
+lattice study reconstructs the neighboring faces separately on four
+queries that each have a single wet parent.
 
 A single bank can carry several lobes, ridges, rims and buried regions. Its
 connected-component count therefore cannot be used as a protrusion count.
