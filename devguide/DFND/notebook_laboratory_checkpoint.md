@@ -27,6 +27,16 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
+**Dry support, 2026-12-15, [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+The [dry comparison](dry_banks.md) and [BenchLab reader](../../docs/content/benchlab/synthetic/pathological_jittered_cube/dry_banks.md)
+check 261 fully dry tetrahedron occurrences. The four queries each
+have one physical excluded set and one wet component. The dry graph
+has zero to three banks. At 0.4 Å the two displaced banks come from
+collinear sites and account for 0.00587% of the excluded volume.
+Next pair local wall support and the ability to bypass obstacles on
+the tube and groove with the spatial work below. Count a contact on
+its actual local region before extending beyond single-parent cases.
+
 **Decision for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
 Review the [paired measurements and alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
 with the maintainer. The proposed reading keeps both sets of physical

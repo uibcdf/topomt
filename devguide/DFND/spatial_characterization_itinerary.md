@@ -294,6 +294,9 @@ now measures the free hull area by strip and the expanded spherical
 wall by component and source atom on the well, groove and narrow tube.
 The [paired lattices](lattice_exposure.md) extend the comparison to
 49 openings per component and an exact volume with a range of exits.
+The [dry follow-up](dry_banks.md) establishes the difference between
+fully dry cell volume and full physical exclusion. Compare local wall
+coverage and bypass on the tube and groove before inferring confinement.
 The strips assign hull area. Dividing the interior volume and curved
 walls between route stations remains a separate step.
 

@@ -211,3 +211,21 @@ available with its owner, patches and optional mouth. Decide whether
 the public name `Channel` should continue to describe a topological
 family or be reserved for that stronger spatial interpretation.
 No new type, threshold or registration rule has been adopted.
+
+## Dry support and excluded positions, 15 December 2026
+
+The [dry comparison](../DFND/dry_banks.md) checks the proposal to
+compare the volume and three dimensions of each dry bank to the
+probe. All four lattice profiles have a single connected excluded
+set. The dry graph contains zero, two, three and one components in
+[BenchLab table order](../../docs/content/benchlab/synthetic/pathological_jittered_cube/dry_banks.md).
+Both small displaced banks extend principally along one direction
+and merge at the larger probe. At 0.4 Å their volume represents
+0.00587% of physical exclusion. Seven of the 19 nonpermeable
+boundary faces touch them. The other twelve face the exterior.
+
+This supports inspecting the two graphs together. Wet carriers
+also contain excluded volume, so a bank-size filter alone would
+miss obstacles. Keep the present catalogue and test local confinement
+and bypass on matched lengths of the tube and groove. The question
+of a general morphological designation remains open.

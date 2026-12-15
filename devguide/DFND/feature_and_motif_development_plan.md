@@ -1147,7 +1147,9 @@ registered public feature would need its own spatial and relational evidence.
 Review each proposed public interpretation with the maintainer. The paired
 cubes are the first outstanding decision. The [paired evidence](lattice_exposure.md)
 compares the present `Percolating` and `Channel` results with curved walls,
-opening areas and continuous direct escape on a known volume. Review the
+opening areas and continuous direct escape on a known volume. The
+[dry comparison](dry_banks.md) checks the shapes, contacts and mergers
+of fully dry components alongside the entire physical obstacle. Review the
 [catalogue options](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision).
 A measured property can stay on the parent. A localized chamber, throat or
 junction can remain a native motif. Promoting a public topographic feature
