@@ -285,8 +285,10 @@ path answer different questions. The [toroidal control](toroidal_circuit.md)
 checks an enclosed circuit with a specified axis. The [four-ring
 and bend sections](transverse_apertures.md) measure area, centroid,
 widths and centered disk radius. The smallest sampled area changes
-station with tangent scale. Next test localization on a uniform
-passage, a taper and the distal throat edit.
+station with tangent scale. The [uniform, tapered and paired controls](feature_depth_and_sections.md)
+separate supplied windows from the outlet and a downstream constriction.
+Next retain disjoint volume bins and measured wall support. Continue
+the single-opening review alongside corridor work.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

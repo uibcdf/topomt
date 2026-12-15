@@ -36,6 +36,16 @@ fields with the existing channel operation. A closed wet component admits
 a configurational profile given weights. Its ocean depth is undefined.
 A physical clock has its own [qualification](dfnd_probe_diffusive_clock.md).
 
+## Read nearest-opening depth through Topography, 2026-12-14
+
+[The new parent query](../DFND/feature_depth_and_sections.md) reuses
+the original crossing kernel and breadth-first distances. It handles
+enclosure, neutral features with physical openings, pockets and
+channels. It returns every deepest tie and the registered mouth ID
+when available. The [public reader](../../docs/content/user/reading_topography.md)
+uses two voids and one pocket in the same result. Keep the remaining
+component analyses and #194 open.
+
 Keep readouts tied to their frame, probe, component and source attribution.
 Preserve sample sizes, seeds and budgets. Future walk laws should identify
 their injection, transition and absorption rules and pass an independent

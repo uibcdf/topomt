@@ -152,3 +152,14 @@ refining it or leaving morphology undetermined. State what a reader can
 recover about openings in each outcome. Review the alternatives with the
 maintainer before changing a detector, a promotion rule or a frozen result.
 [DFN resources and related studies](../DFND/component_motifs.md)
+
+## Inspecting the openings through the parent, 2026-12-14
+
+[The public profile](../../docs/content/benchlab/synthetic/public_projection_audit.md#depth-and-opening-ownership-across-features)
+retains all 49 openings on either lattice and preserves the existing
+mouth policy. Mesh depth differs between them. The same hop count
+also occurs on the open groove and two pockets of a shallow well.
+[Next review](../DFND/feature_depth_and_sections.md#continue-beyond-channels)
+compares direct exit and probe trapping in single-opening concavities
+before revisiting the meaning of lateral enclosure. Leave the
+classification decision open under #180.

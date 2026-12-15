@@ -122,6 +122,10 @@ the DFN planar partition.
 
 ## Next control
 
+**Update, 14 December 2026.** The [four measured profiles](feature_depth_and_sections.md)
+complete the localization checks below. The next feature review covers
+single-opening concavities. Wall support remains open.
+
 Before searching for a chamber boundary, register a uniform passage,
 a taper and the [distal throat edit](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/window_sides.md).
 Keep the opening, chamber window and local constriction separately

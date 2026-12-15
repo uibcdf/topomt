@@ -27,13 +27,23 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with [a uniform passage, a taper and the distal throat](transverse_apertures.md#next-control).
-Register independent window, opening and constriction roles. Check
-whether competing minima move under shifts in spacing or tangent scale.
-Stop for discussion on any conflict with independent geometry. Keep
-both Y cuts and automatic chamber boundaries open.
+**Next for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+Start the [single-opening review](feature_depth_and_sections.md#continue-beyond-channels)
+on the opened shell, shallow well and surface groove. Pair the probe
+sweep with local exit and wall evidence and follow each parent into
+`Topography`. Bring the cube interpretation to the maintainer. Retain
+[spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
+for disjoint volume and wall support under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+Both Y cuts and automatic chamber boundaries stay open. Stop for
+discussion before changing the classification or resolving a physical conflict.
+
+**Feature depth and section roles, 2026-12-14.**
+The [public query](../../docs/content/user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+distinguishes open, percolating and enclosed results with original
+opening support. The [four profiles](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/section_roles.md)
+locate the outlet and the effect of a distal edit. A sampled minimum
+alone cannot establish a chamber window. [Replay and remaining work](feature_depth_and_sections.md).
+Neither plan has passed a new full stage.
 
 **Connected apertures, 2026-12-14.**
 The [four-ring controls and bend](../../docs/content/benchlab/synthetic/two_chamber_tube/apertures.md)

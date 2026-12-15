@@ -1888,3 +1888,13 @@ and the smallest sampled area can move with tangent scale. Use the
 connected patch at each station and compare scales before giving
 a minimum a physical role. Next test a uniform control, a taper and
 the distal throat edit. Keep #179 and both Y cuts open.
+
+## Separating window, throat and outlet, 2026-12-14
+
+The [four straight profiles](../DFND/feature_depth_and_sections.md)
+check 132 sections. The taper selects its mouth. The distal edit
+leaves the registered window and outlet unchanged while reducing the
+intervening layer area. Shifting the grid gives two competing
+minima. Keep separate window and throat roles and preserve ties.
+Continue with disjoint volume and wall support and both Y cuts under
+#179. Carry the public ownership check through each experiment.

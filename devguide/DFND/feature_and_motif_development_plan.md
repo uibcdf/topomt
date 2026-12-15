@@ -1103,6 +1103,13 @@ to molecular examples. [Six-atom coordinates](../../topomt/data/systems/syntheti
 
 ## 6. Review and deliver each result
 
+**Partial delivery, 14 December 2026.** The [nearest-opening profile](feature_depth_and_sections.md)
+is available directly on a strict parent. It preserves ties, locations,
+query and physical openings independently of mouth registration.
+Recovering a full depth plateau or a depth saddle still needs the
+component tree. The next public review covers single-opening
+concavities alongside the channel work. No new feature type was promoted.
+
 For each passing stage, add its input identity, query settings, independent
 reference, actual native output and remaining uncertainty to the relevant
 BenchLab unit. Run the focused tests through the selected Python and Rust
