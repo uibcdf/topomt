@@ -180,6 +180,15 @@ there is no primary skeleton or no qualifying extra route. The primary helper
 Neither helper enumerates every internal branch or validates collisions; a
 completed component analysis need not yield a skeleton.
 
+Two BenchLab studies illustrate why feature identity and route choice
+are separate questions. The [helix](../benchlab/synthetic/helical_tube/routes.md)
+offers both a short crossing and a widest passage between the same
+points. In the [toroidal cavity](../benchlab/synthetic/toroidal_void/circuit.md)
+a closed circuit disappears when a single face patch closes, while
+the void stays connected. These experiments specify a probe, a route
+objective and a check of the entire curve. The skeleton helpers above
+retain their original scope.
+
 In the [wide/sparse tube](../benchlab/synthetic/straight_tube_wide_sparse/dfnd.ipynb),
 the selected interior candidates at 1.4 and 2.5 Å pass complete all-atom segment
 checks, with minimum clearance 3.607542780 Å. Their native validation flags stay

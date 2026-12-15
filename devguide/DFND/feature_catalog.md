@@ -15,6 +15,11 @@ For components outside the zero-wall override, count native external links. The 
 | `1 mouth, resident, occlusion ≤ 1` | **`open_concavity`** *(open)* | **`cleft`** (deep, by buriedness) 🔶 / **`groove`** (elongated, by elongation) 🔶 / `dish` ⏳ (descriptors) | ✅ generic / 🔶 `cleft` (depth) + `groove` (elongation) provisional thresholds (S12); `funnel` is a *motif* (access), not a leaf |
 | `≥2 mouths, resident` | **`channel`** | tunnel / pore / branched (centerline branching) | ✅ generic / ⏳ leaves |
 
+Counting alternative paths does not count mouths or channels. Keep
+[route evaluations](../topography_conceptual_contract.md) attached to
+their owner. A single channel can carry several objectives and a void
+can support a circuit. These measurements alone add no catalogue leaf.
+
 The local nonresident diagnostic families are `degenerate_subprobe`, `surface_concavity` and `nonresident_passage` for zero, one and multiple links respectively. Their presence in the raw classification does not imply a public void, pocket or channel.
 
 ## Solid side: convexity + buried cores (the dry components) ⏳

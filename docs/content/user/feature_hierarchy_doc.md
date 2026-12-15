@@ -34,6 +34,12 @@ CHA-1  Channel
 
 Here each branch means “is an opening of this channel”. It does not mean “is a kind of channel”.
 
+One channel can offer several routes. In the [helix](../benchlab/synthetic/helical_tube/routes.md)
+a shortcut and a wider passage connect the same mouths. Each describes
+a way through that channel. A [void](../benchlab/synthetic/toroidal_void/circuit.md)
+can even contain a closed circuit without any mouths. These are BenchLab
+measurements on a feature. The routes have no separate public feature IDs.
+
 | Observation | What it means in a result | How to inspect it |
 | --- | --- | --- |
 | A particular mouth is an opening of a particular channel. | Two identifiable findings are linked. Both mouths can share the same parent. | For the [tube](reading_topography.md), follow `children_of(channel.feature_id)`, then `parents_of(mouth.feature_id)`. |

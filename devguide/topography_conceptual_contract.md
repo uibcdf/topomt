@@ -39,6 +39,17 @@ probability at the stated probe radius. These evaluations require complete
 mouth relations and can describe an ordinary or branched channel regardless
 of whether a junction motif has been localized.
 
+**Route identity (design decision, 2026-12-14).** One `Channel` can
+support multiple routes, even between the same pair of mouths. Attach
+each route as an evaluation of the feature for a stated probe, support,
+endpoint policy and objective. A short feasible route, a widest passage
+and a probable transit under a specified stochastic model are different
+questions. Preserve competing answers, uncertainty and validation scope.
+A closed circuit inside a `Void` needs no mouth or fictitious endpoint.
+Finding or losing such a circuit alone creates no new feature or relation.
+The [spatial plan](DFND/spatial_characterization_itinerary.md#4-follow-a-corridor)
+tracks this design. BenchLab curves are not a public route collection.
+
 ## 2. Scientific entities and responsibilities
 
 The following names identify concepts, not committed Python class names.
