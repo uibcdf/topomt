@@ -147,7 +147,8 @@ column. All failures of reach here have a proved gap.
 
 All 129 local positives persist. Other cells contribute 22 additional
 polygons. Of the 127 polygons reached from both sets, 107 have a strict
-overlap witness. The other 20 remain open for overlap. These counts
+overlap witness from the first pair. The [subsequent sweep study](swept_union.md)
+found strict witnesses for the other 20 as well. These first counts
 measure neither coverage fractions nor volume. Counts across radii refer
 to different sets of polygons.
 
@@ -189,8 +190,8 @@ print([(r['dry_interface_id'], r['remote']['region_id']) for r in rows
        if r['local']['status'] == 'gap' and r['status'] == 'reached'])
 ```
 
-Next, bound the **union** on fixed supports. For example, partition a
-polygon and a dry tetrahedron into disjoint pieces. A placement covering
+The [union study](swept_union.md) partitions a polygon and a dry
+tetrahedron into disjoint pieces. A placement covering
 every vertex of a convex piece certifies its full coverage. A bound
 excluding all centers within $p$ of the piece excludes its contribution.
 Keep all undecided pieces in the upper bound. Check subdivision, shared
