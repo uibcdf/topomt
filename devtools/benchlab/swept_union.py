@@ -12,13 +12,19 @@ from devtools.benchlab.component_shore_reach import (
     _overlap,
     _verified_regions,
 )
-from devtools.benchlab.shore_bounds import _checked_local, _checked_shore
+from devtools.benchlab.shore_bounds import _checked_local, _checked_shore, _root
 from devtools.benchlab.shore_reach import _inward, _minus, _nearest, _shore_inputs
-from devtools.reference_validator.model import Tetrahedron, point
+from devtools.reference_validator.hull_model import HullLimits
+from devtools.reference_validator.model import Tetrahedron, point, scalar
 from devtools.reference_validator.verify._interval import _exact, _Interval, _sqrt
 from devtools.reference_validator.verify.geometry import _squared, segment_is_free
 from devtools.reference_validator.verify.geometry import volume as _volume
-from devtools.reference_validator.verify.polytope import _cross, _dot
+from devtools.reference_validator.verify.polytope import (
+    _canonical,
+    _cross,
+    _dot,
+    _vertices,
+)
 
 
 @dataclass(frozen=True)
@@ -27,6 +33,7 @@ class _Source:
 
     inner: tuple
     outer: tuple
+    children: tuple = ()
 
 
 def _enclose(vertices, selected, atom, radius2):
@@ -65,6 +72,68 @@ def _enclose(vertices, selected, atom, radius2):
             for dest, k in ((inner, lo), (outer, hi)):
                 dest.add(point([u + d * (t * k / n) for u, d in zip(x, delta)]))
     return _Source(tuple(sorted(inner)), tuple(sorted(outer)))
+
+
+def _requested_width(max_width):
+    requested = scalar(max_width)
+    if requested < 0:
+        raise ValueError('Expected a nonnegative interval width')
+    return requested
+
+
+def _precision(interval, max_width):
+    """Compare an absolute width in the units of the requested measure."""
+    width = interval.upper - interval.lower
+    requested = _requested_width(max_width)
+    return dict(
+        bounds=interval,
+        width=width,
+        max_width=requested,
+        status='met' if width <= requested else 'unresolved',
+    )
+
+
+def _check_source_depth(depth):
+    if type(depth) is not int or not 0 <= depth <= 6:
+        raise ValueError('Expected a source depth between 0 and 6')
+
+
+def _refine(cell, atom, probe, labels, owner, depth):
+    """Split a checked power cell while preserving each original region ID."""
+    _check_source_depth(depth)
+    radius2 = (atom.radius + probe) ** 2
+
+    def visit(vertices, planes, remaining):
+        selected = [
+            j
+            for j, x in enumerate(vertices)
+            if _squared(x, atom.center) > radius2
+            and labels[x if x in labels else _root(cell, atom, x)] == owner
+        ]
+        if not selected:
+            return None
+        source = _enclose(vertices, selected, atom.center, radius2)
+        if not remaining:
+            return source
+        # Bisect the span of the possible centers. Clip the actual power
+        # cell, never the convex enclosure of a curved free region.
+        box = _box(source.outer)
+        axis = max(range(3), key=lambda i: box[i][1] - box[i][0])
+        lo, hi = box[axis]
+        if lo == hi:
+            return source
+        cut = _canonical((*[F(i == axis) for i in range(3)], (lo + hi) / 2))
+        children = []
+        for plane in (cut, tuple(-v for v in cut)):
+            refined = (*planes, plane)
+            child = visit(_vertices(refined, HullLimits()), refined, remaining - 1)
+            if child is not None:
+                children.append(child)
+        if not children:
+            raise ArithmeticError('Both children lost a free parent region')
+        return replace(source, children=tuple(children))
+
+    return visit(cell['vertices'], cell['support_planes'], depth)
 
 
 def _norm2(v):
@@ -107,11 +176,18 @@ def _classify(simplex, sources, inside2, outside2):
     if not sources:
         return sources
     keep = []
-    for inner, outer in sources:
+    for inner, outer, children in sources:
         if any(all(_norm2(_diff(x, v)) < inside2 for v in simplex) for x in inner):
             return None
-        if not _separate(outer, simplex, outside2):
-            keep.append((inner, outer))
+        if _separate(outer, simplex, outside2):
+            continue
+        if children:
+            children = _classify(simplex, children, inside2, outside2)
+            if children is None:
+                return None
+            if not children:
+                continue
+        keep.append((inner, outer, children))
     return tuple(keep)
 
 
@@ -127,10 +203,14 @@ def _bisect(simplex):
         yield tuple(child)
 
 
-def _measure(vertices, probe, sources, *, volume=False, depth=10):
-    """Accumulate a disjoint binary partition, keeping undecided leaves."""
+def _check_target_depth(depth):
     if type(depth) is not int or not 0 <= depth <= 20:
         raise ValueError('Expected a depth between 0 and 20')
+
+
+def _measure(vertices, probe, sources, *, volume=False, depth=10):
+    """Accumulate a disjoint binary partition, keeping undecided leaves."""
+    _check_target_depth(depth)
     if probe <= 0 or len(sources) != 2:
         raise ValueError('Expected a positive probe and two source groups')
     unit = lcm(probe.denominator, *(v.denominator for x in vertices for v in x))
@@ -140,14 +220,14 @@ def _measure(vertices, probe, sources, *, volume=False, depth=10):
     def encode(x):
         return tuple((v.numerator * scale) // v.denominator for v in x)
 
-    groups = tuple(
-        tuple(
-            dict.fromkeys(
-                (tuple(map(encode, s.inner)), tuple(map(encode, s.outer))) for s in side
-            )
+    def encode_source(source):
+        return (
+            tuple(map(encode, source.inner)),
+            tuple(map(encode, source.outer)),
+            tuple(map(encode_source, source.children)),
         )
-        for side in sources
-    )
+
+    groups = tuple(tuple(dict.fromkeys(map(encode_source, side))) for side in sources)
     # Targets and midpoints are exact. Flooring any source coordinate
     # moves the point by less than two integer units in Euclidean norm.
     inside2, outside2 = max(0, radius - 2) ** 2, (radius + 2) ** 2
@@ -205,7 +285,27 @@ def _measure(vertices, probe, sources, *, volume=False, depth=10):
     )
 
 
-def _targets(model, data, *, interface_id=None):
+def _region_sources(model, regions, depth):
+    """Keep only a bounded per-query cache of labeled source enclosures."""
+    _check_source_depth(depth)
+    atoms = {a.source_id: a for a in model.atoms}
+
+    @lru_cache(maxsize=max(2, 128 >> depth))
+    def enclosures(i):
+        _, cells, labels = regions[i]
+        result = []
+        for cell in cells:
+            if not cell['free_vertices']:
+                continue
+            cloud = _refine(cell, atoms[cell['atom_id']], model.probe, labels, i, depth)
+            if cloud is not None:
+                result.append((_box(cloud.outer), cloud))
+        return result
+
+    return enclosures
+
+
+def _targets(model, data, *, interface_id=None, source_depth=0):
     """Build the checked partitions once for a single received query."""
     entries = [
         e
@@ -214,24 +314,8 @@ def _targets(model, data, *, interface_id=None):
     ]
     graph = data.raw['region_graph']
     regions = _verified_regions(model, graph)
-    atoms = {a.source_id: a for a in model.atoms}
     dry_lookup = lru_cache(maxsize=32)(_checked_local)
-
-    @lru_cache(maxsize=128)
-    def enclosures(i):
-        _, cells, labels = regions[i]
-        result = []
-        for cell in cells:
-            vertices = cell['vertices']
-            selected = [j for j in cell['free_vertices'] if labels[vertices[j]] == i]
-            if not selected:
-                continue
-            atom = atoms[cell['atom_id']]
-            cloud = _enclose(
-                vertices, selected, atom.center, (atom.radius + model.probe) ** 2
-            )
-            result.append((_box(cloud.outer), cloud))
-        return result
+    enclosures = _region_sources(model, regions, source_depth)
 
     boxes = {i: _box(full.domain.vertices) for i, (full, _, _) in regions.items()}
     for row, wet, dry, _, polygon in entries:
@@ -325,11 +409,22 @@ def _measures(target, probe, *, area_depth=10, volume_depth=14):
     )
 
 
-def _study(model, data, interface_id, component_id, *, area_depth=10, volume_depth=14):
+def _study(
+    model,
+    data,
+    interface_id,
+    component_id,
+    *,
+    area_depth=10,
+    volume_depth=14,
+    source_depth=0,
+):
     """Measure one incident component on a shore and its entire dry neighbor."""
     (target,) = [
         t
-        for t in _targets(model, data, interface_id=interface_id)
+        for t in _targets(
+            model, data, interface_id=interface_id, source_depth=source_depth
+        )
         if t['component_id'] == component_id
     ]
     return _measures(
