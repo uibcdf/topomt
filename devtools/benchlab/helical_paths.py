@@ -101,15 +101,15 @@ class Sites:
         return F(best, den), {F(t, length): sorted(ids) for t, ids in hits.items()}
 
     @attributed('geometry', route='benchlab', retain=False)
-    def measure(self, path: list) -> dict:
+    def measure(self, path: list, *, closed: bool = False) -> dict:
         """Measure a polyline without sampling its segments."""
         path = list(map(point, path))
         if (
-            len(path) < 2
-            or path[0] == path[-1]
+            len(path) < (4 if closed else 2)
+            or (path[0] == path[-1]) != closed
             or not all(self.inside(p) for p in path)
         ):
-            raise ValueError('Require distinct endpoints inside the hull')
+            raise ValueError('Invalid path closure, station count or hull membership')
         arc = _exact(0)
         minimum = None
         limits: list[dict] = []
@@ -144,7 +144,7 @@ class Sites:
             capacity_nm=route._pair(capacity),
             length_nm=route._pair(arc),
             chord_nm=route._pair(chord),
-            tortuosity=route._pair(arc / chord),
+            tortuosity=None if closed else route._pair(arc / chord),
             limits=limits,
             atoms=sorted({i for h in limits for i in h['atoms']}),
             projection=projection(path),
