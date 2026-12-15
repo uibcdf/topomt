@@ -1,0 +1,229 @@
+"""Known center topology, subdivision and probe-body controls for the #180 review."""
+
+from fractions import Fraction as F
+from itertools import product
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from devtools.benchlab import passage_banks as passage
+from devtools.reference_validator.model import Box, Model, Tetrahedron, point
+from devtools.reference_validator.power_cells import topology_certificate
+from devtools.reference_validator.verify import verify
+from devtools.reference_validator.verify.geometry import contains, point_is_free
+from topomt import pyunitwizard as puw
+from topomt.dfnd import available_dfnd_backends
+from topomt.dfnd.config import DFNDQuery
+from topomt.dfnd.graph import DelaunayFlowNetwork
+from topomt.dfnd.region_graph import build_region_graph
+
+_PYRAMIDS = [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0), (0, 0, 2), (0, 0, -2)]
+_SIDES = {(0, 1), (1, 2), (2, 3), (0, 3)}
+
+
+def _check_hull(xyz, radii, probe, counts):
+    # The validator constructs the whole hull from the sites, without a DFND mesh.
+    box = Box(point((-2, -2, -2)), point((2, 2, 2)))
+    model = Model.from_spheres(xyz, radii, probe, domain=box)
+    hull = model.with_center_hull()
+    proof = verify(hull, topology_certificate(hull))
+    assert (proof['n_components'], proof['n_boundary_patches']) == counts
+
+
+def _triangulations(backend, radii, probe):
+    upper = [(0, 1, 2, 4), (0, 2, 3, 4)]
+    matched = [(0, 1, 2, 5), (0, 2, 3, 5)]
+    crossed = [(0, 1, 3, 5), (1, 2, 3, 5)]
+    for lower in (matched, crossed):
+        different = lower == crossed
+        solid = upper + lower
+        mesh = solid + ([(0, 1, 2, 3)] if different else [])
+        network = SimpleNamespace(
+            atom_coords=np.array(_PYRAMIDS, dtype=float),
+            atom_radii=np.array(radii, dtype=float),
+            atom_indices_map=np.arange(6),
+            tetra_atoms=np.array(mesh),
+        )
+        graph = build_region_graph(network, float(probe), backend=backend)
+        if different:
+            flat = graph['cells'][4]
+            assert flat['rule'] == 'flat' and not flat['region_ids']
+        yield graph, solid, different
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+@pytest.mark.parametrize(
+    'probe, groups, openings, passages',
+    [(F(1, 4), 1, 8, 4), (F(3, 8), 1, 0, 4), (F(7, 16), 2, 0, 0), (F(1, 2), 0, 0, 0)],
+)
+def test_diagonal_change_on_the_same_hull(backend, probe, groups, openings, passages):
+    radii = [1] * 6
+    _check_hull(_PYRAMIDS, radii, probe, (groups, openings))
+    for graph, solid, different in _triangulations(backend, radii, probe):
+        assert len(graph['components']) == groups
+        assert len(graph['openings']) == openings
+        owners = [c['tetrahedron_ids'] for c in graph['components']]
+        expected = {0: [], 1: [[0, 1, 2, 3]], 2: [[0, 1], [2, 3]]}
+        assert sorted(owners) == expected[groups]
+        patches = graph['patches']
+        # A hull triangle uses a square side. Tip plus diagonal is internal.
+        hull = {(i, j, tip) for i, j in _SIDES for tip in (4, 5)}
+        assert {tuple(p['atom_indices']) for p in patches if p['on_hull']} == (
+            hull if openings else set()
+        )
+        assert {p['id'] for p in patches if p['on_hull']} == {
+            pid for opening in graph['openings'] for pid in opening['patch_ids']
+        }
+        assert len(graph['seams']) == (passages if different else 0)
+        pairs = {
+            tuple(
+                sorted(graph['nodes'][i]['tetrahedron_id'] for i in seam['region_ids'])
+            )
+            for seam in graph['seams']
+        }
+        assert pairs == (
+            set(product((0, 1), (2, 3))) if different and passages else set()
+        )
+        for seam in graph['seams']:
+            for pid, node in zip(seam['patch_ids'], seam['region_ids'], strict=True):
+                assert patches[pid]['region_ids'] == [node]
+                assert seam['id'] in patches[pid]['seam_ids']
+                assert seam['id'] in graph['nodes'][node]['seam_ids']
+        if not groups:
+            # At full exclusion the same four solid cells are available to both policies.
+            assert all(not c['region_ids'] for c in graph['cells'])
+            face, links = passage._partition(solid, 3)
+            edge, _ = passage._partition(solid, 2)
+            overlaps = passage._seams(dict(enumerate(_PYRAMIDS)), solid, solid)
+            assert len(face) == (2 if different else 1)
+            assert len(overlaps) == (4 if different else 0)
+            assert (
+                passage._connected(4, links + [s['nodes'] for s in overlaps])
+                == edge
+                == [[0, 1, 2, 3]]
+            )
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_split_cells_keep_the_same_four_exits_across_a_diagonal_change(backend):
+    radii = [F(1, 2)] * 4 + [F(7, 4)] * 2
+    probe = F(3, 8)
+    _check_hull(_PYRAMIDS, radii, probe, (4, 4))
+    for graph, solid, different in _triangulations(backend, radii, probe):
+        for cell, ids in zip(graph['cells'][:4], solid, strict=True):
+            domain = Tetrahedron(tuple(point(_PYRAMIDS[i]) for i in ids))
+            model = Model.from_spheres(_PYRAMIDS, radii, probe, domain=domain)
+            proof = verify(model, topology_certificate(model))
+            assert proof['n_components'] == len(cell['region_ids']) == 2
+
+        # A wrong pairing can preserve the totals. Each opening must join
+        # the two hull triangles above and below the same side of the square.
+        assert len(graph['openings']) == len(graph['components']) == 4
+        assert len(graph['seams']) == (4 if different else 0)
+        openings = {o['id']: o for o in graph['openings']}
+        seen = set()
+        for component in graph['components']:
+            assert len(component['region_ids']) == 2
+            (oid,) = component['opening_ids']
+            opening = openings[oid]
+            assert opening['component_id'] == component['id']
+            faces = {
+                tuple(graph['patches'][pid]['atom_indices'])
+                for pid in opening['patch_ids']
+            }
+            (side,) = {face[:2] for face in faces}
+            assert faces == {(*side, 4), (*side, 5)}
+            assert set(component['tetrahedron_ids']) == {
+                i for i, tet in enumerate(solid) if set(side) <= set(tet)
+            }
+            seen.add(side)
+        assert seen == _SIDES
+
+
+def test_opposite_octants_share_only_the_center():
+    # Subdivide the octahedron into eight cells and mark two as dry.
+    # This tests mesh incidence alone, independently of any probe model.
+    xyz = [
+        (0, 0, 0),
+        (1, 0, 0),
+        (-1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0),
+        (0, 0, 1),
+        (0, 0, -1),
+    ]
+    mesh = [(0, i, j, k) for i, j, k in product((1, 2), (3, 4), (5, 6))]
+    dry = [mesh[0], mesh[-1]]
+    assert set(dry[0]).intersection(dry[1]) == {0}
+    assert passage._partition(dry, 2) == passage._partition(dry, 3) == ([[0], [1]], [])
+    assert not passage._seams(dict(enumerate(xyz)), mesh, dry)
+
+
+_UNIT = F(1, 16)
+_FIVE = [
+    point([v * _UNIT for v in row])
+    for row in ((3, 4, 0), (3, -4, 0), (-5, 0, 0), (0, 0, 12), (0, 0, -3))
+]
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+@pytest.mark.parametrize(
+    'radius, probe, openings, gap_sign',
+    [
+        (F(5, 2), F(7, 2), 1, -1),
+        (F(5, 2), F(15, 4), 1, 0),
+        (F(5, 2), F(31, 8), 1, 1),
+        (F(5, 2), F(4), 3, 1),
+        (F(5, 2), F(9, 2), 0, 1),
+        (F(2), F(5), 0, -1),
+    ],
+)
+def test_blocked_base_and_body_threshold(backend, radius, probe, openings, gap_sign):
+    atom_radius, p = radius * _UNIT, probe * _UNIT
+    _check_hull(_FIVE, [atom_radius] * 5, p, (1, openings))
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        puw.quantity(np.asarray(_FIVE, dtype=float), 'nm'),
+        puw.quantity(np.full(5, float(atom_radius)), 'nm'),
+    )
+    query = DFNDQuery(probe_radius=float(p), connectivity_policy='shared_faces')
+    result = network.get_topography(query=query, backend=backend, workers=1)
+    graph = result['raw']['region_graph']
+    assert len(graph['components']) == len(result['dry']['components']) == 1
+    assert len(graph['openings']) == openings
+    assert all(patch['atom_indices'] != [0, 1, 2] for patch in graph['patches'])
+    states = {
+        tuple(c['atom_indices']): result['raw']['tetrahedra'][c['tetrahedron_id']][
+            'combined_class'
+        ]
+        for c in graph['cells']
+    }
+    assert states == {
+        (0, 1, 2, 3): 'wet_coast' if openings else 'wet_sealed',
+        (0, 1, 2, 4): 'dry_sealed',
+    }
+
+    # The base vertices have common circumradius 5. The barycentric upper
+    # bound on nearest-atom distance is attained on the axis (see the review).
+    distance2 = (atom_radius + p) ** 2 - (5 * _UNIT) ** 2
+    assert (3 * _UNIT) ** 2 < distance2 < (5 * _UNIT) ** 2
+    assert (distance2 > p**2) - (distance2 < p**2) == gap_sign
+    for tip in (3, 4):
+        cell = Tetrahedron((*_FIVE[:3], _FIVE[tip]))
+        model = Model.from_spheres(_FIVE, [atom_radius] * 5, p, domain=cell)
+        proof = verify(model, topology_certificate(model))
+        expected = (1, openings) if tip == 3 else (0, 0)
+        assert (proof['n_components'], proof['n_boundary_patches']) == expected
+
+    if gap_sign < 0:
+        height, penetration = (
+            (F(27, 8), F(1, 16)) if openings else (F(119, 24), F(1, 48))
+        )
+        x = point((0, 0, height * _UNIT))
+        y = point((0, 0, -penetration * _UNIT))
+        top = Tetrahedron((*_FIVE[:3], _FIVE[3]))
+        bottom = Tetrahedron((*_FIVE[:3], _FIVE[4]))
+        assert point_is_free(
+            Model.from_spheres(_FIVE, [atom_radius] * 5, p, domain=top), x
+        )
+        assert contains(bottom, y) and 0 < x[2] - y[2] < p
