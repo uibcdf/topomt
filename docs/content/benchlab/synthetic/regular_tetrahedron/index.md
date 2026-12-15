@@ -21,6 +21,12 @@ geometry directly from the shared PDB.
 
 ## Current observations
 
+The [strict depth query](../../../user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+on the idealized input distinguishes the two states with no mouth
+children. At 1.2 Å the single region touches four physical openings
+and has depth zero. At 1.4 Å the void has no opening and its depth
+is undefined. The table below retains the earlier compatibility query.
+
 | Question / probe | Independent expectation | Native / public observation | Current conclusion / owner |
 | --- | --- | --- | --- |
 | Access, 1.2 Å | Four disconnected hull patches, all reached from the centroid. | One face cluster; `Percolating`, zero `Mouth` children. | Separate physical view resolves four; native/Mouth compatibility retained; [#151](https://github.com/uibcdf/topomt/issues/151). |

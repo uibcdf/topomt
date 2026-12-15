@@ -45,3 +45,8 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     passage = profile['regions'][0]['mouths']['MOU-1']
     assert_type(passage['distance_hops'], int)
     assert_type(passage['first_exit_probability'], float)
+
+    depth = topo.get_feature_depth_profile('POC-1')
+    assert_type(depth['openings'][1]['mouth_id'], str | None)
+    assert_type(depth['regions'][0]['depth_hops'], int | None)
+    assert_type(depth['deepest_region_ids'], list[int])

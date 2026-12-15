@@ -26,6 +26,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Related objects. Pass ``as_feature_ids=True`` for IDs.
    * - ``topography.connect_features(child, parent)``
      - Register a supported point or boundary relation.
+   * - ``topography.get_feature_depth_profile(feature_id)``
+     - Nearest exterior opening depth in interior crossings for strict DFND pockets, channels, voids and percolating features. Includes local regions, all deepest ties and opening supports. Enclosed depth is undefined.
    * - ``topography.get_channel_mouth_profile(channel_id)``
      - Interior hops and first-exit probability from every region to each registered mouth of a DFND channel found using ``shared_faces``. Evaluated on demand.
    * - ``tpm.io.load_CASTp(dir_path=...)``

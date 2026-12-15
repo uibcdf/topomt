@@ -16,6 +16,16 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Feature depth and physical openings — 2026-12-14
+
+The [public example](../../docs/content/user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+exercises all three parents in the two-shell result. The [component chapter](../../docs/content/dfnd/component_analysis.md)
+explains the link to the original bottom-up calculation. The
+[depth controls](../../tests/test_feature_depth_profile.py) cover
+undefined depth, several deepest regions, registered and unregistered
+openings, source support, selection, units and attribution. The
+existing classification and capacity derivations remain unchanged.
+
 ## Where the Y-junction estimate lands — 2026-12-07
 
 The [public channel example](../../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here)

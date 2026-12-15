@@ -32,6 +32,13 @@ The regional shape families are concavity, convexity, mixed and neutral (catalog
 
 A catalogue update should identify the producing route, the evidence for its name and location, and what a reader can inspect. Keep a proposed name, a registered class, a provisional numerical rule, an observed public return and an independent geometric reference distinguishable. The [implementation gates](topography_implementation_route.md) cover broader neutral support, participants, typed relations and evaluations.
 
+A strict DFND parent can be queried for [nearest-opening depth](../docs/content/user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+using its public ID. The profile links each physical opening to its
+registered mouth when one exists. A missing mouth ID alone never
+establishes enclosure. A depth field on a fixed mesh is an evaluation.
+Tied deepest regions carry witnesses and retain their individual
+support. Their depth does not promote a landmark or a new feature.
+
 A channel can carry a [measurement for each of its mouths](../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here).
 Its strict DFND profile maps query-local interior regions to registered
 mouth IDs, with an interior-hop distance and an equal-crossing first-exit

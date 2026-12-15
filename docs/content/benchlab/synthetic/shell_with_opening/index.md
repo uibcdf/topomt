@@ -1,5 +1,10 @@
 # Shell with an opening
 
+With the [strict depth query](../../../user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+at 1.4 Å the pocket has 22 local regions and one registered mouth.
+Four regions tie at a greatest depth of eight interior crossings.
+Closing the shell leaves the enclosed void with undefined depth.
+
 Does removing a cap open a path through the same atomic wall? This exact
 66-atom subset preserves its parent coordinates, radii and source atom identities.
 

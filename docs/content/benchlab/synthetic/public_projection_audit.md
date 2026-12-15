@@ -62,3 +62,34 @@ out=$(mktemp -d)
 python -m devtools.benchlab.public_projection_audit "$out/audit.json"
 cmp "$out/audit.json" docs/content/benchlab/synthetic/artifacts/public_projection_audit_v1.json
 ```
+
+## Depth and opening ownership across features
+
+The [public depth query](../../user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)
+can recover every physical opening, including an opening without
+a registered mouth. This follow-up uses the same strict policy.
+It leaves the earlier receipt intact. Depth counts interior crossings
+to the nearest opening. The last column counts all regions tied at
+the greatest depth.
+
+| System | Probe (Å) | Parent | Openings | Mouth children | Local regions | Maximum depth | Tied regions |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| [Regular lattice](pathological_perfect_cube/index.md) | 0.4 | Percolating | 49 | 0 | 160 | 2 | 4 |
+| [Displaced lattice](pathological_jittered_cube/index.md) | 0.4 | Channel | 49 | 49 | 468 | 8 | 1 |
+| [Surface groove](surface_groove/index.md) | 1.4 | Pocket | 1 | 1 | 64 | 4 | 5 |
+| Surface groove | 2.2 | Pocket | 1 | 1 | 33 | 4 | 1 |
+| [Shallow blind well](blind_well_d6_r6/index.md) | 1.4 | Pocket | 1 | 1 | 31 | 6 | 1 |
+| Shallow blind well | 2.2 | Pocket 1 | 1 | 1 | 21 | 4 | 5 |
+| Shallow blind well | 2.2 | Pocket 2 | 1 | 1 | 7 | 4 | 1 |
+
+The two pockets in the last result have different openings. Each
+opening leads back to its own parent. The pocket numbers are local
+to this result. The [two hollow spheres](two_voids_gap14/index.md)
+provide a different check. Only the gap between the two voids has an
+exit. Each void has undefined depth.
+
+Python and Rust agree on these profiles and their registered supports.
+The independent references check connectivity and openings. Hop
+depths describe the actual mesh. A maximum of four hops occurs both
+in a groove with direct upward escape and in the two pockets of the
+well. It cannot identify a surface shape on its own.

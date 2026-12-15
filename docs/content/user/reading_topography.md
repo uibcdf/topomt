@@ -67,8 +67,51 @@ rational coordinates in nm). Use the region ID within this query. The
 [two- and three-mouth experiments](../benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
 show how lengthening just one route changes these measurements.
 
+## How deep is a pocket, and what if there is no exit?
+
+The [two hollow spheres](../benchlab/synthetic/two_voids_gap14/index.md)
+surround two voids. The space between the spheres forms a pocket.
+Ask the same question of all three features. How many interior
+crossings separate each part of the feature from its nearest opening?
+
+```python
+mixed = tpm.get_topography(
+    str(tpm.demo['synthetic']['two_voids_gap14.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    probe_radius=puw.quantity(1.4, 'angstroms'),
+)
+depths = {}
+for feature in mixed.get_features(by='shape', value='concavity'):
+    depths[feature.feature_id] = mixed.get_feature_depth_profile(feature.feature_id)
+for fid, depth in sorted(depths.items()):
+    print(fid, depth['status'], len(depth['openings']), depth['max_depth_hops'])
+```
+
+The pocket has one opening. Its four deepest regions each require
+nine crossings to reach a region touching that opening. Both voids
+are enclosed. Their depth is undefined (`None`). A depth of **zero**
+means that the region already touches an opening. Depth in hops
+depends on the mesh. It measures neither length nor travel time.
+
+```python
+(pocket,) = mixed.get_features(by='type', value='pocket')
+depth = depths[pocket.feature_id]
+(opening,) = depth['openings'].values()
+print(mixed[opening['mouth_id']].atom_indices)
+for rid in depth['deepest_region_ids']:
+    print(rid, depth['regions'][rid]['witness_nm'])
+```
+
+Each witness is one point that the probe center can occupy in that
+region. The list preserves ties. For an open `Percolating` feature,
+the same query reports physical openings with `mouth_id=None`.
+For instance, the [tetrahedron](../benchlab/synthetic/regular_tetrahedron/index.md)
+at 1.2 Å has four such openings. To decide whether a feature has a
+way out, read `status` and `openings`. Counting children alone can
+miss these exits.
+
 ## What makes this observation reproducible?
 
-Here the input is the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.
+The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.
 
 The [six-carbon example](../benchlab/synthetic/separated_gates/index.md) shows why two open faces can lead to disconnected parts of the same cell. See {ref}`how the shared-face test works <shared-face-dfn>` to investigate the geometry, or [look up the public operations](../../api/users/api_users.rst) to work with other results.

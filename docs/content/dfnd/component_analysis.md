@@ -1,5 +1,12 @@
 # Analyze one wet DFN component
 
+For the nearest opening alone, use
+[`topo.get_feature_depth_profile(feature_id)`](../user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit).
+It takes the registered parent ID. It uses the same interior crossings
+and boundary seeds as the depth tree below. It keeps each physical
+opening, including any without a registered mouth, and all deepest
+regions. This shorter query avoids constructing the tree.
+
 How deep is the interior of a channel? From which mouth is a probe likely
 to emerge? Select a component once and ask both questions on the same
 original regions. Each result carries the component key, DFND result key

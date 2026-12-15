@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -20,7 +21,7 @@ def run_reader_page(name):
     page = GUIDE / name
     blocks = re.findall(r'^```python\n(.*?)^```$', page.read_text(), re.M | re.S)
     assert blocks, f'Expected a runnable reader example in {page}'
-    namespace = {}
+    namespace: dict[str, Any] = {}
     for block in blocks:
         exec(compile(block, str(page), 'exec'), namespace)
     return namespace
@@ -48,6 +49,24 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
         p['first_exit_probability'] for p in region['mouths'].values()
     ) == pytest.approx(1)
     assert all(p['distance_hops'] >= 0 for p in region['mouths'].values())
+    mixed = result['mixed']
+    depths = result['depths']
+    assert set(depths) == mixed.get_features(
+        by='shape', value='concavity', as_feature_ids=True
+    )
+    seen: set[int] = set()
+    for fid, depth in depths.items():
+        assert seen.isdisjoint(depth['regions'])
+        seen.update(depth['regions'])
+        if mixed[fid].feature_type == 'pocket':
+            assert depth['max_depth_hops'] == 9
+            assert len(depth['deepest_region_ids']) == 4
+            (opening,) = depth['openings'].values()
+            assert mixed.parents_of(opening['mouth_id']) == {mixed[fid]}
+        else:
+            assert mixed[fid].feature_type == 'void'
+            assert not depth['openings'] and depth['max_depth_hops'] is None
+    assert len(depths) == 3 and len(seen) == 250
 
 
 def test_saved_castp_reader_uses_the_original_measurement():

@@ -28,6 +28,40 @@ class TopographyInfo(TypedDict):
     total: int
 
 
+class _DepthOpening(TypedDict):
+    mouth_id: FeatureID | None
+    patch_ids: list[int]
+    atom_indices: list[int]
+    region_ids: list[int]
+
+
+class _DepthRegion(TypedDict):
+    tetrahedron_id: int
+    witness_nm: list[str]
+    depth_hops: int | None
+
+
+class FeatureDepthProfile(TypedDict):
+    """Nearest-opening depth for one registered strict DFND parent."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    structure_index: int | None
+    length_unit: Literal['nm']
+    probe_radius_nm: float
+    distance_unit: Literal['interior_crossings']
+    status: Literal['open', 'enclosed']
+    openings: dict[int, _DepthOpening]
+    regions: dict[int, _DepthRegion]
+    max_depth_hops: int | None
+    deepest_region_ids: list[int]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _MouthPassage(TypedDict):
     distance_hops: int
     first_exit_probability: float
@@ -741,6 +775,41 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
+        """Measure depth to the nearest exterior opening of a strict DFND feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered pocket, channel, void or percolating feature ID from
+            a DFND calculation with ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureDepthProfile
+            Detached records for this query. Depth counts interior crossings
+            to the nearest opening. Incident regions have depth zero. Enclosed
+            regions have undefined depth (``None``). All tied deepest regions
+            are retained. Openings carry source atom indices and a public
+            mouth ID when registered. Witnesses are rational coordinates in
+            nm. Opening and region IDs are local to this result.
+
+        Raises
+        ------
+        ValueError
+            The ID, strict parent, opening support or required mouth is missing
+            or inconsistent.
+
+        Examples
+        --------
+        >>> profile = topo.get_feature_depth_profile('POC-1')  # doctest: +SKIP
+        >>> profile['max_depth_hops']  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.feature_depth import _feature_depth
+
+        return _feature_depth(self, feature)
 
     def get_channel_mouth_profile(self, feature_id: FeatureID) -> ChannelMouthProfile:
         """Measure distances and first-exit probabilities to every mouth of a channel.
