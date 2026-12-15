@@ -115,6 +115,12 @@ and establish correspondence when testing an actual Pocket-to-Void transition.
 Likewise, a wide link can mask narrower internal subregions in the global ratio;
 the [capacity hierarchy](hierarchy_and_paths.md) records a different observation.
 
+In [three one-mouth examples](../benchlab/synthetic/blind_well_d6_r6/escape.md)
+the strict policy reports `Pocket` at 1.4 Å. Only the opened shell can
+trap a larger probe on these fixed models. In the well a single parent
+splits into two open regions. In the groove the probe can leave directly
+above its midpoint. This distinction requires evidence across radii.
+
 These current values describe `classify.py` at the reviewed source. They are
 included so the result can be reconstructed, not to recommend calibration on
 the three teaching cases. The bridge selects the public class from the refined

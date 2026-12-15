@@ -14,6 +14,10 @@ At 1.4 Å the upper opening reaches the axial point at 6.4 Å. The 5.5 and 4.0 �
 
 At 2.2 Å the axial point on the upper hull remains in a free region and all three lower axial samples are covered. The complete partition finds two separate regions, each with one opening.
 
+The [escape study](escape.md) follows two fixed interior positions
+through the split. It also checks whether the well can trap a probe at
+any radius from 1.4 Å upwards. [Plot the limits](inspect_escape.ipynb).
+
 The [system notebook](system.ipynb) shows the exact reference observations. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 
@@ -22,4 +26,5 @@ The [system notebook](system.ipynb) shows the exact reference observations. The 
 
 system
 dfnd
+escape
 ```

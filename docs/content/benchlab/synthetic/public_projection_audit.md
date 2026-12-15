@@ -93,3 +93,8 @@ The independent references check connectivity and openings. Hop
 depths describe the actual mesh. A maximum of four hops occurs both
 in a groove with direct upward escape and in the two pockets of the
 well. It cannot identify a surface shape on its own.
+
+The [fixed-point comparison](blind_well_d6_r6/escape.md) follows both
+new pockets into the 1.4 Å parent. Across the full hull, neither the
+groove nor the well can trap a fitting probe from that radius upwards.
+The opened shell supplies the contrasting `Pocket` to `Void` transition.

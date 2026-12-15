@@ -26,6 +26,10 @@ escape straight upwards at every probe radius from 1.4 to 2.2 Å. The
 [tube and groove comparison](../local_exits_and_walls.md) shows the
 continuous geometric proof and the seven DFND stations.
 
+The [whole-hull study](../blind_well_d6_r6/escape.md) extends escape to
+every fitting center from 1.4 Å upwards, allowing paths in any direction.
+The midpoint loses fit at about 2.942 Å.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 

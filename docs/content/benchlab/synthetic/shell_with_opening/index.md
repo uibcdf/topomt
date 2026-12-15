@@ -5,6 +5,10 @@ at 1.4 Å the pocket has 22 local regions and one registered mouth.
 Four regions tie at a greatest depth of eight interior crossings.
 Closing the shell leaves the enclosed void with undefined depth.
 
+The [three-pocket comparison](../blind_well_d6_r6/escape.md) keeps this
+shell fixed and increases the probe. The origin loses its exit near
+2.01 Å and can still accommodate a sphere approaching 4.168 Å.
+
 Does removing a cap open a path through the same atomic wall? This exact
 66-atom subset preserves its parent coordinates, radii and source atom identities.
 

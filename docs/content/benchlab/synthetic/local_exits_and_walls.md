@@ -67,7 +67,7 @@ Every fitting center there can therefore escape vertically at every radius
 between the two received endpoint probes. A small box near $(1,0,3.5)$ Å
 also proves that at least 0.001 Å³ becomes newly habitable and remains
 able to escape as the probe shrinks. The proof covers this prism. The rest
-of the groove requires its own spatial coverage.
+of the groove has a [separate proof of escape in any available direction](blind_well_d6_r6/escape.md).
 
 **Cubic lattices.** In both lattices the seven upward segments reach the
 same opening within each structure. Their lengths range from 5.00 to
