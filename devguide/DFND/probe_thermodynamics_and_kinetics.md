@@ -149,6 +149,13 @@ the interaction. [Jarzynski](https://doi.org/10.1103/PhysRevLett.78.2690)
 
 ### Wall area from the change in habitable volume
 
+**Partial controls, 14 December 2026.** [Curved walls by source atom](opening_shape.md)
+now use a flux integral on whole components. The disjoint sector, mixed
+area fraction, sector volume change and cube cap controls pass. The
+specific overlapping tetrahedron, chemical annotation coverage and
+volume differences through more general changes of connectivity remain
+open. The static measurements do not assign rates or binding energies.
+
 Which atoms form the wall experienced by the probe center? Fix the atomic
 model, the hull and a spatial support $S$ such as the entire hull. Let
 $V_{\rm fit}(r)$ be the habitable center volume in $S$, including enclosed

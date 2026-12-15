@@ -1110,8 +1110,10 @@ Recovering a full depth plateau or a depth saddle still needs the
 component tree. The [single-opening review](feature_depth_and_sections.md#continue-beyond-channels)
 now follows fit, confinement and splitting on the opened shell, well
 and groove. The whole-hull test excludes trapping in the latter two
-from 1.4 Å upwards. The public interpretation of this evidence,
-spatial shape measures and the cube decision are still open.
+from 1.4 Å upwards. The [whole-component survey](opening_shape.md)
+measures the distribution of opening area, curved wall by atom and
+shape on the two depressions and narrow tube. The public interpretation
+of these measurements and the cube decision are still open.
 
 For each passing stage, add its input identity, query settings, independent
 reference, actual native output and remaining uncertainty to the relevant

@@ -134,7 +134,18 @@ a loss of all interior paths between the rooms. Splitting one
 node's volume between spatial bins does not determine the first
 hit of a bin by a walk on the original graph. Keep the
 [preparation and stopping rule](../DFND/probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn)
-explicit. The atomic wall-area check below remains open.
+explicit.
+
+## Expanded-sphere walls, 14 December 2026
+
+The [flux calculation](../DFND/opening_shape.md) resolves wall area
+by source atom and adjacent component. It passes equal and unequal
+sector ratios, volume loss integrated over a disjoint interval and
+an independent check of three partially buried quarter caps at each
+vertex of a cube. The [well, groove and tube](../../docs/content/benchlab/synthetic/surface_groove/opening_shape.md)
+retain the two separate well components and their atoms. Keep this
+study partial. Check the specific overlapping tetrahedron and the
+volume response across changing connectivity before broader use.
 
 ## Acceptance criteria
 

@@ -28,13 +28,26 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
-Compare spatial extent, local exits and lateral wall support on the
-well, elongated groove and two-ended tube before revisiting the
-paired lattices. Bring the interpretation to the maintainer. Retain
+Return to the regular and displaced cubes. Compare the areas of the
+49 physical openings, spatial distribution on the six sides and
+atom-facing walls. Keep physical openings separate from registered
+mouths. Neither a wall count nor total wall area proves a channel.
+Bring the evidence to the maintainer before any family change. Retain
 [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
 for disjoint volume and wall support under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 Both Y cuts and automatic chamber boundaries stay open. Stop for
 discussion before changing the classification or resolving a physical conflict.
+
+**Shape, openings and walls, 2026-12-14.** [Study, code and checks](opening_shape.md)
+and [reader](../../docs/content/benchlab/synthetic/surface_groove/opening_shape.md).
+At 1.4 Å the well and groove have elongations of 1.03 and 4.72.
+The tube reaches 32.08. The groove and tube have similar longitudinal
+spreads but differ in where the probe can leave. Both grid offsets
+and secondary probes preserve the open middle versus the terminal
+exits. The larger well remnant at 2.2 Å has a blocked centroid.
+Retain the original interior witness and both separate parents.
+Only the supplied axes and whole-component wall areas were tested.
+No public labels or plan counts changed.
 
 **Single-opening review, 2026-12-14.** [Measurements and notebook](../../docs/content/benchlab/synthetic/blind_well_d6_r6/escape.md)
 and [remaining decisions](feature_depth_and_sections.md#continue-beyond-channels).

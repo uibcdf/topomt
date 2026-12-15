@@ -92,14 +92,14 @@ An unresolved cover gives no verdict. A positive clearance gap at a
 station establishes confinement there. It does not mark an entire
 component as confined.
 
-- **Shape within the open group.** For #180 compare the distribution
-  of local exits, lateral extent and depth of the well, groove and a
-  two-ended tube on declared supports. An unobstructed tube can also
-  let all fitting probes escape. Test whether the spatial evidence
-  distinguishes the valley from the well before considering a
-  `Groove` label. Keep a supported confinement observation separate
-  from morphology, and distinguish missing evidence from a proven
-  absence over a stated radius interval.
+- **Shape within the open group.** The [spatial measurements](opening_shape.md)
+  distinguish the compact well, long open roof and terminal tube exits
+  on the three registered controls. At 1.4 Å their volume-weighted
+  elongations are 1.03, 4.72 and 32.08. The position of the opening
+  area separates the two elongated supports. Preserve the continuous
+  measures and local wall evidence while testing deeper, bent and
+  partially covered depressions. These examples cannot set a generic
+  `Groove` threshold.
 - **Enclosure and exposure.** Keep the tetrahedron and two-shell controls
   for zero versus undefined depth. Revisit the regular and displaced
   cubes using the corresponding 49 openings and actual lateral walls.

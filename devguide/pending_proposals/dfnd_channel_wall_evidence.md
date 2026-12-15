@@ -166,3 +166,16 @@ shell that traps a larger probe from the well and groove that always
 allow escape over the tested range. Compare the spatial distribution
 of exits, lateral extent and wall support before deciding on family
 names. Keep the classification decision open under #180.
+
+## A long roof and two ends, 14 December 2026
+
+The [well, groove and tube](../../docs/content/benchlab/synthetic/surface_groove/opening_shape.md)
+have volume-weighted elongations of 1.03, 4.72 and 32.08 at 1.4 Å.
+Free hull shares are 41.34%, 37.13% and 1.19%. The middle of the
+groove retains opening area on both grids. The two tube openings
+remain at the ends. At a second radius the well splits, and the
+separate areas still match the two registered parents. The
+[measurement record](../DFND/opening_shape.md) describes the checks,
+cost and scope. Apply these observations next to the paired lattices
+without assuming that every physical opening is a `Mouth`. No
+classification decision has been made.
