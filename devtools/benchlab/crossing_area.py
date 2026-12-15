@@ -62,8 +62,8 @@ def _triangle(triangle, center, weight):
     return _outward(result / _exact(2), BITS)
 
 
-def areas(atlas: ProbeAtlas, corners: tuple) -> dict[tuple, _Interval]:
-    """Measure a convex planar polygon in atlas units, returning nm² per witness."""
+def _partition(atlas: ProbeAtlas, corners: tuple) -> tuple:
+    """Keep the planar locator and its disjoint integration triangles together."""
     polygon = tuple(point(list(map(Fraction, p))) for p in corners)
     a, b, c = polygon[:3]
     normal = cross(sub(b, a), sub(c, a))
@@ -74,9 +74,9 @@ def areas(atlas: ProbeAtlas, corners: tuple) -> dict[tuple, _Interval]:
     omit = max(range(3), key=lambda k: abs(normal[k]))
     axes = tuple(k for k in range(3) if k != omit)
     support = atlas.polygon(polygon)
+    triangles: list[tuple] = []
     if not support.pieces:
-        return {}
-    totals = {key: _exact(0) for key in support.pieces}
+        return support, triangles
     seen = set()
     for i, raw in support.cells.items():
         face = _cap(raw, normal)
@@ -88,9 +88,18 @@ def areas(atlas: ProbeAtlas, corners: tuple) -> dict[tuple, _Interval]:
         labels = {p: support.labels[p] for p in face if p in support.labels}
         center = atlas.xyz[i]
         for tri, key in _assigned_triangles(face, center, labels):
-            totals[key] += _triangle(tri, center, atlas.weights[i])
+            triangles.append((key, tri, i))
     if sum(_area(face, axes) for face in seen) != _area(polygon, axes):
         raise ArithmeticError('Power cells do not cover the polygon')
+    return support, triangles
+
+
+def areas(atlas: ProbeAtlas, corners: tuple) -> dict[tuple, _Interval]:
+    """Measure a convex planar polygon in atlas units, returning nm² per witness."""
+    support, triangles = _partition(atlas, corners)
+    totals = {key: _exact(0) for key in support.pieces}
+    for key, tri, i in triangles:
+        totals[key] += _triangle(tri, atlas.xyz[i], atlas.weights[i])
     result = {k: v / _exact(atlas.scale**2) for k, v in totals.items()}
     if any(
         v.lower <= 0 or v.upper - v.lower > Fraction(1, 10**12) for v in result.values()
