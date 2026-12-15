@@ -126,6 +126,8 @@ crosses toward the chamber and later reaches the opposite target.
 a distant throat, extend the chamber or enlarge one atom.
 [Two equal boxes](window_sides.md) compare how much room the probe
 has on either side of each opening at three lengths.
+[A window, a throat and a mouth](section_roles.md) tests which
+landmark a minimum area selects when the sampling grid moves.
 [Shared chamber volume](cut_membership.md) follows the space that
 changes hands when two windows move and every arm keeps its exit.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
@@ -136,4 +138,5 @@ changes hands when two windows move and every arm keeps its exit.
 protocol
 inspect
 local_windows
+section_roles
 ```

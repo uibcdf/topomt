@@ -27,5 +27,9 @@ recovers the window by comparing the first constriction with its
 immediate downstream span. It also checks a separate geometry with
 local recovery during the overall taper.
 
+[Compare the connected sections](../chamber_with_staggered_arm_closures/section_roles.md)
+with a uniform passage and two chambers. The smallest sampled area
+in this arm stays at the exterior opening on all four grids.
+
 {download}`Exact tapered-arm model <model_v1.json>` ·
 [Inspect both new cases in Jupyter](../chamber_with_short_arm/inspect.ipynb).

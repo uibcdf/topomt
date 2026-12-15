@@ -80,6 +80,10 @@ stations and the centered radii. At the midpoint a separate grid
 starting on the route estimates 9.2039 to 9.3663 Å² for the selected
 patch. This numerical check covers one plane.
 
+The [straight-arm comparison](../chamber_with_staggered_arm_closures/section_roles.md)
+now shifts the stations themselves. Even a uniform passage can appear
+to have its tightest points at the ends.
+
 ## Repeat the checks
 
 Place these five downloads together. The [protocol](aperture_protocol.md)
