@@ -18,6 +18,10 @@ The [escape study](escape.md) follows two fixed interior positions
 through the split. It also checks whether the well can trap a probe at
 any radius from 1.4 Å upwards. [Plot the limits](inspect_escape.ipynb).
 
+The [shape study](../surface_groove/opening_shape.md) measures both
+remnants separately. The larger one has a centroid where the probe
+cannot fit. Its wall can be traced to individual atoms.
+
 The [system notebook](system.ipynb) shows the exact reference observations. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 

@@ -88,6 +88,10 @@ elsewhere. [How the current catalog assigns a family](../../dfnd/classification.
 
 ## Inspect or reproduce a measurement
 
+For a complementary [whole-component survey](surface_groove/opening_shape.md),
+compare the free hull area by strip, volume-weighted shape and the curved
+wall facing the probe in the tube, groove and shallow well.
+
 Open the [measurement notebook](local_exit_measurements.ipynb) to choose a
 case, probe, station and direction. It shows the atom IDs at first contact
 (including ties), the outward distance bounds in nm, and the native patches

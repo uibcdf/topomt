@@ -98,3 +98,8 @@ The [fixed-point comparison](blind_well_d6_r6/escape.md) follows both
 new pockets into the 1.4 Å parent. Across the full hull, neither the
 groove nor the well can trap a fitting probe from that radius upwards.
 The opened shell supplies the contrasting `Pocket` to `Void` transition.
+
+The [shape and wall survey](surface_groove/opening_shape.md) preserves
+each of the two well parents and their separate openings. It shows how
+volume-weighted shape and the distribution of opening area can differ
+even for findings with the same topological family.

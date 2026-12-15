@@ -20,6 +20,10 @@ provides the complementary case, where an enclosed chamber gains an exit.
 
 The construction gives the trench its elongated shape. The strict `Pocket` family describes the incidence of its single `Mouth`.
 
+The [shape and wall comparison](opening_shape.md) measures how far
+the opening extends along the groove. The [notebook](inspect_shape.ipynb)
+compares that distribution with the shallow well and narrow tube.
+
 How much of the groove offers a direct exit? Across the middle 16 × 4 Å
 footprint, every fitting center between the middle layer and the top can
 escape straight upwards at every probe radius from 1.4 to 2.2 Å. The
@@ -38,4 +42,5 @@ The [system notebook](system.ipynb) shows the independent geometry. The [DFND no
 
 system
 dfnd
+opening_shape
 ```

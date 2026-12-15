@@ -11,6 +11,11 @@ leave through the side? The [local-exit study](../local_exits_and_walls.md)
 checks the whole central hull boundary and measures how far a probe can
 move in twelve transverse directions before hitting an atom.
 
+The [comparison with two depressions](../surface_groove/opening_shape.md)
+measures the volume, curved wall and area of each terminal mouth.
+The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings
+along the tube at 1.4 Å.
+
 The {ref}`local-capacity comparison <exact-model-native-carrier-comparisons-2026-11-15-utc>`
 fully excludes the three submitted native carrier unions at 2.5 Å on separately
 checked actual-vdW inputs. Canonical nm receiving, radius-bit differences and
