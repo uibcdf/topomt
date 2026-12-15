@@ -27,6 +27,15 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
+**Review before changing DFND, 2026-12-15.** Start with
+[wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
+under [#180](https://git.uibcdf.org/MolI/topomt/issues/180).
+The five-atom control separates centre passage from body reach.
+In the groove, a flat row can appear as a resident target in dry
+interfaces. First freeze the contact controls and discuss how to
+represent multiple neighbours across one face. Keep the two dry
+policies, local-capacity labels and catalogue unchanged during review.
+
 **Dry contacts and lateral confinement, 2026-12-15.**
 [BenchLab](../../docs/content/benchlab/synthetic/surface_groove/passage_banks.md)
 and [replay record](passage_banks.md). At both groove radii the same
@@ -37,8 +46,9 @@ relation under [#180](https://git.uibcdf.org/MolI/topomt/issues/180)
 before any change to native adjacency or the catalogue. In the tube
 at 1.4 Å, six blocked chords admit detours within 11 Å of lateral
 enclosure. In the groove at 1.4 Å an upward exit at least 2 Å wide
-spans the same length. Next assign disjoint volumes and actual
-wall patches to intervals of a supplied route in spatial step 4.
+spans the same length. After the contact review assign disjoint
+volumes and actual wall patches to intervals of a supplied route
+in spatial step 4.
 Count contact on the local wet region before extending beyond
 single-parent systems.
 

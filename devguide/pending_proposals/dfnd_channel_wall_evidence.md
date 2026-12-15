@@ -252,3 +252,17 @@ grouping. Decide whether a separate surface-contact relation should
 also be available on the dry components. Test a second triangulation
 on unchanged support and a pure line contact before changing native
 behavior. Keep this issue open for the catalogue decision.
+
+## Contact review, 15 December 2026
+
+The [working note and acceptance checks](../DFND/dry_contacts_and_probe_reach.md)
+record matched and crossed diagonals, the line-only control and a
+five-atom threshold. In the groove the dry interface records can call
+flat row 686 a resident neighbour. Resolving the common subdivision
+also reveals dry incidences with both wet and dry neighbours on
+different parts of one triangle. Discuss the treatment of flat
+targets before changing the graph or deriving wall evidence from it.
+
+Local-capacity beach labels cannot certify strict passage or body
+reach. Keep the proposed strict terminology open. The review adds
+observations and leaves the catalogue decision pending.

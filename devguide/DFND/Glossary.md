@@ -18,6 +18,12 @@ A **component** is a connected part of a native network. It has graph membership
 
 ## Tetrahedron States
 
+The capacity and gate tests below describe `local_capacity`. Under
+`shared_faces` use the connected free regions and patches of each
+full-dimensional carrier. A flat row has no volume. The [contact
+review](dry_contacts_and_probe_reach.md) explains the distinction and
+the open question about extending the shore and beach vocabulary.
+
 *   **Dry tetrahedron:**
     *   A tetrahedron where the probe cannot fit as a resident sphere.
     *   Condition: `R_residence < R_probe`.
@@ -43,7 +49,7 @@ A **component** is a connected part of a native network. It has graph membership
         class, never a face** — the wet-dry *faces* are `shore`/`beach` (see Face States).
     *   Working condition: the tetrahedron has at least one permeable finite face and at least one non-permeable finite face.
     *   `wet_coast` is a wet tetrahedron on a partially blocked boundary.
-    *   `dry_coast` is a dry tetrahedron with at least one permeable face; it can help describe lining atoms or pharmacophore contact without creating wet connectivity. The probe wets it *through* its permeable (`beach`) face — the **past-beach** contact (`beach_pocket`, see taxonomy_architecture_decision.md §6.2).
+    *   `dry_coast` is a nonresident carrier with mixed gate permeability in the local-capacity model. It can contribute to the past-beach proxy.
 
 *   **SEALED:**
     *   A finite tetrahedron whose finite faces are all non-permeable.
@@ -65,10 +71,10 @@ A **component** is a connected part of a native network. It has graph membership
 Faces should be called permeable or non-permeable. Wet and dry are reserved for tetrahedra and volumetric regions.
 
 *   **Shore face:**
-    *   A **non-permeable wet-dry** face — the real wall separating a wet region from a dry bank. Used for enclosure / buriedness / the wall taxonomy. (`_face_class`, `coast_faces[kind='shore']`.)
+    *   A blocked wet–bank incidence in the local-capacity model (`coast_faces[kind='shore']`). Physical enclosure needs separate evidence.
 
 *   **Beach face:**
-    *   A **permeable wet-dry** face — the probe passes *through* it into the adjacent dry coast tet, wetting it (it cannot reside there). (`coast_faces[kind='beach']`.) The dry pocket reached past a beach is the **past-beach** contact recovered by `beach_pocket` / `volume_solvent_accessible` (taxonomy_architecture_decision.md §6.2).
+    *   An admitted wet–bank incidence in the local-capacity model (`coast_faces[kind='beach']`). The [past-beach proxy](metrics_contract.md) contributes to `volume_solvent_accessible`. Strict centre passage and swept volume require separate checks.
 
 (coast = the boundary *tetrahedron*; shore + beach = the two kinds of wet-dry *face* on it.)
 
