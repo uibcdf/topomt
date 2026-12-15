@@ -108,12 +108,14 @@ def _probe_atlas(network, probe, backend, workers=1):
     return _NativeProbeAtlas(*geometry, extension)
 
 
-def build_region_graph(network, probe, *, backend='python', workers=1):
+def build_region_graph(
+    network, probe, *, backend='python', workers=1, dry_contacts=None
+):
     """Build recoverable local regions, shared face patches and whole-hull openings."""
     atlas = _probe_atlas(network, probe, backend, workers)
     if workers == 1:
         return _build_region_graph(
-            network, atlas, _cell_partitions(atlas, network.tetra_atoms)
+            network, atlas, _cell_partitions(atlas, network.tetra_atoms), dry_contacts
         )
     with ThreadPoolExecutor(max_workers=workers) as pool:
         partitions = _shared_partitions(
@@ -122,10 +124,10 @@ def build_region_graph(network, probe, *, backend='python', workers=1):
             build_batch=_NativeProbeAtlas._build_batch,
             pool=pool,
         )
-        return _build_region_graph(network, atlas, partitions)
+        return _build_region_graph(network, atlas, partitions, dry_contacts)
 
 
-def _build_region_graph(network, atlas, partitions):
+def _build_region_graph(network, atlas, partitions, dry_contacts=None):
     atom_map = network.atom_indices_map
 
     def source(ids):
@@ -162,6 +164,9 @@ def _build_region_graph(network, atlas, partitions):
         )
 
     hull, overlap_polygons = boundary_faces(atlas, face_planes)
+    if dry_contacts is not None:
+        # Keep blocked pieces before filtering for center clearance.
+        dry_contacts.collect(network, atlas, cells, hull, overlap_polygons)
     hull_set = set(hull)
     connected = Partition(range(len(nodes)))
     patches, patch_ids = [], {}

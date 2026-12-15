@@ -21,6 +21,11 @@ volume, surface, path or site set. [Comparing feature extents](feature_extent.md
 
 Within one family, a more specific name can express more evidence. For example, DFND's local-capacity query can refine an open depression to a `Groove` using elongation or a `Cleft` using depth. The numerical thresholds are provisional. This assigns one type to the finding. In a saved CASTp result, a count of more than two mouths can give a `BranchedChannel` under the reader's count-based convention. That label alone does not locate a branch point. Read the [classification rules](../dfnd/classification.md) or the [saved-result example](interpreting_results.md) when comparing methods.
 
+The [DFND bank view](../dfnd/dry_topography.md) describes cells that
+exclude the probe center. Changing how neighboring cells are grouped can
+change the number of banks while the same passage stays open. A bank
+alone establishes neither a protrusion nor the lining atoms of a pocket.
+
 (uml-diagram)=
 ## Which features are related in this structure?
 

@@ -1,6 +1,8 @@
-"""Replay the geometric alternatives of #180 without changing native graph policies."""
+"""Replay the independent geometric controls of #180 against the native policies."""
 
 from collections import Counter, defaultdict, deque
+from dataclasses import replace
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
@@ -10,12 +12,20 @@ import topomt as tpm
 from devtools.benchlab import passage_banks as passage
 from devtools.benchlab.catalog_topology import _received_model
 from devtools.benchlab.local_exit_reference import GROOVE, TUBE
+from devtools.benchlab.shore_reach import _local_reach
+from devtools.reference_validator.model import Tetrahedron
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify import verify
+from devtools.reference_validator.verify.geometry import (
+    _squared,
+    contains,
+    point_is_free,
+)
 from topomt import pyunitwizard as puw
 from topomt.dfnd import DFNDQuery
 from topomt.dfnd.core.mesh_seams import boundary_faces
 from topomt.dfnd.core.probe_regions import ProbeAtlas
+from topomt.dfnd.data import DFNDData
 
 
 def _contacts(data):
@@ -80,6 +90,63 @@ def _check_depth_sources(network, links, roots, depth, expected):
     ) == expected
 
 
+def _check_positive_area(data, sides, links, near_wet, on_hull, depth):
+    query = data.dfn.query.replace(dry_adjacency='positive_area')
+    result = data.network.get_topography(query=query, backend='python')
+    # Context keys include the full query, including the dry policy.
+    graph = result['raw']['region_graph']
+    reference = data.dfn.region_graph
+    assert passage._geometry(graph) == passage._geometry(reference)
+    assert (
+        graph['components'][0]['component_key']
+        != reference['components'][0]['component_key']
+    )
+    (bank,) = result['dry']['components']
+    assert set(bank['tetrahedron_indices']) == set(links)
+    edges = bank['dry_edges']
+    assert len(edges) == sum(map(len, links.values())) // 2
+    assert {
+        (e['source_tetrahedron_id'], e['target_tetrahedron_id']) for e in edges
+    } == {(i, j) for i, js in links.items() for j in js if i < j}
+    assert bank['face_depth_by_tetrahedron'] == depth
+    assert bank['wet_depth_by_tetrahedron'] == _depth(links, near_wet)
+    assert bank['hull_depth_by_tetrahedron'] == _depth(links, on_hull)
+    interfaces = result['dry']['interfaces']
+    assert {
+        (
+            row['tetrahedron_id'],
+            tuple(row['face_atoms_local']),
+            row['neighbor_tetrahedron_id'],
+        )
+        for row in interfaces
+    } == {
+        (i, f, j)
+        for (i, f), js in sides.items()
+        if i in links
+        for j in (js or {None})
+        if j not in links
+    }
+    assert all(
+        row['interface_kind'] == ('hull_blocked' if row['touches_hull'] else 'shore')
+        and not row['touches_ocean']
+        for row in interfaces
+    )
+    for record in [*edges, *interfaces]:
+        assert Fraction(record['area_squared_nm4']) > 0
+        if record['target_face_id'] not in (None, record['face_id']):
+            assert len(record['polygon_nm']) >= 3
+    for row in interfaces:
+        target = row['neighbor_tetrahedron_id']
+        assert row['target_region_ids'] == (
+            [] if target is None else graph['cells'][target]['region_ids']
+        )
+    (lining,) = [
+        m for m in result['dry']['motifs'] if m['motif_type'] == 'dry_resident_lining'
+    ]
+    assert set(lining['tetrahedron_ids']) == near_wet
+    return DFNDData(data.network, result)
+
+
 @pytest.mark.parametrize(
     'case, radius, lining, exposed, histogram, walls, mixed',
     [
@@ -92,7 +159,7 @@ def _check_depth_sources(network, links, roots, depth, expected):
 def test_contact_support_on_single_wet_parent(
     case, radius, lining, exposed, histogram, walls, mixed
 ):
-    _, data, _, _ = passage._receive(case, radius, 'python')
+    model, data, _, _ = passage._receive(case, radius, 'python')
     graph = data.dfn.region_graph
     (parent,) = graph['components']
     wet = set(parent['tetrahedron_ids'])
@@ -112,6 +179,45 @@ def test_contact_support_on_single_wet_parent(
     assert all(i in links[j] for i in dry for j in links[i])
     depth = _depth(links, near_wet | on_hull)
     assert Counter(depth.values()) == histogram
+    geometric = _check_positive_area(data, sides, links, near_wet, on_hull, depth)
+    if radius == 1.4:
+        with pytest.raises(ValueError, match='received model'):
+            _local_reach(replace(model, probe=model.probe / 2), geometric)
+        rows = _local_reach(model, geometric)
+        pairs = {
+            (r['dry_interface_id'], n)
+            for r in geometric.raw['dry_interfaces']
+            if r['interface_kind'] == 'shore'
+            for n in graph['cells'][r['neighbor_tetrahedron_id']]['region_ids']
+        }
+        assert len(rows) == len(pairs)
+        assert {(r['dry_interface_id'], r['region_id']) for r in rows} == pairs
+        assert {r['status'] for r in rows} == {'reached', 'unresolved'}
+        confirmed = {r['dry_interface_id'] for r in rows if r['status'] == 'reached'}
+        assert len({contact for contact, _ in pairs}) == (74 if case == GROOVE else 76)
+        assert len(confirmed) == (8 if case == GROOVE else 38)
+        xyz = {a.source_id: a.center for a in model.atoms}
+        for row in rows:
+            if row['status'] == 'unresolved':
+                assert 'center_nm' not in row
+                continue
+            interface = geometric.raw['dry_interfaces'][row['dry_interface_id'] - 1]
+            center, q, y = row['center_nm'], row['beach_nm'], row['past_beach_nm']
+            assert point_is_free(model, center)
+            assert max(_squared(center, v) for v in (q, y)) < model.probe**2
+            for key, inside, outside in (
+                ('tetrahedron_id', y, center),
+                ('neighbor_tetrahedron_id', center, y),
+            ):
+                ids = graph['cells'][interface[key]]['atom_indices']
+                cell = Tetrahedron(tuple(xyz[i] for i in ids))
+                assert contains(cell, q) and contains(cell, inside)
+                assert not contains(cell, outside)
+        wet_depth = _depth(links, near_wet)
+        hull_depth = _depth(links, on_hull)
+        assert sum(wet_depth[i] != hull_depth[i] for i in dry) == (
+            595 if case == GROOVE else 341
+        )
     changes = {(GROOVE, 1.4): (227, 59), (GROOVE, 2.2): (248, 68)}
     _check_depth_sources(
         data.network,
@@ -196,3 +302,40 @@ def test_open_faces_can_belong_to_a_different_wet_parent():
         frozenset({(0, 1, 2), (0, 1, 3)}),
         frozenset({(0, 1, 4), (0, 1, 5)}),
     }
+
+
+def test_positive_area_requires_strict_geometry_and_preserves_missing_depth():
+    with pytest.raises(ValueError, match='shared_faces'):
+        DFNDQuery(dry_adjacency='positive_area')
+    path = str(tpm.systems['parallel_passages']['parallel_passages.pdb'])
+    topo = tpm.get_topography(
+        path,
+        method='dfnd',
+        probe_radius=puw.quantity(3.0, 'angstroms'),
+        connectivity_policy='shared_faces',
+        dry_adjacency='positive_area',
+    )
+    data = topo.dfnd
+    assert data.dfn.query.dry_adjacency == 'positive_area'
+    (bank,) = data.dfn.components.dry
+    assert len(bank.node_indices) == 28
+    assert len(data.dfn.components.interfaces) == 24
+    assert min(bank.hull_depth_by_tetrahedron.values()) == 0
+    assert bank.wet_depth_by_tetrahedron == dict.fromkeys(bank.node_indices)
+    assert (
+        bank.hull_depth_by_tetrahedron == bank.raw_record['face_depth_by_tetrahedron']
+    )
+    assert all(row['touches_hull'] for row in data.raw['dry_interfaces'])
+    # Here all three flat rows lie on the exterior. Six solid faces look
+    # internal in the raw neighbor table but belong to the geometric hull.
+    assert (
+        sum(
+            data.network.simplex_neighbors[row['tetrahedron_id'], row['face_index']]
+            >= 0
+            for row in data.raw['dry_interfaces']
+        )
+        == 6
+    )
+    changed = data.at_probe(puw.quantity(1.4, 'angstroms'))
+    assert changed.dfn.query.dry_adjacency == 'positive_area'
+    assert not changed.dfn.components.dry

@@ -50,13 +50,73 @@ Those alternatives answer different grouping questions. The
 also distinguish residence-state filtering from actual wet-carrier/bank membership;
 nonresident connectors belong to the former nonresident set and the latter wet set.
 
+## When the diagonals differ
+
 The [groove experiment](../benchlab/synthetic/surface_groove/passage_banks.md)
 shows why the choice matters. The same 675 dry nodes form nine
 components by face and one by edge at 1.4 Å. Opposite sides of a
 planar interface can use different diagonals. Their triangles then
 overlap in area even though their atom triples differ. Counting
-these overlaps separately connects all nine components in this
-example. This geometric check is confined to the study.
+these overlaps connects all nine components in this example.
+
+With `connectivity_policy='shared_faces'`, select
+`dry_adjacency='positive_area'` to include every common polygon of
+positive area. DFND compares opposite solid faces on the same plane.
+It checks that the polygons cover each interior face once. A line or
+a point alone contributes no link. A flat mesh row can sit between
+two sets of solid faces or along the hull. This option follows the
+actual solid neighbors and the geometric hull in both cases.
+
+A **shore** is a polygon shared by a wet and a dry cell. The center
+cannot pass through it. A strictly free point in its interior would have
+a small free neighborhood on both sides, including inside the dry cell.
+The body can still [extend across the polygon](measurements.md#when-the-body-crosses-a-blocked-face).
+One triangle may border wet and dry neighbors on different pieces.
+
+### Read the two depths
+
+Here a large probe makes every solid cell dry. We can still ask how
+far each cell lies from the hull. The second distance has no starting
+cell because the system has no wet neighbor at this radius.
+
+```python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+path = tpm.systems['parallel_passages']['parallel_passages.pdb']
+topography = tpm.get_topography(
+    str(path), method='dfnd', probe_radius=puw.quantity(3.0, 'angstroms'),
+    connectivity_policy='shared_faces', dry_adjacency='positive_area',
+)
+banks = topography.dfnd.dfn.components
+bank, = banks.dry
+assert len(bank.node_indices) == 28
+assert min(bank.hull_depth_by_tetrahedron.values()) == 0
+assert all(d is None for d in bank.wet_depth_by_tetrahedron.values())
+assert len(banks.interfaces) == 24
+```
+
+Both depths count dry edges from the nearest incident dry cell, which
+has depth zero. The wet depth starts at shores. The hull depth starts
+at exposed dry faces. `None` in either map means that source is
+unreachable. The maps themselves are `None` for the older policies.
+The combined `face_depth_by_tetrahedron` in the bank's `raw_record`
+uses the nearer available source.
+
+For this policy inspect `bank.raw_record['dry_edges']` for dry links and
+`banks.interfaces` for shores and blocked hull pieces.
+`graph.neighbors` retains the original mesh adjacency. A subdivided
+contact carries both original face IDs and rational `polygon_nm` vertices.
+`area_squared_nm4` stores the exact square of the polygon area as a
+rational string. Take the square root before adding areas. Wet
+`target_region_ids` give candidates for testing body reach.
+
+The same fixed structure can have different valid triangulations, with
+different sets of fully dry cells. Intersecting mismatched triangles
+recovers contacts for the selected mesh. Compare physical space on
+fixed supports when comparing different meshes.
+
+## Interpreting a bank
 
 Connected bank components retain atom-defined tetrahedral support. Their
 interfaces record hull exposure and contacts with resident/transit cells or
@@ -105,9 +165,10 @@ records provide grounding rather than a completed segmentation of all relief.
 
 ## Interpreting wall evidence
 
-A nonpermeable face between wet components is an empty-space constriction
-descriptor. A solid divider is a bank with walls on its sides. These structures
-must not be interchanged merely because both are colloquially called a septum.
+The local-capacity model can use a blocked wet–wet incidence as a
+constriction descriptor. In the strict model, a blocked polygon alone
+establishes neither a constriction nor a solid divider. Check the
+surrounding accessible regions, alternative paths and actual wall extent.
 Some compatibility field names retain older terminology; use their support and
 definition when interpreting a record.
 

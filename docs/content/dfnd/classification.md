@@ -9,7 +9,9 @@ hull, and a feature retains the local probe regions that formed it. Its catalog
 label has `scope='topological_family'`. Finer morphology and dry-coast
 descriptors from the local-capacity query require separate measurements on
 these potentially split carriers. The dry records describe adjacency among
-empty mesh carriers. {ref}`Shared-face construction <shared-face-dfn>`.
+carriers without free centers. Selecting [positive-area adjacency](dry_topography.md#when-the-diagonals-differ)
+changes the dry grouping and contact evidence. The catalogue still uses
+the native wall count below. {ref}`Shared-face construction <shared-face-dfn>`.
 
 ## The native signature
 

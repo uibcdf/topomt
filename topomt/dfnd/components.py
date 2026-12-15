@@ -282,6 +282,8 @@ class DryComponent(Component):
         self.face_depth_min = None
         self.face_depth_max = None
         self.face_depth_mean = None
+        self.wet_depth_by_tetrahedron: dict[int, int | None] | None = None
+        self.hull_depth_by_tetrahedron: dict[int, int | None] | None = None
         self.motif_ids: list[int] = []
         self.motif_keys: list[str] = []
         # wet/dry adjacency (layer 2): the wet components this bank lines, keyed by
@@ -652,7 +654,7 @@ def build_components(result: dict[str, Any], network: Any = None) -> Components:
         components.add(component)
 
     for record in dry['components']:
-        component = DryComponent(
+        bank = DryComponent(
             component_id=f'DRY-{record["id"]}',
             node_indices=record['tetrahedron_indices'],
             atom_indices=record['atom_indices'],
@@ -665,14 +667,16 @@ def build_components(result: dict[str, Any], network: Any = None) -> Components:
             component_key=record.get('component_key'),
             tetrahedron_support=record.get('tetrahedron_support'),
         )
-        component.interface_ids = record.get('dry_interface_ids', [])
-        component.motif_ids = record.get('dry_motif_ids', [])
-        component.motif_keys = record.get('motif_keys', [])
-        component.face_depth_min = record.get('face_depth_min')
-        component.face_depth_max = record.get('face_depth_max')
-        component.face_depth_mean = record.get('face_depth_mean')
-        component.raw_record = record
-        components.add(component)
+        bank.interface_ids = record.get('dry_interface_ids', [])
+        bank.motif_ids = record.get('dry_motif_ids', [])
+        bank.motif_keys = record.get('motif_keys', [])
+        bank.face_depth_min = record.get('face_depth_min')
+        bank.face_depth_max = record.get('face_depth_max')
+        bank.face_depth_mean = record.get('face_depth_mean')
+        bank.wet_depth_by_tetrahedron = record.get('wet_depth_by_tetrahedron')
+        bank.hull_depth_by_tetrahedron = record.get('hull_depth_by_tetrahedron')
+        bank.raw_record = record
+        components.add(bank)
 
     if 'region_graph' in raw:
         # The remaining enrichers index at most one wet component per carrier.

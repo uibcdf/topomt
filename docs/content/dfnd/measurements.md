@@ -29,6 +29,30 @@ Current on-demand empty-volume evaluation uses original atomic radii, not radii
 expanded by the query probe. The probe selects the carrier region; that does not
 make its empty-volume integral equal to probe-center-accessible volume.
 
+## When the body crosses a blocked face
+
+Imagine a sphere held above a triangular gap. The center can stay on
+one side while the lower cap extends through the gap. For an allowed
+set of centers $C$, radius $p>0$ and reporting hull $H$, the space
+covered by the body inside the hull is
+
+$$S_p(C)=H\cap\bigcup_{x\in C} B^\circ(x,p).$$
+
+Specify whether $C$ includes sealed components or only centers reachable
+from an opening. Overlapping balls count once. For a [shore](dry_topography.md#when-the-diagonals-differ),
+the portion covered from the adjacent local region is its **beach**
+in the strict geometric description. The **past-beach** volume of a
+component is the part of its sweep inside fully dry cells. Both depend
+on the chosen mesh. An atom in the next cell can limit the sphere
+even if that atom belongs to none of the center's carrier tetrahedra.
+
+These definitions describe measurement targets. The geometric query
+reports shores. It does not yet measure their covered areas, the full
+sweep or which atoms can be touched in the limit. The local-capacity
+`beach_pocket` estimate retains its separate meaning.
+
+## Measuring center volume
+
 BenchLab measures the volume available to the center of a neutral hard probe
 in a finite hull by integrating outside the expanded balls of **all** atoms.
 In the three-arm Y, each wet tetrahedron contains one connected free region.

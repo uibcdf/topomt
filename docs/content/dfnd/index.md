@@ -41,6 +41,11 @@ thereby a certified physical path or a validated biological detector. The defaul
 reach through each cell and across the finite hull. The
 [validation chapter](validation_and_scope.md) explains the independent controls.
 
+Three questions help interpret a strict result. [Which cells touch?](dry_topography.md#when-the-diagonals-differ)
+determines how structural banks are grouped. [Where can the center travel?](exterior_and_boundaries.md)
+determines finite components and openings. [Where can the sphere reach?](measurements.md#when-the-body-crosses-a-blocked-face)
+explains why the probe can extend beyond a face that blocks its center.
+
 ## Choose a reading route
 
 **To start with a result:** read [the overview](overview.md), then follow the

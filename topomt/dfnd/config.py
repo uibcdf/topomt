@@ -59,7 +59,13 @@ class DFNDMeshConfig:
 
 @dataclass(frozen=True)
 class DFNDQuery:
-    """Probe-dependent DFND query that can reuse an existing substrate."""
+    """Probe-dependent DFND query that can reuse an existing substrate.
+
+    With ``connectivity_policy='shared_faces'``, select
+    ``dry_adjacency='positive_area'`` to connect dry cells across all
+    common polygons, including coplanar faces with different diagonals.
+    The default ``'face'`` uses shared atom triples.
+    """
 
     probe_radius: float = 0.14  # nanometers (the 1.4 angstrom water probe)
     residence_tolerance: float = 0.0
@@ -118,8 +124,15 @@ class DFNDQuery:
             raise ValueError(
                 "gate_intrusion_policy must be 'flag_only' or 'block_suspect'"
             )
-        if self.dry_adjacency not in {'face', 'edge', 'vertex'}:
-            raise ValueError("dry_adjacency must be 'face', 'edge', or 'vertex'")
+        if self.dry_adjacency not in {'face', 'edge', 'vertex', 'positive_area'}:
+            raise ValueError(
+                "dry_adjacency must be 'face', 'edge', 'vertex', or 'positive_area'"
+            )
+        if (
+            self.dry_adjacency == 'positive_area'
+            and self.connectivity_policy != 'shared_faces'
+        ):
+            raise ValueError("dry_adjacency='positive_area' requires shared_faces")
 
     def replace(self, **overrides: Any) -> 'DFNDQuery':
         """Return a validated query with selected fields replaced."""

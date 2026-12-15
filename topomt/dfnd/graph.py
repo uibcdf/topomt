@@ -25,6 +25,7 @@ from .core.clearance import (
     face_gate_radius_batch,
     tetrahedron_residence_radius_batch,
 )
+from .core.dry_contacts import _DryContacts, _hop_depths
 from .core.physical_boundary import compute_boundary_connectivity
 from .core.solvent_volume import tetrahedron_solvent_volume_estimate_batch
 from .identity import (
@@ -868,9 +869,14 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             gate_intrusion_policy,
         )
         strict = None
+        contacts = _DryContacts() if dry_adjacency == 'positive_area' else None
         if query.connectivity_policy == 'shared_faces':
             strict = shared.build_region_graph(
-                self, probe_radius, backend=backend, workers=workers
+                self,
+                probe_radius,
+                backend=backend,
+                workers=workers,
+                dry_contacts=contacts,
             )
             states = shared.physical_states(self, states, strict)
         transit_edges = self._build_transit_edges(states)
@@ -1358,7 +1364,11 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         if strict is not None:
             dry_mask &= np.array([c['rule'] != 'flat' for c in strict['cells']])
         dry_components = self._build_dry_components(
-            dry_mask, face_permeable, min_size, dry_adjacency=dry_adjacency
+            dry_mask,
+            face_permeable,
+            min_size,
+            dry_adjacency=dry_adjacency,
+            contacts=contacts,
         )
         for record in dry_components:
             record['component_key'] = component_key(
@@ -1374,9 +1384,19 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         dry_key_by_id = {
             record['id']: record['component_key'] for record in dry_components
         }
-        dry_interfaces = self._build_dry_interfaces(
-            dry_components, dry_mask, face_permeable
-        )
+        if contacts is None:
+            dry_interfaces = self._build_dry_interfaces(
+                dry_components, dry_mask, face_permeable
+            )
+        else:
+            dry_interfaces = contacts.interfaces
+            owners = {
+                node: bank['id']
+                for bank in dry_components
+                for node in bank['tetrahedron_indices']
+            }
+            for interface in dry_interfaces:
+                interface['dry_component_id'] = owners[interface['tetrahedron_id']]
         for interface in dry_interfaces:
             interface['dry_component_key'] = dry_key_by_id[
                 interface['dry_component_id']
@@ -1385,7 +1405,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             interface['target_dry_component_key'] = (
                 dry_key_by_id[target_id] if target_id is not None else None
             )
-        self._assign_face_depths(dry_components, dry_interfaces)
+        self._assign_face_depths(
+            dry_components, dry_interfaces, separate=contacts is not None
+        )
         dry_motifs = self._build_dry_motifs(dry_components, dry_interfaces)
         for motif in dry_motifs:
             motif['dry_component_key'] = dry_key_by_id[motif['dry_component_id']]
@@ -1583,7 +1605,7 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 )
         return dry_interfaces
 
-    def _assign_face_depths(self, dry_components, dry_interfaces):
+    def _assign_face_depths(self, dry_components, dry_interfaces, *, separate=False):
         interfaces_by_component = {}
         for interface in dry_interfaces:
             component_id = int(interface['dry_component_id'])
@@ -1604,19 +1626,30 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             boundary_nodes = sorted(
                 {int(interface['tetrahedron_id']) for interface in component_interfaces}
             )
-            depths = {node: None for node in nodes}
-            queue = list(boundary_nodes)
-            for node in queue:
-                depths[node] = 0
-
-            cursor = 0
-            while cursor < len(queue):
-                node = queue[cursor]
-                cursor += 1
-                for neighbor in sorted(adjacency[node]):
-                    if depths[neighbor] is None:
-                        depths[neighbor] = depths[node] + 1
-                        queue.append(neighbor)
+            if separate:
+                shores = {
+                    r['tetrahedron_id']
+                    for r in component_interfaces
+                    if r['interface_kind'] == 'shore'
+                }
+                hull = {
+                    r['tetrahedron_id']
+                    for r in component_interfaces
+                    if r['touches_hull']
+                }
+                wet_depth = _hop_depths(adjacency, shores)
+                hull_depth = _hop_depths(adjacency, hull)
+                component['wet_depth_by_tetrahedron'] = wet_depth
+                component['hull_depth_by_tetrahedron'] = hull_depth
+                depths = {
+                    i: min(
+                        (d for d in (wet_depth[i], hull_depth[i]) if d is not None),
+                        default=None,
+                    )
+                    for i in nodes
+                }
+            else:
+                depths = _hop_depths(adjacency, boundary_nodes)
 
             finite_depths = [depth for depth in depths.values() if depth is not None]
             component['dry_interface_ids'] = [
@@ -1683,7 +1716,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             lining_interfaces = [
                 interface
                 for interface in component_interfaces
-                if interface['interface_kind'] in {'resident_wall', 'transit_contact'}
+                if interface['interface_kind']
+                in {'resident_wall', 'transit_contact', 'shore'}
             ]
             lining_nodes = sorted(
                 {int(interface['tetrahedron_id']) for interface in lining_interfaces}
@@ -1757,17 +1791,10 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             'flags': ['candidate'],
         }
 
-    def _build_dry_components(
-        self, dry_mask, face_permeable, min_size, dry_adjacency='face'
-    ):
-        if dry_adjacency not in {'face', 'edge', 'vertex'}:
-            raise ValueError("dry_adjacency must be 'face', 'edge' or 'vertex'")
-
+    def _dry_face_edges(self, dry_mask, face_permeable):
         # Always collect dry-dry non-permeable face records as metadata
         # (independent of which connectivity criterion is active). They tag
         # which inter-tetrahedral walls bound the cluster.
-        face_sources: list[int] = []
-        face_targets: list[int] = []
         dry_edges: list[dict[str, Any]] = []
         for tetrahedron_index in range(self.n_tetrahedra):
             if not dry_mask[tetrahedron_index]:
@@ -1792,8 +1819,6 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                         face_permeable[neighbor, target_face_index]
                     )
                 if dry_mask[neighbor] and shared_face_non_permeable:
-                    face_sources.append(tetrahedron_index)
-                    face_targets.append(neighbor)
                     dry_edges.append(
                         {
                             'source_tetrahedron_id': int(tetrahedron_index),
@@ -1815,14 +1840,26 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                         }
                     )
 
+        return dry_edges
+
+    def _build_dry_components(
+        self, dry_mask, face_permeable, min_size, dry_adjacency='face', *, contacts=None
+    ):
+        if dry_adjacency == 'positive_area' and contacts is not None:
+            dry_edges = contacts.edges
+        elif dry_adjacency in {'face', 'edge', 'vertex'}:
+            dry_edges = self._dry_face_edges(dry_mask, face_permeable)
+        else:
+            raise ValueError('Invalid dry_adjacency or missing strict contacts')
+
         # Edges of the dry-tetrahedron graph driving connected-components.
         # 'face': only non-permeable shared faces -- the transit filter.
         # 'edge': any pair of dry tetrahedra sharing a Delaunay edge (atoms a-b).
         # 'vertex': any pair sharing a single atom.
         # No permeability filter on edge/vertex (DFND has no edge/vertex
         # permeability defined); each mode is strictly looser than the previous.
-        sources = list(face_sources)
-        targets = list(face_targets)
+        sources = [edge['source_tetrahedron_id'] for edge in dry_edges]
+        targets = [edge['target_tetrahedron_id'] for edge in dry_edges]
 
         if dry_adjacency in {'edge', 'vertex'}:
             buckets: dict[int, list[int]] = {}

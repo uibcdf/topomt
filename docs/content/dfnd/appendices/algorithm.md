@@ -74,6 +74,28 @@ No second strict gate threshold is added when creating an internal edge.
 adjacency requires nonpermeability on both sides; a mixed incidence pair is
 neither a wet edge nor a dry face edge. Edge/vertex modes differ.
 
+## Strict shared faces and geometric dry adjacency
+
+The strict query replaces the local connectivity tests above with
+all-atom clearance. [Bank connectivity](../dry_topography.md) explains
+the optional `positive_area` policy.
+
+```text
+exclude flat rows from both node sets
+resolve each solid cell into connected free regions, or one dry node
+match opposing triangles and subdivide mismatched coplanar tilings
+for each common polygon of positive area:
+    wet/wet: join local owners of each connected free patch on the overlap
+    dry/dry: record a structural link when using positive_area
+    wet/dry: record a shore and candidate wet regions under positive_area
+on the geometric hull:
+    assign openings to their finite wet components
+    retain blocked dry exposures under positive_area
+for each positive_area bank:
+    propagate dry hop distances separately from shores and hull contacts
+    retain their minimum wherever at least one distance is defined
+```
+
 ## Bounded physical observation
 
 ```text

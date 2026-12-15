@@ -436,7 +436,13 @@ def test_strict_warning_policy_preserves_result(monkeypatch):
     assert result['scientific_attribution']['status'] == 'failed'
 
 
-def test_cached_dfnd_query_retains_mesh_references_without_claiming_qhull_execution():
+@pytest.mark.parametrize(
+    'options',
+    [{}, {'connectivity_policy': 'shared_faces', 'dry_adjacency': 'positive_area'}],
+)
+def test_cached_dfnd_query_retains_mesh_references_without_claiming_qhull_execution(
+    options,
+):
     ackredit = pytest.importorskip('ackredit')
     from topomt.dfnd import DelaunayFlowNetwork, synthetic
 
@@ -445,7 +451,7 @@ def test_cached_dfnd_query_retains_mesh_references_without_claiming_qhull_execut
         system.coords, system.radii
     )
     with ackredit.session('query'):
-        result = network.get_topography()
+        result = network.get_topography(**options)
         saved = result['scientific_attribution']
         uses = [
             entry

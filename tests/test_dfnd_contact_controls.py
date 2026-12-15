@@ -1,7 +1,7 @@
 """Known center topology, subdivision and probe-body controls for the #180 review."""
 
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from types import SimpleNamespace
 
 import numpy as np
@@ -11,10 +11,16 @@ from devtools.benchlab import passage_banks as passage
 from devtools.reference_validator.model import Box, Model, Tetrahedron, point
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify import verify
-from devtools.reference_validator.verify.geometry import contains, point_is_free
+from devtools.reference_validator.verify.geometry import (
+    contains,
+    point_is_free,
+    segment_is_free,
+    volume,
+)
 from topomt import pyunitwizard as puw
 from topomt.dfnd import available_dfnd_backends
 from topomt.dfnd.config import DFNDQuery
+from topomt.dfnd.core.dry_contacts import _DryContacts
 from topomt.dfnd.graph import DelaunayFlowNetwork
 from topomt.dfnd.region_graph import build_region_graph
 
@@ -29,15 +35,19 @@ def _check_hull(xyz, radii, probe, counts):
     hull = model.with_center_hull()
     proof = verify(hull, topology_certificate(hull))
     assert (proof['n_components'], proof['n_boundary_patches']) == counts
+    return hull
 
 
-def _triangulations(backend, radii, probe):
+def _triangulations(backend, radii, probe, *, both_diagonals=False, contacts=None):
     upper = [(0, 1, 2, 4), (0, 2, 3, 4)]
     matched = [(0, 1, 2, 5), (0, 2, 3, 5)]
     crossed = [(0, 1, 3, 5), (1, 2, 3, 5)]
-    for lower in (matched, crossed):
-        different = lower == crossed
-        solid = upper + lower
+    pairs = [(upper, matched), (upper, crossed)]
+    if both_diagonals:
+        pairs.append(([(0, 1, 3, 4), (1, 2, 3, 4)], crossed))
+    for top, lower in pairs:
+        different = top == upper and lower == crossed
+        solid = top + lower
         mesh = solid + ([(0, 1, 2, 3)] if different else [])
         network = SimpleNamespace(
             atom_coords=np.array(_PYRAMIDS, dtype=float),
@@ -45,11 +55,87 @@ def _triangulations(backend, radii, probe):
             atom_indices_map=np.arange(6),
             tetra_atoms=np.array(mesh),
         )
-        graph = build_region_graph(network, float(probe), backend=backend)
+        dry = None
+        if contacts is not None:
+            faces = np.array([list(combinations(t, 3)) for t in mesh])
+            network.face_atom_keys_per_tet_face = faces
+            _, inverse = np.unique(faces.reshape(-1, 3), axis=0, return_inverse=True)
+            network.face_ids_per_tet_face = inverse.reshape(-1, 4) + 1
+            network.face_r_gates_per_tet_face = np.zeros((len(mesh), 4))
+            dry = _DryContacts()
+            contacts.append(dry)
+        graph = build_region_graph(
+            network, float(probe), backend=backend, dry_contacts=dry
+        )
         if different:
             flat = graph['cells'][4]
             assert flat['rule'] == 'flat' and not flat['region_ids']
         yield graph, solid, different
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_same_probe_sweep_can_cross_a_shore_or_remain_in_one_wet_cell(backend):
+    radii = [F(1, 4)] * 3 + [F(3, 4), F(3, 2), F(3, 2)]
+    p = F(5, 8)
+    hull = _check_hull(_PYRAMIDS, radii, p, (2, 2))
+
+    def squared(a, b):
+        return sum((i - j) ** 2 for i, j in zip(a, b, strict=True))
+
+    assert all(
+        squared(a.center, b.center) > (a.radius + b.radius) ** 2
+        for a, b in combinations(hull.atoms, 2)
+    )
+    z = F(1, 2048)
+    center = point((F(67, 96), F(17, 96), z))
+    on_plane = point((F(7, 16), F(7, 16), z))
+    beyond = point((F(7, 16) - F(1, 512), F(7, 16) + F(1, 512), z))
+    assert segment_is_free(hull, center, point((1, 0, 0)))
+    for y in (on_plane, beyond):
+        assert not point_is_free(hull, y) and squared(center, y) < p**2
+        assert all(squared(a.center, y) > a.radius**2 for a in hull.atoms)
+
+    contacts: list[_DryContacts] = []
+    variants = _triangulations(
+        backend, radii, p, both_diagonals=True, contacts=contacts
+    )
+    expected = ([2, 0, 2, 0], [2, 0, 1, 1], [1, 1, 1, 1])
+    for (graph, solid, _), counts in zip(variants, expected, strict=True):
+        cells = [Tetrahedron(tuple(point(_PYRAMIDS[i]) for i in t)) for t in solid]
+        for cell, count, row in zip(cells, counts, graph['cells'][:4], strict=True):
+            local = Model.from_spheres(_PYRAMIDS, radii, p, domain=cell)
+            proof = verify(local, topology_certificate(local))
+            assert proof['n_components'] == len(row['region_ids']) == count
+        dry = [i for i, n in enumerate(counts) if not n]
+        assert sum(volume(cells[i]) for i in dry) == len(dry) * F(4, 3)
+        assert len(graph['components']) == len(graph['openings']) == 2
+        assert {len(c['opening_ids']) for c in graph['components']} == {1}
+        assert {
+            frozenset(
+                tuple(graph['patches'][i]['atom_indices']) for i in o['patch_ids']
+            )
+            for o in graph['openings']
+        } == {frozenset({(a, b, 4), (a, b, 5)}) for a, b in [(0, 1), (1, 2)]}
+        owners = [
+            [i for i, cell in enumerate(cells) if contains(cell, y)]
+            for y in (center, on_plane, beyond)
+        ]
+        assert owners == ([[0], [0, 1], [1]] if dry else [[1], [1], [1]])
+        records = contacts[-1]
+        assert len(records.edges) == int(len(dry) == 2)
+        shores = [r for r in records.interfaces if r['interface_kind'] == 'shore']
+        assert len(shores) == {2: 2, 1: 3, 0: 0}[len(dry)]
+        for row in shores:
+            assert row['tetrahedron_id'] in dry
+            assert counts[row['neighbor_tetrahedron_id']]
+            assert (
+                len(row['target_region_ids']) == counts[row['neighbor_tetrahedron_id']]
+            )
+            if row['face_id'] == row['target_face_id']:
+                assert F(row['area_squared_nm4']) == 8
+            else:
+                assert F(row['area_squared_nm4']) == 1
+                assert ['0', '0', '0'] in row['polygon_nm']
 
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())
@@ -60,7 +146,10 @@ def _triangulations(backend, radii, probe):
 def test_diagonal_change_on_the_same_hull(backend, probe, groups, openings, passages):
     radii = [1] * 6
     _check_hull(_PYRAMIDS, radii, probe, (groups, openings))
-    for graph, solid, different in _triangulations(backend, radii, probe):
+    contacts: list[_DryContacts] = []
+    for graph, solid, different in _triangulations(
+        backend, radii, probe, contacts=contacts
+    ):
         assert len(graph['components']) == groups
         assert len(graph['openings']) == openings
         owners = [c['tetrahedron_ids'] for c in graph['components']]
@@ -98,6 +187,13 @@ def test_diagonal_change_on_the_same_hull(backend, probe, groups, openings, pass
             overlaps = passage._seams(dict(enumerate(_PYRAMIDS)), solid, solid)
             assert len(face) == (2 if different else 1)
             assert len(overlaps) == (4 if different else 0)
+            records = contacts[-1]
+            assert len(records.interfaces) == 8
+            assert all(r['touches_hull'] for r in records.interfaces)
+            assert len(records.edges) == (6 if different else 4)
+            # Crossed diagonals cut the same square into four unit triangles.
+            squares = sorted(F(e['area_squared_nm4']) for e in records.edges)
+            assert squares == ([1] * 4 if different else [4, 4]) + [8, 8]
             assert (
                 passage._connected(4, links + [s['nodes'] for s in overlaps])
                 == edge
@@ -227,3 +323,47 @@ def test_blocked_base_and_body_threshold(backend, radius, probe, openings, gap_s
             Model.from_spheres(_FIVE, [atom_radius] * 5, p, domain=top), x
         )
         assert contains(bottom, y) and 0 < x[2] - y[2] < p
+
+
+def test_opposite_dry_vertex_can_bound_a_wet_region_by_contact_in_the_limit():
+    # Move just the lower tip. Its expanded sphere now limits the center
+    # above the common base. All lengths below use the same 1/16 nm unit.
+    sites = _FIVE[:4] + [point((0, 0, -F(21, 8) * _UNIT))]
+    radii = [F(5, 2) * _UNIT] * 5
+    p = F(7, 2) * _UNIT
+    _check_hull(sites, radii, p, (1, 1))
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        puw.quantity(np.array(sites, float), 'nm'),
+        puw.quantity(np.array(radii, float), 'nm'),
+    )
+    query = DFNDQuery(
+        probe_radius=float(p),
+        connectivity_policy='shared_faces',
+        dry_adjacency='positive_area',
+    )
+    result = network.get_topography(query=query)
+    (shore,) = [
+        i for i in result['dry']['interfaces'] if i['interface_kind'] == 'shore'
+    ]
+    cells = result['raw']['region_graph']['cells']
+    assert cells[shore['neighbor_tetrahedron_id']]['atom_indices'] == [0, 1, 2, 3]
+    assert cells[shore['tetrahedron_id']]['atom_indices'] == [0, 1, 2, 4]
+    wet = Tetrahedron(tuple(sites[:4]))
+    dry = Tetrahedron((*sites[:3], sites[4]))
+    for domain, n in ((wet, 1), (dry, 0)):
+        model = Model.from_spheres(sites, radii, p, domain=domain)
+        assert verify(model, topology_certificate(model))['n_components'] == n
+    model = Model.from_spheres(sites, radii, p, domain=wet)
+    limit = point((0, 0, F(27, 8) * _UNIT))
+    touch = point((0, 0, -_UNIT / 8))
+    assert contains(wet, limit) and contains(dry, touch)
+    assert limit[2] - touch[2] == p and touch[2] - sites[4][2] == radii[4]
+    assert not point_is_free(model, limit)
+    assert all(
+        sum((u - v) ** 2 for u, v in zip(limit, a)) > (radii[0] + p) ** 2
+        for a in sites[:4]
+    )
+    for k in (4, 16, 64):
+        center = point((0, 0, limit[2] + _UNIT / 2**k))
+        assert point_is_free(model, center)
+        assert center[2] < p and center[2] - touch[2] > p
