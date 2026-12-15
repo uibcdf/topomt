@@ -471,6 +471,11 @@ For the island, pass `hull_limits=HullLimits(max_triangular_facets=244)`
 to `Model.with_center_hull` or `Model.from_record`. Only a verified
 triangular source boundary qualifies. General halfspace intersections,
 box clipping and ordinary commands keep the original ceilings.
+For the BenchLab helix, explicitly select
+`HullLimits(max_centers=384, max_triangular_facets=244)`. Above 256
+centers the receiver requires distinct sources and a verified closed
+triangular boundary within the requested triangular budget. Clipping,
+general hulls and power-cell topology keep their smaller limits.
 The center-only route consumes coordinates. The separate steric integration
 below retains all atoms/radii/probe while using that independently checked hull.
 The complete subdivision engine still admits only boxes/tetrahedra.

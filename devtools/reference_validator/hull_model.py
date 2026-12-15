@@ -139,7 +139,7 @@ class HullLimits:
         ):
             raise ValueError('Triangular hull allowance outside the bounded pilot')
         for value, maximum in [
-            (self.max_centers, 256),
+            (self.max_centers, 384 if self.max_triangular_facets >= 4 else 256),
             (self.max_facets, 192),
             (self.max_plane_triples, 1200000),
         ]:

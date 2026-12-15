@@ -147,6 +147,10 @@ def _hull(
     ):
         raise ValueError('Normals do not supply a full-rank boundedness witness')
     fixed = tuple(planes)
+    if len(centers) > 256 and (
+        not triangular or len(planes) > limits.max_triangular_facets
+    ):
+        raise ValueError('Larger sources require the explicit triangular proof budget')
     if triangular:
         expected = sorted(_closed_triangles(triangles))
         vertices = tuple(sorted(centers[i] for i in expected))
@@ -231,6 +235,8 @@ def verify_hull(
     if kind == 'center_hull':
         result, _ = _hull(source, certificate, limits)
     elif kind == 'center_hull_clip':
+        if len(source.centers) > 256:
+            raise ValueError('Clipped hull center work limit exceeded')
         cert = _record(
             certificate,
             {

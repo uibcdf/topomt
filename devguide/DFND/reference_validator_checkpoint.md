@@ -5,6 +5,10 @@ is followed by [implemented geometry checks](reference_validator_exact_geometry.
 and [saved-proof replay](../evidence/reference_validator_geometry_2026_12_14/README.md).
 The island's 244 triangular facets can now be checked with an explicit
 allowance. The ordinary 192-plane budget and the precision requests stand.
+The [helical transfer](../../docs/content/benchlab/synthetic/helical_tube/corridor_protocol.md)
+now admits its 384 centers through the explicit triangular hull option.
+The default stays at 256 centers. The larger allowance excludes box clips
+and general intersections and leaves the power-cell work budget unchanged.
 
 **Forgejo continuation — 2026-11-20:** read the
 [receiving checkpoint](../forgejo_receiving_2026_11_20.md) and

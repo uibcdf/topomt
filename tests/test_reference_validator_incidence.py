@@ -148,3 +148,29 @@ def test_island_requires_explicit_incidence_budget_and_keeps_the_received_model(
     record['domain']['certificate']['vertex_source_ids'].pop()
     with pytest.raises(ValueError, match='vertex'):
         Model.from_record(record, hull_limits=limits)
+
+
+def test_larger_source_is_explicit_and_limited_to_full_triangular_hulls():
+    extra = [(F(i, 512), 0, 0) for i in range(378)]
+    source = _source([*OCT, *extra])
+    assert len(source.centers) == 384
+    for size, facets in [(385, 244), (384, 0), (257, 3)]:
+        with pytest.raises(ValueError):
+            HullLimits(max_centers=size, max_triangular_facets=facets)
+    with pytest.raises(ValueError, match='center'):
+        hull_certificate(source, limits=HullLimits(max_triangular_facets=244))
+    limits = HullLimits(max_centers=384, max_triangular_facets=244)
+    proof = hull_certificate(source, limits=limits)
+    result = reader.verify_hull(source, proof, limits=limits)
+    assert result['trusted_geometry'] == 'rational-triangular-incidence/1'
+    assert result['checker_limits']['max_centers'] == 384
+    with pytest.raises(ValueError, match='center'):
+        reader.verify_hull(source, proof)
+    with pytest.raises(ValueError, match='triangular'):
+        hull_certificate(_source([*OCT, *extra[:-1], extra[0]]), limits=limits)
+    with pytest.raises(ValueError, match='triangular'):
+        hull_certificate(
+            source, limits=HullLimits(max_centers=384, max_triangular_facets=7)
+        )
+    with pytest.raises(ValueError, match='center'):
+        reader.verify_hull(source, {'kind': 'center_hull_clip'}, limits=limits)
