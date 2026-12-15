@@ -147,9 +147,9 @@ def _incidence(graph, position):
             raise ValueError('Disconnected local passage incidence')
 
 
-def _trace_segment(data, atlas, at, a, b):
+def _trace_segment(data, atlas, at, a, b, *, mesh=None):
     delta = tuple(y - x for x, y in zip(a, b, strict=True))
-    cuts = _cuts(atlas, data.network.tetra_atoms, a, b)
+    cuts = _cuts(atlas, data.network.tetra_atoms if mesh is None else mesh, a, b)
     result = []
     for i, lo in enumerate(cuts):
         for hi in cuts[i : i + 2]:
