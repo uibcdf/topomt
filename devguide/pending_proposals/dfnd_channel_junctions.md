@@ -1867,3 +1867,14 @@ passage and closes the upper bound on clearance. Both displayed
 paths trace to the same opening pair. Preserve route alternatives
 within the channel. Next check a circuit with no openings on the
 toroidal cavity. Keep spatial step 4 and #179 open.
+
+## A circuit with no exterior opening, 2026-12-14
+
+The [toroidal transfer](../DFND/toroidal_circuit.md) checks physical
+winding and its loss in a single void. A change in an internal path
+can occur while the family, component count and mouths stay fixed.
+The maintainer agreed that one channel can support several routes for
+different scientific objectives. Preserve their evidence separately
+on the same owner, as recorded in the [conceptual contract](../topography_conceptual_contract.md).
+Next check connected transverse apertures and tangent scales on the
+four-ring tube, then the bend. Keep #179 and both Y cuts open.

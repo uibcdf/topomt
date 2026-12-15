@@ -28,13 +28,18 @@ particular axis.
 The [system notebook](system.ipynb) shows the loop and the covered cut.
 The [DFND notebook](dfnd.ipynb) follows the checked free regions into
 public `Void` features at both probes. Python and Rust recover the same
-partitions and agree with the validator. The winding evidence comes from
-the independent geometric reference.
+partitions and agree with the validator. The winding evidence in those
+notebooks comes from the independent geometric reference.
 {download}`Reference summary <reference_v1.json>`.
+
+The [circuit study](circuit.md) searches for winding directly on the
+DFN and checks which passage closes as the probe grows. Follow the
+two routes in the [clearance notebook](inspect_circuit.ipynb).
 
 ```{toctree}
 :hidden:
 
 system
 dfnd
+circuit
 ```

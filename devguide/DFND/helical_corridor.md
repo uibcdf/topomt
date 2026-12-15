@@ -182,6 +182,9 @@ checks remain with the [normal cycle](../forgejo_receiving_2026_11_20.md).
 
 ## Next control
 
+**Update, 14 December 2026.** The [toroidal study](toroidal_circuit.md)
+completed the control below. Resume with transverse sections.
+
 Test a [toroidal cavity](../../docs/content/benchlab/synthetic/toroidal_void/index.md)
 with no mouths. Recover a closed cycle without supplied stations at
 0.53 Å and check the 1.4 Å negative control. Use the independent

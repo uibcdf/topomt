@@ -29,12 +29,20 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with the [toroidal circuit](helical_corridor.md#next-control).
-Register the two probes before seeking a cycle in a void with no
-mouths. Require a physical loop at 0.53 Å and respect the verified
-half-plane obstruction at 1.4 Å. Then resume sections and walls.
+with [transverse sections on the four-ring tube](toroidal_circuit.md#next-control).
+Register the aperture, tangent scales and spacing before measuring
+connected cross sections. Use the bend to challenge the choice of plane.
 Stop for discussion on any conflict with independent geometry. Keep
 both Y cuts and automatic chamber boundaries open.
+
+**Winding inside a void, 2026-12-14.**
+The [toroidal study](../../docs/content/benchlab/synthetic/toroidal_void/circuit.md)
+recovers the circuit at 0.53 Å and excludes winding at 1.4 Å for the
+specified axis. At consecutive binary64 radii bracketing 1.02905858 Å,
+Python and Rust return one void on both sides. One patch closes and
+winding disappears. The [proof and two graph tests](toroidal_circuit.md)
+separate ordinary cycles, winding and physical paths. Multiple routes
+can describe one feature. Both progress counts remain unchanged.
 
 **Two paths through the helix, 2026-12-14.**
 [BenchLab](../../docs/content/benchlab/synthetic/helical_tube/routes.md)
