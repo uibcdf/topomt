@@ -20,7 +20,7 @@ The steps below subdivide open work. They earn no additional percentage.
 | [1. Divide a wet region](#1-divide-a-wet-region) | Can the same physical cut pass between nodes or through one? | Volumes on both sides, lineage and exits on paired meshes | [Passed on the two controls](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md) |
 | [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | [Passed on analytic controls, gates and paired tubes](local_moments.md) |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | [Passed on the registered controls](shape_measurements.md) |
-| [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. Widest routes on the [bend](automatic_corridor.md) and [helix](helical_corridor.md), and a [closed circuit](toroidal_circuit.md). Section areas and walls remain |
+| [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. Widest routes on the [bend](automatic_corridor.md) and [helix](helical_corridor.md), a [closed circuit](toroidal_circuit.md) and [connected sections](transverse_apertures.md). Localization and walls remain |
 | [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Proposed |
 
 ### What we already have
@@ -282,8 +282,11 @@ and verifies an interior limit on the complete pair of supports.
 The [helix experiment](helical_corridor.md) checks two routes between
 identical endpoints and shows why a short feasible path and a widest
 path answer different questions. The [toroidal control](toroidal_circuit.md)
-checks an enclosed circuit with a specified axis. Next measure section
-areas and walls.
+checks an enclosed circuit with a specified axis. The [four-ring
+and bend sections](transverse_apertures.md) measure area, centroid,
+widths and centered disk radius. The smallest sampled area changes
+station with tangent scale. Next test localization on a uniform
+passage, a taper and the distal throat edit.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or
@@ -309,7 +312,8 @@ Clearance alone determines neither probabilities nor rates.
    the specified corridor and retain the connected aperture containing
    the path point. Preserve other pieces and flag planes that revisit
    another arm or bend. Measure area, centroid, principal widths
-   and inscribed radius on the resolved patch. An area-equivalent
+   and the disk radius at the station on the resolved patch. Keep
+   optimization over disk centers separate. An area-equivalent
    radius $\sqrt{A/\pi}$ can differ from the largest fitting disk.
    Record curvature and branch angles at the stated scale only.
 3. **Volume and walls.** Use disjoint spatial bins for volume profiles.

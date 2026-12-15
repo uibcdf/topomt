@@ -29,11 +29,19 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Next for [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 Continue [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-with [transverse sections on the four-ring tube](toroidal_circuit.md#next-control).
-Register the aperture, tangent scales and spacing before measuring
-connected cross sections. Use the bend to challenge the choice of plane.
+with [a uniform passage, a taper and the distal throat](transverse_apertures.md#next-control).
+Register independent window, opening and constriction roles. Check
+whether competing minima move under shifts in spacing or tangent scale.
 Stop for discussion on any conflict with independent geometry. Keep
 both Y cuts and automatic chamber boundaries open.
+
+**Connected apertures, 2026-12-14.**
+The [four-ring controls and bend](../../docs/content/benchlab/synthetic/two_chamber_tube/apertures.md)
+agree with the tested independent checks. Of 30 bend cuts, 26 have
+extra free patches. The smallest sampled area moves with the tangent
+scale while the smallest centered radius stays at the midpoint.
+The [measurement record](transverse_apertures.md) distinguishes
+plane geometry from three-dimensional capacity. Both counts stand.
 
 **Winding inside a void, 2026-12-14.**
 The [toroidal study](../../docs/content/benchlab/synthetic/toroidal_void/circuit.md)

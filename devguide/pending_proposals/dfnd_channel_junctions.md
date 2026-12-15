@@ -1878,3 +1878,13 @@ different scientific objectives. Preserve their evidence separately
 on the same owner, as recorded in the [conceptual contract](../topography_conceptual_contract.md).
 Next check connected transverse apertures and tangent scales on the
 four-ring tube, then the bend. Keep #179 and both Y cuts open.
+
+## Connected transverse sections, 2026-12-14
+
+The [section study](../DFND/transverse_apertures.md) recovers the
+four-ring throat on both meshes. The bend exposes two risks for
+localizing junctions. Counting disconnected patches overstates area,
+and the smallest sampled area can move with tangent scale. Use the
+connected patch at each station and compare scales before giving
+a minimum a physical role. Next test a uniform control, a taper and
+the distal throat edit. Keep #179 and both Y cuts open.

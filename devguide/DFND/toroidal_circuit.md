@@ -203,6 +203,10 @@ retains full-suite, distribution and platform qualification.
 
 ## Next control
 
+**Update, 14 December 2026.** The [connected section study](transverse_apertures.md)
+completes the straight and bent controls below. The bend has additional
+patches even though every tested plane meets the route once.
+
 Return to the four-ring tube for a transverse section with known center,
 normal and spacing. Check connected aperture area, centroid and widths
 against the independent geometry. Vary tangent scale and sample spacing
