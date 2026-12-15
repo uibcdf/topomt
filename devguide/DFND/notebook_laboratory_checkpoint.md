@@ -28,14 +28,21 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 ## Where to resume implementation
 
 **Next for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
-Start the [single-opening review](feature_depth_and_sections.md#continue-beyond-channels)
-on the opened shell, shallow well and surface groove. Pair the probe
-sweep with local exit and wall evidence and follow each parent into
-`Topography`. Bring the cube interpretation to the maintainer. Retain
+Compare spatial extent, local exits and lateral wall support on the
+well, elongated groove and two-ended tube before revisiting the
+paired lattices. Bring the interpretation to the maintainer. Retain
 [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
 for disjoint volume and wall support under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 Both Y cuts and automatic chamber boundaries stay open. Stop for
 discussion before changing the classification or resolving a physical conflict.
+
+**Single-opening review, 2026-12-14.** [Measurements and notebook](../../docs/content/benchlab/synthetic/blind_well_d6_r6/escape.md)
+and [remaining decisions](feature_depth_and_sections.md#continue-beyond-channels).
+An interior station in each system has one of six direct exits at
+1.4 Å. The shell can later trap the probe. The well can split while
+both parts remain open. A whole-hull bound excludes trapping from
+1.4 Å upwards in both the well and groove. The strict parents and
+mouths agree across Python and Rust. No promotion or stage count changed.
 
 **Feature depth and section roles, 2026-12-14.**
 The [public query](../../docs/content/user/reading_topography.md#how-deep-is-a-pocket-and-what-if-there-is-no-exit)

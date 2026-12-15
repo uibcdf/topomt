@@ -159,7 +159,10 @@ maintainer before changing a detector, a promotion rule or a frozen result.
 retains all 49 openings on either lattice and preserves the existing
 mouth policy. Mesh depth differs between them. The same hop count
 also occurs on the open groove and two pockets of a shallow well.
-[Next review](../DFND/feature_depth_and_sections.md#continue-beyond-channels)
-compares direct exit and probe trapping in single-opening concavities
-before revisiting the meaning of lateral enclosure. Leave the
-classification decision open under #180.
+The [single-opening review](../DFND/feature_depth_and_sections.md#continue-beyond-channels)
+also finds one free Cartesian direction in six from the main interior
+station of each control at 1.4 Å. That count cannot distinguish the
+shell that traps a larger probe from the well and groove that always
+allow escape over the tested range. Compare the spatial distribution
+of exits, lateral extent and wall support before deciding on family
+names. Keep the classification decision open under #180.

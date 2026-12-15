@@ -120,9 +120,16 @@ it is habitable and coverage of its habitable support over the stated interval.
 The surface groove has a verified upward exit at seven stations at 1.4 and
 2.2 Å. Over the central 16 × 4 Å footprint between the middle and top layers,
 every fitting position can escape at every intermediate radius. The proof
-covers positions newly accessible to a smaller probe. The rest of the groove
-needs a separate argument. [Local exits and wall supports](../../docs/content/benchlab/synthetic/local_exits_and_walls.md).
-An ideal uniform
+covers positions newly accessible to a smaller probe.
+[Local exits and wall supports](../../docs/content/benchlab/synthetic/local_exits_and_walls.md).
+
+The [whole-hull test](../../docs/content/benchlab/synthetic/blind_well_d6_r6/escape.md)
+also rules out trapping from 1.4 Å upwards anywhere in this groove and
+in the shallow well. It permits a different curved path at every
+radius. For every position habitable at the lower probe, the limiting
+escape and fit radii therefore coincide. The opened shell exhibits a
+positive difference at its center. This is a measurement on a position
+with a specified range of probe sizes. An ideal uniform
 tube can also allow every fitting probe to escape. To recognize a valley or
 basin, combine escape with the shape of the depression and the distribution of
 its exits. [Surface groove](../../docs/content/benchlab/synthetic/surface_groove/index.md) · [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)

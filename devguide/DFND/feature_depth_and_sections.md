@@ -72,17 +72,34 @@ remain appropriate. Supplied windows and throats stay experimental.
 
 ## Continue beyond channels
 
-Carry out the next public review under #180 before promoting any more
-names. Keep a corresponding public check alongside each geometric study.
+**Single-opening review, 14 December 2026, #178 and #180.** At 1.4 Å
+the shell, well and groove each have a `Pocket` and a `Mouth`. From
+the primary interior station in each, one of six Cartesian rays
+reaches the hull directly. Only the shell loses all access while
+the probe still fits. Its center admits a radius approaching 4.168 Å
+but the last exit closes near 2.01 Å. At 3 Å it belongs to a `Void`.
+The well's axis at 6.4 Å loses fit at about 1.683 Å. The two interior
+witnesses under its upper hull carry the 1.4 Å parent into two
+distinct open parents at 2.2 Å. At the groove midpoint both limits
+are about 2.942 Å. [Full comparison and notebook](../../docs/content/benchlab/synthetic/blind_well_d6_r6/escape.md)
 
-- **Single-opening concavities.** Compare the open shell, blind well and
-  groove at matched probes. Bind each parent and opening to the same
-  witnesses across sizes. Test loss of exterior access while the witness
-  still fits, direct exits and wall support. Distinguish newly fitting
-  space from space that was previously trapped. Missing a trapping
-  interval at sampled radii cannot prove that none exists. Retain ties
-  and split identities. Present the evidence before changing the
-  `Pocket` or `OpenConcavity` rule.
+For these uniform-radius lattices the [cover](../../devtools/benchlab/escape_cover.py)
+excludes trapping for **all** fitting points in either hull at radii
+from 1.4 Å upwards. The [endpoint study](../../devtools/benchlab/single_opening.py)
+follows original and added interior stations back to each parent,
+physical opening and registered mouth. Keep both forms of evidence.
+An unresolved cover gives no verdict. A positive clearance gap at a
+station establishes confinement there. It does not mark an entire
+component as confined.
+
+- **Shape within the open group.** For #180 compare the distribution
+  of local exits, lateral extent and depth of the well, groove and a
+  two-ended tube on declared supports. An unobstructed tube can also
+  let all fitting probes escape. Test whether the spatial evidence
+  distinguishes the valley from the well before considering a
+  `Groove` label. Keep a supported confinement observation separate
+  from morphology, and distinguish missing evidence from a proven
+  absence over a stated radius interval.
 - **Enclosure and exposure.** Keep the tetrahedron and two-shell controls
   for zero versus undefined depth. Revisit the regular and displaced
   cubes using the corresponding 49 openings and actual lateral walls.
@@ -148,3 +165,20 @@ with cached offline extensions passed. The two downloads matched their
 sources. Replaying the reader from those files alone reproduced the
 text and PNG byte for byte. The [normal checkpoint cycle](../forgejo_receiving_2026_11_20.md)
 retains full-suite, distribution and platform checks.
+
+### Single-opening follow-up
+
+The protocol is in `3882371`, the clearance cover in `d2db1b6`, the
+six-query replay and observations in `d19d3d5` and the reader in `9e31946`.
+Run `python -m pytest tests/test_escape_cover.py tests/test_single_opening.py`
+to compare against the archive. Each run retains its own attribution.
+The test checks method references separately from numerical equality.
+
+On Ixtlilton in `MolI_dev@3.14`, 125 focused tests passed on one CPU
+(114.31 s elapsed, 364596 KiB peak RSS), including both strict backends,
+the independent controls, public examples, attribution and report checks.
+The Rust wheel was built in disposable scratch. Ruff, bounded mypy,
+both indexes and strict single-worker Sphinx passed. The downloaded
+archive and notebook matched the sources and reproduced all output
+including the PNG. Full-suite, distribution and platform qualification
+remain separate.

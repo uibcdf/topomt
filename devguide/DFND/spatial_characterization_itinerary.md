@@ -287,8 +287,10 @@ and bend sections](transverse_apertures.md) measure area, centroid,
 widths and centered disk radius. The smallest sampled area changes
 station with tangent scale. The [uniform, tapered and paired controls](feature_depth_and_sections.md)
 separate supplied windows from the outlet and a downstream constriction.
-Next retain disjoint volume bins and measured wall support. Continue
-the single-opening review alongside corridor work.
+Next retain disjoint volume bins and measured wall support. The
+[single-opening controls](feature_depth_and_sections.md#continue-beyond-channels)
+separate loss of access from loss of fit. Compare the spatial
+distribution of local exits in the groove and well alongside corridor work.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

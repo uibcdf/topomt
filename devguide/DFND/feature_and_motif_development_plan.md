@@ -1107,8 +1107,11 @@ to molecular examples. [Six-atom coordinates](../../topomt/data/systems/syntheti
 is available directly on a strict parent. It preserves ties, locations,
 query and physical openings independently of mouth registration.
 Recovering a full depth plateau or a depth saddle still needs the
-component tree. The next public review covers single-opening
-concavities alongside the channel work. No new feature type was promoted.
+component tree. The [single-opening review](feature_depth_and_sections.md#continue-beyond-channels)
+now follows fit, confinement and splitting on the opened shell, well
+and groove. The whole-hull test excludes trapping in the latter two
+from 1.4 Å upwards. The public interpretation of this evidence,
+spatial shape measures and the cube decision are still open.
 
 For each passing stage, add its input identity, query settings, independent
 reference, actual native output and remaining uncertainty to the relevant

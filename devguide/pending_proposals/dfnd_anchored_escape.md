@@ -259,3 +259,18 @@ stations reach the same upper opening at both endpoints. The extent
 outside the specified prism has no such claim. [Measurements, independent
 proof and downloads](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
 [Enclosed-volume control](../DFND/feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii) · [Atomic-radius control](../DFND/feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)
+
+## Whole-hull escape, 14 December 2026
+
+The [new proof](../../docs/content/benchlab/synthetic/blind_well_d6_r6/escape.md)
+allows routes in any direction. Every fitting point in the well and
+groove reaches the hull for every radius from 1.4 Å upwards. The
+clearance test retains every tied candidate site and excludes every
+possible interior maximum above that probe. The original shell cover
+and path still supply the positive control. A split into two open
+components occurs in the well. [Tests](../../tests/test_single_opening.py)
+check interior and hull positions separately in both strict backends.
+The [cover tests](../../tests/test_escape_cover.py) retain a known trap
+and exercise incomplete budgets. Keep #178 open for support and
+interpretation alongside the wall comparison in #180. The uniform
+radius proof cannot be applied unchanged to heterogeneous atoms.
