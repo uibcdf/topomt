@@ -1,9 +1,10 @@
-"""Bound probe-body volume inside all dry cells of a checked small hull."""
+"""Bound probe-body volume inside all dry cells of a checked hull."""
 
 from itertools import combinations
 from math import lcm
 
 from devtools.benchlab.component_shore_reach import _box, _lower2, _verified_regions
+from devtools.benchlab.dry_banks import _verify
 from devtools.benchlab.shore_bounds import _checked_local
 from devtools.benchlab.shore_reach import _check_received
 from devtools.benchlab.swept_union import (
@@ -41,7 +42,7 @@ def _disjoint(left, right):
     return False
 
 
-def _dry_support(model, data):
+def _dry_support(model, data, *, coverage=None):
     """Reconcile the full mesh, certified hull and recorded dry carriers."""
     _check_received(model, data)
     if not isinstance(model.domain, HullDomain):
@@ -81,7 +82,7 @@ def _dry_support(model, data):
         total += abs(det)
         if not cell['region_ids']:
             domain = Tetrahedron(tuple(xyz[a] for a in atoms))
-            if _checked_local(model, domain)[2]['n_components']:
+            if coverage is None and _checked_local(model, domain)[2]['n_components']:
                 raise ValueError('Expected a dry carrier')
             dry[i] = domain
 
@@ -101,6 +102,13 @@ def _dry_support(model, data):
         seen.update(members)
     if seen != dry.keys():
         raise ValueError('Missing dry support')
+    if coverage is not None:
+        # Recheck every split and every expanded-ball witness on this input.
+        # The tree depends on the order of the four source atoms.
+        keys = [tuple(sorted(cells[i]['atom_indices'])) for i in dry]
+        if set(keys) != coverage.keys():
+            raise ValueError('Different dry coverage support')
+        _verify(model, list(dry.values()), [coverage[k] for k in keys])
     return dry
 
 
