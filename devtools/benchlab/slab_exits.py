@@ -40,7 +40,7 @@ def _record(witnesses, stations, exits, artificial):
 class SlabExits:
     """Reuse exact power cells across widths, locating outlets on the original hull."""
 
-    def __init__(self, model: Model, opening_at: Callable):
+    def __init__(self, model: Model, opening_at: Callable | None = None):
         self.model = model
         self.opening_at = opening_at
         self.atlas = atlas = ProbeAtlas(
@@ -69,6 +69,8 @@ class SlabExits:
         return point([F(c, v[3] * self.atlas.scale) for c in v[:3]])
 
     def _outlet(self, i, v):
+        if self.opening_at is None:
+            raise ValueError('Expected an opening locator')
         # Identity may be transferred along a free segment on an original
         # hull face. This segment never supplies a connection in the slab.
         for j, h in enumerate(self.planes):
@@ -84,6 +86,8 @@ class SlabExits:
         return None
 
     def _planar(self, stations, n):
+        if self.opening_at is None:
+            raise ValueError('Expected an opening locator')
         row = section(self.model, stations, n)
         exits: list[set[int]] = [set() for _ in row['pieces']]
         for w in row['boundary']:
@@ -92,6 +96,8 @@ class SlabExits:
 
     def cut(self, stations: dict, n: tuple, width: F) -> dict:
         """Measure each station in the slab of absolute dot product at most width."""
+        if self.opening_at is None:
+            raise ValueError('Expected an opening locator')
         if (
             not stations
             or not any(n)
@@ -117,6 +123,22 @@ class SlabExits:
             _plane(tuple(sign * x for x in n), (F(width) + sign * origin) * atlas.scale)
             for sign in (-1, 1)
         ]
+        return self._spatial(stations, cuts, outlets=True)
+
+    def above(self, stations: dict, floor: F) -> dict:
+        """Group free anchors on the upper hull in the slab z >= floor (nm)."""
+        top = max(p[2] for p in self.model.domain.vertices)
+        if floor >= top or not stations:
+            raise ValueError('Expected anchors and a floor below the top')
+        if any(
+            p[2] != top or not point_is_free(self.model, p) for p in stations.values()
+        ):
+            raise ValueError('Expected free anchors on the top')
+        cuts = [_plane((0, 0, -1), -F(floor) * self.atlas.scale)]
+        return self._spatial(stations, cuts, outlets=False)
+
+    def _spatial(self, stations, cuts, *, outlets):
+        atlas = self.atlas
         groups = Partition()
         free: dict[tuple, int] = {}
         hull = {}
@@ -136,6 +158,8 @@ class SlabExits:
                     continue
                 free[v] = power
                 groups.parent[v] = v
+                if not outlets:
+                    continue
                 opening = self._outlet(i, v)
                 if opening is not None:
                     hull[v] = opening
@@ -157,6 +181,8 @@ class SlabExits:
             x = tuple(a * atlas.scale for a in p)
             owner = min(atlas.sites, key=lambda i: atlas.power(x, i))
             labels[key] = index[_radial(cells[owner], atlas.xyz[owner], x)]
+        if not outlets:
+            return labels
         exits = [{hull[v] for v in part if v in hull} for part in parts]
         return _record(
             [self._nm(min(part)) for part in parts], labels, exits, len(caps)
