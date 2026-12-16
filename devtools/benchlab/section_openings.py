@@ -84,6 +84,31 @@ class Sections:
             if (q := witness(self.parts[oid], p, n)) is not None
         }
 
+    def slab_targets(self, p: tuple, n: tuple, half: F) -> dict[int, list[tuple]]:
+        """Locate openings in a closed slab with half-offset in dot-product units.
+
+        An opening meeting neither cap is connected, so any one of its
+        patch witnesses decides presence. Keep all available witnesses for
+        path tests. Presence alone gives no guarantee of access.
+        """
+        level = _level(p, n)
+        if half < 0:
+            raise ValueError('Expected a nonnegative slab offset')
+        if not half:
+            return {i: [('middle', q)] for i, q in self.points(p, n).items()}
+        targets: dict[int, list[tuple]] = {}
+        for kind, sign in [('lower', -1), ('upper', 1)]:
+            shift = sign * F(half) / _dot(n, n)
+            origin = tuple(x + shift * t for x, t in zip(p, n, strict=True))
+            for i, q in self.points(origin, n).items():
+                targets.setdefault(i, []).append((kind, q))
+        for i, ids in self.patches.items():
+            for j in ids:
+                q = tuple(map(F, self.graph['patches'][j]['witness_nm']))
+                if abs(_dot(n, q) - level) <= half:
+                    targets.setdefault(i, []).append(('patch', q))
+        return targets
+
     def connect(
         self, p: tuple, n: tuple, targets: dict[int, tuple]
     ) -> dict[int, tuple]:
