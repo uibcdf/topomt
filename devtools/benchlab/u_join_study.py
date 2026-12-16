@@ -10,7 +10,7 @@ from pathlib import Path
 from devtools.benchlab import u_section_reference as ref
 from devtools.benchlab.catalog_topology import _check_public
 from devtools.benchlab.corridor_path import _opening, _points
-from devtools.benchlab.face_join import FaceJoin, top_anchors
+from devtools.benchlab.face_join import FaceJoin
 from devtools.benchlab.four_window_chamber_reference import _measure
 from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.probe_access_volumes import _check_model, native_result
@@ -79,7 +79,8 @@ def estimate(model: Model) -> dict:
     _check_model(data, model)
     graph = data.dfn.region_graph
     _check_public(topo, graph)
-    anchors = top_anchors(model)
+    solver = FaceJoin(model)
+    anchors = solver.a, solver.b
     positions = [locate(data, p) for p in anchors]
     selected = [_opening(graph, pos) for pos in positions]
     if (
@@ -88,7 +89,6 @@ def estimate(model: Model) -> dict:
         or len({p['component_id'] for p in positions}) != 1
     ):
         raise ValueError('Expected two distinct openings on one finite component')
-    solver = FaceJoin(model, *anchors)
     search = solver.search(WIDTH)
     floors = {k: F(search[k + '_nm']) for k in ENDS}
     spatial = {k: solver.spatial(h) for k, h in floors.items()}

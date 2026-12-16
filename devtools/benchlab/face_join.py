@@ -36,10 +36,8 @@ def _face(model, bounds, atlas):
     return atlas.polygon(tuple(tuple(x * atlas.scale for x in p) for p in corners))
 
 
-def top_anchors(model: Model) -> tuple[tuple, tuple]:
+def _top_anchors(atlas, face):
     """Select the highest minimum power vertex in each of two free top pieces."""
-    atlas = _atlas(model)
-    face = _face(model, bounding_box(model), atlas)
     if len(face.pieces) != 2:
         raise ValueError('Expected exactly two free pieces on the top face')
     best: dict[tuple, tuple] = {}
@@ -134,7 +132,8 @@ class FaceJoin:
     model
         Convex domain with a rectangular upper face. Units are nm.
     a, b
-        Strictly free anchors on different pieces of that face.
+        Strictly free anchors on different pieces of that face. Omit
+        both to select a maximum power vertex per piece on a two-piece face.
 
     Raises
     ------
@@ -142,17 +141,21 @@ class FaceJoin:
         The top face or anchors do not meet the stated conditions.
     """
 
-    def __init__(self, model: Model, a: tuple, b: tuple):
+    def __init__(self, model: Model, a: tuple | None = None, b: tuple | None = None):
         self.model = model
-        self.a, self.b = a, b = point(a), point(b)
         bounds = bounding_box(model)
         self.bottom, self.top = bounds.lower[2], bounds.upper[2]
+        atlas = _atlas(model)
+        face = _face(model, bounds, atlas)
+        if a is None and b is None:
+            a, b = _top_anchors(atlas, face)
+        elif a is None or b is None:
+            raise ValueError('Supply both anchors or neither')
+        self.a, self.b = a, b = point(a), point(b)
         if a[2] != self.top or b[2] != self.top:
             raise ValueError('Both anchors must lie on the top face')
         if not point_is_free(model, a) or not point_is_free(model, b):
             raise ValueError('Both anchors must be strictly free')
-        atlas = _atlas(model)
-        face = _face(model, bounds, atlas)
         if len({face.locate(tuple(x * atlas.scale for x in p)) for p in (a, b)}) != 2:
             raise ValueError('Expected distinct free pieces of the top face')
         self.path = _Path(model, a, b)
@@ -195,8 +198,6 @@ class FaceJoin:
             trials.append(dict(floor_nm=str(level), connected=connected, method=method))
             return connected
 
-        if not test(lo):
-            raise ValueError('The two anchors are disconnected in the complete domain')
         test(hi)
         for _ in range(max_steps):
             if hi - lo <= width:
@@ -206,6 +207,10 @@ class FaceJoin:
                 lo = mid
             else:
                 hi = mid
+        # Until the first positive proof, lo is just a search limit.
+        # A path found higher is also valid in the complete domain.
+        if lo == self.bottom and not test(lo):
+            raise ValueError('The two anchors are disconnected in the complete domain')
         return dict(
             status='resolved' if hi - lo <= width else 'unresolved',
             connected_nm=str(lo),

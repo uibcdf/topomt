@@ -52,6 +52,23 @@ summary above beside the {download}`arm notebook <arm_support.ipynb>`,
 {download}`original profile <arm_original_v1.json.gz>` and
 {download}`window profile <arm_window_v1.json.gz>`.
 
+## Can we find the split without supplying its height?
+
+In the [first-connection notebook](first_join.ipynb) we start at
+the two upper mouths and lower a floor until the probe can cross.
+Both models give a limiting height of **6.08308382 Å** above the
+base, or a descent of **5.91691618 Å** from the top. Strict clearance
+requires going just beyond that descent. Opening the side window
+changes the right arm volume and leaves this limit unchanged.
+
+The search selects the two anchor points from the upper face.
+The [protocol](join_protocol.md) specifies what it may use.
+The independent validator checks the connected and disconnected
+ends of each interval in three dimensions. For offline use, save
+the {download}`first-connection notebook <first_join.ipynb>` and
+{download}`search and validation results <join_v1.json.gz>` beside
+the original PDB.
+
 See the [catalog U-shaped cut](../u_channel/index.md) for the case that
 motivated this control.
 
@@ -62,4 +79,6 @@ system
 dfnd
 arm_protocol
 arm_support
+join_protocol
+first_join
 ```
