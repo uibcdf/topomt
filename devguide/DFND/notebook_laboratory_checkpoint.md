@@ -177,11 +177,19 @@ places 14 other intersections behind a wall. The [eight-sphere cube](angular_acc
 keeps six exits up to strict closure even as the visible fraction shrinks
 to zero. Balanced directions can hide narrow windows.
 
-**Next under #180.** Review the [decision by stretch](boundary_projection.md#a-decision-to-test-on-held-out-routes)
-with the maintainer. Freeze an oblique passage with extended openings.
-Test targeted turns, terminal access and a single slab at a stated scale
-before a full search. Evaluate what angular patterns add to the lengths
-and clearance margins. Preserve unresolved cases.
+**Oblique passage, 2026-12-16.** The [independent window](oblique_window.md)
+agrees with the predicted lengths in planes and 0.50 Å half-width slabs.
+Stored patch points find 24 of 30 lateral accesses and all six terminal
+controls at about 5% of the strict build cost here. Directed cuts find
+the other six in a follow-up. On the fork a second opening remains
+disconnected in the slab. The three dry banks retain their orientations
+as probe clearance changes.
+
+**Next under #180.** Pause for review of the [decision by stretch](boundary_projection.md#a-decision-to-test-on-held-out-routes)
+and the [cost comparison](oblique_window.md#cost-and-evidence-for-a-simpler-choice).
+Keep routine classification unchanged. Discuss whether existing patch
+points suffice for requested studies, with connectivity checks reserved
+for ambiguous passages and angular maps for orientation questions.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

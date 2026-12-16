@@ -346,9 +346,12 @@ The [opening filters](section_openings.md) now cover five route controls,
 including a measured interval of lateral access on an offset fork.
 Separate intersections from connected paths. The [cube and cap controls](angular_access.md)
 show why a large physical hole, a large center opening and balanced
-visibility answer different questions. On a held-out oblique passage,
-compare the added value of angular moments against the cheaper opening
-support and local clearance checks. Keep the default path unchanged.
+visibility answer different questions. The [oblique passage](oblique_window.md)
+now compares targeting to angular sampling. Prefer a cheap witness
+when available and preserve uncertainty on misses. On the dry side,
+signed shore area vectors separate mirrored orientations. The dry
+supports can stay fixed while probe access changes. Keep the default
+path unchanged pending review.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

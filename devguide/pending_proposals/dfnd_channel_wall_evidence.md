@@ -15,6 +15,14 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Oblique window, 16 December 2026.** The [independent test](../DFND/oblique_window.md)
+matches all 42 planes and 42 slabs. A limited search using existing
+patch points covers 24 of 30 lateral positives. The six misses stay
+unresolved until further evidence. Dry shore orientations carry useful
+information about the banks even when the probe's freedom changes.
+Review the cost of optional escalation and the distinction between
+a third arm and broad exposure before changing any public family.
+
 **Access and angular distribution, 16 December 2026.** Across 107
 [route trials](../DFND/section_openings.md) 74 openings intersect their
 test plane and 60 are reachable in it, counting station and opening

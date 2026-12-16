@@ -156,6 +156,10 @@ stations as well. No finite list of these moments determines the map.
 
 ## Next decision under #180
 
+The [oblique window](oblique_window.md) now measures these checks,
+including segment reuse, the dry shore normals and the cost of
+targeting existing patch points. The proposed decision remains open.
+
 Test one independent passage with oblique, extended openings. Fix the
 route, tangent, station, terminal identities and probe radii before
 measuring. Screen by opening support first. Where a lateral exit remains
