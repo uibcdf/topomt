@@ -123,11 +123,17 @@ The two-gap control retains a 4.798 Å interior bridge. Four blocked
 normal directions leave 1 Å unresolved until diagonal paths prove escape.
 These are developer controls within #180. The stage counts are unchanged.
 
-**Next under #180.** Discuss how to preserve the position, extent and
-opening ownership of confinement before deciding on whole-region
-morphology. For transfer to a bent passage, first define independent
-sections and test whether an exit on a neighboring arm can be reached
-within the same section.
+**Bent route, 2026-12-16.** In the [U-shaped control](u_sections.md)
+all 34 stations on 20 cuts match the geometric predictions. At 6 Å
+both arms can reach the new side window at the same height. At 7.5 Å
+only the right arm can. The two beveled turns in each model exclude
+the opposite mouth despite its presence in the same plane.
+
+**Next under #180.** Transfer the section check to the recovered
+route of the 120° tube. Compare tangent estimates at fixed positions
+and check the separate pocket independently. Discuss how to preserve
+the position, extent and opening ownership of confinement before
+deciding on whole-region morphology.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

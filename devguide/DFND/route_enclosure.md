@@ -158,9 +158,9 @@ For [#180](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-dec
 retain the route, probe, endpoints and opening-specific intervals as
 distinct evidence when discussing the morphology of a whole component.
 These controls show why the location of confinement matters. They supply
-no universal length threshold for a channel. The next transfer test is
-a bent passage with an independently defined transverse section. A
-neighboring arm crossing that section could offer an exit disconnected
-from the route within the section. Require evidence of reachability and
-keep unresolved sections visible. Public registration, the paired
+no universal length threshold for a channel. The [bent passage
+follow-up](u_sections.md) demonstrates an exit on a neighboring arm
+that cannot be reached from the route within the section. Require
+evidence of reachability and keep unresolved sections visible.
+Public registration, the paired
 lattice decision and wall atom roles remain open.

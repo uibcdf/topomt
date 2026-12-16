@@ -15,6 +15,15 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Bent sections, 16 December 2026.** The [U-shaped passage](../DFND/u_sections.md)
+and its three-mouth variant distinguish an exit in the plane from
+one reachable within the station's connected part of the plane.
+The added window serves both arms over only 0.166168 Å in height.
+The planar check matches the independent predictions on 20 sections.
+The 3D validator confirms the five openings across the two queries.
+Continue with section orientation on a recovered route. A general
+continuous length and the public catalogue decision remain open.
+
 **Route intervals, 16 December 2026.** The [straight passage study](../DFND/route_enclosure.md)
 recovers all eleven reference profiles using the strict DFN and steric
 model. A bridge between two lateral exits survives only when the two
