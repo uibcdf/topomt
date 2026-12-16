@@ -5,6 +5,8 @@ from math import gcd, lcm
 
 from devtools.reference_validator.model import Model, point
 from devtools.reference_validator.power_contracts import domain_planes
+from devtools.reference_validator.verify._interval import _sqrt
+from devtools.reference_validator.verify.geometry import segment_is_free
 from devtools.reference_validator.verify.polytope import _cross, _integer_coordinates
 
 
@@ -111,3 +113,49 @@ def candidates(model: Model, p: tuple, n: tuple, witnesses: dict[int, tuple]) ->
     return dict(
         position_nm=list(map(str, p)), normal=list(n), skipped=skipped, rays=rows
     )
+
+
+def one_turn(at: Station, step: tuple, forward: tuple) -> tuple[tuple, tuple] | None:
+    """Look for a clear parallel ray after one short perpendicular move.
+
+    Try only the first gap in the projected shadows of all expanded balls.
+    Their outward-rounded intervals include obstructions beyond the hull.
+    A miss is inconclusive. Check both legs before returning a witness.
+    """
+    e, d = _primitive(point(step)), _primitive(point(forward))
+    if _dot(e, d):
+        raise ValueError('The step must be perpendicular to the ray')
+    a, b = _dot(e, e), _dot(d, d)
+    # Work in the station's integer units. Cap the shift at one probe radius
+    # and keep the turn strictly inside the original hull.
+    cap = _sqrt((at.model.probe * at.scale) ** 2 / a, 64).lower
+    for normal, slack in at.planes:
+        slope = _dot(normal, e)
+        if slope > 0:
+            cap = min(cap, F(slack, slope))
+    intervals = []
+    for delta, power in at.balls:
+        u, v = _dot(delta, e), max(0, _dot(delta, d))
+        # For a shift s, minimize power on the forward half-line.
+        # The result is a*s^2 - 2*u*s + power - v^2/b.
+        discr = b * u * u - a * (b * power - v * v)
+        if discr < 0:
+            continue
+        width = _sqrt(F(discr, b), 64).upper
+        intervals.append(((u - width) / a, (u + width) / a))
+    low = F(0)
+    for start, end in sorted(intervals):
+        if start > low:
+            cap = min(start, cap)
+            break
+        low = max(low, end)
+    if cap <= low:
+        return None
+    s = (low + cap) / (2 * at.scale)
+    q = point([x + s * t for x, t in zip(at.p, e, strict=True)])
+    if not segment_is_free(at.model, at.p, q):
+        return None
+    exit_point = Station(at.model, q).shoot(d)
+    if exit_point is None:
+        raise ArithmeticError('An open projected gap failed the finite ray test')
+    return q, exit_point
