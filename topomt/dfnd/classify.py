@@ -37,9 +37,9 @@ def classify_topology(
 ) -> str:
     """Full topological classification from the grounded signature.
 
-    ``percolating`` (a resident component with no enclosing wall faces, i.e. a
-    fully porous/exposed region) overrides the cross-product, mirroring the
-    kernel's historical behaviour.
+    The ``percolating`` override records residence and zero native wall
+    faces. Passage between specified sides and lateral confinement along
+    a route require separate evidence.
     """
     has_residence = n_resident_nodes >= 1
     if has_residence and n_wall_faces == 0:

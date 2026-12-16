@@ -1,20 +1,25 @@
 # Exterior contacts, physical patches and mouths
 
-An opening has both a geometric location and a connectivity meaning. DFND's
-current exterior links group carrier faces; a physical aperture is a subset of
-those faces left free after exclusion. Keeping them distinct makes counts and
-areas interpretable.
+An opening has both a geometric location and a connectivity meaning.
+Check which query produced the exterior links before interpreting
+their count, area or relation to a registered mouth.
 
 ## Native exterior links
 
-For each finite component, DFND collects admitted hull contacts. Two such faces
-are adjacent for clustering when their defining atom triples share an atomic
-edge. Connected clusters become `external_links`.
+In `local_capacity`, DFND collects admitted hull contacts for each finite
+component. Two such faces are adjacent for clustering when their defining
+atom triples share an atomic edge. Connected clusters become `external_links`.
 
 Each link retains face/tetrahedron identifiers, source atom indices, support
 keys and gate summaries. Its `area_geometric` is the sum of the complete carrier
 triangle areas. This is an exact description of the selected triangle support;
 it is not the area remaining after probe-expanded balls are removed.
+
+In `shared_faces` each link represents one connected free opening on
+the original hull. It carries the IDs of the free patches on individual
+triangles. A single triangle can support several disconnected patches.
+The strict link leaves `area_geometric=None`. Measuring a physical area
+requires integrating the free parts.
 
 ## A physical boundary observable
 
@@ -39,11 +44,17 @@ its hull. All six shared atomic edges are covered by expanded balls, separating
 the face interiors. Four all-atom-free rays connect those patches to the same
 free central region and to infinity.
 
-Current native clustering joins all four admitted faces into **one exterior
-link**. Its resident component has zero native wall faces, so the catalog gives
-Percolating. The current public bridge promotes **no Mouth children** for that
-family. Four patches, one link and zero public Mouth objects are different
-observations, not three estimates of one quantity.
+The default `local_capacity` query clusters the four admitted faces
+into **one exterior link**. The `shared_faces` query retains four
+physical openings and four links. Both queries report a resident
+component with zero native wall faces. The catalogue gives
+`Percolating` and promotes **no Mouth children** for that family.
+
+The [complete lattice](../benchlab/synthetic/simple_cubic_lattice/index.md)
+at 0.625 Å illustrates the reverse counting trap. One continuous
+opening reaches six faces. Identify the parts of the boundary
+involved in a [passage](classification.md#passage-and-confinement)
+separately from the number of connected openings.
 
 ```{figure} ../benchlab/synthetic/regular_tetrahedron/artifacts/boundary_connectivity_v1/boundary_patches.png
 :alt: Retained tetrahedron boundary certificate illustration showing four free face patches separated by covered edges.
@@ -72,14 +83,20 @@ dimension does not define the mathematical dimension of every support.
 The compatibility decision under [#151](https://github.com/uibcdf/topomt/issues/151)
 keeps that promotion policy. The bounded physical analysis adds a separate
 observation; four contacts on a Percolating therefore do not create four Mouth
-children or rename it Channel. Mouth areas retain their carrier meaning.
+children or rename it Channel.
 
 ## Inspect the physical observation
 
-The source implementation exposes the canonical record at
-`topography.dfnd.dfn.boundary_connectivity`, also retained in
-`topography.dfnd.raw['boundary_connectivity']`. Its schema is
-`dfnd.physical_boundary.nm.v1`: numeric coordinates, lengths and margins are nm.
+Inspect `topography.dfnd.dfn.boundary_connectivity`, also retained in
+`topography.dfnd.raw['boundary_connectivity']`. The `shared_faces`
+schema is `dfnd.shared_faces.boundary.nm.v1`. Its reported openings
+carry the external link key and `face_patch_ids`, with a finite owner
+in `component_associations`. The [parent profile](../user/reading_topography.md#can-the-probe-cross-a-lattice)
+also identifies any registered mouth.
+
+The rest of this section and the work limits below describe the
+`local_capacity` physical analysis, `dfnd.physical_boundary.nm.v1`.
+Numeric coordinates, lengths and margins are in nm.
 A wet feature's `boundary['physical_openings']` refers to the same patch IDs
 and retains its component-path evidence. It is not a second aperture geometry.
 
@@ -132,7 +149,8 @@ are retained. These particular paths do not certify every edge of the native gra
 
 ## Work policy and limits
 
-`DFNDQuery` enables physical analysis by default with `physical_boundary=True`
+For the bounded local-capacity analysis, `DFNDQuery` enables
+physical analysis by default with `physical_boundary=True`
 and a separate `boundary_tolerance=1e-7` nm. This numerical margin does not widen
 the strict physical set or reuse mesh epsilon. The default ceilings are 512
 selected atoms, 512 hull faces, 100,000 arrangement work units, 4,096 association

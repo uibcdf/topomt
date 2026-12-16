@@ -20,7 +20,7 @@ POCKET = 'pocket'  # 1      | resident
 SURFACE_CONCAVITY = 'surface_concavity'  # 1      | non-resident
 CHANNEL = 'channel'  # >=2    | resident
 NONRESIDENT_PASSAGE = 'nonresident_passage'  # >=2    | non-resident
-PERCOLATING = 'percolating'  # spans the whole system
+PERCOLATING = 'percolating'  # resident with zero native wall faces
 DRY_BANK = 'dry_bank'  # the dry-network side
 
 # side is derived from family (mirrors how a feature's shape is derived from its

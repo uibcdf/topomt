@@ -67,6 +67,10 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
             assert mixed[fid].feature_type == 'void'
             assert not depth['openings'] and depth['max_depth_hops'] is None
     assert len(depths) == 3 and len(seen) == 250
+    assert result['lattice_results'] == {
+        'perfect': ('percolating', 'neutral', 49, 0),
+        'jittered': ('channel', 'concavity', 49, 49),
+    }
 
 
 def test_saved_castp_reader_uses_the_original_measurement():

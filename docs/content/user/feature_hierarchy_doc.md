@@ -26,6 +26,22 @@ exclude the probe center. Changing how neighboring cells are grouped can
 change the number of banks while the same passage stays open. A bank
 alone establishes neither a protrusion nor the lining atoms of a pocket.
 
+## Can a passage also confine a probe?
+
+Yes. A probe can cross a tube from end to end while the walls restrict
+sideways motion. Ask three questions about the same finding.
+
+| Question | Where to look |
+| --- | --- |
+| What did the method register? | A regional topographic feature such as `Channel` or `Percolating`, with its own identity and any registered children. |
+| Which sides communicate? | The connected space available to the chosen probe. The entry and exit can even be parts of one opening. |
+| Where does the passage narrow or open to the side? | Measurements along a specified route. A different route through the same feature can give a different profile. |
+
+The name `Percolating` records a DFND classification rule. In the
+[lattice example](reading_topography.md#can-the-probe-cross-a-lattice),
+the name stays the same when a lateral barrier appears. Crossing and
+local confinement describe the feature without adding children to it.
+
 (uml-diagram)=
 ## Which features are related in this structure?
 

@@ -8,7 +8,9 @@ class Percolating(Feature2D):
 
     The compatibility class has shape_type ``neutral``. Every boundary carrier
     face passes the native predicate; physical contacts are described separately
-    by ``boundary['physical_openings']`` when computed. See
+    by ``boundary['physical_openings']`` when computed. A probe can still
+    encounter lateral confinement. Check connectivity between the intended
+    sides separately using their finite wet component support. See
     ``devguide/DFND/object_model.md`` and ``feature_definitions.md``.
     """
 

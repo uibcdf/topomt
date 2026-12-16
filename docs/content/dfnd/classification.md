@@ -58,6 +58,39 @@ boundary rules out local escape over the central stretch. The
 [BenchLab comparison](../benchlab/synthetic/local_exits_and_walls.md) shows
 how these spatial measurements help interpret a topological family.
 
+## Passage and confinement
+
+**Finite percolation** asks whether the probe can cross between two
+specified parts $A,B$ of the original hull at radius $r$. Choose the
+sides before inspecting the label. In a strict `shared_faces` result let
+$I_r(A)$ be the set of finite wet components incident on the free part
+of $A$. Then the condition for passage is
+
+$$I_r(A)\cap I_r(B)\ne\varnothing.$$
+
+This uses the interior connectivity before adding `OCEAN`. Exterior
+travel would join independent exits as in the
+[separated gates](../benchlab/synthetic/separated_gates/index.md).
+The two parts can belong to **one** physical opening. For a negative
+answer, account for all free contacts on both sides, including ones
+omitted by a reporting filter. Only the chosen finite body and probe
+are tested. A periodic spanning cluster requires a different model.
+
+**Lateral confinement** asks where a probe following a given path can
+leave it sideways. Specify the transverse plane or slab, the target
+boundary and the interval along the path. A verified exit establishes
+access there. A failed direction search leaves access unresolved. A
+barrier along one path describes that path. Claiming that every
+crossing must pass a barrier requires ruling out bypasses.
+
+The [complete cubic lattice](../benchlab/synthetic/simple_cubic_lattice/index.md)
+has 24 openings at both 1.250 and 1.875 Å. Both probes cross between
+opposite faces. Only the larger one encounters a central band of
+positive length with closed sides. Both public results read
+`Percolating`. The passage and the local restriction are compatible
+observations. The catalogue applies the discrete rule above without
+computing a route or sampling directions.
+
 ## Morphological refinement
 
 For a one-link resident component, the morphology layer compares the largest

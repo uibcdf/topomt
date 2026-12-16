@@ -110,6 +110,45 @@ at 1.2 Å has four such openings. To decide whether a feature has a
 way out, read `status` and `openings`. Counting children alone can
 miss these exits.
 
+## Can the probe cross a lattice?
+
+Choose the two sides first. For example, can the probe enter the left
+face and leave the right face without going around the block? In the
+[27-sphere lattice](../benchlab/synthetic/simple_cubic_lattice/index.md)
+even **one** continuous opening reaches both faces at 0.625 Å. At
+1.875 Å a crossing is still possible, but the probe cannot move into
+another lane while it traverses the central 3.75 Å.
+
+What can you read from a feature name alone? Try the two bundled
+lattices with atoms on three sides. Each has one regional feature.
+Look up all its physical openings, including those without a registered
+mouth.
+
+```python
+lattice_results = {}
+for variant in ('perfect', 'jittered'):
+    path = tpm.demo['synthetic'][f'pathological_{variant}_cube.pdb']
+    lattice = tpm.get_topography(
+        str(path), method='dfnd', connectivity_policy='shared_faces',
+        probe_radius=puw.quantity(0.4, 'angstroms'),
+    )
+    (parent,) = [f for f in lattice.values() if f.dimensionality == 2]
+    openings = lattice.get_feature_depth_profile(parent.feature_id)['openings']
+    mouths = sum(o['mouth_id'] is not None for o in openings.values())
+    lattice_results[variant] = (
+        parent.feature_type, parent.shape_type, len(openings), mouths,
+    )
+    print(variant, lattice_results[variant])
+```
+
+Both parents have 49 physical openings. The regular lattice gives
+`percolating`, `neutral` and zero registered mouths. The displaced
+lattice gives `channel`, `concavity` and 49 registered mouths.
+The [paired study](../benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+locates each window. To establish a crossing, check that the same
+connected interior reaches the selected parts of both sides. To locate
+confinement, inspect where lateral escape is possible along the way.
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

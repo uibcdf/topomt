@@ -178,7 +178,7 @@ class WetComponent(Component):
 
         - ``n_mouths``  -- external links to OCEAN;
         - ``resident``  -- the probe can reside;
-        - ``exposed``   -- no enclosing wall (``n_connected_walls == 0``, percolating);
+        - ``exposed``   -- zero native wall faces (strict) or wall clusters (local);
         - ``n_septa``   -- wet<->wet constrictions (inter-cavity boundaries);
         - ``branched``  -- the topological junction signal (``n_mouths >= 3`` needs a
           branch point). Finer skeleton branching (a 2-mouth side branch) is a
@@ -1248,8 +1248,8 @@ def _attach_boundary_helpers(
     characterize* -- with the same edge-adjacency the kernel uses for mouths:
 
     - ``n_connected_walls`` = number of connected non-permeable boundary clusters.
-      It subsumes the binary ``exposed`` flag: ``n_connected_walls == 0`` <=> a
-      fully exposed/porous (percolating) component.
+      The local-capacity ``exposed`` flag records a zero count. This flag
+      leaves lateral confinement along a particular route undetermined.
     - ``n_dry_contacts`` = distinct dry banks lining the component
       (= ``len(lining_bodies)``); ``interface`` is the catalog predicate
       ``n_dry_contacts >= 2``.
