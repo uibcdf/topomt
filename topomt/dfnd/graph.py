@@ -424,8 +424,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         self.edge_ids_per_tet_edge = (edge_appearance_rank[edge_inverse] + 1).reshape(
             self.n_tetrahedra, 6
         )
-        # Per unique edge: its two LOCAL atom indices (indexed by edge_id - 1).
-        self.unique_edge_atoms_local = unique_edges
+        # np.unique sorts pairs lexicographically. Align the lookup with
+        # the first-appearance IDs used by incidence and edge records.
+        self.unique_edge_atoms_local = unique_edges[edge_appearance_order]
         self.n_edges = int(unique_edges.shape[0])
 
         # Wet/dry edge graph: one undirected edge per internal face (ti < neighbor).

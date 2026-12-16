@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (82)
+### Resolved (83)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -33,6 +33,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_component_side_neighbors.md`](dfnd_component_side_neighbors.md) — [#176](https://github.com/uibcdf/topomt/issues/176) — Query component-side neighbors separately from legacy residence-side filtering. *(resolved, measured)*
 - [`dfnd_dispatch_lengths.md`](dfnd_dispatch_lengths.md) — [#147](https://github.com/uibcdf/topomt/issues/147) — Register the three missing native length digesters in the public dispatcher. *(resolved, reproduced)*
 - [`dfnd_documentation_review.md`](dfnd_documentation_review.md) — [#172](https://github.com/uibcdf/topomt/issues/172) — Strengthen the DFND method book after a reader and source audit. *(resolved, measured)*
+- [`dfnd_edge_identity.md`](dfnd_edge_identity.md) — [#197](https://git.uibcdf.org/MolI/topomt/issues/197) — Align DFND edge atom pairs and lengths with first-appearance IDs. *(resolved, measured)*
 - [`dfnd_flat_component_neighbors.md`](dfnd_flat_component_neighbors.md) — [#159](https://git.uibcdf.org/MolI/topomt/issues/159) — Recognize strict zero-volume neighbors while preserving dry banks and mesh incidence. *(resolved, reproduced)*
 - [`dfnd_frame_geometry_preparation.md`](dfnd_frame_geometry_preparation.md) — [#163](https://git.uibcdf.org/MolI/topomt/issues/163) — Reduce frame geometry setup cost while preserving owner-specific face diagnostics. *(resolved, measured)*
 - [`dfnd_installed_rust_backend.md`](dfnd_installed_rust_backend.md) — [#176](https://git.uibcdf.org/MolI/topomt/issues/176) — Qualify the optional installed Rust backend for strict DFND on Linux and Python 3.14. *(resolved, measured)*

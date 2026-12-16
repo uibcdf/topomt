@@ -33,6 +33,22 @@ alone establish the complete public subregion/support contract.
 query is known to have a single match, use `next(iter(matches))`; inspect the
 count or iterate all matches when multiple findings are possible.
 
+## Reading a mesh edge
+
+Each record in `topography.dfnd.raw['edges']` identifies one pair of
+atom centers. Its `edge_id` starts at one and follows first appearance
+in the current mesh. The record gives the two `local_atom_indices`, their
+source `atom_indices`, the center-to-center `length` in nm and every
+incident tetrahedron in `tetrahedron_ids`. A shared mesh edge alone
+does not establish passage for the probe.
+
+Across triangulations, compare the unordered pair of source atoms
+after checking the atom mapping. Row order can change. In results
+saved before the December 2026 edge correction, the reported pair
+and length could belong to a different edge from the incident cells.
+Before using such records, reconstruct each ID from the original
+tetrahedra and atom map or repeat the analysis on the preserved input.
+
 ## Trace one finding
 
 The executable [worked example](worked_tetrahedron.md) creates `topography` for

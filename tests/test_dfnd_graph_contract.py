@@ -1,8 +1,58 @@
+from itertools import combinations
+
 import numpy as np
 import pytest
 
 from topomt import pyunitwizard as puw
+from topomt.dfnd import DFNDQuery
 from topomt.dfnd.graph import DelaunayFlowNetwork
+from topomt.dfnd.selectors import select_edges
+
+
+@pytest.mark.parametrize(
+    'policy,adjacency', [('local_capacity', 'edge'), ('shared_faces', 'positive_area')]
+)
+def test_mesh_edge_id_preserves_atom_pair_and_incidence(policy, adjacency):
+    # Separated gates with a nonidentity local-to-source atom map.
+    coords = np.array(
+        [(0, -2, 0), (0, 2, 0), (-8, 0, 2), (-8, 0, -2), (8, 0, 2), (8, 0, -2)],
+        dtype=float,
+    )
+    mapping = np.array([18, 7, 24, 11, 22, 9])
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        coords, np.full(len(coords), 1.7), atom_indices=mapping
+    )
+    query = DFNDQuery(
+        probe_radius=puw.quantity(1.4, 'angstroms'),
+        connectivity_policy=policy,
+        dry_adjacency=adjacency,
+    )
+    result = network.get_topography(query=query, backend='python', workers=1)
+    edges = result['raw']['edges']
+    # Reconstruct IDs by traversal, independent of the triangulator's row order.
+    incident: dict[tuple[int, int], list[int]] = {}
+    for tid, sites in enumerate(network.mesh.oriented_simplices):
+        for slot, pair in enumerate(combinations(sorted(map(int, sites)), 2)):
+            incident.setdefault(pair, []).append(tid)
+            assert (
+                network.edge_ids_per_tet_edge[tid, slot]
+                == list(incident).index(pair) + 1
+            )
+    assert len(edges) == len(incident) == network.n_edges
+    for eid, ((i, j), owners) in enumerate(incident.items(), start=1):
+        edge = edges[eid - 1]
+        assert edge['edge_id'] == eid
+        assert edge['local_atom_indices'] == [i, j]
+        assert network.unique_edge_atoms_local[eid - 1].tolist() == [i, j]
+        pair_atoms = mapping[[i, j]].tolist()
+        assert edge['atom_indices'] == pair_atoms
+        assert edge['tetrahedron_ids'] == owners
+        assert edge['length'] == pytest.approx(
+            np.linalg.norm(coords[i] - coords[j]) / 10
+        )
+        assert select_edges(
+            result, atoms_exact=pair_atoms[::-1], tetrahedron_ids=owners[0]
+        ) == [edge]
 
 
 def test_regular_tetrahedron_is_wet_sealed_void_domain():
