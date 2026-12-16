@@ -30,9 +30,9 @@ def _intersections(vertices, edges, heights):
 class CheckedCut:
     """Free vertices, their section connectivity and physical 3D owners."""
 
-    def __init__(self, solver, normal, offset, vertices, edges):
+    def __init__(self, solver, origin, normal, offset, vertices, edges):
         self.solver = solver
-        self.normal = normal
+        self.p, self.n = origin, normal
         self.offset = offset
         labels = sorted(vertices)
         index = {p: i for i, p in enumerate(labels)}
@@ -59,9 +59,7 @@ class CheckedCut:
     def locate(self, position: tuple) -> int:
         """Return the unique section piece of a strictly free planar point."""
         p = point(position)
-        if _dot(self.normal, p) != self.offset or not contains(
-            self.solver.model.domain, p
-        ):
+        if _dot(self.n, p) != self.offset or not contains(self.solver.model.domain, p):
             raise ValueError('Point outside the section')
         # At least one vertex of the containing cell is visible along a
         # supporting direction. Any other visible vertex must agree.
@@ -149,4 +147,4 @@ class CellSections:
                     and _edge_clear(checked[a], checked[b], self.balls)
                 ):
                     edges.add((min(a, b), max(a, b)))
-        return CheckedCut(self, n, offset, vertices, edges)
+        return CheckedCut(self, point(origin), n, offset, vertices, edges)
