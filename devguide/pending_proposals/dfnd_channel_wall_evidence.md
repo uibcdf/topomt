@@ -31,8 +31,11 @@ The [sweep study](../DFND/swept_union.md) resolves the other 20 and
 bounds area and volume on two selected supports. The [refinement controls](../DFND/sweep_refinement.md)
 verify area and volume against analytic values and check whole dry
 support on small hulls. A cell without a shore receives positive
-volume in a sealed control. Limiting contacts, passage-scale precision
-and lateral escape remain separate questions.
+volume in a sealed control. The [limiting contact study](../DFND/limiting_contacts.md)
+finds different physical wall atoms for two pockets with identical
+carrier atom lists. Keep the public atom roles under review. Wall
+ownership, passage-scale precision and lateral escape remain separate
+questions.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence

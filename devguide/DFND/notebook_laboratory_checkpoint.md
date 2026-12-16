@@ -44,10 +44,15 @@ system. [Refining the sweep](sweep_refinement.md) now checks the source
 and target budgets against known measures and sums over every dry
 cell once per finite parent on three small hulls. One dry cell reached
 by the probe has no shore. Keep the volume conditional on the mesh.
-Next, check limiting atom contacts on the five-atom control, including
-the opposite tip, approach from the correct region and the difference
-between an isolated contact and a patch. Before whole-passage totals,
-set meaningful width targets and measure cost on representative subsets.
+The [limiting contact study](limiting_contacts.md) now separates
+absence, isolated contact, curves and patches. In separated gates at
+1.4 Å both pockets list the six carrier atoms. Four atoms can be touched
+per pocket, with two in common. The opposite dry tip can also contribute
+a wall from outside the wet mesh. Review these atom roles with the
+maintainer before changing public semantics. Next, compare the contact
+test with the existing wall integrals on selected groove and tube
+sections. Before whole-passage totals, set meaningful width targets
+and measure cost on representative subsets.
 Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope

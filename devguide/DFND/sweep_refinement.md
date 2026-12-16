@@ -183,8 +183,8 @@ for example, depth in ((_ring, 15), (_ring, 16), (_asymmetric, 15), (_split, 15)
 
 The total depends on which carriers are wholly dry. The [diagonal
 control](strict_contact_contract.md) changes that set while keeping
-the physical obstacles fixed. Measure limiting atom contacts separately
-before interpreting wall evidence. Whole-groove and whole-tube totals,
+the physical obstacles fixed. The [contact study](limiting_contacts.md)
+tests limiting atom contacts separately. Whole-groove and whole-tube totals,
 a transferable precision target and catalogue promotion remain open.
 
 ## Verification scope
