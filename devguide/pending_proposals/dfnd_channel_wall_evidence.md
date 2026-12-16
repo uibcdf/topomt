@@ -15,6 +15,15 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Fixed end windows, 15 December 2026.** The [nine controls](../DFND/square_window_passage.md)
+and [two notebooks](../../docs/content/benchlab/synthetic/square_window_passage/index.md)
+complete the proposed entrance extension. One through-route can change
+its public family, lose lateral access at the midpoint, split a side
+opening and close the sides at four distinct stages. Both backends
+recover the same physical incidence as the validator. The outstanding
+decision concerns the extent on which to report confinement and the
+criteria for promoting a channel. Keep the catalogue unchanged pending review.
+
 **Entrance check, 15 December 2026.** The [inner windows](../DFND/lattice_exposure.md#short-entrances-and-a-broad-interior)
 give a counterexample to treating local confinement and broad exposure
 as mutually exclusive. At 0.4 Å all twelve tested lines in each lattice
@@ -275,10 +284,10 @@ Leave the morphology of the whole region open.
 * **Passage.** Measure lateral enclosure along a route between distinct
   openings. Report its position relative to both entrances, length
   and probe diameter. Before using it to support a channel, test
-  whether enclosure persists into the interior. A useful next control
-  would keep the entrance fixed and extend the surrounding walls
-  inward. Compare the resulting passage with the short entrance, the
-  enclosed tube and the exposed groove. Preserve unresolved intervals.
+  whether enclosure persists into the interior. The [fixed-window
+  experiment](../DFND/square_window_passage.md) now compares this
+  construction with the short entrance, enclosed tube and exposed
+  groove. Preserve unresolved intervals.
 * **Opening.** Let the reader find every connected exit on the parent,
   with its patches and optional registered mouth. A connection between
   two neighboring trajectories inside the hull is a different observation

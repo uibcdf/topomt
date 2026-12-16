@@ -109,7 +109,17 @@ specific to this radius certifies direct escape over the positive
 octant from more than 73% of the free volume. Keep the earlier
 common cut when comparing radii.
 
-**Next under #180.** Review carrier atoms, limiting contacts and
+**Fixed end windows, 2026-12-15.** The [square passage](square_window_passage.md)
+and [BenchLab unit](../../docs/content/benchlab/synthetic/square_window_passage/index.md)
+cover nine variants. Both strict backends match the validator on all 29
+openings. Two locally split cells each have three verified regions.
+The first added layer changes the public family. The fourth blocks
+sideways escape at the midpoint. Only the seventh closes the sides.
+
+**Next under #180.** Discuss whether to describe enclosure on route
+intervals before deciding on whole-region morphology. The two four-layer
+controls have equal total enclosure but opposite midpoint access.
+Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
 to weigh the zero-face rule against local enclosure and direct escape.
