@@ -104,6 +104,27 @@ def _dry_support(model, data):
     return dry
 
 
+def _target_sources(model, regions, ids, source_depth, *, target_boxes=()):
+    """Filter one parent's enclosures using conservative target box gaps."""
+    enclosures = _region_sources(
+        model, regions, source_depth, target_boxes=target_boxes
+    )
+    boxes = {i: _box(regions[i][0].domain.vertices) for i in ids}
+    radius2 = model.probe**2
+
+    def select(domain):
+        box = _box(domain.vertices)
+        return [
+            source
+            for i, region_box in boxes.items()
+            if _lower2(box, region_box) < radius2
+            for extent, source in enclosures(i)
+            if _lower2(box, extent) < radius2
+        ]
+
+    return select
+
+
 def _component_volume(
     model, data, component_id, *, max_width_nm3, volume_depth=10, source_depth=0
 ):
@@ -117,18 +138,10 @@ def _component_volume(
         raise ValueError('Expected a unique component ID')
     dry = _dry_support(model, data)
     regions = _verified_regions(model, graph)
-    enclosures = _region_sources(model, regions, source_depth)
-    boxes = {i: _box(regions[i][0].domain.vertices) for i in owners[0]['region_ids']}
+    select = _target_sources(model, regions, owners[0]['region_ids'], source_depth)
     bounds = {}
     for tid, domain in dry.items():
-        box = _box(domain.vertices)
-        sources = [
-            source
-            for i, region_box in boxes.items()
-            if _lower2(box, region_box) < model.probe**2
-            for extent, source in enclosures(i)
-            if _lower2(box, extent) < model.probe**2
-        ]
+        sources = select(domain)
         bounds[tid] = _measure(
             domain.vertices, model.probe, (sources, []), volume=True, depth=volume_depth
         )['union']

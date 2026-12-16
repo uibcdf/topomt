@@ -98,7 +98,7 @@ def _check_source_depth(depth):
         raise ValueError('Expected a source depth between 0 and 6')
 
 
-def _refine(cell, atom, probe, labels, owner, depth):
+def _refine(cell, atom, probe, labels, owner, depth, *, target_boxes=()):
     """Split a checked power cell while preserving each original region ID."""
     _check_source_depth(depth)
     radius2 = (atom.radius + probe) ** 2
@@ -118,6 +118,14 @@ def _refine(cell, atom, probe, labels, owner, depth):
         # Bisect the span of the possible centers. Clip the actual power
         # cell, never the convex enclosure of a curved free region.
         box = _box(source.outer)
+        # Keep the root proof but avoid constructing an unused tree.
+        # The target selector will reject it by the same exact gap.
+        if (
+            remaining == depth
+            and target_boxes
+            and all(_lower2(box, target) >= probe**2 for target in target_boxes)
+        ):
+            return source
         axis = max(range(3), key=lambda i: box[i][1] - box[i][0])
         lo, hi = box[axis]
         if lo == hi:
@@ -208,8 +216,8 @@ def _check_target_depth(depth):
         raise ValueError('Expected a depth between 0 and 20')
 
 
-def _measure(vertices, probe, sources, *, volume=False, depth=10):
-    """Accumulate a disjoint binary partition, keeping undecided leaves."""
+def _scaled_sources(vertices, probe, sources, depth):
+    """Share an exact target lattice and conservative source rounding."""
     _check_target_depth(depth)
     if probe <= 0 or len(sources) != 2:
         raise ValueError('Expected a positive probe and two source groups')
@@ -231,6 +239,12 @@ def _measure(vertices, probe, sources, *, volume=False, depth=10):
     # Targets and midpoints are exact. Flooring any source coordinate
     # moves the point by less than two integer units in Euclidean norm.
     inside2, outside2 = max(0, radius - 2) ** 2, (radius + 2) ** 2
+    return encode, groups, inside2, outside2
+
+
+def _measure(vertices, probe, sources, *, volume=False, depth=10):
+    """Accumulate a disjoint binary partition, keeping undecided leaves."""
+    encode, groups, inside2, outside2 = _scaled_sources(vertices, probe, sources, depth)
     if volume:
         total = _exact(_volume(Tetrahedron(tuple(vertices))))
         parts = [(vertices, F(1))]
@@ -285,7 +299,7 @@ def _measure(vertices, probe, sources, *, volume=False, depth=10):
     )
 
 
-def _region_sources(model, regions, depth):
+def _region_sources(model, regions, depth, *, target_boxes=()):
     """Keep only a bounded per-query cache of labeled source enclosures."""
     _check_source_depth(depth)
     atoms = {a.source_id: a for a in model.atoms}
@@ -297,7 +311,15 @@ def _region_sources(model, regions, depth):
         for cell in cells:
             if not cell['free_vertices']:
                 continue
-            cloud = _refine(cell, atoms[cell['atom_id']], model.probe, labels, i, depth)
+            cloud = _refine(
+                cell,
+                atoms[cell['atom_id']],
+                model.probe,
+                labels,
+                i,
+                depth,
+                target_boxes=target_boxes,
+            )
             if cloud is not None:
                 result.append((_box(cloud.outer), cloud))
         return result
