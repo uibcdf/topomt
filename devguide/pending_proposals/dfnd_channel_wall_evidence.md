@@ -20,8 +20,10 @@ study](../DFND/mesh_sections.md) verifies the same groove contacts and
 apertures on two meshes. At 1.4 Å the union of wet vertices would
 omit 16.17% of the wall on SciPy and 18.18% on the alternative. Both
 SciPy lattice profiles at 0.4 Å agree with their uncut area records.
-Investigate the unresolved alternative regular-lattice strip with
-small planar controls. Keep the decision on physical atom roles and
+The [planar controls](../DFND/lattice_opening_bands.md) reproduce two
+excessively wide intervals and verify the correction across all 57
+cyclic quadrilaterals at the same tolerance. The original alternative
+mesh run remains incomplete. Keep the decision on physical atom roles and
 the two lattice labels open. Further TetraRex trials are deferred.
 
 **15 December 2026.** The [strict contact decision](../DFND/strict_contact_contract.md)

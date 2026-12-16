@@ -309,9 +309,10 @@ by atom and hull area on two grids. The [dry volume pilot](sweep_precision.md)
 measures the probe body separately. The [complete sweep](passage_sweep.md)
 identifies reached cells at dry depths up to three on the selected meshes.
 The [mesh comparison](mesh_sections.md) now checks the same groove
-sections and both SciPy lattices. An alternative regular lattice has
-an unresolved strip integral. Keep the physical wall and the carrier
-inventory distinct. Dividing the interior volume and
+sections and both SciPy lattices. The [planar follow-up](lattice_opening_bands.md)
+resolves the strip width on both diagonal choices across the regular
+lattice. The old provider run remains incomplete. Keep the physical
+wall and the carrier inventory distinct. Dividing the interior volume and
 curved walls between stations on a curved route remains a separate step.
 
 **Decision, 14 December 2026.** A channel can support several routes.

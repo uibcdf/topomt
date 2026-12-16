@@ -94,11 +94,18 @@ The alternative regular lattice passed the station checks. Its area
 integration stopped at an unresolved strip. The displaced lattice used
 SciPy only.
 
-**Next under #180.** Isolate the [strip integration question](mesh_sections.md#lattice-controls)
-with small planar controls in BenchLab. Retain unrounded bounds and
-keep the rejection threshold. Review the difference between carrier
-atoms, limiting contacts and positive wall patches with the maintainer.
-Keep both lattice labels and the groove interpretation open for review.
+**Planar replay, 2026-12-15.** The [strip integration check](lattice_opening_bands.md)
+reproduced the width failure at the exact −4.5 Å cut on two triangles.
+The developer integrator now proves the absence of disk overlap before
+measuring an entirely free triangle directly. Both diagonals of every
+cyclic quadrilateral preserve all 49 aperture profiles. Keep the old
+incomplete provider run separate. No new TetraRex execution is needed.
+
+**Next under #180.** Review carrier atoms, limiting contacts and
+positive wall patches with the maintainer. Use the existing
+[paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
+to weigh the zero-face rule against the continuous escape evidence.
+Keep both labels and the groove interpretation open until that review.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

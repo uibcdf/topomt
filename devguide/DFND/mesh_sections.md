@@ -87,12 +87,13 @@ remain unknown. Neither the area comparison nor the alternative chord
 locations are qualified. Only the SciPy lattice results enter the
 archive. The displaced lattice used SciPy alone.
 
-Track this numerical question under [TopoMT #180](https://git.uibcdf.org/MolI/topomt/issues/180).
-First retain the failed triangle, opening, strip, cut and unrounded
-bounds using a small planar subdivision control. Compare exact
-degeneracy, cancellation and enclosure widths at increasing precision.
-Keep the rejection in force. There is no evidence here of a provider
-defect or a failed wet connection.
+**Follow-up under [TopoMT #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+The [planar replay](lattice_opening_bands.md) reproduced a width
+failure on two legal triangles. Direct area evaluation on a proven
+free triangle now passes all 232 candidate triangle supports with the
+original budget. The 49 physical aperture profiles agree on both grids.
+The old provider run remains incomplete. There is no evidence here of
+a provider defect or a failed wet connection.
 
 ## What actually tests the mesh?
 
