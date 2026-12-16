@@ -25,8 +25,14 @@ For the full mask the entire free central plane is removed. Withhold a
 route and a missing bypass can instead remain unresolved. The guard in
 [test_lattice_lanes.py](../../tests/test_lattice_lanes.py) also rejects
 incorrect wall ownership even when total area agrees. These are supplied
-cuts. Keep #179 partial for localization, the two Y cuts and the
-[next bent control](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+cuts.
+
+**16 December 2026 · Bent arms.** The [open U](../DFND/u_sections.md#disjoint-volumes-and-repeated-visits)
+holds the same top pair fixed while adding a third opening. The
+complete path revisits three layers. The accounting recovers all
+volume and wall shares and retains those visits separately. Keep
+#179 partial for the [withheld-height experiment](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation),
+the two Y cuts and general junction localization.
 
 ## What
 

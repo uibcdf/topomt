@@ -362,10 +362,12 @@ tests a continuous opening, a zero-length closure and an obligatory
 band. The [fixed-endpoint follow-up](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
 checks four supplied routes and all 16 lane masks. A witness proves
 a bypass. Necessity requires a verified separator for the stated pair.
-Carry the volume and per-atom checks to the [U bend](u_sections.md).
-Prevent double counting when two arms revisit the same slab. Keep
-uncertain lengths and shared space explicit.
-Keep the extra work outside routine detection.
+The [U bend](u_sections.md#disjoint-volumes-and-repeated-visits)
+recovers every coarse volume and per-atom wall contribution after
+refinement. A layer visited twice counts once in space. Keep the
+small strip around the split explicit. Next estimate the first
+connection between upper anchors as the slab grows, with the
+reference heights withheld. Keep this work outside routine detection.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

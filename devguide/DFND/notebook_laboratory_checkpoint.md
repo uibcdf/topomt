@@ -247,15 +247,35 @@ covered 474 pages and 173090 links. The new route experiment covers
 Python only. Leave cross-backend replay with #179 and full-suite,
 installation and CI validation with the [normal checkpoint](../forgejo_receiving_2026_11_20.md).
 
+**Bent arm accounting, 2026-12-16.** The [open U follow-up](u_sections.md#disjoint-volumes-and-repeated-visits)
+checks two supplied paths of identical geometry with two and three
+mouths. Thirteen ordered visits use ten spatial bins. Both upper-arm
+volumes agree with the independent validator. About 0.81% of the
+side window can be reached from both arms at fixed height. The
+entire opening can be reached from either arm in 3D. Access depends
+on the permitted motion. The whole parent and its two or three
+mouths retain the existing registration policy.
+
+The 82 selected tests cover the U, earlier lanes, wall sections,
+paths, boundary passage, the BenchLab reader and report consistency.
+Ruff and scoped mypy passed for the four Python files. The executed
+[arm notebook](../../docs/content/benchlab/synthetic/open_u_channel/arm_support.ipynb)
+and four supporting downloads match the local site at `674cf0f`.
+The strict Sphinx build used the same local extension setup as
+the lattice. The site check covered 476 pages and 174738 links.
+The new study covers Python. Cross-backend replay remains under
+#179 and the full suite, installation and CI remain with the
+[normal checkpoint](../forgejo_receiving_2026_11_20.md).
+
 **Next.** Continue [step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-under #179 on the [open U and its side window](u_sections.md).
-Both arms can intersect one plane. Predict which wall and hull portions
-can be assigned separately and where the arms share space. Keep the
-shared portion once, verify sums against the whole and test moving the
-cuts. Check both beveled turns before assigning an arc interval.
-Keep ambiguous side access unresolved. Use [cheap witnesses](oblique_window.md#cost-and-evidence-for-a-simpler-choice)
-before a requested connectivity check. Automatic localization and the
-groove interpretation remain open.
+under #179. Hide the U split and window thresholds from the estimator.
+Given the top openings and their common plane, lower a plane parallel
+to it and track when the top anchors first connect in the growing
+slab. Use a cheap path witness for connection and a checked separator
+for disconnection. Verify both bracket ends independently. Compare
+with the horizontal section event only after the estimate. A slab
+can contain a detour outside the section. Keep unresolved intervals,
+tilted cuts, the two Y cuts and the groove interpretation separate.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

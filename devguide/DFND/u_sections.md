@@ -129,6 +129,86 @@ The [tilted U study](u_tilt.md) returns to the same side window.
 The horizontal cut and two secants at 5.5 Å all miss an interval
 of tilted planes that let the probe reach the window from the left.
 
+## Disjoint volumes and repeated visits
+
+**16 December 2026 · [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+The [predictions](../../docs/content/benchlab/synthetic/open_u_channel/arm_protocol.md)
+in `7c36a57` use the earlier split height. The [arm notebook](../../docs/content/benchlab/synthetic/open_u_channel/arm_support.ipynb)
+and [two profiles](../../docs/content/benchlab/synthetic/open_u_channel/index.md#what-changes-when-we-open-a-side-window)
+in `674cf0f` use the same original and edited systems. Both retain
+one `Channel`. Both top mouths retain their area. In the edited U
+the right window is a third `Mouth`. Each ID belongs to its own query.
+
+Keep all atoms and clip only the domain above the chosen height.
+At 6.083 Å both upper anchors belong to one checked region. At
+6.084 Å they belong to two different regions. In the second model
+the upper part of the window stays with the right region. These
+are 3D checks on restricted domains. The row proof above supplies
+the separate horizontal access decision. A path in an upper slab
+can change height. A path in a horizontal plane cannot.
+
+| Free part | Original volume (Å³) | With window (Å³) | Original wall (Å²) | With window (Å²) |
+| --- | ---: | ---: | ---: | ---: |
+| Below 6.083 Å | 106.20162 | 110.44444 | 131.36956 | 138.05578 |
+| Strip between cuts | 0.02537 | 0.03225 | 0.04374 | 0.05547 |
+| Upper left | 54.70793 | 54.70793 | 74.17352 | 74.17352 |
+| Upper right | 54.70793 | 83.73251 | 74.17352 | 94.34599 |
+| Whole | 215.64285 | 248.91713 | 279.76034 | 306.63076 |
+
+Volumes refer to center space and walls to exposed expanded spheres.
+The [box partition](../../devtools/benchlab/corridor_bins.py) checks
+the clipped vertices against the power-cell support. A separate
+integration over the full hull checks volume, hull area, total wall
+and the wall of each source atom. The coarse partition leaves a
+0.25 Å strip. Subdividing it leaves only 0.001 Å between the bounds.
+Each coarser value is recovered, including the wall splits. Both
+integrations use the same flux primitives. The validator independently
+constructs and checks the upper region partition and its volume
+allocation. The analytic width integral checks the small window area
+without these flux primitives.
+
+The window area is 7.363773 Å². Halting the integral at the two
+cuts gives 0.059540 and 0.060303 Å², rounded. The original row
+barrier at `z = 9 − h` lies between them. As a follow-up, evaluating
+the primitive at both outward bounds of that root places the fraction
+reachable from both arms at fixed height between **0.809415% and
+0.809416%**. The interval follows from monotonicity of cumulative
+area. This refinement leaves the strip in the volume table unassigned.
+In 3D the whole window remains reachable from either arm.
+
+Each visit starts and ends at an exact parameter of a path segment.
+Arc lengths use outward square roots. The 23.297056 Å path crosses
+the 4.8 Å plane at both bevel midpoints, 8.648528 Å apart along
+the path. It visits ten spatial bins in thirteen intervals. Three
+layers occur twice. Reversal preserves the lengths and reverses
+the visit order. A positive segment shared by two bins or an
+isolated contact with an extra bin requires separate treatment.
+The current reader rejects those cases.
+
+### Reproduce the arm experiment
+
+In an empty scratch directory `T` run the two studies sequentially.
+The [tests](../../tests/test_u_arm_support.py) pin the two archive
+hashes, replay the current strict path and public mouth assignments,
+and check the saved integrals. The full commands below rebuild
+the two 3D certificates per system.
+
+```bash
+python -m devtools.benchlab.u_arm_support original "$T/arm_original_v1.json.gz"
+python -m devtools.benchlab.u_arm_support window "$T/arm_window_v1.json.gz"
+python -m pytest --receptor=llm tests/test_u_arm_support.py tests/test_u_sections.py
+```
+
+The default 128-bit volume run on the upper window domain left the
+requested precision unresolved. The [study](../../devtools/benchlab/u_arm_support.py)
+uses 256 bits with a 512-bit retry available. Both final cases resolved
+at 256 bits. The required width stayed at $10^{-12}$ nm³ for volume
+and $10^{-12}$ nm² for area. On one CPU the original took 161.00 s
+and 182464 KiB peak RSS. The window took 158.76 s and 182284 KiB.
+These measurements include the reference calculations. The new
+experiment uses Python strict clipping. The earlier two-backend
+section comparison covers its own scope.
+
 ## Reproduction
 
 The predictions and inputs were fixed at `b3d19d1`. The estimator and
