@@ -15,6 +15,16 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Route intervals, 16 December 2026.** The [straight passage study](../DFND/route_enclosure.md)
+recovers all eleven reference profiles using the strict DFN and steric
+model. A bridge between two lateral exits survives only when the two
+projections remain separate. Four blocked directions leave an interval
+of uncertain enclosure where diagonal witnesses establish escape. All
+36 physical openings retain their owner in the parent depth profiles.
+Preserve each interval, the receiving opening and any uncertainty in
+the morphology discussion. Transfer to a curved route and the public
+catalogue decision remain open.
+
 **Fixed end windows, 15 December 2026.** The [nine controls](../DFND/square_window_passage.md)
 and [two notebooks](../../docs/content/benchlab/synthetic/square_window_passage/index.md)
 complete the proposed entrance extension. One through-route can change

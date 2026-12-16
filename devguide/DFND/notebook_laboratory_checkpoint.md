@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-15.** The indicator counts completed stages or studies. Each row
+**2026-12-16.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -116,9 +116,18 @@ openings. Two locally split cells each have three verified regions.
 The first added layer changes the public family. The fourth blocks
 sideways escape at the midpoint. Only the seventh closes the sides.
 
-**Next under #180.** Discuss whether to describe enclosure on route
-intervals before deciding on whole-region morphology. The two four-layer
-controls have equal total enclosure but opposite midpoint access.
+**Route enclosure, 2026-12-16.** The [straight route study](route_enclosure.md)
+recovers the axial profiles on all nine prisms and two new controls
+without a supplied axis. Both strict backends match all 36 openings.
+The two-gap control retains a 4.798 Å interior bridge. Four blocked
+normal directions leave 1 Å unresolved until diagonal paths prove escape.
+These are developer controls within #180. The stage counts are unchanged.
+
+**Next under #180.** Discuss how to preserve the position, extent and
+opening ownership of confinement before deciding on whole-region
+morphology. For transfer to a bent passage, first define independent
+sections and test whether an exit on a neighboring arm can be reached
+within the same section.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

@@ -315,6 +315,13 @@ lattice. The old provider run remains incomplete. Keep the physical
 wall and the carrier inventory distinct. Dividing the interior volume and
 curved walls between stations on a curved route remains a separate step.
 
+The [straight route experiment](route_enclosure.md) measures the
+enclosed stretches and escapes to specific openings on eleven right
+prisms. When adapting the measurement to curved routes, require a
+declared transverse section and test access from the selected path.
+An exit visible in the same plane may belong to a separate arm.
+Keep unresolved intervals separate from measured confinement.
+
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or
 closure condition, objective, algorithm, path coordinates and units,
