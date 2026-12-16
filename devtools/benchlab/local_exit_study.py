@@ -133,6 +133,11 @@ def observe_profile(
     """
     model = model_for(case, probe_A)
     topo, data, public_model = _receive(case, probe_A, backend, model)
+    return _observe_received(case, probe_A, backend, model, topo, data, public_model)
+
+
+def _observe_received(case, probe_A, backend, model, topo, data, public_model):
+    """Repeat the fixed transect on the supplied strict result."""
     graph = data.dfn.region_graph
     families = catalog_topology._check_public(topo, topo.dfnd.dfn.region_graph)
     axis = 'xyz'.index(PROTOCOL[case]['axis'])
