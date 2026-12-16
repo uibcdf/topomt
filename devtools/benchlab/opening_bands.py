@@ -36,12 +36,16 @@ def slices(parts: list[tuple], axis: int, shift: F) -> dict[int, _Interval]:
     ------
     ValueError
         An invalid coordinate or shift was supplied.
+    ArithmeticError
+        The area bounds fail the surface budget. The error includes the
+        strip and the clipped triangle contributing the widest interval.
     """
     if axis not in range(3) or shift not in SHIFTS:
         raise ValueError('Unregistered band axis or shift')
     normal = tuple(int(k == axis) for k in range(3))
     opposite = tuple(-x for x in normal)
     out: dict[int, _Interval] = {}
+    widest: dict[int, tuple] = {}
     for triangle, center, weight in parts:
         # Half-open indexing assigns a face in a cutting plane to the
         # upper band. Shared edges of other triangles have measure zero.
@@ -52,8 +56,26 @@ def slices(parts: list[tuple], axis: int, shift: F) -> dict[int, _Interval]:
             polygon = _clip(polygon, (*normal, lo + WIDTH))
             for j in range(1, len(polygon) - 1):
                 tri = (polygon[0], polygon[j], polygon[j + 1])
-                out[i] = out.get(i, _exact(0)) + _triangle(tri, center, weight)
-    return {i: _area(a) for i, a in sorted(out.items()) if a.upper or a.lower}
+                part = _triangle(tri, center, weight)
+                out[i] = out.get(i, _exact(0)) + part
+                width = part.upper - part.lower
+                if i not in widest or width > widest[i][0]:
+                    widest[i] = width, tri, center, weight, part
+    result = {}
+    for i, area in sorted(out.items()):
+        if not (area.upper or area.lower):
+            continue
+        try:
+            result[i] = _area(area)
+        except ArithmeticError as error:
+            _, tri, center, weight, part = widest[i]
+            error.add_note(
+                f'axis={"xyz"[axis]}, shift={shift} nm, band={i}, area={area} nm², '
+                f'widest fragment={part} nm², triangle={tri} nm, '
+                f'center={center} nm, squared radius={weight} nm²'
+            )
+            raise
+    return result
 
 
 def _by_patch(model, graph):
@@ -121,7 +143,11 @@ def opening_areas(model: Model, graph: dict, axes: str) -> dict[int, dict]:
         bands = {}
         for axis in axes:
             for shift in SHIFTS:
-                areas = slices(pieces, 'xyz'.index(axis), shift)
+                try:
+                    areas = slices(pieces, 'xyz'.index(axis), shift)
+                except ArithmeticError as error:
+                    error.add_note(f'opening={opening["id"]}, model={model.digest}')
+                    raise
                 if not agree(total, _sum(areas.values())):
                     raise ArithmeticError('Bands do not cover their opening')
                 bands[axis + (' shifted' if shift else '')] = areas

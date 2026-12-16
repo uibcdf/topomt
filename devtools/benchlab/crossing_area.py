@@ -12,7 +12,8 @@ from devtools.reference_validator.verify._interval import (
     _outward,
     _sqrt,
 )
-from devtools.reference_validator.verify.edge_volume import _angle
+from devtools.reference_validator.verify.edge_volume import _angle, _face_minimum
+from devtools.reference_validator.verify.geometry import _squared
 from topomt._ackredit import attributed
 from topomt.dfnd.core.mesh_seams import _area, _intersection
 from topomt.dfnd.core.probe_regions import ProbeAtlas, _cap, cross, dot, sub
@@ -37,11 +38,19 @@ def _triangle(triangle, center, weight):
     a, b, c = (sub(p, center) for p in triangle)
     normal = cross(sub(b, a), sub(c, a))
     n2 = dot(normal, normal)
-    if not n2 or max(dot(v, v) for v in (a, b, c)) <= weight:
+    distances = tuple(dot(v, v) for v in (a, b, c))
+    if not n2 or max(distances) <= weight:
         return _exact(0)
     radius2 = weight - Fraction(dot(a, normal) ** 2, n2)
-    if radius2 <= 0:
-        return _sqrt(n2, BITS) / _exact(2)
+    if radius2 <= 0 or (
+        min(distances) >= weight
+        and _squared(_face_minimum(center, triangle), center) >= weight
+    ):
+        # No positive disk overlap. Avoid cancellation on short cut edges.
+        # Scale the dyadic resolution with the norm for very small triangles
+        # while keeping the denominators of long area sums powers of two.
+        deficit = max(0, n2.denominator.bit_length() - n2.numerator.bit_length())
+        return _sqrt(n2, BITS + (deficit + 1) // 2) / _exact(2)
     # In plane coordinates x relative to the projected disk center, use
     # x (1 - R²/|x|²)/2 outside and zero inside. The field vanishes on the
     # circle and has unit exterior divergence, so only straight edges remain.
