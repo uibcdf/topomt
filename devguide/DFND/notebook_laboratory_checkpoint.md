@@ -75,19 +75,30 @@ found 68 matching tetrahedron inventories and nine explicit ties.
 The [second snapshot](tetrarex_symbolic_replay.md) resolved all 77
 with an explicit symbolic order. Wet component, opening and public
 feature counts agree on nine selected profiles. Dry banks change.
-Keep adoption deferred pending a published source, provenance,
-failure policy and a measured graph-level benefit.
+The provider has published both source revisions internally. Keep
+SciPy as the default and defer further TetraRex runs during development.
+The [two provider proposals](mesh_sections.md#decisions-and-ownership)
+cover incident cell location and the final subdivision of tied cells.
+Adoption still needs provenance, a failure policy and a measured
+graph-level benefit.
 The [edge lookup correction](../archive/dfnd_edge_identity.md)
 preserves the first-appearance IDs. Reconstruct historical edge records
 before interpreting atom selections, lengths or incidence.
 
-**Next under #180.** Freeze the same physical targets across alternative
-triangulations before comparing confinement. Start with the groove
-and the [fixed wall sections](wall_sections.md). Check identical probe
-positions, local escape, exposed atom areas and open hull areas within
-their respective error bounds. Reuse the controls on the paired cubic
-lattices before proposing a catalogue decision. Keep the original
-SciPy evidence and the experimental provider separate.
+**Fixed physical targets, 2026-12-15.** The [mesh study](mesh_sections.md)
+matches the groove stations, openings and all 338 wall approaches on two
+meshes. At 2.2 Å the union of SciPy wet vertices misses 22 of 40 atoms
+with positive wall area, accounting for 23.83% of that area. Both
+SciPy lattices at 0.4 Å recover all 49 openings and all 61 wall atoms.
+The alternative regular lattice passed the station checks. Its area
+integration stopped at an unresolved strip. The displaced lattice used
+SciPy only.
+
+**Next under #180.** Isolate the [strip integration question](mesh_sections.md#lattice-controls)
+with small planar controls in BenchLab. Retain unrounded bounds and
+keep the rejection threshold. Review the difference between carrier
+atoms, limiting contacts and positive wall patches with the maintainer.
+Keep both lattice labels and the groove interpretation open for review.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
