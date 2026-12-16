@@ -214,13 +214,48 @@ a detour at the last two. The central band was derived after the first
 crossing run. Tests include contact and neighboring positions on both
 sides of the band. This does not qualify a general confinement detector.
 
+**Four alternatives with fixed endpoints, 2026-12-16.**
+The [lane protocol](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes_protocol.md)
+in `ae4a235` precedes the [measurements](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md#could-the-probe-bypass-a-blocked-lane)
+in `d453640`. At 1.875 Å every path between the two selected points
+must traverse the central band. Each of its four lanes admits a bypass.
+The independent slab check finds 4, 4 and 1 connected regions at
+thicknesses 3.125, 3.750 and 4.375 Å. Widening the observation region
+allows lateral transitions beyond the tangencies. The whole block
+retains one `Percolating` with 24 physical openings throughout this
+fixed-probe experiment.
+
+Rebuild with a fresh output in `T`. The [study](../../devtools/benchlab/lattice_lanes.py)
+uses the Python strict DFN and [box partition](../../devtools/benchlab/corridor_bins.py).
+The [tests](../../tests/test_lattice_lanes.py) pin the saved bytes and replay
+the geometric results, allowing local graph IDs and attribution to vary.
+
+```bash
+python -m devtools.benchlab.lattice_lanes "$T/lanes_v1.json.gz"
+python -m pytest --receptor=llm tests/test_lattice_lanes.py
+```
+
+One complete archive took 10.48 s and 167184 KiB peak RSS on one CPU.
+This includes verification, three slab checks and two refinements.
+The experiment adds no work to ordinary DFND calls. The 60 selected
+tests covered lanes, passage, wall sections, paths, the BenchLab reader
+and report consistency. Ruff and scoped mypy passed for the three new
+Python files. The [route notebook](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes.ipynb)
+ran separately. Sphinx used its saved output and local extensions from
+`topomt-dev` where absent in `MolI_dev@3.14`. The local site check
+covered 474 pages and 173090 links. The new route experiment covers
+Python only. Leave cross-backend replay with #179 and full-suite,
+installation and CI validation with the [normal checkpoint](../forgejo_receiving_2026_11_20.md).
+
 **Next.** Continue [step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-under #179. Register wall patches and disjoint volumes along a supplied
-path. Contrast an obligatory stretch with a bypass and keep ambiguous
-side access unresolved. Use [cheap witnesses](oblique_window.md#cost-and-evidence-for-a-simpler-choice)
-before a requested connectivity check. Review carrier atoms, limiting
-contacts and positive wall patches before promoting any new finding.
-Automatic localization and the groove interpretation remain open.
+under #179 on the [open U and its side window](u_sections.md).
+Both arms can intersect one plane. Predict which wall and hull portions
+can be assigned separately and where the arms share space. Keep the
+shared portion once, verify sums against the whole and test moving the
+cuts. Check both beveled turns before assigning an arc interval.
+Keep ambiguous side access unresolved. Use [cheap witnesses](oblique_window.md#cost-and-evidence-for-a-simpler-choice)
+before a requested connectivity check. Automatic localization and the
+groove interpretation remain open.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

@@ -18,6 +18,16 @@ supersedes: []
 Stage 5 of the [development plan](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them)
 specifies the implementation and acceptance tests for junctions, virtual cuts and alternative routes.
 
+**16 December 2026 · Fixed endpoints.** The [four lanes](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md#could-the-probe-bypass-a-blocked-lane)
+test virtual cuts within one `Percolating`. For 15 of the 16 masks,
+including the empty mask, a verified route avoids the selected lanes.
+For the full mask the entire free central plane is removed. Withhold a
+route and a missing bypass can instead remain unresolved. The guard in
+[test_lattice_lanes.py](../../tests/test_lattice_lanes.py) also rejects
+incorrect wall ownership even when total area agrees. These are supplied
+cuts. Keep #179 partial for localization, the two Y cuts and the
+[next bent control](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+
 ## What
 
 For a single finite wet component, locate the region where distinct corridors

@@ -287,7 +287,9 @@ and bend sections](transverse_apertures.md) measure area, centroid,
 widths and centered disk radius. The smallest sampled area changes
 station with tangent scale. The [uniform, tapered and paired controls](feature_depth_and_sections.md)
 separate supplied windows from the outlet and a downstream constriction.
-Next retain disjoint volume bins and localized wall support. The
+The [four lanes](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes.ipynb)
+now retain disjoint volume bins and localized wall support in a straight
+band with shared approaches. The
 [single-opening controls](feature_depth_and_sections.md#continue-beyond-channels)
 separate loss of access from loss of fit. The [opening survey](opening_shape.md)
 now measures the free hull area by strip and the expanded spherical
@@ -357,9 +359,12 @@ supports can stay fixed while probe access changes.
 For one pair of boundary sets first record the finite owners. Then
 evaluate specified routes separately. The [full cubic block](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
 tests a continuous opening, a zero-length closure and an obligatory
-band. Next assign volume and wall patches to disjoint intervals of a
-supplied corridor. Keep uncertain lengths explicit and compare a path
-with an alternative through the same parent before inferring necessity.
+band. The [fixed-endpoint follow-up](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+checks four supplied routes and all 16 lane masks. A witness proves
+a bypass. Necessity requires a verified separator for the stated pair.
+Carry the volume and per-atom checks to the [U bend](u_sections.md).
+Prevent double counting when two arms revisit the same slab. Keep
+uncertain lengths and shared space explicit.
 Keep the extra work outside routine detection.
 
 **Decision, 14 December 2026.** A channel can support several routes.
