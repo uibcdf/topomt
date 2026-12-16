@@ -124,3 +124,89 @@ both indexes and strict single-worker HTML passed. The notebook and
 four data downloads reproduced the saved tables and PNG byte for byte.
 The [normal checkpoint route](../forgejo_receiving_2026_11_20.md)
 retains full-suite, distribution and platform qualification.
+
+## Short entrances and a broad interior
+
+**15 December 2026 · [#180](https://git.uibcdf.org/MolI/topomt/issues/180) ·
+exploratory follow-up.** A probe of radius 0.4 Å can cross either
+lattice in a straight line from each of the twelve inner windows
+to the shared opening. Each line passes through a laterally enclosed
+stretch near its entrance. Farther in, the probe can move between
+neighboring lines. This occurs even in the regular lattice with zero
+impermeable boundary triangles.
+
+### Follow one entrance
+
+Use the four central squares on each of the three grids. In the
+[original observations](../../docs/content/benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+these have both indices in $\{2,3\}$. Let $s$ be the Cartesian
+coordinate increasing into the lattice from the selected grid.
+The stations below use that coordinate in Å. The actual hull crossing
+varies with the window in the displaced lattice.
+
+| Support along each line | Check on both received models |
+| --- | --- |
+| From the archived window point to the opposite hull along $+s$ | Exact clearance against all 61 expanded atoms on the entire segment. Both endpoints are hull intersections. |
+| $-7.75\le s\le-6.90$ | The line runs inside a square prism. All four side walls are blocked across the full 0.85 Å, exceeding one probe diameter. |
+| $s=-5.75$ | The four lines on a grid connect by four free transverse segments, one for each edge-adjacent pair. |
+| $s=-5.40$ | Each line has entered a volume from which the whole positive octant leads directly to the shared exit. |
+
+The prism uses the nominal square edges at $-4.5,-1,2.5$ Å in the
+two transverse coordinates. Check that the line lies strictly inside
+the square and all eight prism corners lie strictly inside the actual
+convex hull. Bisect each lateral rectangle across its transverse span.
+For each half, find one expanded ball that strictly contains its four
+corners. Convexity blocks the entire rectangle. Thus a probe staying
+in the stated slab cannot leave the square laterally, even along a
+curved path. The subsequent links prove that the lines can communicate
+by the later station. The first coordinate at which this happens is
+undetermined. The other 36 small windows remain outside this test.
+
+### How much of the interior offers direct escape?
+
+The original cut at $-4$ Å allows the same comparison at both probe
+radii. At 0.4 Å the separating-coordinate argument above also holds at
+$-5.4$ Å on both models. The larger clipped volume contains the same
+reference point, hence its positive rays reach the same connected
+opening. Divide its exact volume by the original free-volume interval.
+The bounds below apply to this specific subset. Other points may
+admit direct escape too.
+
+| Lattice | Volume of the subset (Å³) | Share of free volume |
+| --- | ---: | ---: |
+| Regular | (1032.998, 1032.999) | (73.31%, 73.32%) |
+| Displaced | (1058.382, 1058.383) | (73.76%, 73.77%) |
+
+The tighter cut fails the separation test at 1.4 Å. Retain the
+original four archives and the common-cut comparison. These volumes
+measure spatial support. Exit probabilities would require a choice
+of starting distribution and dynamics.
+
+### Consequence for the catalogue review
+
+A route between distinct openings can have a confined entrance and
+then pass through a broadly exposed region. A rule requiring only one
+enclosed probe diameter would accept all 24 tested routes. The
+[tube control](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
+has an independently supported barrier in its **interior**. Compare
+where confinement starts, how far it persists and where lateral escape
+becomes possible. Keep the extent of each observation with the route.
+Neither a maximum enclosed length nor a label for either whole lattice
+follows from the entrance checks.
+
+Reproduce with the [lattice tests](../../tests/test_lattice_exposure.py)
+in the development environment. They check the frozen hashes, cuts,
+walls, axial paths and transverse links. The ownership replays in
+the same file check the correspondence between the archived points
+and the DFND openings.
+
+```bash
+python -m pytest --receptor=llm tests/test_lattice_exposure.py
+```
+
+On Ixtlilton the two lattice test files and reporting checks passed
+all 19 tests in 35.45 s on one idle-priority CPU. Peak RSS was
+327560 KiB. Ruff, focused mypy and the offline indexes passed.
+The public catalogue, frozen observations and query defaults remain
+unchanged. Full-suite and release checks remain on the
+[checkpoint route](../forgejo_receiving_2026_11_20.md).

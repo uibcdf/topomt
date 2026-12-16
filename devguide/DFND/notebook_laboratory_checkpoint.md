@@ -101,10 +101,18 @@ measuring an entirely free triangle directly. Both diagonals of every
 cyclic quadrilateral preserve all 49 aperture profiles. Keep the old
 incomplete provider run separate. No new TetraRex execution is needed.
 
+**Window interiors, 2026-12-15.** At 0.4 Å the [four central windows
+per grid](lattice_exposure.md#short-entrances-and-a-broad-interior)
+in both lattices have enclosed entrance stretches longer than one
+probe diameter. Neighboring paths connect farther inside. A cut
+specific to this radius certifies direct escape over the positive
+octant from more than 73% of the free volume. Keep the earlier
+common cut when comparing radii.
+
 **Next under #180.** Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
-to weigh the zero-face rule against the continuous escape evidence.
+to weigh the zero-face rule against local enclosure and direct escape.
 Keep both labels and the groove interpretation open until that review.
 
 **Earlier contact review, 2026-12-15.** See

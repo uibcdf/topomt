@@ -48,16 +48,17 @@ SECTORS = {
 }
 
 
-def _direct_volume(model):
+def _direct_volume(model: Model, *, cut: F = F('-0.4')) -> F:
     # Past this cut, a nonnegative displacement preserves the separating
     # coordinate of every atom, even beyond the first hull intersection.
-    cut = F('-0.4')
+    if cut > min(ORIGIN):
+        raise ValueError('Clipped volume must contain the reference point')
     if any(min(a.center) + a.radius + model.probe >= cut for a in model.atoms):
         raise ValueError('Cannot certify escape in the positive octant')
     planes = domain_planes(model)
     if any(sum(p[:3]) * ORIGIN[0] >= p[3] for p in planes):
         raise ValueError('Expected the reference point strictly inside the hull')
-    # -5*x <= 2 in nm, in integer plane coordinates.
+    # Encode each lower bound in integer plane coordinates.
     k, d = -cut.denominator, -cut.numerator
     planes += ((k, 0, 0, d), (0, k, 0, d), (0, 0, k, d))
     polytope = _result(_vertices(planes, HullLimits()), planes)

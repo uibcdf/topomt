@@ -15,6 +15,16 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Entrance check, 15 December 2026.** The [inner windows](../DFND/lattice_exposure.md#short-entrances-and-a-broad-interior)
+give a counterexample to treating local confinement and broad exposure
+as mutually exclusive. At 0.4 Å all twelve tested lines in each lattice
+have 0.85 Å of certified lateral enclosure near the entrance. All
+neighboring lines on each grid communicate farther in. The common
+opening offers direct escape over a full octant from more than 73% of
+the free volume in each case. Distinguish an enclosed entrance from an
+enclosed interior when reviewing the two labels. The length here is a
+lower bound on a specific support. The catalogue decision remains open.
+
 **Fixed sections, 15 December 2026.** The [matched groove and lattice
 study](../DFND/mesh_sections.md) verifies the same groove contacts and
 apertures on two meshes. At 1.4 Å the union of wet vertices would
@@ -253,6 +263,33 @@ available with its owner, patches and optional mouth. Decide whether
 the public name `Channel` should continue to describe a topological
 family or be reserved for that stronger spatial interpretation.
 No new type, threshold or registration rule has been adopted.
+
+### Proposal after checking the inner windows, 15 December 2026
+
+For discussion with the maintainer, keep the two reported families
+as results of the original queries. Describe each lattice as one
+connected region with 49 openings at 0.4 Å. Attach the enclosed
+entrance and direct exposure evidence to their measured supports.
+Leave the morphology of the whole region open.
+
+* **Passage.** Measure lateral enclosure along a route between distinct
+  openings. Report its position relative to both entrances, length
+  and probe diameter. Before using it to support a channel, test
+  whether enclosure persists into the interior. A useful next control
+  would keep the entrance fixed and extend the surrounding walls
+  inward. Compare the resulting passage with the short entrance, the
+  enclosed tube and the exposed groove. Preserve unresolved intervals.
+* **Opening.** Let the reader find every connected exit on the parent,
+  with its patches and optional registered mouth. A connection between
+  two neighboring trajectories inside the hull is a different observation
+  from an escape to the exterior.
+* **Atoms.** Keep the mesh support and candidate lists available for
+  provenance. For each parent and radius, report a [limiting contact](../DFND/limiting_contacts.md)
+  separately and reserve the physical wall selection for atoms with
+  positive contact area on that support. Keep isolated and curve
+  contacts visible. An untested atom has unknown status. Check
+  ownership with separated gates and completeness with the groove
+  before using the selection to describe wall chemistry.
 
 ## Dry support and excluded positions, 15 December 2026
 

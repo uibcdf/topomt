@@ -5,19 +5,27 @@ import json
 from dataclasses import replace
 from fractions import Fraction as F
 from hashlib import sha256
+from itertools import product
 
 import pytest
 
 from devtools.benchlab import lattice_exposure as study
-from devtools.benchlab.local_exit_reference import STUDIES, model_for, receipt
+from devtools.benchlab.catalog_reference import catalog_hull_model
+from devtools.benchlab.catalog_topology import PDBS
+from devtools.benchlab.local_exit_reference import STUDIES, model_for, nm, receipt
 from devtools.benchlab.local_moments import _load
 from devtools.benchlab.probe_access_volumes import _sum
 from devtools.benchlab.regional_volumes import agree
 from devtools.benchlab.shape_study import agree as agree_shape
 from devtools.benchlab.wall_rays import along, hull_distance
+from devtools.reference_validator.power_contracts import domain_planes
 from devtools.reference_validator.verify._interval import _exact, _Interval, _pi, _sqrt
 from devtools.reference_validator.verify.edge_volume import _angle
-from devtools.reference_validator.verify.geometry import point_is_free
+from devtools.reference_validator.verify.geometry import (
+    _squared,
+    point_is_free,
+    segment_is_free,
+)
 from topomt.dfnd import available_dfnd_backends
 
 OBSERVATIONS = {
@@ -71,6 +79,102 @@ def test_octant_volume_and_rejection_of_unproven_escape():
     assert study._direct_volume(model) == expected
     with pytest.raises(ValueError, match='octant'):
         study._direct_volume(replace(model, probe=F('0.25')))
+
+
+def _archive(case, radius):
+    suffix, expected = OBSERVATIONS[case, radius]
+    raw = (STUDIES / study.DISPLACED / f'lattice_{suffix}_v1.json.gz').read_bytes()
+    assert sha256(raw).hexdigest() == expected
+    return json.loads(gzip.decompress(raw))
+
+
+@pytest.mark.parametrize(
+    'case,volume_A3,percent',
+    [(study.REGULAR, '1032.998', '73.31'), (study.DISPLACED, '1058.382', '73.76')],
+)
+def test_small_probe_direct_volume_extends_toward_grids(case, volume_A3, percent):
+    model = model_for(case, 0.4)
+    row = _archive(case, 0.4)
+    assert model.digest == row['source']['model']
+    volume = study._direct_volume(model, cut=nm(-5.4))
+    assert F(row['source']['direct_nm3']) < volume
+    assert F(volume_A3) < 1000 * volume < F(volume_A3) + F('0.001')
+    free = _load(row['moments'])[0]
+    assert (
+        F(percent) * free.upper < 100 * volume < (F(percent) + F('0.01')) * free.lower
+    )
+    # The original transect covered only 0.4 Å. Receive the larger
+    # probe from the full reference before checking the tighter cut.
+    ref = receipt(case)
+    large = next(p for p in ref['profiles'] if p['probe_angstroms'] == 1.4)
+    large_model = catalog_hull_model(PDBS[case], ref, large)
+    with pytest.raises(ValueError, match='octant'):
+        study._direct_volume(large_model, cut=nm(-5.4))
+    with pytest.raises(ValueError, match='reference point'):
+        study._direct_volume(model, cut=nm(0))
+
+
+def _interior(planes, point):
+    return all(
+        sum(x * n for x, n in zip(point, plane[:3], strict=True)) < plane[3]
+        for plane in planes
+    )
+
+
+def _check_lateral_walls(model, axis, i, j, start):
+    # The entire prism is inside the hull. Each half of each lateral
+    # rectangle lies inside one expanded ball by convexity.
+    axial = (nm(-7.75), nm(-6.9))
+    assert start[axis] < axial[0] and axial[1] - axial[0] > 2 * model.probe
+    grid = tuple(map(nm, (-4.5, -1, 2.5)))
+    spans: list[tuple[F, ...]] = [grid[i - 2 : i], grid[j - 2 : j]]
+    spans.insert(axis, axial)
+    planes = domain_planes(model)
+    assert all(_interior(planes, p) for p in product(*spans))
+    for k, (lo, hi) in enumerate(spans):
+        if k == axis:
+            continue
+        assert lo < start[k] < hi
+        across = 3 - axis - k
+        left, right = spans[across]
+        mid = (left + right) / 2
+        for edge, half in product((lo, hi), ((left, mid), (mid, right))):
+            bounds = list(spans)
+            bounds[k] = (edge,)
+            bounds[across] = half
+            corners = list(product(*bounds))
+            assert any(
+                all(
+                    _squared(p, a.center) < (a.radius + model.probe) ** 2
+                    for p in corners
+                )
+                for a in model.atoms
+            )
+
+
+@pytest.mark.parametrize('case', [study.REGULAR, study.DISPLACED])
+def test_inner_windows_have_local_walls_then_lateral_links(case):
+    model = model_for(case, 0.4)
+    source = _archive(case, 0.4)['source']
+    assert source['model'] == model.digest
+    for axis, label in enumerate('xyz'):
+        direction = study.SECTORS['+' + label]
+        across = {}
+        for i, j in product((2, 3), repeat=2):
+            window = source['openings'][f'negative_{label}_{i}_{j}']
+            start = tuple(map(F, window['witness_nm']))
+            _check_lateral_walls(model, axis, i, j, start)
+            # Continue into the direct-exit volume along this same line.
+            q = along(start, direction, nm(-5.4) - start[axis])
+            assert min(q) == nm(-5.4) and _interior(domain_planes(model), q)
+            reverse = study.SECTORS['-' + label]
+            assert along(q, reverse, hull_distance(model, q, reverse)) == start
+            end = along(q, direction, hull_distance(model, q, direction))
+            assert segment_is_free(model, start, end)
+            across[i, j] = along(start, direction, nm(-5.75) - start[axis])
+        for index in (2, 3):
+            assert segment_is_free(model, across[index, 2], across[index, 3])
+            assert segment_is_free(model, across[2, index], across[3, index])
 
 
 def _window(width, height, radius):
@@ -141,10 +245,7 @@ def test_displaced_opening_survives_covered_center_on_received_hull():
 @pytest.mark.parametrize('backend', available_dfnd_backends())
 @pytest.mark.parametrize('case,radius', OBSERVATIONS)
 def test_replay_lattice_ownership_and_geometry(case, radius, backend):
-    suffix, expected = OBSERVATIONS[case, radius]
-    raw = (STUDIES / study.DISPLACED / f'lattice_{suffix}_v1.json.gz').read_bytes()
-    assert sha256(raw).hexdigest() == expected
-    record = json.loads(gzip.decompress(raw))
+    record = _archive(case, radius)
     assert record['protocol'] == study.PROTOCOL
     assert {'dfnd', 'component_analysis', 'geometry'} <= {
         r['context']['method'] for r in record['scientific_attribution']['references']
