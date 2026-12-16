@@ -320,9 +320,12 @@ enclosed stretches and escapes to specific openings on eleven right
 prisms. The [U-shaped passage](u_sections.md) confirms why each
 station needs its own connected piece of the transverse section.
 All four oblique cuts contain a mouth that cannot be reached within
-the plane from the chosen station. Next compare tangent choices on
-a recovered bent route. Keep unresolved intervals separate from
-measured confinement.
+the plane from the chosen station. On the [recovered bend](bend_sections.md)
+two secants at a fixed position give different access to a terminal
+mouth. Retain the scale and normal of each section. Next use the
+U-shaped passage to distinguish sensitivity to lateral and terminal
+exits near a turn. Keep unresolved intervals separate from measured
+confinement.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

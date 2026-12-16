@@ -129,11 +129,19 @@ both arms can reach the new side window at the same height. At 7.5 Å
 only the right arm can. The two beveled turns in each model exclude
 the opposite mouth despite its presence in the same plane.
 
-**Next under #180.** Transfer the section check to the recovered
-route of the 120° tube. Compare tangent estimates at fixed positions
-and check the separate pocket independently. Discuss how to preserve
-the position, extent and opening ownership of confinement before
-deciding on whole-region morphology.
+**Recovered bend, 2026-12-16.** In the [120° tube](bend_sections.md)
+all 30 extra pieces on 26 interior planes lead to the separate pocket
+mouth. None of the 30 interior cuts gives the channel station an exit.
+Near the last mouth, 11 of 32 positions change intersection when the
+secant span doubles. At the one discordant pair selected for a full
+check, 0.28938 Å from the end, in-plane access also changes. Both
+constructions agree. The 3D channel retains its two mouths.
+
+**Next under #180.** Compare terminal and lateral access at fixed
+stations in the U with its known side window. Include secants that
+cross a turn and retain the original horizontal controls. Discuss how
+to preserve position, scale, extent and opening ownership of
+confinement before deciding on whole-region morphology.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

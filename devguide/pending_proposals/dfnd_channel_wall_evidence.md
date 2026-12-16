@@ -15,14 +15,21 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Recovered route, 16 December 2026.** In the [120° bend](../DFND/bend_sections.md)
+every extra piece on the 30 interior sections leads to a different
+topographic feature. Near the end, one tested pair changes access to
+the terminal mouth at a fixed point when the secant span doubles.
+Both geometric constructions agree on each plane. Keep the scale
+and distinguish terminal exposure from side openings. Test both
+against the U window before reviewing the morphology rule.
+
 **Bent sections, 16 December 2026.** The [U-shaped passage](../DFND/u_sections.md)
 and its three-mouth variant distinguish an exit in the plane from
 one reachable within the station's connected part of the plane.
 The added window serves both arms over only 0.166168 Å in height.
 The planar check matches the independent predictions on 20 sections.
 The 3D validator confirms the five openings across the two queries.
-Continue with section orientation on a recovered route. A general
-continuous length and the public catalogue decision remain open.
+A general continuous length and the public catalogue decision remain open.
 
 **Route intervals, 16 December 2026.** The [straight passage study](../DFND/route_enclosure.md)
 recovers all eleven reference profiles using the strict DFN and steric

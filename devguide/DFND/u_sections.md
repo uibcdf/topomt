@@ -120,10 +120,10 @@ path with a third exit. It leaves route selection, section orientation
 at a sharp turn and intervals between stations open. No public
 promotion rule changes.
 
-Next use the [120° tube](../../docs/content/benchlab/synthetic/curved_tube_120/index.md)
-with a recovered route. Compare alternative tangent estimates at the
-same stations, keep the separate pocket out of the channel and report
-any change of reachability before assigning a length to the result.
+The [120° tube follow-up](bend_sections.md) checks paired secants
+on a recovered route. The extra pieces on the interior cuts all
+belong to a separate pocket. Close to a terminal mouth changing the
+plane can change access at a fixed station.
 
 ## Reproduction
 
