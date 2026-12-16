@@ -138,6 +138,20 @@ before changing DFND.
 
 ## Replay and qualification
 
+**Replay on 16 December 2026.** The integral for fully exposed
+triangles changed at `f4be2c4`. Substituting just the previous
+triangle routine reproduced the original straight controls and
+the short-span midpoint of the bend exactly. Repeating all 108
+straight cuts and all 30 bend cuts with the current integrator
+tightened 12 and 350 rational intervals respectively. Every changed
+area, equivalent radius, centroid coordinate and principal width
+remains enclosed in its original interval. All other fields match
+exactly. The combined replay took 100.45 s and peaked at 165,348 KiB
+RSS on one CPU. The original files and digests remain fixed.
+[Regression tests](../../tests/test_aperture_study.py) require
+both containment and an exact digest of the current straight results
+and midpoint record. Overlap alone fails the check.
+
 Use a fresh task directory as `TMPDIR` with one CPU and one native
 thread, 2 GiB address space and 300 CPU seconds per measurement.
 

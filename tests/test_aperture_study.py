@@ -6,7 +6,7 @@ import pytest
 
 from devtools.benchlab import aperture_study as study
 from devtools.benchlab.aperture import Sections
-from devtools.reference_validator.model import Box, Model, point
+from devtools.reference_validator.model import Box, Model, point, record_digest
 
 
 def test_four_ring_reference_is_positive_until_contact():
@@ -52,6 +52,37 @@ STRAIGHT = '0a6f63e7bd033db34f65db03f12ab6c6e5bf43518089df975327c93f6992e3cc'
 BENT = '3994f639ffc5296b140a535f304a5bcefe20183e399c5183f63cf2d77054846a'
 
 
+def _check_replay(saved, replay, digest):
+    # The exposed-triangle integral changed at f4be2c4. Keep exact replay
+    # for this implementation and require refinement of the original bounds.
+    def compare(old, new, field=''):
+        if old == new:
+            return
+        if isinstance(old, dict):
+            assert old.keys() == new.keys()
+            for key, value in old.items():
+                compare(value, new[key], key)
+        elif isinstance(old, list) and old and isinstance(old[0], (dict, list)):
+            for a, b in zip(old, new, strict=True):
+                compare(a, b, field)
+        else:
+            assert field in {'area_nm2', 'equivalent_nm', 'centroid_nm', 'widths_nm'}
+            lo, hi = map(F, old)
+            lower, upper = map(F, new)
+            assert lo <= lower <= upper <= hi
+
+    compare(saved, replay)
+    assert record_digest(replay) == digest
+
+
+def test_replay_rejects_overlapping_but_wider_bounds_and_moved_stations():
+    for key in ('area_nm2', 'position_nm'):
+        old = {key: ['1', '3']}
+        new = {key: ['2', '4'] if key == 'area_nm2' else ['2', '3']}
+        with pytest.raises(AssertionError):
+            _check_replay(old, new, record_digest(new))
+
+
 @pytest.mark.parametrize('case,digest', [('straight', STRAIGHT), ('bend', BENT)])
 def test_archived_sections(case, digest):
     from hashlib import sha256
@@ -66,7 +97,11 @@ def test_archived_sections(case, digest):
     result = saved['results']
     if case == 'straight':
         assert saved['parent_sha256'] == study.study.PARENT
-        assert result == study.replay('straight')['results']
+        _check_replay(
+            result,
+            study.replay('straight')['results'],
+            '34c87d7872e3ee0f5893d9429b6ab5eea967bc82af7b82c6eee826553b7a5bdc',
+        )
         return
     assert saved['parent_sha256'] == study.BEND
     source = study._read(study.CASE / 'interior_bound_v1.json.gz', study.BEND)
@@ -104,7 +139,12 @@ def test_archived_sections(case, digest):
         stations[8]['position'], rows[7]['normal']
     )
     assert study.intersections(cut, path) == rows[7]['hits']
-    assert study._record(cut).items() <= rows[7].items()
+    replay = study._record(cut)
+    _check_replay(
+        {k: rows[7][k] for k in replay},
+        replay,
+        'c7c116b168c0616a2d7db4c15799dc96f2ce6616a92939e72fd5298dbc3aec73',
+    )
 
 
 def test_aperture_reader_without_checkout(tmp_path, monkeypatch):
