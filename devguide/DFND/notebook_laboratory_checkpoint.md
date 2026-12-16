@@ -56,16 +56,26 @@ has more wall and more open area than the tube at 1.4 Å. At 2.2 Å an
 end band of the open groove has free positions but zero free hull.
 Keep lateral escape as a separate test.
 
-Next, return to [swept body precision](sweep_refinement.md). Pick
-dry targets with known reach and a negative control from each passage.
-Set a useful width in physical units before refinement, compare the
-source and target contributions to uncertainty, and record time and
-memory before attempting whole-passage dry totals. Center volume and
-atomic contact area cannot substitute for swept volume.
+The [dry volume pilot](sweep_precision.md) now bounds the swept
+fraction inside an undecided tetrahedron with two affine cuts. At
+source depth 2 and target depth 12 the two positive controls meet
+all three width criteria. The two deep controls give exact zero.
+Next audit all 704 dry cells of the groove at 2.2 Å and 402 of the
+tube at 1.4 Å. First count proven exclusions and rank the remaining
+widths at low depth. Set a budget on the total and refine the largest
+contributors, retaining cells without shores and reporting unresolved
+widths. These are mesh-specific volumes.
 Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
+
+**Mesh identity, 2026-12-15.** The [TetraRex review](tetrarex_mesh_review.md)
+found 68 matching tetrahedron inventories and nine explicit ties
+across 77 synthetic PDBs. Keep adoption deferred pending tie handling
+and a measured graph-level benefit. The [edge lookup correction](../archive/dfnd_edge_identity.md)
+preserves the first-appearance IDs. Reconstruct historical edge records
+before interpreting atom selections, lengths or incidence.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

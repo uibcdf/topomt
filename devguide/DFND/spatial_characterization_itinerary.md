@@ -304,8 +304,10 @@ Before assigning walls to route intervals, use the [strict contract](strict_cont
 and [contact controls](dry_contacts_and_probe_reach.md). Distinguish a mesh
 neighbour, a patch admitting the centre, a point reached by the
 probe body and a curved wall limiting the centre.
-The strips assign hull area. Dividing the interior volume and curved
-walls between route stations remains a separate step.
+The [fixed bands](wall_sections.md) recover center volume, curved wall
+by atom and hull area on two grids. The [dry volume pilot](sweep_precision.md)
+measures the probe body separately. Dividing the interior volume and
+curved walls between stations on a curved route remains a separate step.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

@@ -38,8 +38,10 @@ recover the original area by atom and free hull by band on two grids
 for all four passage settings. At 1.4 Å the middle 9 Å of the open
 groove have more center wall than the corresponding tube segment.
 At 2.2 Å an end band of the open groove has no free hull. Neither
-observation alone establishes confinement. Public atom roles, precision
-for whole-passage dry sweeps and catalogue decisions remain open.
+observation alone establishes confinement. The [volume precision study](../DFND/sweep_precision.md)
+meets an absolute and two relative width budgets in one dry cell per
+passage, with a verified zero in each negative control. Public atom roles,
+precision for whole-passage dry sweeps and catalogue decisions remain open.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence
