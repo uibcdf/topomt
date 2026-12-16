@@ -15,13 +15,21 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Tilted U, 16 December 2026.** The [window study](../DFND/u_tilt.md)
+checks 44 trials on 28 planes. Both routine secants agree on all 12
+station decisions. At 5.5 Å on the left they miss an entire interval
+of tilts with access to the window. Near a turn an opposite terminal
+on the plane is blocked. Near an end a wider secant reaches the local
+terminal. Keep opening roles relative to the route. Before changing
+morphology, evaluate escape to each physical opening in slabs of
+increasing width around a fixed plane.
+
 **Recovered route, 16 December 2026.** In the [120° bend](../DFND/bend_sections.md)
 every extra piece on the 30 interior sections leads to a different
 topographic feature. Near the end, one tested pair changes access to
 the terminal mouth at a fixed point when the secant span doubles.
 Both geometric constructions agree on each plane. Keep the scale
-and distinguish terminal exposure from side openings. Test both
-against the U window before reviewing the morphology rule.
+and distinguish terminal exposure from side openings.
 
 **Bent sections, 16 December 2026.** The [U-shaped passage](../DFND/u_sections.md)
 and its three-mouth variant distinguish an exit in the plane from

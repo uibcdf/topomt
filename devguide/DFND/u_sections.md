@@ -125,6 +125,10 @@ on a recovered route. The extra pieces on the interior cuts all
 belong to a separate pocket. Close to a terminal mouth changing the
 plane can change access at a fixed station.
 
+The [tilted U study](u_tilt.md) returns to the same side window.
+The horizontal cut and two secants at 5.5 Å all miss an interval
+of tilted planes that let the probe reach the window from the left.
+
 ## Reproduction
 
 The predictions and inputs were fixed at `b3d19d1`. The estimator and

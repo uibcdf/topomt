@@ -155,12 +155,11 @@ and preserve differences between scales. A sample with no reachable
 outlet supports local enclosure in that plane. It cannot certify
 a length of enclosed passage or define a whole topographic feature.
 
-For the next test under #180 use the known side window of the U.
-At fixed points on the two arms compare terminal and lateral access
-under two secant scales against the known horizontal sections. Include
-positions where a secant spans a turn. Review that distinction with
-the maintainer before assigning morphology. The public catalogue
-and DFND remain unchanged.
+The [follow-up in the U](u_tilt.md) compares terminal and lateral
+access under two secant scales against known horizontal sections.
+It includes positions where a secant spans a turn. Review that
+distinction with the maintainer before assigning morphology.
+The public catalogue and DFND remain unchanged.
 
 ## Reproduction
 

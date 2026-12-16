@@ -322,10 +322,12 @@ station needs its own connected piece of the transverse section.
 All four oblique cuts contain a mouth that cannot be reached within
 the plane from the chosen station. On the [recovered bend](bend_sections.md)
 two secants at a fixed position give different access to a terminal
-mouth. Retain the scale and normal of each section. Next use the
-U-shaped passage to distinguish sensitivity to lateral and terminal
-exits near a turn. Keep unresolved intervals separate from measured
-confinement.
+mouth. In the [tilted U](u_tilt.md) two agreeing secants miss a
+range of orientations with lateral access. Retain the scale and
+normal of each section. Test the least departure from a reference
+plane needed to reach each opening in a slab of finite width.
+Separate the infimum from an attained escape and keep unresolved
+intervals separate from measured confinement.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

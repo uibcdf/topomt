@@ -137,11 +137,18 @@ secant span doubles. At the one discordant pair selected for a full
 check, 0.28938 Å from the end, in-plane access also changes. Both
 constructions agree. The 3D channel retains its two mouths.
 
-**Next under #180.** Compare terminal and lateral access at fixed
-stations in the U with its known side window. Include secants that
-cross a turn and retain the original horizontal controls. Discuss how
-to preserve position, scale, extent and opening ownership of
-confinement before deciding on whole-region morphology.
+**Tilted U sections, 2026-12-16.** All [44 trials on 28 planes](u_tilt.md)
+agree with independent full-width barriers or free paths. At 5.5 Å
+on the left, a horizontal cut and both routine secants miss the
+window. Tilts between 1.775° and 7.100° (rounded) reach it. At 6 Å
+the horizontal cut gives access from both arms and both secants
+block it. The two upper mouths remain terminals of the chosen path.
+
+**Next under #180.** Test the [minimum departure from a fixed plane](u_tilt.md#what-to-test-next)
+needed to reach each physical opening. Start with horizontal slabs in
+the U at 5.5, 6 and 7.5 Å. Keep contact, artificial cut faces and
+access at the infimum explicit. Discuss position, scale, extent
+and opening ownership before deciding on whole-region morphology.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
