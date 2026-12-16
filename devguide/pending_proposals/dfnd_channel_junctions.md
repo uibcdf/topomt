@@ -30,8 +30,13 @@ cuts.
 **16 December 2026 · Bent arms.** The [open U](../DFND/u_sections.md#disjoint-volumes-and-repeated-visits)
 holds the same top pair fixed while adding a third opening. The
 complete path revisits three layers. The accounting recovers all
-volume and wall shares and retains those visits separately. Keep
-#179 partial for the [withheld-height experiment](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation),
+volume and wall shares and retains those visits separately.
+
+**16 December 2026 · First connection.** The [withheld-height experiment](../DFND/u_sections.md#finding-the-first-connection-from-the-upper-face)
+recovers the U transition in both models and preserves it when
+the whole-domain check is deferred. A first connection for a pair
+of openings describes one sweep. Keep #179 partial for the
+[four-window sweep](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation),
 the two Y cuts and general junction localization.
 
 ## What

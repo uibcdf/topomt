@@ -267,15 +267,33 @@ The new study covers Python. Cross-backend replay remains under
 #179 and the full suite, installation and CI remain with the
 [normal checkpoint](../forgejo_receiving_2026_11_20.md).
 
+**Withheld split height, 2026-12-16.** The [U search](u_sections.md#finding-the-first-connection-from-the-upper-face)
+recovers the same 6.08308382 Å limiting height from both pairs of
+upper anchors. It selects the points from the top face and uses
+neither the prescribed route nor the row thresholds. All 62 midpoint
+decisions agree with 3D clipping. The four independent end checks
+agree before and after deferring full-domain work. A lower plane
+can close again while the slab retains a path above it.
+
+At `b985050` the 71 focused tests cover the new search, both U
+studies, departures, oblique windows, readers and report consistency.
+Ruff and scoped mypy passed for the four Python files. The executed
+[first-connection notebook](../../docs/content/benchlab/synthetic/open_u_channel/first_join.ipynb),
+PDB, archive and figure match the local site. Sphinx used the same
+extension setup as the preceding study. The site check covered 478
+pages and 176392 links. Keep Python-only study scope, #179 and the
+[regular checkpoint](../forgejo_receiving_2026_11_20.md) for cross-backend,
+full-suite, installation and CI checks.
+
 **Next.** Continue [step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-under #179. Hide the U split and window thresholds from the estimator.
-Given the top openings and their common plane, lower a plane parallel
-to it and track when the top anchors first connect in the growing
-slab. Use a cheap path witness for connection and a checked separator
-for disconnection. Verify both bracket ends independently. Compare
-with the horizontal section event only after the estimate. A slab
-can contain a detour outside the section. Keep unresolved intervals,
-tilted cuts, the two Y cuts and the groove interpretation separate.
+under #179. Return to the [full cubic block](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+and track all four top pieces as a single growing slab. Freeze
+predictions for the six pairs and a simultaneous merger before
+running. Check the one-piece, tangent, strictly separated and
+empty-face controls. Preserve original opening identities. Avoid
+inventing an order between tied events or inferring a four-way
+junction from one merge height. Keep the two Y cuts, general
+localization and the groove interpretation open.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

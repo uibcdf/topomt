@@ -209,6 +209,108 @@ These measurements include the reference calculations. The new
 experiment uses Python strict clipping. The earlier two-backend
 section comparison covers its own scope.
 
+## Finding the first connection from the upper face
+
+**16 December 2026 · [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+The [protocol](../../docs/content/benchlab/synthetic/open_u_channel/join_protocol.md)
+in `b2c3dce` withheld the earlier height calculation from the search.
+This is a recovery test on two known examples. The [notebook](../../docs/content/benchlab/synthetic/open_u_channel/first_join.ipynb)
+shows the two initial probes of the height range that lead to
+a crossing and a barrier. The [results](../../docs/content/benchlab/synthetic/open_u_channel/index.md#can-we-find-the-split-without-supplying-its-height)
+retain the entire history and the four checked region assignments.
+
+For fixed anchors $a,b$ on the top face and a fixed steric model let
+$C(t)$ mean that a strictly free path between them exists inside the
+hull with $z\ge t$ everywhere. If $C(t)$ holds, that same path
+establishes $C(s)$ for every $s<t$. Bisection therefore brackets
+the supremum of feasible floors. A path in the plane $z=t$ has
+no such guarantee under a change of height. The two-ball example in
+the protocol loses in-plane connectivity again at the lower ball.
+The slab keeps the earlier crossing. Equality at the U threshold
+leaves only tangency, so the limiting descent is an infimum.
+
+1. On the rectangular upper face, clip the two-dimensional power
+   cells once. Within each owner polygon the minimum power equals
+   that owner's squared distance minus squared expanded radius.
+   Convexity places a maximum at a vertex. Choose a maximum in
+   each connected free piece, resolving ties lexicographically.
+   Only for equal radii does this score also maximize the minimum
+   center distance. Match the anchors to separate original openings
+   on the same finite DFN component. The parent label never enters
+   the geometric decision.
+2. The [search](../../devtools/benchlab/face_join.py) caches horizontal
+   squared distances for the two vertical legs and the floor crossing.
+   At each floor it needs just vertical distances for the atoms close
+   enough to obstruct a leg. Check hull containment too. Recheck the
+   final witness against all atoms in the independent segment reader.
+3. A vertical plane between the anchors must intersect every path.
+   Use the midpoint along their largest horizontal separation.
+   Covering even the bounding rectangle above the floor suffices.
+   Test retained free vertices of its planar power cells and new
+   vertices at the floor. All chords from free vertices include
+   every possible new free vertex. A chord between two covered
+   vertices of one cell stays inside the owner's ball. Extra chords
+   lie in the same cell. Any free point defeats this particular proof.
+4. On a miss by both tests, [clip in 3D](../../devtools/benchlab/slab_exits.py).
+   The fallback also handles a displaced wall and a passage requiring
+   a turn. The search checks the whole domain if it has found no
+   positive witness by the end of its budget. A wide interval remains
+   unresolved. A disconnected pair in the whole domain is rejected.
+
+### Recovered heights and cost
+
+For each U the 31 bisection decisions comprise 16 verified paths
+and 15 complete barriers. All 62 decisions agree individually with
+full spatial clipping. In each model the floor at 6.08308381587 Å
+gives one region and the floor at 6.08308382146 Å gives two
+(values rounded). The independent validator rebuilt both clipped
+boxes with every atom retained. The [study](../../devtools/benchlab/u_join_study.py)
+compared the resulting brackets with the earlier analytic result only
+after both searches and all four checks. The observed width of
+$5.59\times10^{-9}$ Å describes numerical resolution for these exact
+inputs. Physical coordinate accuracy remains a separate question.
+The third mouth increases the right-arm volume and leaves this
+particular transition unchanged.
+
+The [initial run](../evidence/dfnd_u_join_initial_v1.json.gz)
+at `673c205` clipped the entire domain before bisecting. The follow-up
+at `b985050` prepares the top partition once and defers that clip.
+In both U cases the first midpoint already provides a path. The
+[tests](../../tests/test_face_join.py) compare all intermediate decisions
+and the exact reference receipts, including the four certificate hashes.
+
+| One CPU, median process time in ms | Original U | With window |
+| --- | ---: | ---: |
+| Initial geometric search with preparation | 284.80 | 269.38 |
+| Deferred geometric search with preparation | 49.80 | 48.19 |
+| Repeat 31 decisions with prepared path and barrier | 13.97 | 14.95 |
+| Repeat the same 31 by spatial clipping with cells ready | 328.99 | 338.33 |
+
+Three sequential trials per version used `time.process_time` on
+Ixtlilton. Start after loading the steric model. Include anchor choice,
+solver construction and `search` with width $10^{-9}$ nm in the first
+two rows. For the last two rows replay just the midpoints in order
+with `decide` and `spatial` after one untimed spatial call. Exclude
+building the native graph, mapping the anchors and independent checks.
+These timings concern a small pair of favorable inputs. Both versions
+retain the same outcome even where shortcuts fail in the unit controls.
+
+To reproduce the optimized study use a fresh output in `T`.
+The complete run took 65.14 s and peaked at 169964 KiB RSS on
+one CPU, including strict Python DFND and all four reference checks.
+Ordinary detector calls perform none of this work.
+
+```bash
+python -m devtools.benchlab.u_join_study "$T/join_v1.json.gz"
+python -m pytest --receptor=llm tests/test_face_join.py tests/test_u_departure.py tests/test_oblique_window.py
+```
+
+Keep the direction, selected openings and probe attached to the
+result. Distinct top pieces can belong to a single opening around
+the hull. A general fork still needs support beyond a pairwise
+height. The current automatic choice requires two pieces and a
+rectangular upper face. Reference replay here requires a box hull.
+
 ## Reproduction
 
 The predictions and inputs were fixed at `b3d19d1`. The estimator and

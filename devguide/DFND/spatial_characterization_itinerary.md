@@ -365,9 +365,11 @@ a bypass. Necessity requires a verified separator for the stated pair.
 The [U bend](u_sections.md#disjoint-volumes-and-repeated-visits)
 recovers every coarse volume and per-atom wall contribution after
 refinement. A layer visited twice counts once in space. Keep the
-small strip around the split explicit. Next estimate the first
-connection between upper anchors as the slab grows, with the
-reference heights withheld. Keep this work outside routine detection.
+small strip around the split explicit. The [first-connection study](u_sections.md#finding-the-first-connection-from-the-upper-face)
+recovers the height from the upper face with the reference withheld.
+Only the growing slab guarantees that connectivity persists.
+Next check simultaneous events between four upper anchors on the
+cubic block. Keep this work outside routine detection.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or
