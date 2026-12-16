@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from hashlib import sha256
 from math import inf, nextafter
 
+import numpy as np
 import pytest
 
 from devtools.benchlab import boundary_projection as study
@@ -94,6 +95,65 @@ def test_well_and_groove_share_upward_exits_but_differ_in_wall_orientation(saved
         assert F('0.509') < z.lower <= z.upper < F('0.510')
         ratios.append(_interval(p['y']['wall_nm2']) / _interval(p['x']['wall_nm2']))
     assert ratios[0].upper < F('1.01') and ratios[1].lower > F('1.8')
+
+
+def test_balance_alone_misses_six_distinct_poles():
+    sphere = np.vstack((np.eye(3), -np.eye(3)))
+    poles = study.angular_pattern(sphere)
+    assert poles == pytest.approx((0, 0, (7 / 12) ** 0.5))
+    assert study.angular_pattern(sphere[[2, 5]]) == pytest.approx((0, 1, 1))
+    assert study.angular_pattern(sphere[[2]]) == pytest.approx((1, 1, 1))
+    assert study.angular_pattern(sphere[[2, 5]], [3, 1]) == pytest.approx((0.5, 1, 1))
+    assert study.angular_pattern([]) is None
+    with pytest.raises(ValueError):
+        study.angular_pattern([[0, 0, 0]])
+    with pytest.raises(ValueError):
+        study.angular_pattern(sphere, [-1] * 6)
+
+
+@pytest.mark.parametrize('c', [0, 0.5, 0.98, 1 - 0.154815543, 1 - 2 * 0.154815543])
+def test_cap_and_opposite_caps_have_identical_even_moments(c):
+    # Gauss quadrature in polar cosine, uniform in azimuth.
+    z, weights = np.polynomial.legendre.leggauss(4)
+    z = c + (1 - c) * (1 + z) / 2
+    phi = np.arange(10) * np.pi / 5
+    r = np.sqrt(1 - z**2)
+    cart = (
+        np.array(
+            [
+                np.outer(r, np.cos(phi)),
+                np.outer(r, np.sin(phi)),
+                np.outer(z, np.ones_like(phi)),
+            ]
+        )
+        .reshape(3, -1)
+        .T
+    )
+    w: np.ndarray = np.repeat(weights, len(phi))
+    second = c * (1 + c) / 2
+    fourth = abs(second * (7 * c**2 - 3) / 4)
+    assert study.angular_pattern(cart, w) == pytest.approx(
+        ((1 + c) / 2, second, fourth)
+    )
+    both = np.vstack((cart, -cart))
+    assert study.angular_pattern(both, np.tile(w, 2)) == pytest.approx(
+        (0, second, fourth)
+    )
+
+
+def test_patterns_from_the_saved_visibility_maps(saved):
+    for name, row in saved.items():
+        origin = row['centroid']
+        directions = np.asarray(study._directions(len(origin['map'])))
+        mask = np.array([list(line) for line in origin['map']]) == '1'
+        pattern = study.angular_pattern(directions[mask])
+        print(name, int(mask.sum()), pattern)
+        if name == TUBE:
+            assert pattern is None and origin['axes']
+        elif name in (survey.single_opening.WELL, survey.GROOVE):
+            assert pattern is not None and pattern[0] > 0.5
+        elif name == 'central_gap':
+            assert pattern is not None and pattern[0] < 1e-12 and pattern[1] > 0.25
 
 
 @pytest.fixture(scope='module')

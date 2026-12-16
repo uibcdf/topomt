@@ -4,6 +4,8 @@ from fractions import Fraction as F
 from functools import cache
 from math import cos, pi, sin, sqrt
 
+import numpy as np
+
 from devtools.benchlab.crossing_area import _triangle
 from devtools.benchlab.exposed_walls import _area, _plane
 from devtools.benchlab.probe_access_volumes import _clip, _faces_and_volume, _sum
@@ -75,6 +77,44 @@ def projection(model: Model, prepared: tuple, direction: tuple[int, int, int]) -
     if covered != volume(model.domain) or not balance.lower <= 0 <= balance.upper:
         raise ArithmeticError('Incomplete partition or nonzero signed flux')
     return pooled([dict(wall=_area(wall), hull=_area(hull))])
+
+
+def angular_pattern(
+    directions: list | np.ndarray, weights: list | np.ndarray | None = None
+) -> tuple[float, float, float] | None:
+    """Measure degrees 1, 2 and 4 conditional on observed direct exits.
+
+    Give each vector its solid angle weight. Equal weights assume equal-area
+    cells. With no observed exits the conditional law is undefined.
+    """
+    u = np.asarray(directions, dtype=float)
+    if not len(u):
+        return None
+    if u.ndim != 2 or u.shape[1] != 3:
+        raise ValueError('Expected three coordinates per direction')
+    lengths = np.linalg.norm(u, axis=1)
+    if not np.isfinite(lengths).all() or np.any(lengths <= 0):
+        raise ValueError('Expected nonzero finite directions')
+    u = u / lengths[:, None]
+    w = np.ones(len(u)) if weights is None else np.asarray(weights, dtype=float)
+    if w.shape != (len(u),) or np.any(w < 0) or not 0 < w.sum() < np.inf:
+        raise ValueError('Expected finite nonnegative weights of positive total')
+    w = w / w.sum()
+    # Trace-free Cartesian moments avoid subtracting two nearly equal
+    # scalars when the dipole or higher harmonics vanish by symmetry.
+    eye = np.eye(3)
+    second = np.einsum('n,ni,nj->ij', w, u, u)
+    fourth = np.einsum('n,ni,nj,nk,nl->ijkl', w, u, u, u, u)
+    for pairing in ('ij,kl', 'ik,jl', 'il,jk'):
+        product = pairing + '->ijkl'
+        fourth += np.einsum(product, eye, eye) / 35
+        fourth -= np.einsum(product, eye, second) / 7
+        fourth -= np.einsum(product, second, eye) / 7
+    return (
+        float(np.linalg.norm(w @ u)),
+        float(sqrt(3 / 2) * np.linalg.norm(second - eye / 3)),
+        float(sqrt(35 / 8) * np.linalg.norm(fourth)),
+    )
 
 
 @cache
