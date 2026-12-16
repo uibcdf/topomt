@@ -148,11 +148,19 @@ window. Tilts between 1.775° and 7.100° (rounded) reach it. At 6 Å
 the horizontal cut gives access from both arms and both secants
 block it. The two upper mouths remain terminals of the chosen path.
 
-**Next under #180.** Test the [minimum departure from a fixed plane](u_tilt.md#what-to-test-next)
-needed to reach each physical opening. Start with horizontal slabs in
-the U at 5.5, 6 and 7.5 Å. Keep contact, artificial cut faces and
-access at the infimum explicit. Discuss position, scale, extent
-and opening ownership before deciding on whole-region morphology.
+**Confinement review, 2026-12-16.** All 24 [departure bounds](u_departure.md)
+agree with the independent geometric predictions. Eight thresholds
+are unattained. The [direct escape trial](confinement_and_percolation_review.md)
+checks 243 positions on 16 inputs. Lateral rays recover all 135
+sampled prism sections but miss a tilted window in the U. A ray
+through a nominal lattice center can miss a free path less than
+0.12 Å away. Preserve these failures and keep routine DFND unchanged.
+
+**Next under #180.** Review the [decision and costs](confinement_and_percolation_review.md#cost-and-recommended-decision)
+with the maintainer. Before proposing a descriptor, test a route-based
+frame and actual exit ownership on curved and branched passages. Keep
+terminal and lateral exposure separate. Use a single slab at a stated
+scale for a disputed local exit before considering a full search.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

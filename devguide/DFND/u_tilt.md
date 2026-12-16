@@ -163,6 +163,11 @@ probability interpretation.
 
 ## What to test next
 
+**Follow-up on 16 December 2026.** The [slab experiment](u_departure.md)
+now covers the three horizontal levels below and two inclined cuts.
+The [review](confinement_and_percolation_review.md) compares its role
+with a cheaper directional test.
+
 Keep the opening identity, its role for the route, station position,
 orientation, scale and connected section with each observation.
 The horizontal cut and the shorter secant illustrate how two

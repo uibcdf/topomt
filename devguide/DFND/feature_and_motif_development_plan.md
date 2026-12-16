@@ -714,6 +714,13 @@ Evaluate lateral enclosure at the same declared scale on the two cubes with
 49 matched openings at 0.4 Å. Preserve each opening's owner and patches for
 the pending catalogue decision. [Wall study and paired controls](../pending_proposals/dfnd_channel_wall_evidence.md) · [Straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
 
+**Review under #180, 16 December 2026.** The [confinement review](confinement_and_percolation_review.md)
+separates the share of free volume offering straight exits, angular
+exposure and lateral access along a route. Keep the [bounded slab
+search](u_departure.md) for specific geometric questions. Compare fast
+exit witnesses with these controls before considering a new descriptor
+in stage 6. A missing ray leaves local access unresolved.
+
 ### Surface approach to a funnel inside the hull
 
 Start with one open wet component containing both an exposed shelf or valley

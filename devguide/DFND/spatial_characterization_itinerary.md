@@ -324,10 +324,14 @@ the plane from the chosen station. On the [recovered bend](bend_sections.md)
 two secants at a fixed position give different access to a terminal
 mouth. In the [tilted U](u_tilt.md) two agreeing secants miss a
 range of orientations with lateral access. Retain the scale and
-normal of each section. Test the least departure from a reference
-plane needed to reach each opening in a slab of finite width.
-Separate the infimum from an attained escape and keep unresolved
-intervals separate from measured confinement.
+normal of each section. The [least departure study](u_departure.md)
+now checks three physical exits in eight trials. Eight of the 24
+infima require strictly greater width for passage. The
+[directional trial](confinement_and_percolation_review.md#trial-of-six-rays-and-eight-octants)
+finds inexpensive exit witnesses. Test their ownership and choice of
+frame on held-out curved and branched routes. Keep unresolved intervals
+separate from measured confinement and do not require a full search
+for each routine query.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

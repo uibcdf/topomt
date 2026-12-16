@@ -15,6 +15,17 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Cost and interpretation, 16 December 2026.** The
+[review](../DFND/confinement_and_percolation_review.md) recommends keeping
+routine classification unchanged. Both lattices contain confined entrances
+and extensive exposed volume. A fast directional test finds side exits
+on all 54 sampled open prism sections and none on the 81 closed ones.
+It misses oblique or offset paths. The [U study](../DFND/u_departure.md)
+confirms 24 minimum departure bounds with separate opening identities
+and attainment. Keep continuous checks for disputed intervals. Review
+route frames, crossing ownership and branches before adopting a descriptor
+or changing either public family.
+
 **Tilted U, 16 December 2026.** The [window study](../DFND/u_tilt.md)
 checks 44 trials on 28 planes. Both routine secants agree on all 12
 station decisions. At 5.5 Å on the left they miss an entire interval
