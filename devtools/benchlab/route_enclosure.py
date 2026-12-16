@@ -91,7 +91,7 @@ def _terminals(model, data, graph):
     return a, b, [i, j]
 
 
-def _project(pieces, start, axis):
+def _projection_limits(pieces, start, axis):
     # Slice a triangle by a plane of constant axial coordinate. If any
     # point of the slice is free, convex squared distance puts a free
     # point at one of its ends. The edges therefore suffice for extrema.
@@ -112,9 +112,15 @@ def _project(pieces, start, axis):
                 bounds.extend(origin + slope * (v - _exact(base)) for v in pair)
     if not bounds:
         raise ValueError('Empty physical opening')
-    return max(F(0), min(z.lower for z in bounds)), min(
-        F(1), max(z.upper for z in bounds)
+    return (
+        _Interval(min(z.lower for z in bounds), min(z.upper for z in bounds)),
+        _Interval(max(z.lower for z in bounds), max(z.upper for z in bounds)),
     )
+
+
+def _project(pieces, start, axis):
+    low, high = _projection_limits(pieces, start, axis)
+    return max(F(0), low.lower), min(F(1), high.upper)
 
 
 def _directions(model, start, axis, corners):
