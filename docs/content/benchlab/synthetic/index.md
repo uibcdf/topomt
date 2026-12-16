@@ -41,6 +41,7 @@ shell_with_opening/index
 pocket_intruder/index
 straight_tube_narrow_dense/index
 straight_tube_wide_sparse/index
+square_window_passage/index
 deep_narrow_well/index
 long_pore/index
 flat_slab/index
@@ -131,6 +132,7 @@ Volume definitions and precision <volume_measurements>
 | [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |
 | [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | Separate executed system/native notebooks; independent axis, complete wall/end certificates and a 5 Å exclusion control. Channel contacts resolve at 1.4 Å; boundary numerics and local/all-atom questions remain open. |
 | [Deep narrow well](deep_narrow_well/index.md) | Does a deep blind concavity stay connected up to its mouth? | Complete exact hull reference and a checked public `Pocket` with one `Mouth`. |
+| [From a square window to a passage](square_window_passage/index.md) | Where does an entrance become enclosed as the walls grow? | Nine profiles with fixed ends, checked lateral exits and two tetrahedra containing three regions each. |
 | [Long pore through a slab](long_pore/index.md) | Does a narrow pore connect the two ends of a slab? | Complete exact hull reference and a checked public `Channel` with two `Mouth` children. |
 | [Argon lattice slab](flat_slab/index.md) | Can the probe occupy enclosed gaps between atoms on a flat slab? | Twenty-five exact enclosed regions at 1.4 Å and complete exclusion at 2.2 Å. |
 | [Three-arm tube junction](branched_tube_y/index.md) | Do the three arms stay connected, and can their openings locate the fork? | Three checked exits at both probes. At 2.4 Å compare the [hop estimate](branched_tube_y/junction.ipynb) with the [probability of each exit](branched_tube_y/first_exit.ipynb). Six neighboring pockets disappear. |
