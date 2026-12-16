@@ -32,6 +32,21 @@ def _area(value):
     return _Interval(max(F(), value.lower), value.upper)
 
 
+def _face_terms(center, radius, triangle, volume, hull_planes):
+    """Return hull area and signed wall flux, skipping degenerate triangles."""
+    a, b, c = triangle
+    n = cross(sub(b, a), sub(c, a))
+    if not any(n):
+        return None
+    area = _triangle(triangle, center, radius**2)
+    hull = area if _plane(n, dot(n, a)) in hull_planes else _exact(0)
+    # div(x-center) = 3. On the free side of this sphere the outward
+    # normal points toward the atom and the spherical flux is -R*A.
+    height = _exact(dot(n, sub(a, center))) / _sqrt(dot(n, n), 256)
+    delta = (height * area - _exact(3) * volume) / _exact(radius)
+    return hull, _outward(delta, 192)
+
+
 @attributed('geometry', route='benchlab', retain=False)
 def integrate(model: Model, data: DFNDData | None = None) -> dict[int, dict]:
     """Integrate volume moments, free hull and curved wall on a fixed hull.
@@ -75,20 +90,15 @@ def integrate(model: Model, data: DFNDData | None = None) -> dict[int, dict]:
     walls: dict[int, dict[int, _Interval]] = {cid: {} for cid in ids}
 
     def collect(atom, cid, triangle, volume):
-        a, b, c = triangle
-        n = cross(sub(b, a), sub(c, a))
-        if not any(n):
+        terms = _face_terms(
+            atom.center, atom.radius + model.probe, triangle, volume, hull_planes
+        )
+        if terms is None:
             return
-        radius = atom.radius + model.probe
-        area = _triangle(triangle, atom.center, radius**2)
-        if _plane(n, dot(n, a)) in hull_planes:
-            hull[cid] += area
-        # div(x-center) = 3. On the free side of this sphere the outward
-        # normal points toward the atom and the spherical flux is -R*A.
-        height = _exact(dot(n, sub(a, atom.center))) / _sqrt(dot(n, n), 256)
-        delta = (height * area - _exact(3) * volume) / _exact(radius)
+        aperture, delta = terms
+        hull[cid] += aperture
         i = atom.source_id
-        walls[cid][i] = walls[cid].get(i, _exact(0)) + _outward(delta, 192)
+        walls[cid][i] = walls[cid].get(i, _exact(0)) + delta
 
     raw = _component_integrals(model, data, ids, on_face=collect)
     rows = {}
