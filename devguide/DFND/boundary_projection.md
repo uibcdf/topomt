@@ -10,6 +10,9 @@ retain the location, direction and connectivity of the openings. The
 [paired prisms](../../docs/content/benchlab/synthetic/square_window_passage/index.md)
 give an exact counterexample to any rule based solely on the global
 distribution of surface normals, even if we measure every direction.
+The [section study](section_openings.md) now checks the opening filters
+and the [cube study](angular_access.md) separates the probe's size,
+the fraction of open sky and the arrangement of escape directions.
 
 ## A decision to test on held-out routes
 

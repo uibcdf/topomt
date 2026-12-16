@@ -170,14 +170,18 @@ verified escape cones fall between all sampled directions on both
 grids. The new [notebook](../../docs/content/benchlab/synthetic/square_window_passage/inspect_boundaries.ipynb)
 compares fixed and moving origins. The catalogue decision remains open.
 
+**Opening support and probe scale, 2026-12-16.** The [five route controls](section_openings.md)
+keep all 60 verified accesses after rejecting 274 of 348 pairs. One
+target and an optional turn find all 60 on these cuts. The offset fork
+places 14 other intersections behind a wall. The [eight-sphere cube](angular_access.md)
+keeps six exits up to strict closure even as the visible fraction shrinks
+to zero. Balanced directions can hide narrow windows.
+
 **Next under #180.** Review the [decision by stretch](boundary_projection.md#a-decision-to-test-on-held-out-routes)
-and the [cost and decision](route_escape.md#cost-and-decision)
-with the maintainer. Test whether nonterminal openings can meet the
-plane before paying for additional directions or turns. Include a fresh
-branch control, the full cost of locating crossings and a separate check
-for lateral access to terminal mouths. Keep absent evidence unresolved.
-Use a single slab at a stated scale for a disputed local exit before a
-full search.
+with the maintainer. Freeze an oblique passage with extended openings.
+Test targeted turns, terminal access and a single slab at a stated scale
+before a full search. Evaluate what angular patterns add to the lengths
+and clearance margins. Preserve unresolved cases.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

@@ -15,6 +15,16 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Access and angular distribution, 16 December 2026.** Across 107
+[route trials](../DFND/section_openings.md) 74 openings intersect their
+test plane and 60 are reachable in it, counting station and opening
+pairs. The offset fork distinguishes the two over a continuous interval.
+The [cube and angular controls](../DFND/angular_access.md) separate
+probe fit, direct escape and the balance of exit directions. Test the
+exploratory targeted turn on an independent oblique route. Compare an
+explicit slab and probe margins before adopting a criterion by stretch.
+Catalogue promotion remains open.
+
 **Projected areas and visible exits, 16 December 2026.** The
 [matched surfaces](../DFND/boundary_projection.md) rule out a
 decision based on the whole wall fraction and surface normals alone.

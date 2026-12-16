@@ -342,6 +342,14 @@ and the relation to the chosen path. Use the paired prisms, the
 overlapping well and groove observations and the narrow tube cones
 as controls against shortcuts in the decision by stretch.
 
+The [opening filters](section_openings.md) now cover five route controls,
+including a measured interval of lateral access on an offset fork.
+Separate intersections from connected paths. The [cube and cap controls](angular_access.md)
+show why a large physical hole, a large center opening and balanced
+visibility answer different questions. On a held-out oblique passage,
+compare the added value of angular moments against the cheaper opening
+support and local clearance checks. Keep the default path unchanged.
+
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or
 closure condition, objective, algorithm, path coordinates and units,
