@@ -306,7 +306,10 @@ neighbour, a patch admitting the centre, a point reached by the
 probe body and a curved wall limiting the centre.
 The [fixed bands](wall_sections.md) recover center volume, curved wall
 by atom and hull area on two grids. The [dry volume pilot](sweep_precision.md)
-measures the probe body separately. Dividing the interior volume and
+measures the probe body separately. The [complete sweep](passage_sweep.md)
+identifies reached cells at dry depths up to three on the selected meshes.
+Compare the same physical sections under different triangulations before
+transferring an enclosure criterion. Dividing the interior volume and
 curved walls between stations on a curved route remains a separate step.
 
 **Decision, 14 December 2026.** A channel can support several routes.

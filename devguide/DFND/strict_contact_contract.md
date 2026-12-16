@@ -132,7 +132,9 @@ This set includes portions of wet cells.
   A local witness on a shore guarantees some positive penetration.
   More distant centers can contribute to the component total. Union
   overlapping sweeps before measuring. The [six-atom control](sweep_refinement.md#a-body-can-reach-past-an-edge)
-  has a positive contribution from a dry cell without any shore. Include
+  has a positive contribution from a dry cell without any shore. The
+  [passage audit](passage_sweep.md) finds 38 such cells in two meshes,
+  including one three dry links from the nearest shore. Include
   every dry target once per component. Assigning volume to a particular
   shore needs an additional ownership rule.
 * Preserve the [legacy local-capacity labels](metrics_contract.md#23-solvent-volume-estimate)
@@ -209,6 +211,12 @@ inside the same wet cell as the center. Both points remain outside the
 atoms and forbidden to the center. This separates subdivision of an
 interface from a change in the set of whole dry carriers.
 
+In the [TetraRex symbolic replay](tetrarex_symbolic_replay.md) all
+36 wet components of the rough surface match via node witnesses
+across three triangulations. The same three meshes give 19, 38 and
+39 dry banks. Preserve the provider, tie policy, atom map and actual
+mesh when reporting structural counts.
+
 ## From evidence to Topography
 
 Preserve region ownership, physical openings, method, frame, radii and
@@ -243,7 +251,7 @@ The existing zero-wall `Percolating` override remains a topological rule.
 | Trial placements | [Witness replay](../../devtools/benchlab/shore_reach.py) checks node, patch and seam examples. Move toward wet, polygon and dry barycenters with weights $2^{-k}$ for $k=8,16,32,64,128$. Verify the complete center segment against all atoms and strict coverage of both points. At 1.4 Å the lower counts were 8/74 groove and 38/76 tube shores. The two depth maps differ on 595/675 and 341/402 dry cells respectively. |
 | Local reach | [Whole-region bounds](shore_reach_bounds.md) settle all 280 pairs in four passage queries. At 1.4 Å the body reaches 14/74 groove and 46/76 tube shores from incident regions. Controls cover equality, a positive gap, sealed components, split ownership and subdivision. Keep unresolved decisions explicit on new inputs. |
 | Component coverage | [Remote centers](component_shore_reach.md) add 22 polygons to the 129 with local reach across the same four queries. The [wider search](swept_union.md) proves overlap on all 127 reached from both sources, including 20 missed by the first test. |
-| Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound the union and overlap on two polygons and two dry tetrahedra. [Source refinement and dry totals](sweep_refinement.md) check known area and volume on small hulls. The [dry volume pilot](sweep_precision.md) meets the selected widths on two reached cells and proves zero on two controls. Bound accumulated uncertainty over the complete dry support before interpreting a whole passage. |
+| Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound union and overlap. [Source refinement](sweep_refinement.md) checks analytic controls. The [pilot](sweep_precision.md) and [complete dry sweep](passage_sweep.md) meet their respective budgets on the groove and tube. Use a common physical target for comparisons across meshes. |
 | Limiting contacts | [Analytic controls and two BenchLab cases](limiting_contacts.md) cover isolated contacts, curves, positive patches, exclusion and split ownership. [Passage sections](wall_sections.md) check positive patches, cost and area conservation across two grids for the groove and tube at two probes each. Review the public atom roles with the maintainer. Retain separate ownership proofs for multiple parents. |
 | Confinement and promotion | Follow [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor) and #180. Compare the tube, groove and paired cubes on stated supports. Discuss discrepancies and catalogue changes with the maintainer. Preserve unresolved morphology. |
 | Final method record | Before closing the redesign, reconcile this decision, derivations, source paths, examples, glossary, units, migration of legacy names, negative controls and remaining limitations with the [method book](../../docs/content/dfnd/index.md), [documentation checkpoint](documentation_checkpoint.md) and the owning issues. Recheck public readers and saved results. Record what changed and why for each adopted rule. |

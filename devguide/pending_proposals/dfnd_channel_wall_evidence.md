@@ -40,8 +40,11 @@ groove have more center wall than the corresponding tube segment.
 At 2.2 Å an end band of the open groove has no free hull. Neither
 observation alone establishes confinement. The [volume precision study](../DFND/sweep_precision.md)
 meets an absolute and two relative width budgets in one dry cell per
-passage, with a verified zero in each negative control. Public atom roles,
-precision for whole-passage dry sweeps and catalogue decisions remain open.
+passage, with a verified zero in each negative control. The
+[complete sweep](../DFND/passage_sweep.md) meets both aggregate budgets
+and settles reach on all 1,106 dry cells. The [alternative triangulations](../DFND/tetrarex_symbolic_replay.md)
+change the dry support. Compare lateral enclosure on fixed sections.
+Public atom roles and catalogue decisions remain open.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence

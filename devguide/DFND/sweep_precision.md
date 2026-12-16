@@ -193,12 +193,10 @@ records the separate graph typing baseline. This local source check
 used one worker with JIT disabled. Full CI and installed qualification
 remain at the [regular checkpoint](../forgejo_receiving_2026_11_20.md).
 
-## Next decision
+## Follow-up
 
-These selected supports cannot establish whole-passage totals. For
-the 704 groove and 402 tube dry cells, first audit the complete support,
-count exact exclusions and rank the remaining contributions by interval
-width. Keep cells with no shore. Set the budget on the sum and refine
-the largest remaining uncertainties first. Check the two source levels
-when progress from target cuts slows. Preserve separate parents on split
-systems. Transfer to the public catalogue remains under review.
+The [complete dry sweep](passage_sweep.md) now covers the 704 groove
+and 402 tube dry cells. Both totals met their budgets at source depth
+zero. Keep the two source levels for cases where target refinement
+alone stalls. Preserve separate parents on split systems. Transfer
+to the public catalogue remains under review.

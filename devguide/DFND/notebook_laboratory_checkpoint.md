@@ -60,22 +60,34 @@ The [dry volume pilot](sweep_precision.md) now bounds the swept
 fraction inside an undecided tetrahedron with two affine cuts. At
 source depth 2 and target depth 12 the two positive controls meet
 all three width criteria. The two deep controls give exact zero.
-Next audit all 704 dry cells of the groove at 2.2 Å and 402 of the
-tube at 1.4 Å. First count proven exclusions and rank the remaining
-widths at low depth. Set a budget on the total and refine the largest
-contributors, retaining cells without shores and reporting unresolved
-widths. These are mesh-specific volumes.
+The [complete dry sweep](passage_sweep.md) now meets the aggregate
+budget on all 704 groove and 402 tube cells. All signs are resolved.
+Of 100 reached dry cells, 38 have no shore. Of 95 shore carriers,
+33 receive zero. A shore alone cannot decide reach. These volumes
+depend on the selected mesh.
 Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
 
-**Mesh identity, 2026-12-15.** The [TetraRex review](tetrarex_mesh_review.md)
-found 68 matching tetrahedron inventories and nine explicit ties
-across 77 synthetic PDBs. Keep adoption deferred pending tie handling
-and a measured graph-level benefit. The [edge lookup correction](../archive/dfnd_edge_identity.md)
+**Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
+found 68 matching tetrahedron inventories and nine explicit ties.
+The [second snapshot](tetrarex_symbolic_replay.md) resolved all 77
+with an explicit symbolic order. Wet component, opening and public
+feature counts agree on nine selected profiles. Dry banks change.
+Keep adoption deferred pending a published source, provenance,
+failure policy and a measured graph-level benefit.
+The [edge lookup correction](../archive/dfnd_edge_identity.md)
 preserves the first-appearance IDs. Reconstruct historical edge records
 before interpreting atom selections, lengths or incidence.
+
+**Next under #180.** Freeze the same physical targets across alternative
+triangulations before comparing confinement. Start with the groove
+and the [fixed wall sections](wall_sections.md). Check identical probe
+positions, local escape, exposed atom areas and open hull areas within
+their respective error bounds. Reuse the controls on the paired cubic
+lattices before proposing a catalogue decision. Keep the original
+SciPy evidence and the experimental provider separate.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

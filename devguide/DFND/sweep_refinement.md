@@ -186,8 +186,9 @@ control](strict_contact_contract.md) changes that set while keeping
 the physical obstacles fixed. The [contact study](limiting_contacts.md)
 tests limiting atom contacts separately. The [dry volume pilot](sweep_precision.md)
 tightens the boundary contributions on this control and measures two
-passage cells with matched exclusions. Whole-groove and whole-tube totals,
-a transferable precision target and catalogue promotion remain open.
+passage cells with matched exclusions. The [complete dry sweep](passage_sweep.md)
+meets the chosen total budgets on the groove and tube. A transferable
+precision target and catalogue promotion remain open.
 
 ## Verification scope
 
