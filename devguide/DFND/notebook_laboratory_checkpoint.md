@@ -156,11 +156,19 @@ sampled prism sections but miss a tilted window in the U. A ray
 through a nominal lattice center can miss a free path less than
 0.12 Å away. Preserve these failures and keep routine DFND unchanged.
 
-**Next under #180.** Review the [decision and costs](confinement_and_percolation_review.md#cost-and-recommended-decision)
-with the maintainer. Before proposing a descriptor, test a route-based
-frame and actual exit ownership on curved and branched passages. Keep
-terminal and lateral exposure separate. Use a single slab at a stated
-scale for a disputed local exit before considering a full search.
+**Transverse rays, 2026-12-16.** In [87 trials on four routes](route_escape.md)
+the four rays find 37 of 46 station and opening pairs. Projecting patch
+witnesses adds none. A short turn recovers eight further side accesses.
+The remaining miss is a terminal visible along an unsampled line.
+The effect of the turn was measured after seeing the misses.
+
+**Next under #180.** Review the [cost and decision](route_escape.md#cost-and-decision)
+with the maintainer. Test whether nonterminal openings can meet the
+plane before paying for additional directions or turns. Include a fresh
+branch control, the full cost of locating crossings and a separate check
+for lateral access to terminal mouths. Keep absent evidence unresolved.
+Use a single slab at a stated scale for a disputed local exit before a
+full search.
 Review carrier atoms, limiting contacts and
 positive wall patches with the maintainer. Use the existing
 [paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)

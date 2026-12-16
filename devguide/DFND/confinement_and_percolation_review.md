@@ -1,6 +1,9 @@
 # Confinement and percolation can coexist along one route
 
 **Review for [#180](https://git.uibcdf.org/MolI/topomt/issues/180) · 16 December 2026.**
+The [route follow-up](route_escape.md) now checks physical destinations
+on a bend and three branched controls.
+
 Keep routine DFND and the public catalogue unchanged. The best low-cost
 observation so far is **where a probe can leave sideways** along a known
 route. A positive result identifies a way out. The absence of a sampled

@@ -15,6 +15,15 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Route and mouth ownership, 16 December 2026.** The
+[transverse ray study](../DFND/route_escape.md) matches 37 of 46
+station and opening pairs on a bend, a Y and two junction controls.
+An exploratory turn recovers eight more. These eight require a turn
+in their planes. The ninth miss is a direct terminal exit between
+sampled directions. Keep both failure modes. Before adopting any
+descriptor, evaluate a filter using the support of nonterminal
+openings and compare the total cost with a connected section check.
+
 **Cost and interpretation, 16 December 2026.** The
 [review](../DFND/confinement_and_percolation_review.md) recommends keeping
 routine classification unchanged. Both lattices contain confined entrances
