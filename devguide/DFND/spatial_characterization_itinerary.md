@@ -335,6 +335,13 @@ expensive search and include the cost of ownership. Keep unresolved intervals
 separate from measured confinement and do not require a full search
 for each routine query.
 
+The [surface projection study](boundary_projection.md) shows that
+location can change lateral access even when every projected area
+agrees. Retain the two areas separately, the support of each opening
+and the relation to the chosen path. Use the paired prisms, the
+overlapping well and groove observations and the narrow tube cones
+as controls against shortcuts in the decision by stretch.
+
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or
 closure condition, objective, algorithm, path coordinates and units,

@@ -162,7 +162,16 @@ witnesses adds none. A short turn recovers eight further side accesses.
 The remaining miss is a terminal visible along an unsampled line.
 The effect of the turn was measured after seeing the misses.
 
-**Next under #180.** Review the [cost and decision](route_escape.md#cost-and-decision)
+**Wall fraction and orientation, 2026-12-16.** The [paired prisms](boundary_projection.md)
+have identical projected areas in every direction. At 0.4 Å the
+wall covers 51.98% of each boundary. The central 3 Å give 99.95% and
+2.01%. Keep the position and both areas. From the tube centroid two
+verified escape cones fall between all sampled directions on both
+grids. The new [notebook](../../docs/content/benchlab/synthetic/square_window_passage/inspect_boundaries.ipynb)
+compares fixed and moving origins. The catalogue decision remains open.
+
+**Next under #180.** Review the [decision by stretch](boundary_projection.md#a-decision-to-test-on-held-out-routes)
+and the [cost and decision](route_escape.md#cost-and-decision)
 with the maintainer. Test whether nonterminal openings can meet the
 plane before paying for additional directions or turns. Include a fresh
 branch control, the full cost of locating crossings and a separate check

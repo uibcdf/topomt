@@ -2,7 +2,8 @@
 
 **Review for [#180](https://git.uibcdf.org/MolI/topomt/issues/180) · 16 December 2026.**
 The [route follow-up](route_escape.md) now checks physical destinations
-on a bend and three branched controls.
+on a bend and three branched controls. The [projection follow-up](boundary_projection.md)
+compares area, orientation and solid angle on the same free boundary.
 
 Keep routine DFND and the public catalogue unchanged. The best low-cost
 observation so far is **where a probe can leave sideways** along a known

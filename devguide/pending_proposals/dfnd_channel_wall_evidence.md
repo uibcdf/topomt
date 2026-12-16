@@ -15,6 +15,15 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Projected areas and visible exits, 16 December 2026.** The
+[matched surfaces](../DFND/boundary_projection.md) rule out a
+decision based on the whole wall fraction and surface normals alone.
+The two prisms have opposite midpoint access at all three radii.
+Keep the support of the openings and the length of verified lateral
+barriers. Check the proposed decision by stretch on held-out passages,
+including ambiguous terminal access. Preserve the positive tube cones
+missed by the grids. No family or promotion change.
+
 **Route and mouth ownership, 16 December 2026.** The
 [transverse ray study](../DFND/route_escape.md) matches 37 of 46
 station and opening pairs on a bend, a Y and two junction controls.
