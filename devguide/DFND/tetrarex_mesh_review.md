@@ -7,6 +7,11 @@ DFND. Adoption remains deferred. The current public route uses SciPy.
 This receiving experiment used an isolated temporary build. No installed
 dependency, provider selection, default or public attribution changed.
 
+**Follow-up on the second local snapshot.** The
+[symbolic replay](tetrarex_symbolic_replay.md) covers all 77 inputs
+and traces nine system and radius combinations through DFND. The
+strict refusals below remain reproducible under the strict policy.
+
 ## What passed and what stopped
 
 On the 77 packaged synthetic PDB files at TopoMT `47a8fdc`, SciPy
