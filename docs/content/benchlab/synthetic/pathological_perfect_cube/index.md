@@ -3,6 +3,9 @@
 How does a regular lattice reconcile many free hull windows with the exposed-region catalog rule? The 61-argon sample places sites on the three negative-coordinate faces of a nominal cube. The lattice runs from −8 to 6 Å with 3.5 Å spacing. The three positive sides have no interior lattice sites.
 {download}`Frozen PDB <../../../../../topomt/data/synthetic/pathological_perfect_cube.pdb>`.
 
+For a block with spheres throughout the interior and on all six sides,
+see the [simple cubic lattice](../simple_cubic_lattice/index.md).
+
 The center of a square on a sampled face is about 2.475 Å from its four corner centers. An expanded atomic radius of 2.28 Å leaves a free window. A radius of 3.28 Å covers the square. The independent reference checks all three sampled faces, the open sides and connectivity throughout the hull.
 
 | Probe (Å) | Free regions | Hull openings | Public DFND |

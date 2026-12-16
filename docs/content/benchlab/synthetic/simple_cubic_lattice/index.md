@@ -1,0 +1,76 @@
+# Passage through a simple cubic lattice
+
+Can a probe cross a block of spheres and still be confined inside it?
+**Yes.** With a radius of 1.875 Å the probe crosses the block along
+each axis. Halfway through, it has to stay in one lane for 3.75 Å.
+DFND calls the connected space `Percolating`.
+
+The 27 sites fill a $3\times3\times3$ lattice at 5 Å spacing. Each
+sphere has radius 1.25 Å. Compare the [three-sided lattice](../pathological_perfect_cube/index.md),
+where the positive sides are largely open. Here we test all three
+pairs of opposite faces of a complete block. The center must stay
+inside the block between entry and exit.
+
+| Probe (Å) | Connected free regions | Physical openings | Axes crossed | Features in `Topography` |
+| ---: | ---: | ---: | --- | --- |
+| 0.625 | 1 | 1 | x, y, z | 1 `Percolating` |
+| 1.250 | 1 | 24 | x, y, z | 1 `Percolating` |
+| 1.875 | 1 | 24 | x, y, z | 1 `Percolating` |
+| 2.500 | 8 | 0 | None | 8 `Void` |
+| 3.125 | 0 | 0 | None | Empty |
+
+## One opening can reach both sides
+
+At 0.625 Å the free part of the boundary wraps around the block. Entry
+and exit are on opposite sides of one continuous opening. At 1.250 Å
+neighboring expanded spheres touch. The free surface splits into four
+windows per face while the interior remains connected. In all three open
+cases the resident component has zero nonpermeable boundary carrier
+faces. The [current rule](../../../dfnd/classification.md) registers no
+`Mouth` children for this family.
+
+## Where can the probe change lanes?
+
+Follow the line $y=z=2.5$ Å from left to right. The
+[system notebook](system.ipynb) shows three cross sections. In the
+central half of the block, $|x|\le 2.5$ Å, the four edges of the
+square $0\le y,z\le 5$ Å are fully covered exactly when the following
+inequality holds, with all lengths in angstroms.
+
+$$x^2 + 2.5^2 \le (1.25+r)^2.$$
+
+The edge midpoints are the last positions to close. When they are open
+the probe can travel straight from the line to a lateral face.
+At 1.250 Å only the plane $x=0$ blocks that sideways movement.
+At 1.875 Å all four edges stay closed from $-1.875$ to $+1.875$ Å.
+By symmetry this holds in all four lanes. Any crossing between the
+two x faces must traverse the band. The probe can change lanes again
+beyond it. This result uses the geometry of these squares and the
+specified direction. A general channel needs its own wall evidence.
+
+## Check the result
+
+The [predictions](protocol.md) came before the DFND run. The lateral
+band calculation above is a follow-up. The independent power-cell
+validator agrees with the region and opening partitions on both strict
+DFND backends. At each radius twelve full straight lines were tested
+against every atom. The closed cases also have a covering proof.
+The [DFND notebook](dfnd.ipynb) recovers crossings from patch ownership
+and follows the observations to their registered features. The archived
+run used `shared_faces`, one worker, Python and no size filter.
+The lateral band follows from the analytic model. The routine
+`Topography` result contains no automatic confinement profile.
+No external detector was run.
+
+To inspect the study offline, keep the {download}`sphere model <input_v1.json>`,
+{download}`checked observations <results_v1.json.gz>`,
+{download}`system notebook <system.ipynb>` and
+{download}`DFND notebook <dfnd.ipynb>` together in one directory.
+
+```{toctree}
+:hidden:
+
+protocol
+system
+dfnd
+```

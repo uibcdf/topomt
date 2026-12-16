@@ -81,6 +81,7 @@ flask_neck_narrow/index
 flask_neck_wide/index
 swiss_cheese_percolating/index
 argon_cube/index
+simple_cubic_lattice/index
 pathological_perfect_cube/index
 pathological_jittered_cube/index
 asymmetric_dumbbell/index
@@ -177,6 +178,7 @@ Volume definitions and precision <volume_measurements>
 | [Two hollow spheres across a gap](two_voids_gap14/index.md) | Can the two closed interiors and the intervening open space stay separate? | Two `Void` features and one `Pocket` survive at both radii. |
 | [Three-block junction](three_body_junction/index.md) | Which source blocks line the accessible central region? | All three contribute checked contacts, while the central opening count goes from ten to one. |
 | [Helical tube](helical_tube/index.md) | How does a probe connect the ends of the sampled helix? | A 35.02 Å route at 1.4 Å and an 87.93 Å detour at 2.2 Å are independently certified. |
+| [Passage through a simple cubic lattice](simple_cubic_lattice/index.md) | Can a probe cross the block and still be confined locally? | Three probes cross along every axis. At 1.875 Å a 3.75 Å central band prevents lateral escape. |
 | [Three cubic faces on a regular lattice](pathological_perfect_cube/index.md) | How does the zero-wall rule classify a connected region with many hull openings? | At 0.4 Å there are 49 independently matched openings and one public `Percolating` with no `Mouth` children. |
 | [Three cubic faces with displaced atoms](pathological_jittered_cube/index.md) | Which openings and public features survive the displacement? | At 0.4 Å the 49 openings correspond across both lattices. The displaced geometry is catalogued as one `Channel` with 49 `Mouth` children. |
 | [Dumbbell: two chambers and a neck](dumbbell/index.md) | When does one enclosed region split into two, and what hierarchy reaches Topography? | Separate system/native readers; independent covered wall, connecting path, neck separator and finite-hull exclusion. Anchored native/public transition and provisional hierarchy agree; global physical hull availability and five-domain diagnosis remain open. |
