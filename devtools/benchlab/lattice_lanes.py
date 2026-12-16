@@ -7,18 +7,14 @@ from hashlib import sha256
 from itertools import combinations, product
 from pathlib import Path
 
-from devtools.benchlab.corridor_bins import partition
-from devtools.benchlab.corridor_path import _pair, _points, trace
+from devtools.benchlab.corridor_bins import _check_sum, _record, partition, visits
+from devtools.benchlab.corridor_path import trace
 from devtools.benchlab.exposed_walls import integrate
 from devtools.benchlab.geometric_votes import _write
-from devtools.benchlab.local_exit_reference import _clip_segment
-from devtools.benchlab.probe_access_volumes import _sum, native_result
-from devtools.benchlab.regional_volumes import agree
+from devtools.benchlab.probe_access_volumes import native_result
 from devtools.benchlab.simple_cubic_lattice import CASE, INPUT, D, model_at
 from devtools.reference_validator.model import Box, Model, point
 from devtools.reference_validator.power_cells import topology_certificate
-from devtools.reference_validator.power_contracts import domain_planes
-from devtools.reference_validator.verify._interval import _exact
 from devtools.reference_validator.verify.context import CheckedTopology
 from topomt._ackredit import attributed
 from topomt.dfnd.api import _topography_from_dfnd_result
@@ -71,39 +67,17 @@ def _path(y, z):
 
 
 def _visits(model, path, bins):
-    """Intersect rectilinear segments with the spatial bins in arc order."""
-
-    def distance(a, b):
-        return sum(abs(x - y) for x, y in zip(a, b, strict=True))
-
-    visits: list[dict] = []
-    arc = F()
+    """Keep the original exact scalar endpoints on the dyadic lattice."""
     for a, b in zip(path, path[1:]):
         if sum(x != y for x, y in zip(a, b, strict=True)) != 1:
             raise ValueError('A nonzero axis-aligned step is required')
-        pieces = []
-        for name, box in bins.items():
-            clipped = _clip_segment(a, b, domain_planes(replace(model, domain=box)))
-            if clipped is not None:
-                lo, hi = (distance(a, v) for v in clipped)
-                if lo == hi:
-                    raise ValueError(
-                        'Isolated contact with a bin needs separate treatment'
-                    )
-                pieces.append((lo, hi, name))
-        cursor = F()
-        for lo, hi, name in sorted(pieces):
-            if lo != cursor:
-                raise ArithmeticError('Incomplete or ambiguous path allocation')
-            if visits and visits[-1]['bin'] == name:
-                visits[-1]['arc_nm'][1] = str(arc + hi)
-            else:
-                visits.append(dict(bin=name, arc_nm=[str(arc + lo), str(arc + hi)]))
-            cursor = hi
-        if cursor != distance(a, b):
-            raise ArithmeticError('Incomplete path length')
-        arc += cursor
-    return visits
+    rows = []
+    for visit in visits(model, path, bins):
+        start, end = visit['start_nm'], visit['end_nm']
+        if start[0] != start[1] or end[0] != end[1]:
+            raise ArithmeticError('Expected exact lattice endpoints')
+        rows.append(dict(bin=visit['bin'], arc_nm=[start[0], end[0]]))
+    return rows
 
 
 def _cuts(visited):
@@ -154,32 +128,6 @@ def _routes(model, topo):
         lanes=paths,
         cuts=cuts,
     )
-
-
-def _check_sum(expected, rows):
-    for key in ('volume', 'wall', 'hull'):
-        total = _sum(row[key] for row in rows)
-        _pair(total)
-        if not agree(expected[key], total):
-            raise ArithmeticError(f'Failure to recover {key} across bins')
-    for site in set(expected['walls']).union(*(row['walls'] for row in rows)):
-        total = _sum(row['walls'].get(site, _exact(0)) for row in rows)
-        _pair(total)
-        if not agree(expected['walls'].get(site, _exact(0)), total):
-            raise ArithmeticError(f'Wall allocation changed for source atom {site}')
-
-
-def _record(rows):
-    return {
-        name: dict(
-            volume=_pair(r['volume']),
-            hull=_pair(r['hull']),
-            wall=_pair(r['wall']),
-            walls={str(i): _pair(a) for i, a in r['walls'].items()},
-            chords_nm={str(i): _points(c) for i, c in r['patches'].items()},
-        )
-        for name, r in rows.items()
-    }
 
 
 @attributed('dfnd', route='benchlab')
