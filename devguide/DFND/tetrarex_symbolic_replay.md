@@ -1,6 +1,6 @@
 # How much of DFND survives a different tie policy?
 
-**15 December 2026 · [TetraRex #1](https://git.uibcdf.org/MolI/tetrarex/issues/1) ·
+**15 December 2026 · [TetraRex #1, now T-Rux](https://git.uibcdf.org/MolI/trux/issues/1) ·
 [TopoMT #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
 The new TetraRex snapshot returned 77 ordinary meshes when symbolic
 tie resolution was requested. In nine selected system and radius

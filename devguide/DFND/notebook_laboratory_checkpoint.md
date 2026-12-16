@@ -70,13 +70,17 @@ Keep confinement and public promotion under review in
 stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
 
+**Provider update, 2026-12-16.** TetraRex is now **T-Rux**.
+Use [MolI/trux](https://git.uibcdf.org/MolI/trux/issues) for provider
+issues. Historical runs keep their original names and imports.
+
 **Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
 found 68 matching tetrahedron inventories and nine explicit ties.
 The [second snapshot](tetrarex_symbolic_replay.md) resolved all 77
 with an explicit symbolic order. Wet component, opening and public
 feature counts agree on nine selected profiles. Dry banks change.
 The provider has published both source revisions internally. Keep
-SciPy as the default and defer further TetraRex runs during development.
+SciPy as the default and defer further T-Rux runs during development.
 The [two provider proposals](mesh_sections.md#decisions-and-ownership)
 cover incident cell location and the final subdivision of tied cells.
 Adoption still needs provenance, a failure policy and a measured
@@ -99,7 +103,7 @@ reproduced the width failure at the exact −4.5 Å cut on two triangles.
 The developer integrator now proves the absence of disk overlap before
 measuring an entirely free triangle directly. Both diagonals of every
 cyclic quadrilateral preserve all 49 aperture profiles. Keep the old
-incomplete provider run separate. No new TetraRex execution is needed.
+incomplete provider run separate. No new T-Rux execution is needed.
 
 **Window interiors, 2026-12-15.** At 0.4 Å the [four central windows
 per grid](lattice_exposure.md#short-entrances-and-a-broad-interior)

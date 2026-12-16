@@ -161,21 +161,23 @@ separate roles if the maintainer adopts them. A local escape and a wall
 can occur in the same band. These measurements supply no calibrated
 boundary between pocket, groove, channel and percolating exposure.
 
-TetraRex is under development. Defer further TetraRex
-runs during this phase. The [response in issue 1](https://git.uibcdf.org/MolI/tetrarex/issues/1)
+TetraRex was renamed **T-Rux**. File provider proposals and bugs in
+[MolI/trux](https://git.uibcdf.org/MolI/trux/issues). Retain the original
+name and imports when referring to historical runs. Defer further
+provider runs during this phase. The [response in issue 1](https://git.uibcdf.org/MolI/trux/issues/1)
 identifies the published internal source of the earlier symbolic
 replay, `2886290`, and the later link implementation, `d3a2ea1`.
 No provider dependency, package release, default change or timing
 comparison follows from this record. TopoMT retains responsibility for
 rational witnesses, probe geometry, opening areas and feature roles.
 
-Two proposals are tracked in the TetraRex issue board.
+Two proposals are tracked on the T-Rux issue board.
 
-- [TetraRex #2](https://git.uibcdf.org/MolI/tetrarex/issues/2) asks for
+- [T-Rux #2](https://git.uibcdf.org/MolI/trux/issues/2) asks for
   optional batch location of **every** containing cell and exact zero
   slots. Interpolation can stop at the first containing cell. DFND
   needs every owner at an interface.
-- [TetraRex #3](https://git.uibcdf.org/MolI/tetrarex/issues/3) asks whether
+- [T-Rux #3](https://git.uibcdf.org/MolI/trux/issues/3) asks whether
   a final shared face lies inside one cospherical Delaunay cell. The
   construction trace can include temporary ties. A common sphere
   alone says nothing about which wet regions communicate.

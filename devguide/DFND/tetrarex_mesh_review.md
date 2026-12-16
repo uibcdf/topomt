@@ -1,6 +1,6 @@
 # TetraRex as an ordinary mesh provider for DFND
 
-**15 December 2026 · [TetraRex #1](https://git.uibcdf.org/MolI/tetrarex/issues/1)
+**15 December 2026 · [TetraRex #1, now T-Rux](https://git.uibcdf.org/MolI/trux/issues/1)
 · [TopoMT #197](https://git.uibcdf.org/MolI/topomt/issues/197).**
 TetraRex's `topology` profile is a good candidate for initializing
 DFND. Adoption remains deferred. The current public route uses SciPy.
