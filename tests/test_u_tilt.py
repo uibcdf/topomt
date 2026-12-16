@@ -1,5 +1,6 @@
 """Challenge the orientation of a transverse cut in the side-window U."""
 
+from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as F
 
@@ -7,6 +8,8 @@ import pytest
 
 from devtools.benchlab import u_section_reference as base
 from devtools.benchlab import u_tilt_reference as ref
+from devtools.benchlab import u_tilt_study as study
+from devtools.benchlab.asymmetric_chamber import _read
 from devtools.reference_validator.model import Box, point, record_digest
 
 
@@ -67,3 +70,77 @@ def test_reference_refuses_an_unproved_barrier(model, monkeypatch):
     monkeypatch.setattr(base, '_covered', lambda *args: False)
     with pytest.raises(ValueError, match='barrier'):
         ref.predict(model, (-base.X, F(0), F('0.55')), (0, 0, 1))
+
+
+def test_station_views_of_one_plane_have_distinct_access(model):
+    rows = ref.trials(model, base.path(model))
+    targets = study.planes(rows)
+    assert set(targets) == set(rows)
+    assert all(set(p) == {'stations', 'normal'} for p in targets.values())
+    assert study.plane_key(targets['left/7.5/L16']) == study.plane_key(
+        targets['right/7.5/horizontal']
+    )
+    assert study.plane_key(targets['left/6/L16']) != study.plane_key(
+        targets['right/6/L16']
+    )
+    assert study.plane_key(targets['right/11.9/L3']) != study.plane_key(
+        targets['right/11.9/horizontal']
+    )
+    labels = {'left': 1, 'right': 2, 'side': 3}
+    cut = dict(present=[3], reachable=dict(route=[]))
+    study.check_access(rows['left/7.5/L16'], cut, labels)
+    with pytest.raises(ValueError, match='reach'):
+        study.check_access(rows['right/7.5/L16'], cut, labels)
+    with pytest.raises(ValueError, match='opening'):
+        study.check_access(rows['left/7.5/L16'], cut, dict(labels, side=2))
+
+
+def test_both_backends_and_independent_sections_match_the_frozen_predictions(model):
+    evidence = base.ROOT / 'devguide/evidence'
+    data = _read(
+        evidence / 'dfnd_u_tilt_v1.json.gz',
+        'b6761f1552c3bb02f91be01af71f38e1a646305c393985fd709f32fe5897ec7f',
+    )
+    original = _read(evidence / 'dfnd_u_sections_v1.json.gz', ref.PARENT)['cases'][
+        'window'
+    ]
+    assert data['schema'] == 'topomt.benchlab.u-tilt/1'
+    assert data['protocol_sha256'] == ref.PROTOCOL
+    assert data['parent_sha256'] == ref.PARENT
+    assert data['model_sha256'] == model.digest
+    assert data['topology_sha256'] == original['physical']['topology_sha256']
+    assert data['labels'] == original['labels']
+    assert data['owner'] == {
+        k: v for k, v in original['observed'].items() if k != 'cuts'
+    }
+    assert set(data['scientific_attribution']) == {'python', 'rust'}
+    assert data['band'] == ref.band(model)
+    expected = data['predictions']
+    assert record_digest(expected) == data['predictions_sha256'] == ref.PREDICTIONS
+    targets = study.planes(expected)
+    cuts = data['cuts']
+    assert set(cuts) == set(targets) and len(cuts) == 44
+    assert len({tuple(c['plane']) for c in cuts.values()}) == data['plane_count'] == 28
+    for key, cut in cuts.items():
+        assert tuple(map(F, cut['plane'])) == study.plane_key(targets[key])
+        assert cut['present'] == sorted(
+            data['labels'][k] for k in expected[key]['present']
+        )
+        assert cut['reachable'] == sorted(
+            data['labels'][k] for k in expected[key]['reachable']
+        )
+        assert set(cut['present']) == {w['opening'] for w in cut['boundary']}
+        assert cut['reachable'] == cut['parts'][cut['selected']]['openings']
+        assert sorted(p['reference_piece'] for p in cut['parts']) == list(
+            range(len(cut['parts']))
+        )
+        assert not any(hit['coplanar_next'] for hit in cut['hits'])
+    assert Counter(len(c['hits']) for c in cuts.values()) == {1: 2, 2: 42}
+    for arm in ('left', 'right'):
+        assert cuts[arm + '/6/horizontal']['reachable'] == [data['labels']['side']]
+        for h in ('L16', 'L8'):
+            assert not cuts[arm + '/6/' + h]['reachable']
+    # Both route crossings can lie in one piece, with the window in another.
+    lip = cuts['left/5.5/lip-']
+    assert lip['present'] == [data['labels']['side']] and not lip['reachable']
+    assert len({h['patch'] for h in lip['hits']}) == 1 and len(lip['parts']) == 2
