@@ -48,6 +48,21 @@ two x faces must traverse the band. The probe can change lanes again
 beyond it. This result uses the geometry of these squares and the
 specified direction. A general channel needs its own wall evidence.
 
+## Could the probe bypass a blocked lane?
+
+**It can bypass any one of the four.** In the [route notebook](lanes.ipynb)
+we hold the entry and exit points fixed at the centers of two opposite
+windows and try all 16 combinations of closed lanes at 1.875 Å. Even
+when three lanes are closed, a verified path remains through the fourth.
+The [separation argument](lanes_protocol.md) applies to the four together.
+
+The band contains 27.29769 Å³ of free space for the probe center and
+98.17477 Å² of exposed wall on the expanded atoms. The four lanes share
+one central wall atom. We can assign its different patches to the lanes
+without counting any patch twice. The two end regions where paths can
+switch lanes belong to the whole crossing. This analysis preserves the
+single registered `Percolating` feature.
+
 ## Check the result
 
 The [predictions](protocol.md) came before the DFND run. The lateral
@@ -64,8 +79,10 @@ No external detector was run.
 
 To inspect the study offline, keep the {download}`sphere model <input_v1.json>`,
 {download}`checked observations <results_v1.json.gz>`,
-{download}`system notebook <system.ipynb>` and
-{download}`DFND notebook <dfnd.ipynb>` together in one directory.
+{download}`system notebook <system.ipynb>`,
+{download}`DFND notebook <dfnd.ipynb>`,
+{download}`route profiles <lanes_v1.json.gz>` and
+{download}`route notebook <lanes.ipynb>` together in one directory.
 
 ```{toctree}
 :hidden:
@@ -73,4 +90,6 @@ To inspect the study offline, keep the {download}`sphere model <input_v1.json>`,
 protocol
 system
 dfnd
+lanes_protocol
+lanes
 ```
