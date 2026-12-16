@@ -71,6 +71,34 @@ has no registered `Mouth` children. For a shape interpretation, follow
 the enclosed stretches and the exposed parts of the route separately.
 The experiment leaves the general threshold for a morphological channel open.
 
+## Can the orientation of the walls locate the gap?
+
+Try the [boundary notebook](inspect_boundaries.ipynb). The two four-layer
+prisms have the same total area of wall and the same area of openings.
+They also give identical projected areas in **every direction**. Moving
+the gap just rearranges the patches. At a fixed point inside the passage,
+the nearest wall can hide an opening behind it.
+
+| Observation at 0.40 Å | Gap near exit | Central gap |
+| --- | ---: | ---: |
+| Wall fraction of the whole boundary | 51.98% | 51.98% |
+| Wall fraction in the central 3 Å | 99.95% | 2.01% |
+| Direct exits at the midpoint, out of 8,192 directions | 200 | 5,440 |
+| Direct exits at the free-volume centroid, out of 8,192 | 5,376 | 5,440 |
+
+The centroid moves toward the gap. Comparing only the two centroids
+would miss the contrast at the midpoint. Each sampled direction tests
+a straight path. A probe can also follow a path that turns.
+
+The [area protocol](wall_fraction_protocol.md) covers two band placements
+and three probe radii. The [directional protocol](directions_protocol.md)
+adds the well, groove, tube and shell controls. Save the following three
+files together to explore the measurements locally.
+
+- {download}`Boundary notebook <inspect_boundaries.ipynb>`
+- {download}`Whole and local measurements <wall_fraction_v1.json.gz>`
+- {download}`Projections and exit maps <directions_v1.json.gz>`
+
 ## Explore the records
 
 Open the [system notebook](system.ipynb) for the length profiles and the
@@ -93,4 +121,7 @@ see the [narrow straight tube](../straight_tube_narrow_dense/index.md).
 protocol
 system
 dfnd
+wall_fraction_protocol
+directions_protocol
+inspect_boundaries
 ```
