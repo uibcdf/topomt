@@ -225,6 +225,11 @@ pairs and verifies both decompositions. Larger inputs need separate cost
 measurements. No public change to `atom_indices`, `accessible_atom_indices`,
 lining, feature promotion or the default query follows from this study.
 
+The [passage study](wall_sections.md) follows positive-area patches
+along the groove and tube. With one verified parent the wall test
+simplifies to checking both signs in a cut power cell. A missing patch
+there leaves point and curve contacts open.
+
 On Ixtlilton in `MolI_dev@3.14`, one CPU reproduced the table in 8.36 s
 with 285516 KiB peak RSS. The 103 selected tests passed in 75.77 s. They
 cover contact dimensions, flux, reach, sweep, selected public and

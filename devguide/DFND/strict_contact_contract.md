@@ -178,6 +178,13 @@ At 1.4 Å both pockets of separated gates list the same six carrier atoms.
 Only four have a positive patch per pocket. Preserve these different
 roles when considering how to expose this measurement in Topography.
 
+The [passage sections](wall_sections.md) assign a wall patch to a
+band by the limiting **center** coordinate and keep the physical
+atom area on that same support. Summing over the bands recovers each
+atom's uncut wall. Counting the atoms in each band and adding the
+counts can count one atom several times. A contact with zero area
+needs the dimension test above.
+
 ## What survives retriangulation?
 
 Use the [square bipyramid](dry_contacts_and_probe_reach.md#change-a-diagonal-while-keeping-the-shape-fixed)
@@ -237,6 +244,6 @@ The existing zero-wall `Percolating` override remains a topological rule.
 | Local reach | [Whole-region bounds](shore_reach_bounds.md) settle all 280 pairs in four passage queries. At 1.4 Å the body reaches 14/74 groove and 46/76 tube shores from incident regions. Controls cover equality, a positive gap, sealed components, split ownership and subdivision. Keep unresolved decisions explicit on new inputs. |
 | Component coverage | [Remote centers](component_shore_reach.md) add 22 polygons to the 129 with local reach across the same four queries. The [wider search](swept_union.md) proves overlap on all 127 reached from both sources, including 20 missed by the first test. |
 | Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound the union and overlap on two polygons and two dry tetrahedra. [Source refinement and dry totals](sweep_refinement.md) check known area and volume, full interval widths and disjoint carrier accounting on small hulls. Establish useful precision and costs before extending to whole passages. |
-| Limiting contacts | [Analytic controls and two BenchLab cases](limiting_contacts.md) cover isolated contacts, curves, positive patches, exclusion and split ownership. Review the public atom roles with the maintainer. Measure cost and per-section coverage before extending to larger systems. |
+| Limiting contacts | [Analytic controls and two BenchLab cases](limiting_contacts.md) cover isolated contacts, curves, positive patches, exclusion and split ownership. [Passage sections](wall_sections.md) check positive patches, cost and area conservation across two grids for the groove and tube at two probes each. Review the public atom roles with the maintainer. Retain separate ownership proofs for multiple parents. |
 | Confinement and promotion | Follow [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor) and #180. Compare the tube, groove and paired cubes on stated supports. Discuss discrepancies and catalogue changes with the maintainer. Preserve unresolved morphology. |
 | Final method record | Before closing the redesign, reconcile this decision, derivations, source paths, examples, glossary, units, migration of legacy names, negative controls and remaining limitations with the [method book](../../docs/content/dfnd/index.md), [documentation checkpoint](documentation_checkpoint.md) and the owning issues. Recheck public readers and saved results. Record what changed and why for each adopted rule. |

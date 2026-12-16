@@ -61,6 +61,11 @@ The analytic tests of that primitive and the earlier independent
 path and topology controls remain necessary.
 [Band integration](../../devtools/benchlab/opening_bands.py)
 
+The [wall section replay](wall_sections.md) cuts the three-dimensional
+cells on the same two grids. It recovers free hull by band and wall
+area by atom and distinguishes volume available to the center from
+area touched on the atom.
+
 ## Controls for the area calculation
 
 - The [sector test](../../tests/test_exposed_walls.py) uses a regular

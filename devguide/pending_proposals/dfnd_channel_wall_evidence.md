@@ -33,9 +33,13 @@ verify area and volume against analytic values and check whole dry
 support on small hulls. A cell without a shore receives positive
 volume in a sealed control. The [limiting contact study](../DFND/limiting_contacts.md)
 finds different physical wall atoms for two pockets with identical
-carrier atom lists. Keep the public atom roles under review. Wall
-ownership, passage-scale precision and lateral escape remain separate
-questions.
+carrier atom lists. The [wall sections](../DFND/wall_sections.md)
+recover the original area by atom and free hull by band on two grids
+for all four passage settings. At 1.4 Å the middle 9 Å of the open
+groove have more center wall than the corresponding tube segment.
+At 2.2 Å an end band of the open groove has no free hull. Neither
+observation alone establishes confinement. Public atom roles, precision
+for whole-passage dry sweeps and catalogue decisions remain open.
 
 Stage 4 of the [development plan](../DFND/feature_and_motif_development_plan.md#4-measure-local-exits-and-lateral-enclosure)
 defines the local-exit and wall measurements. Stage 6 brings their evidence

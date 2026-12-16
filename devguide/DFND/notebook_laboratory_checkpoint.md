@@ -49,10 +49,19 @@ absence, isolated contact, curves and patches. In separated gates at
 1.4 Å both pockets list the six carrier atoms. Four atoms can be touched
 per pocket, with two in common. The opposite dry tip can also contribute
 a wall from outside the wet mesh. Review these atom roles with the
-maintainer before changing public semantics. Next, compare the contact
-test with the existing wall integrals on selected groove and tube
-sections. Before whole-passage totals, set meaningful width targets
-and measure cost on representative subsets.
+maintainer before changing public semantics. The [wall sections](wall_sections.md)
+now recover each atom's area, band openings and center volume on two
+grids for all four groove and tube queries. The middle of the groove
+has more wall and more open area than the tube at 1.4 Å. At 2.2 Å an
+end band of the open groove has free positions but zero free hull.
+Keep lateral escape as a separate test.
+
+Next, return to [swept body precision](sweep_refinement.md). Pick
+dry targets with known reach and a negative control from each passage.
+Set a useful width in physical units before refinement, compare the
+source and target contributions to uncertainty, and record time and
+memory before attempting whole-passage dry totals. Center volume and
+atomic contact area cannot substitute for swept volume.
 Keep confinement and public promotion under review in
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). Finish each
 stage with the derivation, decision, counterexamples and public scope
