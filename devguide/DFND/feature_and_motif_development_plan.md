@@ -20,8 +20,8 @@ give different meanings to a core or saddle. Both must locate their evidence
 in three dimensions before a reader can interpret it in `Topography`.
 The [method guide](component_motifs.md) explains the concepts.
 The [laboratory checkpoint](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans)
-tracks progress by accepted delivery and records the cubic-lattice decision
-awaiting the maintainer.
+tracks progress by accepted delivery. The [agreed hierarchy](taxonomy_architecture_decision.md#passage-and-confinement)
+separates passage between boundary sets from confinement on a route.
 The [probe thermodynamics and kinetics study](probe_thermodynamics_and_kinetics.md)
 uses these supports to compare equilibrium weights, escape and transit. Its
 surface application starts with [one exposed funnel](#surface-approach-to-a-funnel-inside-the-hull).
@@ -302,14 +302,14 @@ the mouth and interior events. Branch volumes and the shell's whole-hull
 and section gains have numerical bounds. The [unequal-neck chamber](../../docs/content/benchlab/synthetic/chamber_with_unequal_necks/index.md)
 resolves the entrance order and the tie between the chamber halves. The
 [wall and local-exit survey](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
-now locates exits on all four stage 4 controls. The public interpretation of
-the two lattices is ready for maintainer review under #180.
+now locates exits on all four stage 4 controls. The two lattice labels
+remain compatible with the separate passage and confinement evaluations.
 [Anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
 
 | Work to pick up | Evidence available now | Evidence the next delivery must add |
 | --- | --- | --- |
 | Stages 1–3, fit, escape and chamber growth (#178) | Four initial sweeps, [bounded atomic radii](#access-under-bounded-atomic-radii), sampled tree, [shell volume overlay](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb) and [entrance-specific volume regressions](../../tests/test_unequal_necks.py) | Accepted on the declared static controls. |
-| Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 owns the choice of how to present morphology and openings. [Alternatives for review](../pending_proposals/dfnd_channel_wall_evidence.md#measurements-and-catalogue-decision) |
+| Stage 4, local exits and walls (#180) | Tube wall cover, continuous groove prism, seven stations on both cube transects and all 49 physical openings in each lattice. [Evidence and controls](../../tests/test_local_exit_study.py) | Measurements accepted on their stated supports. Stage 6 keeps the current families and tests [localized route evaluations](taxonomy_architecture_decision.md#passage-and-confinement) before new promotions. |
 | Stage 5, branches, cycles and surface passes (#179) | Two Y cuts, paired forks, [blind and returning arms](../pending_proposals/dfnd_channel_junctions.md#a-blind-arm-and-a-return-passage-with-two-exterior-mouths), a [central remnant](../pending_proposals/dfnd_channel_junctions.md#finding-the-closed-remnant-and-measuring-the-open-chamber) and [alternative chamber volumes](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md). | Follow the [spatial itinerary](spatial_characterization_itinerary.md#order-of-work) through partial volumes, moments, spatial profiles and joint inference. Keep the [wide blind arm](../pending_proposals/dfnd_channel_junctions.md#one-broad-window-can-carry-two-disjoint-routes), the two offsets and the two-depression saddle as distinct tests. |
 | Adjacency between distinct wet components ([#181](https://git.uibcdf.org/MolI/topomt/issues/181)) | Covered atom-pair edge and independently verified detour in the six-atom case | Qualify the component-to-edge incidence, including the shared-vertex negative control, separately from the traversal graph. [Study record](../pending_proposals/dfnd_shared_component_edges.md) |
 | Probe experiments and the in-hull funnel | Independent shell bounds, frozen two-mouth walk, analytic strip and waiting/flight controls | With disjoint volume measurements, qualify [wall area by source atom](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume) (#182, chemistry under #151). The [probe study deliveries](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) cover the walks and the funnel. |
@@ -712,7 +712,7 @@ throughout that interval, including positions newly freed as the probe shrinks.
 Return the sampled extent or unresolved extent where this coverage is missing.
 Evaluate lateral enclosure at the same declared scale on the two cubes with
 49 matched openings at 0.4 Å. Preserve each opening's owner and patches for
-the pending catalogue decision. [Wall study and paired controls](../pending_proposals/dfnd_channel_wall_evidence.md) · [Straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
+the separate passage and confinement evaluations. [Wall study and paired controls](../pending_proposals/dfnd_channel_wall_evidence.md) · [Straight tube](../../docs/content/benchlab/synthetic/straight_tube_narrow_dense/index.md)
 
 **Review under #180, 16 December 2026.** The [confinement review](confinement_and_percolation_review.md)
 separates the share of free volume offering straight exits, angular
@@ -1158,13 +1158,15 @@ registered public feature would need its own spatial and relational evidence.
 
 ### Catalogue review
 
-Review each proposed public interpretation with the maintainer. The paired
-cubes are the first outstanding decision. The [paired evidence](lattice_exposure.md)
+Review each proposed public interpretation with the maintainer. The
+[hierarchy decision](taxonomy_architecture_decision.md#passage-and-confinement)
+retains the existing names and opening records. The [paired evidence](lattice_exposure.md)
 compares the present `Percolating` and `Channel` results with curved walls,
 opening areas and continuous direct escape on a known volume. The
 [dry comparison](dry_banks.md) checks the shapes, contacts and mergers
-of fully dry components alongside the entire physical obstacle. Review the
-[catalogue options](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision).
+of fully dry components alongside the entire physical obstacle. Use the
+[full lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+to check passage with one opening and confinement with no native wall faces.
 A measured property can stay on the parent. A localized chamber, throat or
 junction can remain a native motif. Promoting a public topographic feature
 requires a supported identity and an admissible relation that a reader can

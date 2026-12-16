@@ -15,6 +15,18 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Hierarchy agreed with the maintainer, 16 December 2026.** Use
+[finite passage and local confinement](../DFND/taxonomy_architecture_decision.md#passage-and-confinement)
+as compatible observations. Preserve the native families and opening
+records. The [full cubic lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+crosses all three axes through one opening at 0.625 Å. At 1.875 Å it
+has 24 openings and a central 3.75 Å band of lateral confinement.
+Both results retain `Percolating`. The [regressions](../../tests/test_boundary_passage.py)
+also distinguish separate terminal components from an empty endpoint.
+The remaining work concerns reliable localization on general routes
+and the evidence needed for a future public descriptor or promotion.
+Earlier alternatives below document the experiments leading to this decision.
+
 **Oblique window, 16 December 2026.** The [independent test](../DFND/oblique_window.md)
 matches all 42 planes and 42 slabs. A limited search using existing
 patch points covers 24 of 30 lateral positives. The six misses stay

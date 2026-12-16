@@ -283,7 +283,11 @@ Interpretation: a provisional raw pass-through contact. It should not be promote
 
 ### 5.6. Percolating Component
 
-A `percolating` component is a resident component with **zero walls**: every boundary face is permeable (`n_wall_faces == 0`). This enclosure override takes precedence over the access × residence table.
+A `percolating` component is a resident component with **zero native
+wall faces** (`n_wall_faces == 0`). This catalogue override takes
+precedence over the access × residence table. Read [finite passage and
+local confinement](taxonomy_architecture_decision.md#passage-and-confinement)
+as separate evaluations with their own spatial support.
 
 ```text
 percolating(D) = has_residence(D) and n_wall_faces(D) == 0

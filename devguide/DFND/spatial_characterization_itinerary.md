@@ -350,8 +350,17 @@ visibility answer different questions. The [oblique passage](oblique_window.md)
 now compares targeting to angular sampling. Prefer a cheap witness
 when available and preserve uncertainty on misses. On the dry side,
 signed shore area vectors separate mirrored orientations. The dry
-supports can stay fixed while probe access changes. Keep the default
-path unchanged pending review.
+supports can stay fixed while probe access changes.
+
+**Decision under #180, 16 December 2026.** Follow the
+[agreed hierarchy](taxonomy_architecture_decision.md#passage-and-confinement).
+For one pair of boundary sets first record the finite owners. Then
+evaluate specified routes separately. The [full cubic block](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+tests a continuous opening, a zero-length closure and an obligatory
+band. Next assign volume and wall patches to disjoint intervals of a
+supplied corridor. Keep uncertain lengths explicit and compare a path
+with an alternative through the same parent before inferring necessity.
+Keep the extra work outside routine detection.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

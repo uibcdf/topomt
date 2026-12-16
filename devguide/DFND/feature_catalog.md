@@ -79,6 +79,12 @@ nullable public mouth ID. Count crossings to the nearest hull-incident
 region, with zero on that region and undefined depth for enclosure.
 This descriptor leaves the neutral override and the catalogue unchanged.
 
+Apply the [passage and confinement decision](taxonomy_architecture_decision.md#passage-and-confinement)
+across families. A `Channel` can span specified sides. A `Percolating`
+can include a laterally enclosed stretch. Neither observation changes
+the shape type or the opening promotion rule. The [full lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+keeps the same name while the crossing geometry changes.
+
 ## Motifs within a component
 
 Motifs describe internal or boundary substructure on identified support. An admitted `Mouth` has an independent public ID. The chamber and throat records in the dumbbell remain provisional entries on the parent. The [DFN resource inventory](component_motifs.md) identifies what each query computes and which synthetic controls can test a proposed refinement.

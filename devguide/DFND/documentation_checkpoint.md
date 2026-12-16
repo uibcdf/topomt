@@ -16,6 +16,47 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Passage and confinement — 2026-12-16
+
+Source `fd156373992ed6afe1bf4b1bcf226bf838fbb890` under [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).
+The [reader](../../docs/content/user/reading_topography.md#can-the-probe-cross-a-lattice)
+inspects both partial lattices. The [classification chapter](../../docs/content/dfnd/classification.md#passage-and-confinement)
+and [exterior chapter](../../docs/content/dfnd/exterior_and_boundaries.md)
+separate boundary identity, classification and route evidence.
+The [new study](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+and [working checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+record the exact control and reproduction. The worked tetrahedron
+keeps its original local-capacity result. The strict parent still
+retains four physical openings at 1.2 Å.
+
+On Ixtlilton in `MolI_dev@3.14` the two serial runs below passed
+108 and 24 tests. Used one CPU, one numerical thread and a 2 GiB
+address-space limit per process. The Rust companion used the offline
+locked release build described below, with one build job. Peak RSS
+for the larger test run was 485688 KiB.
+
+```bash
+python -m pytest --receptor=llm -p no:cacheprovider \
+  tests/test_boundary_passage.py tests/test_reading_topography.py \
+  tests/test_feature_depth_profile.py tests/test_dfnd_documentation.py \
+  tests/test_dfnd_{classify,boundary,shared_faces}.py tests/test_benchlab_reader.py \
+  tests/test_{reporting_protocol,comparative_findings}.py
+python -m pytest --receptor=llm -p no:cacheprovider \
+  tests/test_lattice_exposure.py tests/test_local_exit_study.py
+```
+
+Both notebooks ran in separate local Jupyter kernels. Sphinx built
+with `-j 1 -W -q --keep-going` using temporary imports for missing
+documentation dependencies as below. The site check verified 472 pages
+and 171451 local links. The four downloads matched the original bytes.
+Ruff lint and formatting passed on eight files. Scoped mypy with
+`--check-untyped-defs --follow-imports=skip --ignore-missing-imports`
+passed on seven. The 47 diagnostics in `components.py` exactly matched
+`5782049` including line numbers. Executable statements in the four
+library files were unchanged. This direct push defers the full suite,
+installed artifacts and platform matrix to the [regular validation checkpoint](../forgejo_receiving_2026_11_20.md).
+No deployment or release qualification.
+
 ## Strict contacts and two dry depths — 2026-12-15
 
 Implementation and public book at `0c9f93c422236fd643439c32c223023a6e402464`,

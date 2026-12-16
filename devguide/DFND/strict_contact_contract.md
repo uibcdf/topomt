@@ -5,8 +5,9 @@
 This is the working contract for the three descriptions of a strict
 query. The [contact study](dry_contacts_and_probe_reach.md) retains the
 original experiments, including the local-capacity counterexamples.
-The [wall decision](../pending_proposals/dfnd_channel_wall_evidence.md)
-remains open. The public catalogue and both query defaults are unchanged.
+Use [separate passage and confinement evidence](taxonomy_architecture_decision.md#passage-and-confinement).
+Automatic localization remains open under [#180](../pending_proposals/dfnd_channel_wall_evidence.md).
+The public catalogue and both query defaults are unchanged.
 
 ## One model, three questions
 

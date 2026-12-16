@@ -20,7 +20,54 @@ Keep typed support, measurement and catalogue identity separately inspectable in
 
 ## 5. Access, naming and source policy
 
-Inspect the method's exterior links, physical opening records and registered `Mouth` children separately. The [cubic lattices](../../docs/content/dfnd/classification.md) give a reproducible counterexample to inferring the third count from the second. The [current scientific checkpoint](notebook_laboratory_checkpoint.md) records the pending interpretation. The native wall count and a localized molecular interface have different scientific supports.
+Inspect the method's exterior links, physical opening records and registered `Mouth` children separately. The [cubic lattices](../../docs/content/dfnd/classification.md) give a reproducible counterexample to inferring the third count from the second. The native wall count and a localized molecular interface have different scientific supports.
+
+### Passage and confinement
+
+**Decision with the maintainer, 16 December 2026, [#180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+Use a hierarchy of evidence. Finite percolation and local confinement
+can coexist. Measure and localize before assigning a more specific
+name. Keep the current catalogue and compatibility IDs.
+
+| Scope | Question and required support |
+| --- | --- |
+| DFND component | At the selected probe and frame, which regions connect inside the hull? Keep residence, opening incidence and dry neighbors alongside the finite component key. |
+| Topographic feature | Which finding does `Topography` register? Retain its classification, support, method, provenance and eligible children. The same connected support can contain several distinguishable structures. Each additional promotion needs its own rule. |
+| Motif | Where is a chamber, throat or junction in the parent? Keep provisional structures on their native support until localization and relations qualify them. |
+| Evaluation | Which boundary sets communicate? Which route, objective and intervals exhibit lateral escape or enclosure? Attach measurements to the support they describe. Several routes may belong to one finding. |
+
+**Finite passage.** Choose disjoint boundary portions A and B on the
+original atomic-center hull. Use strict clearance and no exterior
+shortcut. Intersect the finite owners of their free parts. A common
+owner proves connectivity in this model. A single physical opening
+can extend across both portions. Two adjacent windows need not be
+opposite sides. Neither opening count, child count nor family supplies
+the endpoints. A negative conclusion about a whole side requires its
+complete free support. Keep the frame, probe and result key with all
+IDs. Do not transfer this inference to local-capacity links, periodic
+spanning or transport rates.
+
+**Local confinement.** State the route and its objective, transverse
+plane or slab, lateral target, length scale and probe. Separate entry,
+interior, branches and terminal access. Report open, verified blocked
+and unresolved intervals with their supporting paths or barriers.
+An isolated closed section has zero length. A route-specific barrier
+becomes obligatory for A to B only with a proof covering every bypass.
+The [complete lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+supplies such a proof in a central band. The [paired partial lattices](lattice_exposure.md)
+retain locally enclosed entrances alongside extensive direct escape.
+
+**Cost and scope.** The [BenchLab query](../../devtools/benchlab/boundary_passage.py)
+reads supplied free hull patch IDs against one captured strict graph.
+It visits the opening incidences once and returns the common owners.
+An empty selection is explicit. Use the original geometry to choose
+complete sides. A selection cutting through a patch needs additional
+geometry. Keep route checks optional. Try [stored witnesses](oblique_window.md)
+first when appropriate, then resolve disputed intervals with connected
+sections or slabs. A missed witness leaves the question open. Wall
+fractions, projections, angular maps and probe-size comparisons can
+inform interpretation. None supplies a universal promotion threshold.
+Routine DFND incurs no new work.
 
 ## 6. Faces and constrictions
 

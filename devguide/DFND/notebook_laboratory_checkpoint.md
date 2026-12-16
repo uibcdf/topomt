@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. The two Y cuts, spatial extent and the cube catalogue decision remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts, spatial extent and automatic localization remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -168,7 +168,7 @@ wall covers 51.98% of each boundary. The central 3 Å give 99.95% and
 2.01%. Keep the position and both areas. From the tube centroid two
 verified escape cones fall between all sampled directions on both
 grids. The new [notebook](../../docs/content/benchlab/synthetic/square_window_passage/inspect_boundaries.ipynb)
-compares fixed and moving origins. The catalogue decision remains open.
+compares fixed and moving origins. See the hierarchy decision below.
 
 **Opening support and probe scale, 2026-12-16.** The [five route controls](section_openings.md)
 keep all 60 verified accesses after rejecting 274 of 348 pairs. One
@@ -185,16 +185,42 @@ the other six in a follow-up. On the fork a second opening remains
 disconnected in the slab. The three dry banks retain their orientations
 as probe clearance changes.
 
-**Next under #180.** Pause for review of the [decision by stretch](boundary_projection.md#a-decision-to-test-on-held-out-routes)
-and the [cost comparison](oblique_window.md#cost-and-evidence-for-a-simpler-choice).
-Keep routine classification unchanged. Discuss whether existing patch
-points suffice for requested studies, with connectivity checks reserved
-for ambiguous passages and angular maps for orientation questions.
-Review carrier atoms, limiting contacts and
-positive wall patches with the maintainer. Use the existing
-[paired lattice decision](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
-to weigh the zero-face rule against local enclosure and direct escape.
-Keep both labels and the groove interpretation open until that review.
+**Decision under #180, 2026-12-16.** Adopt the
+[hierarchy of evidence](taxonomy_architecture_decision.md#passage-and-confinement).
+The [27-sphere control](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+passes all five radii. One opening can reach opposite sides and a
+`Percolating` can include an obligatory laterally enclosed band. Keep
+the existing names, IDs, mouth policy and query costs. The [passage
+reader](../../devtools/benchlab/boundary_passage.py) is a BenchLab
+operation on a captured strict graph. It does no geometric search.
+
+The [protocol](../../docs/content/benchlab/synthetic/simple_cubic_lattice/protocol.md)
+and exact input were fixed in `b62b3b1`. Study `18a1e7c` retains the
+checked Python profiles, two notebooks and both backend tests. Rebuild
+the five profiles into a fresh file in a disposable directory `T`.
+
+```bash
+python -m devtools.benchlab.simple_cubic_lattice "$T/profiles.json.gz"
+python -m pytest --receptor=llm tests/test_boundary_passage.py
+```
+
+Compare the physical partitions and selected sides across runs. Local
+IDs, triangulation and attribution can differ. The original mesh has
+48 full-dimensional cells. The checker matches 192 region witnesses
+and 144 free hull patch witnesses over five queries per backend. Four
+parallel lines per axis give 12 verified crossings at each of the
+first three radii. The analytic square cover rules out
+a detour at the last two. The central band was derived after the first
+crossing run. Tests include contact and neighboring positions on both
+sides of the band. This does not qualify a general confinement detector.
+
+**Next.** Continue [step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
+under #179. Register wall patches and disjoint volumes along a supplied
+path. Contrast an obligatory stretch with a bypass and keep ambiguous
+side access unresolved. Use [cheap witnesses](oblique_window.md#cost-and-evidence-for-a-simpler-choice)
+before a requested connectivity check. Review carrier atoms, limiting
+contacts and positive wall patches before promoting any new finding.
+Automatic localization and the groove interpretation remain open.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
@@ -232,10 +258,10 @@ has zero to three banks. At 0.4 Å the two displaced banks come from
 collinear sites and account for 0.00587% of the excluded volume.
 
 **Decision for [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).**
-Review the [paired measurements and alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
-with the maintainer. The proposed reading keeps both sets of physical
-openings accessible regardless of family, records the direct exposure
-and requires local support for any claim of an enclosed passage.
+The [paired measurements and alternatives](../pending_proposals/dfnd_channel_wall_evidence.md#paired-lattice-decision)
+inform the agreed reading. Keep both sets of physical
+openings accessible regardless of family, record the direct exposure
+and require local support for any claim of an enclosed passage.
 The current families and child counts remain in force. Retain
 [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
 for disjoint volume and wall support under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).

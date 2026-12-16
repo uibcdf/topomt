@@ -39,6 +39,17 @@ establishes enclosure. A depth field on a fixed mesh is an evaluation.
 Tied deepest regions carry witnesses and retain their individual
 support. Their depth does not promote a landmark or a new feature.
 
+**Passage and confinement (2026-12-16).** A topographic feature can
+support passage between specified sides and local confinement on the
+same route. Retain the identities of the finding, boundary supports
+and probe. A crossing belongs to an endpoint pair, a confinement
+profile to a route and its measured intervals. Neither creates a child
+or forces a change of family. The [hierarchy decision](DFND/taxonomy_architecture_decision.md#passage-and-confinement)
+preserves `Percolating` as the native compatibility class. The
+[reader example](../docs/content/user/reading_topography.md#can-the-probe-cross-a-lattice)
+uses the available opening records. General passage and confinement
+profiles remain BenchLab studies.
+
 A channel can carry a [measurement for each of its mouths](../docs/content/user/reading_topography.md#which-exit-can-a-walker-reach-from-here).
 Its strict DFND profile maps query-local interior regions to registered
 mouth IDs, with an interior-hop distance and an equal-crossing first-exit

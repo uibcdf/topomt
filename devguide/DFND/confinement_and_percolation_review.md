@@ -1,6 +1,9 @@
 # Confinement and percolation can coexist along one route
 
 **Review for [#180](https://git.uibcdf.org/MolI/topomt/issues/180) · 16 December 2026.**
+The [adopted hierarchy](taxonomy_architecture_decision.md#passage-and-confinement)
+now governs interpretation. The [full lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
+checks simultaneous passage and lateral confinement analytically.
 The [route follow-up](route_escape.md) now checks physical destinations
 on a bend and three branched controls. The [projection follow-up](boundary_projection.md)
 compares area, orientation and solid angle on the same free boundary.
