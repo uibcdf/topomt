@@ -480,11 +480,40 @@ Return regions to the arms one at a time while preserving the cut and its
 detour minima. Two tie orders leave **7 and 8** regions, with 6 in common.
 Both retain 55 and leave the three distal anchors in the correct arms.
 Both exclude region 20. Their farthest free witnesses lie 4.445 and
-4.635 Å from the origin, outside the preset 2.5 Å tolerance. This Y
+4.635 Å from the origin, outside the 2.5 Å witness tolerance of
+the four-arm study. This Y
 therefore supports a reproducible route choice and multiple valid graph
 cuts. Its physical junction boundary remains undetermined.
 [Extent protocol](../four_arm_crossing/protocol.md)
 · {download}`Bands, cuts, witnesses and landmark comparisons <fugitive_walk_v1/extent.json>`.
+
+## Can three transverse sections delimit the fork?
+
+Each [graph cut](cut_extent.ipynb) separates the same three arms. The
+7-region cut occupies slightly more space than the 8-region cut. They
+share 7.5518 Å³ and disagree on 0.2810 Å³ of accessible volume.
+
+We follow each arm until two successive planes each cross that arm
+alone in one connected section. Use the first plane in each pair.
+How much free space lies between the three planes?
+
+| Starting cut | Cut volume (Å³) | Between planes at 1 Å steps (Å³) | At 0.5 Å steps (Å³) | Trial center error (Å) |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 regions | 7.7141 | 30.5836 | 29.4237 | 3.789 |
+| 8 regions | 7.6706 | 30.8333 | 29.8064 | 3.906 |
+| 31 regions | 29.2554 | 44.6244 | 41.8600 | 3.093 |
+
+All six reconstructions contain the construction origin and exclude
+the three distal anchors. Each arm reaches exactly its own mouth.
+Yet changing the step moves more volume across the boundary than
+switching between the two small cuts. None of their three trial
+centers meets the original 2.5 Å location criterion. The [protocol](cut_protocol.md)
+keeps that test separate from the 4 Å tolerance on region witnesses.
+These are candidate boundaries within the same three-mouth `Channel`.
+
+For offline use, place the {download}`notebook <cut_extent.ipynb>`,
+{download}`cut measurements <cut_extent_v1.json.gz>` and
+{download}`original graph <junction_v1/observations.json>` together.
 
 ```{toctree}
 :hidden:
@@ -505,4 +534,6 @@ route_frontier_v1/other_entries
 fugitive_walks
 fugitive_walk_v1/protocol
 fugitive_walk_v1/trap_comparison
+cut_protocol
+cut_extent
 ```
