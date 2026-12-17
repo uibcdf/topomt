@@ -85,13 +85,19 @@ check now crosses both loss of access and disappearance of fit. The
 original ball and molecular radii remain separate. Neither balance
 qualifies general feature segmentation or an arbitrary spatial clipping API.
 
-**Next, [2c, body reach](wet_feature_delivery.md#2c-measure-body-reach-on-demand).**
-Start with [local beach existence](shore_reach_bounds.md) on one strict
-wet–dry polygon and one incident region. Freeze its local support, radius,
-decision budget and witness checks before implementation. Replay the gap,
-threshold, reached and unresolved controls. Keep [remote coverage](component_shore_reach.md)
-separate. A local negative does not settle reach from the entire feature.
-Quantitative beach area, the swept union and past-beach volumes follow.
+**In progress, [2c, body reach](wet_feature_delivery.md#2c-measure-body-reach-on-demand).**
+The [local beach reader](local_beach_existence.md) agrees with the
+validator on all 280 incident pairs in the groove and narrow tube.
+The 130 reached pairs correspond to 129 polygons across four profiles.
+Use `topo.get_feature_local_beaches(feature_id)` and retain the
+separate [threshold and budget controls](../../tests/test_feature_local_beaches.py).
+
+**Next, [remote coverage](component_shore_reach.md).** For each
+incident component, test its other wet carriers against the same
+polygon. Start with the analytic control. Recover the 22 additional
+polygons and check the [overlap evidence](swept_union.md) without
+changing the local answer. Covered area, swept union and past-beach
+volume still need quantitative bounds.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

@@ -16,6 +16,12 @@ places a second barrier inside the hull. At 1.4 Å the probe can
 detour around six blocked straight segments while remaining laterally
 confined. [Inspect the paths](../surface_groove/inspect_passage.ipynb).
 
+At 1.4 Å the body can protrude across 46 of 76 wet–dry polygons
+from the neighboring wet region. At 1.2 Å it can do so across 41
+of 83. These [local reach tests](../../../dfnd/measurements.md#when-the-body-crosses-a-blocked-face)
+use the molecular reader's radii. None of those placements gives
+the center a side exit.
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

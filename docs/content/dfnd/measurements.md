@@ -27,6 +27,7 @@ connectivity and interpretation.
 | `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
+| `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -259,11 +260,40 @@ component is the part of its sweep inside fully dry cells. Both depend
 on the chosen mesh. An atom in the next cell can limit the sphere
 even if that atom belongs to none of the center's carrier tetrahedra.
 
-These definitions describe measurement targets. The geometric query
-reports shores. The wall query measures atomic patches. Covered
-shore areas, the full sweep and a census of point and curve contacts
-remain outside these queries. The local-capacity
-`beach_pocket` estimate retains its separate meaning.
+Use `get_feature_local_beaches(feature_id)` on a captured
+`shared_faces` parent. It tests each incident wet region separately,
+including regions in sealed voids. Restrict the calculation with
+`piece_id` from the [face inventory](dry_topography.md#read-the-face-contacts),
+`region_id` from the parent, or both. Read
+`result['shores'][piece_id]['regions'][region_id]` as in the
+[groove example](../user/reading_topography.md#can-the-probe-reach-beyond-a-blocked-face).
+An empty `shores` table means the selected support has no such polygons.
+
+For an incident region $C$ and polygon $P$, let
+$d=\inf_{x\in C,q\in P}\|x-q\|$. A beach of positive area exists
+exactly when $d<p$. One strict placement covers a neighborhood in
+the polygon and extends into the dry tetrahedron. Tangency alone
+leaves no such neighborhood.
+
+| Status | What the calculation established |
+| --- | --- |
+| `reached` | $d<p$. The record gives a free center and two points strictly inside the probe, one on the beach and one in the dry neighbor. |
+| `threshold` | $d=p$. The free segment from `approach_nm` approaches the blocked point `limit_nm`. |
+| `gap` | $d\ge p(1+2^{-16})$. The body stays a positive distance away. |
+| `excluded` | $d\ge p$. The calculation leaves equality and a small gap indistinguishable. |
+| `unresolved` | The calculation established neither reach nor exclusion. |
+
+Positions and `distance_lower_nm` are rational strings in nm.
+The calculation bounds the offset of the polygon by supporting planes,
+starting along its normal. Set `max_cuts` from 0 to 16 to limit
+additional planes per power cell. The default is 8. More cuts can
+resolve a borderline case. They leave the radius and atom model fixed.
+
+A different tetrahedron in the same component can supply a placement
+even when every local region misses the polygon. These tests establish
+local existence only. Covered area, total swept volume and an inventory
+of point and curve contacts require separate calculations. The
+local-capacity `beach_pocket` estimate retains its separate meaning.
 
 ## Measuring center volume
 

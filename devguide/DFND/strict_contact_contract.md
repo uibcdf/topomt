@@ -154,6 +154,8 @@ This set includes portions of wet cells.
   $\operatorname{relint}(P)\cap S_p(C_T)$. Positive area follows from a
   single strict witness by continuity. The threshold is
   $\inf_{x\in C_T,y\in P}\|x-y\|<p$. Equality alone gives no strict reach.
+  The [local reader](local_beach_existence.md) tests this for each
+  incident region of the selected parent using the face inventory IDs.
 * **Component coverage of a shore** uses the same intersection with
   $S_p(C)$ for the entire specified finite component. One polygon can
   have several local owners in the same component. Even when every

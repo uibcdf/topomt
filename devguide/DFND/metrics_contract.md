@@ -425,3 +425,12 @@ volumes. Report nm³ with outward bounds and a separate status for
 each quantity. Exact zero requires an empty class. Missing native
 support is an error. Neither a reporting cutoff nor removing a
 registered feature changes the physical measure.
+
+## Existence of a local beach
+
+For one wet–dry polygon and incident region the [local test](local_beach_existence.md)
+asks whether the open probe ball can cross the polygon with its center
+in that region. Retain a strict placement, a certified lower bound on
+center distance with any limiting approach, or an unresolved status.
+All coordinates and bounds use rational nm strings. A count of reached
+polygons cannot be converted into area or past-beach volume.

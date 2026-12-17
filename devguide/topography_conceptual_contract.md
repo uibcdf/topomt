@@ -45,6 +45,13 @@ shared polygon and its blocked remainder stay on the mesh. A
 neighboring cell gives structural context. Its atoms acquire no
 additional molecular role through this operation.
 
+The [local beach decision](DFND/local_beach_existence.md) belongs to
+one parent, wet–dry polygon and incident region. Preserve multiple
+entries on the same polygon. A positive placement demonstrates body
+reach while the center stays in the wet carrier. A local exclusion
+leaves other carriers open. This evaluation supplies no new feature,
+relation, atomic role or change in center connectivity.
+
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's
 free hull patches. The result includes openings without a registered

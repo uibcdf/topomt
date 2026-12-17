@@ -311,6 +311,58 @@ This [area measurement](../dfnd/measurements.md#curved-walls-and-atomic-contact)
 leaves out point and curve contacts. It says nothing about the
 interactions of a particular ligand pose.
 
+## Can the probe reach beyond a blocked face?
+
+Imagine holding a ball over a gap between three atoms. Its center
+cannot pass through, yet a cap of the ball can protrude on the far
+side. How often does this happen in the
+[surface groove](../benchlab/synthetic/surface_groove/index.md)?
+
+Call the common polygon of a wet and a dry tetrahedron a **shore**.
+The **beach** is the part of that polygon covered by the ball while
+its center stays in one adjacent wet region. A single tetrahedron
+can contain several such regions. Count the successful placements by
+region first, then count each reached polygon once.
+
+```python
+groove = tpm.get_topography(
+    str(tpm.demo['synthetic']['surface_groove.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    dry_adjacency='positive_area', probe_radius=puw.quantity(1.4, 'angstroms'),
+)
+(groove_id,) = groove.get_features(by='type', value='pocket', as_feature_ids=True)
+groove_shores = groove.get_feature_local_beaches(groove_id)['shores']
+reached_pairs = [
+    (piece_id, region_id)
+    for piece_id, shore in groove_shores.items()
+    for region_id, row in shore['regions'].items()
+    if row['status'] == 'reached'
+]
+reached_shores = {piece_id for piece_id, region_id in reached_pairs}
+print(len(groove_shores), len(reached_pairs), len(reached_shores))
+```
+
+Of **74 shores**, the ball reaches **14** from a neighboring region.
+One of those 14 admits a placement from two distinct local regions,
+giving 15 successful pairs. Inspect one placement using the same
+piece ID as in `get_feature_face_contacts`.
+
+```python
+from fractions import Fraction
+
+piece_id, region_id = reached_pairs[0]
+pose = groove_shores[piece_id]['regions'][region_id]
+for field in ('center_nm', 'beach_nm', 'past_beach_nm'):
+    print(field, [float(Fraction(x)) for x in pose[field]])
+```
+
+The three points locate the probe center, a covered point on the
+polygon and a point inside the dry neighbor. The original strings
+preserve exact fractions of a nanometer. Use the rounded values for
+display only. A [local decision](../dfnd/measurements.md#when-the-body-crosses-a-blocked-face)
+leaves open how much area is covered and whether the probe can reach
+the same polygon from another tetrahedron.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

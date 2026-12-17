@@ -1,6 +1,6 @@
 """Typed records for reading strict DFND contacts at either scope."""
 
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 from topomt.features.BaseFeature import FeatureID, FeatureType
 
@@ -39,29 +39,61 @@ class _Piece(TypedDict):
     passages: list[_Passage]
 
 
-class FaceContacts(TypedDict):
-    """Structural polygons and their free crossings at one probe radius."""
-
+class _ContactSource(TypedDict):
     mesh_key: str
     result_key: str
     structure_index: int | None
     length_unit: Literal['nm']
     probe_radius_nm: float
     dry_adjacency: str
-    cells: dict[int, _ContactCell]
-    pieces: dict[int, _Piece]
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
 
-class FeatureFaceContacts(FaceContacts):
-    """Carrier neighborhood and passages owned by a registered strict parent."""
+class FaceContacts(_ContactSource):
+    """Structural polygons and their free crossings at one probe radius."""
 
+    cells: dict[int, _ContactCell]
+    pieces: dict[int, _Piece]
+
+
+class _ContactOwner(TypedDict):
     feature_id: FeatureID
     feature_type: FeatureType
     component_id: int
     component_key: str
     region_ids: list[int]
+
+
+class FeatureFaceContacts(FaceContacts, _ContactOwner):
+    """Carrier neighborhood and passages owned by a registered strict parent."""
+
+
+class _LocalReach(TypedDict):
+    status: Literal['reached', 'threshold', 'excluded', 'gap', 'unresolved']
+    center_nm: NotRequired[list[str]]
+    beach_nm: NotRequired[list[str]]
+    past_beach_nm: NotRequired[list[str]]
+    distance_lower_nm: NotRequired[str]
+    limit_nm: NotRequired[list[str]]
+    approach_nm: NotRequired[list[str]]
+
+
+class _Shore(TypedDict):
+    wet_tetrahedron_id: int
+    dry_tetrahedron_id: int
+    wet_atom_indices: list[int]
+    dry_atom_indices: list[int]
+    polygon_nm: list[list[str]]
+    regions: dict[int, _LocalReach]
+
+
+class FeatureLocalBeaches(_ContactSource, _ContactOwner):
+    """Strict reach by polygon and incident local region on a captured mesh."""
+
+    method: Literal['local_power_cell_bounds']
+    max_cuts: int
+    shores: dict[int, _Shore]
 
 
 class _FreeArea(TypedDict):

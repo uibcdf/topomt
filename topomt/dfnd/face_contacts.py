@@ -237,6 +237,11 @@ def _checked_graph(data):
 
 @attributed('component_analysis')
 def _face_contacts(data, topo=None, feature=None):
+    return _inventory(data, topo, feature)
+
+
+def _inventory(data, topo, feature):
+    """Reuse the same checked polygons and IDs across contact measurements."""
     graph, key = _checked_graph(data)
     network, query = data.network, data.dfn.query
     comp = openings = None

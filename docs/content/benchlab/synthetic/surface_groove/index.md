@@ -20,6 +20,12 @@ provides the complementary case, where an enclosed chamber gains an exit.
 
 The construction gives the trench its elongated shape. The strict `Pocket` family describes the incidence of its single `Mouth`.
 
+The probe can also protrude into dry tetrahedra. At 1.4 Å it reaches
+14 of 74 wet–dry polygons from the neighboring wet regions. One of
+the 14 is reached from two regions. At 2.2 Å it reaches 28 of 46.
+The set of polygons changes with the probe. [Inspect a placement](../../../user/reading_topography.md#can-the-probe-reach-beyond-a-blocked-face)
+to see which region contributes. These counts give no area fraction.
+
 The [shape and wall comparison](opening_shape.md) measures how far
 the opening extends along the groove. The [notebook](inspect_shape.ipynb)
 compares that distribution with the shallow well and narrow tube.

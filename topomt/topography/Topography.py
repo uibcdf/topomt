@@ -17,7 +17,12 @@ from ..features.BaseFeature import (
 from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
-from ._face_contacts import FeatureFaceContacts, FeatureOpeningAreas, FeatureWallAreas
+from ._face_contacts import (
+    FeatureFaceContacts,
+    FeatureLocalBeaches,
+    FeatureOpeningAreas,
+    FeatureWallAreas,
+)
 
 
 class TopographyInfo(TypedDict):
@@ -972,6 +977,61 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.face_contacts import _face_contacts
 
         return _face_contacts(getattr(self, 'dfnd', None), self, feature)
+
+    def get_feature_local_beaches(
+        self,
+        feature_id: FeatureID,
+        *,
+        piece_id: int | None = None,
+        region_id: int | None = None,
+        max_cuts: int = 8,
+    ) -> FeatureLocalBeaches:
+        """Test where a probe can reach through a wet–dry face from next door.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered DFND parent from a positive-radius shared_faces query.
+        piece_id : int, optional
+            Restrict to one shore from get_feature_face_contacts.
+        region_id : int, optional
+            Restrict to one incident local region of this parent.
+        max_cuts : int, default 8
+            Additional support planes per power cell, from 0 through 16.
+
+        Returns
+        -------
+        FeatureLocalBeaches
+            The shores table maps face piece IDs to polygons and their
+            regions. A reached region gives three rational nm points for
+            the center, beach and dry interior. Threshold, excluded and
+            gap give distance lower bounds. Unresolved leaves the decision
+            open. An empty table means there are no matching shores.
+            A local exclusion leaves reach from other carriers open.
+
+        Raises
+        ------
+        ValueError
+            The support, selection, probe or cut budget is invalid.
+        ArithmeticError
+            The power cells fail to partition a wet tetrahedron.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_local_beaches('CHA-1')  # doctest: +SKIP
+        >>> len(view['shores'])  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.feature_beaches import _local_beaches
+
+        return _local_beaches(
+            getattr(self, 'dfnd', None),
+            self,
+            feature,
+            piece_id=piece_id,
+            region_id=region_id,
+            max_cuts=max_cuts,
+        )
 
     def get_feature_opening_areas(self, feature_id: FeatureID) -> FeatureOpeningAreas:
         """Measure where the probe center can cross the atomic-center hull.

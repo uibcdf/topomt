@@ -30,6 +30,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Nearest exterior opening depth in interior crossings for strict DFND pockets, channels, voids and percolating features. Includes local regions, all deepest ties and opening supports. Enclosed depth is undefined.
    * - ``topography.get_feature_face_contacts(feature_id)``
      - Common polygons incident on a strict DFND parent's carriers, the parent's passages and any associated mouth IDs.
+   * - ``topography.get_feature_local_beaches(feature_id)``
+     - Probe-body reach on wet–dry polygons by incident region of a strict DFND parent. Select a polygon or region with ``piece_id`` or ``region_id``. Includes strict placements, certified exclusions and unresolved cases.
    * - ``topography.get_feature_opening_areas(feature_id)``
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``

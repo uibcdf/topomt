@@ -47,6 +47,9 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(passage['first_exit_probability'], float)
 
     contacts = topo.get_feature_face_contacts('POC-1')
+    beaches = topo.get_feature_local_beaches('POC-1', piece_id=7, region_id=0)
+    assert_type(beaches['shores'][7]['wet_atom_indices'], list[int])
+    assert_type(beaches['shores'][7]['regions'][0]['beach_nm'], list[str])
     volume = topo.get_feature_center_volume('POC-1')
     balance = topo.get_center_volume_balance()
     assert_type(balance['min_size'], int)
