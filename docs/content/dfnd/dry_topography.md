@@ -170,7 +170,10 @@ without requiring a public protrusion class.
 
 For `shared_faces` the registry leaves the older lining dictionaries
 unpopulated because a carrier can contain multiple local regions.
-An empty dictionary in that mode gives no contact count. The paired
+An empty dictionary in that mode gives no contact count. To identify
+atoms contributing positive area from a particular wet region, use
+the [wall measurement](measurements.md#curved-walls-and-atomic-contact).
+An atom in an adjacent dry cell can contribute a patch. The paired
 lattice study reconstructs the neighboring faces separately on four
 queries that each have a single wet parent.
 

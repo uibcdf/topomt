@@ -230,6 +230,44 @@ adds the free pieces in their own planes. It leaves out internal
 passages. Even a large entrance can lead to a narrow throat deeper
 inside the feature.
 
+## Which atoms form each pocket wall?
+
+The two pockets have the same six support atoms. If you want to
+inspect the chemical groups facing one pocket, start by finding
+which atoms contribute a surface patch on its side of the barrier.
+
+```python
+wall_atoms, wall_totals, contact_totals = {}, {}, {}
+for pocket_id in sorted(gate_counts):
+    surfaces = gates.get_feature_wall_areas(pocket_id)
+    wall_atoms[pocket_id] = sorted(surfaces['atoms'])
+    wall = surfaces['wall']
+    contact = surfaces['contact']
+    if wall['status'] == contact['status'] == 'bounded':
+        wall_totals[pocket_id] = puw.get_value(wall['area'], to_unit='angstroms**2')
+        contact_totals[pocket_id] = puw.get_value(contact['area'], to_unit='angstroms**2')
+    else:
+        print(pocket_id, wall['interval'], contact['interval'])
+print(wall_atoms)
+```
+
+Each pocket has **four atoms with a wall patch**. In zero-based
+source indices the two sets are `[0, 1, 2, 3]` and `[0, 1, 4, 5]`.
+Only the central pair contributes to both. Look up
+`surfaces['atoms'][0]['region_ids']` to see where atom 0 contributes
+in the last pocket.
+
+Why two areas? Picture the probe rolling over an atom. Its center
+traces a larger sphere than the point of contact. In each pocket
+the center faces **13.491 Å²** of curved wall. The corresponding
+patches on the atoms cover **4.057 Å²**. Use the first area to study
+the space available to the probe and the second to describe the
+atomic surface it can touch in the limit.
+
+This [area measurement](../dfnd/measurements.md#curved-walls-and-atomic-contact)
+leaves out point and curve contacts. It says nothing about the
+interactions of a particular ligand pose.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

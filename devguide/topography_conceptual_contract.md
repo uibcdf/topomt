@@ -50,6 +50,14 @@ the physical openings of a strict parent. It sums only that parent's
 free hull patches. The result includes openings without a registered
 mouth. The evaluation leaves `Mouth.area` and the parent relations intact.
 
+The [wall measurement](DFND/feature_wall_areas.md) separates the
+probe-center wall from the corresponding area on the original atoms.
+Both belong to one parent at one probe radius. Use the source indices
+in its `atoms` table for sites with a surface patch. Preserve the
+original carrier `atom_indices`. A point or curve contact has zero
+area and requires a separate test. No selection of lining atoms is
+installed by default.
+
 A [center volume](DFND/feature_center_volume.md) belongs to the
 registered wet parent at its probe radius. Sum disjoint local regions
 by their DFN membership. Keep the numerical bounds and source carrier

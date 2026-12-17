@@ -100,3 +100,37 @@ class FeatureOpeningAreas(_FreeArea):
     patches: dict[int, _PatchArea]
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
+
+
+class _SurfacePair(TypedDict):
+    wall: _FreeArea
+    contact: _FreeArea
+
+
+class _AtomAreas(_SurfacePair):
+    region_ids: list[int]
+
+
+class _RegionAreas(_SurfacePair):
+    tetrahedron_id: int
+    atom_indices: list[int]
+    witness_nm: list[str]
+    atoms: dict[int, _SurfacePair]
+
+
+class FeatureWallAreas(_SurfacePair):
+    """Expanded and atomic surfaces indexed by contributing atom and region."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    method: Literal['spherical_power_edge_flux']
+    atoms: dict[int, _AtomAreas]
+    regions: dict[int, _RegionAreas]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]

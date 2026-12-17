@@ -79,6 +79,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     )
     assert result['single_exit']['mouth_id'] is None
     assert len(result['single_exit']['patch_ids']) == 8
+    assert sorted(result['wall_atoms'].values()) == [[0, 1, 2, 3], [0, 1, 4, 5]]
+    assert result['wall_totals'] == pytest.approx(
+        {'POC-1': 13.491480, 'POC-2': 13.491480}
+    )
+    assert result['contact_totals'] == pytest.approx(
+        {'POC-1': 4.057271, 'POC-2': 4.057271}
+    )
     assert result['lattice_results'] == {
         'perfect': ('percolating', 'neutral', 49, 0),
         'jittered': ('channel', 'concavity', 49, 49),

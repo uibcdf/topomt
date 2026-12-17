@@ -11,8 +11,9 @@ The [contact inventory](#2a-complete-the-contact-inventory) has passed
 its structural checks. [Measurements on the selected
 support](#2b-measure-the-selected-support) are in progress. The
 [center volume](feature_center_volume.md), optional
-[centroid and free position](feature_centroid.md) and
-[free area of exterior openings](feature_opening_areas.md) are available
+[centroid and free position](feature_centroid.md),
+[free area of exterior openings](feature_opening_areas.md) and
+[wall and atomic contact areas](feature_wall_areas.md) are available
 by feature ID on captured `shared_faces` parents.
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
@@ -222,7 +223,7 @@ information. Every role needs an availability state.
 | Carrier or boundary support | A source vertex of the parent carriers or of an opening's supporting faces. Preserve the ownership of each opening. | Native and registered `atom_indices` have a declared source role. A mouth triangle vertex alone does not prove contact with the physical rim. |
 | Candidate behind a face | A vertex in adjacent dry support selected by the local beach rule. | Keep `beach_pocket` and the compatibility union `accessible_atom_indices`. These candidates do not exhaust or certify physical contacts. |
 | Limiting contact from this component | A sequence of admissible centers in the chosen support can approach tangency to the atom under all-atom exclusion. A limiting center can touch several atoms. | [Checked experiment](limiting_contacts.md). Distinguish `excluded`, `isolated` (point), `curve` and `patch` by the highest dimension present. Preserve untested or unresolved separately. Strictly free placements have a gap. |
-| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | Proposed selection for the physical wall under #180. Keep isolated and curve contacts queryable. For atom radius $R_i$ and probe $p$, scale center-wall area by $(R_i/(R_i+p))^2$ per atom. Keep both areas and their errors. |
+| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | [Both areas and bounds](feature_wall_areas.md) are available by site and region. Scale the wall by $(R_i/(R_i+p))^2$ per atom. The naming decision under #180 and the reader for isolated and curve contacts remain open. |
 | Molecular participant or actual contact | Recover source indices, groups and selections. A particular ligand pose, contact rule and distance policy define a separate contact evaluation. | Aggregate chemistry over an explicit role with stated area or count weights. A dry bank does not identify a molecule. Probe contact cannot imply ligand binding. |
 
 Three checks prevent a misleading wall selection.
@@ -460,8 +461,11 @@ The public centroid covers a registered parent. Arbitrary cuts remain
 study controls. The [opening area reader](feature_opening_areas.md)
 recovers each free hull patch by owner on the two gate profiles and
 the regular tetrahedron, including the sealed case. Six archived well,
-groove and tube profiles also pass. Continue with [curved wall areas](opening_shape.md#measuring-the-curved-boundary)
-by site and region, then check both physical balances.
+groove and tube profiles also pass. [Wall and contact areas](feature_wall_areas.md)
+now recover the original site contributions on these inputs, including
+separate owners in shared carriers. The moving-wall balance passes on
+the regular tetrahedron through the first pair overlap. Continue with
+the shell volume balance and the transition to enclosure.
 
 Compute center volume, representative positions, depth, wall and opening
 areas per region and parent. Keep units, bounds or convergence status

@@ -149,12 +149,14 @@ the interaction. [Jarzynski](https://doi.org/10.1103/PhysRevLett.78.2690)
 
 ### Wall area from the change in habitable volume
 
-**Partial controls, 14 December 2026.** [Curved walls by source atom](opening_shape.md)
+**Partial controls, 17 December 2026.** [Curved walls by source atom](opening_shape.md)
 now use a flux integral on whole components. The disjoint sector, mixed
 area fraction, sector volume change and cube cap controls pass. The
-specific overlapping tetrahedron, chemical annotation coverage and
-volume differences through more general changes of connectivity remain
-open. The static measurements do not assign rates or binding energies.
+[public reader](feature_wall_areas.md#additional-moving-wall-protocol)
+now passes the disjoint and overlapping tetrahedron checks, including
+the three clipped caps per atom at 1.00 Å. Chemical annotation coverage
+and volume differences through loss of exterior access remain open.
+The static measurements do not assign rates or binding energies.
 
 Which atoms form the wall experienced by the probe center? Fix the atomic
 model, the hull and a spatial support $S$ such as the entire hull. Let

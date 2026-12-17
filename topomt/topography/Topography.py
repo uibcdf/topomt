@@ -17,7 +17,7 @@ from ..features.BaseFeature import (
 from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
-from ._face_contacts import FeatureFaceContacts, FeatureOpeningAreas
+from ._face_contacts import FeatureFaceContacts, FeatureOpeningAreas, FeatureWallAreas
 
 
 class TopographyInfo(TypedDict):
@@ -942,6 +942,44 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.opening_areas import _feature_opening_areas
 
         return _feature_opening_areas(getattr(self, 'dfnd', None), self, feature)
+
+    def get_feature_wall_areas(self, feature_id: FeatureID) -> FeatureWallAreas:
+        """Measure the probe-center wall and corresponding atomic contact surface.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured DFND calculation with
+            ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureWallAreas
+            The ``wall`` and ``contact`` records each include area, outward
+            interval in nm² and status. Read them for the whole feature,
+            by source index in ``atoms``, or for each entry in ``regions``.
+            A bounded area has a positive interval at most 1e-12 nm² wide.
+            An unresolved area has no estimate. Empty areas are exact zeros.
+            Atom entries require a two-dimensional wall patch. A missing
+            atom could still have a point or curve contact.
+
+        Raises
+        ------
+        ValueError
+            The parent, atomic identity or captured wet support is invalid.
+        ArithmeticError
+            The partition or area contradicts the geometric support.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_wall_areas('POC-1')  # doctest: +SKIP
+        >>> view['wall']['area'], view['contact']['area']  # doctest: +SKIP
+        >>> sorted(view['atoms'])  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.wall_areas import _feature_wall_areas
+
+        return _feature_wall_areas(getattr(self, 'dfnd', None), feature)
 
     def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
         """Measure depth to the nearest exterior opening of a strict DFND feature.

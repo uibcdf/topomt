@@ -102,7 +102,11 @@ Enclosure alone does not settle that question.
 On the bundled PDB with `shared_faces`, the 1.2 Å probe finds four
 [physical openings](measurements.md#area-open-to-the-exterior) of
 about 0.142 Å² each. The 1.4 Å void has zero open area while its
-center volume remains positive.
+center volume remains positive. Its [curved wall](measurements.md#curved-walls-and-atomic-contact)
+also remains measurable. The four atoms contribute about 1.135 Å² on
+their expanded spheres and 0.341 Å² on their own surfaces. A probe
+already inside can approach all four atoms even though one starting
+outside cannot enter.
 
 ## Optional: reproduce and inspect the result
 

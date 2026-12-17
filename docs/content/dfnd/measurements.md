@@ -24,6 +24,8 @@ connectivity and interpretation.
 | `DFNDData.solvent_volume(..., region='resident')` | On-demand bare empty volume over resident carrier support, including nonlocal balls that can reach it. |
 | `region='transit'` in that operation | Same exclusion definition over resident plus connector support. |
 | `topography.get_feature_center_volume(feature_id)` | All allowed probe-center positions belonging to a single registered `shared_faces` parent, including its share of any split tetrahedron. |
+| `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
+| `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -135,6 +137,52 @@ The area concerns probe-center positions at the hull. Measuring
 the curved wall, the narrowest internal passage or the surface of
 atoms touched by the probe requires separate geometry.
 
+## Curved walls and atomic contact
+
+For a registered `shared_faces` parent, call
+`get_feature_wall_areas(feature_id)` to follow the boundary inside
+the hull. Start with a probe center in one of the parent's free regions.
+As the gap to atom $i$ tends to zero, the center approaches a position
+$x$ on the sphere of radius $\rho_i=R_i+p$ around atom center $a_i$.
+The probe touches the atom in the limit at
+
+$$q_i(x)=a_i+\frac{R_i}{\rho_i}(x-a_i).$$
+
+The two surfaces share an angular extent. If the center-wall area is
+$W_i$, the atomic contact area is $A_i=(R_i/\rho_i)^2 W_i$. Apply this
+factor separately to each atom. Even if two atoms face equal areas
+of the center wall, their contact areas can differ.
+
+* `wall` and `contact` give the totals on the expanded and original
+  spheres. Each has an `area`, an outward `interval` in nm² and a
+  `status` with the same precision rules as opening areas.
+* `atoms` maps original atom indices to contributions and `region_ids`.
+  A row requires a two-dimensional patch. Isolated points and curves
+  can still be touched even though they contribute zero area.
+* `regions` gives the same two measurements for each local region.
+  Compare its `atoms` table with `atom_indices`, the four vertices of
+  the carrier. A sphere centered outside that tetrahedron may limit
+  the probe inside it. The [two pockets](../user/reading_topography.md#which-atoms-form-each-pocket-wall)
+  show how shared carriers can give different walls.
+
+To measure $W_i$, intersect each carrier with the power cell of atom
+$i$ and take the free part belonging to the requested region. Let
+$V_i$ be its volume, $S_f$ its free area on a planar facet, and
+$h_f=(x_f-a_i)\cdot n_f$ for a point on that facet and its outward
+unit normal. The field $x-a_i$ has divergence three. On the curved
+wall the normal out of the free region points toward the atom,
+giving flux density $-\rho_i$. The divergence theorem gives
+
+$$W_i=\frac{\sum_f h_f S_f-3V_i}{\rho_i}.$$
+
+All planar facets enter this identity, including internal power
+boundaries. Only spherical patches contribute to the resulting wall.
+DFND combines the flux terms on each oriented edge before summing
+by owner. The calculation uses distinct atomic centers and positive
+expanded radii. It runs on demand and can take longer than building
+the network. A measured patch in a sealed void describes contact
+from inside that void.
+
 ## When the body crosses a blocked face
 
 The [strict face inventory](dry_topography.md#read-the-face-contacts)
@@ -158,8 +206,9 @@ on the chosen mesh. An atom in the next cell can limit the sphere
 even if that atom belongs to none of the center's carrier tetrahedra.
 
 These definitions describe measurement targets. The geometric query
-reports shores. It does not yet measure their covered areas, the full
-sweep or which atoms can be touched in the limit. The local-capacity
+reports shores. The wall query measures atomic patches. Covered
+shore areas, the full sweep and a census of point and curve contacts
+remain outside these queries. The local-capacity
 `beach_pocket` estimate retains its separate meaning.
 
 ## Measuring center volume

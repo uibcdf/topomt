@@ -63,6 +63,10 @@ recover which passages belong to each parent even on a shared carrier.
 The [free opening areas](feature_opening_areas.md) use those same
 patch IDs. Each physical opening carries an optional mouth ID.
 Measuring an opening does not register a new child.
+The [wall reader](feature_wall_areas.md) associates each positive-area
+patch with its original atom and incident wet region. A contributing
+atom can lie outside the carrier. Keep these measurements separate
+from carrier membership and point or curve contacts.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

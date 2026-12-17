@@ -407,3 +407,11 @@ The separate [area reader](feature_opening_areas.md) integrates free
 patches on the atomic-center hull of a captured `shared_faces` result.
 It preserves both the strict opening IDs and any registered mouth IDs.
 The evaluation leaves original carrier fields and classification intact.
+
+## Expanded wall and atomic contact areas
+
+The [wall reader](feature_wall_areas.md) returns both surfaces in nm²
+per strict parent, source atom, local wet region and atom within a region.
+Each area has its own interval and status. Only the expanded wall enters
+the moving-boundary volume balance. Only positive-area contributions
+appear in the atom table. An absent entry cannot rule out tangency.

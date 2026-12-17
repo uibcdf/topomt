@@ -116,17 +116,8 @@ def _centroid(data, atlas, result, volume, moments):
     return record
 
 
-@attributed('component_analysis')
-def _feature_volume(data, feature, *, include_centroid=False):
-    _, key = _checked_graph(data)
-    graph, comp = _parent(data, feature)
-    network = data.network
-    probe = data.dfn.query.probe_radius
-    atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
-    selected = set(comp['region_ids'])
-    regions = {}
-    total_lo = total_hi = Fraction()
-    first = [(Fraction(), Fraction())] * 3
+def _wet_carriers(network, graph, comp):
+    """Check each original cell and include siblings before filtering by owner."""
     for tid in comp['tetrahedron_ids']:
         ids = tuple(sorted(map(int, network.tetra_atoms[tid])))
         cell = graph['cells'][tid]
@@ -138,6 +129,21 @@ def _feature_volume(data, feature, *, include_centroid=False):
             or any(graph['nodes'][r]['tetrahedron_id'] != tid for r in members)
         ):
             raise ValueError('Inconsistent wet carrier support')
+        yield tid, ids, atoms, members
+
+
+@attributed('component_analysis')
+def _feature_volume(data, feature, *, include_centroid=False):
+    _, key = _checked_graph(data)
+    graph, comp = _parent(data, feature)
+    network = data.network
+    probe = data.dfn.query.probe_radius
+    atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
+    selected = set(comp['region_ids'])
+    regions = {}
+    total_lo = total_hi = Fraction()
+    first = [(Fraction(), Fraction())] * 3
+    for tid, ids, atoms, members in _wet_carriers(network, graph, comp):
         bounds, moments = _cell_integrals(
             atlas, ids, graph, members, first=include_centroid
         )

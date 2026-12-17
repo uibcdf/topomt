@@ -72,7 +72,7 @@ def _primitive(q, a, h2, d, radius):
     return F(floor(lower * _SCALE / 3), _SCALE), F(ceil(upper * _SCALE / 3), _SCALE)
 
 
-def _edge_flux(left, right, normal, radius):
+def _edge_flux(left, right, normal, radius, *, primitive=_primitive):
     """Yield signed flux bounds by free endpoint, including tangential splits."""
     edge = sub(right, left)
     alpha = dot(left, normal)
@@ -85,13 +85,13 @@ def _edge_flux(left, right, normal, radius):
     h2 = alpha**2 / n2
     d = orientation**2 / (a * n2)
     cut = max(F(0), a * (radius**2 - h2 - d))
-    origin = _primitive(cut, a, h2, d, radius)
+    origin = primitive(cut, a, h2, d, radius)
     for endpoint, v, sign in ((0, b, -1), (1, b + a, 1)):
         if v * v <= cut:
             continue
         # Subtract the primitive at the nearest cut on the same side of
         # v=0. Terms from a common cut cancel when both ends lie beyond it.
-        lower, upper = _primitive(v * v, a, h2, d, radius)
+        lower, upper = primitive(v * v, a, h2, d, radius)
         lo, hi = lower - origin[1], upper - origin[0]
         if sign * v * alpha * orientation < 0:
             lo, hi = -hi, -lo
@@ -194,15 +194,14 @@ def _local_owners(atlas, support, planes, graph, members):
     return owners
 
 
-def _cell_integrals(atlas, ids, graph, members, *, first=False):
-    """Integrate each sibling's volume and optional signed first moments in nm."""
+def _power_parts(atlas, ids, graph, members):
+    """Yield full power cells and verify their partition on exhaustion."""
     planes = list(atlas.planes(ids).values())
     if not planes:
         raise ValueError('A flat carrier cannot contain a wet region')
     support = atlas._build(ids)
     owners = _local_owners(atlas, support, planes, graph, members)
-    bounds = {rid: (F(0), F(0)) for rid in members}
-    moments = {rid: [(F(0), F(0))] * 3 for rid in members} if first else {}
+    labels = {point: owners[key] for point, key in support.labels.items()}
     partition = F(0)
     for i, vertices in support.cells.items():
         if len(vertices) < 4:
@@ -211,6 +210,23 @@ def _cell_integrals(atlas, ids, graph, members, *, first=False):
         # Ignore cells lying entirely on an active constraint.
         if any(all(height(plane, p) == 0 for p in vertices) for plane in cuts):
             continue
+        facets = list(_facets(vertices, cuts))
+        # Accumulate six times the signed cell volume in lattice units.
+        for _, cycle in facets:
+            for j in range(1, len(cycle) - 1):
+                partition += dot(cycle[0], cross(cycle[j], cycle[j + 1]))
+        yield i, vertices, facets, labels, planes
+    p, q, r, s = (atlas.xyz[i] for i in ids)
+    determinant = abs(dot(sub(q, p), cross(sub(r, p), sub(s, p))))
+    if partition != determinant:
+        raise ArithmeticError('Power cells do not partition the original tetrahedron')
+
+
+def _cell_integrals(atlas, ids, graph, members, *, first=False):
+    """Integrate each sibling's volume and optional signed first moments in nm."""
+    bounds = {rid: (F(0), F(0)) for rid in members}
+    moments = {rid: [(F(0), F(0))] * 3 for rid in members} if first else {}
+    for i, vertices, facets, labels, planes in _power_parts(atlas, ids, graph, members):
         center = atlas.xyz[i]
         radius = F(atlas.radii[i], atlas.scale)
         shifted = {
@@ -218,21 +234,18 @@ def _cell_integrals(atlas, ids, graph, members, *, first=False):
         }
         if first:
             origin = tuple(F(x, atlas.scale) for x in center)
-        for plane, cycle in _facets(vertices, cuts):
+        for plane, cycle in facets:
             normal = plane[0]
             # On internal power bisectors the two sites have identical
             # positive power and opposite normals in the same free region.
             carrier_face = first and plane in planes
-            # Accumulate six times the signed cell volume in lattice units.
-            for j in range(1, len(cycle) - 1):
-                partition += dot(cycle[0], cross(cycle[j], cycle[j + 1]))
             for a, b in zip(cycle, cycle[1:] + cycle[:1]):
-                if a not in support.labels and b not in support.labels:
+                if a not in labels and b not in labels:
                     continue
                 for endpoint, lo, hi in _edge_flux(
                     shifted[a], shifted[b], normal, radius
                 ):
-                    rid = owners[support.labels[(a, b)[endpoint]]]
+                    rid = labels[(a, b)[endpoint]]
                     lower, upper = bounds[rid]
                     bounds[rid] = lower + lo, upper + hi
                     if first:
@@ -241,12 +254,8 @@ def _cell_integrals(atlas, ids, graph, members, *, first=False):
                     for endpoint, pair in _first_flux(
                         shifted[a], shifted[b], normal, radius
                     ):
-                        rid = owners[support.labels[(a, b)[endpoint]]]
+                        rid = labels[(a, b)[endpoint]]
                         _add_vector(moments[rid], normal, pair)
-    p, q, r, s = (atlas.xyz[i] for i in ids)
-    determinant = abs(dot(sub(q, p), cross(sub(r, p), sub(s, p))))
-    if partition != determinant:
-        raise ArithmeticError('Power cells do not partition the original tetrahedron')
     if any(hi <= 0 for lo, hi in bounds.values()):
         raise ArithmeticError('Nonpositive upper bound for a strict wet region')
     return bounds, moments

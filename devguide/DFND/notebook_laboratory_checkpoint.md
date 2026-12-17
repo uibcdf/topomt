@@ -66,15 +66,24 @@ has four physical openings without a registered mouth at 1.2 Å and
 exactly zero open area at 1.4 Å. The [tests](../../tests/test_feature_opening_areas.py)
 also recover all six archived well, groove and tube profiles.
 
-**Next.** Measure curved wall area by atom and wet region. Read the
-[wall identity](opening_shape.md#measuring-the-curved-boundary) and
-[atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
-Freeze an analytic control with disjoint spherical sectors and the six
-archived well, groove and tube references. Keep original source IDs for
-all contributing atoms, including those outside the carrier. Distinguish
-the wall traced by the probe center on expanded spheres from the surface
-touched on the atoms themselves. Step 2b also requires the volume balance
-across probes and the moving-wall check.
+**Curved wall and atomic contact areas.** Use
+`topo.get_feature_wall_areas(feature_id)` for the [two surfaces](feature_wall_areas.md)
+by source atom and region. The [controls](../../tests/test_feature_wall_areas.py)
+recover four contributing atoms per gate pocket at 1.4 Å, the remote
+fifth atom before tangency and all seven archived parents. The
+[moving-wall check](../../tests/test_feature_moving_wall.py) passes
+through first pair overlap on the full-precision regular tetrahedron.
+Keep the [role decision](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
+and lower-dimensional contact inventory open.
+
+**Next.** Complete the [two balances in step 2b](wet_feature_delivery.md#2b-measure-the-selected-support).
+Start with the [two shell models](#two-shells-and-a-reporting-filter)
+and their independent bounds. Recover all wet components before
+applying any reporting filter. Separate fit, ocean-accessible and enclosed
+volumes at each radius, including an empty network. Then extend the
+moving-wall check through loss of ocean access. Freeze the integration
+error budget first. The clipped-cap formulas for pair overlap cease to
+apply when three spheres meet.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
