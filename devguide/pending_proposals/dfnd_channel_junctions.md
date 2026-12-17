@@ -35,9 +35,16 @@ volume and wall shares and retains those visits separately.
 **16 December 2026 · First connection.** The [withheld-height experiment](../DFND/u_sections.md#finding-the-first-connection-from-the-upper-face)
 recovers the U transition in both models and preserves it when
 the whole-domain check is deferred. A first connection for a pair
-of openings describes one sweep. Keep #179 partial for the
-[four-window sweep](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation),
-the two Y cuts and general junction localization.
+of openings describes one sweep.
+
+**16 December 2026 · Four upper windows.** The [joint sweep](../../docs/content/benchlab/synthetic/simple_cubic_lattice/top_sweep.ipynb)
+gains six pairs through four separate lateral passes in the cubic
+block. One small change of spacing splits the same observation
+into two stages at fine resolution. The [tests](../../tests/test_face_sweep.py)
+check every fine partition against spatial clipping and the
+individual pair bounds against the two-anchor searches. A shared
+merge interval leaves the number and location of junctions open.
+Keep #179 partial for the two Y cuts and general localization.
 
 ## What
 

@@ -368,8 +368,12 @@ refinement. A layer visited twice counts once in space. Keep the
 small strip around the split explicit. The [first-connection study](u_sections.md#finding-the-first-connection-from-the-upper-face)
 recovers the height from the upper face with the reference withheld.
 Only the growing slab guarantees that connectivity persists.
-Next check simultaneous events between four upper anchors on the
-cubic block. Keep this work outside routine detection.
+The [joint sweep](../../docs/content/benchlab/synthetic/simple_cubic_lattice/top_sweep.ipynb)
+tracks four upper anchors simultaneously. A common depth interval
+can hide two changes in a slightly compressed block. Even a proven
+tie on the cube comes from four distinct passages. Preserve the
+locations of those passes when studying junctions and test the two
+alternative cuts of the Y. Keep the sweep outside routine detection.
 
 **Decision, 14 December 2026.** A channel can support several routes.
 Preserve the owner, model and query identity, probe, terminal pair or

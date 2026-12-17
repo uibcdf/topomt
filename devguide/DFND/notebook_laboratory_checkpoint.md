@@ -285,15 +285,67 @@ pages and 176392 links. Keep Python-only study scope, #179 and the
 [regular checkpoint](../forgejo_receiving_2026_11_20.md) for cross-backend,
 full-suite, installation and CI checks.
 
-**Next.** Continue [step 4](spatial_characterization_itinerary.md#4-follow-a-corridor)
-under #179. Return to the [full cubic block](../../docs/content/benchlab/synthetic/simple_cubic_lattice/index.md)
-and track all four top pieces as a single growing slab. Freeze
-predictions for the six pairs and a simultaneous merger before
-running. Check the one-piece, tangent, strictly separated and
-empty-face controls. Preserve original opening identities. Avoid
-inventing an order between tied events or inferring a four-way
-junction from one merge height. Keep the two Y cuts, general
-localization and the groove interpretation open.
+**Four upper windows, 16 December 2026.** The [joint sweep](../../docs/content/benchlab/synthetic/simple_cubic_lattice/top_sweep.ipynb)
+recovers the [predictions frozen at `fe4ed9e`](../../docs/content/benchlab/synthetic/simple_cubic_lattice/sweep_protocol.md)
+for the five original probes and one nearby control under #179.
+At 1.875 Å the cubic block has four lateral passes, all opening
+immediately beyond a depth of 1.875 Å. All six pairs communicate,
+although the central vertical line is still blocked. Reducing the
+x spacing by 0.078125 Å separates the transitions. The two pairs
+at fixed y join first. The four remaining pairs join beyond about
+1.92598329 Å. Both models retain one `Percolating` with 24 physical
+openings and zero `Mouth` children. The selected top openings
+6, 10, 16 and 18 are scoped to their source results.
+
+The [solver](../../devtools/benchlab/face_sweep.py) selects one
+anchor per free piece of a rectangular top face and refines only
+intervals where the groups can change. It pools positive paths by
+transitivity and reuses covered vertical planes. One spatial clip
+resolves any undecided pairs at that depth. A depth interval records
+all newly connected pairs together. Resolution bounds interval width
+only. The coarse sweep hides the second event in the edited block.
+Only the independent geometry establishes a tie in the original.
+At 1.250 Å the limiting depth is zero and the face remains split.
+One or zero anchors yield no event.
+
+Replay `python -m devtools.benchlab.lattice_sweep FRESH.json.gz`
+using a fresh scratch path. The [archive](../../docs/content/benchlab/synthetic/simple_cubic_lattice/sweep_v1.json.gz)
+retains both widths, original DFND witnesses, validator receipts
+and memberships. The [tests](../../tests/test_face_sweep.py) replay
+all 112 positive-depth fine partitions with full spatial clipping.
+The independent validator checks all ten distinct positive endpoint
+slabs and each original hull. Full top-face and clipped-domain
+identities are separate. At zero depth use the face proof with the
+original openings. No zero-height volume is constructed.
+
+On one idle-priority CPU, three local Python repeats at the fine
+width gave median CPU times of 43 and 61 ms for the joint searches
+on the cube and its edit. Six independent `FaceJoin` searches on
+the same selected anchors took 276 and 236 ms. The corresponding
+numbers of partitions were 31 and 53 versus 186 individual trials.
+All six depth brackets agree exactly in each model. These timings
+include solver construction, excluding import, model loading, native
+DFND and validator replay. The complete study took 17.53 s elapsed
+with 163748 KiB peak RSS. This small optional study adds no work to
+routine detection.
+
+At `804d6ec` the 85 focused tests cover both face searches, the U,
+lattice lanes, boundary passage, readers and report consistency.
+Ruff and scoped mypy passed on the four changed Python files. The
+notebook ran separately with a local kernel. The strict one-worker
+Sphinx build used the preceding study's extension setup. Its 480 pages
+and 178053 local links passed inspection, including a byte comparison
+of the notebook, input, archive and figure. This is a Python BenchLab
+check. Leave other backends, the full suite, installation and CI for
+the [regular checkpoint](../forgejo_receiving_2026_11_20.md).
+
+**Next.** Under #179 revisit the [two thinned Y cuts](spatial_characterization_itinerary.md#4-follow-a-corridor)
+at 2.4 Å. Preserve the 31-region separator and both 7- and 8-region
+alternatives. Freeze a comparison of the three distal arms, physical
+separation, origin and spatial extent before ranking any cut. Retain
+the two-mouth bend at 1.4 Å. The common-face sweep alone cannot
+localize a fork with differently oriented openings. General localization
+and the groove interpretation remain open.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
