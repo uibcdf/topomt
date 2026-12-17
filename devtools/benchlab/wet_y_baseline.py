@@ -4,16 +4,14 @@ import argparse
 import gzip
 import json
 from fractions import Fraction
-from math import isclose
 from pathlib import Path
 from time import perf_counter
 
 import molsysmt as msm
 
 from devtools.benchlab.catalog_topology import PDBS, STUDIES, read_reference
-from devtools.benchlab.junction_walk import analyze_network
-from devtools.benchlab.junction_walk_study import _crossings
 from devtools.benchlab.wet_feature_baseline import _molecular_model, _observe
+from devtools.benchlab.wet_passage import check_passage
 from devtools.reference_validator.model import Model, decode_point, point
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.context import CheckedTopology
@@ -120,83 +118,6 @@ def match_arms(public: list[dict], boundary: dict, source: dict) -> dict:
     ):
         raise ValueError('The three ends require distinct mouths on one channel')
     return arms
-
-
-def check_passage(public: list[dict], graph: dict, model: Model) -> dict:
-    """Test all public hop counts and first exits on the original finite graph."""
-    (channel,) = [p for p in public if p['type'] == 'channel']
-    (comp,) = [
-        c for c in graph['components'] if c['component_key'] == channel['source_id']
-    ]
-    field = channel.get('passage')
-    mouths = {o['mouth_id']: o['id'] for o in channel['openings']}
-    if not field or (
-        field['feature_id'] != channel['id']
-        or field['component_id'] != comp['id']
-        or field['component_key'] != comp['component_key']
-        or field['result_key'] != channel['result_key']
-        or field['probe_radius_nm'] != float(model.probe)
-        or field['distance_unit'] != 'interior_crossings'
-        or field['jump_rule'] != 'uniform_per_free_crossing'
-        or field['mouths'] != mouths
-        or set(mouths) != set(channel['children'])
-        or len(mouths) != 3
-    ):
-        raise ValueError('Mouth profile identity or exit set differs')
-
-    # Use the independent BenchLab walk on these seam-free graphs. Each
-    # free patch contributes once, including multiple patches at one mouth.
-    edges, exits = _crossings(
-        graph,
-        dict(
-            component_id=comp['id'],
-            opening_ids=comp['opening_ids'],
-            nearest_depth=comp['region_ids'],
-        ),
-    )
-    walk = analyze_network(edges, exits)
-    ids = walk['fine']['ids']
-    neighbors: dict[int, set[int]] = {v: set() for v in ids}
-    for a, b in edges:
-        neighbors[a].add(b)
-        neighbors[b].add(a)
-    regions = {r['id']: r for r in field['regions']}
-    if (
-        sorted(regions) != ids
-        or len(field['regions']) != len(ids)
-        or ids != channel['region_ids']
-    ):
-        raise ValueError('Channel profile dropped or duplicated a region')
-    for i, v in enumerate(ids):
-        node = graph['nodes'][v]
-        row = regions[v]
-        if (
-            node['tetrahedron_id'] != row['tetrahedron_id']
-            or node['witness_nm'] != row['witness_nm']
-            or row['mouths'].keys() != mouths.keys()
-        ):
-            raise ValueError(f'Changed support or mouth set in region {v}')
-        for mid, oid in mouths.items():
-            route = row['mouths'][mid]
-            # Check the shortest-path equation locally, without a second BFS.
-            expected = (
-                0
-                if (v, oid) in exits
-                else 1
-                + min(regions[u]['mouths'][mid]['distance_hops'] for u in neighbors[v])
-            )
-            q = walk['fine']['q'][i][walk['openings'].index(oid)]
-            if route['distance_hops'] != expected or not isclose(
-                route['first_exit_probability'], q, abs_tol=1e-11, rel_tol=0
-            ):
-                raise ValueError(f'Passage mismatch at region {v} and mouth {mid}')
-    return dict(
-        regions=len(ids),
-        region_mouth_pairs=len(ids) * len(mouths),
-        interior_crossings=len(edges),
-        absorbing_patches=len(exits),
-        propagation_steps=walk['fine']['propagation_steps'],
-    )
 
 
 def audit(radius: float, backend: str, directory: Path | None) -> tuple[dict, dict]:

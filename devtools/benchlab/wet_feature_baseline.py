@@ -149,10 +149,10 @@ def _native(data) -> dict:
     return native
 
 
-def _incidence(graph: dict, checked: CheckedTopology) -> dict:
+def _incidence(graph: dict, checked: CheckedTopology, assignment=None) -> dict:
     # The existing checker validates partitions and each patch witness.
     # Additionally verify the reported opening-to-component links themselves.
-    result = check_witness_partitions(graph, checked)
+    result = check_witness_partitions(graph, checked, assignment=assignment)
     for parts, field, expected in (
         (graph['components'], 'region_ids', [r['id'] for r in graph['nodes']]),
         (
@@ -230,11 +230,27 @@ def _observe(
         selection=tuple(selection) if isinstance(selection, list) else selection,
         min_size=min_size,
     )
+    row, match_seconds = _report(case, radius, checked, source_key, data, public)
+    costs = dict(
+        query=total,
+        substrate=phases['substrate'],
+        decomposition=phases['raw_query'],
+        dispatch_and_public=total - phases['substrate'] - phases['raw_query'],
+        reading=reading,
+        witnesses=match_seconds,
+    )
+    return row, costs, data.dfn.region_graph
+
+
+def _report(case, radius, checked, source_key, data, public, *, assignment=None):
+    """Compare a detached reading with its native and independent evidence."""
+    proof = checked.result
+    counts = sorted(len(c['boundary_patch_ids']) for c in proof['regions'])
     native = _native(data)
     start = perf_counter()
     errors = []
     try:
-        witnesses = _incidence(data.dfn.region_graph, checked)
+        witnesses = _incidence(data.dfn.region_graph, checked, assignment)
     except ValueError as exc:
         witnesses = None
         errors.append(str(exc))
@@ -266,15 +282,7 @@ def _observe(
             morphology='pending' if counts else 'not applicable',
         ),
     )
-    costs = dict(
-        query=total,
-        substrate=phases['substrate'],
-        decomposition=phases['raw_query'],
-        dispatch_and_public=total - phases['substrate'] - phases['raw_query'],
-        reading=reading,
-        witnesses=match_seconds,
-    )
-    return row, costs, data.dfn.region_graph
+    return row, match_seconds
 
 
 def audit(backend: Literal['python', 'rust']) -> tuple[dict, list[dict]]:

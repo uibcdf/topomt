@@ -27,17 +27,21 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** The first nine of the
+**Current handoff, 16 December 2026.** The first fifteen of the
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
-have passed the incidence and transfer checks on five synthetic systems.
-See the [first five profiles](#five-molecular-profiles) and
-[two shells](#two-shells-and-a-reporting-filter), followed by
-[both Y probes](#three-physical-ends-among-nine-mouths).
-Continue with the straight and displaced windows at 0.9375, 1.328125
-and 1.40625 Å. Use the exact atomic inputs at the adapter boundary.
-Check the four opening owners and the additional enclosed regions.
-Keep the six adapter checks separate from molecular entry-point evidence.
-Then take the six tube, groove and lattice profiles.
+have passed the incidence and transfer checks. Nine use the molecular
+entry point across five systems, including the [first five profiles](#five-molecular-profiles),
+[two shells](#two-shells-and-a-reporting-filter) and
+[both Y probes](#three-physical-ends-among-nine-mouths). The
+[six window profiles](#the-four-window-center-across-probe-radii)
+use the adapter with provided atomic radii.
+
+Continue with the narrow tube at 1.2 and 1.4 Å and the groove at 1.4
+and 2.2 Å. Keep the tube's surveyed and received molecular models
+separate, even for a one-step binary64 difference. Verify each received
+model before comparing the wall measurements and local escape evidence.
+Then take the two lattices at 0.4 Å. Check all 49 physical exits in
+each case, independently of the registered mouth count.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -51,6 +55,84 @@ of the two research counters. Include [structural contacts](wet_feature_delivery
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### The four-window center across probe radii
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#179](https://git.uibcdf.org/MolI/topomt/issues/179) and
+[#194](https://git.uibcdf.org/MolI/topomt/issues/194).** The
+[study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md#which-void-contains-the-center-after-the-windows-close)
+follows the origin and all connected regions through three probes on
+each geometry. The [runner](../../devtools/benchlab/wet_window_baseline.py)
+reconstructs each complete power-cell proof and compares its digest,
+model, component incidence and five landmarks with the
+[archived reference](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window_reference_v1.json.gz).
+The center-hull check uses a box. All its corners are atomic centers
+and every center is inside. Verify that condition, all 108 original
+IDs, coordinates, radii, probe and explicit policies on every run.
+
+| Geometry | Radius (Å) | Finite regions / openings | Local witnesses / hull patch witnesses | Owner of origin | Earlier component containing each new region |
+| --- | ---: | --- | --- | --- | --- |
+| Straight | 0.9375 | 1 / 4 | 57 / 8 | `CHA-1` | First probe |
+| Straight | 1.328125 | 8 / 0 | 46 / 0 | `VOI-1` | All eight came from `CHA-1` |
+| Straight | 1.40625 | 8 / 0 | 46 / 0 | `VOI-1` | One descendant in each previous void |
+| Offset | 0.9375 | 3 / 4 | 64 / 8 | `CHA-1` | First probe. Two additional voids each have one witness. |
+| Offset | 1.328125 | 9 / 0 | 45 / 0 | `VOI-1` | All nine came from `CHA-1`. Both smaller-probe voids lost fit. |
+| Offset | 1.40625 | 7 / 0 | 41 / 0 | `VOI-1` | Earlier `VOI-7` and `VOI-8` lost fit. Earlier `VOI-9` contains the new `VOI-7`. |
+
+**Inclusion.** Strictly increasing probe radius on a fixed domain and
+fixed atomic balls gives nested free sets. Each connected subset at
+the larger radius lies in exactly one earlier component. Locate a
+certified representative of each new component in the previous checked
+model. Store this map in `reference.inclusion`. Separately reconcile all
+public regions and patches against the checked witnesses. Only then
+join the two maps in `from_previous`, keyed by the new feature ID.
+The relation is between different queries. It adds no public parent,
+feature or persistent ID. These controls leave the [open chamber boundary](../../docs/content/benchlab/synthetic/chamber_with_four_windows/offset_window.md#follow-the-four-mouth-component)
+and the exact critical radii outside their scope.
+
+**Passage.** The [walk check](../../devtools/benchlab/wet_passage.py)
+reconstructs each seam from both incident patches and counts it once.
+Both channels have eight absorbing patches. All 228 straight and 248
+offset region–mouth pairs pass the Y distance and probability checks.
+The [tests](../../tests/test_wet_window_baseline.py) remove half a seam,
+corrupt assignments, change the probe and reject inclusion in reverse
+order or across different obstacles. Closed cases have no applicable
+mouth profile.
+
+**Coverage.** Incidence and public transfer pass on 9/9 molecular and
+6/6 adapter profiles. The equal-geometry means are 100% over five
+molecular systems and 100% over two adapter geometries in one study unit.
+Six profiles remain pending (15/21 checked). Independent morphology is
+pending for 14 observed nonempty profiles. The empty tetrahedron has no
+shape to assess. The two research counters are unchanged.
+
+**Replay.** Use fresh paths in `T`. Each run builds three independent
+references and uses each one to check both source backends sequentially.
+They agreed on all six records. The earlier twelve-profile regression
+retains its own policies. The [straight archive](../../docs/content/benchlab/synthetic/chamber_with_four_windows/wet_straight_windows_v1.json.gz)
+has SHA-256 `957ba4991d49db1e68c7cdee0924045f4015dfd452400bb8abfce66716e0434d`
+and the [offset archive](../../docs/content/benchlab/synthetic/chamber_with_four_windows/wet_offset_windows_v1.json.gz)
+has SHA-256 `f51b5531c090dce598389b3e922da17dfac74c403652c3559ab7a18d31f535d5`.
+
+```bash
+python -m devtools.benchlab.wet_window_baseline straight --backend python --backend rust "$T/straight.json.gz"
+python -m devtools.benchlab.wet_window_baseline offset --backend python --backend rust "$T/offset.json.gz"
+python -m pytest --receptor=llm tests/test_wet_window_baseline.py tests/test_public_projection_audit.py tests/test_offset_window.py tests/test_wet_y_baseline.py tests/test_channel_mouth_profile.py
+```
+
+One CPU, 4 GiB address-space limit and 180 CPU seconds per replay,
+same software as the earlier panels. Times sum three probes in seconds.
+Reference and inclusion took 41.678 s for straight and 50.531 s for
+offset. Whole processes including both backends used 47.69 s and
+182232 KiB peak RSS, then 58.22 s and 176784 KiB respectively.
+
+| Geometry | Backend | Query | Substrate | Decomposition | Adapter | Reading | Witness checks | Landmarks and passage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Straight | Python | 0.839 | 0.279 | 0.542 | 0.018 | 0.027 | 1.435 | 0.003 |
+| Straight | Rust | 0.672 | 0.239 | 0.417 | 0.016 | 0.025 | 1.445 | 0.003 |
+| Offset | Python | 1.041 | 0.365 | 0.654 | 0.022 | 0.036 | 1.924 | 0.004 |
+| Offset | Rust | 0.845 | 0.316 | 0.507 | 0.023 | 0.039 | 1.954 | 0.004 |
 
 ### Three physical ends among nine mouths
 

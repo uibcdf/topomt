@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def check_catalog():
     db_path = ROOT / 'devguide/DFND/corrections/tetrahedra.sqlite3'
-    count = Counter()
+    count: Counter[str] = Counter()
     with sqlite3.connect(db_path.as_uri() + '?mode=ro&immutable=1', uri=True) as db:
         for cid, vertices, raw in db.execute(
             'SELECT id,vertices,model_nm FROM cell ORDER BY id'
@@ -58,7 +58,7 @@ def check_catalog():
                 )
                 for _, ports in regions
             ]
-            expected = {
+            expected: dict[int, list[tuple[tuple[int, ...], tuple[Fraction, ...]]]] = {
                 r: []
                 for (r,) in db.execute(
                     'SELECT region_id FROM region WHERE cell_id=?', (cid,)
@@ -110,8 +110,10 @@ def reference_partition(topo, digest):
     )
 
 
-def check_witness_partitions(graph: dict, checked: CheckedTopology) -> dict[str, int]:
-    """Compare all region and hull-patch incidences to a checked reference."""
+def check_witness_partitions(
+    graph: dict, checked: CheckedTopology, *, assignment: dict | None = None
+) -> dict[str, int]:
+    """Compare the partitions and optionally retain the checked owner of each witness."""
     tagged = [(('region', n['id']), n['witness_nm']) for n in graph['nodes']]
     tagged += [
         (('boundary', p['id']), p['witness_nm'])
@@ -158,6 +160,19 @@ def check_witness_partitions(graph: dict, checked: CheckedTopology) -> dict[str,
             owner = locations['region', p['region_ids'][0]]['region_id']
             if owner != locations['boundary', p['id']]['region_id']:
                 raise ValueError('Hull patch belongs to a different reference region')
+    if assignment is not None:
+        assignment.update(
+            regions={
+                str(i): v['region_id']
+                for (kind, i), v in locations.items()
+                if kind == 'region'
+            },
+            patches={
+                str(i): v['boundary_patch_id']
+                for (kind, i), v in locations.items()
+                if kind == 'boundary'
+            },
+        )
     return {
         'checked_node_witnesses': len(graph['nodes']),
         'checked_hull_face_witnesses': len(tagged) - len(graph['nodes']),
@@ -298,7 +313,7 @@ def check_system(
         from statistics import median
 
         policies = ['local_capacity', 'shared_faces']
-        times = {policy: [] for policy in policies}
+        policy_times: dict[str, list[float]] = {policy: [] for policy in policies}
         for order in (policies, policies[::-1], policies):
             for policy in order:
                 configured = query.replace(connectivity_policy=policy)
@@ -306,7 +321,7 @@ def check_system(
                 result = tpm.get_topography(
                     system, method='dfnd', query=configured, backend='python'
                 )
-                times[policy].append(round(perf_counter() - start, 4))
+                policy_times[policy].append(round(perf_counter() - start, 4))
                 if policy == 'shared_faces' and graph_signature(
                     result.dfnd.dfn.region_graph
                 ) != graph_signature(graph):
@@ -315,8 +330,8 @@ def check_system(
             json.dumps(
                 dict(
                     system=name,
-                    full_public_seconds_per_policy=times,
-                    median_seconds={k: median(v) for k, v in times.items()},
+                    full_public_seconds_per_policy=policy_times,
+                    median_seconds={k: median(v) for k, v in policy_times.items()},
                 )
             ),
             flush=True,
