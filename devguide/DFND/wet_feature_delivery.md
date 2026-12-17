@@ -10,9 +10,10 @@ Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
 gives the work, controls and conditions for each decision.
-The [coverage matrix](#coverage-matrix) measures what a reader can
-recover. Record the [cost of each operation](#cost-and-reuse) from
-the first run.
+The [coverage matrix](#coverage-matrix) separates physical agreement,
+public delivery and interpretation. Record the [cost of each operation](#cost-and-reuse)
+from the first run. The [checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+tracks execution. Keep the acceptance criteria here fixed during a run.
 
 This is the public delivery view of [stages 5 and 6](feature_and_motif_development_plan.md#6-review-and-deliver-each-result).
 Keep the [two research counters](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans).
@@ -302,6 +303,26 @@ with one opening per component after the split. Check ownership even
 when totals match. A count of registered `Mouth` children answers a
 different question.
 
+#### First delivery and failure controls
+
+Use the packaged PDBs for these five profiles. Select all atoms in frame
+zero with their elemental van der Waals radii. Fix `min_size=0`, one
+worker and the explicit geometric policies above. Use the independently
+received binary64 values in nm for the exact center-hull reference.
+Before comparing results, verify the source digest, atom map, coordinates,
+radii and probe against what DFND actually received. A model mismatch
+blocks the comparison. Preserve the evidence and identify which input
+changed. Agreement on two different models cannot qualify the result.
+
+For each reference, check the partition of native free witnesses and
+hull patches, including which component owns each opening. Check public
+region and patch membership, source support and both directions of every
+registered mouth link. Exchange the two owners at 1.4 Å in a test copy
+without changing totals. Require detection of the error. Also test a
+duplicate, a missing link and an empty result. Scope exact agreement to
+connectivity and incidence. Volumes, wall chemistry and morphology each
+need separate evidence.
+
 #### Save three records before comparing them
 
 Freeze the input digest, source atom map, selection, frame, received
@@ -346,10 +367,10 @@ can look exactly like absence of fit. If the public reader cannot tell
 why, record that gap.
 
 **Deliverable.** Keep a versioned BenchLab record with the input
-manifest, the three observations, the matches and verdicts, the cost
-record and a replay test. In a copy of a public observation, drop an
-expected link. Require a transfer failure while the independent check
-of native geometry still passes.
+manifest, the three observations, matches, verdicts and a replay test.
+Separate reproducible results from machine-specific costs. Compare a
+clean run to the frozen record before replacing any expected outcome.
+Changing only a public observation must leave the physical verdict intact.
 
 **Done when** every profile has traceable results, including missing data
 and disagreements. At the first scientific discrepancy, preserve the
@@ -638,6 +659,13 @@ a wet region at 1.7 Å in the tetrahedron passes the detection check.
 Wall area for that absent region is inapplicable. A missing area for
 the existing void at 1.4 Å is unavailable. Freeze the applicable checks
 before the run.
+
+Keep the expected behaviour of each operation distinct from scientific
+coverage. A documented refusal to give a depth for an invalid ID can
+pass an API test. It supplies no depth measurement. An enclosed parent
+with undefined exterior depth can pass the enclosure test. An execution
+failure, missing backend or reference that ran out of budget cannot be
+counted as a verified absence. Preserve the failed stage and reason.
 
 **Count profiles and systems separately.** In the [frozen audit](../../docs/content/benchlab/synthetic/artifacts/public_projection_audit_v1.json)
 the two lattices account for 98 of 112 physical openings and 49 of 63
