@@ -444,6 +444,14 @@ an arm. It does not by itself mark the junction. Compare the two
 reconstructions by their symmetric difference in accessible volume
 and their incident corridors before revealing the reference origin.
 
+**First measurement, 16 December 2026.** On the [Y at 2.4 Å](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-three-transverse-sections-delimit-the-fork)
+all three starting cuts and both spacings recover the same incident
+arms. Neither thinning order gives a unique boundary. Changing the
+step shifts more space than changing the order. The [checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+records the original location failures, free extents and the next
+control using common plane positions. Keep the mean and the full
+reconstructed volume separate when testing a center.
+
 | Question | Controls and decision |
 | --- | --- |
 | Where do three arms meet? | Revisit the two thinned Y cuts and the 31-region separator. At 2.4 Å require a connected region meeting the three supported arms. Replay the [original location and band tests](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/protocol.json), including the 2.5 Å point tolerance and 4 Å witness tolerance. Report full spatial extent separately. Preserve the two-mouth bend at 1.4 Å. |

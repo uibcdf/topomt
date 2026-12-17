@@ -44,7 +44,20 @@ into two stages at fine resolution. The [tests](../../tests/test_face_sweep.py)
 check every fine partition against spatial clipping and the
 individual pair bounds against the two-anchor searches. A shared
 merge interval leaves the number and location of junctions open.
-Keep #179 partial for the two Y cuts and general localization.
+Keep #179 partial for general localization.
+
+**16 December 2026 · Transverse sections on the Y.** The
+[three graph cuts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-three-transverse-sections-delimit-the-fork)
+agree on the distal arms. Both thinned graph cuts omit the origin.
+Using a pair of successive sections per arm at each of two spacings
+encloses the origin in every reconstruction. The three mean witness
+positions still fail the original location test. The free volume
+that changes between grids exceeds the effect of the thinning order
+in this experiment. The [tests](../../tests/test_y_cut_extent.py)
+rebuild the central components and reject crossed mouth identities.
+Preserve #179 for the shared-grid control, localization and spatial
+support. The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+records the measured extent and replay command.
 
 ## What
 

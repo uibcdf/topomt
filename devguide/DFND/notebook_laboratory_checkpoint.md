@@ -339,13 +339,87 @@ of the notebook, input, archive and figure. This is a Python BenchLab
 check. Leave other backends, the full suite, installation and CI for
 the [regular checkpoint](../forgejo_receiving_2026_11_20.md).
 
-**Next.** Under #179 revisit the [two thinned Y cuts](spatial_characterization_itinerary.md#4-follow-a-corridor)
-at 2.4 Å. Preserve the 31-region separator and both 7- and 8-region
-alternatives. Freeze a comparison of the three distal arms, physical
-separation, origin and spatial extent before ranking any cut. Retain
-the two-mouth bend at 1.4 Å. The common-face sweep alone cannot
-localize a fork with differently oriented openings. General localization
-and the groove interpretation remain open.
+**Three cuts of the Y, 16 December 2026.** The [protocol at `9dae21e`](../../docs/content/benchlab/synthetic/branched_tube_y/cut_protocol.md)
+compares the complete 31-region band with both thinning orders.
+The [notebook](../../docs/content/benchlab/synthetic/branched_tube_y/cut_extent.ipynb)
+replays the measurements under #179. Preserve all three candidates.
+The smaller graph cuts share 7.55184 Å³ and differ by 0.28102 Å³
+of accessible space. Counting nodes ranks their volumes backwards.
+The broad cut leaves an additional 0.26951 Å³ disconnected from
+all mouths after removal. Each distal anchor stays in its own arm
+for all three graph cuts.
+
+| Selected local regions | Cut (Å³) | Full x range (Å) | Full y range (Å) | Full z range (Å) | Center error (Å) | Farthest witness (Å) |
+| ---: | ---: | --- | --- | --- | ---: | ---: |
+| 7 | 7.71413 | −3.790 to 1.522 | −0.705 to 5.741 | −1.149 to 0.889 | 3.789 | 4.445 |
+| 8 | 7.67056 | −3.813 to 1.522 | −0.705 to 5.741 | −1.149 to 0.889 | 3.906 | 4.635 |
+| 31 | 29.25540 | −5.835 to 2.330 | −1.025 to 8.607 | −1.299 to 1.287 | 3.093 | 8.111 |
+
+The [extent calculation](../../devtools/benchlab/y_cut_extent.py)
+bounds the closure along each axis by intersecting power-cell chords
+with the owner's expanded sphere. The table rounds these limits.
+All three bounding boxes contain the origin. Only the 31-region
+cut includes its owning region. The inferred means are free but all
+miss the original 2.5 Å tolerance. All three supports fail the
+4 Å witness test. The graph bands around each mean count three arms.
+Only the broad cut also passes the independent separation check for
+those cubes and keeps the distal anchors in the correct exterior
+groups. The 1.4 Å bend retains two arms and a separate pocket.
+
+The [runner](../../devtools/benchlab/y_cut_study.py) samples sections
+along the dominant signed axis of each opening relative to the mean.
+Each candidate plane must clear the full extent of every non-arm
+region and precede every carrier vertex of the original opening.
+The independent checker reconstructs 27 distinct sections. Two
+successive single-piece sections define a gate at the first sample.
+The three gates at each spacing leave one central free part and
+three connected outer caps, each reaching its own physical opening.
+All six central parts contain the origin and exclude the three distal
+anchors. These parts include space outside the graph cuts.
+
+At 1 and 0.5 Å spacing the two thin reconstructions differ by
+0.40452 and 0.53748 Å³ respectively. Changing the spacing at fixed
+cut changes 1.15992 and 1.02695 Å³ respectively for 7 and 8 regions.
+All are symmetric differences on the free volume. For integration
+only, enclose each box at 56 dyadic bits and charge the entire excess
+box volume as error. Retain widths below 0.000001 Å³. The original
+85 witnesses and four hull patch witnesses agree with the checked
+partition. No automatic junction assignment or public feature change.
+
+Replay on one CPU with single-threaded numerical libraries and a
+fresh scratch destination `$T`. The shared proof is pinned by hash.
+Omit the certificate argument to rebuild it. The [archive](../../docs/content/benchlab/synthetic/branched_tube_y/cut_extent_v1.json.gz)
+keeps source digests, all paired comparisons and the failed criteria.
+
+```bash
+D=/fast_data_2/MolI/topomt/local_data/benchlab
+python -m devtools.benchlab.y_cut_study "$T/y.json.gz" --certificate "$D/catalog-topology-2026-12-05/branched_tube_y/2_4/certificate.json"
+```
+
+The first attempt reached 195 s. The complete instrumented replay
+used 262.66 s elapsed and 326084 KiB peak RSS. Integrating the
+ten distinct boxes including the whole hull took about 200 CPU s.
+This optional BenchLab analysis adds no cost to normal detection.
+
+At `feaca2c` all 68 focused tests passed, including the original
+Y and bend graph replay on both Python and Rust. The first run
+skipped the Rust case. For the repeat, Cargo built the companion
+offline from the lockfile in scratch with one job. The new study
+uses Python. Ruff checked the repository and scoped mypy checked
+the three changed Python files. The separately executed notebook
+matches the strict single-worker Sphinx build, including the figure,
+original graph and download archive. The site check verified 482
+pages and 179725 local links. Retain #179 and the [normal checkpoint](../forgejo_receiving_2026_11_20.md)
+for full-suite, installed-package and CI evidence.
+
+**Next.** Under #179 separate the effect of plane spacing from the
+grid origin. Both current grids begin at their own cut mean. Freeze
+a comparison with the same plane positions for both orders, then
+bound the limiting exclusive section in each direction. Retain a
+failed or nonpersistent section. Compare the resulting spatial
+differences before proposing a center. Keep the two-arm control,
+the original landmark tests, differently oriented openings and the
+open groove interpretation. General localization is still open.
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)
