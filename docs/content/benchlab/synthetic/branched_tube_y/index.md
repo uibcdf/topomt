@@ -515,6 +515,25 @@ For offline use, place the {download}`notebook <cut_extent.ipynb>`,
 {download}`cut measurements <cut_extent_v1.json.gz>` and
 {download}`original graph <junction_v1/observations.json>` together.
 
+## Does the fork move when both cuts use the same planes?
+
+The [common-plane test](common_planes.ipynb) measures from each mouth.
+The 7- and 8-region cuts now give **the same central support** at all
+three grid spacings. The western arm explains why. The cuts first
+clear competing regions at different positions. Beyond both limits
+the probe still finds two unconnected patches in each section. They
+join at a westward coordinate of about 3.918124 Å.
+
+Moving from 1 Å spacing to the bounded positions reduces the central
+free volume from 29.907347 to 28.339444 Å³. The origin lies inside
+both reconstructions. The original point-location tests still fail.
+The [sampling protocol](common_planes_protocol.md) and the
+[continuous test](section_limit_protocol.md) distinguish the
+support bound, connection and extent of this particular Y.
+
+For offline use, keep the {download}`common-plane notebook <common_planes.ipynb>`
+beside the {download}`section evidence <common_planes_v1.json.gz>`.
+
 ```{toctree}
 :hidden:
 
@@ -536,4 +555,7 @@ fugitive_walk_v1/protocol
 fugitive_walk_v1/trap_comparison
 cut_protocol
 cut_extent
+common_planes_protocol
+section_limit_protocol
+common_planes
 ```
