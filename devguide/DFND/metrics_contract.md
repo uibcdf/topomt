@@ -400,3 +400,10 @@ The compatibility promotion decision preserves native links, catalog classes,
 children. Neither a free aperture area nor a global bottleneck follows from
 this result. See the [implemented boundary contract](boundary_connectivity_contract.md)
 and [method explanation](../../docs/content/dfnd/exterior_and_boundaries.md).
+
+## Free hull area by strict parent
+
+The separate [area reader](feature_opening_areas.md) integrates free
+patches on the atomic-center hull of a captured `shared_faces` result.
+It preserves both the strict opening IDs and any registered mouth IDs.
+The evaluation leaves original carrier fields and classification intact.

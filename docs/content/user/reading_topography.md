@@ -199,6 +199,37 @@ be central. Keep its original precision for clearance tests.
 The [void with an island](../benchlab/synthetic/void_with_island/shape.md)
 shows the same effect in a completely enclosed cavity.
 
+## How much of the boundary is open?
+
+Return to the two pockets at 1.4 Å. Each has one mouth, spread
+across six connected patches of the hull. Measure the area the
+probe center can actually cross.
+
+```python
+gate_areas = {}
+for pocket_id in sorted(gate_counts):
+    view = gates.get_feature_opening_areas(pocket_id)
+    for opening in view['openings'].values():
+        print(pocket_id, opening['mouth_id'], len(opening['patch_ids']))
+    if view['status'] == 'bounded':
+        gate_areas[pocket_id] = puw.get_value(view['area'], to_unit='angstroms**2')
+print(gate_areas)
+
+smaller = connected.get_feature_opening_areas(fid)
+(single_exit,) = smaller['openings'].values()
+print(single_exit['mouth_id'], len(single_exit['patch_ids']), single_exit['area'])
+```
+
+Each pocket has **26.024 Å²** open to the exterior. The 1 Å probe
+sees a single opening of **71.840 Å²** across eight patches. Its
+parent is percolating, so `mouth_id` is `None`. A sealed void gives
+an empty opening table and exactly zero open area.
+
+The [area calculation](../dfnd/measurements.md#area-open-to-the-exterior)
+adds the free pieces in their own planes. It leaves out internal
+passages. Even a large entrance can lead to a narrow throat deeper
+inside the feature.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

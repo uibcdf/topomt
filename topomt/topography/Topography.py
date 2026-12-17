@@ -17,7 +17,7 @@ from ..features.BaseFeature import (
 from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
-from ._face_contacts import FeatureFaceContacts
+from ._face_contacts import FeatureFaceContacts, FeatureOpeningAreas
 
 
 class TopographyInfo(TypedDict):
@@ -906,6 +906,42 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.face_contacts import _face_contacts
 
         return _face_contacts(getattr(self, 'dfnd', None), self, feature)
+
+    def get_feature_opening_areas(self, feature_id: FeatureID) -> FeatureOpeningAreas:
+        """Measure where the probe center can cross the atomic-center hull.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered pocket, channel, percolating feature or void from a
+            DFND calculation with ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureOpeningAreas
+            Total free area and outward intervals in nm², also given for
+            each physical opening and each connected patch on a hull face.
+            Each opening links to its mouth ID when one is registered.
+            An enclosed parent has exact zero area. A positive interval
+            at most 1e-12 nm² wide is bounded. Unresolved measurements
+            retain their bounds and have no point estimate.
+
+        Raises
+        ------
+        ValueError
+            The strict parent, opening or patch support is inconsistent.
+        ArithmeticError
+            The planar cells fail to cover a face or contradict a free patch.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_opening_areas('CHA-1')  # doctest: +SKIP
+        >>> view['area'], view['openings']  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.opening_areas import _feature_opening_areas
+
+        return _feature_opening_areas(getattr(self, 'dfnd', None), self, feature)
 
     def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
         """Measure depth to the nearest exterior opening of a strict DFND feature.

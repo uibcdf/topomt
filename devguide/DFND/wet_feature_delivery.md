@@ -10,8 +10,10 @@ has completed its 21 profiles for incidence and transfer.
 The [contact inventory](#2a-complete-the-contact-inventory) has passed
 its structural checks. [Measurements on the selected
 support](#2b-measure-the-selected-support) are in progress. The
-[center volume](feature_center_volume.md) and optional
-[centroid and free position](feature_centroid.md) are available by feature ID.
+[center volume](feature_center_volume.md), optional
+[centroid and free position](feature_centroid.md) and
+[free area of exterior openings](feature_opening_areas.md) are available
+by feature ID on captured `shared_faces` parents.
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -455,8 +457,11 @@ carriers in the six-carbon case reconcile by owner. The tube controls
 agree across meshes. The [centroid controls](feature_centroid.md) now pass
 on the two gate profiles, both enclosed systems and 40 chamber selections.
 The public centroid covers a registered parent. Arbitrary cuts remain
-study controls. Continue with [opening and wall areas](opening_shape.md)
-and both physical balances.
+study controls. The [opening area reader](feature_opening_areas.md)
+recovers each free hull patch by owner on the two gate profiles and
+the regular tetrahedron, including the sealed case. Six archived well,
+groove and tube profiles also pass. Continue with [curved wall areas](opening_shape.md#measuring-the-curved-boundary)
+by site and region, then check both physical balances.
 
 Compute center volume, representative positions, depth, wall and opening
 areas per region and parent. Keep units, bounds or convergence status

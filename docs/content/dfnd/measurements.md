@@ -101,6 +101,40 @@ region ID in this parent. Its `witness_region_id` links to the source
 tetrahedron. This choice gives one free point without ranking points
 by clearance or suitability for binding.
 
+## Area open to the exterior
+
+Where can the probe center cross the hull of the selected atomic
+centers? For a strict DFND parent, `get_feature_opening_areas` measures
+this free area in nm². An opening can extend around a corner. The
+query sums the areas on the actual hull faces, without projection
+onto a common plane. For the [two pockets](../user/reading_topography.md#how-much-of-the-boundary-is-open)
+the same face can carry two separate free patches. Each contributes
+only to its owner.
+
+On a hull triangle, partition by minimum power using all selected
+atoms. Each planar cell has one controlling disk, possibly empty.
+Its squared radius is $\max(0,(r_i+p)^2-h_i^2)$, where $h_i$ is the
+distance from the atom center to the face plane. Integrate the free
+part of the polygon outside the disk. Exact edge cuts and free
+witnesses keep disconnected parts separate. Hull edges have zero
+area, yet a free crossing of an edge can join patches into one opening.
+
+* `patches` gives the connected parts on individual triangles, keyed
+  by patch ID. Use `face_id`, `tetrahedron_id` and `region_id` to trace
+  their support. Interior seams and crossings never enter this sum.
+* `openings` uses the same physical opening IDs as the depth query.
+  Each record lists its `patch_ids` and a `mouth_id` when registered.
+  A missing mouth ID does not imply closure.
+* At each level `area` and `interval` carry units. A bounded result
+  has a strictly positive interval at most $10^{-12}$ nm² wide.
+  A sealed parent returns `exact` zero. An `unresolved` measurement
+  retains the interval and returns `None` for the area.
+
+These bounds apply to the received model before display conversion.
+The area concerns probe-center positions at the hull. Measuring
+the curved wall, the narrowest internal passage or the surface of
+atoms touched by the probe requires separate geometry.
+
 ## When the body crosses a blocked face
 
 The [strict face inventory](dry_topography.md#read-the-face-contacts)
@@ -226,9 +260,11 @@ volume protocol and [matched receiving](../benchlab/synthetic/volume_measurement
 
 ## Areas, radii and depth
 
-`Mouth.area` and native `area_geometric` refer to complete carrier triangles.
-Free aperture area would integrate over a clipped free patch on a declared
-surface, with its own geometric and accuracy contract.
+In `local_capacity`, `Mouth.area` and native `area_geometric` refer to
+complete carrier triangles. Both remain `None` for a strict DFND mouth.
+Ask its parent for [free opening areas](#area-open-to-the-exterior)
+and match the opening by `mouth_id`. This query leaves the original
+fields unchanged.
 
 `R_gate_min/mean/max` summarize local face capacities in a link. The minimum
 along a selected skeleton is conditional to that route; it is not automatically

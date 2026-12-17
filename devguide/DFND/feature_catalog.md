@@ -60,6 +60,9 @@ limiting atom contacts. These observations can describe a parent
 without creating a boundary child.
 The [strict contact readers](strict_contact_contract.md#read-contacts-from-either-side-of-the-adapter)
 recover which passages belong to each parent even on a shared carrier.
+The [free opening areas](feature_opening_areas.md) use those same
+patch IDs. Each physical opening carries an optional mouth ID.
+Measuring an opening does not register a new child.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

@@ -62,3 +62,41 @@ class FeatureFaceContacts(FaceContacts):
     component_id: int
     component_key: str
     region_ids: list[int]
+
+
+class _FreeArea(TypedDict):
+    status: Literal['bounded', 'exact', 'unresolved']
+    area: Any | None
+    interval: tuple[Any, Any]
+
+
+class _PatchArea(_Side, _FreeArea):
+    region_id: int
+    opening_id: int
+    witness_nm: list[str]
+
+
+class _OpeningArea(_FreeArea):
+    external_link_key: str
+    mouth_id: FeatureID | None
+    atom_indices: list[int]
+    patch_ids: list[int]
+    region_ids: list[int]
+
+
+class FeatureOpeningAreas(_FreeArea):
+    """Free planar hull area for a registered parent and its physical openings."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    method: Literal['planar_power_edge_flux']
+    openings: dict[int, _OpeningArea]
+    patches: dict[int, _PatchArea]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]

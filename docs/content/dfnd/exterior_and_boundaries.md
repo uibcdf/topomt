@@ -18,8 +18,10 @@ it is not the area remaining after probe-expanded balls are removed.
 In `shared_faces` each link represents one connected free opening on
 the original hull. It carries the IDs of the free patches on individual
 triangles. A single triangle can support several disconnected patches.
-The strict link leaves `area_geometric=None`. Measuring a physical area
-requires integrating the free parts.
+The strict link leaves `area_geometric=None`. Ask the parent for
+[free opening areas](measurements.md#area-open-to-the-exterior) to
+integrate the free parts on demand, including openings without a
+registered mouth.
 The [face inventory](dry_topography.md#read-the-face-contacts) traces
 each free crossing to its local owner and each hull patch to its
 opening, including cases where two owners share a triangle.

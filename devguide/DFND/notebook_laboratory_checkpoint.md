@@ -58,14 +58,23 @@ box unions pass on the original graphs. Use the [reader example](../../docs/cont
 and [tests](../../tests/test_feature_centroid.py) to distinguish a
 volume mean from a usable free point.
 
-**Next.** Keep step 2b open. Read the [area definitions](opening_shape.md)
-and the [strict face inventory](strict_contact_contract.md).
-Start with free area per physical hull opening on the same two gate
-inputs. Freeze the reference areas and budgets before the implementation
-test. Match each part by local owner, recover the open area once across
-parents and keep internal crossings out of the sum. Check a sealed
-control and an opening without a registered mouth. Then address wall
-areas, the volume balance across probes and the moving-wall check.
+**Free area of exterior openings.** Use `topo.get_feature_opening_areas(feature_id)`
+to trace [each contribution](feature_opening_areas.md) from its local
+region to the physical opening and parent. The gates give 71.839786 Å²
+at 1.0 Å and 26.024338 Å² per pocket at 1.4 Å. The regular tetrahedron
+has four physical openings without a registered mouth at 1.2 Å and
+exactly zero open area at 1.4 Å. The [tests](../../tests/test_feature_opening_areas.py)
+also recover all six archived well, groove and tube profiles.
+
+**Next.** Measure curved wall area by atom and wet region. Read the
+[wall identity](opening_shape.md#measuring-the-curved-boundary) and
+[atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
+Freeze an analytic control with disjoint spherical sectors and the six
+archived well, groove and tube references. Keep original source IDs for
+all contributing atoms, including those outside the carrier. Distinguish
+the wall traced by the probe center on expanded spheres from the surface
+touched on the atoms themselves. Step 2b also requires the volume balance
+across probes and the moving-wall check.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

@@ -99,6 +99,11 @@ To check whether the mean position admits a probe, request the
 [centroid and its location](measurements.md#where-the-mean-lies).
 Enclosure alone does not settle that question.
 
+On the bundled PDB with `shared_faces`, the 1.2 Å probe finds four
+[physical openings](measurements.md#area-open-to-the-exterior) of
+about 0.142 Å² each. The 1.4 Å void has zero open area while its
+center volume remains positive.
+
 ## Optional: reproduce and inspect the result
 
 The JSON stores full-precision quantity records; the PDB rounds coordinates and
