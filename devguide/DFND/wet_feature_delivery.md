@@ -1,6 +1,6 @@
 # Implementation plan for wet topographic features from DFND to Topography
 
-**16 December 2026 · Static synthetic systems.** Can a researcher
+**17 December 2026 · Static synthetic systems.** Can a researcher
 start with a molecular system and a probe, inspect a finding in `Topography`
 and tell what occupies that space, how it communicates with the exterior
 and which parts of its description are uncertain?
@@ -8,8 +8,9 @@ and which parts of its description are uncertain?
 **Current work.** The [public baseline](#1-establish-the-public-baseline)
 has completed its 21 profiles for incidence and transfer.
 The [contact inventory](#2a-complete-the-contact-inventory) has passed
-its structural checks. Continue with [measurements on the selected
-support](#2b-measure-the-selected-support).
+its structural checks. [Measurements on the selected
+support](#2b-measure-the-selected-support) are in progress. The first
+[center volume](feature_center_volume.md) is available by feature ID.
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -446,6 +447,12 @@ Add a control in which only a vertex is shared. Neither incidence
 establishes transit between wet components.
 
 #### 2b. Measure the selected support
+
+**Partial, 17 December.** The [feature reader and checks](feature_center_volume.md)
+cover center volume and a free position per local region. Both shared
+carriers in the six-carbon case reconcile by owner. The tube controls
+agree across meshes. Continue with the fixed-support and centroid checks
+below. Keep surface measurements and both physical balances open.
 
 Compute center volume, representative positions, depth, wall and opening
 areas per region and parent. Keep units, bounds or convergence status

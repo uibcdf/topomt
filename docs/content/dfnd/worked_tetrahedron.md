@@ -91,6 +91,11 @@ confidence interval. The positive enclosed volume at 1.4 Å is consistent with
 zero free hull patches. These measurements do not reconstruct swept or globally
 exterior-accessible volume.
 
+With `shared_faces`, you can also request the [volume of one wet feature](measurements.md#volume-of-one-wet-feature).
+The 1.4 Å void has a positive center volume even though it has no mouth.
+The feature query gives numerical bounds for the received geometry.
+The sampling intervals above describe variation across random draws.
+
 ## Optional: reproduce and inspect the result
 
 The JSON stores full-precision quantity records; the PDB rounds coordinates and

@@ -220,8 +220,8 @@ def _contact_pieces(network, probe, graph, component=None, openings=None):
     return {i: cells[i] for i in sorted(included)}, pieces
 
 
-@attributed('component_analysis')
-def _face_contacts(data, topo=None, feature=None):
+def _checked_graph(data):
+    """Require the captured model, query and component membership to agree."""
     if data is None or not data.dfn.region_graph:
         raise ValueError('A captured DFND shared_faces result is required')
     network, query, graph = data.network, data.dfn.query, data.dfn.region_graph
@@ -232,6 +232,13 @@ def _face_contacts(data, topo=None, feature=None):
     ):
         raise ValueError('Inconsistent DFND shared_faces query')
     _check_owners(graph, key)
+    return graph, key
+
+
+@attributed('component_analysis')
+def _face_contacts(data, topo=None, feature=None):
+    graph, key = _checked_graph(data)
+    network, query = data.network, data.dfn.query
     comp = openings = None
     if feature is not None:
         graph, comp = _parent(data, feature)

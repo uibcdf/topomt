@@ -146,6 +146,31 @@ includes all owners and dry neighbors. Both queries reconstruct the
 on demand. A face's supporting atoms alone cannot tell us which
 atoms the probe can touch.
 
+## How much space belongs to each pocket?
+
+Where can the center of the 1.4 Å probe sit? Each pocket here occupies
+parts of three tetrahedra. Two tetrahedra contribute to both pockets.
+Adding their full volumes would count some space twice and include
+positions where the probe collides with an atom.
+
+```python
+pocket_volumes = {}
+for fid in sorted(gate_counts):
+    result = gates.get_feature_center_volume(fid)
+    if result['status'] == 'bounded':
+        pocket_volumes[fid] = puw.get_value(result['volume'], to_unit='angstroms**3')
+        print(fid, round(pocket_volumes[fid], 3), 'Å³', len(result['regions']))
+    else:
+        print(fid, result['status'], result['interval'])
+```
+
+Each pocket gives **15.989 Å³**. Inspect `result['regions']` to trace
+each contribution to a tetrahedron, its supporting atoms and a free
+probe position. The [volume bounds](../dfnd/measurements.md#volume-of-one-wet-feature)
+refer to center positions inside the hull of the selected atoms.
+The same query works for a void, even though a probe outside cannot
+reach it. The volume alone cannot tell us whether a ligand will bind.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

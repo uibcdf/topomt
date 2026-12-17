@@ -42,6 +42,35 @@ class _DepthRegion(TypedDict):
     depth_hops: int | None
 
 
+class _CenterVolume(TypedDict):
+    status: Literal['bounded', 'unresolved']
+    volume: Any | None
+    interval: tuple[Any, Any]
+
+
+class _RegionalVolume(_CenterVolume):
+    tetrahedron_id: int
+    atom_indices: list[int]
+    witness_nm: list[str]
+
+
+class FeatureCenterVolume(_CenterVolume):
+    """Center volume and its disjoint contributions on one strict DFND parent."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    method: Literal['power_edge_flux']
+    regions: dict[int, _RegionalVolume]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class FeatureDepthProfile(TypedDict):
     """Nearest-opening depth for one registered strict DFND parent."""
 
@@ -776,6 +805,42 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_feature_center_volume(self, feature_id: FeatureID) -> FeatureCenterVolume:
+        """Measure the volume where a probe center can reside in one DFND feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered pocket, channel, void or percolating parent ID from
+            a DFND calculation with ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureCenterVolume
+            Total and local region volumes with outward intervals in nm³.
+            The center stays within the hull of the selected atomic centers.
+            Enclosed regions count. Shared tetrahedra contribute only their
+            part belonging to this parent. A bounded interval is positive
+            and at most 1e-12 nm³ wide. Otherwise the status is unresolved
+            and the volume is None. Witnesses are rational strings in nm.
+
+        Raises
+        ------
+        ValueError
+            The strict parent or its region support is missing or inconsistent.
+        ArithmeticError
+            The power cells fail to cover a carrier or contradict a wet region.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_center_volume('POC-1')  # doctest: +SKIP
+        >>> result['volume'], result['interval']  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.feature_volume import _feature_volume
+
+        return _feature_volume(getattr(self, 'dfnd', None), feature)
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:
         """Trace a strict DFND parent to its carrier faces and free passages.

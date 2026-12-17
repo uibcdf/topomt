@@ -23,11 +23,51 @@ connectivity and interpretation.
 | `volume_solvent_estimate` | Deterministic barycentric estimate of bare empty volume against each cell's four vertex balls, aggregated over resident support. |
 | `DFNDData.solvent_volume(..., region='resident')` | On-demand bare empty volume over resident carrier support, including nonlocal balls that can reach it. |
 | `region='transit'` in that operation | Same exclusion definition over resident plus connector support. |
+| `topography.get_feature_center_volume(feature_id)` | All allowed probe-center positions belonging to a single registered `shared_faces` parent, including its share of any split tetrahedron. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
 expanded by the query probe. The probe selects the carrier region; that does not
 make its empty-volume integral equal to probe-center-accessible volume.
+
+## Volume of one wet feature
+
+The [two pockets in separated gates](../user/reading_topography.md#how-much-space-belongs-to-each-pocket)
+share two tetrahedra. Which part of each tetrahedron belongs to a given
+pocket? The strict DFN already labels each connected region of allowed
+probe centers. For a pocket, channel, void or percolating feature $C$,
+sum the volumes of just its regions inside the atomic-center hull,
+
+$$V(C,p)=\sum_{j\in C}\int_{R_j(p)}1\,dx.$$
+
+Each $R_j(p)$ is a local region in one tetrahedron. A shared face
+has zero volume. A sealed region still contributes, even with no route
+to the exterior. Counting complete tetrahedra would lose the distinction
+between the two pockets. The whole-carrier measurement retains its
+restriction on split support.
+
+On request, `get_feature_center_volume` partitions each contributing
+tetrahedron by minimum power $\lVert x-c_i\rVert^2-(r_i+p)^2$ over the
+selected atoms. In each piece only the winning expanded sphere needs
+to be excluded. A radial field with unit divergence in the free part
+and zero flux at the sphere reduces the volume integral to planar
+facets. A second flux integral in each plane reduces those facets to
+free edge segments. Their endpoints identify the region to credit.
+The calculation checks the partition and matches each local witness
+to the captured DFN before adding the signed contributions.
+
+The result and each entry of `regions` contain an `interval` of two
+quantities. The `power_edge_flux` method bounds numerical error for the
+received model in nm³. A `bounded` result has a positive lower bound
+and width at most $10^{-12}$ nm³. Its `volume` is a rounded midpoint.
+An `unresolved` result keeps the interval and returns `None` for the
+volume. Check the status at the level you use. Bounds apply before
+display rounding or unit conversion. Uncertainty in atomic radii or
+coordinates needs a separate study.
+
+Use the rational coordinates in `witness_nm` for a free position in a
+region. That position can lie far from the centroid. Measuring volume
+adds work only when requested and leaves feature assignments unchanged.
 
 ## When the body crosses a blocked face
 

@@ -68,6 +68,9 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
             assert not depth['openings'] and depth['max_depth_hops'] is None
     assert len(depths) == 3 and len(seen) == 250
     assert result['gate_counts'] == {'POC-1': (4, 2, 6), 'POC-2': (4, 2, 6)}
+    assert result['pocket_volumes'] == pytest.approx(
+        {'POC-1': 15.988677875627, 'POC-2': 15.988677875627}
+    )
     assert result['lattice_results'] == {
         'perfect': ('percolating', 'neutral', 49, 0),
         'jittered': ('channel', 'concavity', 49, 49),

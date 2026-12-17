@@ -4,6 +4,10 @@ The [public feature map](../../docs/content/user/feature_hierarchy_doc.md) owns 
 
 The shared-face policy classifies connected free regions and their opening incidences. The local-capacity policy classifies transit components and can refine the single-link resident family using occlusion, elongation and depth. Evaluate the zero-wall resident override first. These are native predicates, with case-specific independent physical checks in BenchLab.
 
+Registered shared-face parents support an on-demand [center volume](feature_center_volume.md).
+The measure follows each parent's local regions, including disjoint parts
+of shared tetrahedra. It has no threshold in classification or promotion.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

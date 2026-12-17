@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-16.** The indicator counts completed stages or studies. Each row
+**2026-12-17.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,7 +27,7 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** All
+**Current handoff, 17 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
 have passed the incidence and transfer checks. Fifteen use the molecular
 entry point across nine systems, including the [first five profiles](#five-molecular-profiles),
@@ -40,17 +40,22 @@ use the adapter with provided atomic radii.
 The [common face inventory](#common-face-inventory) now passes the
 structural controls for step 2a, including all 21 profiles.
 
-**Next, [2b, measurements on a selected support](wet_feature_delivery.md#2b-measure-the-selected-support).**
-Start with center volume in `separated_gates` at 1.0 and 1.4 Å.
-Read the [local moments](local_moments.md) and their
-[protocol](local_moments_protocol.md). Fix the actual molecular input,
-units, error budget and independent bounds before the reader test.
-At 1.4 Å require each shared carrier's disjoint contributions to
-recover its accessible volume once. Trace each portion to a local
-region and parent. Verify any free representative independently of
-the centroid. Preserve missing and unresolved measurements separately
-from zero. Follow the area, volume balance and moving-wall controls
-before accepting the complete step.
+**In progress, [2b, measurements on a selected support](wet_feature_delivery.md#2b-measure-the-selected-support).**
+The [first reader and numerical checks](feature_center_volume.md)
+give 43.118894 Å³ of probe-center volume in `separated_gates` at
+1.0 Å and 15.988678 Å³ for each pocket at 1.4 Å. Start with
+`topo.get_feature_center_volume(feature_id)` in the [worked example](../../docs/content/user/reading_topography.md#how-much-space-belongs-to-each-pocket).
+The [tests](../../tests/test_feature_center_volume.py) match the
+captured region witnesses, signed moments, independent box enclosures
+and an analytic control. The two graph backends use one on-demand Python
+integral. Detection and feature promotion are unchanged.
+
+**Next.** Replay the [island and box seams](shape_measurements.md#check-the-union-before-judging-the-centroid)
+before exposing representative positions beyond individual free
+witnesses. Freeze support, units and error budgets first. Test the
+blocked centroid and the narrow gap, then reconcile partial cuts
+without double counting. Wall and opening areas, the volume balance
+across probes and the moving-wall check remain open.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

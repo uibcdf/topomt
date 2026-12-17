@@ -45,6 +45,12 @@ shared polygon and its blocked remainder stay on the mesh. A
 neighboring cell gives structural context. Its atoms acquire no
 additional molecular role through this operation.
 
+A [center volume](DFND/feature_center_volume.md) belongs to the
+registered wet parent at its probe radius. Sum disjoint local regions
+by their DFN membership. Keep the numerical bounds and source carrier
+for each contribution. This quantity includes sealed space within a
+void and carries no inference about ligand occupancy or binding.
+
 **Passage and confinement (2026-12-16).** A topographic feature can
 support passage between specified sides and local confinement on the
 same route. Retain the identities of the finding, boundary supports
