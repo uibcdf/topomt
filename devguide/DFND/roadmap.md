@@ -6,8 +6,10 @@ binding site and explain what evidence supports that distinction.
 The [wet feature plan](wet_feature_delivery.md#how-this-helps-drug-design)
 connects the synthetic controls to a test of that scientific value.
 
-**Current work, 2026-12-16.** Start with [wet features from DFND to Topography](wet_feature_delivery.md)
-and the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+**Current work, 2026-12-16.** Follow the [wet feature implementation plan](wet_feature_delivery.md)
+from the [public baseline](wet_feature_delivery.md#1-establish-the-public-baseline)
+through the [review of defaults](wet_feature_delivery.md#review-of-defaults).
+Resume at the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
 The [spatial characterization itinerary](spatial_characterization_itinerary.md)
 orders the experiments within the open [feature and motif stages](feature_and_motif_development_plan.md)
 and identifies inputs to the [probe studies](probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn).

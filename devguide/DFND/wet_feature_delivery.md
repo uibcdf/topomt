@@ -1,9 +1,15 @@
-# From a wet DFND component to a usable topographic feature
+# Implementation plan for wet topographic features from DFND to Topography
 
-**Delivery review and proposed order, 16 December 2026.** Can a researcher
+**16 December 2026 · Static synthetic systems.** Can a researcher
 start with a molecular system and a probe, inspect a finding in `Topography`
 and tell what occupies that space, how it communicates with the exterior
 and which parts of its description are uncertain?
+
+**Start with the [public baseline](#1-establish-the-public-baseline).**
+Read the [architecture](#architecture-and-responsibilities) and
+[contact rules](#contacts-on-the-common-subdivision) before interpreting
+the results. The [implementation sequence](#recommended-order-and-stopping-rules)
+gives the work, controls and conditions for each decision.
 
 This is the public delivery view of [stages 5 and 6](feature_and_motif_development_plan.md#6-review-and-deliver-each-result).
 Keep the [two research counters](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans).
@@ -38,11 +44,10 @@ position alone cannot establish its entry route or binding affinity.
 ## What works today
 
 The [dispatcher](../../topomt/get_topography.py) defaults to `pocketeer`.
-Select `method='dfnd'` and explicitly request `connectivity_policy='shared_faces'`
-for the strict study. DFND's [query default](../../topomt/dfnd/config.py)
-is still `local_capacity`. Record the radius with units, source selection,
-frame, radii model, hull and reporting filters. Record the actual backend.
-Changing either default requires a separate compatibility decision.
+DFND's [query defaults](../../topomt/dfnd/config.py) are `local_capacity`
+and `face`. For the new geometric panel explicitly select `method='dfnd'`,
+`connectivity_policy='shared_faces'` and `dry_adjacency='positive_area'`.
+The [review of defaults](#review-of-defaults) is a separate decision.
 
 | Layer | Evidence already available | Missing for delivery |
 | --- | --- | --- |
@@ -52,6 +57,24 @@ Changing either default requires a separate compatibility decision.
 | Measuring a region | [Native measurements](../../topomt/dfnd/data.py) distinguish carrier, bare empty and expanded-ball exclusion. [Local moments](local_moments.md), wall areas and partial carrier volumes have experimental controls. | Return a quantity with units, support, error or convergence status. Count only the selected connected portion when another piece shares a carrier. Keep center volume, probe sweep and surface area separate. |
 | Interpreting a shape | [Four native families](feature_catalog.md), provisional one-opening refinements under local capacity, and registered `Mouth` boundaries. | Qualify strict morphology, spatial extent and the evidence for refining or withholding a name. Preserve compatibility labels until a reviewed decision. |
 | Inside one component | [Chambers and throats](object_model.md) have parent-level examples. Spatial studies localize passages and compare candidate partitions. | Distinguish a motif on a parent, a route evaluation, a landmark and a separately registered feature. General region-to-region containment needs a [supported relation](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces). |
+
+## Architecture and responsibilities
+
+Keep three complementary descriptions of the same input. The **mesh**
+describes which cells touch. The **center network** describes where the
+probe center can move. The **swept body** describes what the sphere can
+reach from those positions. A dry cell can exclude every center and still
+contain part of the sphere. Resolve all three against the same frame,
+selected atoms, radii, units and convex hull of the atom centers.
+
+| Layer | Responsibility | Evidence passed to the next operation |
+| --- | --- | --- |
+| Delaunay structure | Build the mesh and common face subdivision. Retain tetrahedra, faces, edges, vertices and source atoms. | Geometry and oriented incidences. Reuse only while the input and mesh remain compatible. |
+| Wet network | For each probe, check clearance against all selected atoms and resolve the connected free regions inside each solid tetrahedron. | Region IDs, crossings, finite components and owned openings. Keep the ocean out of interior paths. |
+| Dry network | Keep every full-dimensional cell with no admissible center, including isolated cells. Link them by the chosen structural rule. | Banks, shores, hull exposure and separate depths from shores and hull. Retain support for future relief studies. |
+| Physical characterization | Measure a specified region, component or subregion and its boundary. Compute body reach and limiting contacts on request. | Center volume, wall and aperture areas, sweep, atom roles, units and uncertainty on explicit supports. |
+| Component analysis | Compare depths, bottom-up trees, radius sweeps, routes, first exits and directed walks. Localize passage and confinement along specified routes. | Reproducible observations with endpoints, scale, assumptions and alternatives. Keep costly analyses optional. |
+| Interpretation and registration | DFND proposes a family and supported motifs. The [catalogue](feature_catalog.md) governs promotion. `Topography` registers accepted findings and relations. | Feature IDs, eligible children, spatial support, participants, descriptors, evaluations and provenance. Keep a path back to the [native evidence](object_model.md#where-the-evidence-lives). |
 
 One component can support several findings. A parent need not exhaust its
 whole component once a subregion is independently delimited. Keep the source
@@ -80,15 +103,42 @@ These scopes do not imply a chain of registered parents and children.
 For instance a route is an evaluation of a channel, a chamber may remain
 a motif, and several mouth children may belong to the same parent.
 
+## Contacts on the common subdivision
+
+Use the [strict contact contract](strict_contact_contract.md#one-common-subdivision).
+For each positive-area polygon shared by two solid cells, or by a cell
+and the hull, distinguish the structural contact from the accessible
+part. A single triangle can face several neighbors. A single polygon
+can have several disconnected free patches and a blocked remainder.
+
+| Contact | Decision for this polygon | Consequence |
+| --- | --- | --- |
+| Wet–wet | Two wet cells share the polygon. | Record geometric neighbors independently of passage. |
+| Wet–wet, permeable | A connected free patch on the overlap has a local owner on each side. | Link those two wet nodes. Preserve parallel crossings. |
+| Wet–wet, impermeable for a pair | The specified regions share no free patch there. | No direct link for that pair. Other pairs and detours can still connect. |
+| Wet–dry | The entire polygon is a `shore`. | The center cannot cross. Test body reach separately for each source region. |
+| Dry–dry | Two dry cells share the polygon. | Add a structural link under `positive_area`. |
+| Wet–hull, free | The center can reach a free patch on the hull. | Group connected hull patches into physical openings with a finite owner. Record the optional `Mouth` ID separately. |
+| Wet–hull, blocked | A portion of the hull admits no center. | Retain the blocked extent. It supplies neither an exit nor proof of confinement. |
+| Dry–hull | A dry cell shares a polygon with the hull. | Record structural exposure and seed hull depth at zero. There is no center exit. |
+
+Use **positive shared area** as the primary geometric criterion for
+dry adjacency in this plan. Compare it with `face` (the same three
+vertices), `edge` (a shared Delaunay edge) and `vertex` (a shared atom).
+The latter two support alternative grouping studies. A line or point
+alone cannot establish a face crossing. Changing dry grouping must
+preserve wet connectivity on a fixed mesh and probe. Keep the separate
+[shared-edge study](../pending_proposals/dfnd_shared_component_edges.md)
+available for comparing distinct wet components.
+
 ## Recover the coast, shore, beach and past-beach
 
 Always state the query policy. For strict evidence distinguish **which
 cells touch**, **where the center can go** and **where the body reaches**.
 Fix the finite component, probe radius and mesh before measuring anything.
-Select `shared_faces` and `dry_adjacency='positive_area'` for the common
-polygon records. Keep other adjacency policies explicit. A line or point
-alone has no positive area. Opposite triangles can have different atom
-triples and still share a polygon.
+Opposite triangles can have different atom triples and still share a
+polygon. Inspect every wet–dry contact, including those on sealed wet
+cells. Filtering on the `coast` class would miss them.
 
 | Object | Strict meaning | Current evidence and what to expose |
 | --- | --- | --- |
@@ -204,64 +254,245 @@ Do not add new enum values or public types through this plan.
 
 ## Recommended order and stopping rules
 
-1. **Trace the public baseline first.** Extend the [existing audit](../../devtools/benchlab/public_projection_audit.py)
-   with a small fixed panel drawn from the table. Start with the tetrahedron
-   on both sides of closure, closed and opened shells, groove, tube, Y and
-   paired lattices. Include separated gates to test atom ownership.
-   For each, record the independent expectation, strict
-   regions and openings, reported families, parent and child IDs, physical
-   opening to optional mouth mapping, support and available measurements.
-   Check each assertion from the public object before looking at raw
-   records. Reconcile with the native graph afterwards. Use the molecular
-   entry point wherever possible and mark adapter-only fixtures. Account
-   for every suppressed or unregistered item. First deliverable is a table
-   of passes, discrepancies and unavailable fields per actual query.
-2. **Make the common measurements trustworthy.** For each parent relate
-   spatial support, probe-center volume, mouth and wall area, depth,
-   representative positions and contact atoms to their definitions. Test
-   split carriers and shared faces, overlapping cuts, an external lining
-   atom and alternate units. Check that disjoint portions add to the whole
-   within error, that overlapping portions are counted once, and that the
-   chosen representative belongs to the claimed free region. Preserve
-   unresolved measurements and the dry graph. Follow the [contact contract](strict_contact_contract.md#which-atoms-line-the-component)
-   and [registry requirements](../topography_implementation_route.md).
-3. **Resolve the one-opening cases and exposure first.** Use the fixed
-   observations above to test the [passage hierarchy](taxonomy_architecture_decision.md#passage-and-confinement)
-   under #178 and #180. Compare with current names, freeze any proposed rule,
-   then test unseen geometries. Keep weak evidence as descriptors. Review
-   discrepancies and any promotion change with the maintainer.
-4. **Finish internal localization under #179.** Keep the shared-plane Y as
-   a regression. Reserve a displaced unequal-arm junction and a matched bend
-   before tuning an automatic selector. Withhold the reference location and
-   arm directions. Score the location, missed and excess volume, openings
-   and false branches separately. Check the chamber, branch and bypass
-   alternatives. Retain ambiguity if the data do not distinguish them.
-5. **Deliver each accepted result from a feature ID.** For every named
-   result decide whether it belongs in a descriptor, motif, evaluation,
-   boundary, landmark or independent regional feature. Test parents,
-   filtering, rename, removal, copying and stale support. Preserve source
-   atoms and units. Show a working reader example without a graph traversal.
-   Reuse [component analysis #194](feature_depth_and_sections.md) for
-   advanced questions. Any new naming or relation requires the catalogue,
-   method documentation, support contract, attribution and tests together.
-6. **Run the acceptance panel.** Include simple, ambiguous, near-threshold,
-   multi-component and held-out cases. Replay the same strict inputs on
-   Python and Rust. Require matching ownership and bounded measurements
-   for each advertised capability. Report mismatches, missing evidence and
-   runtime and memory separately for detection and optional analysis.
-   Keep full reference proofs out of routine detection. Verify the built
-   package and examples before claiming general support.
+These six steps implement the open parts of the research plan. Each
+capability can reach the reader as soon as its own checks pass. Keep
+[BenchLab](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+as the record of completed experiments. The issue links below refer to
+Forgejo. This plan changes no scientific rule, default or public field.
 
-For each family, count a capability as delivered only when a user-facing
-query, a reference or justified control, a negative or ambiguous case and
-an executable example agree. Report coverage by capability with a frozen
-denominator. Avoid extrapolating a percentage from the number of notebooks.
-Keep a record of which conclusions would change a scientific decision.
+### 1. Establish the public baseline
 
-The first target is **static wet geometry**. The lining atoms then support
-[chemical characterization](../pending_proposals/topographic_physicochemistry.md)
-such as polarity. A molecular interface additionally requires identified
-participants. [Probe kinetics and thermodynamics](probe_thermodynamics_and_kinetics.md)
-can enrich a supported feature. [Time-dependent tracking](dynamic_topology.md)
-is a later study. Protein transfer follows the synthetic phase. None of these
-extensions needs to hold up a validated static reading.
+**Next task · [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Extend the
+[public audit](../../devtools/benchlab/public_projection_audit.py) with
+a separate, versioned coverage table. Start with the three tetrahedron
+queries, then the two gates. A shared tetrahedron with two owners is the
+first test of whether the public information is specific enough.
+
+The proposed panel has **21 system–probe profiles**. Preserve the
+[twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
+and [their regression](../../tests/test_public_projection_audit.py)
+unchanged. Replay them under their recorded policies. Run the new
+geometric query separately. Count a profile once across backends and
+policies, keeping a distinct result for each run.
+
+| System or paired inputs | Probe radii in Å | Profiles | First question |
+| --- | --- | ---: | --- |
+| [Regular tetrahedron](../../docs/content/benchlab/synthetic/regular_tetrahedron/index.md) | 1.2, 1.4, 1.7 | 3 | Do four openings, enclosure and loss of fit remain distinguishable? |
+| [Separated gates](../../docs/content/benchlab/synthetic/separated_gates/index.md) | 1.0, 1.4 | 2 | Do the openings, volumes and wall atoms follow the correct region after the split? |
+| [Closed shell](../../docs/content/benchlab/synthetic/closed_shell/index.md) and [shell with opening](../../docs/content/benchlab/synthetic/shell_with_opening/index.md) | 1.4 each | 2 | Can the reader distinguish a void from a region with exterior access? |
+| [Three-arm tube](../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1.4, 2.4 | 2 | Which three openings belong to the channel when six other pockets are present or absent? |
+| [Straight and displaced windows](../../docs/content/benchlab/synthetic/public_projection_audit.md#window-and-chamber-controls) | 0.9375, 1.328125, 1.40625 each | 6 | Does each opening keep its owner as chambers close? Mark these adapter-only inputs. |
+| [Narrow tube and groove](../../docs/content/benchlab/synthetic/public_projection_audit.md#local-walls-and-physical-openings) | Tube 1.2, 1.4 and groove 1.4, 2.2 | 4 | Can the reader recover the evidence for lateral enclosure or escape? |
+| [Regular and displaced lattices](../../docs/content/benchlab/synthetic/public_projection_audit.md#depth-and-opening-ownership-across-features) | 0.4 each | 2 | Are all 49 physical openings recoverable with zero or 49 registered mouth children? |
+
+For each profile freeze the input digest, received coordinates and radii,
+source map, frame, hull, probe, units, policies, filters, backend and
+reference scope. Keep the tube reader's radius and the surveyed radius
+as distinct models. Use the molecular entry point wherever possible.
+Start the [coverage matrix](#coverage-matrix) with the first query.
+
+1. Read the feature IDs, families, child links, support, measurements
+   and availability from `Topography` alone. Retain an empty result.
+2. Reconcile against the native component keys, region and opening
+   owners, contacts and suppressed findings. Match by support and
+   incidence across queries. IDs are local to a result.
+3. Compare each physical assertion with its independent validator result,
+   analytic control or checked construction. Record the limits of that
+   reference. A catalogue name requires its own interpretation test.
+
+**Done when** every profile has traceable results, including missing data
+and disagreements. At the first scientific discrepancy, preserve the
+input, reference and observations. Pause and review them with the
+maintainer before changing DFND or promotion rules.
+An unavailable measurement can be recorded without blocking the baseline.
+
+### 2. Complete the common geometry and measurements
+
+Work in the following order under [#180](https://git.uibcdf.org/MolI/topomt/issues/180)
+and [#37](https://git.uibcdf.org/MolI/topomt/issues/37). Add a failing
+test for each missing capability before changing code. The
+[strict component builder](../../topomt/dfnd/components.py) currently
+stops before enrichments that assume one wet owner per tetrahedron.
+Implement region-aware measurements behind that boundary. Keep the
+independent validator and BenchLab proofs outside the runtime package.
+
+#### 2a. Complete the contact inventory
+
+Reuse the [common subdivision](../../topomt/dfnd/core/mesh_seams.py),
+[wet graph](../../topomt/dfnd/region_graph.py) and
+[dry contacts](../../topomt/dfnd/core/dry_contacts.py). Make every row
+of the [contact table](#contacts-on-the-common-subdivision) recoverable,
+including blocked wet–wet and wet–hull portions. Key each piece by mesh,
+incident cells, original faces and polygon. Associate free patch IDs and
+regional owners with the query. Keep a blocked remainder on its structural
+support until ownership of any derived measurement is established.
+
+**Check** that disjoint pieces reconstruct each original face once.
+Cover crossed diagonals, flat rows, line and point contacts, mixed
+neighbors, split regions, parallel patches and isolated dry cells.
+Verify both dry depths, including an absent source, and wet invariance
+under the four dry policies. Extend the [contact controls](../../tests/test_dfnd_contact_controls.py)
+and [passage checks](../../tests/test_dfnd_contact_review.py).
+
+#### 2b. Measure the selected support
+
+Compute center volume, representative positions, depth, wall and opening
+areas per region and parent. Keep units, bounds or convergence status
+and source keys. Reconcile [partial carriers](local_moments.md) before
+aggregating over a component.
+
+**Check** that disjoint parts recover the whole within declared error.
+Count overlapping cuts once. Verify alternate units and that a proposed
+probe position is free and belongs to its claimed region. A centroid
+alone supplies no such guarantee.
+
+#### 2c. Measure body reach on demand
+
+Implement local beach existence, then covered area per component, then
+swept volume and its past-beach part. Retain source regions, take the
+union of overlapping contributions and account for every dry target.
+Compute only the requested quantities at the requested precision.
+
+**Check** the [threshold and gap controls](shore_reach_bounds.md),
+[remote coverage](component_shore_reach.md) and [dry sweep bounds](passage_sweep.md).
+Recover the 38 reached cells without a shore and the 33 shore-bearing
+cells with zero sweep on the frozen meshes. Test exhaustion of the
+accuracy budget.
+
+#### 2d. Attribute the boundary
+
+Recover support, limiting contact dimension, wall area and physical
+contact location per atom and spatial support. Preserve existing atom
+lists. Keep public names and the lining criterion under review.
+
+**Check** the [three atom controls](#evidence-and-compatibility),
+including the opposite dry vertex. Recover each pocket's own wall by
+component and repeat the check from its feature ID in step 5.
+
+**For all four steps**, report an unresolved result when a search or
+measurement exhausts its budget before reaching the requested precision.
+Preserve the bound obtained and its units. Compare physical quantities
+across meshes on identical spatial targets. Dry bank count, hop depth
+and past-beach volume depend on the chosen tessellation.
+
+### 3. Distinguish opening, passage and confinement
+
+Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) and
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180), follow the
+[passage hierarchy](taxonomy_architecture_decision.md#passage-and-confinement).
+Start with the opened shell, well, groove and flask. Track the same
+interior through changes in probe radius. Separate a trapped interior,
+loss of fit and an unresolved interval. Compare the tubes and lattices
+for communication between specified boundary portions and for lateral
+escape along a stated route. Both passage and local confinement can hold.
+
+**Done when** the evidence identifies the supported intervals, bypasses,
+ambiguities and counterexamples. Freeze each proposed classification
+rule before evaluating unseen geometries. Keep weak evidence as descriptors
+and review any change to a public name with the maintainer.
+
+### 4. Localize structures within a component
+
+Under [#179](https://git.uibcdf.org/MolI/topomt/issues/179), preserve
+graph predictions from mouth distances, bottom-up trees, first exits
+and uphill and downhill walks. Compare them with measured sections,
+radius-dependent accessibility and connected corridors using the
+[spatial itinerary](spatial_characterization_itinerary.md). Keep the
+shared-plane Y as a regression. Reserve a displaced unequal-arm fork
+and matched bend before tuning. Withhold their locations and arm
+directions. Include a blind arm, rejoining arm and chamber with windows.
+
+**Done when** the study scores location, missed and excess volume,
+incident openings and false branches separately. Retain shared and
+unassigned regions. Record alternative partitions where the evidence
+cannot distinguish a chamber, throat, subpocket, fork or bypass.
+
+### 5. Deliver each accepted result from a feature ID
+
+Follow [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) and the
+[component analysis API](../pending_proposals/dfn_component_analysis_api.md).
+For each result choose a descriptor, motif, evaluation, boundary,
+landmark or independently supported regional feature. A nested region
+needs a supported relation and its own extent. Preserve source atoms,
+units and provenance. Test filtering, parent links, rename, removal,
+copying, stale support and saved results.
+
+**Done when** a reader can reproduce the answer or a documented
+unavailability from a feature ID without traversing the graph. Show a
+working example and the cost of optional analysis. Update the catalogue,
+[reader's map](../../docs/content/user/feature_hierarchy_doc.md), method
+documentation, support contract, attribution and tests together for
+each accepted public change.
+
+### 6. Qualify the supported capabilities
+
+Use the [reference panel](https://git.uibcdf.org/MolI/topomt/issues/41)
+and extend the baseline with near-threshold, ambiguous, multi-component
+and held-out controls. Run Python and Rust on the same strict inputs.
+Require matching physical ownership and agreement within prespecified
+measurement tolerances. Compare the dry graph on the same mesh.
+Set resource and precision budgets before running the panel. Record
+elapsed time and peak memory separately for detection and each optional
+analysis. Verify that basic detection skips body-sweep integration
+and stochastic analysis.
+Verify the built package and executable examples before claiming general
+support.
+
+#### Coverage matrix
+
+Track **detection, classification, spatial extent, geometry, boundary
+atoms, motifs and relations, public access and independent validation**
+for each applicable family in the [family table](#acceptance-by-family).
+Keep one observation per profile, finding or expected absence, capability
+and query. Link the reference, actual result, test, evidence and owning
+issue. Record geometry, registration, measurement and interpretation
+separately so a correct transfer can coexist with an unresolved name.
+
+Use `pending`, `pass`, `discrepancy`, `unavailable`, `unresolved` or
+`not applicable` with a reason. For instance, the verified absence of
+a wet region at 1.7 Å in the tetrahedron passes the detection check.
+Wall area for that absent region is inapplicable. A missing area for
+the existing void at 1.4 Å is unavailable. Freeze the applicable checks
+before the run.
+
+For each family and capability, divide the number of passing checks
+by the number of applicable checks. Include discrepancies, pending,
+unavailable and unresolved checks in the denominator. Leave coverage
+undefined when no checks apply. Report exclusions explicitly and
+version any change of scope. A capability
+also needs a negative or ambiguous control and an executable public
+example before acceptance. Keep this coverage separate from the two
+research counters and the 21-profile baseline inventory.
+
+#### Review of defaults
+
+Evaluate `shared_faces` with `positive_area` as the candidate DFND
+defaults. First compare `local_capacity` with `shared_faces` at fixed
+`face`, then compare `face` with `positive_area` at fixed `shared_faces`.
+Keep explicit `edge` and `vertex` controls. Document changes to results,
+query identities, saved records, resource costs and migration examples.
+Check that existing explicit policies remain reproducible.
+
+Retain today's defaults until the maintainer reviews the acceptance
+matrix, compatibility and cost. Changing the top-level engine is an
+independent decision. Record the outcome and rationale in the
+[method book](../../docs/content/dfnd/index.md), checkpoint and owning
+issues before closing the work.
+
+## After static wet geometry
+
+Use the verified wall support for [chemical characterization](../pending_proposals/topographic_physicochemistry.md)
+under [#151](https://git.uibcdf.org/MolI/topomt/issues/151). Start with
+polarity and report which atoms and weights contributed. A molecular
+interface additionally requires identified participants. After the
+synthetic phase, compare the geometry with [observed pose contacts](https://git.uibcdf.org/MolI/topomt/issues/39)
+and test the [fragment question](#how-this-helps-drug-design).
+
+[Probe kinetics and thermodynamics](probe_thermodynamics_and_kinetics.md)
+can enrich a supported feature. Keep equilibrium weights, first exits,
+approach through a funnel, physical timing and maximum caliber under
+their own acceptance criteria. [Time-dependent tracking](dynamic_topology.md)
+is a later study. These extensions can proceed independently of a
+validated static reading.

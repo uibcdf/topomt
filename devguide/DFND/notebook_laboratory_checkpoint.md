@@ -27,14 +27,20 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** For the complete path from strict
-DFND to `Topography` start with the [wet feature delivery review](wet_feature_delivery.md).
-Reconcile each family against the public object and the physical
-reference. Include [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
-and the [distinct atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
-Reuse [the existing twelve profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
-Do not infer public coverage from the two research counters. The
-[Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+**Current handoff, 16 December 2026.** Start with the
+[public baseline](wet_feature_delivery.md#1-establish-the-public-baseline)
+in the wet feature implementation plan. Record the three tetrahedron
+queries and the two separated-gate queries first. Read `Topography`
+before reconciling the native graph and physical reference. The planned
+21 profiles include the [twelve existing profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
+Preserve their original policies and evidence. Record the explicit
+`shared_faces` and `positive_area` runs separately.
+
+Track [coverage](wet_feature_delivery.md#coverage-matrix) independently
+of the two research counters. Include [structural contacts](wet_feature_delivery.md#contacts-on-the-common-subdivision),
+[coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
+and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
+The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
 
 **Strict DFND, 2026-12-15.** Start with the [three descriptions and
 remaining checks](strict_contact_contract.md). The explicit
