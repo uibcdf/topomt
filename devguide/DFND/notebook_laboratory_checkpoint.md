@@ -27,26 +27,96 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** Start with the
-[public baseline](wet_feature_delivery.md#1-establish-the-public-baseline)
-in the wet feature implementation plan. Write the public reader and
-reconciliation tests first. Freeze the reference for the three
-tetrahedron queries and two separated-gate queries. Save the public
-answers and native evidence separately before comparing them. Record
-[costs](wet_feature_delivery.md#cost-and-reuse) from the first query.
+**Current handoff, 16 December 2026.** The first five of the
+[21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
+have passed the [incidence and transfer checks](#five-molecular-profiles).
+Continue with the closed shell and shell with an opening at 1.4 Å.
+Freeze the full-precision models and their source maps. Compare an
+unfiltered pocket with its mouth, the same query at `min_size=1000`
+and the truly empty tetrahedron at 1.7 Å. Keep the native evidence
+for filtered findings. Check what an empty registry alone can establish.
+Then take the two Y queries and the twelve window and wall profiles.
 
-The 21 profiles include the [twelve existing profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
-Preserve their original policies and evidence. Record the explicit
+Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
+under their original policies. Record the explicit
 `shared_faces` and `positive_area` runs separately. Keep supplementary
 controls outside this count, including the [disjoint body sweeps](wet_feature_delivery.md#2c-measure-body-reach-on-demand)
-at 1.60 Å in `separated_gates`. The 1.40 Å profile tests disconnected
-centers with overlapping sweeps.
+at 1.60 Å in `separated_gates`. The 1.40 Å geometry also permits
+overlapping sweeps. Quantitative body reach belongs to step 2c.
 
 Track [coverage](wet_feature_delivery.md#coverage-matrix) independently
 of the two research counters. Include [structural contacts](wet_feature_delivery.md#contacts-on-the-common-subdivision),
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### Five molecular profiles
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+and [#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Protocol
+`45127ab` froze the [five inputs and failure controls](wet_feature_delivery.md#first-delivery-and-failure-controls).
+The [BenchLab example](../../docs/content/benchlab/synthetic/wet_feature_baseline.md)
+shows why two pockets on identical atom sets need their own region and
+opening records. The [reader](../../devtools/benchlab/wet_readback.py)
+uses only the registry and its public operations. The [runner](../../devtools/benchlab/wet_feature_baseline.py)
+checks a separate power-cell certificate for each received molecular
+model. It verifies native witnesses, partitions and incidence, then
+checks the detached public observations against native records.
+
+| Check | Applicable profiles in this subset | Systems | Scope |
+| --- | ---: | ---: | --- |
+| Center connectivity and opening ownership | 5/5 | 2/2 | 12 local-region witnesses and 24 hull-patch witnesses. Includes verified absence of fit. |
+| Unfiltered public transfer | 5/5 | 2/2 | Families as reported, component identities, source atoms, local regions, openings and reciprocal mouth links. |
+| Independent morphological interpretation | 0/4 | 0/2 | Pending for four nonempty profiles. No feature to interpret at 1.7 Å. |
+
+The other 16 profiles await this protocol. Center volume, wall area,
+atom roles beyond support, body reach, arbitrary nested features and
+performance qualification remain outside the five checks. Neither
+research counter changes.
+
+**Unit control.** The reference receives the requested quantity through
+the active standard unit and explicitly extracts nm, independently of
+DFND. In this environment a direct conversion of 1.4 Å gives
+0.13999999999999999 nm. Going through 140 pm gives 0.14 nm. The 1.7 Å
+case also changes by one binary64 step. In these three profiles both
+the model digest and result key change. Python and Rust also agree on
+the pm repeat against its own exact inputs. It retains the same physical
+incidence, public supports and links. The pm model digests start with
+`2f1bc1b62c6f` (tetrahedron 1.4 Å), `f995e87f63e4` (tetrahedron 1.7 Å)
+and `1faf87116af4` (gates 1.4 Å). Keep the requested and received
+radii in the #37 context review, especially at a strict threshold.
+
+**Replay.** Use a fresh output path in task scratch for each run.
+Both backends reproduced the [same JSON](../../docs/content/benchlab/synthetic/artifacts/wet_feature_baseline_v1.json)
+with SHA-256 `328d693f39e37fbec28d96c472a7a11557836baa15730375713f3c4e7f0e6927`.
+The [negative controls](../../tests/test_wet_feature_baseline.py) exchange
+owners without changing counts, break links, alter support and reject
+a mismatched model. The runner stops on a failed incidence or transfer
+check and saves the partial record. Inspect the first failed profile
+before changing DFND or the catalogue.
+
+```bash
+python -m devtools.benchlab.wet_feature_baseline --backend python "$T/python.json"
+python -m devtools.benchlab.wet_feature_baseline --backend rust "$T/rust.json"
+cmp "$T/python.json" "$T/rust.json"
+python -m pytest --receptor=llm tests/test_wet_feature_baseline.py
+```
+
+Single passes on Ixtlilton, Xeon E5-2630 v4, one CPU, one worker and
+one numerical thread, 4 GiB address-space limit and 120 CPU seconds
+per process. Python 3.14.10, MolSysMT `be9aadc06`, PyUnitWizard
+`4b68ca4`, NumPy 2.5.5 and SciPy 1.18.1. The temporary Rust companion
+used the locked offline release build in the [documentation checkpoint](documentation_checkpoint.md).
+Each time below sums five calls in seconds. The query includes
+substrate preparation, decomposition and dispatch with registration.
+The process total also includes startup and model comparisons.
+
+| Backend | Reference | Query | Substrate | Decomposition | Dispatch and registration | Public reading | Witness checks | Process | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python | 1.315 | 0.555 | 0.328 | 0.072 | 0.154 | 0.006 | 0.110 | 3.62 | 274488 |
+| Rust | 1.337 | 0.544 | 0.322 | 0.065 | 0.158 | 0.006 | 0.105 | 3.73 | 275056 |
+
+### Previous strict geometry checks
 
 **Strict DFND, 2026-12-15.** Start with the [three descriptions and
 remaining checks](strict_contact_contract.md). The explicit

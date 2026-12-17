@@ -1,0 +1,979 @@
+{
+  "profiles": [
+    {
+      "case": "regular_tetrahedron",
+      "coverage": {
+        "incidence": "pass",
+        "morphology": "pending",
+        "transfer": "pass"
+      },
+      "errors": [],
+      "native": {
+        "components": [
+          {
+            "atoms": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "component_key": "component-ef892731cde9a8e59c08052df6da546278963cb5422381ebfb8e71ae9b2cbafb",
+            "family": "percolating",
+            "openings": [
+              {
+                "atom_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "external_link_key": "external-link-e74026cd836aaf1a2dfaf8df7b3af167efa2fcf2c9416a35fb98794828efbde8",
+                "id": 1,
+                "patch_ids": [
+                  0
+                ],
+                "region_ids": [
+                  0
+                ]
+              },
+              {
+                "atom_indices": [
+                  0,
+                  1,
+                  3
+                ],
+                "external_link_key": "external-link-e3c00c650e2d0864f8067b8aafca3af8610f28c27c036599e3e0d25c75009c5b",
+                "id": 2,
+                "patch_ids": [
+                  1
+                ],
+                "region_ids": [
+                  0
+                ]
+              },
+              {
+                "atom_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "external_link_key": "external-link-3e056984f7ff6b0e4813c2c016b377460e673e7b58ea1f88558c9476ac628709",
+                "id": 3,
+                "patch_ids": [
+                  2
+                ],
+                "region_ids": [
+                  0
+                ]
+              },
+              {
+                "atom_indices": [
+                  1,
+                  2,
+                  3
+                ],
+                "external_link_key": "external-link-66aa6baf49d3779a9652335cdc5b1e9713d1813a547f1ab5d3532ec0ef0ca23e",
+                "id": 4,
+                "patch_ids": [
+                  3
+                ],
+                "region_ids": [
+                  0
+                ]
+              }
+            ],
+            "region_ids": [
+              0
+            ]
+          }
+        ],
+        "dry_banks": 0,
+        "dry_cells": 0,
+        "result_key": "result-9176b53f7ddfa75f1ea934e757938f2504d986723f57bf982526cac0a9cbc74c"
+      },
+      "probe": {
+        "unit": "angstroms",
+        "value": 1.2
+      },
+      "public": [
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "children": [],
+          "component_key": "component-ef892731cde9a8e59c08052df6da546278963cb5422381ebfb8e71ae9b2cbafb",
+          "dim": 2,
+          "id": "PRC-1",
+          "max_depth_hops": 0,
+          "openings": [
+            {
+              "atom_indices": [
+                0,
+                1,
+                2
+              ],
+              "id": 1,
+              "mouth_id": null,
+              "patch_ids": [
+                0
+              ],
+              "region_ids": [
+                0
+              ]
+            },
+            {
+              "atom_indices": [
+                0,
+                1,
+                3
+              ],
+              "id": 2,
+              "mouth_id": null,
+              "patch_ids": [
+                1
+              ],
+              "region_ids": [
+                0
+              ]
+            },
+            {
+              "atom_indices": [
+                0,
+                2,
+                3
+              ],
+              "id": 3,
+              "mouth_id": null,
+              "patch_ids": [
+                2
+              ],
+              "region_ids": [
+                0
+              ]
+            },
+            {
+              "atom_indices": [
+                1,
+                2,
+                3
+              ],
+              "id": 4,
+              "mouth_id": null,
+              "patch_ids": [
+                3
+              ],
+              "region_ids": [
+                0
+              ]
+            }
+          ],
+          "parents": [],
+          "region_ids": [
+            0
+          ],
+          "result_key": "result-9176b53f7ddfa75f1ea934e757938f2504d986723f57bf982526cac0a9cbc74c",
+          "shape": "neutral",
+          "source_id": "component-ef892731cde9a8e59c08052df6da546278963cb5422381ebfb8e71ae9b2cbafb",
+          "status": "open",
+          "type": "percolating"
+        }
+      ],
+      "reference": {
+        "atoms": {
+          "centers": [
+            [
+              0.1874,
+              0.1874,
+              0.1874
+            ],
+            [
+              0.1874,
+              -0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              -0.1874,
+              0.1874
+            ]
+          ],
+          "radii": [
+            0.17,
+            0.17,
+            0.17,
+            0.17
+          ],
+          "source_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unit": "nm"
+        },
+        "certificate_sha256": "2215784d53ba17f7a1ab30b8b58042a5650b4a59036d263d83bed950096be089",
+        "model_sha256": "7fcd2fcacb8d24d316eab55f0f4a13cc84ba626d3fee5dc350bf360007e199cd",
+        "opening_counts": [
+          4
+        ],
+        "pdb_sha256": "17eeb38f00de48c0db1d2ae0e28027f96f8b4f12da120e1e3b3a1c54683a841d",
+        "probe": {
+          "unit": "nm",
+          "value": 0.12
+        }
+      },
+      "witnesses": {
+        "checked_hull_face_witnesses": 4,
+        "checked_node_witnesses": 1,
+        "reference_openings": 4,
+        "reference_regions": 1
+      }
+    },
+    {
+      "case": "regular_tetrahedron",
+      "coverage": {
+        "incidence": "pass",
+        "morphology": "pending",
+        "transfer": "pass"
+      },
+      "errors": [],
+      "native": {
+        "components": [
+          {
+            "atoms": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "component_key": "component-f4d7aebe3ae8e59c2682bf500c68bbe2775af355aa1ec5a9433537e0f42e4c6c",
+            "family": "void",
+            "openings": [],
+            "region_ids": [
+              0
+            ]
+          }
+        ],
+        "dry_banks": 0,
+        "dry_cells": 0,
+        "result_key": "result-6717cebf6fb6fb931486883910feac6759c3452b4c800fa3428a859a14f2cc03"
+      },
+      "probe": {
+        "unit": "angstroms",
+        "value": 1.4
+      },
+      "public": [
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "children": [],
+          "component_key": "component-f4d7aebe3ae8e59c2682bf500c68bbe2775af355aa1ec5a9433537e0f42e4c6c",
+          "dim": 2,
+          "id": "VOI-1",
+          "max_depth_hops": null,
+          "openings": [],
+          "parents": [],
+          "region_ids": [
+            0
+          ],
+          "result_key": "result-6717cebf6fb6fb931486883910feac6759c3452b4c800fa3428a859a14f2cc03",
+          "shape": "concavity",
+          "source_id": "component-f4d7aebe3ae8e59c2682bf500c68bbe2775af355aa1ec5a9433537e0f42e4c6c",
+          "status": "enclosed",
+          "type": "void"
+        }
+      ],
+      "reference": {
+        "atoms": {
+          "centers": [
+            [
+              0.1874,
+              0.1874,
+              0.1874
+            ],
+            [
+              0.1874,
+              -0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              -0.1874,
+              0.1874
+            ]
+          ],
+          "radii": [
+            0.17,
+            0.17,
+            0.17,
+            0.17
+          ],
+          "source_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unit": "nm"
+        },
+        "certificate_sha256": "da780f7bf09969ece6b8db86f608d1e32e480762e10a985bfacc056000ebe1f4",
+        "model_sha256": "dc59f3c3e1f1acef3da323e8754a3c0a7d97fcb3a950bf25ebecd855a6e40b64",
+        "opening_counts": [
+          0
+        ],
+        "pdb_sha256": "17eeb38f00de48c0db1d2ae0e28027f96f8b4f12da120e1e3b3a1c54683a841d",
+        "probe": {
+          "unit": "nm",
+          "value": 0.13999999999999999
+        }
+      },
+      "witnesses": {
+        "checked_hull_face_witnesses": 0,
+        "checked_node_witnesses": 1,
+        "reference_openings": 0,
+        "reference_regions": 1
+      }
+    },
+    {
+      "case": "regular_tetrahedron",
+      "coverage": {
+        "incidence": "pass",
+        "morphology": "not applicable",
+        "transfer": "pass"
+      },
+      "errors": [],
+      "native": {
+        "components": [],
+        "dry_banks": 1,
+        "dry_cells": 1,
+        "result_key": "result-ebe316e5c89430cfcada6070e97b711db159f83f99d788393583da8b69941b05"
+      },
+      "probe": {
+        "unit": "angstroms",
+        "value": 1.7
+      },
+      "public": [],
+      "reference": {
+        "atoms": {
+          "centers": [
+            [
+              0.1874,
+              0.1874,
+              0.1874
+            ],
+            [
+              0.1874,
+              -0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              0.1874,
+              -0.1874
+            ],
+            [
+              -0.1874,
+              -0.1874,
+              0.1874
+            ]
+          ],
+          "radii": [
+            0.17,
+            0.17,
+            0.17,
+            0.17
+          ],
+          "source_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "unit": "nm"
+        },
+        "certificate_sha256": "ec6b29288edaf9fb6ffc379e72f427025512bedab1fff22e5aadbc7c3c9d14c0",
+        "model_sha256": "4b83011b06fcfaa391f53ed9fc5e52224d3a0c29c78dacf0d25f73acff4816ac",
+        "opening_counts": [],
+        "pdb_sha256": "17eeb38f00de48c0db1d2ae0e28027f96f8b4f12da120e1e3b3a1c54683a841d",
+        "probe": {
+          "unit": "nm",
+          "value": 0.16999999999999998
+        }
+      },
+      "witnesses": {
+        "checked_hull_face_witnesses": 0,
+        "checked_node_witnesses": 0,
+        "reference_openings": 0,
+        "reference_regions": 0
+      }
+    },
+    {
+      "case": "separated_gates",
+      "coverage": {
+        "incidence": "pass",
+        "morphology": "pending",
+        "transfer": "pass"
+      },
+      "errors": [],
+      "native": {
+        "components": [
+          {
+            "atoms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "component_key": "component-fbc402436eb8c05f6ae9cec0a34bc51dafca954f957c4a9bddffd9e97e96813a",
+            "family": "percolating",
+            "openings": [
+              {
+                "atom_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "external_link_key": "external-link-2b2f75d631d02b319bb2c3a765e019a518a84756e6ff154fbf6ace1a4e6ae447",
+                "id": 1,
+                "patch_ids": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "region_ids": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "region_ids": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "dry_banks": 0,
+        "dry_cells": 0,
+        "result_key": "result-af7c76a4cb837b92c91029a1e860f6e7b2f0b0d1c06dfd07fadb24e26c3417f2"
+      },
+      "probe": {
+        "unit": "angstroms",
+        "value": 1.0
+      },
+      "public": [
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "children": [],
+          "component_key": "component-fbc402436eb8c05f6ae9cec0a34bc51dafca954f957c4a9bddffd9e97e96813a",
+          "dim": 2,
+          "id": "PRC-1",
+          "max_depth_hops": 0,
+          "openings": [
+            {
+              "atom_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "id": 1,
+              "mouth_id": null,
+              "patch_ids": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "region_ids": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "parents": [],
+          "region_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "result_key": "result-af7c76a4cb837b92c91029a1e860f6e7b2f0b0d1c06dfd07fadb24e26c3417f2",
+          "shape": "neutral",
+          "source_id": "component-fbc402436eb8c05f6ae9cec0a34bc51dafca954f957c4a9bddffd9e97e96813a",
+          "status": "open",
+          "type": "percolating"
+        }
+      ],
+      "reference": {
+        "atoms": {
+          "centers": [
+            [
+              0.0,
+              -0.2,
+              0.0
+            ],
+            [
+              0.0,
+              0.2,
+              0.0
+            ],
+            [
+              -0.8,
+              0.0,
+              0.2
+            ],
+            [
+              -0.8,
+              0.0,
+              -0.2
+            ],
+            [
+              0.8,
+              0.0,
+              0.2
+            ],
+            [
+              0.8,
+              0.0,
+              -0.2
+            ]
+          ],
+          "radii": [
+            0.17,
+            0.17,
+            0.17,
+            0.17,
+            0.17,
+            0.17
+          ],
+          "source_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "unit": "nm"
+        },
+        "certificate_sha256": "874079cd7b9ade8bb00f047dd5a0b1ece056a0354c471f4d48012e3f5a54c1d8",
+        "model_sha256": "36315d5e045da9991a213306998fbd7c39b68341252dbe95d7b21103f4807529",
+        "opening_counts": [
+          1
+        ],
+        "pdb_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+        "probe": {
+          "unit": "nm",
+          "value": 0.1
+        }
+      },
+      "witnesses": {
+        "checked_hull_face_witnesses": 8,
+        "checked_node_witnesses": 4,
+        "reference_openings": 1,
+        "reference_regions": 1
+      }
+    },
+    {
+      "case": "separated_gates",
+      "coverage": {
+        "incidence": "pass",
+        "morphology": "pending",
+        "transfer": "pass"
+      },
+      "errors": [],
+      "native": {
+        "components": [
+          {
+            "atoms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "component_key": "component-92dc86d66bd7310ddbdd1600bb0b776b0ac09928bc11680449500d675b0c015a",
+            "family": "pocket",
+            "openings": [
+              {
+                "atom_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "external_link_key": "external-link-3468f3bb9db97993b0ed834f5b5663a6656e9600a7e0d0fad5fed6afaa738838",
+                "id": 2,
+                "patch_ids": [
+                  6,
+                  8,
+                  9,
+                  12,
+                  14,
+                  15
+                ],
+                "region_ids": [
+                  1,
+                  3,
+                  5
+                ]
+              }
+            ],
+            "region_ids": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "atoms": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "component_key": "component-cd9b4c40fbd52099d6f9a6ae63010148e0bd32008ad9b3f0e08a4c2189d7bb06",
+            "family": "pocket",
+            "openings": [
+              {
+                "atom_indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "external_link_key": "external-link-ea096c8423c9141ddb649bdffa3a904e8c9a7863e97f693de9d0e86c9baba335",
+                "id": 1,
+                "patch_ids": [
+                  4,
+                  5,
+                  7,
+                  10,
+                  11,
+                  13
+                ],
+                "region_ids": [
+                  0,
+                  2,
+                  4
+                ]
+              }
+            ],
+            "region_ids": [
+              0,
+              2,
+              4
+            ]
+          }
+        ],
+        "dry_banks": 0,
+        "dry_cells": 0,
+        "result_key": "result-add84f3b7a48c2b54b8f49c7bb19f841202feda624bf5e1b7aa7e91055267cbb"
+      },
+      "probe": {
+        "unit": "angstroms",
+        "value": 1.4
+      },
+      "public": [
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "children": [
+            "MOU-1"
+          ],
+          "component_key": "component-92dc86d66bd7310ddbdd1600bb0b776b0ac09928bc11680449500d675b0c015a",
+          "dim": 2,
+          "id": "POC-1",
+          "max_depth_hops": 0,
+          "openings": [
+            {
+              "atom_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "id": 2,
+              "mouth_id": "MOU-1",
+              "patch_ids": [
+                6,
+                8,
+                9,
+                12,
+                14,
+                15
+              ],
+              "region_ids": [
+                1,
+                3,
+                5
+              ]
+            }
+          ],
+          "parents": [],
+          "region_ids": [
+            1,
+            3,
+            5
+          ],
+          "result_key": "result-add84f3b7a48c2b54b8f49c7bb19f841202feda624bf5e1b7aa7e91055267cbb",
+          "shape": "concavity",
+          "source_id": "component-92dc86d66bd7310ddbdd1600bb0b776b0ac09928bc11680449500d675b0c015a",
+          "status": "open",
+          "type": "pocket"
+        },
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "children": [],
+          "dim": 1,
+          "id": "MOU-1",
+          "parents": [
+            "POC-1"
+          ],
+          "patch_ids": [
+            6,
+            8,
+            9,
+            12,
+            14,
+            15
+          ],
+          "shape": "boundary",
+          "source_id": "external-link-3468f3bb9db97993b0ed834f5b5663a6656e9600a7e0d0fad5fed6afaa738838",
+          "type": "mouth"
+        },
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "children": [
+            "MOU-2"
+          ],
+          "component_key": "component-cd9b4c40fbd52099d6f9a6ae63010148e0bd32008ad9b3f0e08a4c2189d7bb06",
+          "dim": 2,
+          "id": "POC-2",
+          "max_depth_hops": 0,
+          "openings": [
+            {
+              "atom_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "id": 1,
+              "mouth_id": "MOU-2",
+              "patch_ids": [
+                4,
+                5,
+                7,
+                10,
+                11,
+                13
+              ],
+              "region_ids": [
+                0,
+                2,
+                4
+              ]
+            }
+          ],
+          "parents": [],
+          "region_ids": [
+            0,
+            2,
+            4
+          ],
+          "result_key": "result-add84f3b7a48c2b54b8f49c7bb19f841202feda624bf5e1b7aa7e91055267cbb",
+          "shape": "concavity",
+          "source_id": "component-cd9b4c40fbd52099d6f9a6ae63010148e0bd32008ad9b3f0e08a4c2189d7bb06",
+          "status": "open",
+          "type": "pocket"
+        },
+        {
+          "atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "children": [],
+          "dim": 1,
+          "id": "MOU-2",
+          "parents": [
+            "POC-2"
+          ],
+          "patch_ids": [
+            4,
+            5,
+            7,
+            10,
+            11,
+            13
+          ],
+          "shape": "boundary",
+          "source_id": "external-link-ea096c8423c9141ddb649bdffa3a904e8c9a7863e97f693de9d0e86c9baba335",
+          "type": "mouth"
+        }
+      ],
+      "reference": {
+        "atoms": {
+          "centers": [
+            [
+              0.0,
+              -0.2,
+              0.0
+            ],
+            [
+              0.0,
+              0.2,
+              0.0
+            ],
+            [
+              -0.8,
+              0.0,
+              0.2
+            ],
+            [
+              -0.8,
+              0.0,
+              -0.2
+            ],
+            [
+              0.8,
+              0.0,
+              0.2
+            ],
+            [
+              0.8,
+              0.0,
+              -0.2
+            ]
+          ],
+          "radii": [
+            0.17,
+            0.17,
+            0.17,
+            0.17,
+            0.17,
+            0.17
+          ],
+          "source_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "unit": "nm"
+        },
+        "certificate_sha256": "657dbe796d336407d55b0e3cbffe206717aecbf47b91c4b72b92c23230d517e0",
+        "model_sha256": "06660a22a291fd853e12a1b74ae9e1b0aa191abf3824e3529fe845b4da12118f",
+        "opening_counts": [
+          1,
+          1
+        ],
+        "pdb_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+        "probe": {
+          "unit": "nm",
+          "value": 0.13999999999999999
+        }
+      },
+      "witnesses": {
+        "checked_hull_face_witnesses": 12,
+        "checked_node_witnesses": 6,
+        "reference_openings": 2,
+        "reference_regions": 2
+      }
+    }
+  ],
+  "protocol": "45127ab",
+  "query": {
+    "connectivity_policy": "shared_faces",
+    "dry_adjacency": "positive_area",
+    "frame": 0,
+    "method": "dfnd",
+    "min_size": 0,
+    "radii_model": "vdw",
+    "selection": "all",
+    "workers": 1
+  },
+  "schema": "topomt.benchlab.wet-feature-baseline/1"
+}

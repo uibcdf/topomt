@@ -271,7 +271,7 @@ fresh case to test the revision.
 
 ### 1. Establish the public baseline
 
-**Next task · [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+**First delivery · [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Write the
 tests for a public reader and a separate reconciliation step. Start
 with the three tetrahedron queries, then the two separated-gate queries.
@@ -313,6 +313,13 @@ Before comparing results, verify the source digest, atom map, coordinates,
 radii and probe against what DFND actually received. A model mismatch
 blocks the comparison. Preserve the evidence and identify which input
 changed. Agreement on two different models cannot qualify the result.
+
+Save the request in its original unit and the received radius in nm. A session
+can convert Å through pm before reaching nm. If even one binary64 step
+changes, build a new independent reference for that conversion path
+before running DFND. Keep both identities. Compare the observable results
+across policies only after each passes against its own model. Never widen
+the clearance tolerance to force identical inputs.
 
 For each reference, check the partition of native free witnesses and
 hull patches, including which component owns each opening. Check public
@@ -603,6 +610,15 @@ Shared atom support and overlapping sweeps do not establish containment
 or access. Preserve source atoms, units and provenance. Test filtering,
 parent links, rename, removal, copying, stale support and saved results.
 Keep unsupported relations in the study record pending schema review.
+
+Before declaring the support contract complete under #37, repeat a
+parent and mouth query on a reordered selection. Recover the original
+atom map, frame and coordinate convention. Change the live input after
+capture and verify that previous findings retain their original support.
+Reject cross-system reuse without a correspondence. Check one saved
+provider result with incomplete geometry to ensure the reader reports
+missing capability accurately. This interoperability check sits outside
+the DFND panel and needs no new external execution.
 
 **Done when** a reader can reproduce the answer or a documented
 unavailability from a feature ID without traversing the graph. Show a
