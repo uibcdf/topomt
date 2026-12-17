@@ -611,6 +611,12 @@ number and location of necks undetermined. [Tapered tube](../../docs/content/ben
 
 ### Enclosed volume across probe radii
 
+**17 December 2026.** The [live volume balance](center_volume_balance.md)
+recovers the three full-hull curves of the opened shell and the four
+closed-shell profiles. The spatial cuts and the interval proof remain
+independent study checks. The reader addresses one radius at a time.
+Correspondence to earlier openings still needs the radius tree.
+
 For a fixed spatial support $S$ inside the center hull $H$, measure
 $V_{\rm fit}(r)=|S\cap F_r|$. Let $A_r$ contain every free center that can
 reach any physical hull opening along a path in $H$. A path may leave $S$.

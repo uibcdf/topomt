@@ -9,12 +9,16 @@ and which parts of its description are uncertain?
 has completed its 21 profiles for incidence and transfer.
 The [contact inventory](#2a-complete-the-contact-inventory) has passed
 its structural checks. [Measurements on the selected
-support](#2b-measure-the-selected-support) are in progress. The
-[center volume](feature_center_volume.md), optional
+support](#2b-measure-the-selected-support) have passed the selected
+controls. Start [local beach existence](#2c-measure-body-reach-on-demand) next.
+
+The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
 [free area of exterior openings](feature_opening_areas.md) and
 [wall and atomic contact areas](feature_wall_areas.md) are available
-by feature ID on captured `shared_faces` parents.
+by feature ID on captured `shared_faces` parents. The
+[center-volume balance](center_volume_balance.md) covers the entire
+selection, including hidden components.
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -452,7 +456,7 @@ establishes transit between wet components.
 
 #### 2b. Measure the selected support
 
-**Partial, 17 December.** The [feature reader and checks](feature_center_volume.md)
+**Selected controls passed, 17 December.** The [feature reader and checks](feature_center_volume.md)
 cover center volume and a free position per local region. Both shared
 carriers in the six-carbon case reconcile by owner. The tube controls
 agree across meshes. The [centroid controls](feature_centroid.md) now pass
@@ -463,9 +467,11 @@ recovers each free hull patch by owner on the two gate profiles and
 the regular tetrahedron, including the sealed case. Six archived well,
 groove and tube profiles also pass. [Wall and contact areas](feature_wall_areas.md)
 now recover the original site contributions on these inputs, including
-separate owners in shared carriers. The moving-wall balance passes on
-the regular tetrahedron through the first pair overlap. Continue with
-the shell volume balance and the transition to enclosure.
+separate owners in shared carriers. The [two balances](center_volume_balance.md)
+pass on the two shell series and the full-precision regular tetrahedron
+through loss of access and fit. Use the existing [three curves](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+for the fixed shell and its two cuts. The live balance reader covers
+the full hull at one probe. The checks below remain regression requirements.
 
 Compute center volume, representative positions, depth, wall and opening
 areas per region and parent. Keep units, bounds or convergence status

@@ -52,9 +52,9 @@ Every volume carries bounds. Report insufficient precision separately
 from unsupported input. A missing parent or invalid captured support
 cannot yield a volume of zero. This evaluation creates no new feature.
 The [next delivery](feature_centroid.md) adds an optional centroid and
-checks its location. The body sweep, surface areas and the two physical
-balance tests of [step 2b](wet_feature_delivery.md#2b-measure-the-selected-support)
-remain open.
+checks its location. Subsequent measurements cover the [openings](feature_opening_areas.md),
+[curved wall](feature_wall_areas.md) and [both volume balances](center_volume_balance.md).
+The [body sweep](wet_feature_delivery.md#2c-measure-body-reach-on-demand) remains separate.
 
 ## Implementation and arithmetic
 

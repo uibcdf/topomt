@@ -88,6 +88,12 @@ half of the shell in the notebook to see its curve on the same radius axis.
 
 ## Reading the original studies
 
+The [three-volume query](../../../user/reading_topography.md#how-much-space-can-the-probe-reach-from-outside)
+recovers the full-hull values in the figure at all seven radii
+on the archived ball model. For this comparison, use the original
+coordinates and radii. The spatial half-hulls in the notebook use
+the same exterior paths as the whole shell.
+
 What changes when we remove six atoms from the [sampled closed shell](../closed_shell/index.md)?
 This unit keeps the remaining **66 atomic balls**, their **1.7 Å** radii and
 their parent atom identities unchanged. A strict **35° cap around +Y** defines

@@ -79,9 +79,12 @@ In the shell, the size filter hides the pocket and its mouth together.
 The filter counts distinct tetrahedra supporting the component. Here
 `min_size=22` keeps the pocket and `min_size=23` already hides it.
 In the tetrahedron, the independent reference confirms that no center fits.
-**An empty list alone cannot tell you why.** If you set a size filter,
-repeat the same calculation with `min_size=0` before drawing a conclusion
-about access.
+**An empty list alone cannot tell you why.** On the original
+`shared_faces` result, call [`topo.get_center_volume_balance()`](../../user/reading_topography.md#how-much-space-can-the-probe-reach-from-outside).
+The open shell still contributes about 119.934 Å³ with
+`reporting='below_min_size'` at the cutoff of 23. The tetrahedron
+has an empty component table and exactly zero habitable volume.
+Use `min_size=0` to register all the shell findings again.
 
 ## What the first seven profiles establish
 

@@ -173,6 +173,49 @@ refer to center positions inside the hull of the selected atoms.
 The same query works for a void, even though a probe outside cannot
 reach it. The volume alone cannot tell us whether a ligand will bind.
 
+## How much space can the probe reach from outside?
+
+Measure the entire selection at once. The two pockets in this example
+both have a way out, so all **31.977 Å³** of space available to the
+probe center communicate with the exterior.
+
+```python
+balance = gates.get_center_volume_balance()
+for name in ('fit', 'ocean', 'enclosed'):
+    part = balance[name]
+    print(name, part['status'], part['interval'])
+if balance['ocean']['status'] == 'bounded':
+    available = puw.get_value(balance['ocean']['volume'], to_unit='angstroms**3')
+    print(round(available, 3), 'Å³')
+```
+
+Now ask TopoMT to report only features supported by at least four
+tetrahedra. Each pocket has three, so the feature list becomes empty.
+Where did the volume go?
+
+```python
+hidden = tpm.get_topography(
+    str(tpm.systems['separated_gates']['separated_gates.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    dry_adjacency='positive_area', probe_radius=puw.quantity(1.4, 'angstroms'),
+    min_size=4,
+)
+hidden_balance = hidden.get_center_volume_balance()
+reasons = [row['reporting'] for row in hidden_balance['components'].values()]
+print(hidden.to_records(), reasons, hidden_balance['fit']['volume'])
+```
+
+Both contributions remain in the balance with `reporting='below_min_size'`.
+Each row has a `feature_id` when registered and `None` otherwise.
+If the probe cannot fit anywhere, `components` is empty and all three
+volumes are exactly zero. If the probe fits only in sealed voids,
+`fit` is positive and `ocean` is zero. The [opened shell](../benchlab/synthetic/shell_with_opening/access_volumes.ipynb)
+shows all three situations as the probe grows.
+
+The [volume balance](../dfnd/measurements.md#center-volume-and-exterior-access)
+integrates every region of a captured `shared_faces` result on demand.
+For a large selection this can take longer than finding the features.
+
 ## Can I place the probe at the centroid?
 
 Both entries in `pocket_locations` are `free`. The centroids of the

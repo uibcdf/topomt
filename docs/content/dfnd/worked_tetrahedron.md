@@ -108,6 +108,15 @@ their expanded spheres and 0.341 Å² on their own surfaces. A probe
 already inside can approach all four atoms even though one starting
 outside cannot enter.
 
+The full-precision input below also illustrates the
+[volume balance](measurements.md#center-volume-and-exterior-access)
+at two nearby radii. At 1.35 Å four openings lead to the same
+0.136783 Å³. At 1.36 Å the remaining 0.113742 Å³ are entirely
+enclosed. The center wall accounts for a loss of about 0.023041 Å³,
+while access from outside has disappeared altogether. At 1.54 Å
+roughly $2.41\times10^{-6}$ Å³ still admit the center. At 1.55 Å
+the probe no longer fits.
+
 ## Optional: reproduce and inspect the result
 
 The JSON stores full-precision quantity records; the PDB rounds coordinates and

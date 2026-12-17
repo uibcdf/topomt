@@ -48,6 +48,10 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
 
     contacts = topo.get_feature_face_contacts('POC-1')
     volume = topo.get_feature_center_volume('POC-1')
+    balance = topo.get_center_volume_balance()
+    assert_type(balance['min_size'], int)
+    assert_type(balance['components'][1]['feature_id'], str | None)
+    assert_type(balance['components'][1]['opening_ids'], list[int])
     assert_type(volume['regions'][0]['atom_indices'], list[int])
     assert_type(volume['regions'][0]['witness_nm'], list[str])
     center = topo.get_feature_center_volume('POC-1', include_centroid=True)['centroid']

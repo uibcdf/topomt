@@ -79,6 +79,12 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     )
     assert result['single_exit']['mouth_id'] is None
     assert len(result['single_exit']['patch_ids']) == 8
+    assert result['available'] == pytest.approx(31.977355751254)
+    assert result['balance']['enclosed']['status'] == 'exact'
+    assert result['balance']['fit'] == result['balance']['ocean']
+    assert result['hidden_balance']['fit'] == result['balance']['fit']
+    assert not result['hidden']
+    assert result['reasons'] == ['below_min_size', 'below_min_size']
     assert sorted(result['wall_atoms'].values()) == [[0, 1, 2, 3], [0, 1, 4, 5]]
     assert result['wall_totals'] == pytest.approx(
         {'POC-1': 13.491480, 'POC-2': 13.491480}

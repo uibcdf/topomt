@@ -68,6 +68,13 @@ or a different component. Report its numerical precision and component
 membership separately. Retain an explicit free witness from the requested
 parent. Neither position establishes a binding site or a point feature.
 
+The [center-volume balance](DFND/center_volume_balance.md) covers the
+whole captured hull at one probe. It retains native contributions even
+if the reporting cutoff hides a parent. A row links to a registered
+feature when available. Physical openings determine access independently
+of the number of registered children. An empty list of exported features
+alone cannot reproduce this measurement.
+
 **Passage and confinement (2026-12-16).** A topographic feature can
 support passage between specified sides and local confinement on the
 same route. Retain the identities of the finding, boundary supports

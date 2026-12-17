@@ -9,6 +9,10 @@ The measure follows each parent's local regions, including disjoint parts
 of shared tetrahedra. It has no threshold in classification or promotion.
 The [optional centroid](feature_centroid.md) describes the same volume.
 Its location and the separate free witness carry no landmark designation.
+The [whole-hull balance](center_volume_balance.md) counts all wet
+components before filtering. Use physical openings to classify exterior
+access even when no mouth is registered. The balance never promotes a
+suppressed component.
 
 ## Concavity (the negative space: wet resident components)
 

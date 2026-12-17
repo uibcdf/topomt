@@ -106,3 +106,70 @@ def test_public_volume_loss_and_wall_integral_across_pair_overlap():
             integrated += _integral(samples[3:], left if i == 3 else d, right)
         _balanced(lost - integrated)
         _balanced(lost - (occupied[j] - occupied[i]))
+
+
+def _angular_wall(s, half_edge2):
+    """Return the total area and its continuous primitive after pair contact."""
+    d = _sqrt(half_edge2, 256)
+    y_max = _sqrt(F(1, 2), 256)
+    phi_max = _atan(y_max, 256)
+    end = _pi(96) / _exact(6)
+    assert s**2 > half_edge2
+    # Each vertex sector consists of six wedges. The nearest edge
+    # controls the polar cutoff. The unburied azimuth starts at phi.
+    y2 = 3 * s**2 / half_edge2 - 4
+    if y2 >= F(1, 2):
+        return _exact(0), _exact(4) * d * d * d * (phi_max + y_max / _exact(3))
+    y2 = max(F(0), y2)
+    y = _sqrt(y2, 256)
+    phi = _atan(y, 256)
+    arc = _atan(_sqrt(3 * y2 / (4 + y2), 256), 256)
+    a = d * (phi_max - phi)
+    b = end - arc
+    wall = _exact(24) * (_exact(s) * a - _exact(s**2) * b)
+    primitive = _exact(24) * (
+        _exact(s**2 / 2) * a
+        - _exact(s**3 / 3) * b
+        + d * d * d * (_exact(F(1, 6)) * phi + _exact(F(1, 18)) * y)
+    )
+    return wall, primitive
+
+
+def test_balance_through_loss_of_ocean_access_and_final_loss_of_fit():
+    from tests.test_center_volume_balance import _volume
+
+    net = _network()
+    (radius,) = set(map(F, net.atom_radii))
+    (half_edge2,) = {
+        sum((F(x) - F(y)) ** 2 for x, y in zip(a, b, strict=True)) / 4
+        for a, b in combinations(net.atom_coords, 2)
+    }
+    previous = None
+    _, end = _angular_wall(F(1), half_edge2)
+    for probe in (120, 135, 136, 140, 150, 154, 155, 170):
+        query = DFNDQuery(probe_radius=probe / 1000, connectivity_policy='shared_faces')
+        raw = net.get_topography(query=query, backend='python', workers=1, min_size=0)
+        topo = _topography_from_dfnd_result(None, net, raw)
+        view = topo.get_center_volume_balance()
+        s = radius + F(topo.dfnd.dfn.query.probe_radius)
+        wall, primitive = _angular_wall(s, half_edge2)
+        fit = _volume(view['fit'])
+        _balanced(fit - (end - primitive))
+        if previous is not None:
+            last_volume, last_primitive = previous
+            _balanced(last_volume - fit - (primitive - last_primitive))
+        previous = fit, primitive
+        if probe >= 155:
+            assert not view['components'] and wall.upper == fit.upper == 0
+            continue
+        (row,) = view['components'].values()
+        opened = probe < 136
+        assert len(row['opening_ids']) == (4 if opened else 0)
+        assert fit == _volume(view['ocean' if opened else 'enclosed'])
+        assert _volume(view['enclosed' if opened else 'ocean']).upper == 0
+        surfaces = topo.get_feature_wall_areas(row['feature_id'])
+        lo, hi = area_bounds(surfaces['wall'])
+        assert lo <= wall.lower <= wall.upper <= hi
+        for part in surfaces['atoms'].values():
+            lo, hi = area_bounds(part['wall'])
+            assert 4 * lo <= wall.lower <= wall.upper <= 4 * hi

@@ -40,7 +40,7 @@ use the adapter with provided atomic radii.
 The [common face inventory](#common-face-inventory) now passes the
 structural controls for step 2a, including all 21 profiles.
 
-**In progress, [2b, measurements on a selected support](wet_feature_delivery.md#2b-measure-the-selected-support).**
+**Checked on the selected controls, [2b, measurements on a selected support](wet_feature_delivery.md#2b-measure-the-selected-support).**
 The [first reader and numerical checks](feature_center_volume.md)
 give 43.118894 Å³ of probe-center volume in `separated_gates` at
 1.0 Å and 15.988678 Å³ for each pocket at 1.4 Å. Start with
@@ -72,18 +72,26 @@ by source atom and region. The [controls](../../tests/test_feature_wall_areas.py
 recover four contributing atoms per gate pocket at 1.4 Å, the remote
 fifth atom before tangency and all seven archived parents. The
 [moving-wall check](../../tests/test_feature_moving_wall.py) passes
-through first pair overlap on the full-precision regular tetrahedron.
+through loss of fit on the full-precision regular tetrahedron.
 Keep the [role decision](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
 and lower-dimensional contact inventory open.
 
-**Next.** Complete the [two balances in step 2b](wet_feature_delivery.md#2b-measure-the-selected-support).
-Start with the [two shell models](#two-shells-and-a-reporting-filter)
-and their independent bounds. Recover all wet components before
-applying any reporting filter. Separate fit, ocean-accessible and enclosed
-volumes at each radius, including an empty network. Then extend the
-moving-wall check through loss of ocean access. Freeze the integration
-error budget first. The clipped-cap formulas for pair overlap cease to
-apply when three spheres meet.
+**Both volume balances pass on the selected controls.** The
+[whole-hull reader](center_volume_balance.md) includes filtered components.
+Use `topo.get_center_volume_balance()` to recover the three volumes
+for the [two shells](#two-shells-and-a-reporting-filter). Eleven archived
+profiles and the three molecular readings pass. The analytic tetrahedron
+check now crosses both loss of access and disappearance of fit. The
+original ball and molecular radii remain separate. Neither balance
+qualifies general feature segmentation or an arbitrary spatial clipping API.
+
+**Next, [2c, body reach](wet_feature_delivery.md#2c-measure-body-reach-on-demand).**
+Start with [local beach existence](shore_reach_bounds.md) on one strict
+wet–dry polygon and one incident region. Freeze its local support, radius,
+decision budget and witness checks before implementation. Replay the gap,
+threshold, reached and unresolved controls. Keep [remote coverage](component_shore_reach.md)
+separate. A local negative does not settle reach from the entire feature.
+Quantitative beach area, the swept union and past-beach volumes follow.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -442,7 +450,7 @@ the open shell. The public reader recovered `VOI-1` with undefined
 exterior depth and `POC-1` with a maximum of eight crossings and
 reciprocal links to `MOU-1`.
 
-**Public reading gap.** Setting `min_size=1000` on the open shell
+**Original registry observation.** Setting `min_size=1000` on the open shell
 hides both findings. The native component key, 22 carrier tetrahedra,
 local regions, opening, result key and witness assignments survive.
 The extra Python check at 22 and 23 confirms the inclusive cutoff and
@@ -452,7 +460,9 @@ at 1.7 Å, where the independent reference verifies absence of fit.
 Retain the requested filter and the suppression reason in the
 [#37 context review](wet_feature_delivery.md#save-three-records-before-comparing-them).
 The [BenchLab example](../../docs/content/benchlab/synthetic/wet_feature_baseline.md#does-an-empty-registry-mean-the-probe-cannot-fit)
-explains how to check for suppression by rerunning the unfiltered query.
+now explains how the [volume balance](center_volume_balance.md) reads
+the retained support and suppression reason directly on a live result.
+An exported list of registry rows alone still lacks this information.
 
 | Check through the two shells | Observed profiles | Systems | Pending or unavailable |
 | --- | ---: | ---: | --- |

@@ -24,6 +24,7 @@ connectivity and interpretation.
 | `DFNDData.solvent_volume(..., region='resident')` | On-demand bare empty volume over resident carrier support, including nonlocal balls that can reach it. |
 | `region='transit'` in that operation | Same exclusion definition over resident plus connector support. |
 | `topography.get_feature_center_volume(feature_id)` | All allowed probe-center positions belonging to a single registered `shared_faces` parent, including its share of any split tetrahedron. |
+| `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
@@ -31,6 +32,45 @@ connectivity and interpretation.
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
 expanded by the query probe. The probe selects the carrier region; that does not
 make its empty-volume integral equal to probe-center-accessible volume.
+
+## Center volume and exterior access
+
+A spherical probe can fit inside a void even if it cannot enter from
+outside. For a captured `shared_faces` result, use
+`get_center_volume_balance()` to ask both questions at once. Fix the
+selected atoms and their center hull. At probe radius $p$ the three
+volumes satisfy
+
+$$V_{\mathrm{fit}}(p)=V_{\mathrm{ocean}}(p)+V_{\mathrm{enclosed}}(p).$$
+
+* `fit` counts all strictly allowed positions of the center in the hull.
+* `ocean` counts positions from which a continuous path inside the hull
+  reaches a free opening on its boundary. Only the path needs to reach
+  the exterior. The center need not have a straight line of sight.
+* `enclosed` counts the remaining positions. The two contributions
+  are summed independently over their regions.
+
+Read each quantity in nm³ with its outward `interval`. An empty class
+has `status='exact'` and zero volume. A `bounded` result has positive
+bounds at most $10^{-12}$ nm³ apart. An `unresolved` result retains
+the interval with `volume=None`. The bounds refer to the atomic model
+as received. Coordinate and radius uncertainties require separate tests.
+
+Each row in `components` contributes once. Its `opening_ids` refer to
+physical exits, including those without registered mouths. Its
+`region_ids` trace the disjoint local contributions. A row with
+`reporting='registered'` links to its current `feature_id`.
+`below_min_size` identifies a [filtered finding](../user/reading_topography.md#how-much-space-can-the-probe-reach-from-outside).
+`unregistered` means that a component passed the cutoff but currently
+has no registered parent, for example after removing that feature.
+
+As the probe grows on a fixed model, both the volume where it fits
+and the volume reachable from outside can only decrease or stay
+constant. **Enclosed volume can increase.** In the
+[shell with an opening](../benchlab/synthetic/shell_with_opening/access_volumes.ipynb),
+57.531 Å³ communicate with the exterior at 2.00 Å. At 2.02 Å the
+probe still fits in 55.975 Å³ but has no way out. Each radius has its
+own result. Compare the volumes on the same selection and hull.
 
 ## Volume of one wet feature
 
@@ -182,6 +222,20 @@ by owner. The calculation uses distinct atomic centers and positive
 expanded radii. It runs on demand and can take longer than building
 the network. A measured patch in a sealed void describes contact
 from inside that void.
+
+Increasing the probe radius moves the exposed expanded spheres
+outward. The hull stays fixed. The lost volume therefore satisfies
+
+$$
+V_{\mathrm{fit}}(p_1)-V_{\mathrm{fit}}(p_2)
+=\int_{p_1}^{p_2}\sum_i W_i(p)\,dp .
+$$
+
+Sum the center walls of all components, including enclosed ones.
+An opening can close while much of the volume still fits the probe.
+Using only the exterior-accessible volume would count that change
+of access as a loss of space. The [tetrahedron](worked_tetrahedron.md)
+illustrates the difference.
 
 ## When the body crosses a blocked face
 

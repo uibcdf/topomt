@@ -415,3 +415,13 @@ per strict parent, source atom, local wet region and atom within a region.
 Each area has its own interval and status. Only the expanded wall enters
 the moving-boundary volume balance. Only positive-area contributions
 appear in the atom table. An absent entry cannot rule out tangency.
+
+## Center-volume balance
+
+For a captured `shared_faces` hull, [sum the strict local volumes](center_volume_balance.md)
+before filtering. Count a component once in `ocean` if it has any
+physical openings, otherwise once in `enclosed`. `fit` sums all local
+volumes. Report nm³ with outward bounds and a separate status for
+each quantity. Exact zero requires an empty class. Missing native
+support is an error. Neither a reporting cutoff nor removing a
+registered feature changes the physical measure.

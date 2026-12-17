@@ -82,6 +82,38 @@ class FeatureCenterVolume(_CenterVolume):
     scientific_attribution: dict[str, Any]
 
 
+class _ClassVolume(TypedDict):
+    status: Literal['bounded', 'unresolved', 'exact']
+    volume: Any | None
+    interval: tuple[Any, Any]
+
+
+class _ComponentVolume(_CenterVolume):
+    component_key: str
+    feature_id: FeatureID | None
+    reporting: Literal['registered', 'below_min_size', 'unregistered']
+    region_ids: list[int]
+    opening_ids: list[int]
+    access: Literal['ocean', 'enclosed']
+
+
+class CenterVolumeBalance(TypedDict):
+    """Probe-center volumes in the complete hull of a captured atomic selection."""
+
+    fit: _ClassVolume
+    ocean: _ClassVolume
+    enclosed: _ClassVolume
+    components: dict[int, _ComponentVolume]
+    min_size: int
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    method: Literal['power_edge_flux']
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class FeatureDepthProfile(TypedDict):
     """Nearest-opening depth for one registered strict DFND parent."""
 
@@ -816,6 +848,40 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_center_volume_balance(self) -> CenterVolumeBalance:
+        """Measure how much probe-center space communicates with the exterior.
+
+        Use a captured DFND result with ``connectivity_policy='shared_faces'``.
+        The calculation covers the atomic-center hull at the original probe
+        radius and includes components hidden by the reporting cutoff.
+
+        Returns
+        -------
+        CenterVolumeBalance
+            The total ``fit`` volume is partitioned into ``ocean`` (connected
+            to a physical hull opening) and ``enclosed``. Each record carries
+            volume and outward interval in nm³. An empty class is exact zero.
+            A bounded volume has a positive interval at most 1e-12 nm³ wide.
+            An unresolved volume has no estimate. The ``components`` table
+            maps native IDs to their contribution and current feature ID,
+            if registered. Each component counts once regardless of mouths.
+
+        Raises
+        ------
+        ValueError
+            The captured support, ownership or reporting records are invalid.
+        ArithmeticError
+            Integration contradicts the captured wet support.
+
+        Examples
+        --------
+        >>> view = topo.get_center_volume_balance()  # doctest: +SKIP
+        >>> view['ocean']['volume'], view['enclosed']['volume']  # doctest: +SKIP
+        """
+        from topomt.dfnd.volume_balance import _volume_balance
+
+        return _volume_balance(getattr(self, 'dfnd', None), self)
 
     def get_feature_center_volume(
         self, feature_id: FeatureID, *, include_centroid: bool = False
