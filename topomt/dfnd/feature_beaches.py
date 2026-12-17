@@ -1,13 +1,16 @@
-"""Resolve local probe-body reach on the original strict face inventory."""
+"""Resolve probe-body reach on the original strict face inventory."""
 
 from collections import defaultdict
+from dataclasses import dataclass
 from fractions import Fraction as F
+from itertools import chain
 
 from topomt._ackredit import attributed
 
 from .core.beach import _decide
-from .core.probe_regions import ProbeAtlas
+from .core.probe_regions import Partition, ProbeAtlas
 from .core.region_volume import _power_parts
+from .core.shore_reach import _envelope, _extend
 from .face_contacts import _inventory
 
 
@@ -39,8 +42,47 @@ def _selected(cells, pieces, members, piece_id, region_id):
     return groups
 
 
-@attributed('component_analysis')
-def _local_beaches(data, topo, feature, *, piece_id, region_id, max_cuts):
+@dataclass
+class _RegionSource:
+    ids: tuple[int, ...]
+    corners: list
+    box: tuple
+    parts: list
+    outer: tuple
+    trials: tuple
+
+
+def _sources(network, graph, atlas, members):
+    """Check finite joins and reuse each sibling partition within one query."""
+    joined = Partition(members)
+    seams = defaultdict(list)
+    for seam in graph['seams']:
+        for rid in seam['region_ids']:
+            seams[rid].append(seam)
+    for row in chain(graph['patches'], graph['seams']):
+        if len(row['region_ids']) != 2:
+            continue
+        a, b = row['region_ids']
+        if (a in members) != (b in members):
+            raise ValueError('DFND passage crosses finite parents')
+        if a in members:
+            joined.join(a, b)
+    if len(joined.groups()) != 1:
+        raise ValueError('Expected a connected finite DFND component')
+    sources = {}
+    for tid in sorted({graph['nodes'][rid]['tetrahedron_id'] for rid in members}):
+        ids = tuple(sorted(map(int, network.tetra_atoms[tid])))
+        siblings = graph['cells'][tid]['region_ids']
+        corners = [atlas.xyz[i] for i in ids]
+        parts = list(_power_parts(atlas, ids, graph, siblings, seams=seams))
+        for rid in siblings:
+            if rid in members:
+                box, outer, trials = _envelope(atlas, parts, rid)
+                sources[rid] = _RegionSource(ids, corners, box, parts, outer, trials)
+    return sources
+
+
+def _measure(data, topo, feature, piece_id, region_id, max_cuts, *, component):
     if type(max_cuts) is not int or not 0 <= max_cuts <= 16:
         raise ValueError('Expected an integer max_cuts from 0 through 16')
     view = _inventory(data, topo, feature)
@@ -48,16 +90,31 @@ def _local_beaches(data, topo, feature, *, piece_id, region_id, max_cuts):
     if probe <= 0:
         raise ValueError('Local beach existence requires a positive probe radius')
     cells, pieces = view.pop('cells'), view.pop('pieces')
-    groups = _selected(cells, pieces, set(view['region_ids']), piece_id, region_id)
+    members = set(view['region_ids'])
+    groups = _selected(cells, pieces, members, piece_id, region_id)
     network, graph = data.network, data.dfn.region_graph
     atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
+    sources = None
+    if component:
+        view['sources'] = {}
+        for rid in view['region_ids']:
+            tid = graph['nodes'][rid]['tetrahedron_id']
+            view['sources'][rid] = dict(
+                tetrahedron_id=tid, atom_indices=cells[tid]['atom_indices']
+            )
+        if groups:
+            sources = _sources(network, graph, atlas, members)
     checked_dry = set()
     shores = {}
     for tid, requests in groups.items():
         wet = tuple(sorted(map(int, network.tetra_atoms[tid])))
         # Include every sibling to verify the original labels even when
         # only one parent and one local region were requested.
-        parts = list(_power_parts(atlas, wet, graph, cells[tid]['region_ids']))
+        if sources is None:
+            parts = list(_power_parts(atlas, wet, graph, cells[tid]['region_ids']))
+        else:
+            first = next(r for r in cells[tid]['region_ids'] if r in members)
+            parts = sources[first].parts
         for did, pid, polygon_nm, owners in requests:
             dry = tuple(sorted(map(int, network.tetra_atoms[did])))
             if did not in checked_dry:
@@ -76,5 +133,18 @@ def _local_beaches(data, topo, feature, *, piece_id, region_id, max_cuts):
                     for rid in owners
                 },
             )
-    view.update(method='local_power_cell_bounds', max_cuts=max_cuts, shores=shores)
+            if sources is not None:
+                _extend(atlas, sources, shores[pid], wet, dry, polygon, probe, max_cuts)
+    method = 'component_power_cell_bounds' if component else 'local_power_cell_bounds'
+    view.update(method=method, max_cuts=max_cuts, shores=shores)
     return view
+
+
+@attributed('component_analysis')
+def _local_beaches(data, topo, feature, *, piece_id, region_id, max_cuts):
+    return _measure(data, topo, feature, piece_id, region_id, max_cuts, component=False)
+
+
+@attributed('component_analysis')
+def _shore_reach(data, topo, feature, *, piece_id, max_cuts):
+    return _measure(data, topo, feature, piece_id, None, max_cuts, component=True)

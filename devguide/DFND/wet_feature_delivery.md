@@ -10,8 +10,9 @@ has completed its 21 profiles for incidence and transfer.
 The [contact inventory](#2a-complete-the-contact-inventory) has passed
 its structural checks. [Measurements on the selected
 support](#2b-measure-the-selected-support) have passed the selected
-controls. [Local beach existence](local_beach_existence.md) passes the
-four passage profiles. Continue with [component coverage](#2c-measure-body-reach-on-demand).
+controls. [Local beach existence](local_beach_existence.md) and
+[whole-component reach](feature_shore_reach.md) pass the four passage
+profiles. Continue with [covered area](#2c-measure-body-reach-on-demand).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -165,7 +166,7 @@ cells. Filtering on the `coast` class would miss them.
 | Wet–wet crossing and hull opening | A common free patch connects its owners. A connected free patch on the hull supplies a physical opening. | Retain parallel patches, seams, local owners and the optional public mouth ID. Keep the exterior out of the finite-component traversal. |
 | Dry bank and `shore` | Positive-area dry–dry polygons link dry cells. The **whole** common wet–dry polygon is a shore. It blocks center passage. | Native records give polygon and incident regions. Keep both dry depths, one from shores and one from the hull. Adjacency does not establish reach. |
 | Local `beach` | The part of the relative interior of a shore swept by the open probe body from one incident wet region. The infimum distance must be strictly less than the probe radius. | [Local reach](local_beach_existence.md) tests existence per region and shore. Equality alone is insufficient. The extent still needs a separate measurement. |
-| Component coverage | Intersect the same shore with the sweep from the **whole** specified component. Other carriers can contribute. | [Remote placements](component_shore_reach.md) add 22 polygons to the 129 reached locally in four queries. Preserve local and remote sources, then take the union once. |
+| Component coverage | Intersect the same shore with the sweep from the **whole** specified component. Other carriers can contribute. | [Component reach](feature_shore_reach.md) adds 22 polygons to the 129 reached locally in four queries. It identifies shared patches on 127. Measure the union once. |
 | `past-beach` | The part of the sweep inside the dry union. This is a volume on the declared mesh. | Include every dry target, including those without a shore. [Two passages](passage_sweep.md) have 38 such targets among 100 reached cells. Conversely 33 shore-bearing cells receive zero. Bound overlap before summing. |
 
 The [local-capacity records](../../topomt/dfnd/components.py) also use
@@ -512,9 +513,15 @@ containing zero is unresolved.
 
 **Partial, 17 December.** [Local beach existence](local_beach_existence.md)
 matches the independent study on 280 pairs, including the groove polygon
-with two contributing regions. Next test remote reach on those same
-polygons. Keep the original local decisions and check the 22 additional
-polygons before measuring the covered area per component. Then measure
+with two contributing regions. [Component reach](feature_shore_reach.md)
+preserves the local decisions, matches the 22 additional polygon IDs and
+finds a shared patch on all 127 polygons reached from both groups.
+
+**Next.** Bound the area covered on [two measured polygons](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
+for local, remote, shared and combined reach. Test disjoint, tangent
+and nested patches, reversal of polygon orientation and failure to
+reach the requested precision. Require the union to count shared area
+once and the bounds to tighten or stay fixed under refinement. Then measure
 swept volume and its past-beach part. Retain source regions, take the
 union of overlapping contributions and account for every dry target.
 Compute only the requested quantities at the requested precision.

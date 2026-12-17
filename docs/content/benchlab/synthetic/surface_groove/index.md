@@ -26,6 +26,13 @@ the 14 is reached from two regions. At 2.2 Å it reaches 28 of 46.
 The set of polygons changes with the probe. [Inspect a placement](../../../user/reading_topography.md#can-the-probe-reach-beyond-a-blocked-face)
 to see which region contributes. These counts give no area fraction.
 
+Allow the center to move [through the whole pocket](../../../user/reading_topography.md#what-changes-if-the-center-moves-through-the-whole-pocket).
+It can reach eight additional polygons at 1.4 Å and two at 2.2 Å,
+bringing the totals to **22 of 74** and **30 of 46**. On 13 and 27
+polygons respectively, a placement in the neighboring tetrahedron
+and another farther afield cover a common patch. Each of those
+polygons counts once.
+
 The [shape and wall comparison](opening_shape.md) measures how far
 the opening extends along the groove. The [notebook](inspect_shape.ipynb)
 compares that distribution with the shallow well and narrow tube.

@@ -363,6 +363,48 @@ display only. A [local decision](../dfnd/measurements.md#when-the-body-crosses-a
 leaves open how much area is covered and whether the probe can reach
 the same polygon from another tetrahedron.
 
+## What changes if the center moves through the whole pocket?
+
+Keep the same groove, probe and 74 polygons. Let the center move to
+another tetrahedron of the pocket. The ball can now reach **eight
+more shores**. The center still cannot enter the dry neighbor.
+
+```python
+reach = groove.get_feature_shore_reach(groove_id)
+remote_only = [
+    pid for pid, s in reach['shores'].items()
+    if s['local_status'] in ('gap', 'excluded', 'threshold')
+    and s['status'] == 'reached'
+]
+target = reach['shores'][remote_only[0]]
+source = reach['sources'][target['remote']['region_id']]
+print(target['wet_tetrahedron_id'], source['tetrahedron_id'], source['atom_indices'])
+```
+
+The first two IDs identify the wet neighbor and the tetrahedron
+containing the successful center. The four atoms define that second
+tetrahedron. To identify atoms the probe can touch, use the
+[wall measurement](#which-atoms-form-each-pocket-wall).
+
+The two ways to reach a polygon can overlap. Count only those cases
+where the calculation found two placements covering a common patch.
+
+```python
+shared_shores = [
+    pid for pid, s in reach['shores'].items()
+    if s['overlap'] is not None and s['overlap']['status'] == 'witnessed'
+]
+shared = reach['shores'][shared_shores[0]]['overlap']
+print(len(remote_only), len(shared_shores))
+print(shared['local']['region_id'], shared['remote']['region_id'])
+```
+
+Here **13** polygons have such a witness. Each counts once among
+the 22 reached by the whole pocket. You can inspect the two centers
+and the common points in [the reach record](../dfnd/measurements.md#reach-from-other-tetrahedra).
+This optional calculation checks the entire parent. Pass
+`piece_id=...` to restrict the target to one polygon.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

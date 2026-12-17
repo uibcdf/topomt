@@ -50,6 +50,11 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     beaches = topo.get_feature_local_beaches('POC-1', piece_id=7, region_id=0)
     assert_type(beaches['shores'][7]['wet_atom_indices'], list[int])
     assert_type(beaches['shores'][7]['regions'][0]['beach_nm'], list[str])
+    reach = topo.get_feature_shore_reach('POC-1', piece_id=7)
+    assert_type(reach['sources'][0]['tetrahedron_id'], int)
+    remote = reach['shores'][7]['remote']
+    if remote is not None and remote['status'] == 'reached':
+        assert_type(remote['region_id'], int)
     volume = topo.get_feature_center_volume('POC-1')
     balance = topo.get_center_volume_balance()
     assert_type(balance['min_size'], int)

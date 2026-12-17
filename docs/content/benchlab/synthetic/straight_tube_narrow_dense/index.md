@@ -22,6 +22,13 @@ of 83. These [local reach tests](../../../dfnd/measurements.md#when-the-body-cro
 use the molecular reader's radii. None of those placements gives
 the center a side exit.
 
+The [whole channel](../../../dfnd/measurements.md#reach-from-other-tetrahedra)
+adds six polygons at each radius, bringing the totals to **52 of 76**
+at 1.4 Å and **47 of 83** at 1.2 Å. On every polygon reached locally
+(46 and 41 respectively), a placement in another tetrahedron covers
+part of the same patch. Adding both contributions would count that
+area twice.
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

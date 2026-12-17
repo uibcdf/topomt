@@ -28,6 +28,7 @@ connectivity and interpretation.
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
+| `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -294,6 +295,45 @@ even when every local region misses the polygon. These tests establish
 local existence only. Covered area, total swept volume and an inventory
 of point and curve contacts require separate calculations. The
 local-capacity `beach_pocket` estimate retains its separate meaning.
+
+## Reach from other tetrahedra
+
+Fix a shore $P$ incident on a wet component $C$. Let $L$ contain
+the allowed centers of $C$ in the wet neighbor of $P$, and $M$ those
+in its other tetrahedra. Define $B(A)=\operatorname{relint}(P)\cap S_p(A)$.
+The reached part of the shore is
+
+$$B(C)=B(L)\cup B(M).$$
+
+Call `get_feature_shore_reach(feature_id)` on the same strict parent.
+Only paths inside the finite component matter. The calculation includes
+sealed voids and never passes through the ocean to another feature.
+The [groove example](../user/reading_topography.md#what-changes-if-the-center-moves-through-the-whole-pocket)
+illustrates how to read each entry in `shores`.
+
+| Field | Question |
+| --- | --- |
+| `regions` and `local_status` | What are the individual beach decisions in the neighboring cell and their combined answer for $L$? |
+| `remote` | Can the body reach the polygon from $M$? A positive answer gives one placement. The field is `None` if no other carrier exists. |
+| `status` | Can it reach the polygon from anywhere in $C$? One hit suffices. Exclusion requires a bound for every eligible source. |
+| `overlap` | Do two placements, one from each group, cover a common patch? |
+
+Remote centers can lie on either side of the plane of $P$. The
+calculation brackets the polygon with both parallel support planes
+before applying the optional refinement cuts. It skips a source only
+when a geometric bound proves a gap or a witness already settles
+existence. The `sources` table maps the region IDs to tetrahedra and
+their original atom indices.
+
+An overlap with `status='witnessed'` gives two centers, a common
+`beach_nm` point and a common `past_beach_nm` point. Both points
+are strictly inside both balls. This proves positive shared area
+on the shore and positive shared volume inside the dry neighbor.
+If one group misses the shore, the overlap on that shore is
+`excluded`. Other overlaps in the dry volume remain possible.
+An unsuccessful witness search gives `unresolved`. The field is
+`None` when there is no remote source. These decisions do not
+quantify the covered area or the swept volume.
 
 ## Measuring center volume
 

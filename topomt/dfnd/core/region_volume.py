@@ -170,7 +170,7 @@ def _facets(vertices, planes):
         yield plane, cycle
 
 
-def _local_owners(atlas, support, planes, graph, members):
+def _local_owners(atlas, support, planes, graph, members, seams=None):
     """Bind independent power pieces to the original strict witnesses."""
     owners = {}
     for rid in members:
@@ -181,8 +181,10 @@ def _local_owners(atlas, support, planes, graph, members):
         owner = support.locate(point)
         if owner in owners:
             raise ValueError('Two DFND witnesses name the same local region')
-        for pid in node['patch_ids']:
-            patch = graph['patches'][pid]
+        passages = [graph['patches'][pid] for pid in node['patch_ids']]
+        if seams is not None:
+            passages.extend(seams.get(rid, ()))
+        for patch in passages:
             end = tuple(F(x) * atlas.scale for x in patch['witness_nm'])
             if max(height(plane, end) for plane in planes) != 0:
                 raise ValueError('DFND passage is outside the carrier boundary')
@@ -194,13 +196,13 @@ def _local_owners(atlas, support, planes, graph, members):
     return owners
 
 
-def _power_parts(atlas, ids, graph, members):
+def _power_parts(atlas, ids, graph, members, *, seams=None):
     """Yield full power cells and verify their partition on exhaustion."""
     planes = list(atlas.planes(ids).values())
     if not planes:
         raise ValueError('A flat carrier cannot contain a wet region')
     support = atlas._build(ids)
-    owners = _local_owners(atlas, support, planes, graph, members)
+    owners = _local_owners(atlas, support, planes, graph, members, seams)
     labels = {point: owners[key] for point, key in support.labels.items()}
     partition = F(0)
     for i, vertices in support.cells.items():

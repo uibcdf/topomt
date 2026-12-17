@@ -1,4 +1,4 @@
-"""Strict local beach existence on clipped DFND power cells.
+"""Strict probe-body reach on clipped DFND power cells.
 
 Points stay on the rational scale of ProbeAtlas until a decision is
 returned. Supporting planes enclose the Euclidean offset of the shore.
@@ -46,25 +46,36 @@ def _mean(points):
     return tuple(F(sum(axis), len(points)) for axis in zip(*points))
 
 
-def _placement(atlas, means, radius, x, q):
+def _free_step(atlas, start, end):
+    """Certify a displacement from a free point, including all bisectors."""
+    a, b = homogeneous(end), homogeneous(start)
+    return all(
+        (power := power_numerator(a, atlas.xyz[i], atlas.weights[i])) > 0
+        and clear_between_free_ends(a, b, atlas.xyz[i], power)
+        for i in atlas.sites
+    )
+
+
+def _placement(atlas, means, radius, x, q, remote):
     """Produce strict interior witnesses even for a trial close to the offset."""
     wet, polygon, dry = means
+    target = q
+    if remote is not None:
+        # A step toward the polygon may leave the source tetrahedron.
+        # Minimize the directional derivative over its four vertices.
+        radial = sub(x, q)
+        target = min(remote, key=lambda v: dot(radial, v))
     for k in (8, 16, 32, 64, 128):
         step = F(1, 1 << k)
         weight = step**2
-        center = along(along(x, q, step), wet, weight)
+        center = along(along(x, target, step), wet, weight)
         beach = along(q, polygon, weight)
         beyond = along(beach, dry, weight)
         if max(_distance2(center, beach), _distance2(center, beyond)) >= radius**2:
             continue
         # x is free in the requested region. The entire perturbation must
         # stay there, including where it crosses a power bisector.
-        a, b = homogeneous(center), homogeneous(x)
-        if all(
-            (power := power_numerator(a, atlas.xyz[i], atlas.weights[i])) > 0
-            and clear_between_free_ends(a, b, atlas.xyz[i], power)
-            for i in atlas.sites
-        ):
+        if _free_step(atlas, x, center):
             return dict(
                 status='reached',
                 center_nm=atlas.witnesses_nm(center),
@@ -78,7 +89,7 @@ def _corners(facets):
     return sorted({v for face in facets for v in face})
 
 
-def _cell_test(atlas, part, rid, polygon, normal, means, radius, max_cuts):
+def _cell_test(atlas, part, rid, polygon, normal, means, radius, max_cuts, remote):
     """Check a single owner, proving negative results by convex clipping."""
     i, vertices, facets, labels, _ = part
     site = atlas.xyz[i]
@@ -91,10 +102,16 @@ def _cell_test(atlas, part, rid, polygon, normal, means, radius, max_cuts):
         v = max(vertices, key=lambda y: dot(radial, y))
         return labels[v] == rid
 
-    directions = [normal]
+    directions = []
     clipped = original
+    if remote is not None:
+        # A different carrier can straddle the plane of the shore.
+        directions.append(tuple(-x for x in normal))
+        clipped = _clip(original, _offset(polygon, directions[0], radius), True)
+    directions.append(normal)
     for step in range(max_cuts + 1):
-        clipped = _clip(clipped, _offset(polygon, directions[-1], radius), True)
+        if clipped:
+            clipped = _clip(clipped, _offset(polygon, directions[-1], radius), True)
         outside = []
         limit = None
         for x in _corners(clipped):
@@ -115,7 +132,7 @@ def _cell_test(atlas, part, rid, polygon, normal, means, radius, max_cuts):
                             )
                             break
                 continue
-            pose = _placement(atlas, means, radius, x, q)
+            pose = _placement(atlas, means, radius, x, q, remote)
             if pose is not None:
                 return pose
             outside.append((d2, x, q))
@@ -148,8 +165,7 @@ def _cell_test(atlas, part, rid, polygon, normal, means, radius, max_cuts):
     return dict(status='unresolved')
 
 
-def _decide(atlas, wet, dry, polygon, parts, rid, probe, max_cuts):
-    """Combine a region's power cells on one positive-area mesh contact."""
+def _shore_normal(atlas, wet, dry, polygon):
     planes = atlas.planes(wet)
     face = [p for p in planes.values() if all(height(p, q) == 0 for q in polygon)]
     if len(face) != 1 or any(
@@ -158,9 +174,21 @@ def _decide(atlas, wet, dry, polygon, parts, rid, probe, max_cuts):
         for q in polygon
     ):
         raise ValueError('Inconsistent DFND shore polygon')
-    normal = tuple(-n for n in face[0][0])
+    return tuple(-n for n in face[0][0])
+
+
+def _combine(results):
+    """Reach needs one witness. Exclusion requires every source."""
+    order = ('reached', 'unresolved', 'threshold', 'excluded', 'gap')
+    return min(results, key=lambda r: order.index(r['status']))
+
+
+def _decide(atlas, wet, dry, polygon, parts, rid, probe, max_cuts, *, source=None):
+    """Test a region in the incident cell or another specified carrier."""
+    normal = _shore_normal(atlas, wet, dry, polygon)
+    remote = None if source is None else [atlas.xyz[i] for i in source]
     means = (
-        _mean([atlas.xyz[i] for i in wet]),
+        _mean(remote if remote is not None else [atlas.xyz[i] for i in wet]),
         _mean(polygon),
         _mean([atlas.xyz[i] for i in dry]),
     )
@@ -170,14 +198,19 @@ def _decide(atlas, wet, dry, polygon, parts, rid, probe, max_cuts):
         if not any(labels.get(x) == rid for x in vertices):
             continue
         row = _cell_test(
-            atlas, part, rid, polygon, normal, means, F(probe) * atlas.scale, max_cuts
+            atlas,
+            part,
+            rid,
+            polygon,
+            normal,
+            means,
+            F(probe) * atlas.scale,
+            max_cuts,
+            remote,
         )
         if row['status'] == 'reached':
             return row
         results.append(row)
     if not results:
         raise ValueError('No power cell supports the requested DFND region')
-    # A negative verdict needs every contributing cell. Among certified
-    # exclusions the tightest contact takes precedence over wider bounds.
-    order = ['unresolved', 'threshold', 'excluded', 'gap']
-    return min(results, key=lambda r: order.index(r['status']))
+    return _combine(results)

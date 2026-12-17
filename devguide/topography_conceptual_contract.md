@@ -49,8 +49,11 @@ The [local beach decision](DFND/local_beach_existence.md) belongs to
 one parent, wet–dry polygon and incident region. Preserve multiple
 entries on the same polygon. A positive placement demonstrates body
 reach while the center stays in the wet carrier. A local exclusion
-leaves other carriers open. This evaluation supplies no new feature,
-relation, atomic role or change in center connectivity.
+leaves other carriers open. The [component decision](DFND/feature_shore_reach.md)
+checks the other carriers of the same finite parent and keeps the
+source of each reported placement. A shared patch needs its own
+witness. Both evaluations leave the feature registry, relations,
+atomic roles and center connectivity unchanged.
 
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's

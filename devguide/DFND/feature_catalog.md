@@ -74,6 +74,9 @@ from carrier membership and point or curve contacts.
 The [local beach reader](local_beach_existence.md) records probe-body
 reach by incident region and shore. A positive witness gives the parent
 a placement. It creates neither a mouth nor a new child.
+The [component reader](feature_shore_reach.md) keeps those rows and
+tests other tetrahedra of the same parent. A shared patch belongs to
+the covered surface once, even with two distinct source regions.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

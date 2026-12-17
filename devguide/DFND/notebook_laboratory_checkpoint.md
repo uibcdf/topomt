@@ -92,12 +92,18 @@ The 130 reached pairs correspond to 129 polygons across four profiles.
 Use `topo.get_feature_local_beaches(feature_id)` and retain the
 separate [threshold and budget controls](../../tests/test_feature_local_beaches.py).
 
-**Next, [remote coverage](component_shore_reach.md).** For each
-incident component, test its other wet carriers against the same
-polygon. Start with the analytic control. Recover the 22 additional
-polygons and check the [overlap evidence](swept_union.md) without
-changing the local answer. Covered area, swept union and past-beach
-volume still need quantitative bounds.
+The [component reader](feature_shore_reach.md) preserves those decisions
+and recovers the 22 additional polygons in the reference. Use
+`topo.get_feature_shore_reach(feature_id, piece_id=...)`. All 127
+polygons reached from both groups have a shared placement witness.
+The two centers are in distinct carriers of the same finite component.
+
+**Next, covered area.** Start with the [two measured interfaces](swept_union.md#two-measured-interfaces-and-their-dry-neighbors).
+Use the groove at 2.2 Å (reference dry interface 3, depths 12 and 14)
+and the narrow tube at 1.4 Å (interface 1, depth 12). Match the polygon
+and its neighbors before selecting a public piece ID. Bound the union
+and intersection, including uncertainty, before tackling swept volume
+and past-beach volume. Include dry cells without a shore in that later step.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

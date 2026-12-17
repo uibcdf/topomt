@@ -434,3 +434,13 @@ in that region. Retain a strict placement, a certified lower bound on
 center distance with any limiting approach, or an unresolved status.
 All coordinates and bounds use rational nm strings. A count of reached
 polygons cannot be converted into area or past-beach volume.
+
+## Reach from a finite component
+
+For each incident shore, [component reach](feature_shore_reach.md)
+retains the local decisions and tests the other wet carriers of that
+parent. A strict placement in either group proves reach. A shared patch
+requires a common point strictly inside both probes on the polygon.
+Absence of another carrier, exclusion and unresolved overlap have
+distinct representations. The overlap decision concerns this polygon
+alone. The sweeps could also intersect elsewhere in the dry cell.

@@ -72,6 +72,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert len(result['reached_pairs']) == 15
     assert len(result['reached_shores']) == 14
     assert result['pose']['status'] == 'reached'
+    assert len(result['remote_only']) == 8
+    assert len(result['shared_shores']) == 13
+    assert result['source']['tetrahedron_id'] != result['target']['wet_tetrahedron_id']
+    assert all(
+        result['reach']['shores'][pid]['regions'] == s['regions']
+        for pid, s in result['groove_shores'].items()
+    )
     assert result['pocket_volumes'] == pytest.approx(
         {'POC-1': 15.988677875627, 'POC-2': 15.988677875627}
     )

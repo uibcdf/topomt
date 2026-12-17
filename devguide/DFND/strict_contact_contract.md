@@ -161,7 +161,9 @@ This set includes portions of wet cells.
   have several local owners in the same component. Even when every
   incident owner misses it, another carrier can supply a placement.
   Keep the source region and the polygon identity. A common point
-  covered by two placements belongs to the union once.
+  covered by two placements belongs to the union once. The
+  [component reader](feature_shore_reach.md) tests existence and
+  records shared witnesses separately from the two reach decisions.
 * **Past-beach** for a component $C$ measures
   $S_p(C)\cap\operatorname{int}(\bigcup_{T\in D}T)$ for the declared mesh.
   A local witness on a shore guarantees some positive penetration.

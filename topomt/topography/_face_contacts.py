@@ -69,8 +69,11 @@ class FeatureFaceContacts(FaceContacts, _ContactOwner):
     """Carrier neighborhood and passages owned by a registered strict parent."""
 
 
+_ReachStatus = Literal['reached', 'threshold', 'excluded', 'gap', 'unresolved']
+
+
 class _LocalReach(TypedDict):
-    status: Literal['reached', 'threshold', 'excluded', 'gap', 'unresolved']
+    status: _ReachStatus
     center_nm: NotRequired[list[str]]
     beach_nm: NotRequired[list[str]]
     past_beach_nm: NotRequired[list[str]]
@@ -94,6 +97,44 @@ class FeatureLocalBeaches(_ContactSource, _ContactOwner):
     method: Literal['local_power_cell_bounds']
     max_cuts: int
     shores: dict[int, _Shore]
+
+
+class _SourceCell(TypedDict):
+    tetrahedron_id: int
+    atom_indices: list[int]
+
+
+class _RemoteReach(_LocalReach):
+    region_id: NotRequired[int]
+
+
+class _Placement(TypedDict):
+    region_id: int
+    center_nm: list[str]
+
+
+class _Overlap(TypedDict):
+    status: Literal['witnessed', 'excluded', 'unresolved']
+    local: NotRequired[_Placement]
+    remote: NotRequired[_Placement]
+    beach_nm: NotRequired[list[str]]
+    past_beach_nm: NotRequired[list[str]]
+
+
+class _ShoreReach(_Shore):
+    local_status: _ReachStatus
+    remote: _RemoteReach | None
+    status: _ReachStatus
+    overlap: _Overlap | None
+
+
+class FeatureShoreReach(_ContactSource, _ContactOwner):
+    """Local, remote and joint probe placements for a finite DFND parent."""
+
+    method: Literal['component_power_cell_bounds']
+    max_cuts: int
+    sources: dict[int, _SourceCell]
+    shores: dict[int, _ShoreReach]
 
 
 class _FreeArea(TypedDict):

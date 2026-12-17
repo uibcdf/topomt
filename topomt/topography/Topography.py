@@ -21,6 +21,7 @@ from ._face_contacts import (
     FeatureFaceContacts,
     FeatureLocalBeaches,
     FeatureOpeningAreas,
+    FeatureShoreReach,
     FeatureWallAreas,
 )
 
@@ -1030,6 +1031,54 @@ class Topography(Mapping[str, BaseFeature]):
             feature,
             piece_id=piece_id,
             region_id=region_id,
+            max_cuts=max_cuts,
+        )
+
+    def get_feature_shore_reach(
+        self, feature_id: FeatureID, *, piece_id: int | None = None, max_cuts: int = 8
+    ) -> FeatureShoreReach:
+        """Test where the probe body reaches a shore from the whole feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered DFND parent from a positive-radius shared_faces query.
+        piece_id : int, optional
+            Restrict the targets to one shore from get_feature_face_contacts.
+        max_cuts : int, default 8
+            Additional support planes per power cell, from 0 through 16.
+
+        Returns
+        -------
+        FeatureShoreReach
+            Each shore keeps the incident region decisions and local_status.
+            The remote decision considers the same parent's other wet
+            tetrahedra, or is None if none exist. The overall status refers
+            to their union. A witnessed overlap includes two centers and two
+            shared points in rational nm. An unresolved overlap leaves open
+            whether the placements share a patch. Use sources to map region
+            IDs to carrier tetrahedra and source atoms.
+
+        Raises
+        ------
+        ValueError
+            The support, connectivity, selection, radius or budget is invalid.
+        ArithmeticError
+            The power cells fail to partition a wet tetrahedron.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_shore_reach('CHA-1')  # doctest: +SKIP
+        >>> hits = [s for s in view['shores'].values() if s['status'] == 'reached']  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.feature_beaches import _shore_reach
+
+        return _shore_reach(
+            getattr(self, 'dfnd', None),
+            self,
+            feature,
+            piece_id=piece_id,
             max_cuts=max_cuts,
         )
 

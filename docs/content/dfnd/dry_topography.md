@@ -73,6 +73,8 @@ a small free neighborhood on both sides, including inside the dry cell.
 The body can still [extend across the polygon](measurements.md#when-the-body-crosses-a-blocked-face).
 The [groove example](../user/reading_topography.md#can-the-probe-reach-beyond-a-blocked-face)
 shows why one shore may need more than one local reach test.
+The [whole component](measurements.md#reach-from-other-tetrahedra)
+can reach additional shores from other wet tetrahedra.
 One triangle may border wet and dry neighbors on different pieces.
 
 ### Read the face contacts
