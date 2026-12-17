@@ -28,6 +28,10 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Register a supported point or boundary relation.
    * - ``topography.get_feature_depth_profile(feature_id)``
      - Nearest exterior opening depth in interior crossings for strict DFND pockets, channels, voids and percolating features. Includes local regions, all deepest ties and opening supports. Enclosed depth is undefined.
+   * - ``topography.get_feature_face_contacts(feature_id)``
+     - Common polygons incident on a strict DFND parent's carriers, the parent's passages and any associated mouth IDs.
+   * - ``topography.dfnd.get_face_contacts()``
+     - Full strict DFND subdivision with original faces, solid cells, dry contacts, blocked support, physical openings and passages for every owner.
    * - ``topography.get_channel_mouth_profile(channel_id)``
      - Interior hops and first-exit probability from every region to each registered mouth of a DFND channel found using ``shared_faces``. Evaluated on demand.
    * - ``tpm.io.load_CASTp(dir_path=...)``

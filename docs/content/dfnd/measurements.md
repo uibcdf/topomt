@@ -31,6 +31,11 @@ make its empty-volume integral equal to probe-center-accessible volume.
 
 ## When the body crosses a blocked face
 
+The [strict face inventory](dry_topography.md#read-the-face-contacts)
+identifies structural polygons and passages for the center. Neither the
+triangle area nor the number of crossings measures the area swept by
+the probe body.
+
 Imagine a sphere held above a triangular gap. The center can stay on
 one side while the lower cap extends through the gap. For an allowed
 set of centers $C$, radius $p>0$ and reporting hull $H$, the space

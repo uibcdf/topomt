@@ -73,6 +73,42 @@ a small free neighborhood on both sides, including inside the dry cell.
 The body can still [extend across the polygon](measurements.md#when-the-body-crosses-a-blocked-face).
 One triangle may border wet and dry neighbors on different pieces.
 
+### Read the face contacts
+
+Use `topography.dfnd.get_face_contacts()` for a complete inventory
+after a `shared_faces` query. For [one feature](../user/reading_topography.md#can-two-pockets-share-a-face),
+use `topography.get_feature_face_contacts(feature_id)`. This view
+includes every piece incident on its carriers and the cells on both
+sides. Its top-level `region_ids` identify the selected parent.
+
+* `cells` gives the four source atoms, wet or dry state and all local
+  regions in each solid tetrahedron. Count the distinct original
+  `permeable_face_ids` to read `face_class`. Zero gives `sealed`, one
+  to three give `coast` and four give `open`. A wet cell can be sealed.
+* `pieces` gives each positive-area polygon once. Each entry in `sides`
+  identifies a tetrahedron, its local face index, mesh face ID and
+  three source atoms. A single side means the polygon lies on the hull.
+  The five kinds are `wet_wet`, `shore`, `dry_dry`, `wet_hull` and `dry_hull`.
+* `n_passages` counts all connected free patches on the polygon.
+  The parent view restricts `passages` to that parent's crossings.
+  Region IDs follow side order. An ordinary crossing has one patch ID.
+  A crossing between different triangles has a `seam_id` and two
+  patch IDs in side order. A hull passage has an `opening_id`.
+  The parent view also gives the `mouth_id` when registered.
+* `polygon_nm` gives structural vertices. Each `witness_nm` is one
+  admissible center on a passage. Coordinates are rational strings
+  in nm. For `blocked_support='whole'` the center cannot cross
+  anywhere on the piece. For `'complement'` the blocked set is the
+  polygon minus **all** free passages, across owners. The set is
+  specified implicitly. Its area remains unmeasured.
+
+Keep the `mesh_key` and `result_key` with these local IDs. The mesh
+key includes the atom-indexed substrate and ordered tetrahedra.
+The result key includes the probe and dry policy. Both readers rebuild
+the subdivision on demand and reuse the captured crossing records.
+For many owners, read the complete inventory once. Changing dry
+grouping leaves the geometry of these contacts unchanged.
+
 ### Read the two depths
 
 Here a large probe makes every solid cell dry. We can still ask how

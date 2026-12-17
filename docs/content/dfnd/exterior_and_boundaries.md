@@ -20,6 +20,9 @@ the original hull. It carries the IDs of the free patches on individual
 triangles. A single triangle can support several disconnected patches.
 The strict link leaves `area_geometric=None`. Measuring a physical area
 requires integrating the free parts.
+The [face inventory](dry_topography.md#read-the-face-contacts) traces
+each free crossing to its local owner and each hull patch to its
+opening, including cases where two owners share a triangle.
 
 ## A physical boundary observable
 
@@ -186,6 +189,11 @@ At 1.4 Å numerical-margin availability is #184. A successful anchor/region
 observation does not silently complete global hull decomposition.
 
 ## Other boundary roles
+
+In a strict query a wet–dry polygon is always a `shore`. Only the
+[probe body](measurements.md#when-the-body-crosses-a-blocked-face)
+can extend into the dry carrier. The following incidence labels
+describe the compatibility calculation with `local_capacity`.
 
 | Native relation | Interpretation in the discrete construction |
 | --- | --- |

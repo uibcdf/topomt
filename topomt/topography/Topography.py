@@ -17,6 +17,7 @@ from ..features.BaseFeature import (
 from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
+from ._face_contacts import FeatureFaceContacts
 
 
 class TopographyInfo(TypedDict):
@@ -775,6 +776,41 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:
+        """Trace a strict DFND parent to its carrier faces and free passages.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered pocket, channel, void or percolating feature ID from
+            a DFND calculation with ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureFaceContacts
+            Detached polygons incident on this parent's carriers and the
+            cells on their sides. Each polygon counts all free passages in
+            ``n_passages``. Its ``passages`` list includes only those owned by
+            this parent, with the registered mouth ID where applicable.
+            Blockage concerns the whole polygon across all owners. Vertices
+            and free witnesses are rational strings in nm.
+
+        Raises
+        ------
+        ValueError
+            The strict parent, its openings or the underlying support is
+            missing or inconsistent.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_face_contacts('POC-1')  # doctest: +SKIP
+        >>> sum(len(p['passages']) for p in view['pieces'].values())  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.face_contacts import _face_contacts
+
+        return _face_contacts(getattr(self, 'dfnd', None), self, feature)
 
     def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
         """Measure depth to the nearest exterior opening of a strict DFND feature.

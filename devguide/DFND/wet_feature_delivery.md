@@ -7,7 +7,9 @@ and which parts of its description are uncertain?
 
 **Current work.** The [public baseline](#1-establish-the-public-baseline)
 has completed its 21 profiles for incidence and transfer.
-Continue with the [contact inventory](#2a-complete-the-contact-inventory).
+The [contact inventory](#2a-complete-the-contact-inventory) has passed
+its structural checks. Continue with [measurements on the selected
+support](#2b-measure-the-selected-support).
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -415,6 +417,12 @@ Implement region-aware measurements behind that boundary. Keep the
 independent validator and BenchLab proofs outside the runtime package.
 
 #### 2a. Complete the contact inventory
+
+**Delivered for the 21 profiles on 16 December 2026.** Use the
+[two contact readers](strict_contact_contract.md#read-contacts-from-either-side-of-the-adapter)
+and [replay the controls](notebook_laboratory_checkpoint.md#common-face-inventory).
+The blocked set is implicit. Areas and body reach remain separate work.
+The following criteria remain in force for changes to either reader.
 
 Reuse the [common subdivision](../../topomt/dfnd/core/mesh_seams.py),
 [wet graph](../../topomt/dfnd/region_graph.py) and

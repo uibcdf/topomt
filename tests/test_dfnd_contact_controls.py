@@ -21,6 +21,7 @@ from topomt import pyunitwizard as puw
 from topomt.dfnd import available_dfnd_backends
 from topomt.dfnd.config import DFNDQuery
 from topomt.dfnd.core.dry_contacts import _DryContacts
+from topomt.dfnd.data import DFNDData
 from topomt.dfnd.graph import DelaunayFlowNetwork
 from topomt.dfnd.region_graph import build_region_graph
 
@@ -38,7 +39,9 @@ def _check_hull(xyz, radii, probe, counts):
     return hull
 
 
-def _triangulations(backend, radii, probe, *, both_diagonals=False, contacts=None):
+def _triangulations(
+    backend, radii, probe, *, both_diagonals=False, contacts=None, networks=None
+):
     upper = [(0, 1, 2, 4), (0, 2, 3, 4)]
     matched = [(0, 1, 2, 5), (0, 2, 3, 5)]
     crossed = [(0, 1, 3, 5), (1, 2, 3, 5)]
@@ -56,12 +59,15 @@ def _triangulations(backend, radii, probe, *, both_diagonals=False, contacts=Non
             tetra_atoms=np.array(mesh),
         )
         dry = None
-        if contacts is not None:
+        if contacts is not None or networks is not None:
             faces = np.array([list(combinations(t, 3)) for t in mesh])
             network.face_atom_keys_per_tet_face = faces
             _, inverse = np.unique(faces.reshape(-1, 3), axis=0, return_inverse=True)
             network.face_ids_per_tet_face = inverse.reshape(-1, 4) + 1
             network.face_r_gates_per_tet_face = np.zeros((len(mesh), 4))
+        if networks is not None:
+            networks.append(network)
+        if contacts is not None:
             dry = _DryContacts()
             contacts.append(dry)
         graph = build_region_graph(
@@ -71,6 +77,51 @@ def _triangulations(backend, radii, probe, *, both_diagonals=False, contacts=Non
             flat = graph['cells'][4]
             assert flat['rule'] == 'flat' and not flat['region_ids']
         yield graph, solid, different
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+@pytest.mark.parametrize('probe', [F(1, 4), F(7, 16), F(1, 2)])
+def test_inventory_recovers_both_tilings_including_blocked_overlaps(backend, probe):
+    from topomt.dfnd.face_contacts import _contact_pieces
+
+    networks: list[SimpleNamespace] = []
+    for graph, solid, crossed in _triangulations(
+        backend, [1] * 6, probe, networks=networks
+    ):
+        cells, pieces = _contact_pieces(networks[-1], float(probe), graph)
+        assert set(cells) == set(range(4))
+        assert len(pieces) == (14 if crossed else 12)
+        base = [
+            p for p in pieces.values() if all(F(v[2]) == 0 for v in p['polygon_nm'])
+        ]
+        assert len(base) == (4 if crossed else 2)
+        coverage: dict[int, F] = {}
+        for p in base:
+            a, b, c = [tuple(map(F, v)) for v in p['polygon_nm']]
+            area = (
+                abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2
+            )
+            assert area == (1 if crossed else 2)
+            assert p['kind'] == ('dry_dry' if probe == F(1, 2) else 'wet_wet')
+            assert len(p['passages']) == (1 if probe == F(1, 4) else 0)
+            for s in p['sides']:
+                i = s['tetrahedron_id']
+                assert s['atom_indices'] == list(solid[i][:3])
+                coverage[i] = coverage.get(i, F(0)) + area
+            for hit in p['passages']:
+                assert len(hit['patch_ids']) == (2 if crossed else 1)
+                if crossed:
+                    seam = graph['seams'][hit['seam_id']]
+                    assert hit['witness_nm'] == seam['witness_nm']
+                    for side, pid, rid in zip(
+                        p['sides'], hit['patch_ids'], hit['region_ids'], strict=True
+                    ):
+                        assert (
+                            graph['patches'][pid]['atom_indices']
+                            == side['atom_indices']
+                        )
+                        assert graph['patches'][pid]['region_ids'] == [rid]
+        assert coverage == dict.fromkeys(range(4), 2)
 
 
 @pytest.mark.parametrize('backend', available_dfnd_backends())
@@ -254,6 +305,40 @@ def test_opposite_octants_share_only_the_center():
     assert set(dry[0]).intersection(dry[1]) == {0}
     assert passage._partition(dry, 2) == passage._partition(dry, 3) == ([[0], [1]], [])
     assert not passage._seams(dict(enumerate(xyz)), mesh, dry)
+
+    # At the centroid of each hull triangle the distances to the center
+    # and tips exceed 1/2 and 3/4 respectively. On any radial triangle,
+    # beyond radius 1/2 at least one tip is too close for passage.
+    radii = [F(3, 8)] + [F(5, 8)] * 6
+    probe = F(1, 8)
+    _check_hull(xyz, radii, probe, (8, 8))
+    labels = [51, 13, 21, 9, 7, 80, 16]
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        puw.quantity(xyz, 'nm'),
+        puw.quantity(list(map(float, radii)), 'nm'),
+        atom_indices=labels,
+    )
+    query = DFNDQuery(probe_radius=float(probe), connectivity_policy='shared_faces')
+    data = DFNDData(network, network.get_topography(query=query))
+    contacts = data.get_face_contacts()
+    assert contacts['structure_index'] is None
+    assert len(data.dfn.region_graph['components']) == 8
+    assert len(contacts['cells']) == 8
+    assert len(contacts['pieces']) == 20
+    assert {c['face_class'] for c in contacts['cells'].values()} == {'coast'}
+    pairs = set()
+    for piece in contacts['pieces'].values():
+        if piece['kind'] == 'wet_hull':
+            assert piece['n_passages'] == 1
+            continue
+        assert piece['kind'] == 'wet_wet' and piece['blocked_support'] == 'whole'
+        a, b = piece['sides']
+        assert labels[0] in a['atom_indices'] == b['atom_indices']
+        pairs.add(frozenset((a['tetrahedron_id'], b['tetrahedron_id'])))
+    assert len(pairs) == 12
+    for (i, left), (j, right) in combinations(contacts['cells'].items(), 2):
+        common = set(left['atom_indices']) & set(right['atom_indices'])
+        assert (frozenset((i, j)) in pairs) == (len(common) == 3)
 
 
 _UNIT = F(1, 16)

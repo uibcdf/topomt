@@ -46,6 +46,10 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(passage['distance_hops'], int)
     assert_type(passage['first_exit_probability'], float)
 
+    contacts = topo.get_feature_face_contacts('POC-1')
+    assert_type(contacts['cells'][0]['region_ids'], list[int])
+    assert_type(contacts['pieces'][0]['polygon_nm'], list[list[str]])
+    assert_type(contacts['pieces'][0]['passages'][0]['mouth_id'], str | None)
     depth = topo.get_feature_depth_profile('POC-1')
     assert_type(depth['openings'][1]['mouth_id'], str | None)
     assert_type(depth['regions'][0]['depth_hops'], int | None)

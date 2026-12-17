@@ -52,6 +52,8 @@ For the [boundary roles](wet_feature_delivery.md#recover-the-coast-shore-beach-a
 distinguish carrier classes, wet–dry polygons, probe-body reach and
 limiting atom contacts. These observations can describe a parent
 without creating a boundary child.
+The [strict contact readers](strict_contact_contract.md#read-contacts-from-either-side-of-the-adapter)
+recover which passages belong to each parent even on a shared carrier.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

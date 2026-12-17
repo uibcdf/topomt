@@ -39,6 +39,12 @@ establishes enclosure. A depth field on a fixed mesh is an evaluation.
 Tied deepest regions carry witnesses and retain their individual
 support. Their depth does not promote a landmark or a new feature.
 
+For [face contacts](../docs/content/user/reading_topography.md#can-two-pockets-share-a-face),
+the registered parent selects local passages. The geometry of a
+shared polygon and its blocked remainder stay on the mesh. A
+neighboring cell gives structural context. Its atoms acquire no
+additional molecular role through this operation.
+
 **Passage and confinement (2026-12-16).** A topographic feature can
 support passage between specified sides and local confinement on the
 same route. Retain the identities of the finding, boundary supports

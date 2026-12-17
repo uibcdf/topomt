@@ -110,6 +110,42 @@ at 1.2 Å has four such openings. To decide whether a feature has a
 way out, read `status` and `openings`. Counting children alone can
 miss these exits.
 
+## Can two pockets share a face?
+
+Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),
+two pockets have the same six supporting atoms at 1.4 Å. On some
+triangles the probe can reach two separate places, one from each
+pocket. Start with the pocket ID to find its own passages.
+
+```python
+gates = tpm.get_topography(
+    str(tpm.systems['separated_gates']['separated_gates.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    dry_adjacency='positive_area', probe_radius=puw.quantity(1.4, 'angstroms'),
+)
+gate_counts = {}
+for fid in sorted(gates.get_features(by='type', value='pocket', as_feature_ids=True)):
+    view = gates.get_feature_face_contacts(fid)
+    pieces = view['pieces'].values()
+    shared = sum(0 < len(p['passages']) < p['n_passages'] for p in pieces)
+    elsewhere = sum(p['n_passages'] > 0 and not p['passages'] for p in pieces)
+    exits = [hit for p in pieces for hit in p['passages'] if hit['opening_id'] is not None]
+    gate_counts[fid] = shared, elsewhere, len(exits)
+    print(fid, gate_counts[fid], {hit['mouth_id'] for hit in exits})
+```
+
+Both pockets give `(4, 2, 6)`. Four pieces carry a passage for each
+pocket. On two more pieces only the other pocket has a passage. The
+six exterior patches accessible from each pocket form **one mouth**
+for that pocket. At 1 Å the smaller probe can go around the blocked
+central edge and the two sides belong to one connected feature.
+
+Each piece has the same ID in `gates.dfnd.get_face_contacts()`, which
+includes all owners and dry neighbors. Both queries reconstruct the
+[common polygons](../dfnd/dry_topography.md#read-the-face-contacts)
+on demand. A face's supporting atoms alone cannot tell us which
+atoms the probe can touch.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

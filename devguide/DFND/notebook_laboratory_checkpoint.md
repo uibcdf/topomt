@@ -37,27 +37,20 @@ entry point across nine systems, including the [first five profiles](#five-molec
 [six window profiles](#the-four-window-center-across-probe-radii)
 use the adapter with provided atomic radii.
 
-**Next, [2a, contact inventory](wet_feature_delivery.md#2a-complete-the-contact-inventory).**
-Start with the two gates. Before adding a runtime field, write the
-reader test under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
-and [#38](https://git.uibcdf.org/MolI/topomt/issues/38). Given a strict
-parent ID, which solid face pieces support its local regions, which
-allow passage and to whom? Require source atoms, frame, mesh and query,
-both incident face IDs where present, the polygon in nm, free patch
-IDs and their local owners. Keep the blocked remainder on the
-structural piece. A shared carrier gives neither pocket ownership of
-the entire face. A blocked edge can coexist with a detour at 1.0 Å.
-At 1.4 Å recover both separate owners. A contact by itself creates
-no new child or relation.
+The [common face inventory](#common-face-inventory) now passes the
+structural controls for step 2a, including all 21 profiles.
 
-Test positive area exactly on the received input. Distinguish a missing
-contact inventory from a verified empty list, and an unmeasured area
-from zero. Only report area in nm² with a stated bound when measured
-in [2b](wet_feature_delivery.md#2b-measure-the-selected-support).
-Test stale IDs and unavailable support before promotion. Preserve
-both dry depths and all full-dimensional dry cells. Review the
-[remaining controls](wet_feature_delivery.md#2a-complete-the-contact-inventory)
-before extending the first case.
+**Next, [2b, measurements on a selected support](wet_feature_delivery.md#2b-measure-the-selected-support).**
+Start with center volume in `separated_gates` at 1.0 and 1.4 Å.
+Read the [local moments](local_moments.md) and their
+[protocol](local_moments_protocol.md). Fix the actual molecular input,
+units, error budget and independent bounds before the reader test.
+At 1.4 Å require each shared carrier's disjoint contributions to
+recover its accessible volume once. Trace each portion to a local
+region and parent. Verify any free representative independently of
+the centroid. Preserve missing and unresolved measurements separately
+from zero. Follow the area, volume balance and moving-wall controls
+before accepting the complete step.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -71,6 +64,77 @@ of the two research counters. Include [structural contacts](wet_feature_delivery
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### Common face inventory
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) and
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+The [two readers](strict_contact_contract.md#read-contacts-from-either-side-of-the-adapter)
+join structural contacts to the captured local owners. A polygon can
+be blocked, open to another component or shared between components.
+Neither reader adds a child, a contactable atom or a physical area.
+
+* [Separated gates](../../tests/test_feature_face_contacts.py). At
+  1.0 Å the four internal crossings permit a detour around the blocked
+  central edge. At 1.4 Å the same four structural contacts carry two
+  crossings for each pocket. Each parent sees ten pieces, including
+  two with passages only for the other parent. Four exterior triangles
+  have one patch per owner. Each parent has six exterior patches
+  forming a single mouth. The [example](../../docs/content/user/reading_topography.md#can-two-pockets-share-a-face)
+  starts from the public IDs.
+* [Mesh controls](../../tests/test_dfnd_contact_controls.py). Changing
+  one diagonal splits a square into four pieces while preserving
+  coverage, even on a blocked interface. In the seven-site octahedron,
+  the independent whole-hull certificate and the strict graph give
+  eight regions and eight openings. The twelve internal polygons are
+  blocked. Cells sharing only a vertex or edge have no face entry.
+* [Passage replay](../../tests/test_dfnd_contact_review.py). Across
+  both probes in the groove and narrow tube every incidence agrees
+  with the solid-neighbor table including mixed neighbors. At 1.4 Å
+  the groove has 74 shores. Four wet–wet pieces have no passage,
+  91 have one and two have two each. All four dry policies give the
+  same geometry and passage owners. Preserve the two bank depths
+  and a missing wet source in the fully dry control.
+* [Full replay](../../tests/test_face_contact_panel.py). On the 15
+  molecular and six adapter profiles, compare the received model and
+  native records to the frozen panel. Recover each original face by
+  exact vertex identity or by summing the absolute projected areas
+  on all three coordinate planes. Check each ordinary patch or seam
+  once across all reported parents. Both Python and Rust passed.
+  This checks transfer and coverage using the previous model-specific
+  references. It supplies no new physical area or morphology verdict.
+
+On Ixtlilton (Xeon E5-2630 v4, base `8b6737b`, Python 3.14.10,
+NumPy 2.5.5, SciPy 1.18.1), build each captured strict query once
+with the locked offline Rust extension and geometric dry policy.
+Use the panel inputs in this order, with nm, ps and radians. Time
+the inventory then the first registered parent with `perf_counter`,
+four times per input. Each entry gives first call / median of the
+remaining three, in ms. Each call reconstructs the subdivision.
+These are local observations on a shared host.
+
+| Input | Probe (Å) | Full inventory | One parent |
+| --- | ---: | ---: | ---: |
+| Separated gates | 1.0 | 5.60 / 1.84 | 1.90 / 1.86 |
+| Separated gates | 1.4 | 1.84 / 1.84 | 1.85 / 1.83 |
+| Narrow dense tube | 1.4 | 69.34 / 68.32 | 40.38 / 40.89 |
+| Surface groove | 1.4 | 202.23 / 204.92 | 142.32 / 141.77 |
+
+The timed process including model checks took 8.48 s and peaked at
+315856 KiB RSS. One CPU, one worker, one numerical thread, 4 GiB
+address space, 120 CPU seconds and 135 wall seconds per process.
+The four serial groups below passed 47, 58, 17 and 18 tests in the
+source checkout. The 17 panel tests include both three-probe window
+series. Full-suite, installed artifact and platform checks remain
+with the regular checkpoint.
+
+```bash
+python -m pytest --noconftest --receptor=llm tests/test_feature_face_contacts.py tests/test_dfnd_contact_controls.py tests/test_dfnd_contact_review.py
+python -m pytest --noconftest --receptor=llm tests/test_reading_topography.py tests/test_dfnd_documentation.py tests/test_feature_depth_profile.py tests/test_dfnd_shared_faces.py tests/test_channel_mouth_profile.py
+python -m pytest --noconftest --receptor=llm tests/test_face_contact_panel.py
+python -m pytest --noconftest --receptor=llm tests/test_comparative_findings.py tests/test_reporting_protocol.py tests/test_public_projection_audit.py
+```
 
 ### Six molecular wall profiles
 

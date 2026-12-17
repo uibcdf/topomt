@@ -1,6 +1,6 @@
 # DFND geometry, center connectivity and probe contact
 
-**Decision and implementation record, 15 December 2026.** Part of
+**Decision and implementation record, 16 December 2026.** Part of
 [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).
 This is the working contract for the three descriptions of a strict
 query. The [contact study](dry_contacts_and_probe_reach.md) retains the
@@ -103,6 +103,38 @@ A node can be both. Store `None` for an unreachable source type.
 `face_depth_by_tetrahedron` takes the minimum defined depth, or `None`
 if neither exists. Each step counts a dry edge. These distances measure
 mesh organization. A thickness requires a spatial measurement.
+
+### Read contacts from either side of the adapter
+
+The [reader](../../topomt/dfnd/face_contacts.py) reconstructs the
+subdivision from the captured coordinates and ordered tetrahedra.
+It reuses existing free patches, seam crossings and opening membership.
+No second triangulation or clearance search is involved. Only an
+explicit call pays for reconstruction. Use one native call for a
+whole mesh. Each feature call currently walks the mesh again.
+
+* `topo.dfnd.get_face_contacts()` includes every solid cell and each
+  polygon once, independently of dry grouping and public size filtering.
+  Its `passages` have local component and physical opening IDs. This
+  layer has no access to registered mouth names.
+* `topo.get_feature_face_contacts(fid)` selects pieces incident on the
+  parent's carriers. The view retains all incident cells and original
+  face classes. Only the selected parent's passages enter the list.
+  Match any mouth through its registered link and patch support.
+  An unsupported policy or a missing required child raises `ValueError`.
+* Locate a piece by `mesh_key`, original cell and face incidences and
+  cyclic polygon vertices. The integer piece ID permits lookup across
+  both views of the same calculation. Preserve the `result_key` when
+  reading any passage. A seam has two original patch IDs in side order.
+  Never count these again as two ordinary crossings.
+* On a polygon $P$, `whole` means zero passages across all owners.
+  For `complement`, the implicit blocked set is $P\setminus U_p$.
+  In particular, an empty parent list with positive `n_passages` means
+  that another component owns every passage there. Each witness gives
+  one point of a free patch. It cannot supply its area.
+
+See the [two pockets](../../docs/content/user/reading_topography.md#can-two-pockets-share-a-face)
+and the [panel replay](../../tests/test_face_contact_panel.py).
 
 ## Body reach and contact
 

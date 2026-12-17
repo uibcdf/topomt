@@ -1,0 +1,64 @@
+"""Typed records for reading strict DFND contacts at either scope."""
+
+from typing import Any, Literal, TypedDict
+
+from topomt.features.BaseFeature import FeatureID, FeatureType
+
+
+class _ContactCell(TypedDict):
+    atom_indices: list[int]
+    region_ids: list[int]
+    state: Literal['wet', 'dry']
+    face_class: Literal['sealed', 'coast', 'open']
+    permeable_face_ids: list[int]
+
+
+class _Side(TypedDict):
+    tetrahedron_id: int
+    face_id: int
+    local_face_index: int
+    atom_indices: list[int]
+
+
+class _Passage(TypedDict):
+    component_id: int
+    region_ids: list[int]
+    patch_ids: list[int]
+    seam_id: int | None
+    opening_id: int | None
+    mouth_id: FeatureID | None
+    witness_nm: list[str]
+
+
+class _Piece(TypedDict):
+    kind: Literal['wet_wet', 'shore', 'dry_dry', 'wet_hull', 'dry_hull']
+    sides: list[_Side]
+    polygon_nm: list[list[str]]
+    blocked_support: Literal['whole', 'complement']
+    n_passages: int
+    passages: list[_Passage]
+
+
+class FaceContacts(TypedDict):
+    """Structural polygons and their free crossings at one probe radius."""
+
+    mesh_key: str
+    result_key: str
+    structure_index: int | None
+    length_unit: Literal['nm']
+    probe_radius_nm: float
+    dry_adjacency: str
+    cells: dict[int, _ContactCell]
+    pieces: dict[int, _Piece]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class FeatureFaceContacts(FaceContacts):
+    """Carrier neighborhood and passages owned by a registered strict parent."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    region_ids: list[int]

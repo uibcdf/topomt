@@ -30,6 +30,7 @@ from topomt._ackredit import attributed, scientific_call
 
 from .. import pyunitwizard as puw
 from ..tools.geometry.arrays import _GeometrySnapshot
+from ..topography._face_contacts import FaceContacts
 from ..topography.input_context import InputContext
 from .components import WetComponent, build_components
 from .config import DFNDQuery
@@ -328,6 +329,32 @@ class DFNDData:
         self.raw = result['raw']
         self.mesh = Mesh(network, result['raw'])
         self.dfn = DFN(result, network)
+
+    def get_face_contacts(self) -> FaceContacts:
+        """Recover the common face subdivision of a captured strict DFND result.
+
+        Returns
+        -------
+        FaceContacts
+            All solid cells, positive-area polygons and regional passages,
+            including blocked contacts and dry cells. The subdivision is
+            independent of the selected dry grouping. Physical opening IDs
+            are local to the result. Registered mouth IDs are available
+            through ``Topography.get_feature_face_contacts``.
+
+        Raises
+        ------
+        ValueError
+            Strict ``shared_faces`` support is unavailable or inconsistent.
+
+        Examples
+        --------
+        >>> inventory = topo.dfnd.get_face_contacts()  # doctest: +SKIP
+        >>> inventory['cells'][0]['face_class']  # doctest: +SKIP
+        """
+        from .face_contacts import _face_contacts
+
+        return _face_contacts(self)
 
     def analyze_component(
         self, component_id: int | str | WetComponent

@@ -181,6 +181,37 @@ def test_contact_support_on_single_wet_parent(
     depth = _depth(links, near_wet | on_hull)
     assert Counter(depth.values()) == histogram
     geometric = _check_positive_area(data, sides, links, near_wet, on_hull, depth)
+    inventory = geometric.get_face_contacts()
+    assert inventory['cells'].keys() == wet | dry
+    recovered: dict[tuple[int, tuple[int, ...]], set[int]] = {}
+    for piece in inventory['pieces'].values():
+        pair = {s['tetrahedron_id'] for s in piece['sides']}
+        for side in piece['sides']:
+            i = side['tetrahedron_id']
+            f = tuple(side['atom_indices'])
+            recovered.setdefault((i, f), set()).update(pair - {i})
+        if pair & dry:
+            assert not piece['passages'] and piece['blocked_support'] == 'whole'
+        if pair & dry and pair & wet:
+            assert piece['kind'] == 'shore'
+    assert recovered == sides
+    if case == GROOVE and radius == 1.4:
+        # Two polygons each carry parallel crossings. Four other wet pairs
+        # touch without any passage across their common polygon.
+        assert Counter(
+            p['n_passages']
+            for p in inventory['pieces'].values()
+            if p['kind'] == 'wet_wet'
+        ) == {0: 4, 1: 91, 2: 2}
+        for policy in ('face', 'edge', 'vertex'):
+            other = geometric.at_probe(
+                puw.quantity(radius, 'angstroms'), dry_adjacency=policy
+            )
+            check = other.get_face_contacts()
+            assert check['dry_adjacency'] == policy
+            assert check['result_key'] != inventory['result_key']
+            for field in ('mesh_key', 'cells', 'pieces'):
+                assert check[field] == inventory[field]
     if radius == 1.4:
         with pytest.raises(ValueError, match='received model'):
             _local_reach(replace(model, probe=model.probe / 2), geometric)
@@ -334,6 +365,11 @@ def test_positive_area_requires_strict_geometry_and_preserves_missing_depth():
     assert len(data.dfn.components.interfaces) == 24
     assert min(bank.hull_depth_by_tetrahedron.values()) == 0
     assert bank.wet_depth_by_tetrahedron == dict.fromkeys(bank.node_indices)
+    inventory = data.get_face_contacts()
+    assert set(inventory['cells']) == set(bank.node_indices)
+    assert (
+        sum(piece['kind'] == 'dry_hull' for piece in inventory['pieces'].values()) == 24
+    )
     assert (
         bank.hull_depth_by_tetrahedron == bank.raw_record['face_depth_by_tetrahedron']
     )
