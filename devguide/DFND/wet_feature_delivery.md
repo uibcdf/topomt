@@ -5,7 +5,9 @@ start with a molecular system and a probe, inspect a finding in `Topography`
 and tell what occupies that space, how it communicates with the exterior
 and which parts of its description are uncertain?
 
-**Start with the [public baseline](#1-establish-the-public-baseline).**
+**Current work.** The [public baseline](#1-establish-the-public-baseline)
+has completed its 21 profiles for incidence and transfer.
+Continue with the [contact inventory](#2a-complete-the-contact-inventory).
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -56,7 +58,7 @@ The [review of defaults](#review-of-defaults) is a separate decision.
 | Layer | Evidence already available | Missing for delivery |
 | --- | --- | --- |
 | Space for a probe center | Strict local regions, including disconnected parts of a tetrahedron, patches, seams, finite components and hull openings. [Physical controls](strict_contact_contract.md) test against all atoms. | Bound the claim to verified queries. Preserve ties, split ownership, zero clearance and any unresolved reference. Keep trial contact and swept probe volume distinct from center positions. |
-| Registered parent and boundary | The [adapter](../../topomt/dfnd/api.py) gives reported parents contextual keys and links eligible mouths in both directions. [Twelve profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md) check the transfer. | Check the full supported family matrix under filtering, units, selection and registry mutation. A suppressed result, a diagnostic family and an inaccessible region are three different outcomes. |
+| Registered parent and boundary | The [adapter](../../topomt/dfnd/api.py) gives reported parents contextual keys and links eligible mouths in both directions. The [21 profiles](../../docs/content/benchlab/synthetic/wet_feature_baseline.md#what-the-full-panel-checks) check the transfer. | Check the full supported family matrix under filtering, units, selection and registry mutation. A suppressed result, a diagnostic family and an inaccessible region are three different outcomes. |
 | Reading a finding | [Depth and physical openings](feature_depth_and_sections.md) on a strict parent, [distances and first exits](../../tests/test_channel_mouth_profile.py) for channels. Native [component analysis](../../topomt/dfnd/component_analysis.py) also exposes bottom-up, walks and probability models. | Give each supported question a route from the feature ID, with a definition, cost and unavailable cases. A depth in graph crossings needs its mesh and reference. A walk needs its transition law. |
 | Measuring a region | [Native measurements](../../topomt/dfnd/data.py) distinguish carrier, bare empty and expanded-ball exclusion. [Local moments](local_moments.md), wall areas and partial carrier volumes have experimental controls. | Return a quantity with units, support, error or convergence status. Count only the selected connected portion when another piece shares a carrier. Keep center volume, probe sweep and surface area separate. |
 | Interpreting a shape | [Four native families](feature_catalog.md), provisional one-opening refinements under local capacity, and registered `Mouth` boundaries. | Qualify strict morphology, spatial extent and the evidence for refining or withholding a name. Preserve compatibility labels until a reviewed decision. |
@@ -271,6 +273,12 @@ fresh case to test the revision.
 
 ### 1. Establish the public baseline
 
+**Completed on 16 December 2026.** The [execution record](notebook_laboratory_checkpoint.md#six-molecular-wall-profiles)
+separates 15 molecular profiles and six adapter profiles. Independent
+morphology remains open on 20 profiles. The loaded registry gives
+physical openings. The six wall controls still need BenchLab for
+local escape at a specified position. Keep the protocol below for replay.
+
 **First delivery · [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Write the
 tests for a public reader and a separate reconciliation step. Start
@@ -279,7 +287,7 @@ Can the reader distinguish two owners of the same carrier? Save the
 first five profiles, their [costs](#cost-and-reuse) and the first
 [coverage matrix](#coverage-matrix) before expanding to the full panel.
 
-The proposed panel has **21 system–probe profiles**. Preserve the
+The panel has **21 system–probe profiles**. Preserve the
 [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 and [their regression](../../tests/test_public_projection_audit.py)
 unchanged. Replay them under their recorded policies. Run the new

@@ -206,6 +206,16 @@ def _observe(
         raise ValueError(
             f'Independent topology differs from protocol for {case} at {radius} Å'
         )
+    topo, public, costs = _read_molecular(
+        system, selection, radius, backend, checked.model, min_size=min_size
+    )
+    data = getattr(topo, 'dfnd')
+    row, costs['witnesses'] = _report(case, radius, checked, source_key, data, public)
+    return row, costs, data.dfn.region_graph
+
+
+def _read_molecular(system, selection, radius, backend, model, *, min_size=0):
+    """Capture public observations before inspecting the received DFND input."""
     with _timed_stages() as phases:
         start = perf_counter()
         topo = tpm.get_topography(
@@ -226,20 +236,18 @@ def _observe(
     data = getattr(topo, 'dfnd')
     _check_model(
         data,
-        checked.model,
+        model,
         selection=tuple(selection) if isinstance(selection, list) else selection,
         min_size=min_size,
     )
-    row, match_seconds = _report(case, radius, checked, source_key, data, public)
     costs = dict(
         query=total,
         substrate=phases['substrate'],
         decomposition=phases['raw_query'],
         dispatch_and_public=total - phases['substrate'] - phases['raw_query'],
         reading=reading,
-        witnesses=match_seconds,
     )
-    return row, costs, data.dfn.region_graph
+    return topo, public, costs
 
 
 def _report(case, radius, checked, source_key, data, public, *, assignment=None):

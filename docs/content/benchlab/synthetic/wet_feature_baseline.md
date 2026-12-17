@@ -83,7 +83,7 @@ In the tetrahedron, the independent reference confirms that no center fits.
 repeat the same calculation with `min_size=0` before drawing a conclusion
 about access.
 
-## What the comparison establishes
+## What the first seven profiles establish
 
 The reference and DFND used the same coordinates, atomic radii and
 probe in each calculation. The tetrahedron and gates use packaged
@@ -103,3 +103,96 @@ to identify a channel's three mouths among nine. Then follow the
 [center of a four-window chamber](chamber_with_four_windows/offset_window.md#which-void-contains-the-center-after-the-windows-close)
 as the windows close. The [window and wall controls](public_projection_audit.md)
 compare the public results under two connectivity policies.
+
+## Can the probe leave from here?
+
+The middle of the [tube](straight_tube_narrow_dense/index.md) and the
+[groove](surface_groove/index.md) both have a path to the exterior. In
+the tube the probe must first travel along the passage. In the groove it
+can leave straight upwards. We tested seven positions in each system
+using the [same definition of local escape](local_exits_and_walls.md).
+Every row below has one connected region for the probe center.
+
+| System | Probe (Å) | Parent | Physical openings | Mouth children | Positions with a local exit |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Narrow tube | 1.2 | `Channel` | 2 | 2 | 0 of 7 |
+| Narrow tube | 1.4 | `Channel` | 2 | 2 | 0 of 7 |
+| Surface groove | 1.4 | `Pocket` | 1 | 1 | 7 of 7 |
+| Surface groove | 2.2 | `Pocket` | 1 | 1 | 7 of 7 |
+| Regular lattice | 0.4 | `Percolating` | 49 | 0 | 7 of 7 |
+| Displaced lattice | 0.4 | `Channel` | 49 | 49 | 7 of 7 |
+
+You can recover the openings through the parent's
+[depth profile](../../user/reading_topography.md#can-the-probe-cross-a-lattice).
+The last column requires a separate geometric test in BenchLab.
+For the tube we rechecked the path to both ends and the continuous
+cover of the 31 hull triangles that meet the central interval with
+padding. The molecular reader supplied an atomic radius one binary64
+step larger than in the original survey. All 168 first-contact distance
+intervals changed slightly. The atoms hit first stayed the same.
+
+### Does the biggest opening take most of the paths?
+
+In the displaced lattice, going straight up from any of the seven
+positions reaches the [broad opening](pathological_jittered_cube/lattice_exposure.md).
+It accounts for 97.30% of the open area. Now start a walk in the local
+region containing the position. At each step choose uniformly among
+the free crossings, including exits. What is the probability of leaving
+through that same opening first?
+
+Download the {download}`displaced lattice result <artifacts/wet_pathological_jittered_cube_v1.json.gz>`.
+The example uses the saved public mouth profile and the positions that
+BenchLab located on this particular mesh.
+
+```python
+import gzip
+import json
+
+with gzip.open('wet_pathological_jittered_cube_v1.json.gz', 'rt') as stream:
+    (row,) = json.load(stream)['profiles']
+
+channel = next(f for f in row['public'] if f['type'] == 'channel')
+mouths = {o['id']: o['mouth_id'] for o in channel['openings']}
+routes = {r['id']: r['mouths'] for r in channel['passage']['regions']}
+for station in row['wall']['stations']:
+    (region,) = station['region_ids']
+    mouth = mouths[station['exit_opening_id']]
+    probability = routes[region][mouth]['first_exit_probability']
+    print(station['axial_A'], region, mouth, f'{probability:.1%}')
+```
+
+| Position along x (Å) | Local region | First exit through `MOU-16` |
+| ---: | ---: | ---: |
+| −4.5 | 459 | 18.2% |
+| −3.0 | 458 | 20.0% |
+| −1.5 | 262 | 21.7% |
+| 0.0 | 278 | 28.5% |
+| 1.5 | 278 | 28.5% |
+| 3.0 | 41 | 29.3% |
+| 4.5 | 36 | 49.4% |
+
+The broad opening is the most likely individual exit at every station.
+The other 48 together are more likely in every row. The walk gives each
+crossing the same weight regardless of area. It also treats two positions
+in region 278 identically. These probabilities describe that graph model.
+Predicting escape by a diffusing molecule would require a transport model.
+
+Download the corresponding {download}`regular lattice <artifacts/wet_pathological_perfect_cube_v1.json.gz>`,
+{download}`narrow tube <artifacts/wet_straight_tube_narrow_dense_v1.json.gz>` and
+{download}`surface groove <artifacts/wet_surface_groove_v1.json.gz>` results.
+In the regular lattice the upward paths reach opening 10 on `PRC-1`.
+It has no registered mouth, so the channel mouth query does not apply.
+
+## What the full panel checks
+
+Across 15 molecular queries and six queries with supplied coordinates
+and radii, the independent reference agrees with strict DFND on the
+connected regions and their openings. The registry preserves the
+assignments in all 21 profiles. Together they contain 57 finite
+components, 132 physical openings and 78 registered mouths. These totals
+count each probe separately. The two lattices alone supply 98 openings.
+
+The checks establish which spaces communicate and what the reader can
+recover. The family names still require independent tests of shape.
+For example, finding one way out of the groove explains its `Pocket`
+assignment. It leaves open how to describe the shape of that depression.

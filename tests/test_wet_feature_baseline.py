@@ -214,3 +214,52 @@ def test_first_disagreement_stops_and_preserves_separate_evidence(monkeypatch):
     assert failed['coverage']['incidence'] == 'discrepancy'
     assert failed['coverage']['transfer'] == 'pass'
     assert failed['errors'] == ['deliberately mismatched opening']
+
+
+def test_complete_panel_counts_each_case_and_probe_once():
+    """Reconcile all published profiles, excluding supplementary filter queries."""
+    import gzip
+
+    from devtools.benchlab import (
+        wet_shell_baseline,
+        wet_wall_baseline,
+        wet_window_baseline,
+        wet_y_baseline,
+    )
+
+    def read(path):
+        return json.loads(gzip.decompress(path.read_bytes()))
+
+    molecular = json.loads(baseline.ARCHIVE.read_bytes())['profiles']
+    molecular.extend(read(wet_shell_baseline.ARCHIVE).values())
+    molecular.extend(read(wet_y_baseline.ARCHIVE)['profiles'])
+    for case in wet_wall_baseline.CASES:
+        molecular.extend(read(wet_wall_baseline.archive(case))['profiles'])
+    adapter = []
+    for state in ('straight', 'offset'):
+        adapter.extend(read(wet_window_baseline.archive(state))['profiles'])
+    for group, profiles, n_systems in ((molecular, 15, 9), (adapter, 6, 2)):
+        keys = {(r['case'], r['probe']['value']) for r in group}
+        assert len(keys) == len(group) == profiles
+        assert len({case for case, _ in keys}) == n_systems
+    rows = molecular + adapter
+    for row in rows:
+        assert row['probe']['unit'] == 'angstroms'
+        assert not row['errors']
+        assert row['coverage']['incidence'] == row['coverage']['transfer'] == 'pass'
+        parents = [p for p in row['public'] if p['type'] != 'mouth']
+        assert row['coverage']['morphology'] == (
+            'pending' if parents else 'not applicable'
+        )
+        assert not transfer_errors(row['public'], row['native'])
+        assert (
+            sorted(len(p['openings']) for p in parents)
+            == row['reference']['opening_counts']
+        )
+    assert sum(len(r['reference']['opening_counts']) for r in rows) == 57
+    assert sum(sum(r['reference']['opening_counts']) for r in rows) == 132
+    assert sum(p['type'] == 'mouth' for r in rows for p in r['public']) == 78
+    assert (
+        sum(r.get('passage_checks', {}).get('region_mouth_pairs', 0) for r in rows)
+        == 24199
+    )

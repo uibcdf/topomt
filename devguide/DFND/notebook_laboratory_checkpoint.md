@@ -27,21 +27,37 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** The first fifteen of the
+**Current handoff, 16 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
-have passed the incidence and transfer checks. Nine use the molecular
-entry point across five systems, including the [first five profiles](#five-molecular-profiles),
+have passed the incidence and transfer checks. Fifteen use the molecular
+entry point across nine systems, including the [first five profiles](#five-molecular-profiles),
 [two shells](#two-shells-and-a-reporting-filter) and
-[both Y probes](#three-physical-ends-among-nine-mouths). The
+[both Y probes](#three-physical-ends-among-nine-mouths) followed by the
+[tube, groove and two lattices](#six-molecular-wall-profiles). The
 [six window profiles](#the-four-window-center-across-probe-radii)
 use the adapter with provided atomic radii.
 
-Continue with the narrow tube at 1.2 and 1.4 Å and the groove at 1.4
-and 2.2 Å. Keep the tube's surveyed and received molecular models
-separate, even for a one-step binary64 difference. Verify each received
-model before comparing the wall measurements and local escape evidence.
-Then take the two lattices at 0.4 Å. Check all 49 physical exits in
-each case, independently of the registered mouth count.
+**Next, [2a, contact inventory](wet_feature_delivery.md#2a-complete-the-contact-inventory).**
+Start with the two gates. Before adding a runtime field, write the
+reader test under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+and [#38](https://git.uibcdf.org/MolI/topomt/issues/38). Given a strict
+parent ID, which solid face pieces support its local regions, which
+allow passage and to whom? Require source atoms, frame, mesh and query,
+both incident face IDs where present, the polygon in nm, free patch
+IDs and their local owners. Keep the blocked remainder on the
+structural piece. A shared carrier gives neither pocket ownership of
+the entire face. A blocked edge can coexist with a detour at 1.0 Å.
+At 1.4 Å recover both separate owners. A contact by itself creates
+no new child or relation.
+
+Test positive area exactly on the received input. Distinguish a missing
+contact inventory from a verified empty list, and an unmeasured area
+from zero. Only report area in nm² with a stated bound when measured
+in [2b](wet_feature_delivery.md#2b-measure-the-selected-support).
+Test stale IDs and unavailable support before promotion. Preserve
+both dry depths and all full-dimensional dry cells. Review the
+[remaining controls](wet_feature_delivery.md#2a-complete-the-contact-inventory)
+before extending the first case.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -55,6 +71,121 @@ of the two research counters. Include [structural contacts](wet_feature_delivery
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### Six molecular wall profiles
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180) and
+[#194](https://git.uibcdf.org/MolI/topomt/issues/194).**
+The [reader](../../docs/content/benchlab/synthetic/wet_feature_baseline.md#can-the-probe-leave-from-here)
+and [runner](../../devtools/benchlab/wet_wall_baseline.py) complete
+the first panel. Each row below has one finite physical component.
+For each probe, verify the complete power-cell certificate and the
+local geometry on the received model before either molecular query.
+Read the registry independently, then compare native regions and hull
+patches against exact reference witnesses. Match each physical
+opening to its public support and optional mouth, including the
+independent hull point in every one of the 49 lattice openings.
+
+| System | Probe (Å) | Local regions / hull patches | Openings / mouths | Max depth (hops) | Stations with local escape |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Narrow tube | 1.2 | 57 / 2 | 2 / 2 | 20 | 0 / 7 |
+| Narrow tube | 1.4 | 43 / 2 | 2 / 2 | 21 | 0 / 7 |
+| Groove | 1.4 | 64 / 14 | 1 / 1 | 4 | 7 / 7 |
+| Groove | 2.2 | 33 / 10 | 1 / 1 | 4 | 7 / 7 |
+| Regular lattice | 0.4 | 160 / 118 | 49 / 0 | 2 | 7 / 7 |
+| Displaced lattice | 0.4 | 468 / 77 | 49 / 49 | 8 | 7 / 7 |
+
+**Exact model.** Keep the [survey](../../docs/content/benchlab/synthetic/local_exits_and_walls.md)
+intact. The tube uses all 81 source IDs and full-precision positions
+from the fixture. Its received argon radius exceeds the surveyed one
+by exactly 2⁻⁵⁵ nm. Use the output proofs in the [tube capsule](../../docs/content/benchlab/synthetic/artifacts/tube_reference_comparison_v1/README.md).
+Rechecked both paths, both 31-facet covers and all 168 rays. Every
+first-contact distance interval changed. Every first-hit atom set
+agreed. The other four profiles use their catalog PDBs and retain
+the survey model digests and all 336 first-event bounds.
+
+**Public boundary.** Openings and parent links pass independently
+of the local escape measurement. The latter is available in BenchLab
+only. The [tests](../../tests/test_wet_wall_baseline.py) exchange two
+valid witnesses, corrupt a patch, a location or an exit and substitute
+the older tube model. The channel profiles pass on 200 tube and 22,932
+displaced-lattice region–mouth pairs under the uniform-crossing walk.
+Matching the [area study](../../docs/content/benchlab/synthetic/pathological_jittered_cube/lattice_exposure.md)
+by model, parent and patches identifies the broad opening as 10
+(regular, no mouth) and 16 (displaced, `MOU-16`). The seven displaced
+stations belong to six local regions. Each region gives this mouth
+the largest individual probability, always below one half. Keep that
+finding tied to the jump rule. The different lattice families remain
+under morphological review. No production rule or default changed.
+
+**Panel coverage.** Incidence and transfer pass on 15/15 molecular and
+6/6 adapter profiles. Equal-system means are 100% for nine molecular
+systems and 100% for two adapter geometries. The
+[panel regression](../../tests/test_wet_feature_baseline.py)
+counts 57 finite components, 132 physical openings, 78 registered mouths
+and 24,199 region–mouth pairs across probes. The size filter, alternate
+units and additional backends add no profiles. Independent morphology
+remains pending for all 20 nonempty profiles and inapplicable to the
+empty tetrahedron. Both research counters are unchanged.
+
+**Replay.** Use a fresh scratch directory `T`. The tube needs only
+versioned files. For the other cases omit `--certificates` to construct
+new proofs instead of verifying the shared copies. The archived model
+and certificate digests identify the evidence used here.
+
+```bash
+D=/fast_data_2/MolI/topomt/local_data/benchlab
+python -m devtools.benchlab.wet_wall_baseline straight_tube_narrow_dense --backend python --backend rust "$T/tube.json.gz"
+python -m devtools.benchlab.wet_wall_baseline surface_groove --backend python --backend rust --certificates "$D/closure-passage-island-controls-2026-12-05" "$T/groove.json.gz"
+for case in pathological_perfect_cube pathological_jittered_cube
+do
+    python -m devtools.benchlab.wet_wall_baseline "$case" --backend python --backend rust --certificates "$D/thin-tubes-and-cubic-lattices-2026-12-05" "$T/$case.json.gz"
+done
+```
+
+Both source backends agreed on all six records. Times in seconds
+sum each system's probes. The query includes substrate, decomposition
+and dispatch with registration. The local column includes the optional
+ray and station measurements. Passage checks replay the finite walk.
+
+| System | Backend | Query | Substrate | Decomposition | Dispatch | Reading | Witnesses | Local | Passage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tube | Python | 2.098 | 0.222 | 1.788 | 0.089 | 0.023 | 3.717 | 2.557 | 0.006 |
+| Tube | Rust | 1.177 | 0.200 | 0.931 | 0.046 | 0.021 | 3.827 | 2.517 | 0.006 |
+| Groove | Python | 2.754 | 0.463 | 2.152 | 0.140 | 0.005 | 4.616 | 4.613 | — |
+| Groove | Rust | 2.078 | 0.437 | 1.539 | 0.102 | 0.003 | 4.382 | 4.799 | — |
+| Regular | Python | 0.793 | 0.101 | 0.624 | 0.068 | 0.004 | 2.844 | 1.540 | — |
+| Regular | Rust | 0.419 | 0.089 | 0.303 | 0.027 | 0.002 | 2.728 | 1.294 | — |
+| Displaced | Python | 3.256 | 0.249 | 2.844 | 0.163 | 0.341 | 30.103 | 1.659 | 0.243 |
+| Displaced | Rust | 0.727 | 0.102 | 0.590 | 0.035 | 0.058 | 17.362 | 1.743 | 0.264 |
+
+On Ixtlilton the source run used TopoMT base `2868662`, Python 3.14.10,
+NumPy 2.5.5, SciPy 1.18.1 and the locked offline Rust build. The editable
+MolSysMT and PyUnitWizard imports reported `0.23.0+1045.gbe9aadc06`
+and `0.29.5+5.g4b68ca4`. At review their checkout heads were
+`46de983b8` and `e26492d` respectively, with unrelated work in
+MolSysMT. Use the exact received input digests to qualify a replay.
+Each process used one CPU, one worker, one numerical thread and a
+4 GiB address-space limit.
+The CPU limit was 120 s, increased to 180 s for the displaced lattice.
+Each process verifies the reference once and runs Python before Rust.
+These single passes include varying system load and warm caches.
+
+| System | Reference (s) | Process (s) | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: |
+| Tube | 7.675 | 26.12 | 319392 |
+| Groove | 7.688 | 34.79 | 320544 |
+| Regular | 1.776 | 13.34 | 292568 |
+| Displaced | 10.039 | 69.71 | 325764 |
+
+The first grouped check reached its 135 s wall limit. Three smaller
+serial groups passed 26, 34 and 32 tests with `--noconftest` on the
+source checkout. They cover all five `test_wet_*_baseline.py` files,
+the original public audit, reporting and comparative registers.
+The four HTML downloads match the sources and the saved walk example
+replays. Full-suite, installed artifact and platform evidence remain
+with the regular validation checkpoint.
 
 ### The four-window center across probe radii
 
