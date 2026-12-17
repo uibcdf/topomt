@@ -39,13 +39,17 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stages 5 and 6.** Use the [wet feature delivery plan](wet_feature_delivery.md)
-to review each family from strict DFND to the public registry. Start with
-the public baseline and preserve the separate atom roles and coast
-measurements. The [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
-records the common-plane Y result under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
-Keep the island and the two box seams from the [fixed-support study](shape_measurements.md#resume-here)
-open. Preserve the graph predictions for every case.
+**Stages 5 and 6.** Start with the [public baseline](wet_feature_delivery.md#1-establish-the-public-baseline)
+for each family from strict DFND to the registry. Record the independent
+reference, public observation and native evidence separately. Preserve
+the atom roles, coast measurements and original graph predictions.
+
+Keep the [island and two box seams](shape_measurements.md#check-the-union-before-judging-the-centroid)
+as fixed-support regressions. The island centroid is blocked at both
+probes. The box-union test resolved all four outstanding enclosures.
+Automatic chamber boundaries and junction localization remain open.
+The [common-plane Y control](notebook_laboratory_checkpoint.md#common-planes-on-the-y)
+settled the spacing comparison for that geometry under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
 
 **Evidence leading to this experiment.** The sequence below records
 the questions as they arose and the controls that followed.

@@ -29,12 +29,18 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 **Current handoff, 16 December 2026.** Start with the
 [public baseline](wet_feature_delivery.md#1-establish-the-public-baseline)
-in the wet feature implementation plan. Record the three tetrahedron
-queries and the two separated-gate queries first. Read `Topography`
-before reconciling the native graph and physical reference. The planned
-21 profiles include the [twelve existing profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
+in the wet feature implementation plan. Write the public reader and
+reconciliation tests first. Freeze the reference for the three
+tetrahedron queries and two separated-gate queries. Save the public
+answers and native evidence separately before comparing them. Record
+[costs](wet_feature_delivery.md#cost-and-reuse) from the first query.
+
+The 21 profiles include the [twelve existing profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
 Preserve their original policies and evidence. Record the explicit
-`shared_faces` and `positive_area` runs separately.
+`shared_faces` and `positive_area` runs separately. Keep supplementary
+controls outside this count, including the [disjoint body sweeps](wet_feature_delivery.md#2c-measure-body-reach-on-demand)
+at 1.60 Å in `separated_gates`. The 1.40 Å profile tests disconnected
+centers with overlapping sweeps.
 
 Track [coverage](wet_feature_delivery.md#coverage-matrix) independently
 of the two research counters. Include [structural contacts](wet_feature_delivery.md#contacts-on-the-common-subdivision),

@@ -10,6 +10,9 @@ Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
 gives the work, controls and conditions for each decision.
+The [coverage matrix](#coverage-matrix) measures what a reader can
+recover. Record the [cost of each operation](#cost-and-reuse) from
+the first run.
 
 This is the public delivery view of [stages 5 and 6](feature_and_motif_development_plan.md#6-review-and-deliver-each-result).
 Keep the [two research counters](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans).
@@ -259,15 +262,21 @@ capability can reach the reader as soon as its own checks pass. Keep
 [BenchLab](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
 as the record of completed experiments. The issue links below refer to
 Forgejo. This plan changes no scientific rule, default or public field.
+Keep the initial panel, supplementary controls and reserved tests
+separate. Freeze each reserved input, independent answer, tolerances
+and scoring rule before tuning. Hide the answer from the selector.
+Once used to change a rule, a case becomes a regression. Reserve a
+fresh case to test the revision.
 
 ### 1. Establish the public baseline
 
 **Next task · [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Extend the
-[public audit](../../devtools/benchlab/public_projection_audit.py) with
-a separate, versioned coverage table. Start with the three tetrahedron
-queries, then the two gates. A shared tetrahedron with two owners is the
-first test of whether the public information is specific enough.
+[#194](https://git.uibcdf.org/MolI/topomt/issues/194).** Write the
+tests for a public reader and a separate reconciliation step. Start
+with the three tetrahedron queries, then the two separated-gate queries.
+Can the reader distinguish two owners of the same carrier? Save the
+first five profiles, their [costs](#cost-and-reuse) and the first
+[coverage matrix](#coverage-matrix) before expanding to the full panel.
 
 The proposed panel has **21 system–probe profiles**. Preserve the
 [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
@@ -286,26 +295,73 @@ policies, keeping a distinct result for each run.
 | [Narrow tube and groove](../../docs/content/benchlab/synthetic/public_projection_audit.md#local-walls-and-physical-openings) | Tube 1.2, 1.4 and groove 1.4, 2.2 | 4 | Can the reader recover the evidence for lateral enclosure or escape? |
 | [Regular and displaced lattices](../../docs/content/benchlab/synthetic/public_projection_audit.md#depth-and-opening-ownership-across-features) | 0.4 each | 2 | Are all 49 physical openings recoverable with zero or 49 registered mouth children? |
 
-For each profile freeze the input digest, received coordinates and radii,
-source map, frame, hull, probe, units, policies, filters, backend and
-reference scope. Keep the tube reader's radius and the surveyed radius
-as distinct models. Use the molecular entry point wherever possible.
-Start the [coverage matrix](#coverage-matrix) with the first query.
+For the first five profiles, freeze the expected **finite components
+and physical openings** in the order above. The tetrahedron gives
+`(1, 4)`, `(1, 0)` and `(0, 0)`. The gates give `(1, 1)` and `(2, 2)`,
+with one opening per component after the split. Check ownership even
+when totals match. A count of registered `Mouth` children answers a
+different question.
 
-1. Read the feature IDs, families, child links, support, measurements
-   and availability from `Topography` alone. Retain an empty result.
-2. Reconcile against the native component keys, region and opening
-   owners, contacts and suppressed findings. Match by support and
-   incidence across queries. IDs are local to a result.
-3. Compare each physical assertion with its independent validator result,
-   analytic control or checked construction. Record the limits of that
-   reference. A catalogue name requires its own interpretation test.
+#### Save three records before comparing them
+
+Freeze the input digest, source atom map, selection, frame, received
+coordinates and radii, hull, probe, units, policies, filters, backend
+and software versions. Distinguish ideal coordinates from rounded PDB
+coordinates. Keep the tube reader's radius and the surveyed radius as
+distinct models. Use the molecular entry point wherever possible. The
+six adapter-only profiles can test a registry but cannot qualify the
+molecular input path.
+
+1. **Physical reference.** Before inspecting DFND, specify the question,
+   support, expected result or bounds, tolerance and reference method.
+   Record precisely what the independent validator, analytic argument
+   or checked construction resolves. Leave other questions open.
+2. **Public observation.** Give the reader only `Topography` and the
+   requested operation. Use documented fields, `get_features`,
+   `parents_of`, `children_of`, [depth](../../tests/test_feature_depth_profile.py)
+   and [mouth profiles](../../tests/test_channel_mouth_profile.py) by
+   feature ID where supported. Save missing information, empty results
+   and errors as observed. Test that the reader never consults `topo.dfnd`,
+   `raw_record`, private adapter data or expected answers. Public methods
+   may use their own implementation internally.
+3. **Native evidence.** Separately export the finite components, local
+   owners, openings, contacts, measurements and reasons for suppressing
+   a finding. Record the physical meaning of each value. Whole-carrier
+   volume cannot stand in for center volume. Keep an unavailable area
+   distinct from a measured zero.
+
+The [original audit](../../devtools/benchlab/public_projection_audit.py)
+reads the graph to check transfer. Keep that regression. Join the new
+records only after saving them separately. Match each result to its
+query, support and incidence. Record zero, one or several matches in
+either direction and flag ambiguity. IDs are local to a result. Never
+fill a missing public field from native evidence.
+
+Report three verdicts separately. Does DFND agree with the physical
+reference? Does the registry preserve the intended native result?
+Does the evidence justify the morphological interpretation? Test the
+tetrahedron at 1.7 Å, where no center fits. Compare it to the opened
+shell at 1.4 Å with and without `min_size=1000`. A filtered registry
+can look exactly like absence of fit. If the public reader cannot tell
+why, record that gap.
+
+**Deliverable.** Keep a versioned BenchLab record with the input
+manifest, the three observations, the matches and verdicts, the cost
+record and a replay test. In a copy of a public observation, drop an
+expected link. Require a transfer failure while the independent check
+of native geometry still passes.
 
 **Done when** every profile has traceable results, including missing data
 and disagreements. At the first scientific discrepancy, preserve the
 input, reference and observations. Pause and review them with the
 maintainer before changing DFND or promotion rules.
 An unavailable measurement can be recorded without blocking the baseline.
+
+Before step 2, specify the question, public operation, required support,
+units, uncertainty, unavailable cases and [relation requirements](#5-deliver-each-accepted-result-from-a-feature-id)
+for each proposed result under #37 and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+Write its readback test first. Apply step 5 as each capability passes
+its controls, then repeat it across the complete registry.
 
 ### 2. Complete the common geometry and measurements
 
@@ -334,6 +390,11 @@ neighbors, split regions, parallel patches and isolated dry cells.
 Verify both dry depths, including an absent source, and wet invariance
 under the four dry policies. Extend the [contact controls](../../tests/test_dfnd_contact_controls.py)
 and [passage checks](../../tests/test_dfnd_contact_review.py).
+Replay the [shared-edge control](../pending_proposals/dfnd_shared_component_edges.md)
+on atoms 1 and 2 in the gates. The edge is blocked at both radii.
+Recover the detour at 1.00 Å and the separate owners at 1.40 Å.
+Add a control in which only a vertex is shared. Neither incidence
+establishes transit between wet components.
 
 #### 2b. Measure the selected support
 
@@ -345,7 +406,31 @@ aggregating over a component.
 **Check** that disjoint parts recover the whole within declared error.
 Count overlapping cuts once. Verify alternate units and that a proposed
 probe position is free and belongs to its claimed region. A centroid
-alone supplies no such guarantee.
+alone supplies no such guarantee. Replay the [island and box seams](shape_measurements.md#check-the-union-before-judging-the-centroid)
+on their fixed supports. Preserve the blocked centroid and separate
+free witness on the island. Test containment in the union of the boxes,
+including a negative control with a narrow gap.
+
+**Require both physical balances.** Fix the atom model, hull and spatial
+target. Use independent estimates with outward error bounds. A residual
+interval excluding zero requires review. An interval containing zero
+passes only within the width agreed before the run. A wider interval
+containing zero is unresolved.
+
+* [Volume across radii](feature_and_motif_development_plan.md#enclosed-volume-across-probe-radii).
+  Classify access in the entire hull before clipping to the target.
+  Count each open component once even if several mouths reach it.
+  Plot $V_{\rm fit}=V_{\rm ocean}+V_{\rm enclosed}$ as three curves
+  against probe radius. Fit and ocean-accessible volume cannot increase.
+  Enclosed volume can rise and fall. Recover the opened shell at 1.4 Å,
+  enclosure at 3.0 Å and loss of fit at 5.0 Å on the reference model.
+* [Moving wall](probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume).
+  At regular radii $-dV_{\rm fit}/dr=\sum_i A_i(r)$. Compare the loss
+  of fit volume over an interval with the independently integrated area
+  of exposed **expanded** atom spheres, including across transitions.
+  Exclude fixed hull and cut surfaces. Count coincident patches once.
+  Start with the ideal 5.3 Å tetrahedron over 0.70–0.90 Å (13.78214 Å²
+  at 0.80 Å), then test overlapping spheres and changes of connectivity.
 
 #### 2c. Measure body reach on demand
 
@@ -360,6 +445,38 @@ Recover the 38 reached cells without a shore and the 33 shore-bearing
 cells with zero sweep on the frozen meshes. Test exhaustion of the
 accuracy budget.
 
+**Can the probe reach the same space from disconnected components?**
+Extend the [within-component union](swept_union.md#which-union) to
+distinct finite components.
+For their [body sweeps](strict_contact_contract.md#body-reach-and-contact)
+$S_1,S_2$ on the same target, bound the exclusive parts, overlap and
+union. Require $|S_1\cup S_2|=|S_1|+|S_2|-|S_1\cap S_2|$ within the
+declared error. Preserve both owners of a shared part. For more components,
+measure the union directly or account for all multiplicities. Overlap
+alone establishes neither a center path nor containment.
+
+Use the [six-atom gates](../../topomt/data/systems/synthetic/separated_gates.pdb)
+as an analytic test in Å. These predictions use exact decimal inputs
+with $R=1.70$. Recheck the inequalities on the received model before
+comparison. Only 1.00 and 1.40 Å belong to the 21 profiles.
+
+* At 1.00 Å recover the connected passage. At 1.40 Å the centers
+  $(\pm1.35,0,1.98)$ lie inside tetrahedron B (atoms 1, 2, 3, 5).
+  Their minimum squared atom distance is $9.7429>3.10^2$.
+  Throughout the hull $|y|,|z|\le 2$. The squared distance to the
+  nearer of atoms 1 and 2 is $x^2+(2-|y|)^2+z^2\le x^2+8$, so no center
+  can cross $x=0$. Yet the midpoint lies strictly inside both probe
+  balls and B. This proves positive shared volume **inside a wet
+  carrier**, outside past-beach.
+* At 1.60 Å the centers $(\pm4,0,1.5)$ still fit. Every free center
+  satisfies $x^2>3.30^2-8=1.70^2$. The opposite sweeps are disjoint.
+* At the limiting radius $p=(8-R^2)/(2R)=511/340$ Å the same
+  bound gives $|x|>p$, excluding shared volume. Below that threshold
+  while $R+p\ge\sqrt{8}$, choose $\sqrt{(R+p)^2-8}<d<p$. Centers
+  $(\pm d,0,z)$ just below $z=2$ lie inside B, clear the four distant
+  atoms and have overlapping bodies. Keep this exact boundary test
+  separate from rounded probes.
+
 #### 2d. Attribute the boundary
 
 Recover support, limiting contact dimension, wall area and physical
@@ -368,13 +485,31 @@ lists. Keep public names and the lining criterion under review.
 
 **Check** the [three atom controls](#evidence-and-compatibility),
 including the opposite dry vertex. Recover each pocket's own wall by
-component and repeat the check from its feature ID in step 5.
+component and repeat the check from its feature ID in step 5. Reconcile
+the sum of disjoint atom patches with the moving wall in step 2b before
+converting areas to the original atom surfaces.
 
 **For all four steps**, report an unresolved result when a search or
 measurement exhausts its budget before reaching the requested precision.
-Preserve the bound obtained and its units. Compare physical quantities
-across meshes on identical spatial targets. Dry bank count, hop depth
-and past-beach volume depend on the chosen tessellation.
+Preserve the bound obtained and its units. Separate three sources of
+variation in every comparison.
+
+* **Numerical accuracy.** Compare backends on the same mesh, input and
+  policy. Check both graphs, incidence and bounds before changing meshes.
+* **Tessellation.** Replay the three [square bipyramid meshes](strict_contact_contract.md#what-survives-retriangulation).
+  Recover two components and two openings as dry cell counts change
+  from two to one to zero. Compare physical quantities on identical
+  spatial targets. Dry bank count, hop depth and past-beach volume
+  depend on the tessellation.
+* **Atomic model.** Replay [bounded radii](feature_and_motif_development_plan.md#access-under-bounded-atomic-radii)
+  on the ideal tetrahedron with $R_i=1.70\pm0.02$ Å. Require escape
+  at 1.30 Å, model-dependent access at 1.35 Å and enclosure at 1.40 Å.
+  Record both witnesses for model dependence separately from numerical
+  uncertainty.
+
+**Done for a measurement** when the positive and negative controls,
+relevant balances, ownership and uncertainty checks pass on its
+declared support. Keep unresolved targets outside the qualified scope.
 
 ### 3. Distinguish opening, passage and confinement
 
@@ -386,6 +521,9 @@ interior through changes in probe radius. Separate a trapped interior,
 loss of fit and an unresolved interval. Compare the tubes and lattices
 for communication between specified boundary portions and for lateral
 escape along a stated route. Both passage and local confinement can hold.
+Check a route that goes around a constriction. Recover the [winding
+transition](toroidal_circuit.md) inside a single void with no mouths.
+The component can survive while a route disappears.
 
 **Done when** the evidence identifies the supported intervals, bypasses,
 ambiguities and counterexamples. Freeze each proposed classification
@@ -399,9 +537,26 @@ graph predictions from mouth distances, bottom-up trees, first exits
 and uphill and downhill walks. Compare them with measured sections,
 radius-dependent accessibility and connected corridors using the
 [spatial itinerary](spatial_characterization_itinerary.md). Keep the
-shared-plane Y as a regression. Reserve a displaced unequal-arm fork
-and matched bend before tuning. Withhold their locations and arm
-directions. Include a blind arm, rejoining arm and chamber with windows.
+shared-plane Y as a regression, including the [failed localization
+tests](spatial_characterization_itinerary.md#5-locate-and-review-motifs).
+Retain the original 2.5 Å point and 4 Å witness tolerances. Agreement
+about arm incidence alone cannot validate a fork's position.
+
+* Reserve a displaced unequal-arm fork and matched bend before tuning.
+  Withhold their locations and arm directions. Contrast a blind arm
+  with a rejoining arm and a four-arm crossing with two nearby forks.
+  Distinguish a chamber served by windows from a branching passage.
+* Recover [two capacity cores and one depth core](feature_and_motif_development_plan.md#read-cores-and-saddles-on-the-parent-feature)
+  on the five-node tube. Locate the depth core at the throat. Repeat
+  the comparison on physical supports before assigning either motif.
+* For a [saddle between surface depressions](feature_and_motif_development_plan.md#depth-merge-tree-at-a-fixed-radius),
+  require continuity along the designated wall. Include a shorter
+  connection through the interior that misses the surface pass.
+
+Save the graph prediction before adding coordinates, then radius
+dependence and, if useful, walk statistics. For each addition report
+which ambiguous assignments it resolves, which regressions it causes
+and how much it costs on the same candidates.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
@@ -413,11 +568,20 @@ cannot distinguish a chamber, throat, subpocket, fork or bypass.
 Follow [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38) and the
 [component analysis API](../pending_proposals/dfn_component_analysis_api.md).
-For each result choose a descriptor, motif, evaluation, boundary,
-landmark or independently supported regional feature. A nested region
-needs a supported relation and its own extent. Preserve source atoms,
-units and provenance. Test filtering, parent links, rename, removal,
-copying, stale support and saved results.
+Review each result against the [relation contract](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
+
+| Evidence | What to deliver | Condition for separate registration |
+| --- | --- | --- |
+| A measurement or answer to a query | Descriptor on its owner, or evaluation with objective and inputs, such as a route between mouths | A new value or alternate route alone creates no new feature. |
+| Localized core, throat band or junction region | Motif with extent, method and uncertainty on the parent | A proposed landmark or internal boundary needs a reproducible point or boundary, its own meaning and a supported relation. Preserve the extent. |
+| Exterior opening | Physical aperture with owner and support | Register a `Mouth` only for an eligible parent under the catalogue rules. Verify both directions of the link. |
+| Delimited chamber or subpocket | Motif until independently supported as a region | Require its own extent, identity, validated family and acyclic `part_of` relation. The current boundary and point links cannot represent a nested 2D catalogue feature. |
+
+Test the relation endpoints, direction and permitted multiplicity.
+Shared atom support and overlapping sweeps do not establish containment
+or access. Preserve source atoms, units and provenance. Test filtering,
+parent links, rename, removal, copying, stale support and saved results.
+Keep unsupported relations in the study record pending schema review.
 
 **Done when** a reader can reproduce the answer or a documented
 unavailability from a feature ID without traversing the graph. Show a
@@ -433,12 +597,30 @@ and extend the baseline with near-threshold, ambiguous, multi-component
 and held-out controls. Run Python and Rust on the same strict inputs.
 Require matching physical ownership and agreement within prespecified
 measurement tolerances. Compare the dry graph on the same mesh.
-Set resource and precision budgets before running the panel. Record
-elapsed time and peak memory separately for detection and each optional
-analysis. Verify that basic detection skips body-sweep integration
-and stochastic analysis.
 Verify the built package and executable examples before claiming general
 support.
+
+#### Cost and reuse
+
+Start with one worker and bounded library threads. Record hardware,
+software versions, backend, worker count, wall time and peak resident
+memory including subprocesses. Set time, memory and precision budgets
+before each run. Stop safely on resource pressure and retain partial
+bounds. Starting with the first profile, distinguish four costs.
+
+1. Basic detection, with separate times for mesh, connectivity,
+   registration and public reading.
+2. Requested measurements, including volumes, wall atoms and body reach.
+3. Optional route searches, radius series and stochastic analyses.
+4. Offline reference construction and verification.
+
+Verify that basic detection skips sweep integration and stochastic
+analysis. Before adding work to this path, specify the acceptable
+overhead using the baseline. Compare repeated cold and warm runs on
+the same inputs and machine. Test reuse against fresh computation.
+Invalidate incompatible results when the source, selection, frame,
+units, mesh, query, support, method version or required precision
+changes. A cached bound must meet the requested accuracy.
 
 #### Coverage matrix
 
@@ -457,14 +639,30 @@ Wall area for that absent region is inapplicable. A missing area for
 the existing void at 1.4 Å is unavailable. Freeze the applicable checks
 before the run.
 
-For each family and capability, divide the number of passing checks
-by the number of applicable checks. Include discrepancies, pending,
-unavailable and unresolved checks in the denominator. Leave coverage
-undefined when no checks apply. Report exclusions explicitly and
-version any change of scope. A capability
-also needs a negative or ambiguous control and an executable public
-example before acceptance. Keep this coverage separate from the two
-research counters and the 21-profile baseline inventory.
+**Count profiles and systems separately.** In the [frozen audit](../../docs/content/benchlab/synthetic/artifacts/public_projection_audit_v1.json)
+the two lattices account for 98 of 112 physical openings and 49 of 63
+registered mouths. Counting every opening as an independent success
+would give two systems most of the weight.
+
+1. Preserve all finding-level observations. For each family, capability
+   and applicable profile, count one check. It passes only if every
+   required finding or absence and every required run passes. Look for
+   missing, extra, duplicate and wrongly assigned findings. Keep each
+   failure visible. Additional backends, policies and filters contribute
+   evidence to that check without increasing its weight.
+2. Show passing profiles over applicable profiles. Include pending,
+   unavailable, unresolved and discrepant checks in the denominator.
+   Also report the mean of the within-system fractions, giving each
+   eligible system equal weight regardless of its number of probes.
+   Define system IDs in advance. Show counts, exclusions and reasons.
+   Leave an empty denominator undefined. Version changes of scope.
+3. Report public access, physical agreement, robustness and precision
+   separately, distinguishing molecular runs from adapter-only tests.
+   Include a negative or ambiguous control and an executable public
+   example before accepting a capability. A high fraction cannot clear
+   a scientific discrepancy. These figures describe coverage of the
+   stated panel. They do not estimate general scientific confidence or
+   change the two research counters.
 
 #### Review of defaults
 
