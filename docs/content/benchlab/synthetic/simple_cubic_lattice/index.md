@@ -63,6 +63,20 @@ without counting any patch twice. The two end regions where paths can
 switch lanes belong to the whole crossing. This analysis preserves the
 single registered `Percolating` feature.
 
+## Do four windows meet at one junction?
+
+With the 1.875 Å probe, lower a floor from the top of the block.
+Until the floor reaches 1.875 Å depth the windows are separate.
+At that depth contact still blocks passage. Just beyond it a probe
+can take any of **four lateral passes**. All six pairs communicate,
+including the diagonals. A single change in connectivity can therefore
+come from several places.
+
+In the [window notebook](top_sweep.ipynb) we shorten the spacing along
+one axis by 0.078125 Å. The four windows now connect in two stages
+about 0.051 Å apart. The [predictions](sweep_protocol.md) explain
+why a coarse sweep makes these different geometries look alike.
+
 ## Check the result
 
 The [predictions](protocol.md) came before the DFND run. The lateral
@@ -81,8 +95,10 @@ To inspect the study offline, keep the {download}`sphere model <input_v1.json>`,
 {download}`checked observations <results_v1.json.gz>`,
 {download}`system notebook <system.ipynb>`,
 {download}`DFND notebook <dfnd.ipynb>`,
-{download}`route profiles <lanes_v1.json.gz>` and
-{download}`route notebook <lanes.ipynb>` together in one directory.
+{download}`route profiles <lanes_v1.json.gz>`,
+{download}`route notebook <lanes.ipynb>`,
+{download}`window sweep <sweep_v1.json.gz>` and
+{download}`window notebook <top_sweep.ipynb>` together in one directory.
 
 ```{toctree}
 :hidden:
@@ -92,4 +108,6 @@ system
 dfnd
 lanes_protocol
 lanes
+sweep_protocol
+top_sweep
 ```

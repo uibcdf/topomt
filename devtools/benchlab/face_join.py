@@ -37,9 +37,7 @@ def _face(model, bounds, atlas):
 
 
 def _top_anchors(atlas, face):
-    """Select the highest minimum power vertex in each of two free top pieces."""
-    if len(face.pieces) != 2:
-        raise ValueError('Expected exactly two free pieces on the top face')
+    """Select the highest minimum power vertex in each free top piece."""
     best: dict[tuple, tuple] = {}
     for i, vertices in face.cells.items():
         for v in vertices:
@@ -48,18 +46,24 @@ def _top_anchors(atlas, face):
                 score = (-atlas.power(v, i), v)
                 if key not in best or score < best[key]:
                     best[key] = score
-    a, b = sorted(point([x / atlas.scale for x in v]) for _, v in best.values())
-    return a, b
+    if len(best) != len(face.pieces):
+        raise ArithmeticError('Missing free vertex on the top face')
+    return tuple(sorted(point([x / atlas.scale for x in v]) for _, v in best.values()))
 
 
 class _Barrier:
     """Check full coverage of one vertical separator above any floor."""
 
+    @staticmethod
+    def midplane(a: tuple, b: tuple) -> tuple[int, F]:
+        """Identify the same separator across multiple pairs."""
+        axis = max((0, 1), key=lambda i: abs(a[i] - b[i]))
+        return axis, (a[axis] + b[axis]) / 2
+
     def __init__(self, atlas, bounds, a, b):
         self.scale = atlas.scale
         self.atlas = atlas
-        self.axis = max((0, 1), key=lambda i: abs(a[i] - b[i]))
-        self.level = (a[self.axis] + b[self.axis]) / 2
+        self.axis, self.level = self.midplane(a, b)
         plane = atlas.polygon(_rectangle(bounds, self.axis, self.level, atlas.scale))
         self.highest_free = max((v[2] for v in plane.labels), default=None)
         # Squared distance is convex on an owner's polygon. A clipped
@@ -148,6 +152,8 @@ class FaceJoin:
         atlas = _atlas(model)
         face = _face(model, bounds, atlas)
         if a is None and b is None:
+            if len(face.pieces) != 2:
+                raise ValueError('Expected exactly two free pieces on the top face')
             a, b = _top_anchors(atlas, face)
         elif a is None or b is None:
             raise ValueError('Supply both anchors or neither')
