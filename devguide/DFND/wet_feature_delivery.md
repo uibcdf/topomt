@@ -88,6 +88,46 @@ enrichments because a carrier can support more than one component.
 
 ## Which boundary atoms belong to this finding?
 
+### Three questions per atom
+
+Use the [three observations already planned](strict_contact_contract.md#which-atoms-line-the-component)
+and [tested on small systems](limiting_contacts.md) as the starting point
+for the reader. The following terms describe roles. Public field names
+and the positive-area convention still need review under #180.
+
+| Proposed term | Question for one wet component at one probe radius |
+| --- | --- |
+| **Support atoms** | Which atoms are vertices of the tetrahedra supporting this component? |
+| **Lining atoms** | Which atoms form the wall of the space available to the probe center? Retain the extent and dimension of each contribution on the expanded sphere. |
+| **Contactable atoms** | Which atoms can the spherical probe touch in the limit from this component? Locate the contact on the original atom. |
+
+Use *lining atoms* in reader-facing English, with the feature specified
+where useful, as in *atoms lining the pocket*. The term is familiar in
+[cavity studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC2582456/) and
+[pathway analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3475669/).
+State the selection rule for each method. The positive-area criterion
+below is a proposal for strict DFND. Preserve earlier uses of *lining*
+with their original definitions. Introduce *contactable atoms* in prose
+as *atoms the probe can touch*. A measured contact in a supplied pose
+belongs to a separate evaluation.
+
+For a component $C$ and probe radius $p$, the common geometric test is
+$x\in\overline C$ and $\lVert x-a_i\rVert=R_i+p$. The limiting center $x$
+and the [physical contact point](limiting_contacts.md#definition-and-units)
+are different locations for the same tangency. If any such point counts
+as a boundary contribution, the last two atom sets coincide. Under the
+[positive-area proposal](../pending_proposals/dfnd_channel_wall_evidence.md#proposal-after-checking-the-inner-windows-15-december-2026),
+the lining selection includes only patches. Contactable atoms also include
+those with only a curve or isolated point. Preserve dimension and area so
+either interpretation can be recovered from the same evidence.
+
+Carrier membership is independent of this test. Nor does reaching an atom
+from $C$ imply entry from the exterior. A probe placed in a void can have
+contactable atoms. Candidate lists and contacts in a particular ligand
+pose have separate uses below.
+
+### Evidence and compatibility
+
 Preserve [each role](../topography_conceptual_contract.md#3-spatial-support-and-representation)
 independently, keyed by input atom, parent, support, probe and frame.
 Roles can overlap. A single list or a sequence of nested selections loses

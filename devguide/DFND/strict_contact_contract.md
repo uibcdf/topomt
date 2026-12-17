@@ -151,6 +151,11 @@ itself become wet. Counts of beaches need not be monotone.
 
 ### Which atoms line the component?
 
+The [three questions per atom](wet_feature_delivery.md#three-questions-per-atom)
+relate mesh support, the boundary for centers and probe contact to the
+proposed reader vocabulary. Preserve the contact dimension even when
+two selections contain exactly the same atoms.
+
 Keep three pieces of evidence per atom. Mesh support records original
 vertices. A delimiting wall patch lies on the sphere of radius $R_i+p$
 in the closure of admissible centers of the specified component.

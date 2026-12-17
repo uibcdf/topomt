@@ -118,15 +118,21 @@ a registered feature or a proposed motif wherever those measures exist.
 Keep these roles separate:
 
 - **Structural support:** the primitives that define the region or boundary.
-- **Delimiting atoms:** `atom_indices`, with their declared lining/tangent role.
-- **Probe-accessible atoms:** the interaction surface for a particular probe.
+- **Support atoms:** the source atoms defining these primitives. For a
+  DFND regional parent, `atom_indices` records carrier vertices. Preserve
+  the declared role on other methods and boundaries.
+- **Lining atoms:** atoms delimiting the space available to the probe
+  center. State the method's wall criterion and the dimension of the
+  contribution when known.
+- **Contactable atoms:** possible contact on the original atoms from the
+  stated component, including a limiting tangency under strict clearance.
 - **Contacted atoms/sites:** the subset selected by a particular contact rule.
 
 DFND's `accessible_atom_indices` is the compatibility union of carrier
 atoms and any additional dry-coast candidates. Physical reach, limiting
 contact and positive wall area each require evidence from the specified
 component. A ligand pose has its own contact evaluation. Preserve the
-[boundary atom roles and controls](DFND/wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
+[three questions per atom](DFND/wet_feature_delivery.md#three-questions-per-atom)
 when reading the [native fields](../topomt/dfnd/components.py).
 Evaluations must declare which support and atom role they use.
 Do not call a loose neighborhood query geometric feature membership.
