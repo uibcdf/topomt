@@ -13,6 +13,28 @@ needs its own evidence by family. The [spatial itinerary](spatial_characterizati
 supplies individual experiments. The [registry contract](../topography_conceptual_contract.md)
 governs identity, measurements and relations.
 
+## How this helps drug design
+
+When two subpockets have similar volumes, what can a researcher learn
+from their accessibility and the chemistry of their walls? Use this
+question to prioritize the information available from a feature ID.
+
+* **Where is there room?** Report the extent of each subpocket and
+  distinguish local fit from access through a specified opening.
+* **Which atoms face that space?** Tie [chemical characterization](../pending_proposals/topographic_physicochemistry.md)
+  to the stated [atom role](#three-questions-per-atom) and spatial support.
+  Show which parts of the wall contribute to a polarity estimate.
+* **What does a particular ligand occupy or contact?** Keep the
+  [pose evaluation](../topography_conceptual_contract.md#7-contextual-contact-and-occupancy-evaluations)
+  separate from what a spherical probe can reach.
+
+Synthetic controls establish the meaning of the measurements. After
+that phase, [study #191](../pending_proposals/dfnd_fragment_subpocket_accessibility.md)
+will test whether accessibility adds information beyond volume and an
+existing detector score when ranking experimentally occupied subpockets.
+Report a null result or a loss as well as a gain. An observed fragment
+position alone cannot establish its entry route or binding affinity.
+
 ## What works today
 
 The [dispatcher](../../topomt/get_topography.py) defaults to `pocketeer`.

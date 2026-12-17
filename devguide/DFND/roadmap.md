@@ -1,5 +1,11 @@
 # DFND Roadmap
 
+**The long-term goal is to use TopoMT for drug design.** Prioritize
+measurements that help a researcher distinguish candidate regions of a
+binding site and explain what evidence supports that distinction.
+The [wet feature plan](wet_feature_delivery.md#how-this-helps-drug-design)
+connects the synthetic controls to a test of that scientific value.
+
 **Current work, 2026-12-16.** Start with [wet features from DFND to Topography](wet_feature_delivery.md)
 and the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
 The [spatial characterization itinerary](spatial_characterization_itinerary.md)
