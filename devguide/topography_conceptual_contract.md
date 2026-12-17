@@ -122,9 +122,13 @@ Keep these roles separate:
 - **Probe-accessible atoms:** the interaction surface for a particular probe.
 - **Contacted atoms/sites:** the subset selected by a particular contact rule.
 
-DFND's `accessible_atom_indices` includes the lining and past-beach atoms. This
-is a probe-accessibility statement, not proof that an arbitrary ligand contacts
-every listed atom. Evaluations must declare which support/atom role they use.
+DFND's `accessible_atom_indices` is the compatibility union of carrier
+atoms and any additional dry-coast candidates. Physical reach, limiting
+contact and positive wall area each require evidence from the specified
+component. A ligand pose has its own contact evaluation. Preserve the
+[boundary atom roles and controls](DFND/wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
+when reading the [native fields](../topomt/dfnd/components.py).
+Evaluations must declare which support and atom role they use.
 Do not call a loose neighborhood query geometric feature membership.
 
 The legacy `dimensionality` indexes (0D/1D/2D) remain separate from the geometric

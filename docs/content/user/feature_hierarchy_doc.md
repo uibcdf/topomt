@@ -26,6 +26,18 @@ exclude the probe center. Changing how neighboring cells are grouped can
 change the number of banks while the same passage stays open. A bank
 alone establishes neither a protrusion nor the lining atoms of a pocket.
 
+## Which atoms form the wall?
+
+DFND records the atoms at the vertices of a finding's supporting
+tetrahedra. Only some of those atoms may line the wall. In
+[separated gates](../benchlab/synthetic/separated_gates/index.md), the two
+pockets at 1.4 Å have the same six supporting atoms. Only four atoms
+per pocket contribute a positive contact area, with two in common.
+An atom outside a wet tetrahedron can also limit the probe.
+The native `accessible_atom_indices` lists candidates. Measuring
+contact from a particular pocket requires a separate geometric check.
+See [where the probe body can reach](../dfnd/measurements.md).
+
 ## Can a passage also confine a probe?
 
 Yes. A probe can cross a tube from end to end while the walls restrict

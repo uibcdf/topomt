@@ -1,6 +1,6 @@
 # Development plan for topographic features and motifs from the DFN
 
-**Status, 2026-12-14.** Stages 1–4 have passed on their declared
+**Status, 2026-12-16.** Stages 1–4 have passed on their declared
 controls. Stage 5 now combines graph evidence with measurements on
 physical supports. Follow the [spatial characterization itinerary](spatial_characterization_itinerary.md)
 for the order of experiments. A plane through a wet node now has
@@ -39,11 +39,13 @@ records a second kind of spatial relationship inside the same convex hull.
 
 ## Implementation handoff
 
-**Stage 5, current experiment.** Resume [shape on a fixed support](shape_measurements.md#resume-here)
-and the [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
-under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
-The five-mesh comparison is recorded. Keep the island and the two
-box seams open. Preserve the graph predictions for every case.
+**Stages 5 and 6.** Use the [wet feature delivery plan](wet_feature_delivery.md)
+to review each family from strict DFND to the public registry. Start with
+the public baseline and preserve the separate atom roles and coast
+measurements. The [BenchLab handoff](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+records the common-plane Y result under [Forgejo #179](https://git.uibcdf.org/MolI/topomt/issues/179).
+Keep the island and the two box seams from the [fixed-support study](shape_measurements.md#resume-here)
+open. Preserve the graph predictions for every case.
 
 **Evidence leading to this experiment.** The sequence below records
 the questions as they arose and the controls that followed.

@@ -1,6 +1,7 @@
 # DFND Roadmap
 
-**Current work, 2026-12-14.** Start with the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
+**Current work, 2026-12-16.** Start with [wet features from DFND to Topography](wet_feature_delivery.md)
+and the [BenchLab checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation).
 The [spatial characterization itinerary](spatial_characterization_itinerary.md)
 orders the experiments within the open [feature and motif stages](feature_and_motif_development_plan.md)
 and identifies inputs to the [probe studies](probe_thermodynamics_and_kinetics.md#spatial-inputs-from-the-dfn).

@@ -21,7 +21,7 @@ The steps below subdivide open work. They earn no additional percentage.
 | [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | [Passed on analytic controls, gates and paired tubes](local_moments.md) |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | [Passed on the registered controls](shape_measurements.md) |
 | [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. Widest routes on the [bend](automatic_corridor.md) and [helix](helical_corridor.md), a [closed circuit](toroidal_circuit.md) and [connected sections](transverse_apertures.md). Localization and walls remain |
-| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Proposed |
+| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Partial. Shared-plane Y control passed. Automatic localization and [public delivery](wet_feature_delivery.md) remain open. |
 
 ### What we already have
 
@@ -448,9 +448,17 @@ and their incident corridors before revealing the reference origin.
 all three starting cuts and both spacings recover the same incident
 arms. Neither thinning order gives a unique boundary. Changing the
 step shifts more space than changing the order. The [checkpoint](notebook_laboratory_checkpoint.md#where-to-resume-implementation)
-records the original location failures, free extents and the next
+records the original location failures, free extents and the
 control using common plane positions. Keep the mean and the full
 reconstructed volume separate when testing a center.
+
+**Common-plane control, 16 December 2026.** The [same planes](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#does-the-fork-move-when-both-cuts-use-the-same-planes)
+remove the observed order difference at all three spacings. The
+western sections needed a follow-up connectivity proof. End the
+spacing experiment here. Keep the original failed location tests.
+Use a held-out unequal-arm junction and a matched bend for the next
+selector test. First review what a reader can already recover in the
+[wet feature panel](wet_feature_delivery.md#recommended-order-and-stopping-rules).
 
 | Question | Controls and decision |
 | --- | --- |

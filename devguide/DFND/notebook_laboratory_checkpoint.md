@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts, spatial extent and automatic localization remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts agree on common planes. Automatic localization and family-specific public delivery remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -26,6 +26,15 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
 ## Where to resume implementation
+
+**Current handoff, 16 December 2026.** For the complete path from strict
+DFND to `Topography` start with the [wet feature delivery review](wet_feature_delivery.md).
+Reconcile each family against the public object and the physical
+reference. Include [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
+and the [distinct atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
+Reuse [the existing twelve profiles](../../docs/content/benchlab/synthetic/public_projection_audit.md).
+Do not infer public coverage from the two research counters. The
+[Y spacing control](#common-planes-on-the-y) is complete for this geometry.
 
 **Strict DFND, 2026-12-15.** Start with the [three descriptions and
 remaining checks](strict_contact_contract.md). The explicit
@@ -412,14 +421,85 @@ original graph and download archive. The site check verified 482
 pages and 179725 local links. Retain #179 and the [normal checkpoint](../forgejo_receiving_2026_11_20.md)
 for full-suite, installed-package and CI evidence.
 
-**Next.** Under #179 separate the effect of plane spacing from the
-grid origin. Both current grids begin at their own cut mean. Freeze
-a comparison with the same plane positions for both orders, then
-bound the limiting exclusive section in each direction. Retain a
-failed or nonpersistent section. Compare the resulting spatial
-differences before proposing a center. Keep the two-arm control,
-the original landmark tests, differently oriented openings and the
-open groove interpretation. General localization is still open.
+### Common planes on the Y
+
+**16 December 2026, #179.** [Protocol](../../docs/content/benchlab/synthetic/branched_tube_y/common_planes_protocol.md)
+`5b68688` fixes the grid origin at each opening. The
+[follow-up](../../docs/content/benchlab/synthetic/branched_tube_y/section_limit_protocol.md)
+`8b40f82` follows the first two-piece observations beyond both western
+support bounds. The [notebook](../../docs/content/benchlab/synthetic/branched_tube_y/common_planes.ipynb)
+and [study](../../devtools/benchlab/y_common_planes.py) at `fe7ca77` keep
+both failures. Compare the two thinned cuts at 2.4 Å. The same 85
+local witnesses and four hull witnesses check against the independent
+partition. Each reconstruction has one connected central part without
+original exits and three caps, each assigned its own opening.
+
+| Direction | Limiting non-arm regions for 7 / 8 | Support bounds (Å) | Upper end of first usable bracket (Å) |
+| --- | --- | --- | --- |
+| East | 59 / 59 | 1.763754 / 1.763754 | 1.763754 |
+| West | 27 and 43 / 45 | 3.789943 / 3.812604 | 3.918124 |
+| North | 55 / 55 | 5.740670 / 5.740670 | 5.740670 |
+
+Values are rounded. The eastern lower endpoint has two pieces.
+The eligible side passes. In the west the two pieces join after
+both limits. The fixed transverse separating sheet and direct
+connections to a common line were inconclusive. Preserve these
+attempts. Bisection supplies a bracket, with width below
+1.17 × 10⁻¹⁰ Å. It cannot prove the first transition.
+
+**Additional test after the failed attempts.** The [section checker](../../devtools/benchlab/section_persistence.py)
+uses the independently verified power cells. For each height interval
+discard edges covered by one ball. Require every remaining clipped
+edge to be free and span the entire interval for the chord test. Its
+section vertex moves linearly. At any one height, the free polygon
+edges of the slice skeleton suffice for connectivity. They occur
+among the chords of the moving vertices.
+
+* For the lower exclusion, remove a chord only if one fixed fraction
+  along it lies inside the same closed ball at both ends of the
+  interval. Convexity blocks every intermediate chord. Even the
+  remaining graph is disconnected in both western blocks from the
+  smaller competing bound to the lower bracket endpoint.
+* For persistence, retain a chord only if its four endpoint positions
+  admit a strict separating plane for each expanded ball. Their convex
+  hull contains every intervening chord. These links alone connect
+  all vertices over both western blocks for 0.5 Å above the bracket.
+  East and north use the common-line test. A failed sufficient test
+  alone leaves the corresponding interval unresolved.
+
+| Mouth-anchored step | Free volume in either central box (Å³) | Symmetric difference between orders (Å³) |
+| --- | ---: | ---: |
+| 1 or 0.5 Å | 29.907347 | 0 |
+| 0.01 Å | 28.372969 | 0 |
+| Upper ends of the three brackets | 28.339444 | 0 |
+
+All boundary layers together contain less than 1.284 × 10⁻⁸ Å³ even
+including solid space. The zero differences above refer to identical
+chosen boxes. The limiting locations are bounded. The known origin is
+inside and all distal anchors outside. All three original trial centers
+still fail at 2.5 Å. The 1.4 Å bend retains two arms and its separate
+pocket. End this spacing experiment here. For further localization
+reserve a displaced unequal-arm Y and a matched bend. Withhold their
+axes and center before choosing a selector.
+
+Reuse the shared certificate above with a fresh private `T`.
+
+```bash
+D=/fast_data_2/MolI/topomt/local_data/benchlab
+python -m devtools.benchlab.y_common_planes "$T/planes.json.gz" --certificate "$D/catalog-topology-2026-12-05/branched_tube_y/2_4/certificate.json"
+```
+
+On one idle-priority CPU the study used 88.22 s elapsed and 324344 KiB
+peak RSS. A test run including certificate generation reached the 148 s
+budget. Keep full certificate replay in the study. Routine tests use
+small exact controls and rebuild the limiting Y caps. The focused
+geometry and public panel passed 106 tests. The contact, reader and
+governance run passed 67, with overlap. Ruff and scoped mypy passed.
+The notebook ran separately. Single-worker Sphinx passed with missing
+documentation extensions exposed temporarily from `topomt-dev`.
+No DFND runtime, defaults, registration or atom selection changed.
+Keep #179 and #180 open. Full-suite, Rust replay for this follow-up,
+installed-package and CI evidence follow the [normal checkpoint](../forgejo_receiving_2026_11_20.md).
 
 **Earlier contact review, 2026-12-15.** See
 [wet and dry contacts, coast and probe reach](dry_contacts_and_probe_reach.md)

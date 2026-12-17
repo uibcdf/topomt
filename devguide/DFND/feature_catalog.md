@@ -48,6 +48,11 @@ A wet component lined by multiple dry banks can acquire an interface descriptor.
 
 ## Boundary (1D, children of a feature)
 
+For the [boundary roles](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach),
+distinguish carrier classes, wet–dry polygons, probe-body reach and
+limiting atom contacts. These observations can describe a parent
+without creating a boundary child.
+
 Component correspondence: a **face cluster** on a component's boundary.
 
 | Component element | Generic | Refined leaves | Status |

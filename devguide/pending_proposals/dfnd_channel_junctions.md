@@ -55,9 +55,12 @@ positions still fail the original location test. The free volume
 that changes between grids exceeds the effect of the thinning order
 in this experiment. The [tests](../../tests/test_y_cut_extent.py)
 rebuild the central components and reject crossed mouth identities.
-Preserve #179 for the shared-grid control, localization and spatial
-support. The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation)
-records the measured extent and replay command.
+The [common-plane control](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#does-the-fork-move-when-both-cuts-use-the-same-planes)
+now removes the order difference on this Y. Both western supports
+still require two separate patches to join before a section can
+qualify. Keep #179 partial for automatic localization and transfer.
+The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+records the measured extent and replay commands.
 
 ## What
 
