@@ -95,6 +95,9 @@ With `shared_faces`, you can also request the [volume of one wet feature](measur
 The 1.4 Å void has a positive center volume even though it has no mouth.
 The feature query gives numerical bounds for the received geometry.
 The sampling intervals above describe variation across random draws.
+To check whether the mean position admits a probe, request the
+[centroid and its location](measurements.md#where-the-mean-lies).
+Enclosure alone does not settle that question.
 
 ## Optional: reproduce and inspect the result
 

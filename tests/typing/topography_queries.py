@@ -50,6 +50,9 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     volume = topo.get_feature_center_volume('POC-1')
     assert_type(volume['regions'][0]['atom_indices'], list[int])
     assert_type(volume['regions'][0]['witness_nm'], list[str])
+    center = topo.get_feature_center_volume('POC-1', include_centroid=True)['centroid']
+    assert_type(center['component_id'], int | None)
+    assert_type(center['witness_region_id'], int)
     assert_type(contacts['cells'][0]['region_ids'], list[int])
     assert_type(contacts['pieces'][0]['polygon_nm'], list[list[str]])
     assert_type(contacts['pieces'][0]['passages'][0]['mouth_id'], str | None)

@@ -65,9 +65,41 @@ volume. Check the status at the level you use. Bounds apply before
 display rounding or unit conversion. Uncertainty in atomic radii or
 coordinates needs a separate study.
 
-Use the rational coordinates in `witness_nm` for a free position in a
-region. That position can lie far from the centroid. Measuring volume
-adds work only when requested and leaves feature assignments unchanged.
+Each region has a free point in `witness_nm`. Measuring volume adds
+work only when requested and leaves feature assignments unchanged.
+
+## Where the mean lies
+
+Pass `include_centroid=True` to the volume query to obtain the
+[centroid of the selected feature](../user/reading_topography.md#can-i-place-the-probe-at-the-centroid).
+Give equal weight to equal volumes of allowed center positions. For
+local regions $R_j$ the centroid is
+
+$$\bar x=\frac{\sum_j \int_{R_j} x\,dx}{\sum_j V(R_j)}.$$
+
+The calculation adds signed moments in the captured frame before
+dividing. Within each power cell, the gradient of half the positive
+power equals $x-c_i$ wherever the probe fits. Integrating this
+gradient gives a surface integral. Equal values on a power bisector
+cancel across its two sides. Carrier faces and the contribution
+of each atom center weighted by its piece's volume remain.
+
+Read `centroid['status']` for precision and `centroid['location']` for
+placement. A bounded centroid has a coordinate enclosure at most
+$10^{-9}$ nm wide on each axis. An unresolved numerical result has
+no coordinates. For a bounded result the following checks apply.
+
+| Location | Can the reported mean serve as a probe position in this feature? |
+| --- | --- |
+| `free` | Yes. The entire enclosure is free and belongs to the requested component. |
+| `blocked` | No. The enclosure lies in or on an expanded atom. |
+| `other_component` | The probe fits in a different component. Its ID is in `centroid['component_id']`. |
+| `unresolved` | The calculation could not establish membership for the entire enclosure. |
+
+The `witness` quantity retains the rational nm position of the lowest
+region ID in this parent. Its `witness_region_id` links to the source
+tetrahedron. This choice gives one free point without ranking points
+by clearance or suitability for binding.
 
 ## When the body crosses a blocked face
 

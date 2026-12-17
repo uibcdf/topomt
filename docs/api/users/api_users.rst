@@ -32,6 +32,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Common polygons incident on a strict DFND parent's carriers, the parent's passages and any associated mouth IDs.
    * - ``topography.get_feature_center_volume(feature_id)``
      - Probe-center volume of a strict DFND parent inside the atomic-center hull. Returns bounds for the feature and its individual regions, including separate contributions from shared tetrahedra.
+   * - ``topography.get_feature_center_volume(feature_id, include_centroid=True)``
+     - Also return the volume centroid, bounds, membership in the requested feature and a separate free probe position.
    * - ``topography.dfnd.get_face_contacts()``
      - Full strict DFND subdivision with original faces, solid cells, dry contacts, blocked support, physical openings and passages for every owner.
    * - ``topography.get_channel_mouth_profile(channel_id)``

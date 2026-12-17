@@ -98,6 +98,60 @@ def _edge_flux(left, right, normal, radius):
         yield endpoint, lo, hi
 
 
+def _scaled(pair, factor):
+    lo, hi = pair
+    return (lo * factor, hi * factor) if factor >= 0 else (hi * factor, lo * factor)
+
+
+def _first_primitive(q, a, d, k):
+    """Bound the primitive of 8 times the planar first-moment weight."""
+    if not q:
+        return F(0), F(0)
+    lo, hi = _scaled(_root(q), (d + 2 * k + q / (3 * a)) / a)
+    if k < 0:
+        angle = _atan_root(q / (a * d))
+        scale = _root(1 / (a * d))
+        lo += k**2 * angle[0] * scale[0]
+        hi += k**2 * angle[1] * scale[1]
+    return lo, hi
+
+
+def _first_flux(left, right, normal, radius):
+    """Yield the coefficient of the outward normal in each endpoint's moment."""
+    edge = sub(right, left)
+    orientation = dot(left, cross(edge, normal))
+    # A plane through the atom has zero volume flux but can shift the mean.
+    if not orientation:
+        return
+    n2 = dot(normal, normal)
+    a, b = dot(edge, edge), dot(left, edge)
+    d = orientation**2 / (a * n2)
+    k = dot(left, normal) ** 2 / n2 - radius**2
+    cut = max(F(0), -a * (d + k))
+    origin = _first_primitive(cut, a, d, k)
+    for endpoint, v, sign in ((0, b, -1), (1, b + a, 1)):
+        if v * v <= cut:
+            continue
+        lo, hi = _first_primitive(v * v, a, d, k)
+        factor = sign * orientation / (8 * n2)
+        yield (
+            endpoint,
+            _scaled((lo - origin[1], hi - origin[0]), factor if v > 0 else -factor),
+        )
+
+
+def _add_vector(row, direction, coefficient):
+    """Keep the denominator bounded after applying the full vector factor."""
+    for axis, factor in enumerate(direction):
+        if factor:
+            lo, hi = _scaled(coefficient, factor)
+            lower, upper = row[axis]
+            row[axis] = (
+                lower + F(floor(lo * _SCALE), _SCALE),
+                upper + F(ceil(hi * _SCALE), _SCALE),
+            )
+
+
 def _facets(vertices, planes):
     """Recover outward cycles from exact carrier and owner halfspaces."""
     seen = set()
@@ -113,7 +167,7 @@ def _facets(vertices, planes):
         p, q, r = cycle[:3]
         if dot(cross(sub(q, p), sub(r, p)), normal) < 0:
             cycle = cycle[::-1]
-        yield normal, cycle
+        yield plane, cycle
 
 
 def _local_owners(atlas, support, planes, graph, members):
@@ -140,14 +194,15 @@ def _local_owners(atlas, support, planes, graph, members):
     return owners
 
 
-def _cell_volumes(atlas, ids, graph, members):
-    """Integrate all siblings together, retaining disjoint contributions in nm³."""
+def _cell_integrals(atlas, ids, graph, members, *, first=False):
+    """Integrate each sibling's volume and optional signed first moments in nm."""
     planes = list(atlas.planes(ids).values())
     if not planes:
         raise ValueError('A flat carrier cannot contain a wet region')
     support = atlas._build(ids)
     owners = _local_owners(atlas, support, planes, graph, members)
     bounds = {rid: (F(0), F(0)) for rid in members}
+    moments = {rid: [(F(0), F(0))] * 3 for rid in members} if first else {}
     partition = F(0)
     for i, vertices in support.cells.items():
         if len(vertices) < 4:
@@ -161,7 +216,13 @@ def _cell_volumes(atlas, ids, graph, members):
         shifted = {
             p: tuple(F(x, atlas.scale) for x in sub(p, center)) for p in vertices
         }
-        for normal, cycle in _facets(vertices, cuts):
+        if first:
+            origin = tuple(F(x, atlas.scale) for x in center)
+        for plane, cycle in _facets(vertices, cuts):
+            normal = plane[0]
+            # On internal power bisectors the two sites have identical
+            # positive power and opposite normals in the same free region.
+            carrier_face = first and plane in planes
             # Accumulate six times the signed cell volume in lattice units.
             for j in range(1, len(cycle) - 1):
                 partition += dot(cycle[0], cross(cycle[j], cycle[j + 1]))
@@ -174,10 +235,18 @@ def _cell_volumes(atlas, ids, graph, members):
                     rid = owners[support.labels[(a, b)[endpoint]]]
                     lower, upper = bounds[rid]
                     bounds[rid] = lower + lo, upper + hi
+                    if first:
+                        _add_vector(moments[rid], origin, (lo, hi))
+                if carrier_face:
+                    for endpoint, pair in _first_flux(
+                        shifted[a], shifted[b], normal, radius
+                    ):
+                        rid = owners[support.labels[(a, b)[endpoint]]]
+                        _add_vector(moments[rid], normal, pair)
     p, q, r, s = (atlas.xyz[i] for i in ids)
     determinant = abs(dot(sub(q, p), cross(sub(r, p), sub(s, p))))
     if partition != determinant:
         raise ArithmeticError('Power cells do not partition the original tetrahedron')
     if any(hi <= 0 for lo, hi in bounds.values()):
         raise ArithmeticError('Nonpositive upper bound for a strict wet region')
-    return bounds
+    return bounds, moments

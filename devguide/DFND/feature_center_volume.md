@@ -51,9 +51,10 @@ region IDs, source atom indices, result, mesh, frame, probe and units.
 Every volume carries bounds. Report insufficient precision separately
 from unsupported input. A missing parent or invalid captured support
 cannot yield a volume of zero. This evaluation creates no new feature.
-It leaves the body sweep, centroids, surface areas and the two physical
+The [next delivery](feature_centroid.md) adds an optional centroid and
+checks its location. The body sweep, surface areas and the two physical
 balance tests of [step 2b](wet_feature_delivery.md#2b-measure-the-selected-support)
-open.
+remain open.
 
 ## Implementation and arithmetic
 

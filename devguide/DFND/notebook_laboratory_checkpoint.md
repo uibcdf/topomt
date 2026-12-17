@@ -50,12 +50,22 @@ captured region witnesses, signed moments, independent box enclosures
 and an analytic control. The two graph backends use one on-demand Python
 integral. Detection and feature promotion are unchanged.
 
-**Next.** Replay the [island and box seams](shape_measurements.md#check-the-union-before-judging-the-centroid)
-before exposing representative positions beyond individual free
-witnesses. Freeze support, units and error budgets first. Test the
-blocked centroid and the narrow gap, then reconcile partial cuts
-without double counting. Wall and opening areas, the volume balance
-across probes and the moving-wall check remain open.
+**Centroid and free probe position.** The [next measurement](feature_centroid.md)
+adds `include_centroid=True` to the same reader. It recovers the blocked
+centroid of the connected gates at 1 Å, the two free centroids at 1.4 Å
+and the blocked mean inside the island at both probes. All 40 fixed
+box unions pass on the original graphs. Use the [reader example](../../docs/content/user/reading_topography.md#can-i-place-the-probe-at-the-centroid)
+and [tests](../../tests/test_feature_centroid.py) to distinguish a
+volume mean from a usable free point.
+
+**Next.** Keep step 2b open. Read the [area definitions](opening_shape.md)
+and the [strict face inventory](strict_contact_contract.md).
+Start with free area per physical hull opening on the same two gate
+inputs. Freeze the reference areas and budgets before the implementation
+test. Match each part by local owner, recover the open area once across
+parents and keep internal crossings out of the sum. Check a sealed
+control and an opening without a registered mouth. Then address wall
+areas, the volume balance across probes and the moving-wall check.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

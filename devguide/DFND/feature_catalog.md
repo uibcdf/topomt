@@ -7,6 +7,8 @@ The shared-face policy classifies connected free regions and their opening incid
 Registered shared-face parents support an on-demand [center volume](feature_center_volume.md).
 The measure follows each parent's local regions, including disjoint parts
 of shared tetrahedra. It has no threshold in classification or promotion.
+The [optional centroid](feature_centroid.md) describes the same volume.
+Its location and the separate free witness carry no landmark designation.
 
 ## Concavity (the negative space: wet resident components)
 

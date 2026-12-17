@@ -9,8 +9,9 @@ and which parts of its description are uncertain?
 has completed its 21 profiles for incidence and transfer.
 The [contact inventory](#2a-complete-the-contact-inventory) has passed
 its structural checks. [Measurements on the selected
-support](#2b-measure-the-selected-support) are in progress. The first
-[center volume](feature_center_volume.md) is available by feature ID.
+support](#2b-measure-the-selected-support) are in progress. The
+[center volume](feature_center_volume.md) and optional
+[centroid and free position](feature_centroid.md) are available by feature ID.
 Read the [architecture](#architecture-and-responsibilities) and
 [contact rules](#contacts-on-the-common-subdivision) before interpreting
 the results. The [implementation sequence](#recommended-order-and-stopping-rules)
@@ -451,8 +452,11 @@ establishes transit between wet components.
 **Partial, 17 December.** The [feature reader and checks](feature_center_volume.md)
 cover center volume and a free position per local region. Both shared
 carriers in the six-carbon case reconcile by owner. The tube controls
-agree across meshes. Continue with the fixed-support and centroid checks
-below. Keep surface measurements and both physical balances open.
+agree across meshes. The [centroid controls](feature_centroid.md) now pass
+on the two gate profiles, both enclosed systems and 40 chamber selections.
+The public centroid covers a registered parent. Arbitrary cuts remain
+study controls. Continue with [opening and wall areas](opening_shape.md)
+and both physical balances.
 
 Compute center volume, representative positions, depth, wall and opening
 areas per region and parent. Keep units, bounds or convergence status

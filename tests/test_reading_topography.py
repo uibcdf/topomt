@@ -71,6 +71,9 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['pocket_volumes'] == pytest.approx(
         {'POC-1': 15.988677875627, 'POC-2': 15.988677875627}
     )
+    assert result['pocket_locations'] == {'POC-1': 'free', 'POC-2': 'free'}
+    assert result['mean']['location'] == 'blocked'
+    assert result['probe_position'] is result['mean']['witness']
     assert result['lattice_results'] == {
         'perfect': ('percolating', 'neutral', 49, 0),
         'jittered': ('channel', 'concavity', 49, 49),

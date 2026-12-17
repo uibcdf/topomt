@@ -1,6 +1,6 @@
 import copy
 from collections.abc import Iterator, Mapping
-from typing import Any, Literal, Optional, TypedDict, cast, overload
+from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overload
 
 import molsysmt as msm
 
@@ -54,6 +54,16 @@ class _RegionalVolume(_CenterVolume):
     witness_nm: list[str]
 
 
+class _ProbeCentroid(TypedDict):
+    status: Literal['bounded', 'unresolved']
+    coordinates: Any | None
+    interval: tuple[Any, Any] | None
+    location: Literal['free', 'blocked', 'other_component', 'unresolved']
+    component_id: int | None
+    witness_region_id: int
+    witness: Any
+
+
 class FeatureCenterVolume(_CenterVolume):
     """Center volume and its disjoint contributions on one strict DFND parent."""
 
@@ -67,6 +77,7 @@ class FeatureCenterVolume(_CenterVolume):
     probe_radius: Any
     method: Literal['power_edge_flux']
     regions: dict[int, _RegionalVolume]
+    centroid: NotRequired[_ProbeCentroid]
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -806,7 +817,9 @@ class Topography(Mapping[str, BaseFeature]):
         else:
             return self._features[feature_id]
 
-    def get_feature_center_volume(self, feature_id: FeatureID) -> FeatureCenterVolume:
+    def get_feature_center_volume(
+        self, feature_id: FeatureID, *, include_centroid: bool = False
+    ) -> FeatureCenterVolume:
         """Measure the volume where a probe center can reside in one DFND feature.
 
         Parameters
@@ -814,6 +827,8 @@ class Topography(Mapping[str, BaseFeature]):
         feature_id : str
             Registered pocket, channel, void or percolating parent ID from
             a DFND calculation with ``connectivity_policy='shared_faces'``.
+        include_centroid : bool, default False
+            Also integrate the first moments of the allowed center positions.
 
         Returns
         -------
@@ -825,8 +840,17 @@ class Topography(Mapping[str, BaseFeature]):
             and at most 1e-12 nm³ wide. Otherwise the status is unresolved
             and the volume is None. Witnesses are rational strings in nm.
 
+            When requested, ``centroid`` includes the volume mean, its bounds
+            and the location of the entire coordinate enclosure. Only
+            ``location='free'`` confirms fit in this parent. A blocked mean
+            can still have bounded coordinates. Insufficient numerical
+            precision gives no coordinates. The separate ``witness`` is a
+            free position from the lowest local region ID, in rational nm.
+
         Raises
         ------
+        TypeError
+            The centroid option is not a boolean.
         ValueError
             The strict parent or its region support is missing or inconsistent.
         ArithmeticError
@@ -836,11 +860,17 @@ class Topography(Mapping[str, BaseFeature]):
         --------
         >>> result = topo.get_feature_center_volume('POC-1')  # doctest: +SKIP
         >>> result['volume'], result['interval']  # doctest: +SKIP
+        >>> result = topo.get_feature_center_volume('VOI-1', include_centroid=True)  # doctest: +SKIP
+        >>> result['centroid']['location']  # doctest: +SKIP
         """
+        if not isinstance(include_centroid, bool):
+            raise TypeError('include_centroid must be a boolean')
         feature = self.get_feature_by_id(feature_id)
         from topomt.dfnd.feature_volume import _feature_volume
 
-        return _feature_volume(getattr(self, 'dfnd', None), feature)
+        return _feature_volume(
+            getattr(self, 'dfnd', None), feature, include_centroid=include_centroid
+        )
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:
         """Trace a strict DFND parent to its carrier faces and free passages.

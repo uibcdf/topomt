@@ -155,8 +155,10 @@ positions where the probe collides with an atom.
 
 ```python
 pocket_volumes = {}
+pocket_locations = {}
 for fid in sorted(gate_counts):
-    result = gates.get_feature_center_volume(fid)
+    result = gates.get_feature_center_volume(fid, include_centroid=True)
+    pocket_locations[fid] = result['centroid']['location']
     if result['status'] == 'bounded':
         pocket_volumes[fid] = puw.get_value(result['volume'], to_unit='angstroms**3')
         print(fid, round(pocket_volumes[fid], 3), 'Å³', len(result['regions']))
@@ -170,6 +172,32 @@ probe position. The [volume bounds](../dfnd/measurements.md#volume-of-one-wet-fe
 refer to center positions inside the hull of the selected atoms.
 The same query works for a void, even though a probe outside cannot
 reach it. The volume alone cannot tell us whether a ligand will bind.
+
+## Can I place the probe at the centroid?
+
+Both entries in `pocket_locations` are `free`. The centroids of the
+two pockets sit about 3.766 Å to either side of the origin along the
+x axis. Try a smaller probe. At 1 Å it can travel around the central
+obstacle. Where is the centroid of the connected space now?
+
+```python
+connected = tpm.get_topography(
+    str(tpm.systems['separated_gates']['separated_gates.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    dry_adjacency='positive_area', probe_radius=puw.quantity(1.0, 'angstroms'),
+)
+(fid,) = connected.get_features(by='type', value='percolating', as_feature_ids=True)
+mean = connected.get_feature_center_volume(fid, include_centroid=True)['centroid']
+print(mean['coordinates'], mean['location'])
+probe_position = mean['coordinates'] if mean['location'] == 'free' else mean['witness']
+```
+
+The centroid is at the origin, **inside the obstacle**. The mean
+is well determined even though the probe cannot sit there. Use
+`witness` for a checked free position in the feature. It need not
+be central. Keep its original precision for clearance tests.
+The [void with an island](../benchlab/synthetic/void_with_island/shape.md)
+shows the same effect in a completely enclosed cavity.
 
 ## Can the probe cross a lattice?
 
