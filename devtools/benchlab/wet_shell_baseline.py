@@ -102,7 +102,7 @@ def observe(case, system, ids, checked, backend) -> tuple[dict, dict]:
     """Collect one physical profile and, for the open shell, its filtered view."""
 
     def query(cutoff):
-        return _observe(
+        result, timing, _ = _observe(
             case,
             1.4,
             OPENINGS[case],
@@ -113,6 +113,7 @@ def observe(case, system, ids, checked, backend) -> tuple[dict, dict]:
             min_size=cutoff,
             source_key='input_sha256',
         )
+        return result, timing
 
     row, costs = query(0)
     row['query'] = dict(

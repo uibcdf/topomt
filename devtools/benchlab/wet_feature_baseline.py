@@ -183,7 +183,7 @@ def _profile(case, radius, expected, backend):
     start = perf_counter()
     checked = reference(pdb, radius)
     seconds = perf_counter() - start
-    row, costs = _observe(case, radius, expected, backend, str(pdb), checked)
+    row, costs, _ = _observe(case, radius, expected, backend, str(pdb), checked)
     return row, dict(reference=seconds, **costs)
 
 
@@ -274,7 +274,7 @@ def _observe(
         reading=reading,
         witnesses=match_seconds,
     )
-    return row, costs
+    return row, costs, data.dfn.region_graph
 
 
 def audit(backend: Literal['python', 'rust']) -> tuple[dict, list[dict]]:

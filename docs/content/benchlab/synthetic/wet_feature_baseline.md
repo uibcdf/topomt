@@ -98,4 +98,6 @@ They leave the interpretation of shape, wall area and volume open.
 
 Download the {download}`tetrahedron and gate observations <artifacts/wet_feature_baseline_v1.json>`
 or the {download}`shell observations with the filter control <artifacts/wet_shell_baseline_v1.json.gz>`.
-Explore the [window and wall controls](public_projection_audit.md).
+Continue with the [three-arm tube](branched_tube_y/index.md#which-three-mouths-belong-to-the-channel)
+to see how to identify a channel's three mouths among nine, or explore
+the [window and wall controls](public_projection_audit.md).

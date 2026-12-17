@@ -6,8 +6,8 @@ from collections import Counter
 def read_registry(topo) -> list[dict]:
     """Read strict parents, physical openings and reciprocal links via public IDs.
 
-    Only the registry and its documented depth operation are available to
-    this observer. Preserve refusals, empty registries and undefined depths.
+    Use only the registry and documented depth and channel operations.
+    Preserve refusals, empty registries and undefined depths.
     """
     rows = []
     for record in topo.to_records():
@@ -39,6 +39,28 @@ def read_registry(topo) -> list[dict]:
             max_depth_hops=depth['max_depth_hops'],
             openings=[dict(id=k, **v) for k, v in sorted(depth['openings'].items())],
         )
+        if record['type'] in ('channel', 'branched_channel'):
+            try:
+                profile = topo.get_channel_mouth_profile(fid)
+            except (ValueError, ArithmeticError) as error:
+                row['passage_error'] = str(error)
+                continue
+            row['passage'] = {
+                k: profile[k]
+                for k in (
+                    'feature_id',
+                    'component_id',
+                    'component_key',
+                    'result_key',
+                    'probe_radius_nm',
+                    'distance_unit',
+                    'jump_rule',
+                    'mouths',
+                )
+            }
+            row['passage']['regions'] = [
+                dict(id=k, **v) for k, v in sorted(profile['regions'].items())
+            ]
     return rows
 
 

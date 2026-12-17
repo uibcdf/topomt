@@ -27,14 +27,17 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** The first seven of the
+**Current handoff, 16 December 2026.** The first nine of the
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
-have passed the incidence and transfer checks on four synthetic systems.
+have passed the incidence and transfer checks on five synthetic systems.
 See the [first five profiles](#five-molecular-profiles) and
-[two shells](#two-shells-and-a-reporting-filter). Continue with the Y
-at 1.4 and 2.4 Å. Freeze each molecular model and check which openings
-belong to the channel when other pockets are present. Read the mouth
-profiles by feature ID. Then take the twelve window and wall profiles.
+[two shells](#two-shells-and-a-reporting-filter), followed by
+[both Y probes](#three-physical-ends-among-nine-mouths).
+Continue with the straight and displaced windows at 0.9375, 1.328125
+and 1.40625 Å. Use the exact atomic inputs at the adapter boundary.
+Check the four opening owners and the additional enclosed regions.
+Keep the six adapter checks separate from molecular entry-point evidence.
+Then take the six tube, groove and lattice profiles.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -48,6 +51,74 @@ of the two research counters. Include [structural contacts](wet_feature_delivery
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### Three physical ends among nine mouths
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+and [#194](https://git.uibcdf.org/MolI/topomt/issues/194).** The
+[Y study](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#which-three-mouths-belong-to-the-channel)
+connects physical ends to the public mouth IDs. Use the axes and
+reference points to identify an end across these queries. `MOU-1`
+belongs to a pocket at 1.4 Å and to the east end at 2.4 Å.
+
+| Probe (Å) | Finite components / hull openings | Local witnesses / hull patch witnesses | Channel regions / absorbing patches | East, west, north mouth IDs | Region–mouth pairs |
+| ---: | --- | --- | --- | --- | ---: |
+| 1.4 | 7 / 9 | 145 / 27 | 112 / 8 | `MOU-7`, `MOU-8`, `MOU-9` | 336 |
+| 2.4 | 1 / 3 | 85 / 4 | 85 / 4 | `MOU-1`, `MOU-2`, `MOU-3` | 255 |
+
+The [runner](../../devtools/benchlab/wet_y_baseline.py) binds the 88-atom
+catalog PDB, frame zero, atomic radii and probe to each original
+[reference](../../docs/content/benchlab/synthetic/branched_tube_y/reference_v1.json).
+It verifies both complete certificates before their respective queries.
+It checks the three straight segments from the origin, finds the exact
+boundary component containing each hull witness and follows it to the
+public parent and child. Six single-opening pockets keep their own
+mouths at 1.4 Å. No pocket survives at 2.4 Å.
+
+The [reader](../../devtools/benchlab/wet_readback.py) requests the mouth
+profile by channel feature ID before inspecting the graph. Check each
+reported distance against zero at incident regions and one plus the
+minimum neighbor distance elsewhere. Compare first-exit probabilities
+with the [dense walk](../../devtools/benchlab/junction_walk.py) within
+absolute error `1e-11`. The walk also propagates the exit distribution
+until the surviving probability is below `1e-12`. This check conditions
+on the original graph with equal weights per free crossing. It gives no
+physical rate or junction location. The [tests](../../tests/test_wet_y_baseline.py)
+alter arm labels, physical patches, mouth IDs, carriers, distances
+and probabilities, including an error that preserves the sum.
+
+**Coverage.** Center incidence and public transfer pass on 9/9 observed
+profiles (5/5 systems, within-system mean 100%). This covers 9/21 of
+the planned profiles, with 12 pending. Passage fields pass on both Y
+profiles. The six earlier nonempty profiles and both Y profiles still
+need independent morphology checks. The no-fit case is inapplicable.
+The [empty-list ambiguity](#two-shells-and-a-reporting-filter) remains.
+Neither research counter changes.
+
+**Replay.** The [archived results](../../docs/content/benchlab/synthetic/artifacts/wet_y_baseline_v1.json.gz)
+have SHA-256 `59da2cfd6f696c2461ac0b4e7a94c3a8794488487ba7f5885e97d868541e29f1`.
+Both backends reproduced identical bytes twice locally. Use a fresh
+scratch directory `T`. The tests replay the public and graph checks
+without the shared files. Use the commands below for independent geometry
+verification. Omitting `--certificates` requests fresh proof construction,
+which was outside this run.
+
+```bash
+D=/fast_data_2/MolI/topomt/local_data/benchlab/catalog-topology-2026-12-05/branched_tube_y
+python -m devtools.benchlab.wet_y_baseline --certificates "$D" --backend python "$T/y-python.json.gz"
+python -m devtools.benchlab.wet_y_baseline --certificates "$D" --backend rust "$T/y-rust.json.gz"
+cmp "$T/y-python.json.gz" "$T/y-rust.json.gz"
+python -m pytest --receptor=llm tests/test_wet_y_baseline.py tests/test_channel_mouth_profile.py
+```
+
+Single-worker replays with the versions and limits recorded for the
+first five profiles. Times in seconds sum the two probes on the last
+pass. Channel checks include the boundary assignment and the second walk.
+
+| Backend | Reference | Query | Substrate | Decomposition | Dispatch and registration | Public reading | Witness checks | Channel checks | Process | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python | 8.576 | 2.632 | 0.288 | 2.226 | 0.118 | 0.034 | 12.230 | 1.724 | 27.49 | 304128 |
+| Rust | 8.718 | 1.531 | 0.273 | 1.146 | 0.112 | 0.033 | 12.622 | 1.842 | 27.02 | 301744 |
 
 ### Two shells and a reporting filter
 
@@ -73,7 +144,7 @@ Retain the requested filter and the suppression reason in the
 The [BenchLab example](../../docs/content/benchlab/synthetic/wet_feature_baseline.md#does-an-empty-registry-mean-the-probe-cannot-fit)
 explains how to check for suppression by rerunning the unfiltered query.
 
-| Cumulative check | Observed profiles | Systems | Pending or unavailable |
+| Check through the two shells | Observed profiles | Systems | Pending or unavailable |
 | --- | ---: | ---: | --- |
 | Center incidence and ownership | 7/7 pass | 4/4 | 14 pending. The filter repeat adds no profile. |
 | Public transfer of reported assignments | 7/7 pass | 4/4 | 14 pending. The filtered repeat also passes. |

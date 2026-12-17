@@ -33,6 +33,65 @@ distinguish branches. All three lines have the same drawing width.
 Compare the [automatic two-mouth route](../two_chamber_tube/opening_points.md).
 ```
 
+## Which three mouths belong to the channel?
+
+At 1.4 Å, counting all the mouths in `Topography` gives nine. Six belong
+to separate pockets. Start with the channel ID to find the three exits
+that a probe inside the channel can reach. The table follows the same
+three ends as the probe grows. We matched each end to the free part of
+the hull reached by its straight line in the figure.
+
+| Probe (Å) | East (+x) | West (−x) | North (+y) | Local regions in the channel |
+| ---: | --- | --- | --- | ---: |
+| 1.4 | `MOU-7` | `MOU-8` | `MOU-9` | 112 |
+| 2.4 | `MOU-1` | `MOU-2` | `MOU-3` | 85 |
+
+Feature IDs belong to a single result. At 1.4 Å, `MOU-1` belongs to
+a pocket. At 2.4 Å, it marks the east end of the channel.
+
+## Is the nearest exit the most likely one?
+
+Imagine starting a walker in local region 83 of the 1.4 Å result.
+At each step the walker chooses uniformly among the free crossings.
+The walk ends the first time it crosses the hull.
+
+```python
+import topomt as tpm
+
+topo = tpm.get_topography(
+    str(tpm.demo['synthetic']['branched_tube_y.pdb']),
+    method='dfnd',
+    probe_radius=tpm.pyunitwizard.quantity(1.4, 'angstroms'),
+    connectivity_policy='shared_faces',
+    dry_adjacency='positive_area',
+)
+(channel,) = topo.get_features(by='type', value='channel')
+profile = topo.get_channel_mouth_profile(channel.feature_id)
+for mouth, route in profile['regions'][83]['mouths'].items():
+    print(mouth, route['distance_hops'], round(route['first_exit_probability'], 5))
+```
+
+| End | Fewest interior crossings | Probability of first exit |
+| --- | ---: | ---: |
+| North | 9 | 0.35413 |
+| West | 10 | 0.41834 |
+| East | 19 | 0.22753 |
+
+**North is closest. West is the most likely first exit.** The shortest
+path counts the fewest interior crossings needed to reach a region
+touching a mouth. The probability includes all possible walks, even
+those that return to the same region many times.
+
+At 1.4 Å, 107 regions have a unique nearest mouth. In 12 of them the
+most likely first exit is another mouth. At 2.4 Å this happens in 5 of
+82 regions with a unique nearest mouth. Each region counts once regardless
+of its volume. These probabilities describe the specified walk on the
+graph. Predicting ligand motion would require a physical model.
+
+The independent geometry check assigns the exits. A separate calculation
+on the same graph checks all 591 region–mouth pairs across the two probes.
+{download}`Download the two results with their region profiles and exit assignments <../artifacts/wet_y_baseline_v1.json.gz>`.
+
 ## Can DFND locate the junction from its three openings?
 
 At 2.4 Å the strict DFN correctly puts the east, north and west ends in
