@@ -370,8 +370,13 @@ reference? Does the registry preserve the intended native result?
 Does the evidence justify the morphological interpretation? Test the
 tetrahedron at 1.7 Å, where no center fits. Compare it to the opened
 shell at 1.4 Å with and without `min_size=1000`. A filtered registry
-can look exactly like absence of fit. If the public reader cannot tell
-why, record that gap.
+can look exactly like absence of fit. The [shell controls](notebook_laboratory_checkpoint.md#two-shells-and-a-reporting-filter)
+reproduce this ambiguity. For [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+keep the reporting policy distinct from the physical result key.
+Test the inclusive threshold against the number of distinct carrier
+tetrahedra. Preserve the mapping of each local region to its carrier.
+A reader with only an empty list of features must leave the reason
+unknown until there is independent evidence of absence or suppression.
 
 **Deliverable.** Keep a versioned BenchLab record with the input
 manifest, the three observations, matches, verdicts and a replay test.

@@ -41,39 +41,46 @@ def reference(pdb: Path, probe_angstroms: float) -> CheckedTopology:
     if digest != PDB_DIGESTS.get(pdb.stem):
         raise ValueError(f'{pdb.stem} PDB digest changed')
     system = msm.convert(str(pdb), to_form='molsysmt.MolSys')
-    coords = msm.get(system, coordinates=True, structure_indices=0)
+    model = _molecular_model(system, probe_angstroms, digest)
+    return CheckedTopology(model, topology_certificate(model))
+
+
+def _molecular_model(system, probe_angstroms, digest, selection='all') -> Model:
+    coords = msm.get(system, coordinates=True, structure_indices=0, selection=selection)
     xyz = puw.get_value(coords, to_unit='nm')[0]
-    vdw = msm.physchem.get_atomic_radius(system, element='atom', definition='vdw')
+    vdw = msm.physchem.get_atomic_radius(
+        system, element='atom', definition='vdw', selection=selection
+    )
     radii = puw.get_value(vdw, to_unit='nm')
+    ids = range(len(xyz)) if selection == 'all' else selection
     atoms = tuple(
         Atom(i, point(c.tolist()), float(r))
-        for i, (c, r) in enumerate(zip(xyz, radii, strict=True))
+        for i, c, r in zip(ids, xyz, radii, strict=True)
     )
     # Reproduce the declared input route before DFND sees the probe. A
     # conversion through pm can differ from direct Å to nm by one binary64 step.
     probe = puw.standardize(puw.quantity(probe_angstroms, 'angstroms'))
     box = Box(point(xyz.min(axis=0).tolist()), point(xyz.max(axis=0).tolist()))
-    model = Model(
+    return Model(
         atoms,
         float(puw.get_value(probe, to_unit='nm')),
         box,
         digest,
         interpretation='received_binary64_nm',
     ).with_center_hull()
-    return CheckedTopology(model, topology_certificate(model))
 
 
-def _check_model(data, expected: Model) -> None:
+def _check_model(data, expected: Model, *, selection='all', min_size=0) -> None:
     received = _received_model(data, expected.source_sha256).with_center_hull()
     params = data.dfn.parameters
     if (
         received != expected
         or params['mesh_config']['structure_indices'] != (0,)
-        or params['selection'] != 'all'
+        or params['selection'] != selection
         or params['radii_model'] != 'vdw'
         or params['dry_adjacency'] != 'positive_area'
         or params['connectivity_policy'] != 'shared_faces'
-        or params['min_size'] != 0
+        or params['min_size'] != min_size
         or data.dfn.region_graph['domain'] != 'closed_atomic_center_hull'
     ):
         raise ValueError('Received model or policy differs from the reference input')
@@ -101,7 +108,20 @@ def _native(data) -> dict:
     if membership(graph['components']) != membership(data.raw['wet_components']):
         raise ValueError('Native wet records differ from the checked region graph')
     components = []
+    suppressed = []
+    cutoff = data.dfn.parameters['min_size']
     for record in data.raw['wet_components']:
+        carriers = {
+            graph['nodes'][rid]['tetrahedron_id'] for rid in record['region_ids']
+        }
+        visible = len(carriers) >= cutoff
+        if (
+            carriers != set(record['tetrahedron_ids'])
+            or visible != record['include_in_compatibility_view']
+        ):
+            raise ValueError('Reporting filter differs from native carrier support')
+        if not visible:
+            suppressed.append(record['component_key'])
         owned = [
             _opening(o, graph['patches'])
             for o in graph['openings']
@@ -116,7 +136,7 @@ def _native(data) -> dict:
                 openings=sorted(owned, key=lambda o: o['id']),
             )
         )
-    return dict(
+    native = dict(
         result_key=data.dfn.parameters['result_key'],
         components=components,
         dry_cells=sum(
@@ -124,6 +144,9 @@ def _native(data) -> dict:
         ),
         dry_banks=len(data.dfn.components.dry),
     )
+    if cutoff:
+        native['suppressed'] = suppressed
+    return native
 
 
 def _incidence(graph: dict, checked: CheckedTopology) -> dict:
@@ -159,31 +182,54 @@ def _profile(case, radius, expected, backend):
     pdb = tpm.systems[case][case + '.pdb']
     start = perf_counter()
     checked = reference(pdb, radius)
+    seconds = perf_counter() - start
+    row, costs = _observe(case, radius, expected, backend, str(pdb), checked)
+    return row, dict(reference=seconds, **costs)
+
+
+def _observe(
+    case,
+    radius,
+    expected,
+    backend,
+    system,
+    checked,
+    *,
+    selection='all',
+    min_size=0,
+    source_key='pdb_sha256',
+):
+    """Read the registry before reconciling it with the checked molecular model."""
     proof = checked.result
     counts = sorted(len(c['boundary_patch_ids']) for c in proof['regions'])
     if counts != expected:
         raise ValueError(
             f'Independent topology differs from protocol for {case} at {radius} Å'
         )
-    reference_seconds = perf_counter() - start
     with _timed_stages() as phases:
         start = perf_counter()
         topo = tpm.get_topography(
-            str(pdb),
+            system,
             method='dfnd',
+            selection=selection,
             probe_radius=puw.quantity(radius, 'angstroms'),
             connectivity_policy='shared_faces',
             dry_adjacency='positive_area',
             backend=backend,
             workers=1,
-            min_size=0,
+            min_size=min_size,
         )
         total = perf_counter() - start
     start = perf_counter()
     public = read_registry(topo)
     reading = perf_counter() - start
     data = getattr(topo, 'dfnd')
-    _check_model(data, checked.model)
+    _check_model(
+        data,
+        checked.model,
+        selection=tuple(selection) if isinstance(selection, list) else selection,
+        min_size=min_size,
+    )
     native = _native(data)
     start = perf_counter()
     errors = []
@@ -198,7 +244,7 @@ def _profile(case, radius, expected, backend):
         case=case,
         probe=dict(value=radius, unit='angstroms'),
         reference=dict(
-            pdb_sha256=checked.model.source_sha256,
+            **{source_key: checked.model.source_sha256},
             model_sha256=checked.model.digest,
             certificate_sha256=proof['certificate_sha256'],
             probe=dict(value=float(checked.model.probe), unit='nm'),
@@ -221,7 +267,6 @@ def _profile(case, radius, expected, backend):
         ),
     )
     costs = dict(
-        reference=reference_seconds,
         query=total,
         substrate=phases['substrate'],
         decomposition=phases['raw_query'],

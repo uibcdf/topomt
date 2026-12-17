@@ -59,15 +59,43 @@ At 1.4 Å the surviving region is enclosed, so depth to the exterior is
 undefined. At 1.7 Å no center fits. The distinction matters whenever
 you use the number of mouths to reason about access.
 
+## Does an empty registry mean the probe cannot fit?
+
+Consider a 1.4 Å probe inside a [closed shell](closed_shell/index.md).
+The 15 local regions that hold the probe center form a single enclosed
+space. Remove six atoms to make a [shell with an opening](shell_with_opening/index.md).
+Now 22 local regions form one connected space with a way out. The deepest
+region lies eight graph crossings from an exposed region.
+
+| System | Probe (Å) | `min_size` | Connected regions | Physical openings | Registered features |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Closed shell | 1.4 | 0 | 1 | 0 | `VOI-1` |
+| Shell with an opening | 1.4 | 0 | 1 | 1 | `POC-1` and its mouth `MOU-1` |
+| Same open shell | 1.4 | 1000 | 1 | 1 | None |
+| Regular tetrahedron | 1.7 | 0 | 0 | 0 | None |
+
+The last two runs both return an empty list from `topo.to_records()`.
+In the shell, the size filter hides the pocket and its mouth together.
+The filter counts distinct tetrahedra supporting the component. Here
+`min_size=22` keeps the pocket and `min_size=23` already hides it.
+In the tetrahedron, the independent reference confirms that no center fits.
+**An empty list alone cannot tell you why.** If you set a size filter,
+repeat the same calculation with `min_size=0` before drawing a conclusion
+about access.
+
 ## What the comparison establishes
 
 The reference and DFND used the same coordinates, atomic radii and
-probe in each calculation. These are the packaged PDBs, including the
-rounding of the tetrahedron. We checked the ownership of individual
+probe in each calculation. The tetrahedron and gates use packaged
+PDB coordinates. Both shells use the full-precision positions of the
+72-atom parent, retaining source indices 6–71 in the open shell.
+We checked the ownership of individual
 free positions and hull patches, then compared the public records with
-DFND. Python and Rust agreed on all five profiles. The checks establish
+DFND. Python and Rust agreed on all seven profiles and the extra
+filtered query. The checks establish
 connectivity and transfer of the reported assignments for these inputs.
 They leave the interpretation of shape, wall area and volume open.
 
-{download}`Download the five observations and reference identities <artifacts/wet_feature_baseline_v1.json>`
-or explore the [window and wall controls](public_projection_audit.md).
+Download the {download}`tetrahedron and gate observations <artifacts/wet_feature_baseline_v1.json>`
+or the {download}`shell observations with the filter control <artifacts/wet_shell_baseline_v1.json.gz>`.
+Explore the [window and wall controls](public_projection_audit.md).

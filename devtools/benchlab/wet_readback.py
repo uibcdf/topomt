@@ -43,7 +43,7 @@ def read_registry(topo) -> list[dict]:
 
 
 def transfer_errors(public: list[dict], native: dict) -> list[str]:
-    """Check this panel's unfiltered parent and eligible mouth contract.
+    """Check this panel's visible parents and eligible mouths.
 
     Component keys identify candidates within a query. Compare region and
     patch incidences independently, including when all atom sets coincide.
@@ -53,7 +53,13 @@ def transfer_errors(public: list[dict], native: dict) -> list[str]:
     mouths = [r for r in public if r['type'] == 'mouth']
     if len({r['id'] for r in public}) != len(public):
         errors.append('duplicate feature ID')
-    components = native['components']
+    suppressed = set(native.get('suppressed', []))
+    keys = {c['component_key'] for c in native['components']}
+    if len(suppressed) != len(native.get('suppressed', [])) or not suppressed <= keys:
+        errors.append('invalid or duplicate suppression')
+    components = [
+        c for c in native['components'] if c['component_key'] not in suppressed
+    ]
     if Counter(p['source_id'] for p in parents) != Counter(
         c['component_key'] for c in components
     ):

@@ -27,15 +27,14 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 16 December 2026.** The first five of the
+**Current handoff, 16 December 2026.** The first seven of the
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
-have passed the [incidence and transfer checks](#five-molecular-profiles).
-Continue with the closed shell and shell with an opening at 1.4 Å.
-Freeze the full-precision models and their source maps. Compare an
-unfiltered pocket with its mouth, the same query at `min_size=1000`
-and the truly empty tetrahedron at 1.7 Å. Keep the native evidence
-for filtered findings. Check what an empty registry alone can establish.
-Then take the two Y queries and the twelve window and wall profiles.
+have passed the incidence and transfer checks on four synthetic systems.
+See the [first five profiles](#five-molecular-profiles) and
+[two shells](#two-shells-and-a-reporting-filter). Continue with the Y
+at 1.4 and 2.4 Å. Freeze each molecular model and check which openings
+belong to the channel when other pockets are present. Read the mouth
+profiles by feature ID. Then take the twelve window and wall profiles.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit
@@ -49,6 +48,75 @@ of the two research counters. Include [structural contacts](wet_feature_delivery
 [coast, shore, beach and past-beach](wet_feature_delivery.md#recover-the-coast-shore-beach-and-past-beach)
 and [atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding).
 The [Y spacing control](#common-planes-on-the-y) is complete for this geometry.
+
+### Two shells and a reporting filter
+
+**16 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+and [#194](https://git.uibcdf.org/MolI/topomt/issues/194).** At 1.4 Å
+the [closed shell](../../docs/content/benchlab/synthetic/closed_shell/index.md)
+has one enclosed region. The [open shell](../../docs/content/benchlab/synthetic/shell_with_opening/index.md)
+has one region with one exit. The independent checker located all 15 and
+22 local witnesses respectively, plus the single free hull patch of
+the open shell. The public reader recovered `VOI-1` with undefined
+exterior depth and `POC-1` with a maximum of eight crossings and
+reciprocal links to `MOU-1`.
+
+**Public reading gap.** Setting `min_size=1000` on the open shell
+hides both findings. The native component key, 22 carrier tetrahedra,
+local regions, opening, result key and witness assignments survive.
+The extra Python check at 22 and 23 confirms the inclusive cutoff and
+compares the carrier of each local region against the public depth profile.
+An empty `to_records()` gives the same observation for the tetrahedron
+at 1.7 Å, where the independent reference verifies absence of fit.
+Retain the requested filter and the suppression reason in the
+[#37 context review](wet_feature_delivery.md#save-three-records-before-comparing-them).
+The [BenchLab example](../../docs/content/benchlab/synthetic/wet_feature_baseline.md#does-an-empty-registry-mean-the-probe-cannot-fit)
+explains how to check for suppression by rerunning the unfiltered query.
+
+| Cumulative check | Observed profiles | Systems | Pending or unavailable |
+| --- | ---: | ---: | --- |
+| Center incidence and ownership | 7/7 pass | 4/4 | 14 pending. The filter repeat adds no profile. |
+| Public transfer of reported assignments | 7/7 pass | 4/4 | 14 pending. The filtered repeat also passes. |
+| Reason for an empty list from registry rows alone | 0/2 | 0/2 | Unavailable in both the filtered and the no-fit controls. |
+| Independent morphology | 0/6 | 0/4 | Six pending in the observed set. No fit is inapplicable. |
+
+The within-system mean is 100% for each of the first two checks among
+the four observed systems. Keep pending cases in the full panel denominator
+(7 of 21 checked). These results leave both research counters unchanged.
+
+**Reference and replay.** The [runner](../../devtools/benchlab/wet_shell_baseline.py)
+loads the topology of the 72-atom parent, replaces the rounded PDB
+positions with the archived coordinates and retains the parent IDs
+0–71 or 6–71. The carbon radius on the molecular path is 0.17 nm.
+The earlier ball input used 0.16999999999999998 nm. Uniform radii
+cancel from the power bisectors. Use only support planes, vertices and
+edges from the archived cells as proposals (closed profile 2 and open
+profile 0). Recompute clearance, edges available to the center and
+partitions. Verify the complete certificate on each received model
+before running DFND. The [tests](../../tests/test_wet_shell_baseline.py)
+also reject invalid support and invalid suppression keys.
+
+The [two observations and filtered repeat](../../docs/content/benchlab/synthetic/artifacts/wet_shell_baseline_v1.json.gz)
+retain source, model and certificate hashes. Both backends produced
+SHA-256 `3a6a3809221821ef1cfec28da831f3fb7a4fed76d1d7878f74d835f551f88a3d`
+in the environment recorded below. Compare decoded JSON across gzip
+implementations. Use a fresh scratch directory `T`.
+
+```bash
+python -m devtools.benchlab.wet_shell_baseline --backend python "$T/shell-python.json.gz"
+python -m devtools.benchlab.wet_shell_baseline --backend rust "$T/shell-rust.json.gz"
+cmp "$T/shell-python.json.gz" "$T/shell-rust.json.gz"
+python -m pytest --receptor=llm tests/test_wet_shell_baseline.py
+```
+
+Single passes with the same versions and limits as the five-profile
+run below. Times sum two references and three queries in seconds.
+The open shell reuses its reference for the reporting filter.
+
+| Backend | Reference | Query | Substrate | Decomposition | Dispatch and registration | Public reading | Witness checks | Process | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python | 30.499 | 1.673 | 0.285 | 1.256 | 0.131 | 0.004 | 2.698 | 37.49 | 287596 |
+| Rust | 29.802 | 0.915 | 0.261 | 0.528 | 0.126 | 0.004 | 2.714 | 35.97 | 290164 |
 
 ### Five molecular profiles
 
@@ -69,8 +137,8 @@ checks the detached public observations against native records.
 | Unfiltered public transfer | 5/5 | 2/2 | Families as reported, component identities, source atoms, local regions, openings and reciprocal mouth links. |
 | Independent morphological interpretation | 0/4 | 0/2 | Pending for four nonempty profiles. No feature to interpret at 1.7 Å. |
 
-The other 16 profiles await this protocol. Center volume, wall area,
-atom roles beyond support, body reach, arbitrary nested features and
+Center volume, wall area, atom roles beyond support, body reach,
+arbitrary nested features and
 performance qualification remain outside the five checks. Neither
 research counter changes.
 
