@@ -1,6 +1,6 @@
 # Implementation plan for wet topographic features from DFND to Topography
 
-**17 December 2026 · Static synthetic systems.** Can a researcher
+**18 December 2026 · Static synthetic systems.** Can a researcher
 start with a molecular system and a probe, inspect a finding in `Topography`
 and tell what occupies that space, how it communicates with the exterior
 and which parts of its description are uncertain?
@@ -13,7 +13,8 @@ support](#2b-measure-the-selected-support) have passed the selected
 controls. [Local beach existence](local_beach_existence.md) and
 [whole-component reach](feature_shore_reach.md) pass the four passage
 profiles. [Covered area](feature_shore_areas.md) passes the two selected
-polygons. Continue with [dry volume](#2c-measure-body-reach-on-demand).
+polygons. [Dry volume](feature_dry_sweep.md) passes both selected
+tetrahedra. Continue with the [dry union for one parent](#2c-measure-body-reach-on-demand).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -512,7 +513,7 @@ containing zero is unresolved.
 
 #### 2c. Measure body reach on demand
 
-**Partial, 17 December.** [Local beach existence](local_beach_existence.md)
+**Partial, 18 December.** [Local beach existence](local_beach_existence.md)
 matches the independent study on 280 pairs, including the groove polygon
 with two contributing regions. [Component reach](feature_shore_reach.md)
 preserves the local decisions, matches the 22 additional polygon IDs and
@@ -523,10 +524,16 @@ and combined reach on one selected polygon. The two measured polygons,
 analytic sections, split ownership and precision controls pass. This
 delivery leaves whole-feature area aggregation open.
 
-**Next.** Bound volume on the [two adjacent dry cells](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
-before measuring swept volume and its past-beach part. Retain source regions, take the
-union of overlapping contributions and account for every dry target.
-Compute only the requested quantities at the requested precision.
+The [dry cell reader](feature_dry_sweep.md) bounds each selected
+tetrahedron once. The two passage targets meet the pilot widths.
+The controls include a dry cell with no shore and two shores sharing
+one target. The local and remote breakdown changes with the shore.
+
+**Next.** Combine all dry targets for one parent. Check disjoint
+interiors and hull coverage, reuse source regions and allocate precision
+across the full sum. Include empty dry support. Keep the full swept
+volume over both wet and dry targets separate. Compute only the
+requested quantities at the requested precision.
 
 **Check** the [threshold and gap controls](shore_reach_bounds.md),
 [remote coverage](component_shore_reach.md) and [dry sweep bounds](passage_sweep.md).

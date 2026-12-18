@@ -46,27 +46,30 @@ def _feature(value, caller=None):
     )
 
 
-def _width(value, caller=None):
-    if value is None:
-        return None
-    if puw.is_quantity(value):
-        try:
-            raw = np.asarray(puw.get_value(value, to_unit='nm**2'))
-            if (
-                raw.ndim == 0
-                and raw.dtype.kind in 'iuf'
-                and isfinite(float(raw))
-                and raw >= 0
-            ):
-                return puw.quantity(float(raw), 'nm**2')
-        except (TypeError, ValueError, OverflowError):
-            pass
-    raise ArgumentError(
-        arg_name='max_width',
-        value=value,
-        caller=caller,
-        reason='Expected a finite nonnegative scalar with area units.',
-    )
+def _width_in(unit, dimension):
+    def digest(value, caller=None):
+        if value is None:
+            return None
+        if puw.is_quantity(value):
+            try:
+                raw = np.asarray(puw.get_value(value, to_unit=unit))
+                if (
+                    raw.ndim == 0
+                    and raw.dtype.kind in 'iuf'
+                    and isfinite(float(raw))
+                    and raw >= 0
+                ):
+                    return puw.quantity(float(raw), unit)
+            except (TypeError, ValueError, OverflowError):
+                pass
+        raise ArgumentError(
+            arg_name='max_width',
+            value=value,
+            caller=caller,
+            reason=f'Expected a finite nonnegative scalar with {dimension} units.',
+        )
+
+    return digest
 
 
 ARGUMENT_DIGESTERS = {
@@ -74,5 +77,5 @@ ARGUMENT_DIGESTERS = {
     'piece_id': _integer('piece_id'),
     'depth': _integer('depth', 18),
     'source_depth': _integer('source_depth', 6),
-    'max_width': _width,
+    'max_width': _width_in('nm**2', 'area'),
 }

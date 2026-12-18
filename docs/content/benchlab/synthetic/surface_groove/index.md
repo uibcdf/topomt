@@ -39,6 +39,11 @@ At 2.2 Å, examine the triangle defined by atoms 109, 113 and 127
 **6.97–7.10 Å²**. [Reproduce the calculation](../../../user/reading_topography.md#how-much-surface-does-the-probe-cover)
 with 14 levels of triangle refinement and two levels of center refinement.
 
+The dry tetrahedron behind that triangle adds atom 111. The
+[same probe](../../../user/reading_topography.md#how-far-does-the-probe-enter-a-dry-cell)
+sweeps **7.59–7.79 Å³** of its 13.5 Å³ volume at target depth 12 and
+source depth 2. The probe center stays outside the cell throughout.
+
 The [shape and wall comparison](opening_shape.md) measures how far
 the opening extends along the groove. The [notebook](inspect_shape.ipynb)
 compares that distribution with the shallow well and narrow tube.

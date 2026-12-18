@@ -35,6 +35,12 @@ gives **2.19–2.48 Å²** out of 9.97 Å². At triangle depth 12 and
 source depth 0 the union and overlap have the same bounds. Finer
 measurements could still distinguish them.
 
+The [dry cell](../../../dfnd/measurements.md#swept-volume-in-one-dry-cell)
+defined by atoms 0, 1, 6 and 8 has a volume of about 0.321 Å³.
+The 1.4 Å probe sweeps **0.04856–0.04935 Å³** inside it at target
+depth 12 and source depth 2. Both groups can reach at least
+0.04773 Å³ of that volume.
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

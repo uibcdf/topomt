@@ -5,30 +5,12 @@ from fractions import Fraction as F
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
 
+from ._sweep import _measurement
 from .core.beach import _decide, _shore_normal
-from .core.shore_area import _integrate, _source
+from .core.body_sweep import _source
+from .core.shore_area import _integrate
 from .core.shore_reach import _box, _separation2
 from .feature_beaches import _partitions, _support
-from .feature_volume import _outward
-
-
-def _measurement(bounds, scale, width):
-    lo, hi = _outward(*(v / scale**2 for v in bounds))
-    estimate = None
-    if lo == hi:
-        status = 'exact'
-        estimate = lo
-    elif width is not None and F(hi) - F(lo) > width:
-        status = 'unresolved'
-    else:
-        status = 'bounded'
-        if width is not None and lo > 0:
-            estimate = lo + (hi - lo) / 2
-    return dict(
-        status=status,
-        interval=(puw.quantity(lo, 'nm**2'), puw.quantity(hi, 'nm**2')),
-        area=puw.quantity(estimate, 'nm**2') if estimate is not None else None,
-    )
 
 
 def _groups(atlas, partitions, wet, dry, polygon, probe, source_depth):

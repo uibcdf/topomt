@@ -57,6 +57,10 @@ atomic roles and center connectivity unchanged.
 The [coverage intervals](DFND/feature_shore_areas.md) refer to one
 polygon on that parent's mesh. The union counts shared patches once.
 Keep this planar area separate from the curved wall and atomic surfaces.
+The [swept volume](DFND/feature_dry_sweep.md) belongs to a parent and
+a dry target on that mesh. Count the union once even if several shores
+touch the cell. The body can also reach a cell with no incident shore.
+The cell remains dry for center connectivity.
 
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's

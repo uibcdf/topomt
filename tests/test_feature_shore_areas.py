@@ -198,7 +198,7 @@ def test_frozen_shores(case, radius, sid, bounds):
 
 
 def _ball(x, y, z):
-    from topomt.dfnd.core.shore_area import _Cloud
+    from topomt.dfnd.core.body_sweep import _Cloud
     from topomt.dfnd.core.shore_reach import _projectable
 
     points = _projectable([(x, y, z)])
@@ -265,8 +265,9 @@ def _facets(vertices):
 def test_refine_source_on_octant():
     from itertools import product
 
+    from topomt.dfnd.core.body_sweep import _source
     from topomt.dfnd.core.probe_regions import ProbeAtlas
-    from topomt.dfnd.core.shore_area import _integrate, _source
+    from topomt.dfnd.core.shore_area import _integrate
 
     # Atlas units are half nanometers. The unreachable part of z=0
     # inside the square is a quarter disk of radius two atlas units.
@@ -304,8 +305,9 @@ def test_threshold_gives_exact_zero_even_with_coarse_triangles():
 def test_refinement_does_not_bridge_a_blocking_atom():
     from itertools import product
 
+    from topomt.dfnd.core.body_sweep import _source
     from topomt.dfnd.core.probe_regions import ProbeAtlas
-    from topomt.dfnd.core.shore_area import _integrate, _source
+    from topomt.dfnd.core.shore_area import _integrate
 
     atlas = ProbeAtlas([(0, 0, 0)], [1], F(1, 2))
     vertices = list(product((-4, 4), (-1, 1), (-1, 1)))
@@ -323,7 +325,7 @@ def test_refinement_does_not_bridge_a_blocking_atom():
 
 
 def test_width_is_full_inclusive_and_zero_lower_bound_is_not_a_hit():
-    from topomt.dfnd.shore_areas import _measurement
+    from topomt.dfnd._sweep import _measurement
 
     positive = _measurement((F(1), F(2)), 2, F(1, 4))
     assert positive['status'] == 'bounded' and _area(positive['area']) == F(3, 8)

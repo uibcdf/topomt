@@ -30,6 +30,7 @@ connectivity and interpretation.
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
+| `topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)` | How much volume the probe body sweeps inside a selected dry tetrahedron. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -378,6 +379,42 @@ the midpoint in `area`. If the lower bound is zero, use the interval
 until coverage or exact zero is established. A missed request yields
 `unresolved` with `area=None`. Matching intervals alone cannot establish
 that two patches coincide.
+
+## Swept volume in one dry cell
+
+For a finite component $C$ and a full-dimensional dry tetrahedron $T$,
+the [dry cell query](../user/reading_topography.md#how-far-does-the-probe-enter-a-dry-cell)
+measures $|T\cap S_p(C)|$. This is one contribution to the past-beach
+volume on the captured mesh. Moving the ball over all allowed centers
+counts each point of $T$ at most once. Centers in the ocean or in
+another component are outside the selection.
+
+* `total` gives the volume of $T$. The `union` gives the swept volume.
+  Both are in nm³. The cell stays dry because it admits no center.
+* A key in `shores` identifies a polygon in the parent's face contacts.
+  For each polygon, `local` uses this parent's centers in the adjacent
+  wet tetrahedron and `remote` uses all its other centers. The `overlap`
+  is the part of $T$ both sets can cover, potentially with different
+  placements. These measurements cover the entire target, regardless
+  of whether a particular placement touches the polygon.
+* Several polygons can describe the same target. Adding their results
+  would duplicate volume. An empty `shores` record is compatible with
+  positive swept volume because the probe can extend around an edge.
+
+The calculation bisects $T$ along longest edges. Where a boundary
+cuts a small tetrahedron, a free center supplies an inner estimate
+of coverage. Enclosures of all possible centers supply the outer
+estimate. The algorithm clips linear bounds on squared distance over
+that tetrahedron to keep fractions of its volume. Each piece contributes
+once to the interval on the union.
+
+The [refinement budgets](#covered-area-on-one-shore) now apply to
+tetrahedra and center positions. Pass a volume quantity as `max_width`.
+Each measurement retains its outward interval. The `volume` field
+holds an exact value or, for a satisfied width with positive lower
+bound, the midpoint. Otherwise it stays `None`. A missed width gives
+`status='unresolved'`. This optional calculation can take substantially
+longer than determining whether the probe reaches a shore.
 
 ## Measuring center volume
 

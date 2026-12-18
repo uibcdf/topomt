@@ -4,6 +4,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 
 import molsysmt as msm
 
+from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
@@ -19,6 +20,7 @@ from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
 from ._face_contacts import (
+    FeatureDrySweep,
     FeatureFaceContacts,
     FeatureLocalBeaches,
     FeatureOpeningAreas,
@@ -1139,6 +1141,69 @@ class Topography(Mapping[str, BaseFeature]):
             self,
             self.get_feature_by_id(feature_id),
             piece_id,
+            depth,
+            source_depth,
+            max_width,
+        )
+
+    @_dry_sweep_arguments
+    def get_feature_dry_sweep(
+        self,
+        feature_id: FeatureID,
+        *,
+        tetrahedron_id: int,
+        depth: int = 12,
+        source_depth: int = 0,
+        max_width: Any = None,
+    ) -> FeatureDrySweep:
+        """Bound how much of one dry cell the probe body can reach.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a positive-radius shared_faces calculation.
+        tetrahedron_id : int
+            Dry cell in the full DFND face inventory. A shared shore is optional.
+        depth : int, default 12
+            Maximum bisections along each target branch, from 0 through 18.
+        source_depth : int, default 0
+            Additional splits of possible center positions, from 0 through 6.
+        max_width : volume quantity, optional
+            Maximum requested full interval width for each volume. The two
+            depth limits bound the work independently of the requested width.
+
+        Returns
+        -------
+        FeatureDrySweep
+            Outward bounds in nm³ on the cell volume and the union swept
+            from this parent. Each incident shore splits that same sweep by
+            local and remote centers and reports their overlap. A missed
+            width returns unresolved. Without a width only exact volumes
+            have a point estimate.
+
+        Raises
+        ------
+        ArgumentError
+            The selection arguments, depth limits or width are invalid.
+        ValueError
+            The feature, dry cell or captured support is invalid.
+        ArithmeticError
+            A partition or volume bound fails its consistency check.
+
+        Examples
+        --------
+        >>> cells = topo.dfnd.get_face_contacts()['cells']  # doctest: +SKIP
+        >>> tid = next(i for i, c in cells.items() if c['state'] == 'dry')  # doctest: +SKIP
+        >>> sweep = topo.get_feature_dry_sweep('POC-1', tetrahedron_id=tid)  # doctest: +SKIP
+        >>> lower, upper = sweep['union']['interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.dry_sweep import _feature_dry_sweep
+
+        return _feature_dry_sweep(
+            getattr(self, 'dfnd', None),
+            self,
+            self.get_feature_by_id(feature_id),
+            tetrahedron_id,
             depth,
             source_depth,
             max_width,

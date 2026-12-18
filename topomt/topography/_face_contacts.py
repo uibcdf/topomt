@@ -164,6 +164,37 @@ class FeatureShoreAreas(_ContactSource, _ContactOwner):
     overlap: _FreeArea
 
 
+class _DryVolume(TypedDict):
+    status: Literal['bounded', 'exact', 'unresolved']
+    volume: Any | None
+    interval: tuple[Any, Any]
+
+
+class _DryShore(TypedDict):
+    wet_tetrahedron_id: int
+    polygon_nm: list[list[str]]
+    local_region_ids: list[int]
+    local: _DryVolume
+    remote: _DryVolume
+    overlap: _DryVolume
+
+
+class FeatureDrySweep(_ContactSource, _ContactOwner):
+    """Swept volume in one dry tetrahedron with optional incident shores."""
+
+    method: Literal['adaptive_dry_sweep']
+    tetrahedron_id: int
+    atom_indices: list[int]
+    sources: dict[int, _SourceCell]
+    depth: int
+    source_depth: int
+    max_width: Any | None
+    leaves: int
+    total: _DryVolume
+    union: _DryVolume
+    shores: dict[int, _DryShore]
+
+
 class _PatchArea(_Side, _FreeArea):
     region_id: int
     opening_id: int

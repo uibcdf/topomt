@@ -457,6 +457,42 @@ If a requested width is missed, the corresponding `status` is
 `'unresolved'`. Its interval remains valid. The [two depth controls](../dfnd/measurements.md#covered-area-on-one-shore)
 let you refine the surface and the possible center positions separately.
 
+## How far does the probe enter a dry cell?
+
+The center cannot enter the dry tetrahedron behind our triangle.
+Part of the ball can. How much of that cell does the ball sweep as
+its center explores the pocket? Follow the triangle to its dry neighbor
+and ask for a volume interval at most 0.5 Å³ wide.
+
+```python
+dry_sweep = wide.get_feature_dry_sweep(
+    wide_id, tetrahedron_id=coverage['dry_tetrahedron_id'],
+    depth=12, source_depth=2, max_width=puw.quantity(0.5, 'angstroms**3'),
+)
+
+def cubic_angstroms(measurement):
+    return tuple(float(puw.get_value(q, to_unit='angstroms**3'))
+                 for q in measurement['interval'])
+
+swept_lo, swept_hi = cubic_angstroms(dry_sweep['union'])
+both_lo, both_hi = cubic_angstroms(dry_sweep['shores'][triangle_id]['overlap'])
+print(dry_sweep['atom_indices'], cubic_angstroms(dry_sweep['total']))
+print(dry_sweep['union']['status'], swept_lo, swept_hi)
+print(both_lo, both_hi)
+```
+
+The cell defined by atoms 109, 111, 113 and 127 has a volume of
+13.5 Å³. The probe sweeps **7.59–7.79 Å³** inside it. Of that volume,
+**6.03–6.21 Å³** can be reached both from the wet neighbor at the
+triangle and from other parts of the pocket.
+
+Read `union` once per cell. Several shores can lead to the same dry
+tetrahedron. A probe can even reach around an edge into a cell with
+no shared shore. To select such a target, look for entries with
+`state == 'dry'` in `wide.dfnd.get_face_contacts()['cells']`.
+The [volume calculation](../dfnd/measurements.md#swept-volume-in-one-dry-cell)
+runs only on request.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

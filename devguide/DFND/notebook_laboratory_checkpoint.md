@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-17.** The indicator counts completed stages or studies. Each row
+**2026-12-18.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,7 +27,7 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 17 December 2026.** All
+**Current handoff, 18 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
 have passed the incidence and transfer checks. Fifteen use the molecular
 entry point across nine systems, including the [first five profiles](#five-molecular-profiles),
@@ -103,14 +103,18 @@ reference intervals for union and overlap, with an additional refinement
 on the groove. Run the [worked example](../../docs/content/user/reading_topography.md#how-much-surface-does-the-probe-cover)
 using `topo.get_feature_shore_areas(feature_id, piece_id=pid)`.
 
-**Next, swept volume inside one dry cell.** Reuse the source checks
-and enclosures with tetrahedral targets. Match the [two dry neighbors](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
-by carrier atoms and polygon on the original models. Use the groove
-at 2.2 Å (reference interface 3, volume depths 15 and 17) and narrow
-tube at 1.4 Å (interface 1, depth 15). Check the analytic lens and
-capsule. Measure a dry target once per parent even with multiple shores.
-Require the [sealed control without a shore on one target](sweep_refinement.md#a-body-can-reach-past-an-edge)
-before summing the past-beach volume.
+The [dry cell reader](feature_dry_sweep.md) passes both passage targets,
+analytic cuts, lens, capsule, the two-shore control and the sealed
+target without a shore. Use `topo.get_feature_dry_sweep(feature_id,
+tetrahedron_id=tid)` as in the [groove example](../../docs/content/user/reading_topography.md#how-far-does-the-probe-enter-a-dry-cell).
+
+**Next, past-beach volume for one finite parent.** Reuse its source
+partitions across the entire dry inventory. Prove coverage and disjoint
+interiors on the captured mesh before adding the unrounded cell bounds.
+Check the [small controls](sweep_refinement.md) first, including empty
+support, split ownership and the sealed edge. Then reproduce the
+[passage study](passage_sweep.md) with an aggregate precision budget.
+Keep full body sweep, including wet targets, as a separate measurement.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

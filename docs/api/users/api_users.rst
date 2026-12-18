@@ -36,6 +36,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Reach from the entire strict DFND parent. Retains local results, checks other tetrahedra for additional placements and tests for a common patch. Use ``piece_id`` for one shore.
    * - ``topography.get_feature_shore_areas(feature_id, piece_id=pid)``
      - Area bounds for one shore, its local and remote coverage, their union and overlap. Use an area quantity for the optional full interval width ``max_width``.
+   * - ``topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)``
+     - Volume swept by a strict DFND parent's probe body inside one dry cell, even without a shared shore. Each incident shore distinguishes local and remote contributions. Use a volume quantity for ``max_width``.
    * - ``topography.get_feature_opening_areas(feature_id)``
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``

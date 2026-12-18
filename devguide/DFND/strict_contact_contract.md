@@ -174,8 +174,9 @@ This set includes portions of wet cells.
   has a positive contribution from a dry cell without any shore. The
   [passage audit](passage_sweep.md) finds 38 such cells in two meshes,
   including one three dry links from the nearest shore. Include
-  every dry target once per component. Assigning volume to a particular
-  shore needs an additional ownership rule.
+  every dry target once per component. The [dry cell reader](feature_dry_sweep.md)
+  partitions centers relative to each wet neighbor. It leaves volume
+  ownership by individual shore undefined.
 * Preserve the [legacy local-capacity labels](metrics_contract.md#23-solvent-volume-estimate)
   separately. They use two exclusive incidence labels and a volume proxy.
   Neither the proxy nor a list of vertices certifies the physical sweep.

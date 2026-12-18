@@ -451,3 +451,11 @@ in nm². Combine all regions within each group before counting a triangle.
 An empty group has exactly zero measure. A zero lower bound alone leaves
 positive coverage possible. Keep the outward interval if its full width
 exceeds the requested area tolerance and mark the measurement unresolved.
+
+For [swept volume in a dry cell](feature_dry_sweep.md) select one
+full-dimensional dry tetrahedron by mesh row. Report its volume and
+the union reached from one finite parent in nm³. Each incident shore
+defines local and remote groups by wet carrier for that same target.
+Their overlap is volumetric. Retain positive contributions even with
+no incident shore. Apply a volume tolerance to each outward interval.
+Keep the component sum over dry cells and the full sweep separate.
