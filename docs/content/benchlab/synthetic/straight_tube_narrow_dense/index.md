@@ -29,6 +29,12 @@ at 1.4 Å and **47 of 83** at 1.2 Å. On every polygon reached locally
 part of the same patch. Adding both contributions would count that
 area twice.
 
+For example, at 1.4 Å the [coverage calculation](../../../dfnd/measurements.md#covered-area-on-one-shore)
+on the triangle defined by atoms 1, 6 and 8 (zero-based input order)
+gives **2.19–2.48 Å²** out of 9.97 Å². At triangle depth 12 and
+source depth 0 the union and overlap have the same bounds. Finer
+measurements could still distinguish them.
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

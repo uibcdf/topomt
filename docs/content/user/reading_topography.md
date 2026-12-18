@@ -405,6 +405,58 @@ and the common points in [the reach record](../dfnd/measurements.md#reach-from-o
 This optional calculation checks the entire parent. Pass
 `piece_id=...` to restrict the target to one polygon.
 
+## How much surface does the probe cover?
+
+Increase the probe radius to 2.2 Å and look at one triangle in the
+same groove. We can identify it by the three atoms that define it in
+this PDB. Find its ID again after changing the probe.
+
+```python
+wide = tpm.get_topography(
+    str(tpm.demo['synthetic']['surface_groove.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    dry_adjacency='positive_area', probe_radius=puw.quantity(2.2, 'angstroms'),
+)
+(wide_id,) = wide.get_features(by='type', value='pocket', as_feature_ids=True)
+faces = wide.get_feature_face_contacts(wide_id)
+(triangle_id,) = [
+    pid for pid, piece in faces['pieces'].items()
+    if piece['kind'] == 'shore'
+    and all(side['atom_indices'] == [109, 113, 127] for side in piece['sides'])
+]
+coverage = wide.get_feature_shore_areas(
+    wide_id, piece_id=triangle_id, depth=14, source_depth=2,
+    max_width=puw.quantity(0.15, 'angstroms**2'),
+)
+```
+
+For each measurement, we asked for a gap of at most 0.15 Å² between
+the lower and upper bounds. Read the `union` for the area the ball covers
+from any position in the pocket. The `overlap` tells us how much of
+that area can be reached both locally and from another tetrahedron.
+
+```python
+def square_angstroms(key):
+    return tuple(float(puw.get_value(q, to_unit='angstroms**2'))
+                 for q in coverage[key]['interval'])
+
+covered_lo, covered_hi = square_angstroms('union')
+local_lo, _ = square_angstroms('local')
+remote_lo, _ = square_angstroms('remote')
+_, total_hi = square_angstroms('total')
+print(coverage['union']['status'], covered_lo, covered_hi)
+print(square_angstroms('overlap'))
+```
+
+The probe covers **8.02–8.17 Å²** of a 13.5 Å² triangle. About 7 Å²
+can be reached both ways. Even the lower bounds on the two contributions
+add up to more than the entire triangle. Use the union to count each
+patch once.
+
+If a requested width is missed, the corresponding `status` is
+`'unresolved'`. Its interval remains valid. The [two depth controls](../dfnd/measurements.md#covered-area-on-one-shore)
+let you refine the surface and the possible center positions separately.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

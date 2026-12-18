@@ -34,6 +34,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Probe-body reach on wet–dry polygons by incident region of a strict DFND parent. Select a polygon or region with ``piece_id`` or ``region_id``. Includes strict placements, certified exclusions and unresolved cases.
    * - ``topography.get_feature_shore_reach(feature_id)``
      - Reach from the entire strict DFND parent. Retains local results, checks other tetrahedra for additional placements and tests for a common patch. Use ``piece_id`` for one shore.
+   * - ``topography.get_feature_shore_areas(feature_id, piece_id=pid)``
+     - Area bounds for one shore, its local and remote coverage, their union and overlap. Use an area quantity for the optional full interval width ``max_width``.
    * - ``topography.get_feature_opening_areas(feature_id)``
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``

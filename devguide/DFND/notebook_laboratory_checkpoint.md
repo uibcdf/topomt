@@ -98,12 +98,19 @@ and recovers the 22 additional polygons in the reference. Use
 polygons reached from both groups have a shared placement witness.
 The two centers are in distinct carriers of the same finite component.
 
-**Next, covered area.** Start with the [two measured interfaces](swept_union.md#two-measured-interfaces-and-their-dry-neighbors).
-Use the groove at 2.2 Å (reference dry interface 3, depths 12 and 14)
-and the narrow tube at 1.4 Å (interface 1, depth 12). Match the polygon
-and its neighbors before selecting a public piece ID. Bound the union
-and intersection, including uncertainty, before tackling swept volume
-and past-beach volume. Include dry cells without a shore in that later step.
+The [shore area reader](feature_shore_areas.md) reproduces the two
+reference intervals for union and overlap, with an additional refinement
+on the groove. Run the [worked example](../../docs/content/user/reading_topography.md#how-much-surface-does-the-probe-cover)
+using `topo.get_feature_shore_areas(feature_id, piece_id=pid)`.
+
+**Next, swept volume inside one dry cell.** Reuse the source checks
+and enclosures with tetrahedral targets. Match the [two dry neighbors](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
+by carrier atoms and polygon on the original models. Use the groove
+at 2.2 Å (reference interface 3, volume depths 15 and 17) and narrow
+tube at 1.4 Å (interface 1, depth 15). Check the analytic lens and
+capsule. Measure a dry target once per parent even with multiple shores.
+Require the [sealed control without a shore on one target](sweep_refinement.md#a-body-can-reach-past-an-edge)
+before summing the past-beach volume.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

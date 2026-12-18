@@ -444,3 +444,10 @@ requires a common point strictly inside both probes on the polygon.
 Absence of another carrier, exclusion and unresolved overlap have
 distinct representations. The overlap decision concerns this polygon
 alone. The sweeps could also intersect elsewhere in the dry cell.
+
+For [covered area](feature_shore_areas.md) select one incident polygon.
+Report the full area, local coverage, remote coverage, union and overlap
+in nm². Combine all regions within each group before counting a triangle.
+An empty group has exactly zero measure. A zero lower bound alone leaves
+positive coverage possible. Keep the outward interval if its full width
+exceeds the requested area tolerance and mark the measurement unresolved.

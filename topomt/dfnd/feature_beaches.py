@@ -52,7 +52,7 @@ class _RegionSource:
     trials: tuple
 
 
-def _sources(network, graph, atlas, members):
+def _partitions(network, graph, atlas, members):
     """Check finite joins and reuse each sibling partition within one query."""
     joined = Partition(members)
     seams = defaultdict(list)
@@ -69,32 +69,33 @@ def _sources(network, graph, atlas, members):
             joined.join(a, b)
     if len(joined.groups()) != 1:
         raise ValueError('Expected a connected finite DFND component')
-    sources = {}
     for tid in sorted({graph['nodes'][rid]['tetrahedron_id'] for rid in members}):
         ids = tuple(sorted(map(int, network.tetra_atoms[tid])))
         siblings = graph['cells'][tid]['region_ids']
-        corners = [atlas.xyz[i] for i in ids]
         parts = list(_power_parts(atlas, ids, graph, siblings, seams=seams))
-        for rid in siblings:
-            if rid in members:
-                box, outer, trials = _envelope(atlas, parts, rid)
-                sources[rid] = _RegionSource(ids, corners, box, parts, outer, trials)
+        yield ids, [rid for rid in siblings if rid in members], parts
+
+
+def _sources(network, graph, atlas, members):
+    sources = {}
+    for ids, owners, parts in _partitions(network, graph, atlas, members):
+        corners = [atlas.xyz[i] for i in ids]
+        for rid in owners:
+            box, outer, trials = _envelope(atlas, parts, rid)
+            sources[rid] = _RegionSource(ids, corners, box, parts, outer, trials)
     return sources
 
 
-def _measure(data, topo, feature, piece_id, region_id, max_cuts, *, component):
-    if type(max_cuts) is not int or not 0 <= max_cuts <= 16:
-        raise ValueError('Expected an integer max_cuts from 0 through 16')
+def _support(data, topo, feature, piece_id, region_id, *, component):
     view = _inventory(data, topo, feature)
     probe = view['probe_radius_nm']
     if probe <= 0:
-        raise ValueError('Local beach existence requires a positive probe radius')
+        raise ValueError('Probe-body reach requires a positive probe radius')
     cells, pieces = view.pop('cells'), view.pop('pieces')
     members = set(view['region_ids'])
     groups = _selected(cells, pieces, members, piece_id, region_id)
     network, graph = data.network, data.dfn.region_graph
     atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
-    sources = None
     if component:
         view['sources'] = {}
         for rid in view['region_ids']:
@@ -102,8 +103,19 @@ def _measure(data, topo, feature, piece_id, region_id, max_cuts, *, component):
             view['sources'][rid] = dict(
                 tetrahedron_id=tid, atom_indices=cells[tid]['atom_indices']
             )
-        if groups:
-            sources = _sources(network, graph, atlas, members)
+    return view, groups, cells, atlas
+
+
+def _measure(data, topo, feature, piece_id, region_id, max_cuts, *, component):
+    if type(max_cuts) is not int or not 0 <= max_cuts <= 16:
+        raise ValueError('Expected an integer max_cuts from 0 through 16')
+    view, groups, cells, atlas = _support(
+        data, topo, feature, piece_id, region_id, component=component
+    )
+    probe = view['probe_radius_nm']
+    members = set(view['region_ids'])
+    network, graph = data.network, data.dfn.region_graph
+    sources = _sources(network, graph, atlas, members) if component and groups else None
     checked_dry = set()
     shores = {}
     for tid, requests in groups.items():

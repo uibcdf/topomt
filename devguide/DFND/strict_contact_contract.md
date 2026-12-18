@@ -164,6 +164,8 @@ This set includes portions of wet cells.
   covered by two placements belongs to the union once. The
   [component reader](feature_shore_reach.md) tests existence and
   records shared witnesses separately from the two reach decisions.
+  The [area reader](feature_shore_areas.md) bounds both measures and
+  their union and intersection on one common triangulation.
 * **Past-beach** for a component $C$ measures
   $S_p(C)\cap\operatorname{int}(\bigcup_{T\in D}T)$ for the declared mesh.
   A local witness on a shore guarantees some positive penetration.

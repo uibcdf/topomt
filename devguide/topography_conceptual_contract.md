@@ -54,6 +54,9 @@ checks the other carriers of the same finite parent and keeps the
 source of each reported placement. A shared patch needs its own
 witness. Both evaluations leave the feature registry, relations,
 atomic roles and center connectivity unchanged.
+The [coverage intervals](DFND/feature_shore_areas.md) refer to one
+polygon on that parent's mesh. The union counts shared patches once.
+Keep this planar area separate from the curved wall and atomic surfaces.
 
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's

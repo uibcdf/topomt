@@ -4,6 +4,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 
 import molsysmt as msm
 
+from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
 from topomt.topography.input_context import InputContext
@@ -21,6 +22,7 @@ from ._face_contacts import (
     FeatureFaceContacts,
     FeatureLocalBeaches,
     FeatureOpeningAreas,
+    FeatureShoreAreas,
     FeatureShoreReach,
     FeatureWallAreas,
 )
@@ -1080,6 +1082,66 @@ class Topography(Mapping[str, BaseFeature]):
             feature,
             piece_id=piece_id,
             max_cuts=max_cuts,
+        )
+
+    @_shore_arguments
+    def get_feature_shore_areas(
+        self,
+        feature_id: FeatureID,
+        *,
+        piece_id: int,
+        depth: int = 12,
+        source_depth: int = 0,
+        max_width: Any = None,
+    ) -> FeatureShoreAreas:
+        """Bound the surface covered by the probe body on one wet–dry polygon.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a positive-radius shared_faces calculation.
+        piece_id : int
+            One incident shore in the feature's face contacts.
+        depth : int, default 12
+            Maximum bisections along each triangle branch, from 0 through 18.
+        source_depth : int, default 0
+            Additional bisections of possible center positions, from 0 through 6.
+        max_width : area quantity, optional
+            Requested maximum full interval width for each measurement.
+            The depth budgets bound the work even if this precision is missed.
+
+        Returns
+        -------
+        FeatureShoreAreas
+            Outward intervals in nm² for the polygon, local and remote
+            coverage, their union and their overlap. Without a width,
+            only exact values have a point estimate. A missed request
+            returns unresolved with the interval and no point estimate.
+
+        Raises
+        ------
+        ArgumentError
+            The selection arguments, depth limits or width are invalid.
+        ValueError
+            The feature, incident shore or captured support is invalid.
+        ArithmeticError
+            A power partition fails its geometric consistency check.
+
+        Examples
+        --------
+        >>> areas = topo.get_feature_shore_areas('POC-1', piece_id=pid)  # doctest: +SKIP
+        >>> lower, upper = areas['union']['interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.shore_areas import _feature_shore_areas
+
+        return _feature_shore_areas(
+            getattr(self, 'dfnd', None),
+            self,
+            self.get_feature_by_id(feature_id),
+            piece_id,
+            depth,
+            source_depth,
+            max_width,
         )
 
     def get_feature_opening_areas(self, feature_id: FeatureID) -> FeatureOpeningAreas:

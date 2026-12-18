@@ -12,7 +12,8 @@ its structural checks. [Measurements on the selected
 support](#2b-measure-the-selected-support) have passed the selected
 controls. [Local beach existence](local_beach_existence.md) and
 [whole-component reach](feature_shore_reach.md) pass the four passage
-profiles. Continue with [covered area](#2c-measure-body-reach-on-demand).
+profiles. [Covered area](feature_shore_areas.md) passes the two selected
+polygons. Continue with [dry volume](#2c-measure-body-reach-on-demand).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -517,12 +518,13 @@ with two contributing regions. [Component reach](feature_shore_reach.md)
 preserves the local decisions, matches the 22 additional polygon IDs and
 finds a shared patch on all 127 polygons reached from both groups.
 
-**Next.** Bound the area covered on [two measured polygons](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
-for local, remote, shared and combined reach. Test disjoint, tangent
-and nested patches, reversal of polygon orientation and failure to
-reach the requested precision. Require the union to count shared area
-once and the bounds to tighten or stay fixed under refinement. Then measure
-swept volume and its past-beach part. Retain source regions, take the
+The [area reader](feature_shore_areas.md) bounds local, remote, shared
+and combined reach on one selected polygon. The two measured polygons,
+analytic sections, split ownership and precision controls pass. This
+delivery leaves whole-feature area aggregation open.
+
+**Next.** Bound volume on the [two adjacent dry cells](swept_union.md#two-measured-interfaces-and-their-dry-neighbors)
+before measuring swept volume and its past-beach part. Retain source regions, take the
 union of overlapping contributions and account for every dry target.
 Compute only the requested quantities at the requested precision.
 

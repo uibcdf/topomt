@@ -74,6 +74,10 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['pose']['status'] == 'reached'
     assert len(result['remote_only']) == 8
     assert len(result['shared_shores']) == 13
+    coverage = result['coverage']
+    assert coverage['union']['status'] == 'bounded'
+    assert 8.02 < result['covered_lo'] < result['covered_hi'] < 8.17
+    assert result['local_lo'] + result['remote_lo'] > result['total_hi']
     assert result['source']['tetrahedron_id'] != result['target']['wet_tetrahedron_id']
     assert all(
         result['reach']['shores'][pid]['regions'] == s['regions']

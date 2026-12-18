@@ -33,6 +33,12 @@ polygons respectively, a placement in the neighboring tetrahedron
 and another farther afield cover a common patch. Each of those
 polygons counts once.
 
+At 2.2 Å, examine the triangle defined by atoms 109, 113 and 127
+(zero-based PDB input order). Of its 13.5 Å², the probe covers
+**8.02–8.17 Å²**. The part reached from both groups of centers spans
+**6.97–7.10 Å²**. [Reproduce the calculation](../../../user/reading_topography.md#how-much-surface-does-the-probe-cover)
+with 14 levels of triangle refinement and two levels of center refinement.
+
 The [shape and wall comparison](opening_shape.md) measures how far
 the opening extends along the groove. The [notebook](inspect_shape.ipynb)
 compares that distribution with the shallow well and narrow tube.

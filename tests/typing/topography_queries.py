@@ -1,7 +1,7 @@
 """Positive public-call examples checked by the bounded mypy configuration."""
 
 from collections.abc import Iterator, Mapping
-from typing import assert_type
+from typing import Any, assert_type
 
 from topomt.features.BaseFeature import BaseFeature, ShapeType
 from topomt.topography.Topography import Topography
@@ -55,6 +55,9 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     remote = reach['shores'][7]['remote']
     if remote is not None and remote['status'] == 'reached':
         assert_type(remote['region_id'], int)
+    covered = topo.get_feature_shore_areas('POC-1', piece_id=7)
+    assert_type(covered['local_region_ids'], list[int])
+    assert_type(covered['union']['interval'], tuple[Any, Any])
     volume = topo.get_feature_center_volume('POC-1')
     balance = topo.get_center_volume_balance()
     assert_type(balance['min_size'], int)

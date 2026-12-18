@@ -77,6 +77,8 @@ a placement. It creates neither a mouth nor a new child.
 The [component reader](feature_shore_reach.md) keeps those rows and
 tests other tetrahedra of the same parent. A shared patch belongs to
 the covered surface once, even with two distinct source regions.
+The [area reader](feature_shore_areas.md) measures one such polygon
+with separate bounds on the union and the shared part.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

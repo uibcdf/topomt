@@ -29,6 +29,7 @@ connectivity and interpretation.
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
+| `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -334,6 +335,49 @@ If one group misses the shore, the overlap on that shore is
 An unsuccessful witness search gives `unresolved`. The field is
 `None` when there is no remote source. These decisions do not
 quantify the covered area or the swept volume.
+
+## Covered area on one shore
+
+Use `get_feature_shore_areas(feature_id, piece_id=pid)` to measure
+one polygon from the same contact inventory. The [worked example](../user/reading_topography.md#how-much-surface-does-the-probe-cover)
+shows why summing areas from two groups of centers can exceed the
+area of the entire polygon.
+
+| Record | Area in nm² |
+| --- | --- |
+| `total` | The entire polygon $P$. |
+| `local` | $B(L)$, combining all incident regions of this parent in the neighboring wet cell. |
+| `remote` | $B(M)$, combining the other carriers of the parent. An empty group contributes zero. |
+| `union` | $B(L)\cup B(M)$, the surface covered from anywhere in this finite component. |
+| `overlap` | $B(L)\cap B(M)$, the part both groups can cover. |
+
+These are areas on a planar contact in the mesh. They have a different
+support from [the curved contact patches on atoms](#curved-walls-and-atomic-contact).
+The probe center cannot cross the polygon.
+
+The calculation bisects triangles on the polygon. To include an entire
+triangle in a lower bound, a single free center must place all three
+vertices strictly inside its probe ball. Convexity then puts every point
+of the triangle inside. To exclude the triangle from an upper bound, every
+possible source must be too far away. Uncertain pieces contribute only
+to the upper bound. Each piece counts once for the union if either group
+covers it, and once for overlap if both cover it.
+
+Two budgets control the cost. Increase `depth` (default 12, range 0–18)
+to resolve edges of patches on the polygon. Increase `source_depth`
+(default 0, range 0–6) to refine the bounds on center positions inside
+power cells. A convex enclosure can bridge a curved obstacle, so refining
+triangles alone can leave a residual interval. Both controls can increase
+the work substantially. They leave the probe radius and the atoms fixed.
+
+Each record includes an outward `interval`. An `exact` record has equal
+endpoints. By default, a `bounded` record reports the interval alone.
+Pass an area quantity as `max_width` to request a maximum **full width**
+for each record. A positive lower bound and a satisfied request give
+the midpoint in `area`. If the lower bound is zero, use the interval
+until coverage or exact zero is established. A missed request yields
+`unresolved` with `area=None`. Matching intervals alone cannot establish
+that two patches coincide.
 
 ## Measuring center volume
 
