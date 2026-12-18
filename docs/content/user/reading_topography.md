@@ -341,9 +341,41 @@ patches on the atoms cover **4.057 Å²**. Use the first area to study
 the space available to the probe and the second to describe the
 atomic surface it can touch in the limit.
 
-This [area measurement](../dfnd/measurements.md#curved-walls-and-atomic-contact)
-leaves out point and curve contacts. It says nothing about the
-interactions of a particular ligand pose.
+## Which atoms can the probe touch?
+
+An atom can limit the probe at a single point or along a curve.
+Both contacts have zero area. To include them, ask for all three
+atom selections in one call.
+
+```python
+supports, touchable = {}, {}
+for pocket_id in sorted(gate_counts):
+    roles = gates.get_feature_atom_contacts(pocket_id)
+    supports[pocket_id] = roles['support_atom_indices']
+    touchable[pocket_id] = roles['contactable_atom_indices']
+    print(pocket_id, supports[pocket_id], roles['wall_atom_indices'], touchable[pocket_id])
+```
+
+Here the probe can touch exactly the four atoms lining each pocket.
+Look at the other two atoms in `roles['atoms']`. Each has
+`kind == 'excluded'` despite helping to build the tetrahedra.
+Conversely, the probe can reach across a blocked face and touch an
+atom outside its supporting tetrahedra.
+
+Where could the probe touch atom 0 in the last pocket?
+
+```python
+rid = roles['atoms'][0]['region_ids'][0]
+hit = roles['regions'][rid]['atoms'][0]
+print(hit['kind'], hit['limiting_center'], hit['contact_point'])
+```
+
+The two positions are one probe radius apart. They show one possible
+tangency, approached from the chosen region. Use the
+[contact dimension](../dfnd/measurements.md#limiting-contacts-by-atom)
+to distinguish `isolated`, `curve` and `patch`. These are geometric
+constraints on a spherical probe. Establishing an interaction with
+a ligand requires its pose and a molecular contact criterion.
 
 ## Can the probe reach beyond a blocked face?
 

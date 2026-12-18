@@ -234,8 +234,9 @@ The [limiting contact study](limiting_contacts.md) now classifies each
 parent and atom by the largest dimension of its contact set. It checks
 the result against the unsplit hull and the [flux integral](opening_shape.md).
 At 1.4 Å both pockets of separated gates list the same six carrier atoms.
-Only four have a positive patch per pocket. Preserve these different
-roles when considering how to expose this measurement in Topography.
+Only four have a positive patch per pocket. The [atom reader](feature_atom_contacts.md)
+reports the three selections by wet feature ID, including the two
+positions and an approach for each region and atom in contact.
 
 The [passage sections](wall_sections.md) assign a wall patch to a
 band by the limiting **center** coordinate and keep the physical
@@ -309,6 +310,6 @@ The existing zero-wall `Percolating` override remains a topological rule.
 | Local reach | [Whole-region bounds](shore_reach_bounds.md) settle all 280 pairs in four passage queries. At 1.4 Å the body reaches 14/74 groove and 46/76 tube shores from incident regions. Controls cover equality, a positive gap, sealed components, split ownership and subdivision. Keep unresolved decisions explicit on new inputs. |
 | Component coverage | [Remote centers](component_shore_reach.md) add 22 polygons to the 129 with local reach across the same four queries. The [wider search](swept_union.md) proves overlap on all 127 reached from both sources, including 20 missed by the first test. |
 | Physical measures | [Disjoint target partitions](swept_union.md#partition-the-target-once) bound union and overlap. [Source refinement](sweep_refinement.md) checks analytic controls. The [pilot](sweep_precision.md) and [complete dry sweep](passage_sweep.md) meet their respective budgets on the groove and tube. Use a common physical target for comparisons across meshes. |
-| Limiting contacts | [Analytic controls and two BenchLab cases](limiting_contacts.md) cover isolated contacts, curves, positive patches, exclusion and split ownership. [Passage sections](wall_sections.md) check positive patches, cost and area conservation across two grids for the groove and tube at two probes each. Review the public atom roles with the maintainer. Retain separate ownership proofs for multiple parents. |
+| Limiting contacts | [Analytic controls and two BenchLab cases](limiting_contacts.md) cover isolated contacts, curves, positive patches, exclusion and split ownership. The [public reader](feature_atom_contacts.md) preserves the three selections. [Passage sections](wall_sections.md) check positive patches, cost and area conservation across two grids for the groove and tube at two probes each. Review the lining convention with the maintainer. Retain separate ownership proofs for multiple parents. |
 | Confinement and promotion | Follow [spatial step 4](spatial_characterization_itinerary.md#4-follow-a-corridor) and #180. The [fixed mesh comparison](mesh_sections.md) distinguishes physical wall atoms from wet vertices on the groove and paired cubes. The [planar replay](lattice_opening_bands.md) verifies 49 aperture profiles independently of the old incomplete provider run. Discuss discrepancies and catalogue changes with the maintainer. Preserve unresolved morphology. |
 | Final method record | Before closing the redesign, reconcile this decision, derivations, source paths, examples, glossary, units, migration of legacy names, negative controls and remaining limitations with the [method book](../../docs/content/dfnd/index.md), [documentation checkpoint](documentation_checkpoint.md) and the owning issues. Recheck public readers and saved results. Record what changed and why for each adopted rule. |

@@ -34,8 +34,9 @@ for pocket in topo.get_features(by='type', value='pocket'):
 | `POC-2` | 0, 2, 4 | `MOU-2` |
 
 These IDs belong to one calculation. The support atoms identify the
-tetrahedra that hold the regions. Determining which atoms the probe can
-touch from each side requires a separate contact calculation.
+tetrahedra that hold the regions. The [contact calculation](../../user/reading_topography.md#which-atoms-can-the-probe-touch)
+finds four atoms the probe can touch from each pocket. Only two are
+common to both.
 
 ## What changes with probe radius?
 

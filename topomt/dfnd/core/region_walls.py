@@ -56,8 +56,13 @@ def _cuts_ball(atlas, i, vertices, facets):
 
 def _cell_walls(atlas, ids, graph, members):
     """Return sparse wall intervals per local region and internal site index."""
+    return _partition_walls(atlas, _power_parts(atlas, ids, graph, members), members)
+
+
+def _partition_walls(atlas, parts, members):
+    """Integrate the partition also used to classify limiting contacts."""
     walls: dict[int, dict[int, tuple[F, F]]] = {rid: {} for rid in members}
-    for i, vertices, facets, labels, _ in _power_parts(atlas, ids, graph, members):
+    for i, vertices, facets, labels, _ in parts:
         owners = {labels[p] for p in vertices if p in labels}
         if not owners or not _cuts_ball(atlas, i, vertices, facets):
             continue

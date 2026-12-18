@@ -61,6 +61,17 @@ strict clearance requires $|x|>1.70$ Å. Now even the probe bodies
 stay on their own sides. This additional query leaves the original
 two notebook observations unchanged.
 
+## Which atoms face each pocket?
+
+Both 1.4 Å pockets have all six atoms in their supporting tetrahedra.
+Only atoms 1 and 2 can be touched from both sides. The left pocket
+also reaches atoms 3 and 4, the right one atoms 5 and 6 (PDB serials).
+The barrier at $x=0$ keeps a center at least 8 Å from the opposite
+terminal pair. Contact would require a separation of just 3.1 Å.
+The [worked query](../../../user/reading_topography.md#which-atoms-can-the-probe-touch)
+returns zero-based indices and a possible point of contact on each
+reachable atom.
+
 ## Explore the case
 
 1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.

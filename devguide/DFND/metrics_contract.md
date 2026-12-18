@@ -416,6 +416,14 @@ Each area has its own interval and status. Only the expanded wall enters
 the moving-boundary volume balance. Only positive-area contributions
 appear in the atom table. An absent entry cannot rule out tangency.
 
+The [limiting contact reader](feature_atom_contacts.md) reports every
+selected atom and the maximum contact dimension per wet parent and
+per contributing region. A point or curve gives exactly zero area.
+Keep the expanded wall and physical contact area in nm² and the two
+positions in nm. The exact construction uses rational nm coordinates.
+Treat a failed query as unavailable. Reserve `excluded` for an empty
+contact set on the verified support.
+
 ## Center-volume balance
 
 For a captured `shared_faces` hull, [sum the strict local volumes](center_volume_balance.md)

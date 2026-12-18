@@ -20,6 +20,7 @@ from ..features.Feature0D import Feature0D
 from ..features.Feature1D import Feature1D
 from ..features.Feature2D import Feature2D
 from ._face_contacts import (
+    FeatureAtomContacts,
     FeatureDrySweep,
     FeatureFaceContacts,
     FeatureLocalBeaches,
@@ -1479,6 +1480,47 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.wall_areas import _feature_wall_areas
 
         return _feature_wall_areas(getattr(self, 'dfnd', None), feature)
+
+    @_shore_arguments
+    def get_feature_atom_contacts(self, feature_id: FeatureID) -> FeatureAtomContacts:
+        """Identify the atoms a spherical probe can touch from one wet feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered DFND wet parent with ``connectivity_policy='shared_faces'``.
+
+        Returns
+        -------
+        FeatureAtomContacts
+            Source indices for carrier vertices, positive-area walls and all
+            limiting contacts. Each selected atom has a highest contact
+            dimension in ``atoms``. The kinds are ``excluded`` (None),
+            ``isolated`` (0), ``curve`` (1) and ``patch`` (2).
+            Each entry in ``regions[rid]['atoms']`` gives a representative
+            limiting center and contact point as length quantities, with
+            their defining rational point or chord in nm. The two areas
+            follow :meth:`get_feature_wall_areas`. The calculation assumes
+            a probe already in the feature, including an enclosed void.
+
+        Raises
+        ------
+        ValueError
+            Invalid parent or support, repeated centers or source indices,
+            or nonpositive atom or probe radii.
+        ArithmeticError
+            The partition or contact dimensions disagree with the wall areas.
+
+        Examples
+        --------
+        >>> row = topo.get_feature_atom_contacts('POC-1')  # doctest: +SKIP
+        >>> row['support_atom_indices'], row['wall_atom_indices']  # doctest: +SKIP
+        >>> row['contactable_atom_indices']  # doctest: +SKIP
+        """
+        feature = self.get_feature_by_id(feature_id)
+        from topomt.dfnd.atom_contacts import _feature_atom_contacts
+
+        return _feature_atom_contacts(getattr(self, 'dfnd', None), feature)
 
     def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
         """Measure depth to the nearest exterior opening of a strict DFND feature.

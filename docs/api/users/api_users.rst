@@ -48,6 +48,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``
      - Curved probe-center wall and corresponding atomic contact area of a strict DFND parent. Includes bounds, contributions by source atom and local region, and the original carrier indices.
+   * - ``topography.get_feature_atom_contacts(feature_id)``
+     - Source indices for support, wall patches and limiting contacts of one strict DFND parent. Includes points and curves of zero area, plus one representative probe center and point on the atom per contact region.
    * - ``topography.get_center_volume_balance()``
      - Total probe-center volume in the strict DFND hull, partitioned by exterior access. Includes contributions hidden by the reporting filter and current feature IDs where available.
    * - ``topography.get_feature_center_volume(feature_id)``

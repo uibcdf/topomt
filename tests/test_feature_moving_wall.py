@@ -73,6 +73,9 @@ def test_public_volume_loss_and_wall_integral_across_pair_overlap():
         (component,) = topo.dfnd.dfn.region_graph['components']
         (fid,) = [f.feature_id for f in topo.values() if f.feature_type != 'mouth']
         view = topo.get_feature_wall_areas(fid)
+        roles = topo.get_feature_atom_contacts(fid)
+        assert roles['wall'] == view['wall']
+        assert roles['wall_atom_indices'] == [0, 1, 2, 3]
         center = topo.get_feature_center_volume(fid)
         s = _exact(radius + F(topo.dfnd.dfn.query.probe_radius))
         assert 3 * s.upper**2 < edge2
@@ -84,7 +87,7 @@ def test_public_volume_loss_and_wall_integral_across_pair_overlap():
             cap = s - d
         each = omega * s.square() - _exact(3) * theta * s * cap
         assert set(view['atoms']) == {0, 1, 2, 3}
-        for atom in view['atoms'].values():
+        for atom in roles['atoms'].values():
             lo, hi = area_bounds(atom['wall'])
             assert lo <= each.lower <= each.upper <= hi
         area = _Interval(*area_bounds(view['wall']))
@@ -168,8 +171,11 @@ def test_balance_through_loss_of_ocean_access_and_final_loss_of_fit():
         assert fit == _volume(view['ocean' if opened else 'enclosed'])
         assert _volume(view['enclosed' if opened else 'ocean']).upper == 0
         surfaces = topo.get_feature_wall_areas(row['feature_id'])
+        roles = topo.get_feature_atom_contacts(row['feature_id'])
+        assert roles['wall'] == surfaces['wall']
+        assert roles['contactable_atom_indices'] == [0, 1, 2, 3]
         lo, hi = area_bounds(surfaces['wall'])
         assert lo <= wall.lower <= wall.upper <= hi
-        for part in surfaces['atoms'].values():
+        for part in roles['atoms'].values():
             lo, hi = area_bounds(part['wall'])
             assert 4 * lo <= wall.lower <= wall.upper <= 4 * hi

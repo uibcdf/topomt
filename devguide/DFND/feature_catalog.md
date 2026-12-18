@@ -71,6 +71,9 @@ The [wall reader](feature_wall_areas.md) associates each positive-area
 patch with its original atom and incident wet region. A contributing
 atom can lie outside the carrier. Keep these measurements separate
 from carrier membership and point or curve contacts.
+The [atom contact reader](feature_atom_contacts.md) recovers all three
+roles for one parent. It keeps one representative tangency for each
+incident region and atom. No extra feature or relation follows.
 The [local beach reader](local_beach_existence.md) records probe-body
 reach by incident region and shore. A positive witness gives the parent
 a placement. It creates neither a mouth nor a new child.

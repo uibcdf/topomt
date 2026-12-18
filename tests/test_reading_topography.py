@@ -123,6 +123,8 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert not result['hidden']
     assert result['reasons'] == ['below_min_size', 'below_min_size']
     assert sorted(result['wall_atoms'].values()) == [[0, 1, 2, 3], [0, 1, 4, 5]]
+    assert sorted(result['touchable'].values()) == [[0, 1, 2, 3], [0, 1, 4, 5]]
+    assert all(ids == list(range(6)) for ids in result['supports'].values())
     assert result['wall_totals'] == pytest.approx(
         {'POC-1': 13.491480, 'POC-2': 13.491480}
     )

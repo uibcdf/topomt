@@ -177,7 +177,9 @@ unpopulated because a carrier can contain multiple local regions.
 An empty dictionary in that mode gives no contact count. To identify
 atoms contributing positive area from a particular wet region, use
 the [wall measurement](measurements.md#curved-walls-and-atomic-contact).
-An atom in an adjacent dry cell can contribute a patch. The paired
+An atom in an adjacent dry cell can contribute a patch. It can also
+touch the probe at just one point. Use [limiting contacts by atom](measurements.md#limiting-contacts-by-atom)
+to recover both cases and locate the contact on that atom. The paired
 lattice study reconstructs the neighboring faces separately on four
 queries that each have a single wet parent.
 

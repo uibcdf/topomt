@@ -73,8 +73,9 @@ recover four contributing atoms per gate pocket at 1.4 Å, the remote
 fifth atom before tangency and all seven archived parents. The
 [moving-wall check](../../tests/test_feature_moving_wall.py) passes
 through loss of fit on the full-precision regular tetrahedron.
-Keep the [role decision](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
-and lower-dimensional contact inventory open.
+Read [limiting contacts](feature_atom_contacts.md) separately when
+points and curves matter. The [lining convention](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
+remains open.
 
 **Both volume balances pass on the selected controls.** The
 [whole-hull reader](center_volume_balance.md) includes filtered components.
@@ -132,14 +133,22 @@ B and D. At 1.60 Å they are disjoint. The
 uses `topo.get_swept_volume(feature_ids, depth=12, max_width=...)`.
 Inspect overlap independently of union and of center connectivity.
 
-**Next, atom roles.** Follow [step 2d](wet_feature_delivery.md#2d-attribute-the-boundary)
-from [the three controls](wet_feature_delivery.md#evidence-and-compatibility)
-and the [limiting-contact study](limiting_contacts.md). Start with
-the two pockets of the six-atom gates. Read back shared support and
-distinct wall patches separately. Check the opposite dry vertex and
-point and curve contacts before deciding the lining convention.
-Preserve existing atom lists. Numerical precision on larger sweeps
-and narrow coverage intervals remain outside the present evidence.
+**Checked on the selected controls, [2d, atom roles](wet_feature_delivery.md#2d-attribute-the-boundary).**
+Use `topo.get_feature_atom_contacts(feature_id)` to recover support,
+atoms with wall area and atoms the probe can touch. The [reader](feature_atom_contacts.md)
+distinguishes the two gate pockets despite identical vertex lists.
+The isolated tip and quarter circle have zero area. On the groove at
+2.2 Å the vertex list would miss 22 of 40 wall atoms. Keep the existing
+atom lists and review the lining convention before changing any defaults.
+
+**Next, [opening, passage and confinement](wet_feature_delivery.md#3-distinguish-opening-passage-and-confinement).**
+Start with the [opened shell](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb).
+Track the same interior through access, enclosure and loss of fit.
+Check its spatial ownership at each radius before comparing the well,
+groove and flask. Preserve unresolved intervals, distinguish a bypass
+from local confinement and discuss any change to the catalogue first.
+Numerical precision on larger sweeps and narrow coverage intervals
+remain outside the present evidence.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

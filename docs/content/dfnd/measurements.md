@@ -27,6 +27,7 @@ connectivity and interpretation.
 | `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
+| `topography.get_feature_atom_contacts(feature_id)` | Support atoms, wall atoms and all atoms the probe can touch from this parent, including contacts of zero area. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
@@ -243,6 +244,55 @@ An opening can close while much of the volume still fits the probe.
 Using only the exterior-accessible volume would count that change
 of access as a loss of space. The [tetrahedron](worked_tetrahedron.md)
 illustrates the difference.
+
+## Limiting contacts by atom
+
+Suppose the center is in the free region $C$. It has positive clearance
+from every obstacle. To ask which atoms the probe can touch, let that
+clearance tend to zero **from within $C$**. The limiting centers for
+atom $i$ form the set
+
+$$L_i(C)=\{x\in\overline C:\|x-a_i\|=R_i+p\}.$$
+
+Call `get_feature_atom_contacts(feature_id)` on a captured `shared_faces`
+wet parent with distinct atomic centers and positive atom and probe radii.
+The [pocket example](../user/reading_topography.md#which-atoms-can-the-probe-touch)
+shows three selections of original atom indices.
+
+| Selection | Membership rule |
+| --- | --- |
+| `support_atom_indices` | Vertex of a tetrahedron containing a region of this parent. |
+| `wall_atom_indices` | $L_i$ contains a patch of positive area. |
+| `contactable_atom_indices` | $L_i$ contains at least one point. |
+
+Each atom in the input selection has a row in `atoms`. Its `kind`
+records the highest dimension present. The possibilities are `excluded`
+(empty set, dimension `None`), `isolated` (0), `curve` (1) and `patch` (2).
+`support_region_ids` follows the tetrahedra. `region_ids` lists the
+regions from which contact is possible. The two lists may differ.
+Only patches contribute to the two [areas](#curved-walls-and-atomic-contact).
+Every area keeps its own precision status.
+
+For each local region DFND examines the power cells of the expanded
+atoms. Inside a cell owned by $j$, clearance to $j$ suffices to check
+all obstacles. A limiting center may be tied with another atom $i$.
+For a free vertex $v$ belonging to the chosen region, the segment from
+$v$ can approach a point $x$ on sphere $j$ when
+$(v-x)\cdot(x-a_j)\ge 0$. On that sphere this becomes a linear
+inequality in $x$. Clipping the equal-power face by this inequality
+preserves the side of approach, even if atom $i$ has no free vertex of
+its own. Intersecting the clipped face with the sphere recovers curves
+and points that an area sum would miss.
+
+`regions[rid]['atoms'][i]` exists for each such contact. It gives one
+representative `limiting_center` and `contact_point` on the original
+atom, both rounded length vectors. They illustrate the maximum dimension
+in this region. To reconstruct the center exactly, use the rational
+coordinates in `limit_nm` when present. Otherwise intersect the segment
+`chord_nm` with the expanded sphere. The outside and inside endpoints
+guarantee a unique crossing. `approach_nm` and `approach_atom_index`
+identify $v$ and $j$. These rational coordinates are strings in nm.
+Different triangulations may supply different representative points.
 
 ## When the body crosses a blocked face
 

@@ -7,7 +7,9 @@ from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
 
 from .core.probe_regions import ProbeAtlas
-from .core.region_walls import _cell_walls
+from .core.region_contacts import _region_contacts
+from .core.region_volume import _power_parts
+from .core.region_walls import _cell_walls, _partition_walls
 from .face_contacts import _checked_graph
 from .feature_depth import _parent
 from .feature_volume import _wet_carriers
@@ -31,6 +33,12 @@ def _areas(rows):
 
 @attributed('component_analysis')
 def _feature_wall_areas(data, feature):
+    areas, _, _ = _measure(data, feature)
+    return areas
+
+
+def _measure(data, feature, *, include_contacts=False):
+    """Stream wall areas, retaining one carrier at a time for optional contacts."""
     _, key = _checked_graph(data)
     graph, comp = _parent(data, feature)
     network = data.network
@@ -43,11 +51,19 @@ def _feature_wall_areas(data, feature):
         )
     if any(r <= 0 for r in atlas.radii):
         raise ValueError('Wall ownership requires positive expanded radii')
+    if include_contacts and (probe <= 0 or any(r <= 0 for r in network.atom_radii)):
+        raise ValueError('Physical contacts require positive atom and probe radii')
     selected = set(comp['region_ids'])
     by_atom: dict[int, dict[int, tuple[tuple[F, F], tuple[F, F]]]] = defaultdict(dict)
     regions = {}
+    contacts = {}
     for tid, ids, atoms, members in _wet_carriers(network, graph, comp):
-        walls = _cell_walls(atlas, ids, graph, members)
+        if include_contacts:
+            cells = list(_power_parts(atlas, ids, graph, members))
+            walls = _partition_walls(atlas, cells, members)
+            contacts.update(_region_contacts(atlas, ids, cells, walls, selected))
+        else:
+            walls = _cell_walls(atlas, ids, graph, members)
         for rid, parts in walls.items():
             if rid not in selected:
                 continue
@@ -68,7 +84,7 @@ def _feature_wall_areas(data, feature):
             )
     if not regions or regions.keys() != selected:
         raise ValueError('Incomplete wet wall support')
-    return dict(
+    areas_view = dict(
         feature_id=feature.feature_id,
         feature_type=feature.feature_type,
         component_id=comp['id'],
@@ -86,3 +102,4 @@ def _feature_wall_areas(data, feature):
         source_attribution=data.attribution,
         **_areas(pair for rows in by_atom.values() for pair in rows.values()),
     )
+    return areas_view, atlas, contacts

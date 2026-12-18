@@ -18,12 +18,16 @@ tetrahedra and the [past-beach volume](feature_past_beach_volume.md)
 passes both complete dry meshes. The [full sweep](swept_volume.md)
 distinguishes overlapping bodies from connected centers on the six-atom
 gates. [Whole-feature coverage](feature_shore_coverage.md) passes the
-four passage controls. Continue with [atom roles](#2d-attribute-the-boundary).
+four passage controls. [Atom roles](#2d-attribute-the-boundary) pass
+the selected controls, including contacts with zero area. Continue with
+[access across probe radii](#3-distinguish-opening-passage-and-confinement)
+on the opened shell, well, groove and flask.
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
-[free area of exterior openings](feature_opening_areas.md) and
-[wall and atomic contact areas](feature_wall_areas.md) are available
+[free area of exterior openings](feature_opening_areas.md),
+[wall and atomic contact areas](feature_wall_areas.md) and
+[limiting atom contacts](feature_atom_contacts.md) are available
 by feature ID on captured `shared_faces` parents. The
 [center-volume balance](center_volume_balance.md) covers the entire
 selection, including hidden components.
@@ -189,8 +193,9 @@ enrichments because a carrier can support more than one component.
 
 Use the [three observations already planned](strict_contact_contract.md#which-atoms-line-the-component)
 and [tested on small systems](limiting_contacts.md) as the starting point
-for the reader. The following terms describe roles. Public field names
-and the positive-area convention still need review under #180.
+for the reader. The [public reader](feature_atom_contacts.md) gives
+explicit selections for each question. The unqualified term *lining*
+and its positive-area convention still need review under #180.
 
 | Proposed term | Question for one wet component at one probe radius |
 | --- | --- |
@@ -234,8 +239,8 @@ information. Every role needs an availability state.
 | --- | --- | --- |
 | Carrier or boundary support | A source vertex of the parent carriers or of an opening's supporting faces. Preserve the ownership of each opening. | Native and registered `atom_indices` have a declared source role. A mouth triangle vertex alone does not prove contact with the physical rim. |
 | Candidate behind a face | A vertex in adjacent dry support selected by the local beach rule. | Keep `beach_pocket` and the compatibility union `accessible_atom_indices`. These candidates do not exhaust or certify physical contacts. |
-| Limiting contact from this component | A sequence of admissible centers in the chosen support can approach tangency to the atom under all-atom exclusion. A limiting center can touch several atoms. | [Checked experiment](limiting_contacts.md). Distinguish `excluded`, `isolated` (point), `curve` and `patch` by the highest dimension present. Preserve untested or unresolved separately. Strictly free placements have a gap. |
-| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | [Both areas and bounds](feature_wall_areas.md) are available by site and region. Scale the wall by $(R_i/(R_i+p))^2$ per atom. The naming decision under #180 and the reader for isolated and curve contacts remain open. |
+| Limiting contact from this component | A sequence of admissible centers in the chosen support can approach tangency to the atom under all-atom exclusion. A limiting center can touch several atoms. | [Read by feature ID](feature_atom_contacts.md) and [check the reference](limiting_contacts.md). Distinguish `excluded`, `isolated` (point), `curve` and `patch` by the highest dimension present. Preserve untested or unresolved separately. Strictly free placements have a gap. |
+| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | [Both areas and bounds](feature_wall_areas.md) are available by site and region. Scale the wall by $(R_i/(R_i+p))^2$ per atom. Use `wall_atom_indices` for positive area. The lining convention under #180 remains open. |
 | Molecular participant or actual contact | Recover source indices, groups and selections. A particular ligand pose, contact rule and distance policy define a separate contact evaluation. | Aggregate chemistry over an explicit role with stated area or count weights. A dry bank does not identify a molecule. Probe contact cannot imply ligand binding. |
 
 Three checks prevent a misleading wall selection.
@@ -591,6 +596,14 @@ comparison. Only 1.00 and 1.40 Å belong to the 21 profiles.
   separate from rounded probes.
 
 #### 2d. Attribute the boundary
+
+**Checked on selected controls, 18 December.** The [atom contact reader](feature_atom_contacts.md)
+recovers both gate pockets, the opposite dry vertex and the quarter
+circle, including the two threshold crossings. It preserves the wall
+balance, agrees across three bipyramid meshes and recovers 40 wall
+atoms on the groove at 2.2 Å. The current support is one registered
+parent and its local regions. Retain the criteria below for future
+subregions and for the end-to-end review.
 
 Recover support, limiting contact dimension, wall area and physical
 contact location per atom and spatial support. Preserve existing atom

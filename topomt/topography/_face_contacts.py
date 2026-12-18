@@ -349,3 +349,49 @@ class FeatureWallAreas(_SurfacePair):
     regions: dict[int, _RegionAreas]
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
+
+
+class _AtomRole(_SurfacePair):
+    kind: Literal['excluded', 'isolated', 'curve', 'patch']
+    dimension: int | None
+    support_region_ids: list[int]
+    region_ids: list[int]
+
+
+class _LimitingContact(_SurfacePair):
+    kind: Literal['isolated', 'curve', 'patch']
+    dimension: int
+    approach_atom_index: int
+    approach_nm: list[str]
+    limit_nm: list[str] | None
+    chord_nm: tuple[list[str], list[str]] | None
+    limiting_center: Any
+    contact_point: Any
+
+
+class _RegionContacts(_SurfacePair):
+    tetrahedron_id: int
+    atom_indices: list[int]
+    witness_nm: list[str]
+    atoms: dict[int, _LimitingContact]
+
+
+class FeatureAtomContacts(_SurfacePair):
+    """Overlapping atom roles and one limiting placement per region and atom."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    method: Literal['power_cell_limiting_contacts']
+    support_atom_indices: list[int]
+    wall_atom_indices: list[int]
+    contactable_atom_indices: list[int]
+    atoms: dict[int, _AtomRole]
+    regions: dict[int, _RegionContacts]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
