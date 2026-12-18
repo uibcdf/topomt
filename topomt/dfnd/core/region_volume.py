@@ -226,9 +226,15 @@ def _power_parts(atlas, ids, graph, members, *, seams=None):
 
 def _cell_integrals(atlas, ids, graph, members, *, first=False):
     """Integrate each sibling's volume and optional signed first moments in nm."""
+    parts = _power_parts(atlas, ids, graph, members)
+    return _partition_integrals(atlas, parts, members, first=first)
+
+
+def _partition_integrals(atlas, parts, members, *, first=False):
+    """Use the same labeled power partition for centers and body sources."""
     bounds = {rid: (F(0), F(0)) for rid in members}
     moments = {rid: [(F(0), F(0))] * 3 for rid in members} if first else {}
-    for i, vertices, facets, labels, planes in _power_parts(atlas, ids, graph, members):
+    for i, vertices, facets, labels, planes in parts:
         center = atlas.xyz[i]
         radius = F(atlas.radii[i], atlas.scale)
         shifted = {

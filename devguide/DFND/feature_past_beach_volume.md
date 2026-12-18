@@ -168,8 +168,6 @@ missing documentation packages from the local Python 3.14
 validation checkpoint retains full-suite, notebook execution, installed
 artifact and platform checks.
 
-Continue [step 2c](wet_feature_delivery.md#2c-measure-body-reach-on-demand)
-with the full sweep inside the hull. Use `separated_gates` first.
-Shared body volume in a wet cell can exist even when past-beach is
-zero. Check the predicted overlap and separation on the received model
-before considering an aggregate over independent parents.
+The [full sweep study](swept_volume.md) follows this dry subtotal into
+the wet cells. It checks overlap and separation on the received
+`separated_gates` model before comparing independent parents.

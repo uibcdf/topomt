@@ -64,7 +64,9 @@ The cell remains dry for center connectivity.
 The [past-beach volume](DFND/feature_past_beach_volume.md) aggregates
 the dry portion for one feature. Retain its mesh and probe context.
 Sweeps from different parents can overlap even where the centers
-cannot communicate.
+cannot communicate. Use the [full sweep](DFND/swept_volume.md)
+to measure that overlap and the exclusive contribution of each
+selected parent on the same hull. Keep the registered parents distinct.
 
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's

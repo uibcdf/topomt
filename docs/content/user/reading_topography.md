@@ -173,6 +173,40 @@ refer to center positions inside the hull of the selected atoms.
 The same query works for a void, even though a probe outside cannot
 reach it. The volume alone cannot tell us whether a ligand will bind.
 
+## Can two disconnected pockets reach the same place?
+
+Imagine placing the probe in the left pocket, then lifting it out
+and placing it in the right one. Can the two placements cover a common
+volume? The center has no path between the pockets. The **body** of
+the probe can still extend into the gap from either side.
+
+```python
+def cubic_angstroms(measurement):
+    return tuple(float(puw.get_value(q, to_unit='angstroms**3'))
+                 for q in measurement['interval'])
+
+bodies = gates.get_swept_volume(
+    sorted(gate_counts), depth=12, max_width=puw.quantity(0.03, 'angstroms**3'),
+)
+shared_lo, shared_hi = cubic_angstroms(bodies['overlap'])
+print(bodies['overlap']['status'], shared_lo, shared_hi)
+print(bodies['union']['status'], cubic_angstroms(bodies['union']))
+print(cubic_angstroms(bodies['dry']['union']))
+```
+
+**Yes.** The two sweeps share between **0.0505 and 0.0798 Å³**.
+All four tetrahedra admit probe centers, so the contribution from dry
+cells is exactly zero. Looking only at dry cells would miss the overlap.
+The combined sweep lies between **67.77 and 71.85 Å³**. Its interval
+exceeds the requested width, so `union` reports `unresolved` even
+though `overlap` meets the request.
+
+For the volume unique to one pocket in this comparison, inspect
+`bodies['by_feature'][fid]['exclusive']`. Selecting that pocket alone
+makes its entire sweep exclusive by definition. The
+[measurement](../dfnd/measurements.md#probe-body-volume-inside-the-hull)
+keeps the pockets separate in both queries.
+
 ## How much space can the probe reach from outside?
 
 Measure the entire selection at once. The two pockets in this example
@@ -469,10 +503,6 @@ dry_sweep = wide.get_feature_dry_sweep(
     wide_id, tetrahedron_id=coverage['dry_tetrahedron_id'],
     depth=12, source_depth=2, max_width=puw.quantity(0.5, 'angstroms**3'),
 )
-
-def cubic_angstroms(measurement):
-    return tuple(float(puw.get_value(q, to_unit='angstroms**3'))
-                 for q in measurement['interval'])
 
 swept_lo, swept_hi = cubic_angstroms(dry_sweep['union'])
 both_lo, both_hi = cubic_angstroms(dry_sweep['shores'][triangle_id]['overlap'])

@@ -116,13 +116,20 @@ The [worked example](../../docs/content/user/reading_topography.md#how-much-woul
 starts with the cheaper `max_steps=0` survey. Check the aggregate
 width and the list of undecided cells separately.
 
-**Next, full probe-body sweep.** Extend the target inventory to wet
-carriers, including those owned by another component. Keep the dry
-subtotal and a separate interval for the full union inside the hull.
-Start with [the six-atom gates](wet_feature_delivery.md#2c-measure-body-reach-on-demand).
-Test one connected component at 1.00 Å, overlapping sweeps inside
-wet carrier B at 1.40 Å and disjoint sweeps at 1.60 Å before
-interpreting results for multiple parents. Recheck the input model.
+The [full sweep](swept_volume.md) includes wet carriers, even those
+outside the selected parents' center support. The six-atom gates give
+one component at 1.00 Å. At 1.40 Å the two pockets' sweeps overlap in
+B and D. At 1.60 Å they are disjoint. The
+[reader example](../../docs/content/user/reading_topography.md#can-two-disconnected-pockets-reach-the-same-place)
+uses `topo.get_swept_volume(feature_ids, depth=12, max_width=...)`.
+Inspect overlap independently of union and of center connectivity.
+
+**Next, whole-feature shore area.** Follow
+[step 2c](wet_feature_delivery.md#2c-measure-body-reach-on-demand).
+Test the empty, remote-only and split cases first. Sum disjoint
+polygons once, retaining local, remote and shared coverage per polygon,
+then check the groove and tube. Keep whole-hull numerical precision
+separate from these area controls.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

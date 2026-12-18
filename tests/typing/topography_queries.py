@@ -66,6 +66,13 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(past['cells'][4]['shore_ids'], list[int])
     assert_type(past['union']['interval'], tuple[Any, Any])
     assert_type(past['refinements'], list[tuple[int, int]])
+    bodies = topo.get_swept_volume(['POC-1', 'POC-2'])
+    assert_type(bodies['wet']['overlap']['interval'], tuple[Any, Any])
+    assert_type(bodies['owners']['POC-1']['sources'][0]['tetrahedron_id'], int)
+    assert_type(
+        bodies['cells'][0]['by_feature']['POC-1']['exclusive']['interval'],
+        tuple[Any, Any],
+    )
     volume = topo.get_feature_center_volume('POC-1')
     balance = topo.get_center_volume_balance()
     assert_type(balance['min_size'], int)

@@ -46,6 +46,21 @@ The [signed moment study](local_moments.md) measures where the free
 volume lies on each side of B before and after closure.
 
 
+## Where the two probes can reach
+
+At 1.4 Å, place the centers at $(\pm1.35,0,1.98)$ Å inside B.
+Each clears every atom. The midpoint lies strictly inside both balls,
+so their sweeps share a positive volume even though the centers stay
+on opposite sides. The [worked comparison](../../../user/reading_topography.md#can-two-disconnected-pockets-reach-the-same-place)
+bounds the overlap inside the entire hull. B and its reflection D
+both contribute. There are no dry cells here.
+
+As a separate control, increase the radius to 1.6 Å. The nearest
+central atom is at squared distance at most $x^2+8$ in Å², so
+strict clearance requires $|x|>1.70$ Å. Now even the probe bodies
+stay on their own sides. This additional query leaves the original
+two notebook observations unchanged.
+
 ## Explore the case
 
 1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.

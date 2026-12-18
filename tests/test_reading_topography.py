@@ -68,6 +68,10 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
             assert not depth['openings'] and depth['max_depth_hops'] is None
     assert len(depths) == 3 and len(seen) == 250
     assert result['gate_counts'] == {'POC-1': (4, 2, 6), 'POC-2': (4, 2, 6)}
+    assert 0.0505 < result['shared_lo'] < result['shared_hi'] < 0.0798
+    assert result['bodies']['overlap']['status'] == 'bounded'
+    assert result['bodies']['union']['status'] == 'unresolved'
+    assert result['bodies']['dry']['union']['status'] == 'exact'
     assert len(result['groove_shores']) == 74
     assert len(result['reached_pairs']) == 15
     assert len(result['reached_shores']) == 14

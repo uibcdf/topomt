@@ -164,7 +164,7 @@ class FeatureShoreAreas(_ContactSource, _ContactOwner):
     overlap: _FreeArea
 
 
-class _DryVolume(TypedDict):
+class _SweepVolume(TypedDict):
     status: Literal['bounded', 'exact', 'unresolved']
     volume: Any | None
     interval: tuple[Any, Any]
@@ -174,9 +174,9 @@ class _DryShore(TypedDict):
     wet_tetrahedron_id: int
     polygon_nm: list[list[str]]
     local_region_ids: list[int]
-    local: _DryVolume
-    remote: _DryVolume
-    overlap: _DryVolume
+    local: _SweepVolume
+    remote: _SweepVolume
+    overlap: _SweepVolume
 
 
 class FeatureDrySweep(_ContactSource, _ContactOwner):
@@ -190,8 +190,8 @@ class FeatureDrySweep(_ContactSource, _ContactOwner):
     source_depth: int
     max_width: Any | None
     leaves: int
-    total: _DryVolume
-    union: _DryVolume
+    total: _SweepVolume
+    union: _SweepVolume
     shores: dict[int, _DryShore]
 
 
@@ -200,8 +200,8 @@ class _PastBeachCell(TypedDict):
     shore_ids: list[int]
     depth: int
     reach: Literal['reached', 'excluded', 'unresolved']
-    total: _DryVolume
-    union: _DryVolume
+    total: _SweepVolume
+    union: _SweepVolume
 
 
 class FeaturePastBeachVolume(_ContactSource, _ContactOwner):
@@ -217,11 +217,50 @@ class FeaturePastBeachVolume(_ContactSource, _ContactOwner):
     width_steps: int
     refinements: list[tuple[int, int]]
     undecided: list[int]
-    total: _DryVolume
-    union: _DryVolume
-    with_shore: _DryVolume
-    without_shore: _DryVolume
+    total: _SweepVolume
+    union: _SweepVolume
+    with_shore: _SweepVolume
+    without_shore: _SweepVolume
     cells: dict[int, _PastBeachCell]
+
+
+class _SweepOwner(_ContactOwner):
+    sources: dict[int, _SourceCell]
+
+
+class _OwnerVolumes(TypedDict):
+    center: _SweepVolume
+    swept: _SweepVolume
+    exclusive: _SweepVolume
+    overlap: _SweepVolume
+
+
+class _SweepSummary(TypedDict):
+    total: _SweepVolume
+    center: _SweepVolume
+    union: _SweepVolume
+    overlap: _SweepVolume
+    by_feature: dict[FeatureID, _OwnerVolumes]
+
+
+class _SweepCell(_SweepSummary):
+    atom_indices: list[int]
+    region_ids: list[int]
+    state: Literal['wet', 'dry']
+    leaves: int
+
+
+class SweptVolume(_ContactSource, _SweepSummary):
+    """Probe-body coverage by selected wet parents inside the captured hull."""
+
+    method: Literal['probe_body_sweep']
+    owners: dict[FeatureID, _SweepOwner]
+    depth: int
+    source_depth: int
+    max_width: Any | None
+    cells: dict[int, _SweepCell]
+    wet: _SweepSummary
+    dry: _SweepSummary
 
 
 class _PatchArea(_Side, _FreeArea):

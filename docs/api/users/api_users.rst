@@ -40,6 +40,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Volume swept by a strict DFND parent's probe body inside one dry cell, even without a shared shore. Each incident shore distinguishes local and remote contributions. Use a volume quantity for ``max_width``.
    * - ``topography.get_feature_past_beach_volume(feature_id)``
      - Sweep over all dry cells for one strict DFND parent. Includes subtotals by shore incidence, per-cell reach decisions and the precision of the sum. Set ``max_steps=0`` for a coarse survey.
+   * - ``topography.get_swept_volume(feature_ids)``
+     - Probe-body union inside the hull for one or more strict DFND parents. Includes wet and dry subtotals, exclusive and shared volumes, and bounds for every solid cell.
    * - ``topography.get_feature_opening_areas(feature_id)``
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``

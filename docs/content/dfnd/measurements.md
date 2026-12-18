@@ -32,6 +32,7 @@ connectivity and interpretation.
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
 | `topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)` | How much volume the probe body sweeps inside a selected dry tetrahedron. |
 | `topography.get_feature_past_beach_volume(feature_id)` | How much of the entire dry mesh that probe body reaches, including cells without a shared shore. |
+| `topography.get_swept_volume(feature_ids)` | How much space one or more probe bodies can cover inside the hull and how much of it they share. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -464,6 +465,46 @@ This is a numerical stopping rule. An explicit volume quantity in
 Read the interval even when the budget runs out. A midpoint is
 available only for a satisfied explicit request with positive lower
 bound. Exact records always provide a value.
+
+## Probe-body volume inside the hull
+
+The [two-pocket example](../user/reading_topography.md#can-two-disconnected-pockets-reach-the-same-place)
+selects two registered parents from one positive-radius `shared_faces`
+result. Each supplies a set of centers $C_i$ and a sweep $S_i=S_p(C_i)$.
+Only the selected parents supply centers. Targets include every solid
+tetrahedron in the hull, even a wet cell owned by another feature.
+Selecting a void includes placements inside it regardless of access
+from outside. Space beyond the hull is excluded.
+
+| Record | Volume inside the chosen target |
+| --- | --- |
+| `total` | Geometric size of the target, including the space occupied by atoms. |
+| `center` | Positions available to the selected centers. |
+| `union` | Points covered by at least one selected parent. |
+| `overlap` | Points covered by at least two distinct parents. A triple overlap counts once. |
+| `by_feature[fid]` | This parent's `center` and `swept` volumes, and the split of its sweep into `exclusive` and `overlap` with any other selected parent. |
+
+Read the same fields for the full hull, for `wet` and `dry` separately,
+or for one target in `cells[tid]`. The cell's `region_ids` include all
+center regions there. Trace the selected sources through
+`owners[fid]['sources']`. A shared volume records alternative placements.
+It gives no passage for the center and implies no simultaneous occupancy.
+
+On each [subdivided tetrahedron](#swept-volume-in-one-dry-cell) the
+calculation bounds the union directly. A parent's exclusive part is
+the union minus the sweep of all other parents. Adding the exclusive
+parts and the global overlap recovers the union. Adding per-parent
+overlaps would count a point once for every parent that covers it.
+
+This optional calculation can be expensive. Use `depth` to limit target
+bisections and `source_depth` to refine the possible centers.
+Each record keeps a volume interval in nm³. A positive lower endpoint
+establishes coverage. A zero upper endpoint excludes positive volume.
+An interval from zero to a positive value leaves that question open,
+even if the interval is narrow. A volume quantity in `max_width` tests
+each final interval independently, without adding work. A missed width
+gives `unresolved`. Exact values and midpoints follow the
+[single-cell convention](#swept-volume-in-one-dry-cell).
 
 ## Measuring center volume
 

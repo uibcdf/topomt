@@ -20,13 +20,13 @@ from .feature_beaches import _partitions, _support
 from .feature_volume import _outward
 
 
-def _targets(data, atlas, dry):
+def _targets(data, atlas, dry, *, include_wet=False):
     """Complete the face inventory's partition check and verify all dry rows."""
     network = data.network
     graph = data.dfn.region_graph
     if graph['domain'] != 'closed_atomic_center_hull':
         raise ValueError('Expected the closed atomic-center hull')
-    # _support has already checked every flat row and paired internal faces,
+    # The inventory has checked every flat row and paired internal faces,
     # including seams with different triangulations, on this entire mesh.
     solid = {
         tid: tuple(sorted(map(int, network.tetra_atoms[tid])))
@@ -35,9 +35,9 @@ def _targets(data, atlas, dry):
     }
     _check_single_cover(atlas, solid.values())
     targets = {}
-    for tid in dry:
+    for tid in solid if include_wet else dry:
         ids = solid[tid]
-        if atlas._build(ids).pieces:
+        if tid in dry and atlas._build(ids).pieces:
             raise ValueError('DFND dry target admits a probe center')
         order = sorted(ids, key=network.atom_indices_map.__getitem__)
         targets[tid] = tuple(atlas.xyz[i] for i in order)

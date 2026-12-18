@@ -1,4 +1,4 @@
-"""Enclose probe-body unions on a disjoint partition of a dry cell."""
+"""Enclose probe-body unions on a disjoint partition of a solid cell."""
 
 from fractions import Fraction as F
 from math import ceil, floor, prod
@@ -100,25 +100,50 @@ def _union(cuts):
     return lo, hi
 
 
-def _breakdown(cuts, union):
-    """Yield each incident group's volumes relative to all other sources."""
-    # The last group collects all carriers with no shore on the target.
-    for i, (lo, hi, _) in enumerate(cuts[:-1]):
+def _breakdown(cuts, union, *, by_owner):
+    """Compare each group with the union of all remaining sources."""
+    # For a shore query the final group pools the nonincident carriers.
+    count = len(cuts) if by_owner else len(cuts) - 1
+    shared_lo = shared_hi = 0
+    for i in range(count):
+        lo, hi, _ = cuts[i]
+        if not hi and by_owner:
+            yield (0, 0), (0, 0), (0, 0)
+            continue
         a, b = _union(cuts[:i] + cuts[i + 1 :])
         overlap = max(0, lo + a - union[1]), min(hi, b, hi + b - union[0])
-        yield (lo, hi), (a, b), overlap
+        if not by_owner:
+            yield (lo, hi), (a, b), overlap
+            continue
+        # Exclusive = union minus the other owners = own minus shared.
+        exclusive = (
+            max(0, union[0] - b, lo - overlap[1]),
+            min(union[1] - a, hi - overlap[0]),
+        )
+        yield (lo, hi), exclusive, overlap
+        shared_lo = max(shared_lo, overlap[0])
+        shared_hi += overlap[1]
+    if by_owner:
+        # Each multiply covered point appears in at least two owners'
+        # overlaps. Half the sum is an upper bound, even for triple hits.
+        yield ((shared_lo, min(union[1], (shared_hi + 1) // 2)),)
 
 
-def _integrate_cell(vertices, radius, groups, depth):
-    """Bound one union, independent of how many shores refer to the cell."""
+def _integrate_cell(vertices, radius, groups, depth, *, by_owner=False):
+    """Bound one union, with either shore or distinct-owner accounting."""
     a, b, c, d = vertices
     volume = F(abs(dot(sub(b, a), cross(sub(c, a), sub(d, a)))), 6)
     if not volume:
-        raise ValueError('Expected a full-dimensional DFND dry cell')
+        raise ValueError('Expected a full-dimensional DFND cell')
     inside2 = max(0, floor(radius * _GRID) - 2) ** 2
     outside2 = (ceil(radius * _GRID) + 2) ** 2
-    names = ('local', 'remote', 'overlap')
-    totals = [[0, 0] for _ in range(1 + len(names) * (len(groups) - 1))]
+    if by_owner:
+        names = ('swept', 'exclusive', 'overlap')
+        count = 2 + len(names) * len(groups)
+    else:
+        names = ('local', 'remote', 'overlap')
+        count = 1 + len(names) * (len(groups) - 1)
+    totals = [[0, 0] for _ in range(count)]
     leaves = 0
     for points, left, states in _leaves(vertices, radius, groups, depth):
         leaves += 1
@@ -126,7 +151,7 @@ def _integrate_cell(vertices, radius, groups, depth):
         cuts = [_cut(points, center, s, inside2, outside2) for s in states]
         union = _union(cuts)
         measures = [union]
-        for values in _breakdown(cuts, union):
+        for values in _breakdown(cuts, union, by_owner=by_owner):
             measures.extend(values)
         for counts, (lo, hi) in zip(totals, measures, strict=True):
             if hi < lo:
@@ -135,7 +160,9 @@ def _integrate_cell(vertices, radius, groups, depth):
             counts[1] += hi << left
     unit = volume / (_ONE << depth)
     bounds = [(unit * lo, unit * hi) for lo, hi in totals]
+    extra = {'overlap': bounds.pop()} if by_owner else {}
     return dict(
+        **extra,
         leaves=leaves,
         total=(volume, volume),
         union=bounds[0],

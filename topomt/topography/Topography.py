@@ -28,6 +28,7 @@ from ._face_contacts import (
     FeatureShoreAreas,
     FeatureShoreReach,
     FeatureWallAreas,
+    SweptVolume,
 )
 
 
@@ -1271,6 +1272,69 @@ class Topography(Mapping[str, BaseFeature]):
             depth,
             source_depth,
             max_steps,
+            max_width,
+        )
+
+    @_dry_sweep_arguments
+    def get_swept_volume(
+        self,
+        feature_ids: FeatureID
+        | list[FeatureID]
+        | tuple[FeatureID, ...]
+        | set[FeatureID],
+        *,
+        depth: int = 9,
+        source_depth: int = 0,
+        max_width: Any = None,
+    ) -> SweptVolume:
+        """Bound the volume swept by selected probe bodies inside the hull.
+
+        Parameters
+        ----------
+        feature_ids : str or list, tuple or set of str
+            Distinct registered wet parents from one positive-radius
+            shared_faces result. Only the selection supplies probe centers.
+        depth : int, default 9
+            Maximum target bisections per path, from 0 through 18.
+        source_depth : int, default 0
+            Additional splits of center enclosures, from 0 through 6.
+        max_width : volume quantity, optional
+            Test each interval against this full width after integration.
+            This does not trigger refinement. Omit for bounds alone.
+
+        Returns
+        -------
+        SweptVolume
+            Outward bounds in nm³ for the hull, wet and dry subtotals and
+            each solid cell. Compare the selected center volume with the
+            union of swept bodies. Overlap counts space reached by at least
+            two parents once. Each parent's exclusive and shared volumes
+            refer only to the selection. A shared volume can occur even
+            when the probe center cannot travel between the parents.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid selection format, depth or volume tolerance.
+        ValueError
+            A feature, its support or the captured mesh is invalid.
+        ArithmeticError
+            Inconsistent geometric partition or volume bounds.
+
+        Examples
+        --------
+        >>> row = topo.get_swept_volume(['POC-1', 'POC-2'])  # doctest: +SKIP
+        >>> shared = row['overlap']['interval']  # doctest: +SKIP
+        >>> dry = row['dry']['union']['interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.swept_volume import _swept_volume
+
+        return _swept_volume(
+            getattr(self, 'dfnd', None),
+            self,
+            [self.get_feature_by_id(fid) for fid in feature_ids],
+            depth,
+            source_depth,
             max_width,
         )
 

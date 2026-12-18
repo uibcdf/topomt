@@ -180,6 +180,11 @@ This set includes portions of wet cells.
   The [past-beach reader](feature_past_beach_volume.md) bounds the sum
   on all dry cells and splits the targets by incidence on this parent.
   A remote center may contribute to either subtotal.
+* The [full sweep](swept_volume.md) includes every wet and dry
+  tetrahedron. Each selected component supplies its own centers.
+  A point belongs to the shared volume when at least two components
+  can cover it. Count it once regardless of multiplicity. Retain the
+  component IDs even when two sweeps overlap in a single wet carrier.
 * Preserve the [legacy local-capacity labels](metrics_contract.md#23-solvent-volume-estimate)
   separately. They use two exclusive incidence labels and a volume proxy.
   Neither the proxy nor a list of vertices certifies the physical sweep.

@@ -85,6 +85,9 @@ This descriptor leaves the parent and its children unchanged.
 The [past-beach reader](feature_past_beach_volume.md) counts the
 portion inside the dry mesh once per parent. Its per-cell reach
 decisions do not change the center network or create children.
+The [full sweep](swept_volume.md) compares one or more registered
+parents on all wet and dry targets. Shared volume is a measurement
+relative to the selection. It creates no edge or parent relation.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

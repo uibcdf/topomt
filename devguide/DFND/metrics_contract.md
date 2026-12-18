@@ -466,3 +466,12 @@ over disjoint dry targets before rounding outwards. The union alone
 owns the aggregate precision request. Check cell reach separately
 using strict positive lower bounds and exact zero upper bounds.
 The effective width and both work limits travel with the result.
+
+The [full sweep](swept_volume.md) accepts one or more strict parent
+IDs from the same result. Record the selected center volume, body
+union and portion covered by two or more owners on every solid cell,
+the wet and dry subtotals and the entire hull. Sum exact endpoints
+before outward rounding in nm³. Exclusivity is selection-relative.
+The optional width tests each interval separately at fixed depth.
+An interval starting at zero and ending above zero leaves positive
+coverage undecided even when the width passes.

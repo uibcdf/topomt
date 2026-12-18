@@ -15,8 +15,9 @@ controls. [Local beach existence](local_beach_existence.md) and
 profiles. [Covered area](feature_shore_areas.md) passes the two selected
 polygons. [Dry volume](feature_dry_sweep.md) passes both selected
 tetrahedra and the [past-beach volume](feature_past_beach_volume.md)
-passes both complete dry meshes. Continue with the
-[full body sweep](#2c-measure-body-reach-on-demand).
+passes both complete dry meshes. The [full sweep](swept_volume.md)
+distinguishes overlapping bodies from connected centers on the six-atom
+gates. Continue with [area aggregation](#2c-measure-body-reach-on-demand).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -538,12 +539,21 @@ including 38 reached cells without a shore and 33 excluded cells with
 a shore. Both totals meet the study width. The tests separate budget
 exhaustion on the sum from undecided contributions.
 
-**Next.** Measure the full union over both wet and dry targets inside
-the captured hull. Retain source ownership and report both subtotals.
-Check that every center position is swept, each total is at most the
-hull volume and the dry part agrees with the past-beach reader within
-the declared bounds. Reuse the [threshold controls](shore_reach_bounds.md)
-and [remote coverage](component_shore_reach.md) when testing contact.
+The [full sweep reader](swept_volume.md) bounds the union inside the
+captured hull, preserving distinct owners, shared and exclusive parts,
+wet and dry subtotals and the selected center volume. The gates below
+pass on both graph backends. The dry subtotal agrees with the past-beach
+reader on the mixed ring at matching depth. Whole-hull bounds intersect
+across the three square bipyramid tilings. These tests establish the
+listed decisions on small controls. Widths on larger hulls remain open.
+
+**Next.** Aggregate covered area over a parent's structural shores.
+Count each polygon once and take the union across the parent's centers
+before summing. Distinguish the local beach from coverage by remote
+centers. Preserve polygon IDs and missed widths. Reuse the
+[threshold controls](shore_reach_bounds.md) and
+[remote coverage](component_shore_reach.md) before the passage meshes.
+Then review step 2c and proceed to [atom roles](#2d-attribute-the-boundary).
 
 **Can the probe reach the same space from disconnected components?**
 Extend the [within-component union](swept_union.md#which-union) to
