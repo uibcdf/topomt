@@ -20,6 +20,13 @@ can become enclosed in a void or cease to fit. Report the observed
 parent at each radius. A point observation alone cannot distinguish
 a groove from a pocket or assign confinement to the entire component.
 
+The [finite passage query](boundary_passage.md) tests whether two
+selected hull portions share a wet component. `Channel` and
+`Percolating` parents can both support a crossing. A common opening
+can span both ends, even without registered `Mouth` children. Keep
+the endpoints and any independent local confinement evidence with the
+evaluation. Preserve the registered family.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

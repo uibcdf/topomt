@@ -57,10 +57,12 @@ The [complete lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattic
 supplies such a proof in a central band. The [paired partial lattices](lattice_exposure.md)
 retain locally enclosed entrances alongside extensive direct escape.
 
-**Cost and scope.** The [BenchLab query](../../devtools/benchlab/boundary_passage.py)
-reads supplied free hull patch IDs against one captured strict graph.
-It visits the opening incidences once and returns the common owners.
-An empty selection is explicit. Use the original geometry to choose
+**Cost and scope.** The [public boundary query](boundary_passage.md)
+and [BenchLab reader](../../devtools/benchlab/boundary_passage.py)
+share the finite-owner intersection. The public query also accepts
+source atom groups, checks the support and links both selections to
+the feature registry. It uses the captured graph without rebuilding
+the mesh. An empty selection is explicit. Use the original geometry to choose
 complete sides. A selection cutting through a patch needs additional
 geometry. Keep route checks optional. Try [stored witnesses](oblique_window.md)
 first when appropriate, then resolve disputed intervals with connected

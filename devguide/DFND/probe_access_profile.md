@@ -112,7 +112,7 @@ used temporary links to installed extensions with notebook execution off.
 Pytest ran the reader example. Defer the full suite, installed package,
 platform matrix and remote CI to the regular validation checkpoint.
 
-Keep step 3 open. Next compare end-to-end communication **inside**
+The [next study](boundary_passage.md) compares end-to-end communication **inside**
 the thin tube with lateral openings on the same component. At 0.4 Å
 the tube has two additional side openings. At 1.7 Å both end points
 are excluded but the midpoint still fits. Freeze end and side supports

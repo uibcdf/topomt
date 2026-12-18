@@ -39,6 +39,13 @@ establishes enclosure. A depth field on a fixed mesh is an evaluation.
 Tied deepest regions carry witnesses and retain their individual
 support. Their depth does not promote a landmark or a new feature.
 
+The [boundary passage query](DFND/boundary_passage.md) evaluates two
+parts of the hull in one strict result. A connection through the
+exterior cannot establish passage. Keep the finite owners on both
+sides, including those suppressed by reporting. Two distinct owners
+can both connect the same two faces. Preserve every such parent.
+The query does not add relations to the registry.
+
 The [probe access profile](DFND/probe_access_profile.md) is an evaluation
 at a fixed position in a captured frame. Each sample can belong to a
 different topographic feature. A shared position establishes a spatial

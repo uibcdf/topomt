@@ -29,6 +29,13 @@ cases the resident component has zero nonpermeable boundary carrier
 faces. The [current rule](../../../dfnd/classification.md) registers no
 `Mouth` children for this family.
 
+The [boundary query](../../../user/reading_topography.md#can-the-probe-cross-the-tube-without-going-outside)
+also works for this block. Select the nine source atoms on each of two
+opposite faces. At 0.625 Å one opening belongs to both sides, and its
+remaining patches cover parts of the other faces. At 1.250 and 1.875 Å
+the two faces each contribute four distinct openings. The same
+component has sixteen additional openings on the other four faces.
+
 ## Where can the probe change lanes?
 
 Follow the line $y=z=2.5$ Å from left to right. The

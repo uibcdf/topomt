@@ -424,6 +424,16 @@ positions in nm. The exact construction uses rational nm coordinates.
 Treat a failed query as unavailable. Reserve `excluded` for an empty
 contact set on the verified support.
 
+## Passage between boundary portions
+
+At one fixed strict query, [intersect finite owners](boundary_passage.md)
+of two disjoint selections of free hull patches. `connected` requires
+at least one common owner. `separate` requires two nonempty selections
+with no common owner. `empty_side` means at least one selection has
+no free patch. Count shared openings, additional openings and remaining
+patches separately. Each count depends on the selected endpoints.
+Local confinement needs a stated spatial support and a separate check.
+
 ## Escape from one position
 
 The [probe access profile](probe_access_profile.md) uses a Cartesian

@@ -145,11 +145,15 @@ atom lists and review the lining convention before changing any defaults.
 The [fixed-position reader](probe_access_profile.md) follows the shell
 origin through opening, enclosure and exclusion. The well, groove,
 flasks, gates and thin tube supply contrasting results. No names changed.
-Next use the [thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
-at 0.4, 0.7, 1.4 and 1.7 Å to distinguish communication between the
-two ends, loss of endpoint fit and lateral exits. Then test lateral
-escape on a lattice and a bypass around a constriction. Require a path
-inside the hull. Discuss any change to the catalogue first.
+The [boundary passage reader](boundary_passage.md) passes the tube,
+cubic lattice and separated gates. At 0.4 Å the [thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md#where-can-the-probe-leave-sideways)
+has two lateral exits and a verified 3 Å central barrier. Selected
+end-to-end communication survives through the 1.4 Å sample.
+Next hold a pair of endpoints fixed and test **which restrictions can
+be bypassed**. Start with the [four lanes](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes_protocol.md)
+at 1.875 Å. Reconcile the global passage, local lane changes and
+the joint cut before testing a constriction and the toroidal circuit.
+Discuss any change to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

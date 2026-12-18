@@ -20,9 +20,9 @@ distinguishes overlapping bodies from connected centers on the six-atom
 gates. [Whole-feature coverage](feature_shore_coverage.md) passes the
 four passage controls. [Atom roles](#2d-attribute-the-boundary) pass
 the selected controls, including contacts with zero area. The first
-[fixed-position controls](probe_access_profile.md) pass in step 3.
-Continue with [passage between specified locations and lateral escape](#3-distinguish-opening-passage-and-confinement)
-on the tubes and lattices.
+[fixed-position controls](probe_access_profile.md) and
+[boundary passage controls](boundary_passage.md) pass in step 3.
+Continue with [bypasses and obligatory restrictions](#3-distinguish-opening-passage-and-confinement).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -648,10 +648,14 @@ separates trapping, loss of fit and unresolved evidence at the selected
 positions in the opened shell, well, groove and flask controls.
 The thin tube links midpoint enclosure to one of four surviving voids.
 
-**Next.** Compare the tubes and lattices
-for communication between specified boundary portions and for lateral
-escape along a stated route. Both passage and local confinement can hold.
-Check a route that goes around a constriction. Recover the [winding
+The [boundary passage study](boundary_passage.md) connects public
+parents to chosen ends in the thin tube, complete lattice and separated
+gates. Passage and local confinement coexist in the thin tube even
+when two side exits remain open outside the covered band.
+
+**Next.** Recover the lattice's four alternative lanes between fixed
+endpoints and the joint restriction that blocks all four. Check a
+route that goes around a constriction. Recover the [winding
 transition](toroidal_circuit.md) inside a single void with no mouths.
 The component can survive while a route disappears.
 

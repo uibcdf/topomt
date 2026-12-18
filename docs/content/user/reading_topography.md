@@ -67,6 +67,33 @@ rational coordinates in nm). Use the region ID within this query. The
 [two- and three-mouth experiments](../benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
 show how lengthening just one route changes these measurements.
 
+## Can the probe cross the tube without going outside?
+
+Choose the two end rings using their atom indices in the original
+structure. Ask whether a probe can enter at one end and reach the
+other while staying inside the atomic-center hull.
+
+```python
+passage = topography.get_boundary_passage(range(7), range(35, 42))
+print(passage['status'])
+(owner,) = passage['component_ids']
+through = passage['components'][owner]
+print(through['feature_id'], through['other_opening_ids'])
+```
+
+The result is `connected`. The channel we found earlier reaches both
+ends. At 1.4 Å it has no further openings. At 0.4 Å the same experiment
+finds two side exits. Even then the [middle 3 Å of the tube](../benchlab/synthetic/thin_tube_r35/index.md#where-can-the-probe-leave-sideways)
+have a closed lateral boundary.
+
+Each ring selects all free parts of hull triangles whose three atoms
+belong to that ring. To compare individual free parts of a face, pass
+their patch IDs with `by='patch'`. Use IDs from the same result.
+`separate` means the two selections have free patches in different
+components. `empty_side` means one or both selections lack free patches.
+Check that the chosen atoms cover the intended ends before interpreting
+an empty side as closure.
+
 ## Does a larger probe still have a way out?
 
 Place the center at the midpoint of the tube axis. Can the probe reach

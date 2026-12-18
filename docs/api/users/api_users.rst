@@ -50,6 +50,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Curved probe-center wall and corresponding atomic contact area of a strict DFND parent. Includes bounds, contributions by source atom and local region, and the original carrier indices.
    * - ``topography.get_feature_atom_contacts(feature_id)``
      - Source indices for support, wall patches and limiting contacts of one strict DFND parent. Includes points and curves of zero area, plus one representative probe center and point on the atom per contact region.
+   * - ``topography.get_boundary_passage(side_a, side_b, by='atom')``
+     - Passage inside the finite hull between two groups of source atoms or free patches. Returns common owners and the openings of all components touching either side.
    * - ``topography.get_probe_access_profile(position, probe_radii=radii)``
      - Fit, reachable openings and bounds on escape at a fixed position in a strict DFND result. Omit the radii to inspect only the captured probe.
    * - ``topography.get_center_volume_balance()``

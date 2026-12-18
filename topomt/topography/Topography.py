@@ -1,9 +1,10 @@
 import copy
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overload
 
 import molsysmt as msm
 
+from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
@@ -49,6 +50,40 @@ class _DepthOpening(TypedDict):
     patch_ids: list[int]
     atom_indices: list[int]
     region_ids: list[int]
+
+
+class _BoundaryEndpoint(TypedDict):
+    patch_id: int
+    opening_id: int
+    component_id: int
+
+
+class _BoundaryOwner(TypedDict):
+    component_key: str
+    feature_id: FeatureID | None
+    feature_type: FeatureType | None
+    reporting: Literal['registered', 'below_min_size', 'unregistered']
+    openings: dict[int, _DepthOpening]
+    shared_opening_ids: list[int]
+    other_opening_ids: list[int]
+    other_patch_ids: list[int]
+
+
+class BoundaryPassage(TypedDict):
+    """Finite owners and physical openings of two selected hull portions."""
+
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius: Any
+    by: Literal['atom', 'patch']
+    selection: list[list[int]]
+    sides: list[list[_BoundaryEndpoint]]
+    status: Literal['connected', 'separate', 'empty_side']
+    component_ids: list[int]
+    components: dict[int, _BoundaryOwner]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
 
 
 class _AccessSample(TypedDict):
@@ -907,6 +942,57 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    @_passage_arguments
+    def get_boundary_passage(
+        self,
+        side_a: Iterable[int],
+        side_b: Iterable[int],
+        *,
+        by: Literal['atom', 'patch'] = 'atom',
+    ) -> BoundaryPassage:
+        """Test for a probe path between two boundary portions inside the hull.
+
+        Parameters
+        ----------
+        side_a, side_b : iterable of int
+            Two groups of original atom indices or free hull patch IDs.
+            The selected patches must be disjoint. Empty groups are allowed.
+        by : {'atom', 'patch'}, default 'atom'
+            An atom group selects all free patches on hull triangles with
+            all three vertices in that group. Patch IDs select whole free
+            portions of those triangles in this specific query.
+
+        Returns
+        -------
+        BoundaryPassage
+            ``connected`` means a common finite component, ``separate``
+            means two occupied sides without one, and ``empty_side``
+            means at least one side has no selected free patch. ``sides``
+            follows the input order. ``component_ids`` lists common owners.
+            ``components`` describes all owners on either side, including
+            unregistered ones. Other openings touch neither selection.
+            Other patches can belong to a selected opening.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid selection mode or malformed integer groups.
+        ValueError
+            Missing or inconsistent strict DFND shared-face support,
+            unknown indices, interior patches or overlapping patch sets.
+
+        Examples
+        --------
+        Select the two terminal rings of the thin tube in BenchLab.
+
+        >>> result = topo.get_boundary_passage(range(7), range(35, 42))  # doctest: +SKIP
+        >>> result['status']  # doctest: +SKIP
+        'connected'
+        """
+        from topomt.dfnd.boundary_passage import _boundary_passage
+
+        return _boundary_passage(self, side_a, side_b, by)
 
     @_access_arguments
     def get_probe_access_profile(

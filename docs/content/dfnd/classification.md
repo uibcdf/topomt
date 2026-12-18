@@ -76,6 +76,21 @@ answer, account for all free contacts on both sides, including ones
 omitted by a reporting filter. Only the chosen finite body and probe
 are tested. A periodic spanning cluster requires a different model.
 
+Use [`topography.get_boundary_passage`](../user/reading_topography.md#can-the-probe-cross-the-tube-without-going-outside)
+to test this intersection on a captured strict result. The two sides
+must select disjoint free hull patches. A face can contain more than
+one patch. Select by source atom indices for whole triangles or by
+patch ID to separate them. The method never cuts a patch in two.
+
+`sides` lists patch, opening and component IDs in input order.
+`components` describes all components touching either selection,
+including those hidden by `min_size`. Only the IDs in `component_ids`
+reach both sides. Within each record, `shared_opening_ids` touch
+both selections, `other_opening_ids` touch neither, and
+`other_patch_ids` are the unselected free patches. Some of those
+patches can still be part of an opening touching an end. Calling the
+remaining boundary lateral requires a geometric definition of the ends.
+
 **Lateral confinement** asks where a probe following a given path can
 leave it sideways. Specify the transverse plane or slab, the target
 boundary and the interval along the path. A verified exit establishes
