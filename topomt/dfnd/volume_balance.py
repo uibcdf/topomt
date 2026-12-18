@@ -92,8 +92,8 @@ def _region_volumes(network, graph, probe):
     return regions
 
 
-@attributed('component_analysis')
-def _volume_balance(data, topo):
+def _checked_parents(data, topo):
+    """Bind physical components to the current registry independently of access."""
     graph, key = _checked_graph(data)
     cutoff = data.dfn.parameters['min_size']
     _check_support(data, graph, cutoff)
@@ -110,7 +110,20 @@ def _volume_balance(data, topo):
         if owner['id'] in registered:
             raise ValueError('Ambiguous registered DFND parent')
         registered[owner['id']] = feature.feature_id
+    return graph, key, cutoff, registered
 
+
+def _reporting(comp, feature_id, cutoff):
+    if len(comp['tetrahedron_ids']) < cutoff:
+        if feature_id is not None:
+            raise ValueError('Registered parent contradicts DFND size filter')
+        return 'below_min_size'
+    return 'registered' if feature_id is not None else 'unregistered'
+
+
+@attributed('component_analysis')
+def _volume_balance(data, topo):
+    graph, key, cutoff, registered = _checked_parents(data, topo)
     network, probe = data.network, data.dfn.query.probe_radius
     regions = _region_volumes(network, graph, probe)
     ocean: list[tuple[F, F]] = []
@@ -122,16 +135,10 @@ def _volume_balance(data, topo):
         opened = bool(comp['opening_ids'])
         (ocean if opened else enclosed).append(pair)
         feature_id = registered.get(cid)
-        if len(comp['tetrahedron_ids']) < cutoff:
-            if feature_id is not None:
-                raise ValueError('Registered parent contradicts DFND size filter')
-            reporting = 'below_min_size'
-        else:
-            reporting = 'registered' if feature_id is not None else 'unregistered'
         components[cid] = dict(
             component_key=comp['component_key'],
             feature_id=feature_id,
-            reporting=reporting,
+            reporting=_reporting(comp, feature_id, cutoff),
             region_ids=list(comp['region_ids']),
             opening_ids=list(comp['opening_ids']),
             access='ocean' if opened else 'enclosed',

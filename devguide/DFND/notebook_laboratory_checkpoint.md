@@ -141,12 +141,15 @@ The isolated tip and quarter circle have zero area. On the groove at
 2.2 Å the vertex list would miss 22 of 40 wall atoms. Keep the existing
 atom lists and review the lining convention before changing any defaults.
 
-**Next, [opening, passage and confinement](wet_feature_delivery.md#3-distinguish-opening-passage-and-confinement).**
-Start with the [opened shell](../../docs/content/benchlab/synthetic/shell_with_opening/access_volumes.ipynb).
-Track the same interior through access, enclosure and loss of fit.
-Check its spatial ownership at each radius before comparing the well,
-groove and flask. Preserve unresolved intervals, distinguish a bypass
-from local confinement and discuss any change to the catalogue first.
+**In progress, [opening, passage and confinement](wet_feature_delivery.md#3-distinguish-opening-passage-and-confinement).**
+The [fixed-position reader](probe_access_profile.md) follows the shell
+origin through opening, enclosure and exclusion. The well, groove,
+flasks, gates and thin tube supply contrasting results. No names changed.
+Next use the [thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md)
+at 0.4, 0.7, 1.4 and 1.7 Å to distinguish communication between the
+two ends, loss of endpoint fit and lateral exits. Then test lateral
+escape on a lattice and a bypass around a constriction. Require a path
+inside the hull. Discuss any change to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

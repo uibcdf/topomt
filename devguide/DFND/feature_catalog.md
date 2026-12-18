@@ -14,6 +14,12 @@ components before filtering. Use physical openings to classify exterior
 access even when no mouth is registered. The balance never promotes a
 suppressed component.
 
+The [probe access profile](probe_access_profile.md) follows a fixed
+center through multiple queries. A point inside a pocket or channel
+can become enclosed in a void or cease to fit. Report the observed
+parent at each radius. A point observation alone cannot distinguish
+a groove from a pocket or assign confinement to the entire component.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

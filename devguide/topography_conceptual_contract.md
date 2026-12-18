@@ -39,6 +39,13 @@ establishes enclosure. A depth field on a fixed mesh is an evaluation.
 Tied deepest regions carry witnesses and retain their individual
 support. Their depth does not promote a landmark or a new feature.
 
+The [probe access profile](DFND/probe_access_profile.md) is an evaluation
+at a fixed position in a captured frame. Each sample can belong to a
+different topographic feature. A shared position establishes a spatial
+correspondence across radii. Feature IDs, openings and local region IDs
+belong to their respective results. An enclosure interval applies only
+to that position and cannot change a public name.
+
 For [face contacts](../docs/content/user/reading_topography.md#can-two-pockets-share-a-face),
 the registered parent selects local passages. The geometry of a
 shared polygon and its blocked remainder stay on the mesh. A

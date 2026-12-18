@@ -424,6 +424,18 @@ positions in nm. The exact construction uses rational nm coordinates.
 Treat a failed query as unavailable. Reserve `excluded` for an empty
 contact set on the verified support.
 
+## Escape from one position
+
+The [probe access profile](probe_access_profile.md) uses a Cartesian
+center, frame and mesh held fixed across strict queries. The signed
+clearance is the minimum distance to an atomic center less that atom's
+radius, taken over the entire selection. Return outward bounds in nm.
+Strict contact excludes the center. Bound escape with sampled radii at
+which the point fits and has a resolved owner. A missing exit from a
+free position bounds escape from above. Loss of fit alone cannot
+supply the enclosed endpoint. Nesting extends an enclosure observation
+up to the lower clearance bound, with that endpoint excluded.
+
 ## Center-volume balance
 
 For a captured `shared_faces` hull, [sum the strict local volumes](center_volume_balance.md)

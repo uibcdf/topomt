@@ -49,6 +49,8 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
         p['first_exit_probability'] for p in region['mouths'].values()
     ) == pytest.approx(1)
     assert all(p['distance_hops'] >= 0 for p in region['mouths'].values())
+    assert result['axis_access'] == ['open', 'enclosed']
+    assert result['axis']['escape']['status'] == 'bracketed'
     mixed = result['mixed']
     depths = result['depths']
     assert set(depths) == mixed.get_features(

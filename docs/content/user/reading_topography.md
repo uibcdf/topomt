@@ -67,6 +67,34 @@ rational coordinates in nm). Use the region ID within this query. The
 [two- and three-mouth experiments](../benchlab/synthetic/branched_tube_y/graph_arms.ipynb)
 show how lengthening just one route changes these measurements.
 
+## Does a larger probe still have a way out?
+
+Place the center at the midpoint of the tube axis. Can the probe reach
+either end? Repeat with a larger probe, keeping the atoms and the
+starting point fixed.
+
+```python
+axis = topography.get_probe_access_profile(
+    puw.quantity([0, 0, 0], 'nm'),
+    probe_radii=puw.quantity([1.4, 1.7], 'angstroms'),
+)
+axis_access = [row['access'] for row in axis['samples']]
+for row in axis['samples']:
+    print(row['probe_radius'], row['fit'], row['access'], row['feature_type'])
+print(axis['escape']['status'])
+```
+
+At 1.4 Å the probe fits and can reach both mouths of the channel.
+At 1.7 Å it still fits, but the midpoint now lies in one of four
+voids. The two samples bracket the loss of access (`bracketed`).
+The probe can still fit here up to just under 1.7993 Å.
+
+Try the same question at a point near a wall. An `excluded` sample
+means the probe touches or overlaps an atom at the starting position.
+That alone tells us nothing about closure of the exits. The
+[probe scale guide](../dfnd/scale_and_dynamics.md#escape-from-one-fixed-position)
+explains how to read the two limits and the IDs in each sample.
+
 ## How deep is a pocket, and what if there is no exit?
 
 The [two hollow spheres](../benchlab/synthetic/two_voids_gap14/index.md)

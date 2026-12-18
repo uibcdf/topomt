@@ -19,9 +19,10 @@ passes both complete dry meshes. The [full sweep](swept_volume.md)
 distinguishes overlapping bodies from connected centers on the six-atom
 gates. [Whole-feature coverage](feature_shore_coverage.md) passes the
 four passage controls. [Atom roles](#2d-attribute-the-boundary) pass
-the selected controls, including contacts with zero area. Continue with
-[access across probe radii](#3-distinguish-opening-passage-and-confinement)
-on the opened shell, well, groove and flask.
+the selected controls, including contacts with zero area. The first
+[fixed-position controls](probe_access_profile.md) pass in step 3.
+Continue with [passage between specified locations and lateral escape](#3-distinguish-opening-passage-and-confinement)
+on the tubes and lattices.
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -642,9 +643,12 @@ declared support. Keep unresolved targets outside the qualified scope.
 Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) and
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180), follow the
 [passage hierarchy](taxonomy_architecture_decision.md#passage-and-confinement).
-Start with the opened shell, well, groove and flask. Track the same
-interior through changes in probe radius. Separate a trapped interior,
-loss of fit and an unresolved interval. Compare the tubes and lattices
+**In progress.** [Fixed-position access](probe_access_profile.md)
+separates trapping, loss of fit and unresolved evidence at the selected
+positions in the opened shell, well, groove and flask controls.
+The thin tube links midpoint enclosure to one of four surviving voids.
+
+**Next.** Compare the tubes and lattices
 for communication between specified boundary portions and for lateral
 escape along a stated route. Both passage and local confinement can hold.
 Check a route that goes around a constriction. Recover the [winding

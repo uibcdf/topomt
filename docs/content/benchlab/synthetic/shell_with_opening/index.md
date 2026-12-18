@@ -58,6 +58,29 @@ centered there overlaps the atomic balls. The molecular reader's carbon
 radius is one binary64 step larger in nm than the reference value. Both
 models give the same decisions at these five tested radii.
 
+## How long does the center stay enclosed?
+
+The [fixed-position query](../../../dfnd/scale_and_dynamics.md#escape-from-one-fixed-position)
+follows the origin in the 66-atom opened shell. Each row uses the same
+atomic coordinates and radii. The two intermediate radii below are rounded
+for display. The test uses the full values in the
+{download}`verification record <artifacts/access_bracket_v2/verification.json>`.
+
+| Probe radius (Å) | Fit at the origin | Exit from the origin | Public parent |
+| ---: | --- | --- | --- |
+| 1.4 | Free | One opening | Pocket |
+| 2.009745 | Free | One opening | Pocket |
+| 2.014745 | Free | Enclosed | Void |
+| 3 | Free | Enclosed | Void |
+| 5 | Overlap | Inapplicable | None |
+
+The last open and first enclosed samples bracket the loss of access
+within 0.005 Å. The clearance at the origin is about 4.16806 Å.
+Between the first enclosed sample and the lower bound on that clearance,
+the center stays free and enclosed. The calculation uses the molecular
+reader's radii. The independent path and cover apply to the original
+reference model.
+
 ## How much space gains an exit?
 
 At 3 Å the shell contains **9.8284 Å³** where the probe center fits. All of

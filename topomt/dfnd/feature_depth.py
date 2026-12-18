@@ -47,6 +47,10 @@ def _openings(topo, feature, graph, comp, boundary):
             region_ids=sorted(boundary[oid]),
         )
 
+    if feature is None:
+        # A reporting filter can hide the parent and all its mouth children.
+        return records
+
     # A neutral percolating feature retains physical hull openings even
     # though this catalogue does not register them as Mouth children.
     requested = feature.feature_type in ('channel', 'pocket')

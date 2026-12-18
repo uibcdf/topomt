@@ -39,6 +39,51 @@ new public analysis when separately promoted feature sets are required. The
 Sharing geometry still leaves per-query records and components in memory.
 Retain only the queries needed by the analysis.
 
+## Escape from one fixed position
+
+Use `topography.get_probe_access_profile(position, probe_radii=radii)`
+on a DFND `shared_faces` result. The [tube example](../user/reading_topography.md#does-a-larger-probe-still-have-a-way-out)
+keeps the starting position $x$ fixed in the captured frame. Supply a
+three-coordinate length quantity and a vector of distinct nonnegative
+lengths. The method samples just those radii in increasing order.
+Omit `probe_radii` to inspect only the captured probe.
+
+Two different limits matter. At $x$, strict fit requires
+$p < c(x) = \min_i(\lVert x-a_i\rVert-R_i)$ over **all** atoms in
+the selection. `fit_limit_interval` bounds that signed clearance in nm.
+For escape, the center must also have a continuous free path to a hull
+opening. Read `samples` before interpreting `escape`.
+
+| Access | Interpretation at this radius |
+| --- | --- |
+| `open` | The probe fits and can reach every opening listed for its finite component. |
+| `enclosed` | It fits and has no exit. The openings table is empty. |
+| `excluded` | The center is in the hull but the probe touches or overlaps an atom. |
+| `outside` | The point is outside the atomic-center hull. |
+| `unresolved` | DFND could not establish membership. Inspect `reason`. |
+
+`escape` gives the largest sampled open radius and the smallest
+sampled enclosed radius. With both endpoints, `bracketed` locates the
+loss of access between them. With only one, `lower_bound_only` or
+`upper_bound_only` says which bound is available. A probe that starts
+enclosed may never have had an exit. With neither bound the status is
+`unresolved` or `outside`.
+
+Suppose the first enclosed sample is at $e$ and the lower clearance
+bound is $l>e$. Every radius in $[e,l)$ still fits here. Any path to
+the exterior at that larger radius would also work at $e$, which
+contradicts enclosure. This gives `enclosed_interval`, even between
+samples. `None` means no positive interval was established. This
+argument says nothing about the size or shape of the rest of the cavity.
+
+Each new radius reuses the atomic mesh and runs one strict query with
+one worker. Only `from_capture=True` refers to the original feature
+registry. Use each row's `result_key` when interpreting its IDs.
+Physical openings survive a reporting filter or a missing `Mouth`
+label. A missing table (`None`) means there is no assigned component.
+The [opened shell](../benchlab/synthetic/shell_with_opening/index.md#how-long-does-the-center-stay-enclosed)
+illustrates the distinction between the two limits.
+
 ## Follow a chamber across probe radii
 
 On a fixed atomic model, every connected free region at a larger probe

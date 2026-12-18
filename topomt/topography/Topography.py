@@ -5,6 +5,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 import molsysmt as msm
 
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
+from topomt._private.arg_digestion.probe_access import _access_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
@@ -48,6 +49,50 @@ class _DepthOpening(TypedDict):
     patch_ids: list[int]
     atom_indices: list[int]
     region_ids: list[int]
+
+
+class _AccessSample(TypedDict):
+    probe_radius: Any
+    result_key: str
+    from_capture: bool
+    fit: Literal['free', 'contact', 'overlap']
+    access: Literal['open', 'enclosed', 'excluded', 'outside', 'unresolved']
+    reason: str | None
+    tetrahedron_ids: list[int]
+    region_ids: list[int]
+    patch_ids: list[int]
+    component_id: int | None
+    component_key: str | None
+    feature_id: FeatureID | None
+    feature_type: FeatureType | None
+    reporting: Literal['registered', 'below_min_size', 'unregistered'] | None
+    openings: dict[int, _DepthOpening] | None
+    source_attribution: dict[str, Any] | None
+
+
+class _EscapeBounds(TypedDict):
+    status: Literal[
+        'bracketed', 'lower_bound_only', 'upper_bound_only', 'unresolved', 'outside'
+    ]
+    largest_open: Any | None
+    smallest_enclosed: Any | None
+
+
+class ProbeAccessProfile(TypedDict):
+    """Strict probe fit and access from a single fixed position."""
+
+    structure_index: int | None
+    mesh_key: str
+    result_key: str
+    min_size: int
+    position_nm: list[str]
+    hull: Literal['interior', 'boundary', 'outside', 'unresolved']
+    fit_limit_interval: tuple[Any, Any]
+    enclosed_interval: tuple[Any, Any] | None
+    escape: _EscapeBounds
+    samples: list[_AccessSample]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
 
 
 class _DepthRegion(TypedDict):
@@ -862,6 +907,62 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    @_access_arguments
+    def get_probe_access_profile(
+        self,
+        position: Any,
+        *,
+        probe_radii: Optional[Any] = None,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> ProbeAccessProfile:
+        """Follow a fixed probe center and its routes to any hull opening.
+
+        Parameters
+        ----------
+        position : length quantity
+            Three Cartesian coordinates in the captured DFND frame.
+        probe_radii : length quantity, optional
+            Vector of distinct nonnegative radii. By default inspect the
+            captured radius alone. Each additional radius uses one worker
+            and the same mesh, atomic radii and reporting policy.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Backend for point location and new strict queries.
+
+        Returns
+        -------
+        ProbeAccessProfile
+            Samples in increasing radius order. Each reports fit, exterior
+            access and the owner in that query. Only IDs with
+            ``from_capture=True`` refer to this registry. An empty openings
+            table means enclosure. A missing table means no assignment.
+            ``escape`` brackets closure between an open sample and a larger
+            enclosed sample. ``fit_limit_interval`` bounds the signed
+            clearance at the point. When available, ``enclosed_interval``
+            gives a conservative range of radii [start, stop) over which
+            this position stays free and enclosed. All length outputs use nm.
+
+        Raises
+        ------
+        ArgumentError
+            The position, probe radii or backend are invalid.
+        ValueError
+            The captured strict ``shared_faces`` support is missing,
+            inconsistent or violates free-set nesting.
+        ImportError
+            The requested Rust backend is unavailable.
+
+        Examples
+        --------
+        >>> from topomt import pyunitwizard as puw
+        >>> x = puw.quantity([0, 0, 0], 'nm')
+        >>> radii = puw.quantity([1.4, 3.0, 5.0], 'angstroms')
+        >>> view = topo.get_probe_access_profile(x, probe_radii=radii)  # doctest: +SKIP
+        >>> [s['access'] for s in view['samples']]  # doctest: +SKIP
+        """
+        from topomt.dfnd.probe_access import _probe_access_profile
+
+        return _probe_access_profile(self, position, probe_radii, backend)
 
     def get_center_volume_balance(self) -> CenterVolumeBalance:
         """Measure how much probe-center space communicates with the exterior.

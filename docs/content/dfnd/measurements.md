@@ -24,6 +24,7 @@ connectivity and interpretation.
 | `DFNDData.solvent_volume(..., region='resident')` | On-demand bare empty volume over resident carrier support, including nonlocal balls that can reach it. |
 | `region='transit'` in that operation | Same exclusion definition over resident plus connector support. |
 | `topography.get_feature_center_volume(feature_id)` | All allowed probe-center positions belonging to a single registered `shared_faces` parent, including its share of any split tetrahedron. |
+| `topography.get_probe_access_profile(position, probe_radii=radii)` | [Fit and exterior access](scale_and_dynamics.md#escape-from-one-fixed-position) at one Cartesian position across probe radii. |
 | `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
