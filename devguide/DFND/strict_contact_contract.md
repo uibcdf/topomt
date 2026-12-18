@@ -177,6 +177,9 @@ This set includes portions of wet cells.
   every dry target once per component. The [dry cell reader](feature_dry_sweep.md)
   partitions centers relative to each wet neighbor. It leaves volume
   ownership by individual shore undefined.
+  The [past-beach reader](feature_past_beach_volume.md) bounds the sum
+  on all dry cells and splits the targets by incidence on this parent.
+  A remote center may contribute to either subtotal.
 * Preserve the [legacy local-capacity labels](metrics_contract.md#23-solvent-volume-estimate)
   separately. They use two exclusive incidence labels and a volume proxy.
   Neither the proxy nor a list of vertices certifies the physical sweep.

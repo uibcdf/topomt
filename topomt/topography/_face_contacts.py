@@ -195,6 +195,35 @@ class FeatureDrySweep(_ContactSource, _ContactOwner):
     shores: dict[int, _DryShore]
 
 
+class _PastBeachCell(TypedDict):
+    atom_indices: list[int]
+    shore_ids: list[int]
+    depth: int
+    reach: Literal['reached', 'excluded', 'unresolved']
+    total: _DryVolume
+    union: _DryVolume
+
+
+class FeaturePastBeachVolume(_ContactSource, _ContactOwner):
+    """Component sweep over the whole dry mesh and its individual cells."""
+
+    method: Literal['adaptive_past_beach_volume']
+    sources: dict[int, _SourceCell]
+    depth: int
+    source_depth: int
+    max_steps: int
+    max_width: Any | None
+    target_width: Any
+    width_steps: int
+    refinements: list[tuple[int, int]]
+    undecided: list[int]
+    total: _DryVolume
+    union: _DryVolume
+    with_shore: _DryVolume
+    without_shore: _DryVolume
+    cells: dict[int, _PastBeachCell]
+
+
 class _PatchArea(_Side, _FreeArea):
     region_id: int
     opening_id: int

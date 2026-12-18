@@ -14,7 +14,9 @@ controls. [Local beach existence](local_beach_existence.md) and
 [whole-component reach](feature_shore_reach.md) pass the four passage
 profiles. [Covered area](feature_shore_areas.md) passes the two selected
 polygons. [Dry volume](feature_dry_sweep.md) passes both selected
-tetrahedra. Continue with the [dry union for one parent](#2c-measure-body-reach-on-demand).
+tetrahedra and the [past-beach volume](feature_past_beach_volume.md)
+passes both complete dry meshes. Continue with the
+[full body sweep](#2c-measure-body-reach-on-demand).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -529,17 +531,19 @@ tetrahedron once. The two passage targets meet the pilot widths.
 The controls include a dry cell with no shore and two shores sharing
 one target. The local and remote breakdown changes with the shore.
 
-**Next.** Combine all dry targets for one parent. Check disjoint
-interiors and hull coverage, reuse source regions and allocate precision
-across the full sum. Include empty dry support. Keep the full swept
-volume over both wet and dry targets separate. Compute only the
-requested quantities at the requested precision.
+The [past-beach reader](feature_past_beach_volume.md) reuses source
+trees and verifies the solid partition before summing the dry targets.
+The [passage controls](passage_sweep.md) match for all 1,106 cells,
+including 38 reached cells without a shore and 33 excluded cells with
+a shore. Both totals meet the study width. The tests separate budget
+exhaustion on the sum from undecided contributions.
 
-**Check** the [threshold and gap controls](shore_reach_bounds.md),
-[remote coverage](component_shore_reach.md) and [dry sweep bounds](passage_sweep.md).
-Recover the 38 reached cells without a shore and the 33 shore-bearing
-cells with zero sweep on the frozen meshes. Test exhaustion of the
-accuracy budget.
+**Next.** Measure the full union over both wet and dry targets inside
+the captured hull. Retain source ownership and report both subtotals.
+Check that every center position is swept, each total is at most the
+hull volume and the dry part agrees with the past-beach reader within
+the declared bounds. Reuse the [threshold controls](shore_reach_bounds.md)
+and [remote coverage](component_shore_reach.md) when testing contact.
 
 **Can the probe reach the same space from disconnected components?**
 Extend the [within-component union](swept_union.md#which-union) to

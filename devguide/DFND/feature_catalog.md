@@ -82,6 +82,9 @@ with separate bounds on the union and the shared part.
 The [dry cell reader](feature_dry_sweep.md) measures the body sweep
 inside one selected dry tetrahedron, including targets without a shore.
 This descriptor leaves the parent and its children unchanged.
+The [past-beach reader](feature_past_beach_volume.md) counts the
+portion inside the dry mesh once per parent. Its per-cell reach
+decisions do not change the center network or create children.
 
 Component correspondence: a **face cluster** on a component's boundary.
 

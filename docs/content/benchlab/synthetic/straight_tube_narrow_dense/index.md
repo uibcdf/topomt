@@ -41,6 +41,12 @@ The 1.4 Å probe sweeps **0.04856–0.04935 Å³** inside it at target
 depth 12 and source depth 2. Both groups can reach at least
 0.04773 Å³ of that volume.
 
+Over **402 dry cells**, the 1.4 Å probe reaches 56 from the channel,
+including 15 without a shared shore. Another 17 have a shore but
+receive zero. The [past-beach volume](../../../dfnd/measurements.md#past-beach-volume-of-one-feature)
+is **39.84–43.57 Å³**, including 5.42–6.20 Å³ in cells without
+a shore. The center remains in the channel.
+
 The [comparison with two depressions](../surface_groove/opening_shape.md)
 measures the volume, curved wall and area of each terminal mouth.
 The [notebook](../surface_groove/inspect_shape.ipynb) plots the openings

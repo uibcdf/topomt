@@ -24,6 +24,7 @@ from ._face_contacts import (
     FeatureFaceContacts,
     FeatureLocalBeaches,
     FeatureOpeningAreas,
+    FeaturePastBeachVolume,
     FeatureShoreAreas,
     FeatureShoreReach,
     FeatureWallAreas,
@@ -1206,6 +1207,70 @@ class Topography(Mapping[str, BaseFeature]):
             tetrahedron_id,
             depth,
             source_depth,
+            max_width,
+        )
+
+    @_dry_sweep_arguments
+    def get_feature_past_beach_volume(
+        self,
+        feature_id: FeatureID,
+        *,
+        depth: int = 12,
+        source_depth: int = 0,
+        max_steps: int = 250,
+        max_width: Any = None,
+    ) -> FeaturePastBeachVolume:
+        """Bound the volume swept by a feature's probe in all dry cells.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a positive-radius shared_faces calculation.
+        depth : int, default 12
+            Maximum target depth, from 0 through 18. The initial survey
+            uses at most three levels. Refinements add up to three levels.
+        source_depth : int, default 0
+            Additional splits of center enclosures, from 0 through 6.
+        max_steps : int, default 250
+            Maximum number of individual cell refinements after the survey.
+        max_width : volume quantity, optional
+            Maximum full width for the sum. By default use the smallest of
+            one percent of dry volume, ten percent of the guaranteed sweep
+            and one probe volume. An explicit width replaces this rule.
+
+        Returns
+        -------
+        FeaturePastBeachVolume
+            Dry volume in total and swept volume in union, with outward
+            bounds in nm³. The union is unresolved if the budget falls
+            short. Check undecided separately for cells whose reach remains
+            unknown, even when the total meets its target. Subtotals divide
+            cells by the presence of a shore with this parent.
+
+        Raises
+        ------
+        ArgumentError
+            The depth, step limit, width or feature identifier is invalid.
+        ValueError
+            The feature, captured mesh or component support is invalid.
+        ArithmeticError
+            A geometric check fails or refinements give disjoint bounds.
+
+        Examples
+        --------
+        >>> row = topo.get_feature_past_beach_volume('POC-1')  # doctest: +SKIP
+        >>> bounds = row['union']['interval']  # doctest: +SKIP
+        >>> unknown_cells = row['undecided']  # doctest: +SKIP
+        """
+        from topomt.dfnd.past_beach import _feature_past_beach_volume
+
+        return _feature_past_beach_volume(
+            getattr(self, 'dfnd', None),
+            self,
+            self.get_feature_by_id(feature_id),
+            depth,
+            source_depth,
+            max_steps,
             max_width,
         )
 

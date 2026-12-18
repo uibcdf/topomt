@@ -493,6 +493,43 @@ no shared shore. To select such a target, look for entries with
 The [volume calculation](../dfnd/measurements.md#swept-volume-in-one-dry-cell)
 runs only on request.
 
+## How much would we miss by looking only at neighboring cells?
+
+In the groove, a sphere can extend around an edge into a dry cell
+without crossing a shared face. To find out how often that happens,
+include **every dry cell** in the calculation. The part of the body
+sweep inside these cells is the *past-beach volume* of the pocket.
+
+Start with a coarse survey. Setting `max_steps=0` visits every cell
+once and skips further refinement.
+
+```python
+past_beach = wide.get_feature_past_beach_volume(wide_id, max_steps=0)
+survey_lo, survey_hi = cubic_angstroms(past_beach['union'])
+distant_reach = [
+    tid for tid, cell in past_beach['cells'].items()
+    if cell['reach'] == 'reached' and not cell['shore_ids']
+]
+print(past_beach['union']['status'], survey_lo, survey_hi)
+print(len(distant_reach), len(past_beach['undecided']))
+```
+
+Some cells without a shore already have a positive lower bound.
+The total interval is still wide, about 46–215 Å³. The status
+`'unresolved'` tells us that the requested precision remains unmet.
+
+For the refined calculation call
+`wide.get_feature_past_beach_volume(wide_id)`. This can take a minute
+or more. In the [groove](../benchlab/synthetic/surface_groove/index.md)
+it gives **163.14–178.98 Å³**. Of the 44 dry cells reached, 23 have
+no shore with the pocket. They account for **27–31%** of the volume.
+Read `without_shore` for their combined contribution.
+
+Two checks matter here. Read `union['status']` for the precision of
+the sum. Check `undecided` separately before counting reached cells.
+The [calculation](../dfnd/measurements.md#past-beach-volume-of-one-feature)
+can meet its volume target while a small contribution is still uncertain.
+
 ## Can the probe cross a lattice?
 
 Choose the two sides first. For example, can the probe enter the left

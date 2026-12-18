@@ -1,4 +1,4 @@
-"""Argument contracts for probe sweep inside a dry cell."""
+"""Argument contracts for probe sweep inside one or all dry cells."""
 
 from .digest import arg_digest
 from .shore_areas import _feature, _integer, _Reader, _width_in
@@ -18,5 +18,6 @@ ARGUMENT_DIGESTERS = {
     'tetrahedron_id': _integer('tetrahedron_id'),
     'depth': _integer('depth', 18),
     'source_depth': _integer('source_depth', 6),
+    'max_steps': _integer('max_steps'),
     'max_width': _width_in('nm**3', 'volume'),
 }

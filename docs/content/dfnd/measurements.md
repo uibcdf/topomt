@@ -31,6 +31,7 @@ connectivity and interpretation.
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
 | `topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)` | How much volume the probe body sweeps inside a selected dry tetrahedron. |
+| `topography.get_feature_past_beach_volume(feature_id)` | How much of the entire dry mesh that probe body reaches, including cells without a shared shore. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -415,6 +416,54 @@ holds an exact value or, for a satisfied width with positive lower
 bound, the midpoint. Otherwise it stays `None`. A missed width gives
 `status='unresolved'`. This optional calculation can take substantially
 longer than determining whether the probe reaches a shore.
+
+## Past-beach volume of one feature
+
+For one finite parent $C$, let $D$ contain all full-dimensional dry
+tetrahedra on the captured mesh. The [whole dry mesh query](../user/reading_topography.md#how-much-would-we-miss-by-looking-only-at-neighboring-cells)
+returns
+
+$$
+V_D(C)=\sum_{T\in D} |T\cap S_p(C)|.
+$$
+
+The cells cover disjoint interiors. Their boundaries have zero volume.
+Compute the union of probe placements within each cell, then add the
+lower and upper bounds separately before rounding outward in nm³.
+The result depends on which cells are fully dry on this mesh. It
+excludes swept space inside wet tetrahedra. Different parents can
+reach the same points, so adding their results can double count space.
+
+| Field | Interpretation |
+| --- | --- |
+| `total` | Geometric volume of all dry tetrahedra, including excluded cells. |
+| `union` | Past-beach volume of the selected parent. |
+| `with_shore`, `without_shore` | The same union split by whether each dry target has any shore with this parent. |
+| `cells[tid]` | Atoms, incident shore IDs, depth used, cell and sweep volumes, and the reach decision. |
+| `undecided` | Cell IDs whose interval still includes both zero and positive sweep. |
+
+A positive lower bound proves reach. A zero upper bound excludes it.
+An open probe ball meeting a full-dimensional closed tetrahedron
+would cover a positive volume inside it. Empty dry support gives
+exactly zero.
+
+The first pass uses up to three levels of target subdivision. Each
+refinement adds up to three levels in the cell with the largest
+remaining uncertainty, through `depth` (default 12). The separate
+`source_depth` controls the center enclosures as for one cell.
+Intersect the bounds from successive visits. After the sum meets
+its target, any remaining work focuses on undecided cells. The
+default `max_steps=250` limits the total number of refinements.
+`width_steps` counts those spent on the sum. `refinements` records
+each cell ID and its new depth.
+
+The default `target_width` is the smallest of 1% of dry volume,
+10% of the lower bound on swept volume and the volume of one probe.
+This is a numerical stopping rule. An explicit volume quantity in
+`max_width` replaces it. The width applies to `union` alone.
+Read the interval even when the budget runs out. A midpoint is
+available only for a satisfied explicit request with positive lower
+bound. Exact records always provide a value.
 
 ## Measuring center volume
 

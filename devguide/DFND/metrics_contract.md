@@ -459,3 +459,10 @@ defines local and remote groups by wet carrier for that same target.
 Their overlap is volumetric. Retain positive contributions even with
 no incident shore. Apply a volume tolerance to each outward interval.
 Keep the component sum over dry cells and the full sweep separate.
+
+The [past-beach volume](feature_past_beach_volume.md) partitions the
+mesh by incidence on the selected parent. Sum both endpoints in nm³
+over disjoint dry targets before rounding outwards. The union alone
+owns the aggregate precision request. Check cell reach separately
+using strict positive lower bounds and exact zero upper bounds.
+The effective width and both work limits travel with the result.

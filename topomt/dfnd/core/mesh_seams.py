@@ -40,7 +40,7 @@ def _subdivide(atlas, normal, faces):
         f: tuple((min(p[i] for p in tri), max(p[i] for p in tri)) for i in axes)
         for f, tri in triangles.items()
     }
-    covered = Counter()
+    covered: Counter[tuple] = Counter()
     overlaps = []
     for a, b in combinations(faces, 2):
         if any(
@@ -69,7 +69,7 @@ def _subdivide(atlas, normal, faces):
 def boundary_faces(atlas, incidence):
     """Separate exterior faces from verified internal planar tilings."""
     hull = []
-    groups = defaultdict(dict)
+    groups: defaultdict[tuple, dict[tuple, bool]] = defaultdict(dict)
     for face, planes in incidence.items():
         plane = planes[0]
         if len(planes) == 2 and dot(plane[0], planes[1][0]) < 0:
@@ -90,3 +90,25 @@ def boundary_faces(atlas, incidence):
     for plane, faces in groups.items():
         overlaps.extend(_subdivide(atlas, plane[:3], faces))
     return hull, overlaps
+
+
+def _check_single_cover(atlas, solid_cells):
+    """Require multiplicity one after matching faces with boundary_faces.
+
+    Across every internal face the entering and leaving sheets balance,
+    including on subdivided seams. All remaining faces support the convex
+    hull. Hence a generic segment in its interior has constant coverage
+    away from faces. A point strictly inside one tetrahedron and outside
+    every other closed cell certifies that this constant is one.
+    """
+    cells = iter(solid_cells)
+    first = next(cells, None)
+    if first is None or not atlas.planes(first):
+        raise ValueError('Expected a solid DFND mesh')
+    # Four times the centroid avoids rounding, even for thin cells.
+    witness = tuple(map(sum, zip(*(atlas.xyz[i] for i in first))))
+    for ids in cells:
+        if all(
+            dot(n, witness) <= 4 * offset for n, offset in atlas.planes(ids).values()
+        ):
+            raise ValueError('DFND mesh interiors overlap')

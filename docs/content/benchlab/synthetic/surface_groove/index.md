@@ -44,6 +44,12 @@ The dry tetrahedron behind that triangle adds atom 111. The
 sweeps **7.59–7.79 Å³** of its 13.5 Å³ volume at target depth 12 and
 source depth 2. The probe center stays outside the cell throughout.
 
+Across all **704 dry cells**, the 2.2 Å probe reaches 44 from this
+pocket. Of these, 23 share no shore with it. Conversely, 16 cells
+with a shore receive zero. The [past-beach volume](../../../user/reading_topography.md#how-much-would-we-miss-by-looking-only-at-neighboring-cells)
+is **163.14–178.98 Å³**. Counting only neighbors would miss
+46.22–52.56 Å³ on this mesh.
+
 The [shape and wall comparison](opening_shape.md) measures how far
 the opening extends along the groove. The [notebook](inspect_shape.ipynb)
 compares that distribution with the shallow well and narrow tube.

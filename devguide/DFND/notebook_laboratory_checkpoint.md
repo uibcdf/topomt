@@ -108,13 +108,21 @@ analytic cuts, lens, capsule, the two-shore control and the sealed
 target without a shore. Use `topo.get_feature_dry_sweep(feature_id,
 tetrahedron_id=tid)` as in the [groove example](../../docs/content/user/reading_topography.md#how-far-does-the-probe-enter-a-dry-cell).
 
-**Next, past-beach volume for one finite parent.** Reuse its source
-partitions across the entire dry inventory. Prove coverage and disjoint
-interiors on the captured mesh before adding the unrounded cell bounds.
-Check the [small controls](sweep_refinement.md) first, including empty
-support, split ownership and the sealed edge. Then reproduce the
-[passage study](passage_sweep.md) with an aggregate precision budget.
-Keep full body sweep, including wet targets, as a separate measurement.
+The [past-beach reader](feature_past_beach_volume.md) passes the
+small controls and both frozen passages. All 1,106 dry cell decisions
+match, including 38 reached cells without a shore and 33 excluded
+neighbors. Use `topo.get_feature_past_beach_volume(feature_id)`.
+The [worked example](../../docs/content/user/reading_topography.md#how-much-would-we-miss-by-looking-only-at-neighboring-cells)
+starts with the cheaper `max_steps=0` survey. Check the aggregate
+width and the list of undecided cells separately.
+
+**Next, full probe-body sweep.** Extend the target inventory to wet
+carriers, including those owned by another component. Keep the dry
+subtotal and a separate interval for the full union inside the hull.
+Start with [the six-atom gates](wet_feature_delivery.md#2c-measure-body-reach-on-demand).
+Test one connected component at 1.00 Å, overlapping sweeps inside
+wet carrier B at 1.40 Å and disjoint sweeps at 1.60 Å before
+interpreting results for multiple parents. Recheck the input model.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

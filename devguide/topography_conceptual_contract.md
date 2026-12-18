@@ -61,6 +61,10 @@ The [swept volume](DFND/feature_dry_sweep.md) belongs to a parent and
 a dry target on that mesh. Count the union once even if several shores
 touch the cell. The body can also reach a cell with no incident shore.
 The cell remains dry for center connectivity.
+The [past-beach volume](DFND/feature_past_beach_volume.md) aggregates
+the dry portion for one feature. Retain its mesh and probe context.
+Sweeps from different parents can overlap even where the centers
+cannot communicate.
 
 The [opening-area measurement](DFND/feature_opening_areas.md) follows
 the physical openings of a strict parent. It sums only that parent's

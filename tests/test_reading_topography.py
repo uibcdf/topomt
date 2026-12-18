@@ -84,6 +84,12 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert sweep['union']['status'] == 'bounded'
     assert 7.59 < result['swept_lo'] < result['swept_hi'] < 7.79
     assert 6.03 < result['both_lo'] < result['both_hi'] < 6.21
+    survey = result['past_beach']
+    assert survey['union']['status'] == 'unresolved'
+    assert survey['union']['volume'] is None
+    assert len(survey['cells']) == 704 and survey['undecided']
+    assert result['distant_reach']
+    assert 46.37 < result['survey_lo'] < result['survey_hi'] < 215.11
     assert result['source']['tetrahedron_id'] != result['target']['wet_tetrahedron_id']
     assert all(
         result['reach']['shores'][pid]['regions'] == s['regions']

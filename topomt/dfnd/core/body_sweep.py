@@ -20,7 +20,9 @@ class _Cloud:
 def _source(atlas, part, rid, target_vertices, radius, depth):
     """Bracket one owner's centers, refining the actual clipped power cell."""
     i, original, facets, labels, _ = part
-    target, target_box = _projectable(target_vertices), _box(target_vertices)
+    # A whole-component query reuses one tree for many target cells.
+    if target_vertices is not None:
+        target, target_box = _projectable(target_vertices), _box(target_vertices)
 
     def owner(x):
         if x in labels:
@@ -38,8 +40,9 @@ def _source(atlas, part, rid, target_vertices, radius, depth):
         if rid not in owners.values():
             return None
         extent, outer, free = _envelope(atlas, [(i, vertices, faces, owners, ())], rid)
-        if _separation2(extent, target_box) >= radius**2 or _separated(
-            outer, target, radius**2
+        if target_vertices is not None and (
+            _separation2(extent, target_box) >= radius**2
+            or _separated(outer, target, radius**2)
         ):
             return None
         inner = _projectable(free)
