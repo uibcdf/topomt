@@ -56,6 +56,9 @@ witness. Both evaluations leave the feature registry, relations,
 atomic roles and center connectivity unchanged.
 The [coverage intervals](DFND/feature_shore_areas.md) refer to one
 polygon on that parent's mesh. The union counts shared patches once.
+The [whole-feature measurement](DFND/feature_shore_coverage.md) combines
+distinct incident polygons. A shared carrier can expose the same polygon
+to another parent, so a sum over parents may count area twice.
 Keep this planar area separate from the curved wall and atomic surfaces.
 The [swept volume](DFND/feature_dry_sweep.md) belongs to a parent and
 a dry target on that mesh. Count the union once even if several shores

@@ -79,6 +79,9 @@ tests other tetrahedra of the same parent. A shared patch belongs to
 the covered surface once, even with two distinct source regions.
 The [area reader](feature_shore_areas.md) measures one such polygon
 with separate bounds on the union and the shared part.
+The [whole-feature reader](feature_shore_coverage.md) measures the
+combined area of incident shores and the area missed by a local
+calculation. These remain descriptors of the selected parent.
 The [dry cell reader](feature_dry_sweep.md) measures the body sweep
 inside one selected dry tetrahedron, including targets without a shore.
 This descriptor leaves the parent and its children unchanged.

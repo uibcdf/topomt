@@ -17,7 +17,8 @@ polygons. [Dry volume](feature_dry_sweep.md) passes both selected
 tetrahedra and the [past-beach volume](feature_past_beach_volume.md)
 passes both complete dry meshes. The [full sweep](swept_volume.md)
 distinguishes overlapping bodies from connected centers on the six-atom
-gates. Continue with [area aggregation](#2c-measure-body-reach-on-demand).
+gates. [Whole-feature coverage](feature_shore_coverage.md) passes the
+four passage controls. Continue with [atom roles](#2d-attribute-the-boundary).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -516,7 +517,7 @@ containing zero is unresolved.
 
 #### 2c. Measure body reach on demand
 
-**Partial, 18 December.** [Local beach existence](local_beach_existence.md)
+**Checked on selected controls, 18 December.** [Local beach existence](local_beach_existence.md)
 matches the independent study on 280 pairs, including the groove polygon
 with two contributing regions. [Component reach](feature_shore_reach.md)
 preserves the local decisions, matches the 22 additional polygon IDs and
@@ -524,8 +525,12 @@ finds a shared patch on all 127 polygons reached from both groups.
 
 The [area reader](feature_shore_areas.md) bounds local, remote, shared
 and combined reach on one selected polygon. The two measured polygons,
-analytic sections, split ownership and precision controls pass. This
-delivery leaves whole-feature area aggregation open.
+analytic sections, split ownership and precision controls pass.
+The [aggregate reader](feature_shore_coverage.md) adds disjoint
+polygons after combining all local owners. It retains each polygon ID
+and both exclusive areas. All 151 reached polygons and 127 shared
+patches are identified across the four profiles with selective
+refinement. Area widths remain separate from positive reach.
 
 The [dry cell reader](feature_dry_sweep.md) bounds each selected
 tetrahedron once. The two passage targets meet the pilot widths.
@@ -547,13 +552,11 @@ reader on the mixed ring at matching depth. Whole-hull bounds intersect
 across the three square bipyramid tilings. These tests establish the
 listed decisions on small controls. Widths on larger hulls remain open.
 
-**Next.** Aggregate covered area over a parent's structural shores.
-Count each polygon once and take the union across the parent's centers
-before summing. Distinguish the local beach from coverage by remote
-centers. Preserve polygon IDs and missed widths. Reuse the
-[threshold controls](shore_reach_bounds.md) and
-[remote coverage](component_shore_reach.md) before the passage meshes.
-Then review step 2c and proceed to [atom roles](#2d-attribute-the-boundary).
+**Handoff.** The [threshold controls](shore_reach_bounds.md) and
+[remote coverage](component_shore_reach.md) support proceeding to
+[atom roles](#2d-attribute-the-boundary). Neither a positive planar
+coverage nor a swept volume identifies a particular atom in contact.
+Keep the area and sweep precision limits above visible in later studies.
 
 **Can the probe reach the same space from disconnected components?**
 Extend the [within-component union](swept_union.md#which-union) to

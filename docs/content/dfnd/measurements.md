@@ -30,6 +30,7 @@ connectivity and interpretation.
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
+| `topography.get_feature_shore_coverage(feature_id)` | How much of the feature's entire shore the probe covers and how much a local calculation misses. |
 | `topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)` | How much volume the probe body sweeps inside a selected dry tetrahedron. |
 | `topography.get_feature_past_beach_volume(feature_id)` | How much of the entire dry mesh that probe body reaches, including cells without a shared shore. |
 | `topography.get_swept_volume(feature_ids)` | How much space one or more probe bodies can cover inside the hull and how much of it they share. |
@@ -353,6 +354,8 @@ area of the entire polygon.
 | `remote` | $B(M)$, combining the other carriers of the parent. An empty group contributes zero. |
 | `union` | $B(L)\cup B(M)$, the surface covered from anywhere in this finite component. |
 | `overlap` | $B(L)\cap B(M)$, the part both groups can cover. |
+| `local_only` | $B(L)\setminus B(M)$, the part only the adjacent wet cell can cover. |
+| `remote_only` | $B(M)\setminus B(L)$, the additional area accessible from other cells. |
 
 These are areas on a planar contact in the mesh. They have a different
 support from [the curved contact patches on atoms](#curved-walls-and-atomic-contact).
@@ -381,6 +384,40 @@ the midpoint in `area`. If the lower bound is zero, use the interval
 until coverage or exact zero is established. A missed request yields
 `unresolved` with `area=None`. Matching intervals alone cannot establish
 that two patches coincide.
+
+## Coverage across the shores of one feature
+
+Use `get_feature_shore_coverage(feature_id)` for all wet–dry contacts
+incident on one finite parent. The [groove example](../user/reading_topography.md#how-much-surface-would-a-local-calculation-miss)
+shows how a remote center can add area even on a locally reached polygon.
+Local and remote are defined anew at each polygon. All placements come
+from the same feature. The area depends on the mesh and probe radius.
+
+The result retains each polygon in `shores` under its face contact ID.
+Several local regions can contribute to the same polygon. Each polygon
+counts once, including partial faces where triangulations differ.
+Separate polygons incident on the same dry tetrahedron all count.
+Empty support gives exact zeros. For each polygon and the sum,
+
+$$A_{\rm union}=A_{\rm local\ only}+A_{\rm overlap}+A_{\rm remote\ only}.$$
+
+To contribute to a lower bound for exclusive area, a triangle must
+be covered by one group and excluded from the other. To contribute to
+the upper bound, the first group must be possible and the second
+uncertain or excluded. These tests preserve spatial information that
+would be lost by subtracting rounded areas. Sum the bounds on disjoint
+polygons before rounding. The identity holds for the underlying areas.
+Interval endpoints can differ when added.
+
+The two depth controls and `max_width` follow the single-polygon rules.
+The requested width applies independently to every aggregate and every
+polygon. With `refine_depth` between `depth` and 18, a second pass can
+revisit polygons where local, remote or shared coverage still spans
+zero and positive values. Only the target triangles receive a larger
+budget. Check `refined` for those IDs and `shores[pid]['depth']` for
+each final depth. The `undecided` list concerns positive **union**
+area alone. A polygon can have definite coverage while the extent or
+even the existence of an exclusive patch remains uncertain.
 
 ## Swept volume in one dry cell
 

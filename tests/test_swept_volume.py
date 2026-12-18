@@ -242,22 +242,26 @@ def _fixed_mesh(mesh):
     return SimpleNamespace(simplices=mesh, neighbors=neighbors)
 
 
-@pytest.mark.parametrize('backend', available_dfnd_backends())
-def test_same_sweep_across_three_tilings(backend, monkeypatch):
+def _three_tilings(backend, monkeypatch):
     from tests.test_component_shore_reach import _query
     from tests.test_dfnd_contact_controls import _PYRAMIDS, _triangulations
     from topomt import delaunay_mesh
 
     radii = [F(1, 4)] * 3 + [F(3, 4), F(3, 2), F(3, 2)]
     probe = F(5, 8)
-    rows = []
     variants = _triangulations(backend, radii, probe, both_diagonals=True)
     for (_, solid, crossed), dry in zip(variants, [2, 1, 0], strict=True):
         fixed = _fixed_mesh(solid + ([(0, 1, 2, 3)] if crossed else []))
         with monkeypatch.context() as patch:
             patch.setattr(delaunay_mesh, 'Delaunay', lambda points: fixed)
             _, data = _query(_PYRAMIDS, radii, probe, (2, 2))
-        topo = _capture(data, backend)
+        yield _capture(data, backend), dry
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_same_sweep_across_three_tilings(backend, monkeypatch):
+    rows = []
+    for topo, dry in _three_tilings(backend, monkeypatch):
         row = topo.get_swept_volume(_parents(topo), depth=7, source_depth=1)
         assert len(row['cells']) == 4 and len(row['owners']) == 2
         assert sum(c['state'] == 'dry' for c in row['cells'].values()) == dry

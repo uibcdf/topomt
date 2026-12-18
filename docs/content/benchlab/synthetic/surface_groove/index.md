@@ -33,6 +33,20 @@ polygons respectively, a placement in the neighboring tetrahedron
 and another farther afield cover a common patch. Each of those
 polygons counts once.
 
+How much area would a local calculation miss? The
+[whole-pocket measurement](../../../user/reading_topography.md#how-much-surface-would-a-local-calculation-miss)
+uses triangle depth 12, source depth 0 and selective refinement to 17.
+The last column measures coverage available only from other tetrahedra.
+
+| Probe | All incident shores | Covered area | Missed by local placements |
+| --- | ---: | ---: | ---: |
+| 1.4 Å | 522.05 Å² | 65.49–82.32 Å² | 15.24–28.00 Å² |
+| 2.2 Å | 452.97 Å² | 166.40–181.62 Å² | 14.06–30.48 Å² |
+
+At 1.4 Å at least 13.46 Å² of the extra area lies on the 14 polygons
+already reached locally. The two rows use different sets of shores.
+The change in covered area is a comparison of those two inventories.
+
 At 2.2 Å, examine the triangle defined by atoms 109, 113 and 127
 (zero-based PDB input order). Of its 13.5 Å², the probe covers
 **8.02–8.17 Å²**. The part reached from both groups of centers spans

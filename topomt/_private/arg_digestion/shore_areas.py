@@ -1,4 +1,4 @@
-"""Argument contracts for one DFND shore measurement."""
+"""Argument contracts for DFND shore measurements."""
 
 from collections.abc import Callable
 from math import isfinite
@@ -23,8 +23,10 @@ def _shore_arguments(reader: _Reader) -> _Reader:
     )(reader)
 
 
-def _integer(name, maximum=None):
+def _integer(name, maximum=None, *, optional=False):
     def digest(value, caller=None):
+        if optional and value is None:
+            return None
         if type(value) is int and value >= 0 and (maximum is None or value <= maximum):
             return value
         reason = 'Expected a nonnegative integer.'
@@ -76,6 +78,7 @@ ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'piece_id': _integer('piece_id'),
     'depth': _integer('depth', 18),
+    'refine_depth': _integer('refine_depth', 18, optional=True),
     'source_depth': _integer('source_depth', 6),
     'max_width': _width_in('nm**2', 'area'),
 }

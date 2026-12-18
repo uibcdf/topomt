@@ -26,6 +26,7 @@ from ._face_contacts import (
     FeatureOpeningAreas,
     FeaturePastBeachVolume,
     FeatureShoreAreas,
+    FeatureShoreCoverage,
     FeatureShoreReach,
     FeatureWallAreas,
     SweptVolume,
@@ -1118,7 +1119,7 @@ class Topography(Mapping[str, BaseFeature]):
         -------
         FeatureShoreAreas
             Outward intervals in nm² for the polygon, local and remote
-            coverage, their union and their overlap. Without a width,
+            coverage, their union, overlap and exclusive parts. Without a width,
             only exact values have a point estimate. A missed request
             returns unresolved with the interval and no point estimate.
 
@@ -1144,6 +1145,73 @@ class Topography(Mapping[str, BaseFeature]):
             self.get_feature_by_id(feature_id),
             piece_id,
             depth,
+            source_depth,
+            max_width,
+        )
+
+    @_shore_arguments
+    def get_feature_shore_coverage(
+        self,
+        feature_id: FeatureID,
+        *,
+        depth: int = 12,
+        refine_depth: int | None = None,
+        source_depth: int = 0,
+        max_width: Any = None,
+    ) -> FeatureShoreCoverage:
+        """Bound the area swept by the probe on all shores of a wet feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a positive-radius shared_faces calculation.
+        depth : int, default 12
+            Initial bisections per target triangle path, at most 18.
+        refine_depth : int, optional
+            Second depth between depth and 18. Revisit only polygons with
+            undecided positive local, remote or shared coverage. The area
+            width and exclusive parts do not trigger this second pass.
+        source_depth : int, default 0
+            Extra splits of possible center positions, from 0 through 6.
+        max_width : area quantity, optional
+            Maximum full width for each individual and aggregate interval.
+            The work limits stay fixed even if the request is missed.
+
+        Returns
+        -------
+        FeatureShoreCoverage
+            Areas in nm² for the full set of incident wet–dry polygons
+            and each entry in shores. Local centers lie in the polygon's
+            wet neighbor. Remote centers lie elsewhere in this parent.
+            The union counts their overlap once. The remote_only area
+            measures what a local calculation misses. Check undecided
+            for polygons whose union could still be zero or positive.
+            Empty support has zero area. The refined list identifies
+            polygons measured at the second depth.
+
+        Raises
+        ------
+        ArgumentError
+            The identifier, depth limits or area tolerance are invalid.
+        ValueError
+            The depth order, parent, mesh or source support is invalid.
+        ArithmeticError
+            A geometric partition fails its consistency check.
+
+        Examples
+        --------
+        >>> row = topo.get_feature_shore_coverage('POC-1')  # doctest: +SKIP
+        >>> covered = row['union']['interval']  # doctest: +SKIP
+        >>> missed = row['remote_only']['interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.shore_areas import _feature_shore_coverage
+
+        return _feature_shore_coverage(
+            getattr(self, 'dfnd', None),
+            self,
+            self.get_feature_by_id(feature_id),
+            depth,
+            refine_depth,
             source_depth,
             max_width,
         )

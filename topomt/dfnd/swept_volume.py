@@ -5,7 +5,7 @@ from fractions import Fraction as F
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
 
-from ._sweep import _measurement
+from ._sweep import _measurement, _sum_bounds
 from .core.dry_sweep import _integrate_cell
 from .core.probe_regions import ProbeAtlas
 from .core.region_volume import _partition_integrals
@@ -14,7 +14,7 @@ from .face_contacts import _inventory
 from .feature_beaches import _partitions
 from .feature_depth import _openings, _parent
 from .mouth_profile import _crossing_kernel
-from .past_beach import _candidates, _sum_bounds, _targets
+from .past_beach import _candidates, _targets
 
 
 def _owners(data, topo, features, cells):

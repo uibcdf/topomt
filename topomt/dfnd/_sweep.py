@@ -7,6 +7,15 @@ from topomt import pyunitwizard as puw
 from .feature_volume import _outward
 
 
+def _sum_bounds(rows):
+    """Add disjoint areas or volumes before rounding the endpoints outwards."""
+    lo = hi = F(0)
+    for a, b in rows:
+        lo += a
+        hi += b
+    return lo, hi
+
+
 def _measurement(bounds, scale, width, *, dimension=2):
     unit = f'nm**{dimension}'
     name = 'area' if dimension == 2 else 'volume'

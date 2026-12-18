@@ -452,6 +452,13 @@ An empty group has exactly zero measure. A zero lower bound alone leaves
 positive coverage possible. Keep the outward interval if its full width
 exceeds the requested area tolerance and mark the measurement unresolved.
 
+For [whole-feature coverage](feature_shore_coverage.md) use all distinct
+incident shores of the selected finite parent, including partial faces.
+Combine local, remote, shared and exclusive patches on each polygon
+before summing bounds in nm². The requested full width applies to
+each interval independently. Preserve the IDs and depths of refined
+targets and the list of polygons with undecided positive union.
+
 For [swept volume in a dry cell](feature_dry_sweep.md) select one
 full-dimensional dry tetrahedron by mesh row. Report its volume and
 the union reached from one finite parent in nm³. Each incident shore

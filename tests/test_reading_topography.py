@@ -82,6 +82,12 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert coverage['union']['status'] == 'bounded'
     assert 8.02 < result['covered_lo'] < result['covered_hi'] < 8.17
     assert result['local_lo'] + result['remote_lo'] > result['total_hi']
+    shores = result['shore_areas']
+    assert len(shores['shores']) == 74
+    assert not shores['refined'] and not shores['undecided']
+    assert 65.49 < result['shore_lo'] < result['shore_hi'] < 82.32
+    assert 15.24 < result['missed_lo'] < result['missed_hi'] < 28.00
+    assert 13.46 < result['missed_on_known'] < 13.47
     sweep = result['dry_sweep']
     assert sweep['atom_indices'] == [109, 111, 113, 127]
     assert sweep['tetrahedron_id'] == coverage['dry_tetrahedron_id']

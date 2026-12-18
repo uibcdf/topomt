@@ -221,6 +221,8 @@ def test_plane_disks_and_reversed_order(x, z):
         remote=remote,
         union=pi + remote - lens,
         overlap=lens,
+        local_only=pi - lens,
+        remote_only=remote - lens if x else _exact(0),
         total=_exact(10),
     )
     fine = _integrate(square, F(1), groups, 14)

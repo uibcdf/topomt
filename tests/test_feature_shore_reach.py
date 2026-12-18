@@ -228,7 +228,7 @@ def test_empty_attribution_and_unsupported(monkeypatch):
 
 
 # Exact dry interface IDs from the independent component study on these meshes.
-@pytest.mark.parametrize(
+_PASSAGES = pytest.mark.parametrize(
     'case,radius,extra,both,local_only,neither',
     [
         (passage.GROOVE, 1.4, {3, 5, 13, 29, 31, 34, 35, 37}, 13, 1, 52),
@@ -237,6 +237,9 @@ def test_empty_attribution_and_unsupported(monkeypatch):
         (passage.TUBE, 1.2, {27, 29, 33, 37, 51, 54}, 41, 0, 36),
     ],
 )
+
+
+@_PASSAGES
 def test_frozen_passage(case, radius, extra, both, local_only, neither):
     model, data, _, _ = passage._receive(case, radius, 'python')
     topo = _capture(data)

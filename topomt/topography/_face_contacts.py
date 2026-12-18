@@ -143,25 +143,47 @@ class _FreeArea(TypedDict):
     interval: tuple[Any, Any]
 
 
-class FeatureShoreAreas(_ContactSource, _ContactOwner):
-    """Areas and absolute bounds for one incident polygon of a wet parent."""
-
-    method: Literal['adaptive_shore_coverage']
-    piece_id: int
-    wet_tetrahedron_id: int
-    dry_tetrahedron_id: int
-    polygon_nm: list[list[str]]
-    local_region_ids: list[int]
-    sources: dict[int, _SourceCell]
-    depth: int
-    source_depth: int
-    max_width: Any | None
+class _ShoreMeasures(TypedDict):
     leaves: int
     total: _FreeArea
     local: _FreeArea
     remote: _FreeArea
     union: _FreeArea
     overlap: _FreeArea
+    local_only: _FreeArea
+    remote_only: _FreeArea
+
+
+class _ShorePiece(_ShoreMeasures):
+    depth: int
+    piece_id: int
+    wet_tetrahedron_id: int
+    dry_tetrahedron_id: int
+    polygon_nm: list[list[str]]
+    local_region_ids: list[int]
+
+
+class _ShoreQuery(_ContactSource, _ContactOwner):
+    sources: dict[int, _SourceCell]
+    source_depth: int
+    max_width: Any | None
+
+
+class FeatureShoreAreas(_ShoreQuery, _ShorePiece):
+    """Areas and absolute bounds for one incident polygon of a wet parent."""
+
+    method: Literal['adaptive_shore_coverage']
+
+
+class FeatureShoreCoverage(_ShoreQuery, _ShoreMeasures):
+    """Coverage of all incident shores, with one record per polygon."""
+
+    method: Literal['component_shore_coverage']
+    depth: int
+    refine_depth: int | None
+    refined: list[int]
+    shores: dict[int, _ShorePiece]
+    undecided: list[int]
 
 
 class _SweepVolume(TypedDict):

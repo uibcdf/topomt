@@ -10,6 +10,8 @@ from .body_sweep import _leaves
 from .probe_regions import cross, dot, sub
 from .region_volume import _root
 
+_COVERAGE = ('local', 'remote', 'union', 'overlap', 'local_only', 'remote_only')
+
 
 def _fan(polygon):
     """Give both orientations the same fan and bisect tied edges consistently."""
@@ -39,20 +41,23 @@ def _fan(polygon):
 
 
 def _integrate(polygon, radius, groups, depth):
-    """Bound the four areas on one adaptive subdivision, in lattice units²."""
+    """Bound both sweeps and their disjoint parts on a common subdivision."""
     total, parts = _fan(polygon)
-    names = ('local', 'remote', 'union', 'overlap')
-    lower, upper = [F(0)] * 4, [F(0)] * 4
+    lower, upper = [F(0)] * len(_COVERAGE), [F(0)] * len(_COVERAGE)
     leaves = 0
     for tri, weight in parts:
         for _, left, states in _leaves(tri, radius, groups, depth):
             leaves += 1
             fraction = weight / (1 << (depth - left))
-            for counts, (a, b) in (
-                (lower, tuple(s is True for s in states)),
-                (upper, tuple(map(bool, states))),
+            # Exclusive coverage is certain only if the other group
+            # cannot reach the leaf. Reverse both tests for possibility.
+            a, b = (s is True for s in states)
+            x, y = map(bool, states)
+            for counts, flags in (
+                (lower, (a, b, a or b, a and b, a and not y, b and not x)),
+                (upper, (x, y, x or y, x and y, x and not b, y and not a)),
             ):
-                for k, include in enumerate((a, b, a or b, a and b)):
+                for k, include in enumerate(flags):
                     if include:
                         counts[k] += fraction
     return dict(
@@ -60,6 +65,6 @@ def _integrate(polygon, radius, groups, depth):
         leaves=leaves,
         **{
             key: (lo * total[0], hi * total[1])
-            for key, lo, hi in zip(names, lower, upper)
+            for key, lo, hi in zip(_COVERAGE, lower, upper, strict=True)
         },
     )

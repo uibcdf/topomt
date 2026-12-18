@@ -85,7 +85,7 @@ check now crosses both loss of access and disappearance of fit. The
 original ball and molecular radii remain separate. Neither balance
 qualifies general feature segmentation or an arbitrary spatial clipping API.
 
-**In progress, [2c, body reach](wet_feature_delivery.md#2c-measure-body-reach-on-demand).**
+**Checked on the selected controls, [2c, body reach](wet_feature_delivery.md#2c-measure-body-reach-on-demand).**
 The [local beach reader](local_beach_existence.md) agrees with the
 validator on all 280 incident pairs in the groove and narrow tube.
 The 130 reached pairs correspond to 129 polygons across four profiles.
@@ -102,6 +102,14 @@ The [shore area reader](feature_shore_areas.md) reproduces the two
 reference intervals for union and overlap, with an additional refinement
 on the groove. Run the [worked example](../../docs/content/user/reading_topography.md#how-much-surface-does-the-probe-cover)
 using `topo.get_feature_shore_areas(feature_id, piece_id=pid)`.
+
+The [whole-feature measurement](feature_shore_coverage.md) recovers
+the 151 reached polygons among 279 observations, including the
+127 shared patches. On the tube at 1.2 Å four polygons need extra
+target refinement. Use `topo.get_feature_shore_coverage(feature_id,
+refine_depth=17)` and inspect `remote_only` in the
+[groove example](../../docs/content/user/reading_topography.md#how-much-surface-would-a-local-calculation-miss).
+Positive reach and width acceptance are separate decisions.
 
 The [dry cell reader](feature_dry_sweep.md) passes both passage targets,
 analytic cuts, lens, capsule, the two-shore control and the sealed
@@ -124,12 +132,14 @@ B and D. At 1.60 Å they are disjoint. The
 uses `topo.get_swept_volume(feature_ids, depth=12, max_width=...)`.
 Inspect overlap independently of union and of center connectivity.
 
-**Next, whole-feature shore area.** Follow
-[step 2c](wet_feature_delivery.md#2c-measure-body-reach-on-demand).
-Test the empty, remote-only and split cases first. Sum disjoint
-polygons once, retaining local, remote and shared coverage per polygon,
-then check the groove and tube. Keep whole-hull numerical precision
-separate from these area controls.
+**Next, atom roles.** Follow [step 2d](wet_feature_delivery.md#2d-attribute-the-boundary)
+from [the three controls](wet_feature_delivery.md#evidence-and-compatibility)
+and the [limiting-contact study](limiting_contacts.md). Start with
+the two pockets of the six-atom gates. Read back shared support and
+distinct wall patches separately. Check the opposite dry vertex and
+point and curve contacts before deciding the lining convention.
+Preserve existing atom lists. Numerical precision on larger sweeps
+and narrow coverage intervals remain outside the present evidence.
 
 Preserve the [twelve original observations](../../docs/content/benchlab/synthetic/public_projection_audit.md)
 under their original policies. Record the explicit

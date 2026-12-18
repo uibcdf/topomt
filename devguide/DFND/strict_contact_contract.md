@@ -166,6 +166,10 @@ This set includes portions of wet cells.
   records shared witnesses separately from the two reach decisions.
   The [area reader](feature_shore_areas.md) bounds both measures and
   their union and intersection on one common triangulation.
+  The [aggregate reader](feature_shore_coverage.md) adds these areas
+  across disjoint incident polygons. Define each exclusive part by
+  set difference on that polygon before summing. The same carrier
+  can be local to one shore and remote to another.
 * **Past-beach** for a component $C$ measures
   $S_p(C)\cap\operatorname{int}(\bigcup_{T\in D}T)$ for the declared mesh.
   A local witness on a shore guarantees some positive penetration.

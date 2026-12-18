@@ -9,7 +9,7 @@ from math import ceil
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
 
-from ._sweep import _measurement
+from ._sweep import _measurement, _sum_bounds
 from .core.body_sweep import _source
 from .core.dry_sweep import _integrate_cell
 from .core.mesh_seams import _check_single_cover
@@ -76,14 +76,6 @@ def _candidates(atlas, partitions, targets, radius, source_depth):
                     if not _separated(cloud.outer, points[i], radius2):
                         clouds[i].append(cloud)
     return clouds
-
-
-def _sum_bounds(rows):
-    lo = hi = F(0)
-    for a, b in rows:
-        lo += a
-        hi += b
-    return lo, hi
 
 
 def _refine(ids, measure, limit, *, depth, max_steps):

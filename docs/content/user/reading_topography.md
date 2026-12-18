@@ -491,6 +491,43 @@ If a requested width is missed, the corresponding `status` is
 `'unresolved'`. Its interval remains valid. The [two depth controls](../dfnd/measurements.md#covered-area-on-one-shore)
 let you refine the surface and the possible center positions separately.
 
+## How much surface would a local calculation miss?
+
+Return to the groove at 1.4 Å. Counting eight extra polygons tells
+only part of the story. On a polygon the probe can already touch,
+moving the center into another tetrahedron might let the ball reach
+farther along the same surface. How much area does that add?
+
+```python
+shore_areas = groove.get_feature_shore_coverage(groove_id, refine_depth=17)
+
+def area_bounds(record):
+    return tuple(float(puw.get_value(q, to_unit='angstroms**2'))
+                 for q in record['interval'])
+
+shore_lo, shore_hi = area_bounds(shore_areas['union'])
+missed_lo, missed_hi = area_bounds(shore_areas['remote_only'])
+missed_on_known = sum(
+    area_bounds(piece['remote_only'])[0]
+    for piece in shore_areas['shores'].values()
+    if area_bounds(piece['local'])[0] > 0
+)
+print(shore_lo, shore_hi, missed_lo, missed_hi)
+print(missed_on_known, shore_areas['undecided'])
+```
+
+The probe covers **65.49–82.32 Å²** across the 74 polygons. Restricting
+each calculation to its wet neighbor would miss **15.24–28.00 Å²**.
+At least **13.46 Å²** of that missing area lies on polygons already
+known to be reachable locally. Use `remote_only` for the extra area.
+The larger `remote` measure includes patches both groups can cover.
+
+The [whole-feature measurement](../dfnd/measurements.md#coverage-across-the-shores-of-one-feature)
+can take tens of seconds. An empty `undecided` list means we can
+decide reach on every polygon. The area intervals still have finite
+widths. These are mesh surfaces. Use the [wall measurement](#which-atoms-form-each-pocket-wall)
+for contact areas on atoms.
+
 ## How far does the probe enter a dry cell?
 
 The center cannot enter the dry tetrahedron behind our triangle.

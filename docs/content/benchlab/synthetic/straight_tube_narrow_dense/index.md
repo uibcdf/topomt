@@ -29,6 +29,21 @@ at 1.4 Å and **47 of 83** at 1.2 Å. On every polygon reached locally
 part of the same patch. Adding both contributions would count that
 area twice.
 
+Across [all incident shores](../../../dfnd/measurements.md#coverage-across-the-shores-of-one-feature),
+the area reachable only from other tetrahedra includes contributions
+on polygons already reached locally.
+
+| Probe | All incident shores | Covered area | Missed by local placements |
+| --- | ---: | ---: | ---: |
+| 1.4 Å | 556.97 Å² | 119.16–133.14 Å² | 3.89–14.99 Å² |
+| 1.2 Å | 552.71 Å² | 82.24–94.04 Å² | 5.42–14.34 Å² |
+
+Use `get_feature_shore_coverage(feature_id, refine_depth=17)`.
+At 1.2 Å the first pass at depth 12 leaves three polygons with
+undecided coverage and one more with undecided overlap. Refining
+just those four resolves the reach decisions. The intervals above
+retain the remaining area uncertainty at source depth 0.
+
 For example, at 1.4 Å the [coverage calculation](../../../dfnd/measurements.md#covered-area-on-one-shore)
 on the triangle defined by atoms 1, 6 and 8 (zero-based input order)
 gives **2.19–2.48 Å²** out of 9.97 Å². At triangle depth 12 and
