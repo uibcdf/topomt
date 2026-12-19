@@ -36,6 +36,28 @@ noncontractible loop for a general input.
 {download}`Right-window reference <left_blocked_reference_v1.json>`
 · {download}`DFND profiles for both states and backends (JSON.gz) <rejoined_dfnd_v1.json.gz>`.
 
+## Can the side arm bypass a blockage?
+
+Keep the west and east points fixed. At the same 0.9375 Å radius,
+all four gate arrangements allow the straight route. Now virtually
+block the middle of that route. **Only the arm with both gates open
+can carry the probe around the blockage.** A single gate lets the
+probe visit the side arm and return to the same side.
+
+We used [`get_point_passage`](../../../user/reading_topography.md#can-the-probe-go-around-a-blockage)
+on the strict DFN. The section is the part of the plane x = 0 below
+the row of gates. The solid column covers its upper half from
+y = 1.25 to 2.5 Å throughout the hull thickness. We isolated the
+regions in cells intersecting the section below 1.25 Å. In the
+two-gate mesh a route survives with 24 crossings, compared with
+17 before the cut. The independent gate proof and the free path
+through the arm confirm the interpretation.
+
+The choice of cells matters. Selecting by their coordinate ranges
+alone also removed the return route in this example. A cell can
+reach x = 0 and extend below the gates at *different* positions.
+Checking the actual plane intersection preserved the bypass.
+
 ## Why the walkers can miss the return
 
 The [spatial comparison](../channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)

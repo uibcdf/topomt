@@ -46,6 +46,13 @@ sides, including those suppressed by reporting. Two distinct owners
 can both connect the same two faces. Preserve every such parent.
 The query does not add relations to the registry.
 
+The [point passage query](DFND/point_passage.md) follows the same
+finite space between specified probe centers. It can test which
+openings and routes remain accessible after blocking crossings.
+Keep endpoint ownership and opening identity tied to the original
+map even when the trial separates the points. Enclosed positions
+can communicate without reaching any mouth.
+
 The [probe access profile](DFND/probe_access_profile.md) is an evaluation
 at a fixed position in a captured frame. Each sample can belong to a
 different topographic feature. A shared position establishes a spatial

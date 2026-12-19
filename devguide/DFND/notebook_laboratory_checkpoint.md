@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-18.** The indicator counts completed stages or studies. Each row
+**2026-12-19.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,7 +27,7 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 18 December 2026.** All
+**Current handoff, 19 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
 have passed the incidence and transfer checks. Fifteen use the molecular
 entry point across nine systems, including the [first five profiles](#five-molecular-profiles),
@@ -149,10 +149,14 @@ The [boundary passage reader](boundary_passage.md) passes the tube,
 cubic lattice and separated gates. At 0.4 Å the [thin tube](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md#where-can-the-probe-leave-sideways)
 has two lateral exits and a verified 3 Å central barrier. Selected
 end-to-end communication survives through the 1.4 Å sample.
-Next hold a pair of endpoints fixed and test **which restrictions can
-be bypassed**. Start with the [four lanes](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes_protocol.md)
-at 1.875 Å. Reconcile the global passage, local lane changes and
-the joint cut before testing a constriction and the toroidal circuit.
+The [fixed-point query](point_passage.md) matches all 16 lattice cuts
+and the four side-arm states. Only two open gates allow a detour.
+Intersect the actual carrier with the section. A box around each
+carrier obscured the verified return route.
+Next test a [winding transition](toroidal_circuit.md) with no mouths.
+Keep a fixed pair connected on both sides of the threshold while
+checking which paths can still wind around the blocked column.
+Retain the independent geometry for any claim about a constriction.
 Discuss any change to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.

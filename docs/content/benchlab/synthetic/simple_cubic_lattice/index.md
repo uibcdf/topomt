@@ -70,6 +70,30 @@ without counting any patch twice. The two end regions where paths can
 switch lanes belong to the whole crossing. This analysis preserves the
 single registered `Percolating` feature.
 
+The [fixed-point query](../../../user/reading_topography.md#can-the-probe-go-around-a-blockage)
+repeats the experiment on the strict DFN. We block crossings on the
+central plane in the chosen lanes, keeping every region. In 15 of
+16 trials the centers stay connected. Closing all four leaves each
+endpoint with 24 regions and 12 openings. Both ends still reach the
+exterior. Reaching the other end inside the lattice is what fails.
+
+At 0.625 Å a single original opening wraps around the block. The
+complete cut still separates the points. Each side reaches different
+patches of that same opening. Following its ID alone would miss the
+loss of passage.
+
+| Only lane left open (signs of y and z) | Length of the checked path (Å) | Fewest region crossings in this mesh |
+| --- | ---: | ---: |
+| `++` | 10 | 5 |
+| `+-` | 20 | 6 |
+| `-+` | 20 | 7 |
+| `--` | 30 | 9 |
+
+The lengths refer to the explicit paths in the notebook. The last
+column comes from a separate search in the graph. The two symmetric
+20 Å detours illustrate how the triangulation can affect the count.
+Only the straight 10 Å path attains the distance between the endpoints.
+
 ## Do four windows meet at one junction?
 
 With the 1.875 Å probe, lower a floor from the top of the block.

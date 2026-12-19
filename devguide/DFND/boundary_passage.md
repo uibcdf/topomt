@@ -120,7 +120,6 @@ matrix and remote CI checks remain for the regular validation checkpoint.
 
 Keep [step 3](wet_feature_delivery.md#3-distinguish-opening-passage-and-confinement)
 open. A common owner proves existence but does not identify the
-routes or their indispensable portions. Next follow the fixed entry
-and exit in the [four-lane experiment](../../docs/content/benchlab/synthetic/simple_cubic_lattice/lanes_protocol.md).
-Compare the 16 closure patterns to the unmodified parent. Keep the
-joint cut distinct from any one bypassable lane.
+routes or their indispensable portions. The [fixed-point follow-up](point_passage.md)
+checks all 16 lattice closure patterns against the unmodified parent
+and distinguishes a blind arm from a bypass.

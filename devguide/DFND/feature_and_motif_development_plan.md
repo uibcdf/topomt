@@ -1076,6 +1076,12 @@ A shorter optimum at the smaller probe requires an upper bound below a proven
 lower bound at the larger probe. Report disconnected and unresolved pairs
 separately. [Helical tube](../../docs/content/benchlab/synthetic/helical_tube/index.md)
 
+The [first fixed-point trials](point_passage.md) reproduce the joint
+cut and the individual bypasses on the lattice. The returning arm
+passes a separate main-route blockage test. These trials measure
+reachable regions and surviving opening patches. Keep volumes,
+spatial path lengths and winding on their respective supports.
+
 ### Shared Delaunay edges of distinct wet components
 
 At one frame and probe radius, the tetrahedra supporting two disconnected

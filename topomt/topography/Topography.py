@@ -6,6 +6,7 @@ import molsysmt as msm
 
 from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
+from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
@@ -103,6 +104,50 @@ class _AccessSample(TypedDict):
     reporting: Literal['registered', 'below_min_size', 'unregistered'] | None
     openings: dict[int, _DepthOpening] | None
     source_attribution: dict[str, Any] | None
+
+
+class _PointEndpoint(_AccessSample):
+    position_nm: list[str]
+    hull: Literal['interior', 'boundary', 'outside', 'unresolved']
+
+
+class _PointCrossing(TypedDict):
+    region_ids: list[int]
+    patch_ids: list[int]
+    seam_id: int | None
+
+
+class _PointRoute(TypedDict):
+    region_ids: list[int]
+    crossings: list[_PointCrossing]
+
+
+class _PointReach(TypedDict):
+    region_ids: list[int]
+    opening_ids: list[int]
+    patches_by_opening: dict[int, list[int]]
+
+
+class PointPassage(TypedDict):
+    """Passage between two fixed centers, optionally testing a virtual cut."""
+
+    structure_index: int | None
+    mesh_key: str
+    result_key: str
+    probe_radius: Any
+    start: _PointEndpoint
+    end: _PointEndpoint
+    status: Literal['connected', 'cut', 'separate', 'unassigned']
+    blocked_patch_ids: list[int]
+    blocked_seam_ids: list[int]
+    original_route: _PointRoute | None
+    route: _PointRoute | None
+    from_start: _PointReach | None
+    from_end: _PointReach | None
+    removed_crossings: list[_PointCrossing]
+    restoring_crossings: list[_PointCrossing]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
 
 
 class _EscapeBounds(TypedDict):
@@ -993,6 +1038,68 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.boundary_passage import _boundary_passage
 
         return _boundary_passage(self, side_a, side_b, by)
+
+    @_point_passage_arguments
+    def get_point_passage(
+        self,
+        start: Any,
+        end: Any,
+        *,
+        blocked_patch_ids: Iterable[int] = (),
+        blocked_seam_ids: Iterable[int] = (),
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> PointPassage:
+        """Test whether two probe centers communicate inside the finite hull.
+
+        Parameters
+        ----------
+        start, end : length quantities
+            Two Cartesian triples in the captured DFND frame.
+        blocked_patch_ids : iterable of int, optional
+            Virtually block every crossing using these internal face patches.
+        blocked_seam_ids : iterable of int, optional
+            Virtually block individual crossings on overlapping triangles.
+            All IDs must belong to this query and the endpoints' component.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Backend for locating the two positions.
+
+        Returns
+        -------
+        PointPassage
+            ``connected`` includes one surviving path with the fewest region
+            crossings. ``cut`` means the requested blocks broke the original
+            path and all alternatives. ``separate`` means different original
+            components. ``unassigned`` means at least one point has no owner.
+            Only a common original component supports a cut experiment.
+            Endpoint records describe the original graph. ``from_start``
+            and ``from_end`` describe reach after the trial. The experiment
+            leaves the graph, geometry and feature registry intact.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid coordinates, ID groups or backend.
+        ValueError
+            Missing or inconsistent strict shared-face support, or a cut
+            outside the common component or touching an endpoint patch.
+        ImportError
+            The requested Rust backend is unavailable.
+
+        Examples
+        --------
+        Use two points along the axis of the 1.4 Å thin tube.
+
+        >>> from topomt import pyunitwizard as puw
+        >>> a = puw.quantity([0, 0, -6.5], 'angstroms')
+        >>> b = puw.quantity([0, 0, 6.5], 'angstroms')
+        >>> topo.get_point_passage(a, b)['status']  # doctest: +SKIP
+        'connected'
+        """
+        from topomt.dfnd.point_passage import _point_passage
+
+        return _point_passage(
+            self, start, end, blocked_patch_ids, blocked_seam_ids, backend
+        )
 
     @_access_arguments
     def get_probe_access_profile(

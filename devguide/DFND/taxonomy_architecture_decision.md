@@ -57,6 +57,12 @@ The [complete lattice](../../docs/content/benchlab/synthetic/simple_cubic_lattic
 supplies such a proof in a central band. The [paired partial lattices](lattice_exposure.md)
 retain locally enclosed entrances alongside extensive direct escape.
 
+**Bypasses.** [Virtual cuts](point_passage.md) test an explicit
+set of crossings. A surviving path proves a bypass of the specified
+section if the cut covers every way through it. Inferring a physical
+barrier from disconnection also requires ruling out excess removals
+or supplying a separate obstruction proof.
+
 **Cost and scope.** The [public boundary query](boundary_passage.md)
 and [BenchLab reader](../../devtools/benchlab/boundary_passage.py)
 share the finite-owner intersection. The public query also accepts

@@ -91,6 +91,26 @@ both selections, `other_opening_ids` touch neither, and
 patches can still be part of an opening touching an end. Calling the
 remaining boundary lateral requires a geometric definition of the ends.
 
+**Bypasses between fixed points.** Use
+[`topography.get_point_passage`](../user/reading_topography.md#can-the-probe-go-around-a-blockage)
+to locate both positions in the original strict result. A point on a
+shared face can belong to several regions. Start from all incident
+regions and stop at any region of the target. The route minimizes
+crossings within the hull, including inside a void.
+
+To test a detour, remove selected internal transitions. A blocked
+patch removes all crossings using it. Where opposite triangulations
+overlap, a seam ID selects just one crossing. Keep the endpoint
+patches available. After a cut, `from_start` and `from_end` give the
+regions and original opening patches reachable from each side.
+Each `restoring_crossings` entry would reconnect the points on its
+own. Two barriers in series can leave this list empty.
+
+The [side arm](../benchlab/synthetic/channel_with_rejoining_side_arm/index.md#can-the-side-arm-bypass-a-blockage)
+illustrates why a cut needs a geometric check. Removing more than a
+section can destroy a real detour. Removing too little can leave a
+gap within a tetrahedron.
+
 **Lateral confinement** asks where a probe following a given path can
 leave it sideways. Specify the transverse plane or slab, the target
 boundary and the interval along the path. A verified exit establishes

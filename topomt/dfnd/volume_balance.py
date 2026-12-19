@@ -43,7 +43,7 @@ def _check_support(data, graph, cutoff):
         or cutoff != data.dfn.parameters['reporting']['min_size']
     ):
         raise ValueError('Inconsistent DFND hull or reporting policy')
-    _index_passages(graph)
+    passages = _index_passages(graph)
     openings: dict[int, dict[int, str]] = defaultdict(dict)
     for op in graph['openings']:
         if not op['patch_ids'] or op['id'] in openings[op['component_id']]:
@@ -70,6 +70,7 @@ def _check_support(data, graph, cutoff):
             raise ValueError('Inconsistent DFND component, opening or filter support')
     if records or openings:
         raise ValueError('Missing DFND component support')
+    return passages
 
 
 def _region_volumes(network, graph, probe):
@@ -92,11 +93,11 @@ def _region_volumes(network, graph, probe):
     return regions
 
 
-def _checked_parents(data, topo):
-    """Bind physical components to the current registry independently of access."""
+def _passage_support(data, topo):
+    """Validate graph support and retain individual crossings for cut experiments."""
     graph, key = _checked_graph(data)
     cutoff = data.dfn.parameters['min_size']
-    _check_support(data, graph, cutoff)
+    passages = _check_support(data, graph, cutoff)
     registered = {}
     for feature in topo.values():
         # A mouth carries its parent's component key for navigation.
@@ -110,7 +111,12 @@ def _checked_parents(data, topo):
         if owner['id'] in registered:
             raise ValueError('Ambiguous registered DFND parent')
         registered[owner['id']] = feature.feature_id
-    return graph, key, cutoff, registered
+    return (graph, key, cutoff, registered), passages
+
+
+def _checked_parents(data, topo):
+    """Bind physical components to the current registry independently of access."""
+    return _passage_support(data, topo)[0]
 
 
 def _reporting(comp, feature_id, cutoff):

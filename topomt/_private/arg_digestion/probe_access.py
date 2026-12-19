@@ -18,16 +18,19 @@ def _access_arguments(reader: _Reader) -> _Reader:
     )(reader)
 
 
-def _position(value, caller=None):
-    from topomt.dfnd._anchor import _coordinates_nm
+def _position(name):
+    def digest(value, caller=None):
+        from topomt.dfnd._anchor import _coordinates_nm
 
-    try:
-        _coordinates_nm(value)
-    except (ValueError, TypeError, OverflowError) as exc:
-        raise ArgumentError(
-            arg_name='position', value=value, caller=caller, reason=str(exc)
-        ) from exc
-    return value
+        try:
+            _coordinates_nm(value)
+        except (ValueError, TypeError, OverflowError) as exc:
+            raise ArgumentError(
+                arg_name=name, value=value, caller=caller, reason=str(exc)
+            ) from exc
+        return value
+
+    return digest
 
 
 def _radii(value, caller=None):
@@ -68,7 +71,7 @@ def _backend(value, caller=None):
 
 
 ARGUMENT_DIGESTERS = {
-    'position': _position,
+    'position': _position('position'),
     'probe_radii': _radii,
     'backend': _backend,
 }

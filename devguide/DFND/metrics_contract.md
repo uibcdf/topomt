@@ -434,6 +434,16 @@ no free patch. Count shared openings, additional openings and remaining
 patches separately. Each count depends on the selected endpoints.
 Local confinement needs a stated spatial support and a separate check.
 
+## Passage between positions
+
+The [point passage query](point_passage.md) minimizes the number of
+region crossings between the incident sets of two free centers. Zero
+is possible. Keep the mesh, positions, selected interior patches and
+seams, original route and trial route together. Report reachable hull
+patches under the original opening IDs. A cut is a loss of connectivity
+under this intervention. Record original separation and an unassigned
+point separately. The result gives no length, rate or swept volume.
+
 ## Escape from one position
 
 The [probe access profile](probe_access_profile.md) uses a Cartesian

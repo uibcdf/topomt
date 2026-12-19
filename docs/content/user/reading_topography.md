@@ -94,6 +94,35 @@ components. `empty_side` means one or both selections lack free patches.
 Check that the chosen atoms cover the intended ends before interpreting
 an empty side as closure.
 
+## Can the probe go around a blockage?
+
+Fix two positions just inside the ends of the tube. Ask for a route
+and then repeat with one crossing in the middle of that route blocked.
+
+```python
+a = puw.quantity([0, 0, -6.5], 'angstroms')
+b = puw.quantity([0, 0, 6.5], 'angstroms')
+pair = topography.get_point_passage(a, b)
+steps = pair['route']['crossings']
+print(pair['status'], len(steps))
+middle = steps[len(steps) // 2]
+trial = topography.get_point_passage(a, b, blocked_patch_ids=middle['patch_ids'])
+print(trial['status'], trial['from_start']['opening_ids'])
+```
+
+In the tested mesh the probe crosses 23 region boundaries. Blocking
+the middle patch separates the ends (`cut`). On the
+[four-lane lattice](../benchlab/synthetic/simple_cubic_lattice/index.md#could-the-probe-bypass-a-blocked-lane)
+the probe can switch lanes even after three lanes close.
+
+This experiment changes which crossings the probe can use in a copy
+of the graph. It leaves the atoms and the original map intact. A route
+minimizes the number of region crossings. Its length in ångströms
+requires a spatial path. For unfamiliar points check `status` before
+reading `route`. Two positions can start in different components
+(`separate`), or a position can lack an owner (`unassigned`). Inspect
+`start` and `end` to see where the probe fits.
+
 ## Does a larger probe still have a way out?
 
 Place the center at the midpoint of the tube axis. Can the probe reach

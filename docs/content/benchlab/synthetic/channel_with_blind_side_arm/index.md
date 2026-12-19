@@ -115,6 +115,10 @@ The [volume comparison](../channel_with_wide_blind_side_arm/index.md#how-far-doe
 also distinguishes the 18 regions above the narrow left window (depth 8)
 from the 20 outside every simple through route (depth 7).
 
+The [blocked main passage](../channel_with_rejoining_side_arm/index.md#can-the-side-arm-bypass-a-blockage)
+tests all four gate arrangements. The blind arm remains reachable
+from one end but cannot carry the probe to the other.
+
 ```{toctree}
 :hidden:
 

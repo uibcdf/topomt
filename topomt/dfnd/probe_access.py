@@ -33,9 +33,9 @@ def _fit_limit(network, position):
     return tuple(puw.quantity(x, 'nm') for x in _outward(low, high))
 
 
-def _sample(topo, position, backend, *, from_capture):
+def _sample(topo, position, backend, *, from_capture, checked=None):
     data = topo.dfnd
-    graph, key, cutoff, registered = _checked_parents(data, topo)
+    graph, key, cutoff, registered = checked or _checked_parents(data, topo)
     hit = locate_anchor(data, position, backend=backend)
     cid = hit['component_id']
     row = dict(

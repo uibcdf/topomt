@@ -104,6 +104,11 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(contacts['pieces'][0]['polygon_nm'], list[list[str]])
     assert_type(contacts['pieces'][0]['passages'][0]['mouth_id'], str | None)
     depth = topo.get_feature_depth_profile('POC-1')
+    pair = topo.get_point_passage(object(), object(), blocked_patch_ids=[2])
+    assert_type(pair['start']['feature_id'], str | None)
+    if pair['route'] is not None:
+        assert_type(pair['route']['crossings'][0]['seam_id'], int | None)
+        assert_type(pair['route']['region_ids'], list[int])
     crossing = topo.get_boundary_passage(range(7), range(35, 42))
     assert_type(crossing['sides'][0][0]['patch_id'], int)
     assert_type(crossing['components'][1]['other_opening_ids'], list[int])

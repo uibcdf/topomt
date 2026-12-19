@@ -25,7 +25,9 @@ selected hull portions share a wet component. `Channel` and
 `Percolating` parents can both support a crossing. A common opening
 can span both ends, even without registered `Mouth` children. Keep
 the endpoints and any independent local confinement evidence with the
-evaluation. Preserve the registered family.
+evaluation. Preserve the registered family. A [point-to-point route](point_passage.md)
+and its alternative after blocking crossings are evaluations on that
+family. A successful bypass creates no new feature or mouth.
 
 ## Concavity (the negative space: wet resident components)
 
