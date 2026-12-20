@@ -460,6 +460,13 @@ Use a held-out unequal-arm junction and a matched bend for the next
 selector test. First review what a reader can already recover in the
 [wet feature panel](wet_feature_delivery.md#recommended-order-and-stopping-rules).
 
+**Reserved transfer, 20 December 2026.** Both
+[unequal junction and matched bend](unequal_arm_junction.md) pass their
+opening and incidence checks. The graph cut recovers the displaced
+fork within both frozen tolerances. The spatial scan contains the
+reference voxel and increases the summed spatial error. Preserve
+both outcomes when assessing section placement in a narrowed arm.
+
 | Question | Controls and decision |
 | --- | --- |
 | Where do three arms meet? | Revisit the two thinned Y cuts and the 31-region separator. At 2.4 Å require a connected region meeting the three supported arms. Replay the [original location and band tests](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/protocol.json), including the 2.5 Å point tolerance and 4 Å witness tolerance. Report full spatial extent separately. Preserve the two-mouth bend at 1.4 Å. |

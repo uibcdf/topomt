@@ -159,13 +159,15 @@ retains passage between fixed points after losing winding. The
 separates its two free centers when the throat closes. The selected
 controls pass in Python and Rust.
 
-Resume with [localization within a component](wet_feature_delivery.md#4-localize-structures-within-a-component).
-Use the unequal-arm junction and matched bend in the
-[spatial itinerary](spatial_characterization_itinerary.md#5-locate-and-review-motifs).
-Freeze the expected geometry and scoring before evaluating the
-classifier. Look for a well-supported extent for the junction and
-measure any false branch on the bend. Discuss any change to the
-catalogue first.
+**In progress, [localization within a component](wet_feature_delivery.md#4-localize-structures-within-a-component).**
+The [reserved unequal junction and bend](unequal_arm_junction.md) match
+the independent opening inventories in Python and Rust. Both thinned
+graph cuts recover the three arms and pass both witness tolerances.
+The outer caps isolate those arms, but the resulting central supports
+add more volume outside the reference than the graph cuts. The bend
+has two mouths and the selector abstains. Retain the comparison before
+testing a changed opening or a tighter section in one arm. Discuss any
+change to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

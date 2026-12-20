@@ -1,0 +1,50 @@
+# A junction with unequal arms
+
+A spherical probe of radius 0.9375 Å travels in three perpendicular
+passages. Their shared junction is displaced from the center of the
+atomic lattice. The distances from the junction to the three openings
+are 10, 7.5 and 5 Å. Filling the two sites of the shortest arm gives
+the [matched bend](../matched_lattice_bend/index.md).
+
+The independent reference checks every axial segment against all
+atoms and verifies the free region and the three physical openings
+inside the hull. Removing the closed voxel at the junction leaves
+three corridors with one opening each. The portion of free space
+inside that 2.5 Å-sided voxel serves as the reference for volume.
+
+## Where do the arms meet?
+
+DFND recovers one `Channel` with three child `Mouth` features and
+48 internal regions. The graph-only selector locates the junction
+from the three opening incidences. Both thinning orders select the
+same three regions. Their mean witness is 1.02 Å from the construction
+point. The farthest witness is 1.44 Å away. All three arms retain
+their own opening.
+
+We also reconstructed a central region between three transverse
+sections. Each outward cap reaches its own opening and the central
+region is connected. The shorter spacing places its sections closer
+to the reference on this system.
+
+| Candidate | Missed volume (Å³) | Extra volume (Å³) | Sum (Å³) |
+| --- | ---: | ---: | ---: |
+| First graph cut | 0.493 | 0.943 | 1.436 |
+| Either thinned graph cut | 0.518 | 0.518 | 1.036 |
+| Sections every 0.5 Å from either thinned cut | <0.000001 | 2.734 | 2.734 |
+| Sections every 1.0 Å from either thinned cut | <0.000001 | 2.968 | 2.968 |
+
+The spatial cuts contain essentially all of the reference volume,
+along with additional parts of the arms. The thinned graph cuts
+give the closest match by summed volume error. This comparison uses a
+reference voxel fixed by the construction. Where the junction ends in
+a general tube still depends on the criterion used to assign its extent.
+Python and Rust reproduce the same graph and results.
+
+{download}`Atomic input for both systems <input_v1.json>` ·
+{download}`References, predictions and interval scores <observations_v1.json.gz>`
+
+```{toctree}
+:hidden:
+
+protocol
+```

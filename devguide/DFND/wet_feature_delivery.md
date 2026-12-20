@@ -700,6 +700,12 @@ dependence and, if useful, walk statistics. For each addition report
 which ambiguous assignments it resolves, which regressions it causes
 and how much it costs on the same candidates.
 
+The [reserved transfer](unequal_arm_junction.md) passes three-arm
+incidence and the point and witness tolerances. Spatial reconstruction
+recovers the reference volume and includes more of the arms. The
+terminal-triple selector abstains on the paired bend. Keep this
+result as an acceptance control when evaluating new section rules.
+
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
 unassigned regions. Record alternative partitions where the evidence

@@ -1,0 +1,18 @@
+# The matched lattice bend
+
+Fill the two sites of the shortest arm of the
+[unequal-arm junction](../unequal_arm_junction/index.md). Keep the
+remaining atoms, probe radius and two mouths fixed. This gives a
+right-angle bend with legs of 10 and 7.5 Å.
+
+The independent reference finds one connected free region with
+two outlets. Removing the voxel that contains the turn leaves two
+pieces with one outlet each. Both strict DFND backends find one
+`Channel` with two `Mouth` features and 41 internal regions.
+
+The terminal-triple selector requires three openings. It abstains
+on this bend. The two-arm reference establishes why no third
+terminal corridor should be assigned here.
+
+{download}`Shared input <../unequal_arm_junction/input_v1.json>` ·
+{download}`Reference and observation <../unequal_arm_junction/observations_v1.json.gz>`
