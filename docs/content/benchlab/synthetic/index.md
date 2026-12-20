@@ -90,6 +90,7 @@ pathological_jittered_cube/index
 asymmetric_dumbbell/index
 two_openings_pinhole/index
 void_with_island/index
+surface_depressions_with_interior_bypass/index
 surface_groove/index
 pathological_thin_tube_r20/index
 pathological_thin_tube_r25/index
@@ -170,6 +171,7 @@ Volume definitions and precision <volume_measurements>
 | [Two chambers with terminal mouths](two_chamber_tube/index.md) | Can each chamber reach its own exit before the interior passage opens? | A twelve-ball model gives separate analytic thresholds for reaching the ends and traversing the central throat. |
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
+| [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | Every fitting center within a 16 × 4 Å footprint between the middle and upper layers can escape vertically throughout the 1.4–2.2 Å probe interval. [Compare the tube and both lattices](local_exits_and_walls.md). |
 | [Thin tube with a 2.0 Å nominal radius](pathological_thin_tube_r20/index.md) | What access remains when atoms already obstruct the axis? | At 0.05 Å three regions reach 21 openings. The upper terminal faces are covered. |
 | [Very narrow tube](pathological_thin_tube_r25/index.md) | Can the probe still traverse the tube when its axis is blocked? | An end-to-end route survives at 0.5 Å. At 0.7 Å the five remaining regions are enclosed. |

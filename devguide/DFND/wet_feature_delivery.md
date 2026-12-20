@@ -716,8 +716,11 @@ The [physical core comparison](tube_core_fields.md) recovers the
 two capacity branches and the throat depth peak on two meshes
 of identical free space. The hop count and depth plateau volume
 depend on the mesh. Report their geometric support separately
-when assessing a chamber or throat. The surface saddle control
-still needs its own wall and shortcut checks.
+when assessing a chamber or throat. The [surface saddle control](surface_pass.md)
+separates two tied routes along the wall from a shorter interior
+bypass at the same depth join. The next transfer needs automatic
+wall-pass localization on a geometry with unequal pass heights or
+with an interior-only join.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

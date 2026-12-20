@@ -1,0 +1,67 @@
+# Two surface depressions and an interior bypass
+
+Two dimples in the same molecular wall can communicate along that wall or
+through the space above it. Can the DFN tell those routes apart? This
+synthetic surface gives the probe two equivalent low passes and a shorter
+interior route between the same basin centers.
+
+## Where the passes should be
+
+Start with a floor of spherical atoms spaced 2.5 Å apart. Remove two
+separated atoms from the middle row. The two gaps form depressions in the
+wall that bounds the center of a 0.9375 Å probe. Four small sites above
+the floor complete the center hull. They lie away from all three routes.
+
+The floor atoms have equal radii, so the wall height at a horizontal
+position follows from the distance to the nearest floor site. At each
+basin center the wall is 1.875 Å high. Any route from one basin to the
+other must cross the plane midway between them. The wall is lowest at
+two points on that plane, at $y=\pm1.25$ Å and height 2.86411 Å. Either
+point provides a continuous pass along the wall.
+
+We measure the free part of the middle section below two virtual height
+caps, then repeat with the full hull. A cap limits the space available
+to the center for this measurement.
+
+| Upper limit (Å) | Free apertures in the middle section | What the probe can do |
+| ---: | ---: | --- |
+| 2.85156 | 0 | The section blocks every connection below this height. |
+| 2.87109 | 2 | A route is available through each wall pass. |
+| 7.5 | 1 | The passes open into the same space as the interior bypass. |
+
+At the higher virtual cap, each aperture covers around 0.00011233 Å².
+That area describes this section at the stated cap. The full center hull
+contains one finite region and one exterior opening, as verified by the
+independent power-cell reference.
+
+## What the graph can tell us
+
+DFND traces all three paths in the same finite wet component. Each
+of the three checked paths takes five region crossings. The graph
+returns a minimum-hop route that follows the northern pass on this
+mesh. The bottom-up tree puts both starting regions at depth one
+and first joins them at depth zero. Its joining plateau includes
+the northern and southern passes as well as the interior bypass.
+
+The coordinates distinguish the paths. The two verified near-wall
+paths are each 8.39741 Å long. Every path under the higher cap is at
+least 5.91308 Å long. The bypass is 5.82270 Å long and crosses the
+middle plane over the central atom, clear of both low apertures.
+DFND also finds positive wall area on the two source atoms that meet
+at each pass. That evidence connects the two low apertures to the
+declared wall. Hop depth supplies the join on this mesh. The section
+and wall evidence locate the passes in space.
+
+Both DFND clipping backends agree on the SciPy/Qhull mesh. The case
+checks known landmarks and supports automatic detector development.
+
+{download}`Atomic input and settings <input_v1.json>` ·
+{download}`Independent reference <reference_v1.json.gz>` ·
+{download}`Native observations <observations_v1.json.gz>` ·
+[Study protocol](protocol.md).
+
+```{toctree}
+:hidden:
+
+protocol
+```

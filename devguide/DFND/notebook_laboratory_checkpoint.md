@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts agree on common planes. Automatic localization and family-specific public delivery remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts agree on common planes. The [wall pass control](surface_pass.md) resolves two tied passes and a shorter interior bypass at a single graph-depth join. Automatic localization and family-specific public delivery remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -178,8 +178,10 @@ to the catalogue first.
 The [capacity and depth control](tube_core_fields.md) confirms two
 physical capacity peaks and a maximal hop-depth plateau at the
 throat. Its extent changes across meshes of identical free space.
-Next test a surface saddle on the designated wall with a separate
-interior shortcut that passes underneath it.
+The [wall pass control](surface_pass.md) recovers two tied apertures
+along the designated wall and a shorter interior route. All three
+take five crossings and share the same depth plateau. Reserve an
+asymmetric control for automatic wall-pass localization.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

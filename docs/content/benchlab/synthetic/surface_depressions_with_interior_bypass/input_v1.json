@@ -1,0 +1,17 @@
+{
+  "schema": "topomt.benchlab.surface-pass/1",
+  "lattice_unit_nm": "1/4",
+  "probe_lattice_units": "3/8",
+  "floor_radius_lattice_units": "7/8",
+  "roof_radius_lattice_units": "1/8",
+  "floor_x": [-2, -1, 0, 1, 2],
+  "floor_y": [-1, 0, 1],
+  "removed_floor_sites": [[-1, 0], [1, 0]],
+  "roof_center_height": 3,
+  "closed_cap": "73/64",
+  "open_cap": "147/128",
+  "wall_lift": "1/512",
+  "wall_step": "1/32",
+  "bypass_radius": "161/128",
+  "bypass_step": "1/16"
+}
