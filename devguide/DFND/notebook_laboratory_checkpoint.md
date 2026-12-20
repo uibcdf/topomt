@@ -186,8 +186,10 @@ automatically and recovers their order after moving the northern
 row. The [detached-bank control](interior_wall_join.md) retains
 the five-crossing interior join and certifies separation in a
 0.05 nm wall layer. The graph depth join agrees with the case
-that has surface passes. Positive wall continuity over a
-nonplanar support remains a target for the next transfer.
+that has surface passes. The [raised-wall transfer](raised_wall_pass.md)
+finds a real pass between noncoplanar sites with a checked
+monotone sequence of sections and positive native wall support.
+Overhangs and nonmonotone cuts remain targets for transfer.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

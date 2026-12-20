@@ -66,5 +66,6 @@ The two observations were byte-identical with SHA-256
 `94075e22fbfa47639465b91aacf40d1da47519382dd27f9b3fb3050a7a88aa1c`.
 
 The checked result is a fixed-probe negative control for atomic wall
-continuity. Positive continuity on general nonplanar connected
-walls still needs a spatial transfer beyond the current floor charts.
+continuity. The [raised-wall transfer](raised_wall_pass.md) adds
+positive localization on a noncoplanar floor over a certified
+monotone range of cuts.

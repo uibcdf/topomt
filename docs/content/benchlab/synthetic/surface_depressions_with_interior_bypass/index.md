@@ -58,6 +58,8 @@ The [follow-up with a moved row](wall_sweep.md) locates the deepest
 basins and the first wall passes without supplying those landmarks.
 The [separated wall banks](interior_only.md) keep an interior
 connection when every wall path between the depressions is gone.
+The [raised-wall control](raised_wall.md) locates a true wall pass
+when one of the supporting atoms lies above the others.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -70,4 +72,5 @@ connection when every wall path between the depressions is gone.
 protocol
 wall_sweep
 interior_only
+raised_wall
 ```

@@ -722,8 +722,10 @@ bypass at the same depth join. The [wall-height sweep](surface_wall_sweep.md)
 automatically recovers two tied first passes and a single lower
 pass after a row displacement. The [detached banks](interior_wall_join.md)
 have the same graph-depth join and a certified absence of wall
-passage under the declared layer bound. Test positive continuity
-on a connected nonplanar wall in the next transfer.
+passage under the declared layer bound. The [raised-wall transfer](raised_wall_pass.md)
+localizes and checks a positive pass with noncoplanar centers.
+Validate a method that handles nonmonotone cuts before extending
+the result to walls with overhangs.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

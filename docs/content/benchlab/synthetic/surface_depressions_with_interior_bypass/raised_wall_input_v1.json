@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.raised-wall-pass/1",
+  "base_input_sha256": "c696ad0616a4b2b722c4fa22accab45bb97dbba1b3b7e9f5bd235fa983e29952",
+  "raised_site_lattice_units": [0, 0, 0],
+  "rise_lattice_units": "1/4",
+  "search_heights_lattice_units": ["17/16", "11/8"],
+  "max_bracket_width_nm": "1/10000000",
+  "reference_caps_lattice_units": ["9/8", "19/16", "79/64"]
+}
