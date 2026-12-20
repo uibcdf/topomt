@@ -1,0 +1,8 @@
+{
+  "schema": "topomt.benchlab.junction-with-narrow-arm/1",
+  "base": "unequal_arm_junction",
+  "base_input_sha256": "f6c3c16b466c9557bc3482a889b5b66a4df1384a6b217759832fb8ae37b80c1e",
+  "enlarged_sites": [[-2, -2, 0], [-2, 0, 0], [-2, -1, -1], [-2, -1, 1]],
+  "atom_radius_nm": 0.15234375,
+  "section_coordinates_nm": [-0.625, -0.5625, -0.5, -0.4375, -0.375, 0]
+}

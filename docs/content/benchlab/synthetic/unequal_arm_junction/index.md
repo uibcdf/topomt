@@ -40,6 +40,10 @@ reference voxel fixed by the construction. Where the junction ends in
 a general tube still depends on the criterion used to assign its extent.
 Python and Rust reproduce the same graph and results.
 
+The [narrow-arm intervention](../junction_with_narrow_arm/index.md)
+tests whether the smallest transverse area of a distal constriction
+can displace these cut planes.
+
 {download}`Atomic input for both systems <input_v1.json>` ·
 {download}`References, predictions and interval scores <observations_v1.json.gz>`
 

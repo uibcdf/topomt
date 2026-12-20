@@ -82,3 +82,38 @@ selector, contrast the section transition of this lattice example
 with a junction that has a narrowed arm and with the two physically
 separated forks. A throat in an arm can move a section without
 moving the bifurcation. Keep unresolved boundaries explicit.
+
+## Controlled narrowing of the west arm
+
+The [follow-up](../../docs/content/benchlab/synthetic/junction_with_narrow_arm/index.md)
+enlarges four wall atoms without moving their centers. The independent
+power-cell reference retains one finite region and three openings.
+The modified balls miss the reference voxel and all original opening
+faces. One ball extends into a hull face that was already fully
+blocked. The restriction to opening faces was part of the checked
+protocol before any native prediction.
+
+At the modified layer the certified area is less than 2% of its
+original value. The layer is 7.5 Å from the construction point.
+Every tested section has one free piece and the axial corridors
+stay connected. The six observed areas put the minimum at the
+modified layer. At x = 0 the area bounds are unchanged.
+
+Python and Rust match the new strict graph digest, cut candidates,
+section planes and volume scores. The original and new mesh-dependent
+graph digests may differ even when the separator is the same. Here
+the terminal-triple prediction records agree and all six reconstructed
+boxes agree with the original. The west cap stays at x = 0.5 Å.
+The same error ranking persists on the unchanged reference voxel.
+
+Use `python -m devtools.benchlab.narrow_junction_arm STAGE "$scratch"`.
+Run `base-proof`, `reference`, `prediction` and `score` in order.
+Repeat the final two with `--backend rust`. The baseline proof and
+modified reference took 40.4 and 48.2 s on Ixtlilton. Prediction and
+scoring took about 13 s per backend. The saved observation SHA-256 is
+`ed1220f8b9cf5d11f227924e846a90b6997d6c979ce55bf1ef122e82674d724c`.
+
+Keep the graph cut as the baseline. Compare the two nearby forks
+before using this observation to qualify a rule for multiple
+junctions. A narrow passage and a junction can have different support
+even when both occur inside the same `Channel`.

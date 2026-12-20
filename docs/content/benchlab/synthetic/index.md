@@ -49,6 +49,7 @@ slab_pore_r4_t6/index
 branched_tube_y/index
 unequal_arm_junction/index
 matched_lattice_bend/index
+junction_with_narrow_arm/index
 four_arm_crossing/index
 chamber_with_four_windows/index
 chamber_with_two_offset_windows/index
@@ -141,6 +142,7 @@ Volume definitions and precision <volume_measurements>
 | [Argon lattice slab](flat_slab/index.md) | Can the probe occupy enclosed gaps between atoms on a flat slab? | Twenty-five exact enclosed regions at 1.4 Å and complete exclusion at 2.2 Å. |
 | [Three-arm tube junction](branched_tube_y/index.md) | Do the three arms stay connected, and can their openings locate the fork? | Three checked exits at both probes. At 2.4 Å compare the [hop estimate](branched_tube_y/junction.ipynb) with the [probability of each exit](branched_tube_y/first_exit.ipynb). Six neighboring pockets disappear. |
 | [Unequal-arm junction](unequal_arm_junction/index.md) and [matched bend](matched_lattice_bend/index.md) | Where do three unequal arms meet? | The thinned graph cuts have less spatial error against the reference voxel. Connected section cuts contain the voxel and more of the arms. |
+| [Constriction in one arm](junction_with_narrow_arm/index.md) | Does narrowing one arm move the inferred junction? | The original cut and three cap planes persist while the west arm acquires a much smaller section. |
 | [Four-arm crossing](four_arm_crossing/index.md) | Can four complete mouths be assigned to a single local junction? | The independent atomic reference and the measured graph cut separate the four terminal arms at one crossing. |
 | [Chamber behind four windows](chamber_with_four_windows/index.md) | Which void survives at a junction, and where does the open chamber end? | [Following the void](chamber_with_four_windows/lineage.md) recovers its central footprint. [Moving a neck or its mouth](chamber_with_four_windows/neck_controls.md) tests how two four-mouth distance rules delimit the chamber. |
 | [Chamber with two offset windows](chamber_with_two_offset_windows/index.md) | Does closure order recover the open boundary when two opposite apertures move? | Both backends recover the independently checked sealed lineage. The frozen adaptive rule misses three interior regions on the open cut. |
