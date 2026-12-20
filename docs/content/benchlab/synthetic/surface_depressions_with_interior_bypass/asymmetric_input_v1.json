@@ -1,0 +1,6 @@
+{
+  "schema": "topomt.benchlab.surface-wall-sweep/1",
+  "base_input_sha256": "27e198bdebdaf0de91fc8ff742c4815ff7192f3004c8ed08176942466352ce3f",
+  "moved_floor_and_roof_row": {"from_y": "1", "to_y": "5/4"},
+  "test_caps_lattice_units": ["67/64", "143/128", "147/128"]
+}

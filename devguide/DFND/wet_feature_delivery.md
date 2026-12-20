@@ -718,9 +718,10 @@ of identical free space. The hop count and depth plateau volume
 depend on the mesh. Report their geometric support separately
 when assessing a chamber or throat. The [surface saddle control](surface_pass.md)
 separates two tied routes along the wall from a shorter interior
-bypass at the same depth join. The next transfer needs automatic
-wall-pass localization on a geometry with unequal pass heights or
-with an interior-only join.
+bypass at the same depth join. The [wall-height sweep](surface_wall_sweep.md)
+automatically recovers two tied first passes and a single lower
+pass after a row displacement. It uses a designated coplanar wall.
+Test the next transfer with a nonplanar wall or an interior-only join.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

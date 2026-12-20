@@ -42,11 +42,11 @@ on the full carrier. The cap apertures have their own planar areas.
 
 This test locates two known surface passes even when the topological
 join also admits a competing interior route. A future selector needs
-the continuity of the wall within a declared geometric support. It
-should keep equal passes and compare a withheld geometry with only
-one relevant pass or with two regions joined exclusively in the
-interior. The present measurement starts from supplied basin positions,
-the separating plane and the declared wall. Public registration of
+the continuity of the wall within a declared geometric support.
+The [wall-height follow-up](surface_wall_sweep.md) keeps both equal
+passes and locates the lower pass on an asymmetric input. The
+present measurement starts from supplied basin positions, the
+separating plane and the declared wall. Public registration of
 surface motifs remains a separate delivery.
 
 ## Replay

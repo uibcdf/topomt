@@ -180,8 +180,12 @@ physical capacity peaks and a maximal hop-depth plateau at the
 throat. Its extent changes across meshes of identical free space.
 The [wall pass control](surface_pass.md) recovers two tied apertures
 along the designated wall and a shorter interior route. All three
-take five crossings and share the same depth plateau. Reserve an
-asymmetric control for automatic wall-pass localization.
+take five crossings and share the same depth plateau. The
+[wall-height sweep](surface_wall_sweep.md) locates both tied passes
+automatically and recovers their order after moving the northern
+row. This detector starts from a designated coplanar wall chart.
+Recovery on nonplanar supports and an interior-only join remain
+targets for the next localization control.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

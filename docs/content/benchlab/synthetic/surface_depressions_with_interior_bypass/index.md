@@ -54,6 +54,8 @@ and wall evidence locate the passes in space.
 
 Both DFND clipping backends agree on the SciPy/Qhull mesh. The case
 checks known landmarks and supports automatic detector development.
+The [follow-up with a moved row](wall_sweep.md) locates the deepest
+basins and the first wall passes without supplying those landmarks.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -64,4 +66,5 @@ checks known landmarks and supports automatic detector development.
 :hidden:
 
 protocol
+wall_sweep
 ```
