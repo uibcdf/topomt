@@ -1,4 +1,4 @@
-"""Fixed-endpoint cuts on the lattice and channels with matched side arms."""
+"""Fixed-endpoint passage on the lattice, side arms and paired chambers."""
 
 import gzip
 import json
@@ -13,8 +13,11 @@ from scipy.sparse.csgraph import shortest_path
 import topomt as tpm
 from devtools.benchlab import lattice_lanes as lanes
 from devtools.benchlab import side_arm_reference as arms
-from devtools.benchlab.probe_access_volumes import native_result
-from devtools.reference_validator.verify.geometry import segment_is_free
+from devtools.benchlab.catalog_reference import catalog_hull_model
+from devtools.benchlab.catalog_topology import PDBS, read_reference
+from devtools.benchlab.probe_access_volumes import _check_model, native_result
+from devtools.reference_validator.model import decode_point
+from devtools.reference_validator.verify.geometry import point_is_free, segment_is_free
 from tests.test_feature_face_contacts import _result
 from tests.test_probe_access_profile import _point, _tetra
 from topomt import pyunitwizard as puw
@@ -241,6 +244,45 @@ def test_separate_components_cannot_use_the_ocean_as_a_shortcut():
     assert result['start']['feature_id'] != result['end']['feature_id']
     with pytest.raises(ValueError, match='common'):
         topo.get_point_passage(a, b, blocked_patch_ids=[0])
+
+
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_pair_of_free_centers_separates_when_the_dumbbell_throat_closes(backend):
+    case = 'asymmetric_dumbbell'
+    reference = read_reference(case)
+    labels = ('large_chamber', 'small_chamber')
+    name = ' to '.join(labels)
+    low, high = reference['profiles']
+    centers = [decode_point(low['named_points'][label]['point']) for label in labels]
+    a, b = map(_position, centers)
+    for record, status in ((low, 'connected'), (high, 'separate')):
+        model = catalog_hull_model(PDBS[case], reference, record)
+        assert record['anchor_connections'][name] == (status == 'connected')
+        assert all(point_is_free(model, center) for center in centers)
+        assert centers == [
+            decode_point(record['named_points'][label]['point']) for label in labels
+        ]
+        if status == 'connected':
+            path = list(map(decode_point, record['checked_paths'][name]['points_nm']))
+            assert [path[0], path[-1]] == centers
+            assert all(segment_is_free(model, p, q) for p, q in pairwise(path))
+        topo = tpm.get_topography(
+            str(PDBS[case]),
+            method='dfnd',
+            probe_radius=puw.quantity(float(model.probe), 'nm'),
+            connectivity_policy='shared_faces',
+            min_size=0,
+            backend=backend,
+            workers=1,
+        )
+        _check_model(topo.dfnd, model)
+        result = topo.get_point_passage(a, b, backend=backend)
+        assert result['status'] == status
+        assert (result['route'] is not None) == record['anchor_connections'][name]
+        left, right = result['start'], result['end']
+        assert left['access'] == right['access'] == 'enclosed'
+        assert left['feature_type'] == right['feature_type'] == 'void'
+        assert (left['feature_id'] == right['feature_id']) == (status == 'connected')
 
 
 def _touches_direct_section(vertices, spacing):

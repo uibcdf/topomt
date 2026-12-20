@@ -155,6 +155,24 @@ on (195, 196, 226). These are the three limiting atoms of segment 5
 change in graph rank from 30 to 29 alone would not identify its role.
 At the lower radius the whole circuit still traces on the strict DFN.
 
+## Fixed points across the transition
+
+**20 December 2026.** Keep the exact rational endpoints of segment
+five of the saved nine-segment circuit. The independent checker
+accepts the direct segment only below the threshold. It accepts all
+other segments at both radii. Their reverse order gives a continuous
+detour between the fixed points. The existing upper certificate
+rules out winding at the larger radius.
+
+The [public regression](../../tests/test_toroidal_threshold.py)
+uses the frozen PDB and explicit nm probes with Python and Rust.
+Both locate the two endpoints in one enclosed parent per query.
+The minimum route goes from 3 to 43 region crossings when the patch
+on atoms (195, 196, 226) disappears. Virtually removing this patch
+at the lower radius also leaves a route with 43 crossings. Keep all
+three results with the mesh. The winding decision uses the signed
+search and the independent certificate.
+
 ## Replay and resources
 
 Run sequentially from the checkout with one idle-priority CPU, single

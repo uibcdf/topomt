@@ -69,6 +69,21 @@ can still reach the rest of the cavity by going the other way. It can
 no longer complete a turn. Counting cavities or mouths alone misses
 this change.
 
+## Can the same two points still communicate?
+
+Use the endpoints of segment five of the widest circuit, on either
+side of the closing patch. Both points still accommodate the probe
+after the change. Checking every segment against all atoms confirms
+that only the direct segment closes. The rest of the loop gives a
+continuous path between the same two points.
+
+The minimum route returned by `Topography.get_point_passage()` crosses
+3 DFN region boundaries just before closure and 43 just after it.
+Virtually blocking the limiting patch at the smaller radius also
+gives 43 crossings. At both radii the points belong to the same
+`Void` in their respective result. Each hop count describes the
+route in this mesh.
+
 ## How do we know there is no wider circuit?
 
 The core axis is blocked by expanded atoms at 0.53 Å and remains

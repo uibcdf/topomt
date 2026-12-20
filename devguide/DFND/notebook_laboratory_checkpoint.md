@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-19.** The indicator counts completed stages or studies. Each row
+**2026-12-20.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -27,7 +27,7 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Current handoff, 19 December 2026.** All
+**Current handoff, 20 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)
 have passed the incidence and transfer checks. Fifteen use the molecular
 entry point across nine systems, including the [first five profiles](#five-molecular-profiles),
@@ -153,11 +153,19 @@ The [fixed-point query](point_passage.md) matches all 16 lattice cuts
 and the four side-arm states. Only two open gates allow a detour.
 Intersect the actual carrier with the section. A box around each
 carrier obscured the verified return route.
-Next test a [winding transition](toroidal_circuit.md) with no mouths.
-Keep a fixed pair connected on both sides of the threshold while
-checking which paths can still wind around the blocked column.
-Retain the independent geometry for any claim about a constriction.
-Discuss any change to the catalogue first.
+The [toroidal control](toroidal_circuit.md#fixed-points-across-the-transition)
+retains passage between fixed points after losing winding. The
+[asymmetric dumbbell](point_passage.md#changing-the-physical-probe)
+separates its two free centers when the throat closes. The selected
+controls pass in Python and Rust.
+
+Resume with [localization within a component](wet_feature_delivery.md#4-localize-structures-within-a-component).
+Use the unequal-arm junction and matched bend in the
+[spatial itinerary](spatial_characterization_itinerary.md#5-locate-and-review-motifs).
+Freeze the expected geometry and scoring before evaluating the
+classifier. Look for a well-supported extent for the junction and
+measure any false branch on the bend. Discuss any change to the
+catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

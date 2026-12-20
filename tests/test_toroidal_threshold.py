@@ -1,9 +1,14 @@
 """Check bracketing and physical filtering independently of public feature counts."""
 
 from fractions import Fraction as F
+from itertools import pairwise
 from math import inf, nextafter
 
+import pytest
+
 from devtools.benchlab import toroidal_threshold as study
+from devtools.reference_validator.verify.geometry import point_is_free, segment_is_free
+from topomt.dfnd import available_dfnd_backends
 
 
 def test_bracket_includes_contact_in_the_blocked_side():
@@ -30,7 +35,8 @@ def test_blocked_chord_removal_does_not_claim_physical_disconnection():
     assert study.filtered(graph, [[0, -1]])[1] is None
 
 
-def test_native_transition_matches_independent_limiting_atoms():
+@pytest.mark.parametrize('backend', available_dfnd_backends())
+def test_native_transition_matches_independent_limiting_atoms(backend):
     from dataclasses import replace
 
     from devtools.benchlab.asymmetric_chamber import _read
@@ -48,38 +54,79 @@ def test_native_transition_matches_independent_limiting_atoms():
     _, (model, _) = study.circuit.inputs()
     limit = F(source['bound']['d2_nm2'])
     radii = study.bracket(model.atoms[0].radius, limit)
+    curve = study._path(source['selected'])
+    start, end = curve[4:6]
+    # Segment five spans the constriction. Reverse the rest of the loop
+    # to join its two fixed endpoints from the other side.
+    detour = curve[4::-1] + curve[-2:4:-1]
+    assert detour[0] == start and detour[-1] == end
+    origin, target = (study.puw.quantity(list(q), 'nm') for q in (start, end))
+    limiting_atoms = tuple(source['selected']['atoms'])
     graphs = []
-    for probe, saved in zip(radii, record['profiles'], strict=True):
+    crossings = []
+    cut_crossings = None
+    for index, (probe, saved) in enumerate(zip(radii, record['profiles'], strict=True)):
         assert F(saved['probe_nm']) == F(probe)
         actual = replace(model, probe=F(probe))
+        assert all(point_is_free(actual, q) for q in (start, end))
+        assert segment_is_free(actual, start, end) == (index == 0)
+        assert all(segment_is_free(actual, p, q) for p, q in pairwise(detour))
         topo = study.tpm.get_topography(
             str(study.catalog.PDBS[study.circuit.NAME]),
             method='dfnd',
             connectivity_policy='shared_faces',
-            backend='python',
+            backend=backend,
             workers=1,
             min_size=0,
             probe_radius=study.puw.quantity(probe, 'nm'),
         )
         data = getattr(topo, 'dfnd')
+        graph = data.dfn.region_graph
         study.native.receiving.route._check_model(data, actual)
         assert (
-            study.native.search(study.paths.Sites(actual), data.dfn.region_graph)[
-                'windings'
-            ]
+            study.native.search(study.paths.Sites(actual), graph)['windings']
             == saved['search']['windings']
+            == ([1] if index == 0 else [])
         )
         assert (
-            study.catalog._check_public(topo, data.dfn.region_graph)
-            == saved['public']
-            == {'void': 1}
+            study.catalog._check_public(topo, graph) == saved['public'] == {'void': 1}
         )
+        passage = topo.get_point_passage(origin, target, backend=backend)
+        assert passage['status'] == 'connected'
+        for side, point in (('start', start), ('end', end)):
+            anchor = passage[side]
+            assert anchor['position_nm'] == [str(x) for x in point]
+            assert anchor['access'] == 'enclosed' and anchor['feature_type'] == 'void'
+            assert not anchor['openings']
+        assert passage['start']['feature_id'] == passage['end']['feature_id']
+        assert passage['route'] is not None
+        crossings.append(len(passage['route']['crossings']))
+        if index == 0:
+            (critical_patch,) = [
+                patch['id']
+                for patch in graph['patches']
+                if tuple(sorted(patch['atom_indices'])) == limiting_atoms
+            ]
+            assert any(
+                critical_patch in step['patch_ids']
+                for step in passage['route']['crossings']
+            )
+            trial = topo.get_point_passage(
+                origin, target, blocked_patch_ids=[critical_patch], backend=backend
+            )
+            assert trial['status'] == 'connected'
+            assert trial['original_route'] == passage['route']
+            assert trial['route'] is not None
+            assert all(
+                critical_patch not in step['patch_ids']
+                for step in trial['route']['crossings']
+            )
+            cut_crossings = len(trial['route']['crossings'])
         graphs.append(study._supports(data))
     a, b = graphs
     assert a['cells'] == b['cells'] and not b['patches'] - a['patches']
-    assert list((a['patches'] - b['patches']).elements()) == [
-        tuple(source['selected']['atoms'])
-    ]
+    assert list((a['patches'] - b['patches']).elements()) == [limiting_atoms]
+    assert crossings == [3, 43] and cut_crossings == crossings[1]
     assert record['removed'] == dict(cells=[], patches=[[195, 196, 226]])
     assert record['proposal']['selected']['clear']
 

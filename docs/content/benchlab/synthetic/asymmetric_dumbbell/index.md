@@ -14,6 +14,12 @@ At 1.4 Å the sampled axis point in the throat plane is blocked. A ten-segment, 
 
 At 2.2 Å both centers still accommodate the probe. Their membership in two independently certified regions proves separation.
 
+The same two centers give `connected` at 1.4 Å and `separate` at
+2.2 Å with `Topography.get_point_passage()`. At the larger radius
+each center belongs to a different `Void`. In the
+[toroidal control](../toroidal_void/circuit.md#can-the-same-two-points-still-communicate)
+the points keep a detour inside one void after the direct path closes.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 

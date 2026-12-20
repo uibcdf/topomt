@@ -194,9 +194,25 @@ as errors passed. Sphinx used temporary links to locally installed
 extensions with notebook execution off. Full-suite, installed-package,
 platform matrix and remote CI evidence remain for a validation checkpoint.
 
-Keep step 3 open. The next control is the [toroidal void](toroidal_circuit.md).
-Choose fixed centers that survive the two adjacent radii, then compare
-ordinary passage and winding around the specified axis. Require the
-independent obstruction and a verified continuous witness before
-inferring loss or survival of a winding path. The survival of a pair
-alone answers neither question.
+## Changing the physical probe
+
+**20 December 2026.** The [toroidal control](toroidal_circuit.md#fixed-points-across-the-transition)
+keeps two centers connected after their direct segment closes. The
+minimum route goes from 3 to 43 region crossings in the tested mesh. The
+independent winding bound shows that the larger probe cannot
+complete the original turn. The [asymmetric dumbbell](../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md)
+provides a complementary case. At 1.4 Å a verified ten-segment path
+joins the two chamber centers via a detour. At 2.2 Å both points
+remain free and belong to distinct enclosed volumes. Both backends
+recover the pair's connectivity on the two systems.
+
+On Ixtlilton 39 directed tests passed in 34.93 s with one CPU and
+377028 KiB peak RSS. They cover the toroidal regressions, fixed-point
+passage, independent loop checks, documentation examples and reporting.
+The two new dumbbell profiles use the existing certificates and repeat
+their fit and detour segment checks. Ruff, targeted mypy, both development
+indexes and serial Sphinx HTML with warnings as errors also passed.
+
+The selected passage controls pass. Keep any broader classification
+criterion subject to the [acceptance rules](wet_feature_delivery.md#3-distinguish-opening-passage-and-confinement).
+The next geometric experiment concerns [localizing motifs](spatial_characterization_itinerary.md#5-locate-and-review-motifs).

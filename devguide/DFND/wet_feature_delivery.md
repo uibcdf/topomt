@@ -1,6 +1,6 @@
 # Implementation plan for wet topographic features from DFND to Topography
 
-**19 December 2026 · Static synthetic systems.** Can a researcher
+**20 December 2026 · Static synthetic systems.** Can a researcher
 start with a molecular system and a probe, inspect a finding in `Topography`
 and tell what occupies that space, how it communicates with the exterior
 and which parts of its description are uncertain?
@@ -22,8 +22,9 @@ four passage controls. [Atom roles](#2d-attribute-the-boundary) pass
 the selected controls, including contacts with zero area. The first
 [fixed-position controls](probe_access_profile.md) and
 [boundary passage controls](boundary_passage.md) pass in step 3.
-The [fixed-point tests](point_passage.md) recover lattice bypasses and
-the side-arm return. Continue with [passage inside a void](#3-distinguish-opening-passage-and-confinement).
+The [fixed-point tests](point_passage.md) recover lattice bypasses,
+the side-arm return and two distinct responses to a closing throat.
+Continue with [localizing structures](#4-localize-structures-within-a-component).
 
 The [center volume](feature_center_volume.md), optional
 [centroid and free position](feature_centroid.md),
@@ -658,11 +659,13 @@ The [point passage study](point_passage.md) tests the same endpoints
 across all 16 lattice cuts. All four lanes together are necessary to
 block passage. Only the two-gate side arm bypasses a blockage of the
 direct path. These are graph interventions with independent geometric
-controls. Varying the actual width of a constriction remains separate.
-
-**Next.** Recover the [winding
-transition](toroidal_circuit.md) inside a single void with no mouths.
-The component can survive while a route disappears.
+controls. Under a physical change of probe size, the
+[toroidal void](toroidal_circuit.md#fixed-points-across-the-transition)
+retains passage between the fixed points after losing a winding
+path. The [asymmetric dumbbell](point_passage.md#changing-the-physical-probe)
+keeps both points habitable and separates them into distinct voids.
+The selected passage cases are now checked. Carry this distinction
+into localization before developing a general morphology rule.
 
 **Done when** the evidence identifies the supported intervals, bypasses,
 ambiguities and counterexamples. Freeze each proposed classification
