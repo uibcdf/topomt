@@ -41,6 +41,21 @@ in the spatial extent even on a correctly identified crossing.
 [Experiment and selection rule](protocol.md)
 · {download}`DFND regions, detour bands and spatial comparisons <dfnd_v1.json>`.
 
+## What the center section meets
+
+In the plane x = 0, a single free section reaches both the north
+and south mouths. Its area is 8.72–8.81 Å². The
+[same section in the paired system](../paired_channel_junctions/index.md#what-happens-to-the-corridor-between-the-forks)
+has one internal free piece and an area of 0.407–0.418 Å².
+Keeping the opening incidences makes the difference visible even
+when the graph reports one degree-four region for both systems.
+
+The four-region cut in this control misses 0.803 Å³ of the original
+junction voxel and extends 3.366 Å³ outside it. Its witness mean
+coincides with the construction point. The position of the witness
+mean and the extent of the full free volume capture different
+properties of the crossing.
+
 To replay the independent reference and the native measurement from the checkout:
 
 ```bash

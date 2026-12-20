@@ -167,9 +167,14 @@ The outer caps isolate those arms, but the resulting central supports
 add more volume outside the reference than the graph cuts. The bend
 has two mouths and the selector abstains. The [narrow-arm intervention](unequal_arm_junction.md#controlled-narrowing-of-the-west-arm)
 reduces the distal section area with both the graph cut and the
-reconstructed caps in the same positions. Carry the comparison to
-the two nearby forks before qualifying broader localization. Discuss
-any change to the catalogue first.
+reconstructed caps in the same positions. The [two nearby forks and
+the true four-arm crossing](paired_junction_corridor.md) have
+different mouth incidences at their central sections.
+Thinning orders agree on branch identities and differ in connector
+extent. At the merged widths nearly all of the reference connector
+belongs to the single junction band. Keep the junction and corridor
+scores separate when considering a new selector. Discuss any change
+to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

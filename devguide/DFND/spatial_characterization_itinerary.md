@@ -467,6 +467,14 @@ fork within both frozen tolerances. The spatial scan contains the
 reference voxel and increases the summed spatial error. Preserve
 both outcomes when assessing section placement in a narrowed arm.
 
+**Adjacent forks, 20 December 2026.** On the
+[paired-fork and crossing controls](paired_junction_corridor.md),
+both strict backends recover the same connector volume assignments.
+The two graph thinning orders trade retained reference corridor
+volume against excess extent. The wider merged cut absorbs almost all
+of the reference connector. Keep this comparison when testing the
+selection of more than one spatial boundary within a component.
+
 | Question | Controls and decision |
 | --- | --- |
 | Where do three arms meet? | Revisit the two thinned Y cuts and the 31-region separator. At 2.4 Å require a connected region meeting the three supported arms. Replay the [original location and band tests](../../docs/content/benchlab/synthetic/branched_tube_y/junction_v1/protocol.json), including the 2.5 Å point tolerance and 4 Å witness tolerance. Report full spatial extent separately. Preserve the two-mouth bend at 1.4 Å. |

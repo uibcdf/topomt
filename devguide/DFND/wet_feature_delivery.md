@@ -706,6 +706,12 @@ recovers the reference volume and includes more of the arms. The
 terminal-triple selector abstains on the paired bend. Keep this
 result as an acceptance control when evaluating new section rules.
 
+The [paired junction study](paired_junction_corridor.md) verifies
+section incidences against the power-cell reference. The detour
+width and thinning order affect the volume assigned to the
+connector even when the terminal labels agree. Record corridor
+coverage separately from pooled junction error.
+
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
 unassigned regions. Record alternative partitions where the evidence
