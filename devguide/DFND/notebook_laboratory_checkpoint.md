@@ -165,9 +165,11 @@ the independent opening inventories in Python and Rust. Both thinned
 graph cuts recover the three arms and pass both witness tolerances.
 The outer caps isolate those arms, but the resulting central supports
 add more volume outside the reference than the graph cuts. The bend
-has two mouths and the selector abstains. Retain the comparison before
-testing a changed opening or a tighter section in one arm. Discuss any
-change to the catalogue first.
+has two mouths and the selector abstains. The [narrow-arm intervention](unequal_arm_junction.md#controlled-narrowing-of-the-west-arm)
+reduces the distal section area with both the graph cut and the
+reconstructed caps in the same positions. Carry the comparison to
+the two nearby forks before qualifying broader localization. Discuss
+any change to the catalogue first.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 
@@ -699,6 +701,10 @@ stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
 
 **Provider update, 2026-12-16.** TetraRex is now **T-Rux**.
+The [20 December receiving review](trux_receiving_contract.md)
+records the current API, three SciPy references and the two
+specialist requests. Provider execution awaits the verified
+editable and remains separate from the default DFND route.
 Use [MolI/trux](https://git.uibcdf.org/MolI/trux/issues) for provider
 issues. Historical runs keep their original names and imports.
 

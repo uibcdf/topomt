@@ -1,0 +1,205 @@
+{
+  "cases": {
+    "3ptb": [
+      {
+        "provider": "scipy",
+        "python": "3.14.10",
+        "scipy": "1.18.1"
+      },
+      {
+        "case": "3ptb",
+        "pdb_sha256": "c079cac40dc56c2e6d62497ae5db47e2510ea9c91aaa539ee68bf0c93aa41dbb",
+        "prepare_s": 0.7695374510367401,
+        "prepared_sha256": "5956cd60bf6c200eed6f718717b998fcfd77f181c0371b933dcb536d78fc6c46",
+        "sites": 1701
+      },
+      {
+        "hull_faces": 166,
+        "mesh_s": 0.02982920198701322,
+        "tetrahedra": 11089,
+        "tie_events": null,
+        "tie_policy": "qhull_defaults",
+        "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0"
+      },
+      {
+        "substrate_s": {
+          "DelaunayMesh": 0.09320128301624209,
+          "_face_intrusion_flags": 0.13914481800748035,
+          "face_gate_radius_batch": 0.1856782219838351,
+          "receiver_total": 1.5517754599568434,
+          "tetrahedron_residence_radius_batch": 0.5857558519928716,
+          "tetrahedron_solvent_volume_estimate_batch": 0.13159778399858624
+        }
+      },
+      {
+        "clipping": "rust",
+        "component_support_digest": "59f4908aed434c34f66a3327f28a018b3d58e9f17e0353b156432f4c8b6947d8",
+        "dry_cells": 10267,
+        "finite_components": 39,
+        "flat_cells": 0,
+        "openings": 26,
+        "probe_nm": 0.14,
+        "public": {
+          "channel": 1,
+          "mouth": 26,
+          "pocket": 24,
+          "void": 14
+        },
+        "public_projection_s": 0.367030203982722,
+        "seams": 0,
+        "strict_query_s": 7.580779101990629,
+        "wet_regions": 956
+      }
+    ],
+    "5cna": [
+      {
+        "provider": "scipy",
+        "python": "3.14.10",
+        "scipy": "1.18.1"
+      },
+      {
+        "case": "5cna",
+        "pdb_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+        "prepare_s": 1.1744045289815404,
+        "prepared_sha256": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+        "sites": 7830
+      },
+      {
+        "hull_faces": 186,
+        "mesh_s": 0.16947379795601591,
+        "tetrahedra": 51985,
+        "tie_events": null,
+        "tie_policy": "qhull_defaults",
+        "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d"
+      },
+      {
+        "substrate_s": {
+          "DelaunayMesh": 0.5005022299592383,
+          "_face_intrusion_flags": 0.5946598679875024,
+          "face_gate_radius_batch": 0.8618149310350418,
+          "receiver_total": 6.901022616017144,
+          "tetrahedron_residence_radius_batch": 2.7424136160407215,
+          "tetrahedron_solvent_volume_estimate_batch": 0.6357342429691926
+        }
+      },
+      {
+        "clipping": "rust",
+        "component_support_digest": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+        "dry_cells": 47620,
+        "finite_components": 123,
+        "flat_cells": 0,
+        "openings": 30,
+        "probe_nm": 0.14,
+        "public": {
+          "mouth": 30,
+          "pocket": 30,
+          "void": 93
+        },
+        "public_projection_s": 1.4503638799651526,
+        "seams": 0,
+        "strict_query_s": 44.67078479798511,
+        "wet_regions": 4913
+      }
+    ],
+    "separated_gates": [
+      {
+        "provider": "scipy",
+        "python": "3.14.10",
+        "scipy": "1.18.1"
+      },
+      {
+        "case": "separated_gates",
+        "pdb_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+        "prepare_s": 0.6055934260366485,
+        "prepared_sha256": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+        "sites": 6
+      },
+      {
+        "hull_faces": 8,
+        "mesh_s": 0.00029192602960392833,
+        "tetrahedra": 4,
+        "tie_events": null,
+        "tie_policy": "qhull_defaults",
+        "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673"
+      },
+      {
+        "substrate_s": {
+          "DelaunayMesh": 0.0058815699885599315,
+          "_face_intrusion_flags": 0.0002525349846109748,
+          "face_gate_radius_batch": 0.0018959849840030074,
+          "receiver_total": 0.06512944400310516,
+          "tetrahedron_residence_radius_batch": 0.014055894978810102,
+          "tetrahedron_solvent_volume_estimate_batch": 0.0004198829992674291
+        }
+      },
+      {
+        "anchor_passage": "connected",
+        "clipping": "rust",
+        "component_support_digest": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+        "dry_cells": 0,
+        "finite_components": 1,
+        "flat_cells": 0,
+        "openings": 1,
+        "probe_nm": 0.1,
+        "public": {
+          "percolating": 1
+        },
+        "public_projection_s": 0.0008156849653460085,
+        "seams": 0,
+        "strict_query_s": 0.013364119047764689,
+        "wet_regions": 4
+      },
+      {
+        "anchor_passage": "separate",
+        "clipping": "rust",
+        "component_support_digest": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+        "dry_cells": 0,
+        "finite_components": 2,
+        "flat_cells": 0,
+        "openings": 2,
+        "probe_nm": 0.14,
+        "public": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "public_projection_s": 0.000852788973134011,
+        "seams": 0,
+        "strict_query_s": 0.01289903896395117,
+        "wet_regions": 6
+      },
+      {
+        "anchor_passage": "separate",
+        "clipping": "rust",
+        "component_support_digest": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+        "dry_cells": 0,
+        "finite_components": 2,
+        "flat_cells": 0,
+        "openings": 2,
+        "probe_nm": 0.16,
+        "public": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "public_projection_s": 0.0007486079703085124,
+        "seams": 0,
+        "strict_query_s": 0.011734778992831707,
+        "wet_regions": 6
+      }
+    ]
+  },
+  "clipping": "topomt_dfnd_rust",
+  "clipping_sha256": "277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83",
+  "environment": "MolI_dev@3.14",
+  "peak_rss_kib": {
+    "3ptb": 468852,
+    "5cna": 1172720,
+    "separated_gates": 271908
+  },
+  "schema": "topomt.benchlab.trux-receiving-scipy/1",
+  "site": "Ixtlilton",
+  "topomt_baseline": "f6f86a4f944053fe3dfbd2ecb89adeefe14cc881",
+  "trux_checkout": "83ab2d24f6f2c5e3ba347b5b525761e442fe573f",
+  "trux_import": "ModuleNotFoundError",
+  "trux_installed_provider": null,
+  "workers": 1
+}
