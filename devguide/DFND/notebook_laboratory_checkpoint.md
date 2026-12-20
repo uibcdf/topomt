@@ -701,20 +701,26 @@ stage with the derivation, decision, counterexamples and public scope
 in the contract and method book.
 
 **Provider update, 2026-12-16.** TetraRex is now **T-Rux**.
-The [20 December receiving review](trux_receiving_contract.md)
-records the current API, three SciPy references and the two
-specialist requests. Provider execution awaits the verified
-editable and remains separate from the default DFND route.
 Use [MolI/trux](https://git.uibcdf.org/MolI/trux/issues) for provider
 issues. Historical runs keep their original names and imports.
+
+**Provider direction, 2026-12-20.** Develop T-Rux as the future
+triangulator, with SciPy/Qhull as the production route and DFND
+reference during the experimental phase. Run opt-in comparisons and
+report findings to T-Rux. The [receiving review](trux_receiving_contract.md#working-direction)
+records the API, three SciPy reference cases and two specialist requests.
+The first pilot in the shared environment awaits the identifiable
+editable. Keep the independent BenchLab references for physical
+agreement and measure cost through the graph and public result.
 
 **Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
 found 68 matching tetrahedron inventories and nine explicit ties.
 The [second snapshot](tetrarex_symbolic_replay.md) resolved all 77
 with an explicit symbolic order. Wet component, opening and public
 feature counts agree on nine selected profiles. Dry banks change.
-The provider has published both source revisions internally. Keep
-SciPy as the default and defer further T-Rux runs during development.
+The provider has published both source revisions internally. The current
+[experimental pathway](trux_receiving_contract.md#working-direction)
+applies to subsequent runs.
 The [two provider proposals](mesh_sections.md#decisions-and-ownership)
 cover incident cell location and the final subdivision of tied cells.
 Adoption still needs provenance, a failure policy and a measured

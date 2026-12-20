@@ -2,6 +2,25 @@
 
 **20 December 2026 · [TopoMT #197](https://git.uibcdf.org/MolI/topomt/issues/197) · [T-Rux #1](https://git.uibcdf.org/MolI/trux/issues/1)**
 
+## Working direction
+
+T-Rux is intended to become TopoMT's triangulation engine. While it
+is experimental, run it in opt-in trials. SciPy/Qhull remains the
+production triangulator and the operational reference for DFND.
+Use the independent physical BenchLab references to judge provider
+disagreements, particularly when valid triangulations differ on tied
+cells.
+
+Use the paired runs to improve both libraries. Check the prepared
+input identity, native provider, finite mesh, wet and dry graphs and
+public features. Measure the time and memory through the first
+usable graph and on reuse. Share compact reproductions and requests
+in the [T-Rux tracker](https://git.uibcdf.org/MolI/trux/issues), using
+existing issues for the locator and final cospherical faces.
+A decision to adopt T-Rux should use repeatable evidence of physical
+agreement and a measured benefit for relevant TopoMT workflows.
+Keep the SciPy/Qhull baseline available when evaluating that decision.
+
 ## Provider and scope
 
 At the start of the review, `../trux` was clean at
@@ -17,6 +36,9 @@ use installed SciPy 1.18.1 and the independently built TopoMT Rust
 clipping companion. The checkout revision identifies the Python API
 reviewed here. A later pilot must record the binary returned by
 `trx.provider_info()` even if the editable points to the same source.
+The OpenCASTp team confirmed the shared environment state. Its
+weighted pilot used a wheel in private scratch. That experiment has
+its own prepared input and binary evidence.
 
 ## What the receiver can consume
 

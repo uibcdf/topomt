@@ -163,8 +163,9 @@ boundary between pocket, groove, channel and percolating exposure.
 
 TetraRex was renamed **T-Rux**. File provider proposals and bugs in
 [MolI/trux](https://git.uibcdf.org/MolI/trux/issues). Retain the original
-name and imports when referring to historical runs. Defer further
-provider runs during this phase. The [response in issue 1](https://git.uibcdf.org/MolI/trux/issues/1)
+name and imports when referring to historical runs. Follow the
+[current experimental pathway](trux_receiving_contract.md#working-direction)
+for subsequent provider runs. The [response in issue 1](https://git.uibcdf.org/MolI/trux/issues/1)
 identifies the published internal source of the earlier symbolic
 replay, `2886290`, and the later link implementation, `d3a2ea1`.
 No provider dependency, package release, default change or timing

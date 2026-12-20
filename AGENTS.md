@@ -81,6 +81,14 @@ through the synthetic phase before starting new protein-characterization work.
 Use `devguide/DFND/notebook_laboratory_checkpoint.md` for the active sequence;
 catalog labels and agreement with other engines are not independent truth.
 
+SciPy/Qhull is the current DFND triangulation engine and the operational
+reference for provider comparisons. T-Rux is the planned successor. Keep
+T-Rux trials opt-in while it is experimental. Compare reproducible runs
+through the wet and dry graphs and public results, record the loaded binary,
+and share actionable findings with T-Rux. Follow the
+[receiving plan](devguide/DFND/trux_receiving_contract.md#working-direction)
+before proposing a default change.
+
 Read the [current BenchLab checkpoint](devguide/DFND/notebook_laboratory_checkpoint.md)
 for the selected cases and unresolved decisions. Preserve frozen case evidence
 and independently justified scopes when extending a study. Discuss an apparent
