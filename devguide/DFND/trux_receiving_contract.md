@@ -40,6 +40,23 @@ The OpenCASTp team confirmed the shared environment state. Its
 weighted pilot used a wheel in private scratch. That experiment has
 its own prepared input and binary evidence.
 
+### Incident locator update
+
+The [provider report for T-Rux #2](https://git.uibcdf.org/MolI/trux/issues/2#issuecomment-15968)
+records an isolated build of the experimental
+`mesh.locate_incident(queries)`. It returns offsets, incident cell
+IDs, exact-zero masks in the original oriented slots and interior,
+boundary or exterior status. Its results agreed with an exhaustive
+rational oracle, including `separated_gates` under two symbolic
+orders. The 217 reported tests ran against that provider build.
+The published source revision and the shared editable are needed
+for the TopoMT receiving pilot. Record `trx.provider_info()` again
+when the editable is available. The receiving tests still need to
+exercise the rational fallback for anchor positions that binary64
+cannot represent exactly. SciPy/Qhull remains the DFND baseline.
+The mask of final cospherical faces remains tracked in
+[T-Rux #3](https://git.uibcdf.org/MolI/trux/issues/3).
+
 ## What the receiver can consume
 
 DFND needs an ordinary 3D triangulation of the prepared atomic
