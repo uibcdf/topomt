@@ -712,6 +712,13 @@ width and thinning order affect the volume assigned to the
 connector even when the terminal labels agree. Record corridor
 coverage separately from pooled junction error.
 
+The [physical core comparison](tube_core_fields.md) recovers the
+two capacity branches and the throat depth peak on two meshes
+of identical free space. The hop count and depth plateau volume
+depend on the mesh. Report their geometric support separately
+when assessing a chamber or throat. The surface saddle control
+still needs its own wall and shortcut checks.
+
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
 unassigned regions. Record alternative partitions where the evidence

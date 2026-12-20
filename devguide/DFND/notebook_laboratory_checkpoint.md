@@ -175,6 +175,11 @@ extent. At the merged widths nearly all of the reference connector
 belongs to the single junction band. Keep the junction and corridor
 scores separate when considering a new selector. Discuss any change
 to the catalogue first.
+The [capacity and depth control](tube_core_fields.md) confirms two
+physical capacity peaks and a maximal hop-depth plateau at the
+throat. Its extent changes across meshes of identical free space.
+Next test a surface saddle on the designated wall with a separate
+interior shortcut that passes underneath it.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

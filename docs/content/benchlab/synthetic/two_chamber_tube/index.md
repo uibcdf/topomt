@@ -95,6 +95,8 @@ The [automatic opening study](opening_points.md) recovers both end
 centers on the four-ring controls and finds a widest route in the bend.
 The [transverse sections](apertures.md) measure the room around the
 probe center and test whether the narrowest section stays put.
+The [capacity and depth study](core_fields.md) locates the two
+capacity peaks and tests how hop depth responds to a change of mesh.
 
 The [system notebook](system.ipynb) plots the twelve centers and their axial
 clearance, then recomputes the complete independent reference. The
@@ -113,4 +115,5 @@ dfnd
 moving_throat
 mouth_competition
 axial_path
+core_fields
 ```
