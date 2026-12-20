@@ -56,6 +56,8 @@ Both DFND clipping backends agree on the SciPy/Qhull mesh. The case
 checks known landmarks and supports automatic detector development.
 The [follow-up with a moved row](wall_sweep.md) locates the deepest
 basins and the first wall passes without supplying those landmarks.
+The [separated wall banks](interior_only.md) keep an interior
+connection when every wall path between the depressions is gone.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -67,4 +69,5 @@ basins and the first wall passes without supplying those landmarks.
 
 protocol
 wall_sweep
+interior_only
 ```

@@ -1,0 +1,7 @@
+{
+  "schema": "topomt.benchlab.interior-only-join/1",
+  "base_input_sha256": "27e198bdebdaf0de91fc8ff742c4815ff7192f3004c8ed08176942466352ce3f",
+  "floor_half_shift_lattice_units": "3/2",
+  "route_height_lattice_units": "3/2",
+  "wall_layer_samples_lattice_units": ["0", "1/5", "1/4"]
+}

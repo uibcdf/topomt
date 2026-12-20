@@ -183,9 +183,11 @@ along the designated wall and a shorter interior route. All three
 take five crossings and share the same depth plateau. The
 [wall-height sweep](surface_wall_sweep.md) locates both tied passes
 automatically and recovers their order after moving the northern
-row. This detector starts from a designated coplanar wall chart.
-Recovery on nonplanar supports and an interior-only join remain
-targets for the next localization control.
+row. The [detached-bank control](interior_wall_join.md) retains
+the five-crossing interior join and certifies separation in a
+0.05 nm wall layer. The graph depth join agrees with the case
+that has surface passes. Positive wall continuity over a
+nonplanar support remains a target for the next transfer.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

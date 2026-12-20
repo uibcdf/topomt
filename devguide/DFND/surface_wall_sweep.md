@@ -73,6 +73,6 @@ with `rustc` 1.100.0 had SHA-256
 The two observation files were byte-identical with SHA-256
 `8b929cf938d4344b13a9a48b9b28a82e59c93ce60018fb7383a3d351490100bd`.
 
-The geometry, graph and measurements concern fixed synthetic systems.
-For a later generalization, an interior join should be handled without
-requiring a surface pass that lies outside the available wall chart.
+The [detached-bank follow-up](interior_wall_join.md) recovers the
+interior join and certifies wall separation at the specified layer
+thickness on the same captured support.
