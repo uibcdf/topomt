@@ -54,8 +54,28 @@ for the TopoMT receiving pilot. Record `trx.provider_info()` again
 when the editable is available. The receiving tests still need to
 exercise the rational fallback for anchor positions that binary64
 cannot represent exactly. SciPy/Qhull remains the DFND baseline.
-The mask of final cospherical faces remains tracked in
-[T-Rux #3](https://git.uibcdf.org/MolI/trux/issues/3).
+
+### Final face labels update
+
+The [provider report for T-Rux #3](https://git.uibcdf.org/MolI/trux/issues/3#issuecomment-15982)
+records an opt-in `face_labels` output. `mesh.faces.labels` is a
+byte per row of `faces.vertices`, with 0 for an intrinsic interior
+face, 1 for a cospherical interior face and 2 for the hull. The
+independent oracle verifies that construction-time ties and final
+cospherical faces differ. In `separated_gates` two tie events
+occurred under each symbolic order and the final mesh contained
+zero cospherical interior faces.
+
+The report also replays the receiving runner with tetrahedra and
+neighbors from isolated T-Rux binary
+`02c008f3a533f92a7ce7da21633b28b7aea1d70f9278de97802b12227cf4db36`.
+It matches the SciPy normalized mesh and DFND component-support
+digests on 3PTB, 5CNA and `separated_gates`, including the three
+anchor passage outcomes of the last case. The tests of the face
+labels cover the provider. TopoMT's receiver has yet to consume
+those labels. Record the published source and repeat the selected
+checks with the shared editable before moving the receiving pilot
+forward. Use SciPy/Qhull for the production comparison baseline.
 
 ## What the receiver can consume
 
