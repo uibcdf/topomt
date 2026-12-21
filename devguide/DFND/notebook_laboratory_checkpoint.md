@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [corridor geometry study](corridor_core_localization.md) localizes the center at both Y radii and on both unequal forks. New cuts separate each original arm and include the construction point. The reserved dogleg gives unresolved localization, and distinct extents and typed containment remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. [Turning routes](turning_routes.md) recover both doglegs and test boundary sensitivity at a second probe radius. The Y at 2.35 Å favors the previous corridor fit. Selection of a unique extent and typed containment remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -27,13 +27,23 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 
 ## Where to resume implementation
 
-**Physical corridor localization, 21 December 2026.** Begin with the
-[corridor geometry study](corridor_core_localization.md). It recovers
-the Y center at 2.35 Å where the original graph cuts isolate satellite
-regions. Its independent tests preserve four distinct central extents.
-Follow direction changes in the reserved dogleg before generalizing
-the localizer to curved arms. Then compare the spatial support under
-several admissible cuts and retain the typed containment gate.
+**Turning routes and radius sensitivity, 21 December 2026.** The
+[turning-route study](turning_routes.md) localizes both doglegs at
+0.722 Å and identifies four admissible extents per nominal geometry.
+With the larger west probe, both fixed near cuts still separate the
+three original arms and both fixed far cuts lose the corresponding
+west-arm section. Centered corridor fits remain more accurate on
+the Y control. Next compare a wall-supported route localizer against
+both methods on these captures and on a reserved rejoining or
+blind arm. Keep the distinct extent and typed containment decisions
+open under #179.
+
+**Physical corridor localization, 21 December 2026.** The earlier
+[corridor geometry study](corridor_core_localization.md)
+recovers the Y center at 2.35 Å where the original graph cuts isolate
+satellite regions. Its independent tests preserve four distinct central
+extents. The straight inward fit on the west dogleg abstains when the
+approaches disagree.
 
 **Direct arm incidence and localization, 21 December 2026.** The
 [terminal incidence study](terminal_incidence.md) accepts two extents

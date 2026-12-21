@@ -54,6 +54,8 @@ against the independent construction origin.
 
 The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-other-junctions)
 transfers from the Y and adds a reserved arm with an interior dogleg.
+The [turning-route study](turning_routes.md) follows two differently
+placed bends and compares candidate junction volumes across probe radii.
 
 ```{toctree}
 :hidden:
@@ -62,4 +64,6 @@ protocol
 incidence_gate
 incidence_gate_protocol
 core_witness_protocol
+turning_routes
+turning_routes_protocol
 ```

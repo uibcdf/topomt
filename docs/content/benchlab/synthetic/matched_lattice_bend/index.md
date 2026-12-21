@@ -22,3 +22,5 @@ records the two-mouth bend as a negative control for the three-arm check.
 
 The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-other-junctions)
 uses this bend as its two-mouth abstention control.
+The [turning-route study](../unequal_arm_junction/turning_routes.md)
+repeats the control with routes allowed to bend.

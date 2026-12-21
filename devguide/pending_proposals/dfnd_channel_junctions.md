@@ -1976,3 +1976,16 @@ center, with distinct extents on the same probe. The dogleg retains the
 original three-arm topology and gives unresolved center localization.
 Follow curved approaches and compare extent stability before review of
 a public child feature under #37 and #38.
+
+## Turning through a bent arm and measuring fixed cuts, 2026-12-21
+
+The [turning-route study](../DFND/turning_routes.md) recovers the
+nominal west dogleg, the reserved north dogleg and the west dogleg
+at its larger probe, all within the independent reference voxel.
+The Y at 2.35 Å favors the existing centered corridor fit.
+Both doglegs have four distinct valid nominal extents. At the larger
+west probe the two fixed near cuts survive and the two fixed far
+cuts lose the selected west section. Recomputed cuts preserve the
+three mouths. Stage 5 remains partial. Compare route support against
+local wall evidence and check transfer to a reserved returning or
+blind arm before selecting an extent or registering containment.

@@ -62,6 +62,11 @@ agreement budget. The method leaves the center unresolved. The
 independent reference still finds all three original mouths and one
 connected interior region around the intended junction.
 
+The [turning-route experiment](../unequal_arm_junction/turning_routes.md)
+finds a center inside the reference voxel of the dogleg. On the Y
+at 2.35 Å, its estimate misses the declared location budget.
+Here the deeper wall-centered fit remains the closer estimate.
+
 ## Recheck the physical boundaries
 
 At both Y radii, all four sets of proposed sections isolate three

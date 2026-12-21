@@ -443,9 +443,12 @@ chambers. It identifies three satellite centers on the Y at 2.35 Å
 that contain the minimum-total-hop witness and miss the independent
 origin. The [corridor geometry study](corridor_core_localization.md)
 localizes both Y captures and both unequal forks from their terminal
-transects. Test continuation through the reserved dogleg and fit the
-resulting cut extents before ranking them. Keep actual closure from
-the separate larger-probe capture.
+transects. [Turning routes](turning_routes.md) recover both doglegs
+and expose the difference between a valid physical route and accurate
+core localization on the Y. Replaying fixed cut positions at a larger
+radius distinguishes the loss of a selected west section from
+branch closure. Compare wall support and route detour on the same
+captures and test the combined criterion on a reserved geometry.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

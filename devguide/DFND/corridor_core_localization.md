@@ -67,10 +67,11 @@ Both fits exceed the declared line residual budget and abstain from
 localization. The two-mouth bend triggers the opening-count guard.
 
 The experiment evaluates straight approaches to one three-mouth
-component. Extend it by following direction changes through bent arms
-and compare physically admitted extents across fixed probe radii.
-Distinct admitted extents and the typed containment condition remain
-explicit before public feature promotion.
+component. The [turning-route follow-up](turning_routes.md) localizes
+two doglegs and compares admitted extents at fixed cut positions
+across radii. The present straight fit gives the closer estimate on
+the Y at 2.35 Å. Distinct admitted extents and the typed containment
+condition remain explicit before public feature promotion.
 
 ## Replay
 
