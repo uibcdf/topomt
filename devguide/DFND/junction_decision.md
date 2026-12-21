@@ -81,3 +81,7 @@ validation checkpoint.
 
 The [panel archive](../../docs/content/benchlab/synthetic/branched_tube_y/junction_decision_v1.json.gz)
 has SHA-256 `3f461fe9a32b8c5463c276cbc72cd9d16e89eb7ffe82a01288cc1b12283c5926`.
+
+The [spatial follow-up](inferred_junction_boundaries.md) resolves the
+paired and crossing extents at stated cut offsets. This panel retains
+its original graph-only measurements of those two cases.

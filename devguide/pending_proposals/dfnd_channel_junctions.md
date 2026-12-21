@@ -2002,3 +2002,16 @@ matched bend. The paired and side-arm controls retain unresolved
 physical extent or root localization. Keep #179 partial for those
 deliveries. The bounded three-mouth result can be reviewed as a
 motif on its parent in stage 6.
+
+## Inferred cuts for a straight connector, 2026-12-21
+
+The [matched physical study](../DFND/inferred_junction_boundaries.md)
+locates the construction centers and separates the original arms,
+the two junctions and their straight connector. The broad graph band
+still merges the pair at four hops. The refined section replay preserves
+four valid physical extents and the rejected narrow cut. On the paired
+system the first valid sampled offset assigns 1.102683 Å³ to different
+roles from the reference, compared with 3.671294 Å³ for the retained
+whole-region assignment. The matched crossing keeps a single junction.
+The next stage 5 acceptance test localizes roots on the blind and
+returning arm controls.

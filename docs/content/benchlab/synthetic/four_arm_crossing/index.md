@@ -65,6 +65,8 @@ python -m devtools.benchlab.atomic_junction_study four_arm_crossing dfnd.json
 
 The [physical-part comparison](../paired_channel_junctions/physical_parts.md)
 quantifies volume shared by the central junction and its four arms.
+The [inferred-boundary study](../paired_channel_junctions/inferred_boundaries.md)
+recovers a single center here and compares the four outgoing cuts.
 
 ```{toctree}
 :hidden:

@@ -451,8 +451,10 @@ branch closure. The [combined decision](junction_decision.md)
 passes for a single three-mouth junction on both Y captures and
 three dogleg captures. Retain the connected common support and
 its alternative spatial boundaries for the parent-motif review.
-Infer the individual physical extents and roots on the paired
-and side-arm controls to extend that qualification.
+The [inferred bounds on the crossing and paired forks](inferred_junction_boundaries.md)
+recover the individual junction pieces and the straight connector.
+Keep the measured variation across valid cut offsets. Infer roots
+and extents on the blind and returning side-arm controls next.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

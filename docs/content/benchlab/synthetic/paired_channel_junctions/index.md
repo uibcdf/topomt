@@ -82,11 +82,16 @@ unassigned volumes separately.
 The [physical partition](physical_parts.md) measures every arm,
 both junctions and the intervening corridor, including fractions
 of wet regions that cross a boundary.
+The [inferred boundaries](inferred_boundaries.md) locate the two
+forks and delimit their connector directly from the approach geometry.
 
 ```{toctree}
 :hidden:
 
 physical_parts
+inferred_boundaries
+inferred_boundaries_protocol
+inferred_boundaries_refinement_protocol
 ```
 
 Replay the independent reference and native measurement from the checkout.
