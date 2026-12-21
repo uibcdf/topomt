@@ -147,3 +147,10 @@ The focused run passed 54 tests. It included the public reader example,
 the earlier radius-tree replay, a captured lobe whose join lies below
 its sweep, unresolved membership, depth motifs and the channel controls.
 The source type checks and Sphinx HTML build passed.
+
+An isolated Linux/Python 3.14 wheel from source commit
+`6a7518767488c73d5be2f866949e6fd31a7b2a92` ran the public capacity
+example using the installed TopoMT package. The generated version and
+wheel metadata agreed, and the runtime implementation matched the
+committed sources (wheel SHA-256
+`b4e7669f45149f0a074cb79752120e8389c86181fd10a257c18f19af129ea39e`).
