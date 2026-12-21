@@ -57,8 +57,11 @@ among its 45 proposals.
 
 The result qualifies the search on one oblique column and the two
 controls. The [paired overhangs](#two-equally-ranked-physical-walls)
-exercise multiple verified planes. Nonvertical and nonplanar walls
-remain open. Public feature promotion requires a separate study.
+exercise multiple verified planes. The
+[inclined overhangs](#supplied-planes-that-lean-with-height) check
+supplied nonvertical planes. Inferring their orientation and
+handling nonplanar walls remain open. Public feature promotion
+requires a separate study.
 
 ## Reproduction
 
@@ -259,4 +262,73 @@ validation checkpoint.
 | Independent reference | `6bfd1958d9d8ebd751591e64b72bd8729567f3cf787cbb246bf9a89a333e5acf` |
 | Original Python and Rust observations | `3821a48797eccedf5676d03f51d67c748cb638ede18f31f2cfa1f16a002da4f1` |
 | Current Python and Rust observations | `a5fe6dcfd9d126c3880f2e7ac682ae2f9382408b0046029136d653891e22b760` |
+| Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
+
+## Supplied planes that lean with height
+
+The [inclined overhang study](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/inclined_overhang.md)
+uses $x+s z=c$ with the two dyadic leans $s=1/8$ and $s=1/4$.
+The line at every registered height lies between the two basin
+witnesses and meets the same two transverse sides of the box.
+The method receives the equation of each plane.
+
+In coordinates $(y,z)$ on this plane the induced squared distance
+is $(\Delta y)^2+W(\Delta z)^2$ with $W=1+s^2$. For a sphere
+center $(x_i,y_i,z_i)$ let $d_i=x_i+s z_i-c$. The center projects
+to $(y_i,z_i-s d_i/W)$, and the squared section radius is
+$(r_i+r_\mathrm{probe})^2-d_i^2/W$. The sweep allows diagonal
+weights $D$ and $W$. For two projected centers with difference
+$(\Delta y,\Delta z)$, use the metric-orthogonal direction
+$(-W\Delta z,D\Delta y)$ to enclose pair intersections. The
+vertical extrema and footprint-edge contacts use the same $W$.
+
+Independent sphere-pair quadratics reproduce the three
+registered contact bounds for both leans. In the gentler control,
+the northern sphere and overhang (source atoms 7 and 17) set the
+observed plane reclosure from 2.984915 Å to 3.042000 Å. The
+reopening is northern and precedes the southern opening at
+3.051661 Å. The original protocol's expected closed slice at
+3.046875 Å is preserved with the observed connected slice.
+
+At the diagnostic height 2.929688 Å, each supplied plane has
+one gap in the western basin's native sectional piece. All-atom
+power-cell checks in the thin slabs corroborate the separation
+from the eastern witness for both leans. At 3.0078125 Å the
+gentler plane is closed and the steeper control connects the
+two witnesses. The independent slab certificates agree with
+the native sections at all 14 evaluated heights across the two
+models. The full finite DFN also provides a route between the
+outer witnesses in each model.
+
+The experiment supports checking basin incidence after an
+inclined-plane sweep. With witnesses on opposite sides, a
+blocked line across the full footprint rules out horizontal
+passage. A free interval on the plane establishes local
+clearance. The 2.929688 Å control demonstrates why a detector
+must locate that interval in the complete horizontal section
+before counting it as basin-to-basin passage. The study retains
+the fixed transverse edges of the box.
+
+```bash
+python -m devtools.benchlab.inclined_overhang reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.inclined_overhang observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.inclined_overhang observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+In `MolI_dev@3.14` on one idle-priority CPU, the independent
+reference took 8.29 s. Observations for both leans took 2.54 s
+with Python clipping and 2.48 s with Rust clipping. Peak RSS
+for each stage was below 160 MiB. The vertical oblique and
+staggered controls replayed byte for byte with the weighted sweep.
+
+The scoped checkpoint passed 57 tests, Ruff, mypy and the
+Sphinx build. The full suite and Python matrix remain covered by
+the regular validation checkpoint.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Inclined-column input | `ebcea4aa1e9d3226b8ff7039bbf542d2a1188716632870c77145428f871470e4` |
+| Independent reference | `65429ddc82b01421c95beff615ba7dc9669e0009a849998d6937b3401c538e97` |
+| Python and Rust observations | `52098d4e915e4f5a8f1d878ec52eca057cae08b7c7a8a26c365aa3d36e74b745` |
 | Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

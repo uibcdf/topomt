@@ -75,30 +75,30 @@ def _circles(model, low, high, plane_nm=F(0)):
     return circles
 
 
-def _intersections(a, b, metric2):
+def _intersections(a, b, metric2, height_metric2):
     dy, dz = b.y - a.y, b.z - a.z
-    d2 = metric2 * dy * dy + dz * dz
+    d2 = metric2 * dy * dy + height_metric2 * dz * dz
     if d2 == 0:
         return
     t = (a.radius2 - b.radius2 + d2) / (2 * d2)
     arm2 = a.radius2 - t * t * d2
     if arm2 < 0:
         return
-    arm = _sqrt(arm2 / (metric2 * d2), 128)
+    arm = _sqrt(arm2 / (metric2 * height_metric2 * d2), 128)
     for sign in (-1, 1) if arm2 else (1,):
         yield (
-            _exact(a.y + t * dy) + _exact(-sign * dz) * arm,
+            _exact(a.y + t * dy) + _exact(-sign * height_metric2 * dz) * arm,
             _exact(a.z + t * dz) + _exact(sign * metric2 * dy) * arm,
         )
 
 
-def _candidate_events(circles, left, right, metric2):
+def _candidate_events(circles, left, right, metric2, height_metric2):
     for c in circles:
         for y in {left, right} | ({c.y} if left <= c.y <= right else set()):
             radius2 = c.radius2 - metric2 * (y - c.y) ** 2
             if radius2 < 0:
                 continue
-            reach = _sqrt(radius2, 128)
+            reach = _sqrt(radius2 / height_metric2, 128)
             for sign in (-1, 1):
                 yield (
                     _exact(c.z) + _exact(sign) * reach,
@@ -110,16 +110,16 @@ def _candidate_events(circles, left, right, metric2):
                     ),
                 )
     for a, b in combinations(circles, 2):
-        for y, height in _intersections(a, b, metric2):
+        for y, height in _intersections(a, b, metric2, height_metric2):
             if y.upper >= left and y.lower <= right:
                 yield height, dict(kind='circle_intersection', atoms=[a.site, b.site])
 
 
-def _events(circles, left, right, low, high, metric2):
+def _events(circles, left, right, low, high, metric2, height_metric2):
     rows = []
     boundary: dict[F, list[dict]] = {low: [], high: []}
     for height, data in sorted(
-        _candidate_events(circles, left, right, metric2),
+        _candidate_events(circles, left, right, metric2, height_metric2),
         key=lambda row: (row[0].lower, row[1]['atoms']),
     ):
         if height.upper < low or height.lower > high:
@@ -137,9 +137,9 @@ def _events(circles, left, right, low, high, metric2):
     return rows, boundary
 
 
-def _blocked_intervals(circles, height, left, right, metric2):
+def _blocked_intervals(circles, height, left, right, metric2, height_metric2):
     for c in circles:
-        r2 = c.radius2 - (height - c.z) ** 2
+        r2 = c.radius2 - height_metric2 * (height - c.z) ** 2
         if r2 < 0:
             continue
         reach = _sqrt(r2 / metric2, 128)
@@ -152,10 +152,10 @@ def _blocked_intervals(circles, height, left, right, metric2):
         )
 
 
-def _gap_witnesses(circles, height, left, right, metric2=F(1)):
+def _gap_witnesses(circles, height, left, right, metric2=F(1), *, height_metric2=F(1)):
     """Return one rational point per proved gap between closed intervals."""
     intervals = sorted(
-        _blocked_intervals(circles, height, left, right, metric2),
+        _blocked_intervals(circles, height, left, right, metric2, height_metric2),
         key=lambda p: (p[0].lower, p[1].upper),
     )
     gaps = []
@@ -187,14 +187,24 @@ def sweep(model: Model, cfg: dict, *, plane_nm: F = F(0)) -> dict:
 
 
 def _sweep_circles(
-    circles, left, right, low, high, *, metric2=F(1), witness_field='witnesses_y_nm'
+    circles,
+    left,
+    right,
+    low,
+    high,
+    *,
+    metric2=F(1),
+    height_metric2=F(1),
+    witness_field='witnesses_y_nm',
 ):
-    events, boundary = _events(circles, left, right, low, high, metric2)
+    events, boundary = _events(circles, left, right, low, high, metric2, height_metric2)
     rows = []
     bounds = [(low, low), *((a, b) for a, b, _ in events), (high, high)]
     for (_, bottom), (top, _) in pairwise(bounds):
         height = (bottom + top) / 2
-        witnesses = _gap_witnesses(circles, height, left, right, metric2)
+        witnesses = _gap_witnesses(
+            circles, height, left, right, metric2, height_metric2=height_metric2
+        )
         rows.append(
             dict(
                 height_band_nm=[str(bottom), str(top)],

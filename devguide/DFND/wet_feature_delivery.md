@@ -743,8 +743,11 @@ separate the two local passages from end-to-end sectional passage
 and bind a route that changes height to the DFN. The search now
 recovers both local walls in the registered window by recording
 the exactly coincident upper-limit contacts separately.
-Uncertain limit events and more general separating supports
-still need evidence.
+The [inclined overhangs](oblique_separator.md#supplied-planes-that-lean-with-height)
+check weighted sweeps on supplied nonvertical planes. The test
+retains the distinction between a gap and a passage by locating
+the gap witness in the full section. Inferred nonvertical
+separators and general separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

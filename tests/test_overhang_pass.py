@@ -25,6 +25,30 @@ def test_distinct_contacts_preserve_the_short_northern_band():
     assert result['events'][3]['contributors'][0]['atoms'] == [6, 17]
 
 
+def test_vertical_metric_changes_the_extrema_and_edge_events():
+    circle = study.Circle(0, F(0), F(0), F(4))
+    result = study._sweep_circles(
+        [circle], F(-1), F(1), F(-2), F(2), height_metric2=F(4)
+    )
+    assert [row['gap_count'] for row in result['bands']] == [1, 2, 0, 2, 1]
+    assert result['events'][0]['height_nm'] == ['-1', '-1']
+    lo, hi = map(F, result['events'][2]['height_nm'])
+    assert lo > 0 and lo**2 <= F(3, 4) <= hi**2
+    assert result['events'][-1]['height_nm'] == ['1', '1']
+
+
+def test_circle_pair_intersections_respect_both_metric_weights():
+    a = study.Circle(0, F(0), F(0), F(4))
+    b = study.Circle(1, F(0), F(2, 3), F(4))
+    intersections = list(study._intersections(a, b, F(4), F(9)))
+    assert len(intersections) == 2
+    assert intersections[0][0].lower > 0 > intersections[1][0].upper
+    for y, z in intersections:
+        lower, upper = sorted((y.lower**2, y.upper**2))
+        assert lower <= F(3, 4) <= upper
+        assert z.lower == z.upper == F(1, 3)
+
+
 def test_exact_window_endpoints_do_not_add_empty_bands():
     circle = study.Circle(0, F(0), F(1), F(1))
     result = study._sweep_circles([circle], F(-1, 2), F(1, 2), F(0), F(2))

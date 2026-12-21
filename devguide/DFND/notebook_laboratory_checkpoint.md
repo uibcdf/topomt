@@ -209,8 +209,11 @@ resolve each local wall in the registered window and
 certify a path that changes height with no through passage on
 any horizontal slice in the cap. Exact events at a window limit
 are recorded separately. Uncertain events overlapping a limit
-still yield an unresolved proposal. More general separator
-geometry remains open.
+still yield an unresolved proposal. The
+[inclined overhangs](oblique_separator.md#supplied-planes-that-lean-with-height)
+verify the sweep on two supplied nonvertical planes and find
+gaps whose witnesses fail to connect the two basins. Automatic
+inclined-plane proposals and more general separators remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

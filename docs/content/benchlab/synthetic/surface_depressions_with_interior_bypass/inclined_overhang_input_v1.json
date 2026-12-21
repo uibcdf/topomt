@@ -1,0 +1,8 @@
+{
+  "schema": "topomt.benchlab.inclined-overhang/1",
+  "base_input_sha256": "d78781de264553ed1e3e363fa4d3857eb01416d78a86610b0c69d6ff63de0174",
+  "column_leans": {
+    "reclosing": "1/8",
+    "overlapping": "1/4"
+  }
+}
