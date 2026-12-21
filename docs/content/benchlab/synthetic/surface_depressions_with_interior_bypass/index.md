@@ -60,6 +60,8 @@ The [separated wall banks](interior_only.md) keep an interior
 connection when every wall path between the depressions is gone.
 The [raised-wall control](raised_wall.md) locates a true wall pass
 when one of the supporting atoms lies above the others.
+The [overhang control](overhang.md) follows a passage that opens,
+closes and reopens as a horizontal cut rises.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -73,4 +75,5 @@ protocol
 wall_sweep
 interior_only
 raised_wall
+overhang
 ```

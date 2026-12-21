@@ -43,9 +43,9 @@ openings below the first pass and one region and one opening at
 both higher caps. The middle section has zero, one and two free
 apertures respectively. The full volume independently has one
 region and one opening. This experiment validates localization
-on a noncoplanar floor in the certified monotone window. A wall
-whose horizontal cuts split as well as join requires a different
-search rule.
+on a noncoplanar floor in the certified monotone window. The
+[overhang transfer](overhang_pass.md) uses geometric events to
+track cuts that can split, join and close again.
 
 ## Replay
 

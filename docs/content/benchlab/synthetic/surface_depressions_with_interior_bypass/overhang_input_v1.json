@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.overhang-section/1",
+  "base_input_sha256": "28af624296eb88445ac43e90ebbeac330c94d551850b27015ae5f608ab1d944a",
+  "overhang_center_lattice_units": ["0", "27/32", "27/16"],
+  "overhang_radius_lattice_units": "1/8",
+  "window_lattice_units": ["9/8", "159/128"],
+  "reference_heights_lattice_units": ["9/8", "303/256", "39/32", "79/64", "159/128"],
+  "reference_slab_half_width_lattice_units": "1/1024"
+}

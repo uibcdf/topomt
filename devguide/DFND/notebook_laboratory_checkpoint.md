@@ -189,7 +189,10 @@ the five-crossing interior join and certifies separation in a
 that has surface passes. The [raised-wall transfer](raised_wall_pass.md)
 finds a real pass between noncoplanar sites with a checked
 monotone sequence of sections and positive native wall support.
-Overhangs and nonmonotone cuts remain targets for transfer.
+The [overhang transfer](overhang_pass.md) resolves the opening,
+closure and reopening on a supplied separator. The closed
+horizontal slice coexists with a connected volume below it.
+Automatic localization of a separating support remains open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 
