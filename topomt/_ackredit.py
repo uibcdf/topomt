@@ -46,6 +46,7 @@ _METHODS = {
     'geometry': (),
     'clopper_pearson': ('clopper_pearson',),
     'qhull': ('qhull',),
+    'trux': (),
     'numpy': ('numpy',),
     'scipy': ('scipy',),
     'numba': ('numba',),
@@ -87,6 +88,7 @@ _URLS = {
     'networkx': 'https://networkx.org/',
     'skimage': 'https://scikit-image.org/',
     'qhull': 'https://www.qhull.org/',
+    'trux': 'https://git.uibcdf.org/MolI/trux',
 }
 
 
@@ -345,7 +347,13 @@ def _fpocket_druggability_reported(result: Any) -> bool:
 
 
 @contextmanager
-def operation(method: str, *, route: str = 'native', target: Optional[str] = None):
+def operation(
+    method: str,
+    *,
+    route: str = 'native',
+    target: Optional[str] = None,
+    identity: Optional[dict[str, Any]] = None,
+):
     """Record successful work without taking ownership of scientific exceptions."""
     if method not in _METHODS:
         raise ValueError(f'Undeclared scientific attribution method: {method}')
@@ -380,7 +388,8 @@ def operation(method: str, *, route: str = 'native', target: Optional[str] = Non
             # Clean up only provider contexts; never swallow/replace science.
             raise
         else:
-            refs = _references(method, route, target, _metadata(state['result']))
+            metadata = _metadata(state['result']) if identity is None else identity
+            refs = _references(method, route, target, metadata)
             if (
                 method == 'fpocket'
                 and route == 'original'

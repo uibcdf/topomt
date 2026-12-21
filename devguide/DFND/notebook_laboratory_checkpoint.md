@@ -917,9 +917,13 @@ triangulator, with SciPy/Qhull as the production route and DFND
 reference during the experimental phase. Run opt-in comparisons and
 report findings to T-Rux. The [receiving review](trux_receiving_contract.md#working-direction)
 records the API, three SciPy reference cases and two specialist requests.
-The first pilot in the shared environment awaits the identifiable
-editable. Keep the independent BenchLab references for physical
-agreement and measure cost through the graph and public result.
+
+**Opt-in T-Rux receiver, 2026-12-21.** The [2PK4 replay](trux_opt_in_2pk4_2026_12_21.md)
+qualifies the experimental mesh configuration against SciPy in the shared
+editable environment. Both paths reproduce the wet and dry graphs,
+original openings and public result for the archived frame. Complete-query
+timings overlap. Retain Qhull as the operational reference and keep
+provider-specific location and face labels as separate receiving studies.
 
 **Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
 found 68 matching tetrahedron inventories and nine explicit ties.

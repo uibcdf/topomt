@@ -1,0 +1,312 @@
+{
+  "agreement": {
+    "dry_components": true,
+    "dry_edges": true,
+    "face_gates": true,
+    "inventory": true,
+    "mesh": true,
+    "mesh_edges": true,
+    "openings": true,
+    "prepared": true,
+    "public_descriptors": true,
+    "public_features": true,
+    "wet_cells": true,
+    "wet_components": true,
+    "wet_patches": true,
+    "wet_seams": true
+  },
+  "case": "2PK4",
+  "clipping_sha256": "98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2",
+  "cpu_affinity": [
+    18
+  ],
+  "frame": 0,
+  "medians_s": {
+    "scipy": {
+      "preparation_s": 0.9609637269750237,
+      "public_s": 0.25960918003693223,
+      "strict_s": 3.33454819500912,
+      "total_s": 4.636289244983345
+    },
+    "trux": {
+      "preparation_s": 0.944177723955363,
+      "public_s": 0.23488394694868475,
+      "strict_s": 3.2422037159558386,
+      "total_s": 4.419734096969478
+    }
+  },
+  "numpy": "2.5.5",
+  "pdb_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+  "peak_rss_kib": 378380,
+  "python": "3.14.10",
+  "query": {
+    "boundary_max_associations": 4096,
+    "boundary_max_atoms": 512,
+    "boundary_max_events": 100000,
+    "boundary_max_faces": 512,
+    "boundary_max_path_tests": 4096,
+    "boundary_tolerance": 1e-07,
+    "connectivity_policy": "shared_faces",
+    "dry_adjacency": "face",
+    "gate_intrusion_policy": "flag_only",
+    "permeability_tolerance": 0.0,
+    "physical_boundary": true,
+    "probe_radius": 0.14,
+    "residence_tolerance": 0.0,
+    "transit_policy": "with_connectors"
+  },
+  "schema": "topomt.benchlab.trux-provider/1",
+  "scipy": "1.18.1",
+  "signatures": {
+    "scipy": [
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "trux": [
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+        "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+        "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+        "inventory": {
+          "cells": 4782,
+          "dry_cells": 4168,
+          "dry_components": 4,
+          "dry_edges": 8056,
+          "features": {
+            "mouth": 13,
+            "pocket": 13,
+            "void": 3
+          },
+          "openings": 13,
+          "sites": 745,
+          "wet_components": 16,
+          "wet_nodes": 692
+        },
+        "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+        "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+        "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+        "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+        "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+        "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+        "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+        "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+        "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  },
+  "source_archive_sha256": "bfaf53263b6757d77c4f6511fa6c6300ff74cb59806c1864cc0bfed13f3e122a",
+  "timings_s": {
+    "scipy": [
+      {
+        "preparation_s": 1.5977869959315285,
+        "public_s": 0.23363529902417213,
+        "strict_s": 3.33454819500912,
+        "total_s": 5.1659704899648204
+      },
+      {
+        "preparation_s": 0.9141635480336845,
+        "public_s": 0.25960918003693223,
+        "strict_s": 3.2370460520032793,
+        "total_s": 4.410818780073896
+      },
+      {
+        "preparation_s": 0.9609637269750237,
+        "public_s": 0.2644452250096947,
+        "strict_s": 3.410880292998627,
+        "total_s": 4.636289244983345
+      }
+    ],
+    "trux": [
+      {
+        "preparation_s": 0.944177723955363,
+        "public_s": 0.23335265705827624,
+        "strict_s": 3.2422037159558386,
+        "total_s": 4.419734096969478
+      },
+      {
+        "preparation_s": 0.8781221929239109,
+        "public_s": 0.23488394694868475,
+        "strict_s": 3.15014941804111,
+        "total_s": 4.263155557913706
+      },
+      {
+        "preparation_s": 0.9983466310659423,
+        "public_s": 0.24084385100286454,
+        "strict_s": 3.4126903529977426,
+        "total_s": 4.6518808350665495
+      }
+    ]
+  },
+  "topomt_source_sha256": {
+    "devtools/benchlab/trux_provider.py": "e47290be40a431ba837fcb80c3f3ab0a529c8c58d5f037cf1037da9e8db1ec3d",
+    "topomt/delaunay_mesh.py": "c9b99ae05e0b94b2b95c8a036eaec890c880a0c1a2250ad808fac9f2011dc5ad",
+    "topomt/dfnd/_trux.py": "f46a67ae1bd930821bb3394f1295159272d0343385eed6342755727a3e09ed5f",
+    "topomt/dfnd/api.py": "40811218acfd72b3e651ba61802e46ac440382c2ca50906d623897d37bbc08d5",
+    "topomt/dfnd/config.py": "f103ebe504232f4989bda511ce9a1cabd3449ba2cd915c511ee4ac7e113f0e3a",
+    "topomt/dfnd/graph.py": "fe5a44d56a827237d19bbf74a92b9c6d007f20bb99cb0d78dea2266cf99403cf"
+  },
+  "trux": {
+    "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+    "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+    "checkout_dirty": true,
+    "limits": {
+      "max_cells": 600000,
+      "max_sites": 40000,
+      "max_tie_events": 600000,
+      "max_walk_steps": 4096
+    },
+    "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+    "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+    "provider": "trux",
+    "version": "0.1.0"
+  }
+}

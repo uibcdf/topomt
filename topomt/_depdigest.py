@@ -12,6 +12,7 @@ LIBRARIES: dict[str, dict[str, str | None]] = {
     'scipy': {'type': 'hard', 'pypi': 'scipy'},
     'molsysmt': {'type': 'hard', 'pypi': 'molsysmt'},
     'numba': {'type': 'hard', 'pypi': 'numba'},
+    'trux': {'type': 'soft', 'pypi': None, 'conda': None},
     'biotite': {'type': 'soft', 'pypi': 'biotite'},
     'pocketeer': {'type': 'soft', 'pypi': 'pocketeer', 'conda': None},
     'alphaspace2': {'type': 'soft', 'pypi': 'alphaspace2', 'conda': None},

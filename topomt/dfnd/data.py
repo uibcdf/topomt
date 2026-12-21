@@ -435,7 +435,10 @@ class DFNDData:
         support threads for this call.
         """
         parameters = self.raw['parameters']
-        mesh_fields = set(parameters['mesh_config'])
+        mesh_fields = set(parameters['mesh_config']) | {
+            'triangulation_provider',
+            'trux_tie_policy',
+        }
         forbidden = sorted(mesh_fields.intersection(overrides))
         if forbidden:
             raise ValueError(

@@ -131,7 +131,7 @@ class DelaunayMesh(_GeometrySnapshot):
     """
 
     @attributed('geometry', route='native')
-    def __init__(self, points=None, atom_radii=None):
+    def __init__(self, points=None, atom_radii=None, *, _triangulation=None):
 
         self.points = None
         self.n_points = 0
@@ -185,7 +185,9 @@ class DelaunayMesh(_GeometrySnapshot):
 
             self.atom_radii = atom_radii_value
 
-        triangulation = scientific_call('qhull', Delaunay, points_value)
+        triangulation = _triangulation
+        if triangulation is None:
+            triangulation = scientific_call('qhull', Delaunay, points_value)
 
         self.oriented_simplices = np.asarray(triangulation.simplices, dtype=int)
         self.simplices = np.sort(self.oriented_simplices.copy(), axis=1)

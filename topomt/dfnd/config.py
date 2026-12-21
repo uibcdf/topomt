@@ -1,7 +1,7 @@
 """Typed immutable configuration objects for DFND."""
 
 from dataclasses import asdict, dataclass, replace
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
@@ -31,13 +31,19 @@ def _quantity_to_nm(name: str, value: Any) -> float:
 
 @dataclass(frozen=True)
 class DFNDMeshConfig:
-    """Configuration that determines the cached Delaunay substrate."""
+    """Configuration that determines the cached Delaunay substrate.
+
+    ``triangulation_provider='trux'`` selects the experimental ordinary mesh
+    provider. ``trux_tie_policy`` controls its explicit handling of ties.
+    """
 
     selection: Any = 'all'
     structure_indices: Any = 0
     hydrogen_policy: str = 'exclude'
     radii_model: str = 'vdw'
     epsilon: float = 1e-7
+    triangulation_provider: Literal['scipy', 'trux'] = 'scipy'
+    trux_tie_policy: Literal['strict', 'symbolic'] = 'strict'
 
     def __post_init__(self) -> None:
         object.__setattr__(self, 'selection', _freeze_sequence(self.selection))
@@ -51,10 +57,19 @@ class DFNDMeshConfig:
             )
         if self.radii_model not in {'vdw', 'protor', 'provided'}:
             raise ValueError("radii_model must be 'vdw', 'protor', or 'provided'")
+        if self.triangulation_provider not in ('scipy', 'trux'):
+            raise ValueError("triangulation_provider must be 'scipy' or 'trux'")
+        if self.trux_tie_policy not in ('strict', 'symbolic') or (
+            self.triangulation_provider != 'trux' and self.trux_tie_policy != 'strict'
+        ):
+            raise ValueError("trux_tie_policy must be 'strict' or 'symbolic' for T-Rux")
 
     def to_dict(self) -> dict[str, Any]:
-        """Return the canonicalizable configuration mapping."""
-        return asdict(self)
+        """Return the canonical mapping, retaining the established SciPy identity."""
+        config = asdict(self)
+        if self.triangulation_provider == 'scipy':
+            del config['triangulation_provider'], config['trux_tie_policy']
+        return config
 
 
 @dataclass(frozen=True)

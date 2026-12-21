@@ -133,7 +133,9 @@ def _reject_conflicting_legacy_values(
     defaults: dict[str, Any],
     configured: dict[str, Any],
 ) -> None:
-    def equal(left: Any, right: Any) -> bool:
+    def equal(name: str, left: Any, right: Any) -> bool:
+        if name == 'structure_indices':
+            return bool(np.array_equal(np.atleast_1d(left), np.atleast_1d(right)))
         try:
             # Float-tolerant: nm-converted length args carry rounding error
             # (e.g. 1.4 angstroms -> 0.14000000000000001 nm).
@@ -148,7 +150,8 @@ def _reject_conflicting_legacy_values(
     conflicts = [
         name
         for name, value in values.items()
-        if not equal(value, defaults[name]) and not equal(value, configured[name])
+        if not equal(name, value, defaults[name])
+        and not equal(name, value, configured[name])
     ]
     if conflicts:
         raise ValueError(

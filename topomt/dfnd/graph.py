@@ -123,6 +123,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         epsilon=1e-7,
         hydrogen_policy='exclude',
         radii_model='vdw',
+        *,
+        triangulation_provider: Literal['scipy', 'trux'] = 'scipy',
+        trux_tie_policy: Literal['strict', 'symbolic'] = 'strict',
     ):
         self.molecular_system = molecular_system
         self.mesh_config = DFNDMeshConfig(
@@ -131,6 +134,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             epsilon=epsilon,
             hydrogen_policy=hydrogen_policy,
             radii_model=radii_model,
+            triangulation_provider=triangulation_provider,
+            trux_tie_policy=trux_tie_policy,
         )
         self.selection = self.mesh_config.selection
         frames = np.asarray(self.mesh_config.structure_indices)
@@ -221,6 +226,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         radii,
         atom_indices=None,
         epsilon=1e-6,
+        *,
+        triangulation_provider: Literal['scipy', 'trux'] = 'scipy',
+        trux_tie_policy: Literal['strict', 'symbolic'] = 'strict',
     ):
         """Build a network directly from explicit coordinates and radii.
 
@@ -235,6 +243,9 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         and converts them to the nm-internal representation; no deprecation
         warning is emitted here (the public Quantity contract applies to the
         query surface, e.g. ``get_topography``).
+
+        The experimental ``triangulation_provider='trux'`` uses the installed
+        ordinary T-Rux triangulator with the requested ``trux_tie_policy``.
         """
         instance = cls.__new__(cls)
         instance.molecular_system = None
@@ -250,6 +261,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             epsilon=epsilon,
             hydrogen_policy='provided_atoms',
             radii_model='provided',
+            triangulation_provider=triangulation_provider,
+            trux_tie_policy=trux_tie_policy,
         )
         coordinates = np.asarray(_angstrom_or_quantity_to_nm(coordinates), dtype=float)
         radii = np.asarray(_angstrom_or_quantity_to_nm(radii), dtype=float)
@@ -323,16 +336,29 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 'Not enough atoms to build Delaunay triangulation (min 4).'
             )
 
-        self.substrate_key = substrate_key(
-            {
-                'atom_indices': self.atom_indices_map,
-                'atom_coordinates': self.atom_coords,
-                'atom_radii': self.atom_radii,
-                'mesh_config': self.mesh_config.to_dict(),
-            }
-        )
+        triangulation = None
+        self._triangulation_info = None
+        if self.mesh_config.triangulation_provider == 'trux':
+            from ._trux import _receive_trux
+
+            triangulation, self._triangulation_info = _receive_trux(
+                self.atom_coords,
+                self.atom_indices_map,
+                self.mesh_config.trux_tie_policy,
+            )
+        geometry_identity = {
+            'atom_indices': self.atom_indices_map,
+            'atom_coordinates': self.atom_coords,
+            'atom_radii': self.atom_radii,
+            'mesh_config': self.mesh_config.to_dict(),
+        }
+        if self._triangulation_info is not None:
+            geometry_identity['triangulation_provider_info'] = self._triangulation_info
+        self.substrate_key = substrate_key(geometry_identity)
         self.mesh = DelaunayMesh(
-            points=self.atom_coords, atom_radii=self.atom_radii
+            points=self.atom_coords,
+            atom_radii=self.atom_radii,
+            _triangulation=triangulation,
         ).freeze()
         self.tetra_atoms = self.mesh.simplices
         self.simplex_neighbors = self.mesh.neighbors
@@ -369,16 +395,19 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         # Per-(tet, face) sorted atom triples. The local face indices match the
         # mesh/SciPy neighbor convention (oriented simplex order); the gate is
         # order-invariant, so sorting the triple is safe.
-        face_local_indices = np.array(((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2)))
-        face_atom_indices = self.mesh.oriented_simplices[:, face_local_indices]
-        self.face_atom_keys_per_tet_face = np.sort(
-            face_atom_indices, axis=2
-        )  # (T, 4, 3)
-        flat_keys = self.face_atom_keys_per_tet_face.reshape(-1, 3)  # (4T, 3)
-        unique_faces, first_index, inverse = np.unique(
-            flat_keys, axis=0, return_index=True, return_inverse=True
-        )
-        inverse = np.ravel(inverse)
+        if triangulation is None:
+            unique_faces, inverse = self._rebuild_face_table()
+        else:
+            faces = triangulation.faces
+            self.face_ids_per_tet_face = faces.ids.astype(int)
+            ids = self.face_ids_per_tet_face - 1
+            self.face_atom_keys_per_tet_face = faces.vertices[ids].astype(int)
+            # Keep the original lexicographic layout of the gate and intrusion batches.
+            order = np.lexsort(faces.vertices.T[::-1])
+            unique_faces = faces.vertices[order].astype(int)
+            rank = np.empty(len(order), dtype=int)
+            rank[order] = np.arange(len(order))
+            inverse = rank[ids].ravel()
 
         # Gate once per UNIQUE face (each internal face is shared by two
         # tetrahedra), then scatter back to (tet, face). This also makes the two
@@ -387,15 +416,6 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             self.atom_coords[unique_faces], self.atom_radii[unique_faces], self.epsilon
         )
         self.face_r_gates_per_tet_face = unique_gates[inverse].reshape(
-            self.n_tetrahedra, 4
-        )
-
-        # Reproduce the mesh's global face id: 1-based, in first-appearance order
-        # over the (simplex, face) iteration (row index == tetrahedron * 4 + face).
-        appearance_order = np.argsort(first_index, kind='stable')
-        appearance_rank = np.empty(unique_faces.shape[0], dtype=int)
-        appearance_rank[appearance_order] = np.arange(unique_faces.shape[0])
-        self.face_ids_per_tet_face = (appearance_rank[inverse] + 1).reshape(
             self.n_tetrahedra, 4
         )
 
@@ -409,25 +429,12 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         # first-appearance order. Edges are probe-independent geometry, used for
         # selection and for labelling the wireframe (an edge has no gate; it is
         # identified by its id and its two atoms).
-        edge_local_indices = np.array(((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)))
-        edge_atom_pairs = np.sort(
-            self.tetra_atoms[:, edge_local_indices], axis=2
-        )  # (T, 6, 2) local atom indices
-        flat_edges = edge_atom_pairs.reshape(-1, 2)  # (6T, 2)
-        unique_edges, edge_first_index, edge_inverse = np.unique(
-            flat_edges, axis=0, return_index=True, return_inverse=True
-        )
-        edge_inverse = np.ravel(edge_inverse)
-        edge_appearance_order = np.argsort(edge_first_index, kind='stable')
-        edge_appearance_rank = np.empty(unique_edges.shape[0], dtype=int)
-        edge_appearance_rank[edge_appearance_order] = np.arange(unique_edges.shape[0])
-        self.edge_ids_per_tet_edge = (edge_appearance_rank[edge_inverse] + 1).reshape(
-            self.n_tetrahedra, 6
-        )
-        # np.unique sorts pairs lexicographically. Align the lookup with
-        # the first-appearance IDs used by incidence and edge records.
-        self.unique_edge_atoms_local = unique_edges[edge_appearance_order]
-        self.n_edges = int(unique_edges.shape[0])
+        if triangulation is None:
+            self._rebuild_edge_table()
+        else:
+            self.edge_ids_per_tet_edge = triangulation.edges.ids.astype(int)
+            self.unique_edge_atoms_local = triangulation.edges.vertices.astype(int)
+        self.n_edges = len(self.unique_edge_atoms_local)
 
         # Wet/dry edge graph: one undirected edge per internal face (ti < neighbor).
         neighbors = self.simplex_neighbors
@@ -438,13 +445,20 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         self.targets = neighbors[rows, cols].astype(int)
         self.edge_weights = self.face_r_gates_per_tet_face[rows, cols].astype(float)
         self.edge_source_faces = cols.astype(int)
-        self.edge_target_faces = np.array(
-            [
-                int(np.where(self.simplex_neighbors[target] == source)[0][0])
-                for source, target in zip(self.sources.tolist(), self.targets.tolist())
-            ],
-            dtype=int,
-        )
+        if triangulation is None:
+            self.edge_target_faces = np.array(
+                [
+                    int(np.where(self.simplex_neighbors[target] == source)[0][0])
+                    for source, target in zip(
+                        self.sources.tolist(), self.targets.tolist()
+                    )
+                ],
+                dtype=int,
+            )
+        else:
+            self.edge_target_faces = triangulation.neighbor_slots[rows, cols].astype(
+                int
+            )
         self.edge_faces = [
             (
                 int(r),
@@ -462,6 +476,38 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             self.mesh.oriented_simplices,
         )
         self._freeze_arrays()
+
+    def _rebuild_face_table(self):
+        slots = np.array(((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2)))
+        faces = self.mesh.oriented_simplices[:, slots]
+        self.face_atom_keys_per_tet_face = np.sort(faces, axis=2)
+        unique, first, inverse = np.unique(
+            self.face_atom_keys_per_tet_face.reshape(-1, 3),
+            axis=0,
+            return_index=True,
+            return_inverse=True,
+        )
+        order = np.argsort(first, kind='stable')
+        rank = np.empty(len(unique), dtype=int)
+        rank[order] = np.arange(len(unique))
+        self.face_ids_per_tet_face = (rank[inverse] + 1).reshape(self.n_tetrahedra, 4)
+        return unique, inverse.ravel()
+
+    def _rebuild_edge_table(self):
+        slots = np.array(((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)))
+        pairs = np.sort(self.tetra_atoms[:, slots], axis=2)
+        unique, first, inverse = np.unique(
+            pairs.reshape(-1, 2),
+            axis=0,
+            return_index=True,
+            return_inverse=True,
+        )
+        order = np.argsort(first, kind='stable')
+        rank = np.empty(len(unique), dtype=int)
+        rank[order] = np.arange(len(unique))
+        self.edge_ids_per_tet_edge = (rank[inverse] + 1).reshape(self.n_tetrahedra, 6)
+        # The row at one-based edge ID i holds its two local atom indices.
+        self.unique_edge_atoms_local = unique[order]
 
     @staticmethod
     def _classify_component(n_external_links, n_resident_nodes):
@@ -857,6 +903,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             'reporting': reporting,
             'substrate_key': self.substrate_key,
         }
+        if getattr(self, '_triangulation_info', None) is not None:
+            parameters['triangulation_provider_info'] = dict(self._triangulation_info)
         parameters['result_key'] = result_key(
             {'substrate_key': self.substrate_key},
             query_parameters,
