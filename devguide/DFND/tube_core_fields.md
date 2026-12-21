@@ -102,3 +102,9 @@ have SHA-256 `aa6ccc607c18834e129026eafb7ab2e4bd9588280042d4b0818b46c93c9fa951`.
 The focused regression run passed 50 tests, including the public guide
 example, the original depth profile, bottom-up analysis and the channel
 motif controls. The production type checks and Sphinx HTML build passed.
+
+A Linux/Python 3.14 development wheel from source commit
+`94fb0e2ccafe078fa82a23ed65bb7e357c41eeaf` ran the public pocket
+example from an isolated install. The wheel metadata and generated
+version agreed, and the motif implementation matched the committed
+sources (SHA-256 `20c1f396832615deef4e1295a2168ff901420f028c2eebc5a5f8d30e95753238`).
