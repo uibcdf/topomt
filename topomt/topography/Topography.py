@@ -10,6 +10,7 @@ from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
+from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt._private.arg_digestion.surface_passes import _surface_arguments
@@ -55,6 +56,44 @@ class _DepthOpening(TypedDict):
     patch_ids: list[int]
     atom_indices: list[int]
     region_ids: list[int]
+
+
+class _SectionRay(TypedDict):
+    direction: list[int]
+    hull_point_nm: list[str]
+    status: Literal['clear', 'blocked', 'unresolved']
+    patch_ids: list[int]
+    opening_ids: list[int]
+    terminal_role: Literal['terminal_a', 'terminal_b', 'other', 'ambiguous'] | None
+
+
+class _SectionExitStation(TypedDict):
+    position_nm: list[str]
+    normal: list[int]
+    region_ids: list[int]
+    status: Literal['exit_witnessed', 'unresolved', 'unavailable']
+    reason: str | None
+    rays: list[_SectionRay]
+
+
+class FeatureSectionExits(TypedDict):
+    """Straight probe-center exits on sections of a registered wet feature."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    method: Literal['transverse_hull_rays']
+    probe_radius_nm: float
+    openings: dict[int, _DepthOpening]
+    terminal_sides: tuple[tuple[int, ...], tuple[int, ...]] | None
+    terminal_passage: Literal['connected'] | None
+    stations: list[_SectionExitStation]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
 
 
 class _BoundaryEndpoint(TypedDict):
@@ -1814,6 +1853,60 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_route_clearance(
             getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id), route
+        )
+
+    @_section_exit_arguments
+    def get_feature_section_exits(
+        self,
+        feature_id: FeatureID,
+        sections: Iterable[tuple[Any, Iterable[float]]],
+        *,
+        terminal_sides: tuple[Iterable[int], Iterable[int]] | None = None,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureSectionExits:
+        """Test four straight exits in each specified transverse plane.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured shared-face DFND result.
+        sections : iterable of pairs
+            Each pair is an interior Cartesian position with length units
+            and a nonzero Cartesian normal in the captured frame. Use a
+            local route direction as the normal when studying a route.
+        terminal_sides : pair of iterables of int, optional
+            Two disjoint, nonempty sets of this parent's free hull patch IDs.
+            Each set describes a terminal portion of the hull. A single
+            opening can contain patches from both sets.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict point-location backend for associating stations and exits.
+
+        Returns
+        -------
+        FeatureSectionExits
+            The original openings, any finite terminal passage, and each
+            tested direction and first hull point in rational nm. A clear
+            direction supplies the actual exit patches and their roles.
+            An unresolved station calls for further evidence about
+            lateral escape or enclosure.
+
+        Raises
+        ------
+        ArgumentError
+            A station, terminal selection or backend fails the input contract.
+        ValueError
+            The feature has no compatible capture or a terminal patch
+            belongs to another part of the result.
+
+        Examples
+        --------
+        >>> evidence = topo.get_feature_section_exits('CHA-1', [(position, (1, 0, 0))])  # doctest: +SKIP
+        >>> evidence['stations'][0]['rays']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_section_exits import _feature_section_exits
+
+        return _feature_section_exits(
+            self, self.get_feature_by_id(feature_id), sections, terminal_sides, backend
         )
 
     @_section_arguments

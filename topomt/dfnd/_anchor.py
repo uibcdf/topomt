@@ -124,9 +124,13 @@ def locate_anchor(
             'Anchor location requires the shared_faces connectivity policy'
         )
     position = _coordinates_nm(coordinates)
+    atlas = _probe_atlas(data.network, data.dfn.query.probe_radius, backend)
+    return _locate_anchor(data, graph, position, atlas)
+
+
+def _locate_anchor(data, graph, position, atlas):
+    """Locate a received Cartesian point using an already prepared atlas."""
     network = data.network
-    probe = data.dfn.query.probe_radius
-    atlas = _probe_atlas(network, probe, backend)
     point = tuple(x * atlas.scale for x in position)
     h = homogeneous(point)
     power = min(power_numerator(h, atlas.xyz[i], atlas.weights[i]) for i in atlas.sites)
@@ -145,7 +149,7 @@ def locate_anchor(
     context = data.input_context
     result: dict[str, Any] = dict(
         anchor_nm=[str(x) for x in position],
-        probe_radius_nm=probe,
+        probe_radius_nm=data.dfn.query.probe_radius,
         structure_index=context.structure_index if context is not None else None,
         result_key=data.dfn.parameters['result_key'],
         hull=hull,

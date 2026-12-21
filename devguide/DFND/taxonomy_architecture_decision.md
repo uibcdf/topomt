@@ -71,8 +71,10 @@ the feature registry. It uses the captured graph without rebuilding
 the mesh. An empty selection is explicit. Use the original geometry to choose
 complete sides. A selection cutting through a patch needs additional
 geometry. Keep route checks optional. Try [stored witnesses](oblique_window.md)
-first when appropriate, then resolve disputed intervals with connected
-sections or slabs. A missed witness leaves the question open. Wall
+or the [public section exit query](public_section_exit_results.md) first
+when appropriate. A free ray identifies the original hull patch and
+its role relative to the selected ends. Resolve disputed intervals
+with connected sections or slabs. A missed witness leaves the question open. Wall
 fractions, projections, angular maps and probe-size comparisons can
 inform interpretation. None supplies a universal promotion threshold.
 Routine DFND incurs no new work.

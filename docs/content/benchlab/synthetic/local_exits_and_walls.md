@@ -90,6 +90,26 @@ The [paired lattice study](pathological_jittered_cube/lattice_exposure.md)
 extends the seven stations to a continuous volume of directly exposed
 positions and measures all 49 openings in each structure.
 
+## Read straight exits from Topography
+
+Use [the section exit query](../../user/reading_topography.md#can-the-probe-leave-sideways)
+to read four straight directions at each prescribed section of the
+registered feature. These rays stop at the actual hull instead of
+the earlier 6 Å limit.
+
+| Control | What the registered feature reports |
+| --- | --- |
+| Narrow tube at 1.4 Å | The two terminal openings communicate. All four directions are blocked at all seven stations. The continuous wall certificate above establishes the laterally enclosed band. |
+| Groove at 1.4 Å | One upward exit at all seven stations through the same physical opening. The independent strip proves continuous escape between the stations. |
+| Two partial lattices at 0.4 Å | At the entrance station with $y=-7.25$ Å, none of the four directions reaches the hull. Farther in, at $y=-5.75$ and $y=-5.4$ Å, two exits reach distinct patches of the same opening. |
+| [Complete lattice](simple_cubic_lattice/index.md) at 0.625 Å | The ray through a hull edge is clear and reaches one opening. Its incident patches belong to both selected terminal sides, so its terminal role is ambiguous. |
+| [Four-arm crossing](four_arm_crossing/index.md) | Along the west–east orientation the rays reach the north and south arms. Along the south–north orientation they reach east and west. |
+| [Shifted aperture](chamber_with_laterally_offset_window/index.md) | Neither center section reaches the outer hull at the tested probe. The interior span beyond the shifted window still admits the independently checked two-segment path. |
+
+{download}`Registered section exits <artifacts/local_exits_v1/public_section_exits_v1.json.gz>`
+records the original graph and catalogue identities and all 108 sampled rays.
+Both strict clipping backends give the same result.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

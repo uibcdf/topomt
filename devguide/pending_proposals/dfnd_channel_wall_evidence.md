@@ -460,3 +460,16 @@ belonging to the other parent. The [split pyramid control](../DFND/dry_contacts_
 checks four separate openings on two tilings, with two regions per
 carrier. Keep evidence by region. Native changes and the assignment
 of blocked pieces remain pending discussion.
+
+## Registered section exits, 21 December 2026
+
+The [public evaluation](../DFND/public_section_exit_results.md)
+checks 108 finite rays against independent geometry. It follows
+the tube, groove, partial lattices, crossing, complete lattice edge
+and shifted aperture from their registered parents. The curve of the
+tube retains finite passage and the independent lateral wall certificate.
+The groove has a measured upward direction at every station. The
+partial lattices have a passage between disjoint terminal patch sets
+within one opening. The edge control retains conflicting terminal
+roles. Keep #180 open for continuous transverse support and review
+of dry bank descriptors before any change to a public family.

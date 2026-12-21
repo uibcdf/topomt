@@ -52,6 +52,33 @@ def test_wall_reader_example_recovers_both_tied_passes():
     assert len(result['passes']) == 2
 
 
+def test_reader_checks_transverse_exits_on_the_groove():
+    from devtools.benchlab import local_exit_reference as ref
+    from devtools.benchlab.local_exit_study import _receive
+    from topomt import pyunitwizard as puw
+
+    topo, _, _ = _receive(ref.GROOVE, 1.4, 'python', ref.model_for(ref.GROOVE, 1.4))
+    (parent,) = [
+        feature for feature in topo.values() if feature.feature_type != 'mouth'
+    ]
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('## Can the probe leave sideways?', 1)[1]
+    fence = '```'
+    code = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(
+        topo=topo,
+        feature_id=parent.feature_id,
+        tangent=(1, 0, 0),
+        position=puw.quantity([0, 0, 5.5], 'angstroms'),
+    )
+    exec(compile(code, str(page), 'exec'), namespace)
+    station = namespace['station']
+    assert station['status'] == 'exit_witnessed'
+    assert [r['direction'] for r in station['rays'] if r['status'] == 'clear'] == [
+        [0, 0, 1]
+    ]
+
+
 def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     result = run_reader_page('reading_topography.md')

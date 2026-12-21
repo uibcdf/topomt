@@ -119,6 +119,20 @@ It does not measure a physical transport gradient or free energy, and does not
 automatically promote a public Funnel feature. The single-cell tetrahedron has
 neither enough levels for this fit nor enough centers for PCA elongation.
 
+## Transverse routes to the hull
+
+At a free station on a strict wet parent, specify a transverse plane
+in the captured frame. The
+[section exit query](../user/reading_topography.md#can-the-probe-leave-sideways)
+tests the four signed directions of two orthogonal axes in that plane.
+For positive plane slope along the ray, divide the slack of each hull
+plane by its slope. The smallest positive ratio gives the first exit
+point. Check the closed segment against every expanded ball that can
+intersect its bounding box. A tangency anywhere on this segment blocks
+that direction. The original free hull patches identify the physical
+opening of a clear ray. Other orientations or bent paths remain
+possible when every tested direction is blocked.
+
 ## Capacity merge hierarchy
 
 The strict [capacity motif query](../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)

@@ -1195,6 +1195,16 @@ registered public feature would need its own spatial and relational evidence.
 
 ### Catalogue review
 
+**Public section exits, 21 December 2026.** The
+[five-milestone panel](public_section_exits_protocol.md) delivers
+positive local escape witnesses on the registered parent.
+Finite terminal passage and actual hull crossings can coexist with a
+separately verified enclosed interval. Keep the orientation, probe,
+destination patches and uncertainty explicit. Next qualify a
+connected-section or finite-slab readback where the sampled directions
+miss the path. Use the dry controls to review which physical wall
+and structural bank descriptors can be attached to a wet parent.
+
 Review each proposed public interpretation with the maintainer. The
 [hierarchy decision](taxonomy_architecture_decision.md#passage-and-confinement)
 retains the existing names and opening records. The [paired evidence](lattice_exposure.md)

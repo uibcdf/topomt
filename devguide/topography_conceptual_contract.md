@@ -68,6 +68,14 @@ sides, including those suppressed by reporting. Two distinct owners
 can both connect the same two faces. Preserve every such parent.
 The query does not add relations to the registry.
 
+The [section exit query](../docs/content/user/reading_topography.md#can-the-probe-leave-sideways)
+retains every sampled ray and the exact first hull point. A free
+segment identifies the original owning patches, including crossings
+that touch more than one patch. Terminal sets refer to these patches
+and can lie within one physical opening. The sampled result describes
+one station at a given normal. The evidence for continuous lateral
+enclosure across an interval needs its own support.
+
 The [point passage query](DFND/point_passage.md) follows the same
 finite space between specified probe centers. It can test which
 openings and routes remain accessible after blocking crossings.

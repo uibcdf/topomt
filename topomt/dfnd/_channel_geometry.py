@@ -40,6 +40,27 @@ def rounded(point):
     return tuple(F(round(x * scale), scale) for x in point)
 
 
+def _clear_segment(atlas, left, right, radius):
+    """Check the closed segment against every ball that can reach its box."""
+    low = tuple(
+        min(a // left[3], b // right[3]) - radius
+        for a, b in zip(left[:3], right[:3], strict=True)
+    )
+    high = tuple(
+        max(-(-a // left[3]), -(-b // right[3])) + radius
+        for a, b in zip(left[:3], right[:3], strict=True)
+    )
+    for i in atlas._box_sites(low, high):
+        c, w = atlas.xyz[i], atlas.weights[i]
+        if (
+            (start := power_numerator(left, c, w)) <= 0
+            or power_numerator(right, c, w) <= 0
+            or not clear_between_free_ends(left, right, c, start)
+        ):
+            return False
+    return True
+
+
 def _compare_clearance(left, right):
     """Compare radius minus distance without rounding square roots."""
     b, d = left
@@ -90,25 +111,7 @@ class ChannelGeometry:
         )
 
     def clear_edge(self, left, right):
-        atlas = self.atlas
-        radius = self._radius
-        low = tuple(
-            min(a // left[3], b // right[3]) - radius
-            for a, b in zip(left[:3], right[:3], strict=True)
-        )
-        high = tuple(
-            max(-(-a // left[3]), -(-b // right[3])) + radius
-            for a, b in zip(left[:3], right[:3], strict=True)
-        )
-        for i in atlas._box_sites(low, high):
-            c, w = atlas.xyz[i], atlas.weights[i]
-            if (
-                (start := power_numerator(left, c, w)) <= 0
-                or power_numerator(right, c, w) <= 0
-                or not clear_between_free_ends(left, right, c, start)
-            ):
-                return False
-        return True
+        return _clear_segment(self.atlas, left, right, self._radius)
 
     def path_is_clear(self, points):
         exact = [homogeneous(self.scaled(p)) for p in points]

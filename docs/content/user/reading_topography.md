@@ -1039,6 +1039,35 @@ locates each window. To establish a crossing, check that the same
 connected interior reaches the selected parts of both sides. To locate
 confinement, inspect where lateral escape is possible along the way.
 
+## Can the probe leave sideways?
+
+Choose a free point on the part of the route you want to inspect.
+Supply the local direction of travel as the section normal. The
+query tests four straight directions in that plane up to the first
+crossing of the atomic-center hull. It uses the probe and the atomic
+radii of the captured `shared_faces` result.
+
+```{code-block} python
+section_exits = topo.get_feature_section_exits(feature_id, [(position, tangent)])
+station = section_exits['stations'][0]
+for ray in station['rays']:
+    if ray['status'] == 'clear':
+        print(ray['hull_point_nm'], ray['opening_ids'])
+```
+
+The coordinates are in rational nm. A clear ray gives a concrete
+route out through its listed patches. An `unresolved` station can
+still reach the exterior by another direction or along a bent path.
+Use a wall or connected-section check when you need evidence of
+confinement over an entire interval.
+
+If you already selected the two ends of a route, pass their free
+patch IDs as `terminal_sides=(side_a, side_b)`. A transverse direction
+can reach one of these ends or a different opening. Two disjoint
+terminal portions can even lie in the same opening. A crossing
+touching patches with different roles reports `ambiguous`.
+[Compare the tube, groove and lattices in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#read-straight-exits-from-topography).
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

@@ -29,6 +29,12 @@ evaluation. Preserve the registered family. A [point-to-point route](point_passa
 and its alternative after blocking crossings are evaluations on that
 family. A successful bypass creates no new feature or mouth.
 
+The [section exit query](../../docs/content/user/reading_topography.md#can-the-probe-leave-sideways)
+records sampled straight exits on an existing wet feature. The
+physical opening and the role relative to a chosen terminal pair
+are distinct. A `Percolating` feature can report both sides within
+one physical opening, with every public mouth field left empty.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.
