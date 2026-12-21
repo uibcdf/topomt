@@ -60,5 +60,20 @@ The focused Python 3.14 run passed 82 tests with both strict capture
 backends available. It includes the new executable reader, the
 normal-reversal and tangency controls, and prior route, clipping,
 partition, opening and reporting regressions. Ruff, targeted mypy and
-the two offline indexes passed. Full-suite, platform and release tests
+the two offline indexes passed. The full tube reader ran separately
+and passed in 110.35 s. Full-suite, platform and release tests
 remain with the regular project checkpoint.
+
+The Sphinx build for `9d21ff0f9ec4a385d5f833dc32392ebebd12a39c`
+passed with warnings treated as errors. The local site check verified
+549 HTML pages and 240,231 local links with notebook execution
+disabled. The copied BenchLab download has the original digest.
+
+The wheel built from the same commit in a disposable checkout had
+SHA-256 `d93d043238b92266da36fc7133f909c2077486e5f67e253a1bdbdc84b3cf6e99`.
+The installed query reproduced four pieces without original hull access
+at tangency and one piece with 16 openings at the wider slab. The
+changed runtime modules matched the source bytes. The installed version
+and distribution metadata agreed on `0.5.0+1078.g9d21ff0f.dirty`. The
+generated `topomt/_version.py` was the only change in the wheel checkout.
+The temporary wheel, Rust build and HTML workspace were retired.
