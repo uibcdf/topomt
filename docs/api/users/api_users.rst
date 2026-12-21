@@ -70,6 +70,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Check four straight transverse directions to the finite hull at each station. Returns the actual exit patches and opening IDs and their roles for an optional terminal pair.
    * - ``topography.get_feature_section_access(feature_id, position, normal, slab_limits=None, include_boundary=False)``
      - Find the connected piece containing a station in a plane or slab. Returns original openings and access to the virtual caps. Request ``include_boundary=True`` on a slab to measure its curved wall by atom and read its neighbouring dry banks.
+   * - ``topography.get_feature_route_access(feature_id, route, intervals=None, include_boundary=False)``
+     - Check a supplied polyline and compare access to physical openings in transverse slabs along it. Returns access, arc-length bounds and optional wall and dry-bank measures for each interval.
    * - ``topography.get_feature_junction_candidates(feature_id)``
      - Graph hypotheses on strict parents with three or four physical openings. Returns candidate supports, terminal arms, corridors and ambiguity between different topologies.
    * - ``topography.evaluate_feature_junction(feature_id, center, alternatives)``

@@ -1,5 +1,6 @@
 import copy
 from collections.abc import Iterable, Iterator, Mapping
+from fractions import Fraction
 from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overload
 
 import molsysmt as msm
@@ -10,6 +11,7 @@ from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
+from topomt._private.arg_digestion.route_access import _route_access_arguments
 from topomt._private.arg_digestion.section_access import _section_access_arguments
 from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
@@ -139,6 +141,56 @@ class FeatureSectionAccess(TypedDict):
     boundary: NotRequired[SlabBoundary]
     status: Literal['reaches_hull', 'no_hull_access', 'unresolved', 'unavailable']
     reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _RouteAccessInterval(TypedDict):
+    segment_index: int
+    segment_fraction: list[str]
+    arc_start: tuple[Any, Any]
+    arc_end: tuple[Any, Any]
+    slab: _ConnectedSlab
+    normal: list[int]
+    station_nm: list[str]
+    status: Literal['reaches_hull', 'no_hull_access', 'unresolved', 'unavailable']
+    reason: str | None
+    piece_count: int
+    unassigned_piece_count: int
+    selected_piece_id: int | None
+    caps_reached: list[Literal['lower', 'upper']]
+    openings: dict[int, _SectionAccessOpening]
+    unresolved_hull_points: int
+    boundary: NotRequired[SlabBoundary]
+
+
+class _RouteAccessLengths(TypedDict):
+    route: tuple[Any, Any]
+    sampled: tuple[Any, Any]
+    no_hull_access: tuple[Any, Any]
+    reaches_hull: tuple[Any, Any]
+    unresolved: tuple[Any, Any]
+
+
+class FeatureRouteAccess(TypedDict):
+    """Connected support and opening witnesses along a supplied finite route."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['connected_route_access']
+    route_nm: list[list[str]]
+    endpoint_opening_ids: list[list[int]]
+    intervals: list[_RouteAccessInterval]
+    status: Literal['measured', 'unavailable']
+    reason: str | None
+    failure_index: int | None
+    length_intervals: _RouteAccessLengths | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -1900,6 +1952,69 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_route_clearance(
             getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id), route
+        )
+
+    @_route_access_arguments
+    def get_feature_route_access(
+        self,
+        feature_id: FeatureID,
+        route: Any,
+        *,
+        intervals: Iterable[tuple[int, float | Fraction, float | Fraction]]
+        | None = None,
+        include_boundary: bool = False,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureRouteAccess:
+        """Measure reachable hull openings across intervals of a supplied route.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured shared-face DFND result.
+        route : length quantity
+            Two or more Cartesian positions forming a polyline.
+        intervals : iterable of triples, optional
+            Zero-based segment index followed by increasing lower and upper
+            fractions in [0, 1]. The two interval endpoints define transverse
+            slab caps. Omit to read one full interval per segment.
+        include_boundary : bool, default=False
+            Measure the curved wall by atom and structural shores by bank
+            on each selected connected slab piece.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict support and point-location backend.
+
+        Returns
+        -------
+        FeatureRouteAccess
+            Arc positions, original hull openings and cap contacts for the
+            connected slab piece traversed by each checked interval. Lengths
+            are bounds on the unions along the route for each observation.
+            ``unresolved`` includes intervals that lack an interior station.
+            Access applies at the reported slab scale. Overlapping slabs
+            can establish different outcomes on the same part of a route.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid coordinates, interval bounds or options.
+        ValueError
+            An interval refers to an absent segment, or the feature has no
+            compatible capture.
+
+        Examples
+        --------
+        >>> profile = topo.get_feature_route_access('CHA-1', route)  # doctest: +SKIP
+        >>> profile['intervals'][0]['openings']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_route_access import _feature_route_access
+
+        return _feature_route_access(
+            self,
+            self.get_feature_by_id(feature_id),
+            route,
+            intervals,
+            backend,
+            include_boundary,
         )
 
     @_section_exit_arguments

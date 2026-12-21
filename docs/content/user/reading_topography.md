@@ -1117,6 +1117,51 @@ tetrahedron and can belong to several incident banks. The limiting
 contact area stays associated with the atom. [Compare the wall and
 dry support in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#identify-the-wall-and-dry-banks).
 
+## Compare access along a route
+
+Given a polyline of probe-center positions with length units, read how
+far the probe can travel toward the hull within different stretches.
+The query checks the entire route against the captured geometry. Each
+`(segment_index, lower_fraction, upper_fraction)` selects a stretch of
+one straight segment and fixes two transverse caps. Fractions run from
+0 to 1 and the first segment has index 0. Omit `intervals` to use one
+slab per segment.
+
+In the complete cubic lattice at a 1.875 Å probe radius, a straight lane
+from $x=-5$ to $x=5$ Å at $y=z=2.5$ Å joins two hull openings. These three
+nested intervals sample the middle of that lane.
+
+```{code-block} python
+from fractions import Fraction
+from topomt import pyunitwizard as puw
+
+route = puw.quantity([[-5, 2.5, 2.5], [5, 2.5, 2.5]], 'angstroms')
+half_widths = [Fraction(i, 32) for i in (5, 6, 7)]
+mid = Fraction(1, 2)
+profile = topo.get_feature_route_access(
+    feature_id, route,
+    intervals=[(0, mid - h, mid + h) for h in half_widths],
+    include_boundary=True,
+)
+print(profile['endpoint_opening_ids'])
+for interval in profile['intervals']:
+    print(interval['segment_fraction'], interval['status'], len(interval['openings']))
+print(profile['length_intervals']['no_hull_access'])
+```
+
+The two smaller windows isolate the lane. The larger window joins it to
+16 original hull openings. Each `openings` record describes the local
+window. `endpoint_opening_ids` describes where the complete route starts
+and ends, and `caps_reached` records contacts with virtual cutting planes.
+
+The length summary merges overlaps within each outcome. An overlapping
+stretch can contribute to both outcomes if two window sizes give
+different answers. A leg lying on the hull lacks an interior midpoint,
+so its sampled length is counted as `unresolved`. Read any optional wall
+and bank areas on their own intervals, where the sampled surfaces can
+overlap.
+[Compare the four route controls in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#compare-windows-along-one-route).
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

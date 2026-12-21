@@ -151,6 +151,16 @@ neighbors, clip the wet–dry polygons on the common subdivision and
 retain each polygon of positive area facing a wet tetrahedron occupied
 by that piece inside the slab.
 
+For a [supplied polyline](../user/reading_topography.md#compare-access-along-a-route),
+verify each segment against the captured hull and expanded atoms. The
+chosen interval on a segment lies wholly in the slab between its caps.
+Every point of the interval can follow the clear segment to its midpoint,
+so the same connected piece supplies the access result everywhere along
+that interval at that slab scale. The result retains the caps, physical
+openings and any unresolved ownership for each window. The length summary
+is measured along the polyline, merging overlapping intervals with the
+same outcome on each straight leg.
+
 ## Capacity merge hierarchy
 
 The strict [capacity motif query](../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)

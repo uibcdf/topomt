@@ -90,6 +90,14 @@ piece in the incident wet tetrahedron. Membership of a wall atom in a
 bank leaves its curved area attached to its original atom. Reaching a
 shore with the entire probe body requires the separate sweep evidence.
 
+The [route access query](DFND/route_access_profile_results.md) associates
+those observations with selected intervals of a verified polyline. Its
+result keeps the full route's endpoint opening IDs distinct from the
+opening witnesses and virtual caps of each slab. Merge interval overlaps
+when measuring length for an outcome. At overlapping scales, two
+different outcomes can cover the same stretch. Each measurement keeps
+its spatial support and the unmeasured intervals remain explicit.
+
 The [point passage query](DFND/point_passage.md) follows the same
 finite space between specified probe centers. It can test which
 openings and routes remain accessible after blocking crossings.

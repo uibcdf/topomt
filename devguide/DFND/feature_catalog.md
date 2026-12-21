@@ -47,6 +47,12 @@ the clipped structural shores. This evaluation applies to the same
 bounded piece. A bank can share atom IDs with one or more other banks,
 and curved wall can be present in a piece with zero shores.
 
+The [bounded route profile](route_access_profile_results.md) attaches
+the preceding measurements to a supplied route, one slab per requested
+interval. The reported access and surface areas depend on that interval's
+scale. Endpoint opening IDs identify the route and can differ from the
+original openings reachable inside a particular slab.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

@@ -677,9 +677,12 @@ four rays have no owned exit. The
 checks the selected piece more fully within a bounded window, with
 separate original hull and virtual cap incidence. The
 [slab boundary panel](slab_boundary_results.md) measures the curved
-wall and structural shores of that selected piece. Route-wide
-confinement, body reach on those shores and any future catalogue
-decision keep their independent acceptance checks.
+wall and structural shores of that selected piece. The
+[route profile panel](route_access_profile_results.md) verifies these
+measurements on explicit intervals, including nested windows whose
+conclusions differ with scale. Automatic interval and scale selection,
+body reach on those shores and any future catalogue decision keep their
+independent acceptance checks.
 
 **Done when** the evidence identifies the supported intervals, bypasses,
 ambiguities and counterexamples. Freeze each proposed classification

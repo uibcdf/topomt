@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from fractions import Fraction as F
-from functools import cache
+from functools import cached_property
 
 from topomt._ackredit import attributed
 
@@ -102,38 +102,72 @@ def _record_piece(points, locate, hull, caps, parent, patch_to_opening, openings
     return row
 
 
-@attributed('component_analysis')
-def _feature_section_access(
-    topo, feature, position, normal, slab_limits, backend, include_boundary=False
-):
-    data = getattr(topo, 'dfnd', None)
-    graph, key = _checked_graph(data)
-    _, parent = _parent(data, feature)
-    if include_boundary and slab_limits is None:
-        raise ValueError('Boundary areas require explicit slab limits')
-    network, probe = data.network, data.dfn.query.probe_radius
-    point = _coordinates_nm(position)
-    n = tuple(map(F, integer_plane(normal, F(0))[0]))
-    atlas = _probe_atlas(network, probe, backend)
-    sl, caps = _slab(n, point, slab_limits, atlas) if slab_limits else (None, ())
+class _SectionAccess:
+    """Reuse the checked graph, exact hull and ownership across a route profile."""
 
-    @cache
-    def locate(scaled):
-        return _locate_anchor(
-            data, graph, tuple(F(v, atlas.scale) for v in scaled), atlas
+    def __init__(self, topo, feature, backend):
+        self.topo = topo
+        self.feature = feature
+        self.data = getattr(topo, 'dfnd', None)
+        self.graph, key = _checked_graph(self.data)
+        _, self.parent = _parent(self.data, feature)
+        network, probe = self.data.network, self.data.dfn.query.probe_radius
+        self.atlas = _probe_atlas(network, probe, backend)
+        self._locations = {}
+        self.context = dict(
+            feature_id=feature.feature_id,
+            feature_type=feature.feature_type,
+            component_id=self.parent['id'],
+            component_key=self.parent['component_key'],
+            result_key=key,
+            mesh_key=_digest('mesh', (network.substrate_key, network.tetra_atoms)),
+            structure_index=getattr(self.data.input_context, 'structure_index', None),
+            probe_radius_nm=probe,
+            source_attribution=self.data.attribution,
         )
 
-    p = tuple(v * atlas.scale for v in point)
+    def scaled(self, p):
+        return tuple(v * self.atlas.scale for v in p)
+
+    def locate(self, scaled):
+        if scaled not in self._locations:
+            point = tuple(F(v, self.atlas.scale) for v in scaled)
+            self._locations[scaled] = _locate_anchor(
+                self.data, self.graph, point, self.atlas
+            )
+        return self._locations[scaled]
+
+    @cached_property
+    def hull(self):
+        return _hull(self.data.network, self.atlas)
+
+    @cached_property
+    def openings(self):
+        _, _, boundary = _incidence(self.graph, self.parent)
+        return _openings(self.topo, self.feature, self.graph, self.parent, boundary)
+
+    @cached_property
+    def patch_opening(self):
+        return {p: i for i, o in self.openings.items() for p in o['patch_ids']}
+
+    @cached_property
+    def shores(self):
+        from .slab_boundary import _shore_inventory
+
+        return _shore_inventory(self.data, self.graph, self.parent, self.openings)
+
+
+def _read_section_access(access, point, normal, slab_limits, include_boundary):
+    if include_boundary and slab_limits is None:
+        raise ValueError('Boundary areas require explicit slab limits')
+    n = tuple(map(F, integer_plane(normal, F(0))[0]))
+    atlas = access.atlas
+    sl, caps = _slab(n, point, slab_limits, atlas) if slab_limits else (None, ())
+    locate, parent = access.locate, access.parent
+    p = access.scaled(point)
     station = locate(p)
     out = dict(
-        feature_id=feature.feature_id,
-        feature_type=feature.feature_type,
-        component_id=parent['id'],
-        component_key=parent['component_key'],
-        result_key=key,
-        mesh_key=_digest('mesh', (network.substrate_key, network.tetra_atoms)),
-        structure_index=getattr(data.input_context, 'structure_index', None),
-        probe_radius_nm=probe,
+        **access.context,
         method='connected_section_access',
         position_nm=station['anchor_nm'],
         normal=list(map(int, n)),
@@ -141,7 +175,6 @@ def _feature_section_access(
         selected_piece_id=None,
         unassigned_piece_count=0,
         pieces={},
-        source_attribution=data.attribution,
     )
     if (
         station['fit'] != 'free'
@@ -152,11 +185,8 @@ def _feature_section_access(
             out, status='unavailable', reason='requires_free_interior_station_on_parent'
         )
 
-    hull, facets = _hull(network, atlas)
+    hull, facets = access.hull
     groups, selected, support = _pieces(atlas, facets, p, n, caps, include_boundary)
-    _, _, boundary = _incidence(graph, parent)
-    openings = _openings(topo, feature, graph, parent, boundary)
-    patch_to_opening = {i: oid for oid, o in openings.items() for i in o['patch_ids']}
     for i, points in enumerate(groups):
         owner = locate(points[0])['component_id']
         if i == selected and owner not in (None, parent['id']):
@@ -168,7 +198,13 @@ def _feature_section_access(
                 out['unassigned_piece_count'] += 1
             continue
         out['pieces'][i] = _record_piece(
-            points, locate, hull, caps, parent['id'], patch_to_opening, openings
+            points,
+            locate,
+            hull,
+            caps,
+            parent['id'],
+            access.patch_opening,
+            access.openings,
         )
     piece = out['pieces'][selected]
     status, reason = 'no_hull_access', None
@@ -181,6 +217,19 @@ def _feature_section_access(
 
         side, cells = support
         out['boundary'] = _slab_boundary(
-            data, graph, parent, openings, atlas, side, cells, caps, selected
+            access.data, access.shores, atlas, side, cells, caps, selected
         )
     return dict(out, status=status, reason=reason, selected_piece_id=selected)
+
+
+@attributed('component_analysis')
+def _feature_section_access(
+    topo, feature, position, normal, slab_limits, backend, include_boundary=False
+):
+    return _read_section_access(
+        _SectionAccess(topo, feature, backend),
+        _coordinates_nm(position),
+        normal,
+        slab_limits,
+        include_boundary,
+    )

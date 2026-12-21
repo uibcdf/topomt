@@ -163,6 +163,30 @@ reaches a further dry bank when the wider slab connects both side arms.
 contains the area intervals by source atom, original bank IDs and the
 clipped polygons with a free-center witness in each incident wet tetrahedron.
 
+## Compare windows along one route
+
+The [route query](../../user/reading_topography.md#compare-access-along-a-route)
+checks every segment of a supplied polyline. Within each selected
+interval, the probe can follow that clear segment to its midpoint. Every
+position along the interval therefore has access to the same original
+openings while it stays between the specified caps.
+
+| Route at the tested probe | What the selected windows show |
+| --- | --- |
+| Narrow dense tube at 1.4 Å | The terminal windows reach different physical openings. Eight central oblique windows reach both caps with no access to the hull, within the independently covered band. |
+| Surface groove at 1.4 Å | Three successive 3 Å windows reach the same upward opening. The measured central wall has 12 atoms and one incident dry bank. |
+| Four-arm crossing | The wider 0.30–0.50 Å window reaches two side arms. The nested 0.39–0.50 Å window has no access to the hull. The wide and narrow walls have 14 and 8 atoms respectively. |
+| Complete lattice at 1.875 Å | Two nested windows isolate the lane. The widest joins all four lanes and reaches 16 original openings. The full route has two distinct terminal openings. |
+
+The lattice windows with no hull access cover 3.75 Å of the route after
+merging their overlap. The wider window reaches the hull over its 4.375 Å
+stretch, which includes all of that shorter stretch. Each observation
+belongs to its window size.
+
+{download}`Route access and wall profiles <artifacts/local_exits_v1/route_access_profile_v1.json.gz>`
+contains the selected intervals, endpoint openings, exact length bounds
+and wall areas. Both strict backends reproduced it byte for byte.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

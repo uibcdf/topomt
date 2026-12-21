@@ -75,25 +75,19 @@ def _wet_carrier_witness(network, atlas, side, cells, tid, selected):
     return None
 
 
-def _shore_records(data, graph, parent, openings, atlas, side, cells, caps, selected):
+def _shore_inventory(data, graph, parent, openings):
+    """Prepare the original structural incidence shared by queried slabs."""
     banks = {bank.component_id: bank for bank in data.dfn.components.dry}
     by_tetrahedron = {
         int(t): bid for bid, bank in banks.items() for t in bank.node_indices
     }
     if not banks:
-        return {}, {}, banks
-    network = data.network
+        return {}, banks
     carriers, inventory = _contact_pieces(
-        network, data.dfn.query.probe_radius, graph, parent, openings
+        data.network, data.dfn.query.probe_radius, graph, parent, openings
     )
     source_tets = set(parent['tetrahedron_ids'])
-
-    @cache
-    def witness(tid):
-        return _wet_carrier_witness(network, atlas, side, cells, tid, selected)
-
     shores = {}
-    by_bank = defaultdict(dict)
     for pid, row in inventory.items():
         if row['kind'] != 'shore':
             continue
@@ -101,11 +95,22 @@ def _shore_records(data, graph, parent, openings, atlas, side, cells, caps, sele
             (r['tetrahedron_id'] for r in row['sides']),
             key=lambda tid: carriers[tid]['state'] == 'dry',
         )
-        if wet not in source_tets:
-            continue
+        if wet in source_tets:
+            shores[pid] = wet, dry, by_tetrahedron[dry], row['polygon_nm']
+    return shores, banks
+
+
+def _shore_records(network, inventory, atlas, side, cells, caps, selected):
+    @cache
+    def witness(tid):
+        return _wet_carrier_witness(network, atlas, side, cells, tid, selected)
+
+    shores = {}
+    by_bank = defaultdict(dict)
+    for pid, (wet, dry, bank_id, polygon_nm) in inventory.items():
         polygon = tuple(
             homogeneous(tuple(F(v) * atlas.scale for v in point))
-            for point in row['polygon_nm']
+            for point in polygon_nm
         )
         for plane in caps:
             if polygon:
@@ -119,7 +124,6 @@ def _shore_records(data, graph, parent, openings, atlas, side, cells, caps, sele
         lower, upper = _root(area2)
         if lower**2 == area2:
             upper = lower
-        bank_id = by_tetrahedron[dry]
         by_bank[bank_id][pid] = lower, upper
         shores[pid] = dict(
             dry_component_id=bank_id,
@@ -130,13 +134,14 @@ def _shore_records(data, graph, parent, openings, atlas, side, cells, caps, sele
             area_squared_nm4=str(area2),
             area=_measurement((lower, upper)),
         )
-    return shores, by_bank, banks
+    return shores, by_bank
 
 
-def _slab_boundary(data, graph, parent, openings, atlas, side, cells, caps, selected):
+def _slab_boundary(data, shore_inventory, atlas, side, cells, caps, selected):
     wall, carriers = _curved_wall(atlas, side, cells, selected, data.network)
-    shores, by_bank, banks = _shore_records(
-        data, graph, parent, openings, atlas, side, carriers, caps, selected
+    inventory, banks = shore_inventory
+    shores, by_bank = _shore_records(
+        data.network, inventory, atlas, side, carriers, caps, selected
     )
     incident = defaultdict(list)
     structural = {}

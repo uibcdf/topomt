@@ -131,6 +131,27 @@ def test_reader_reports_the_wall_of_one_lattice_lane():
     assert len(namespace['boundary']['wall']['atoms']) == 4
 
 
+def test_reader_compares_access_in_nested_route_windows():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.simple_cubic_lattice import model_at
+    from topomt import pyunitwizard as puw
+
+    topo, _, (parent,), _ = _capture(model_at(3), 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('## Compare access along a route', 1)[1]
+    fence = '```'
+    code = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(topo=topo, feature_id=parent.feature_id)
+    exec(compile(code, str(page), 'exec'), namespace)
+    profile = namespace['profile']
+    assert [len(r['openings']) for r in profile['intervals']] == [16, 0, 0]
+    assert [len(x) for x in profile['endpoint_opening_ids']] == [1, 1]
+    assert [
+        puw.get_value(q, to_unit='nm')
+        for q in profile['length_intervals']['no_hull_access']
+    ] == [0.375, 0.375]
+
+
 def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     result = run_reader_page('reading_topography.md')

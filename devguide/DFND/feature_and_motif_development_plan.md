@@ -1205,9 +1205,10 @@ destination patches and uncertainty explicit. The
 now checks turns, wider windows and absence of access in bounded
 cases. The [slab boundary panel](slab_boundary_results.md) attaches
 curved wall areas and structural shore incidence to that same connected
-piece. Reuse these observations when reviewing how to compare local
-confinement along a route, with the independent escape and dry controls
-visible.
+piece. The [route profile panel](route_access_profile_results.md) extends
+the same observations across chosen intervals along a verified route.
+Freeze how to choose window scales and how to identify terminal portions
+of an opening before assessing route-wide localization on new controls.
 
 Review each proposed public interpretation with the maintainer. The
 [hierarchy decision](taxonomy_architecture_decision.md#passage-and-confinement)

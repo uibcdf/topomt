@@ -494,3 +494,14 @@ shore. The groove has more curved wall than the confined tube over
 the same length, with an open route to the hull. Keep these controls
 when defining a rule along an entire route and when reviewing the
 reach of the probe body across a shore.
+
+## Connected route windows, 21 December 2026
+
+The [route comparison](../DFND/route_access_profile_results.md) transfers
+the slab observations to a verified polyline. It finds two terminal
+openings and eight locally enclosed oblique intervals on the dense tube,
+and repeats upward escape along a continuous strip of the groove. The
+crossing and complete lattice change their access result with slab width.
+For a route-wide interpretation, choose the scale and terminal-side
+policy with independent controls. The present interval data can be read
+directly from the original feature.
