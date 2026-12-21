@@ -39,7 +39,7 @@ is shared by the two replays and has SHA-256
 `3cadcfa19ca4c3b4608996d16fad7038662d9b9d9b9607ff49bd398a09440684`.
 The [following measurements](feature_and_motif_development_plan.md#catalogue-review)
 resolve connected transverse sections or slabs where the sampled rays
-miss an exit, and review the casing and contacts on dry support. This
+miss an exit, and review structural banks and their contacts. This
 panel qualifies the sampled result within stage 6. The stage remains
 open for those independent checks and the catalogue review.
 
@@ -48,3 +48,20 @@ backends, the exact hull tangency, the new reader example and the
 previous route, wall, passage and reporting checks. Ruff, scoped mypy
 and the two offline indexes passed. Full-suite, platform and release
 matrix checks stay with the regular project checkpoint.
+
+The full reader replay for the tube passed separately in 102.36 s.
+The strict Sphinx build at `053740190c39f4236dcadeeb8f0ffbf13d6646f1`
+passed with warnings treated as errors. The local site check verified
+549 HTML pages and 240,220 local links with notebook execution
+disabled. The copied download matched the original bytes. The two
+reader examples were executed by pytest.
+
+The wheel built in a disposable checkout of the same commit had
+SHA-256 `4b38600509063877c04811b43c06b61f527f7875f6834549cda0adb620635511`.
+It reproduced the edge witness at `(1/2,1/4,1/2) nm`, its two terminal
+roles and its one physical opening from the installed public query.
+The changed runtime modules matched the source bytes. The generated
+`topomt/_version.py` was the only modified file in the build checkout.
+The installed version and distribution metadata agreed on
+`0.5.0+1076.g05374019.dirty`. The disposable wheel, Rust build and HTML
+workspace were retired after these checks.
