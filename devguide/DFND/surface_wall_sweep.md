@@ -96,6 +96,26 @@ Ruff, targeted mypy and the report and findings indexes passed.
 The selected run covers this delivery. The complete suite and support
 matrix remain with the regular qualification checkpoint.
 
+### Installed package and HTML verification
+
+The wheel built from `2131a86fe1cd442cfcd9edbaf4aa1745856196df` in
+an isolated checkout reproduced both tied passes and the squared
+join height of `21/256 nm²` from the installed `Topography` query.
+The delivered modules matched their source bytes. The wheel version
+`0.5.0+1074.g2131a86f.dirty` reflects the build-generated
+`topomt/_version.py`, the sole changed file in that checkout.
+The installed version and distribution metadata agreed. Its wheel
+SHA-256 was
+`518880e6784d24a056123c3b9cb7f75a3069bc3e80e36cd47a770d12455b6a91`.
+
+The Sphinx build passed with warnings treated as errors. The local
+site check inspected 549 HTML pages and 240,206 local links with
+notebook execution disabled. It confirmed the reader's new anchor
+and the byte identity of the copied BenchLab result. The executable
+reader example was covered separately by pytest. The scratch wheel,
+Rust build, HTML and temporary dependencies were used for this
+validation and then retired.
+
 ## Replay
 
 ```bash
