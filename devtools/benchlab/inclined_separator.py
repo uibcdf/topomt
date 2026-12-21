@@ -105,14 +105,13 @@ def _score(model, atlas, ends, window, plane, support):
     )
 
 
-def select(
+def _search_context(
     model: Model,
     ends: tuple[F, F],
     window: tuple[F, F],
     *,
     backend: Literal['python', 'rust'],
-) -> dict:
-    """Return all supported x-z planes with a closed base and verified passage."""
+) -> tuple[list[Atom], ProbeAtlas, dict]:
     if not isinstance(model.domain, Box) or not (
         model.domain.lower[0] < ends[0] < ends[1] < model.domain.upper[0]
         and model.domain.lower[2] <= window[0] < window[1] <= model.domain.upper[2]
@@ -141,10 +140,19 @@ def select(
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
-    rows = [
-        _score(model, atlas, ends, window, plane, support)
-        for plane, support in sorted(_propose(sites, ends, window).items())
-    ]
+    return (
+        sites,
+        atlas,
+        dict(
+            component_id=component,
+            wall_atoms=[site.source_id for site in sites],
+            finite_route=dict(status=route['status'], route=route['route']),
+            source_attribution=data.attribution,
+        ),
+    )
+
+
+def _search_result(rows: list[dict], context: dict) -> dict:
     verified = [row for row in rows if row['status'] == 'verified']
     return dict(
         status='resolved'
@@ -154,11 +162,24 @@ def select(
         else 'unresolved',
         selected=verified,
         proposals=rows,
-        component_id=component,
-        wall_atoms=[site.source_id for site in sites],
-        finite_route=dict(status=route['status'], route=route['route']),
-        source_attribution=data.attribution,
+        **context,
     )
+
+
+def select(
+    model: Model,
+    ends: tuple[F, F],
+    window: tuple[F, F],
+    *,
+    backend: Literal['python', 'rust'],
+) -> dict:
+    """Return all supported x-z planes with a closed base and verified passage."""
+    sites, atlas, context = _search_context(model, ends, window, backend=backend)
+    rows = [
+        _score(model, atlas, ends, window, plane, support)
+        for plane, support in sorted(_propose(sites, ends, window).items())
+    ]
+    return _search_result(rows, context)
 
 
 def reference() -> dict:

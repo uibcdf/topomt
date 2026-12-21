@@ -49,6 +49,20 @@ def test_circle_pair_intersections_respect_both_metric_weights():
         assert z.lower == z.upper == F(1, 3)
 
 
+def test_translating_edges_create_their_own_contact_heights():
+    circle = study.Circle(0, F(0), F(0), F(1))
+    result = study._sweep_circles(
+        [circle], F(-1, 2), F(1, 2), F(-5, 4), F(5, 4), edge_slope=F(1, 2)
+    )
+    assert [row['height_nm'] for row in result['events']] == [
+        ['-1', '-1'],
+        ['-3/5', '-3/5'],
+        ['3/5', '3/5'],
+        ['1', '1'],
+    ]
+    assert [row['gap_count'] for row in result['bands']] == [1, 1, 0, 1, 1]
+
+
 def test_exact_window_endpoints_do_not_add_empty_bands():
     circle = study.Circle(0, F(0), F(1), F(1))
     result = study._sweep_circles([circle], F(-1, 2), F(1, 2), F(0), F(2))

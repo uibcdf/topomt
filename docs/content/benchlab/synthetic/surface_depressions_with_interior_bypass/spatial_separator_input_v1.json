@@ -1,0 +1,8 @@
+{
+  "schema": "topomt.benchlab.spatial-separator/1",
+  "base_input_sha256": "d78781de264553ed1e3e363fa4d3857eb01416d78a86610b0c69d6ff63de0174",
+  "walls": {
+    "mixed": {"x_at_zero_nm": "3/32", "yaw": "1/4", "lean": "1/8"},
+    "reserved": {"x_at_zero_nm": "7/64", "yaw": "-1/8", "lean": "-1/8"}
+  }
+}

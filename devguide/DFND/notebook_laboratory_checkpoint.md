@@ -215,8 +215,11 @@ verify the sweep on two supplied nonvertical planes and find
 gaps whose witnesses fail to connect the two basins. The
 [restricted plane search](oblique_separator.md#infer-the-lean-and-offset-in-a-prescribed-direction)
 recovers lean and offset in a family with a given horizontal
-direction, including a reserved opposite lean. Joint inference
-of direction and inclination and more general separators remain open.
+direction, including a reserved opposite lean. The
+[joint plane search](oblique_separator.md#infer-yaw-and-lean-together)
+recovers both angles and the offset for mixed walls with the
+same active transverse sides throughout the window. Footprint
+switches and more general separators remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

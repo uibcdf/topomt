@@ -62,7 +62,9 @@ exercise multiple verified planes. The
 supplied nonvertical planes. The
 [restricted plane search](#infer-the-lean-and-offset-in-a-prescribed-direction)
 recovers lean and offset along a supplied horizontal direction.
-Joint inference and nonplanar walls remain open. Public feature
+The [spatial search](#infer-yaw-and-lean-together) recovers both
+angles for planes with fixed transverse sides. Footprint
+switches and nonplanar walls remain open. Public feature
 promotion requires a separate study.
 
 ## Reproduction
@@ -368,9 +370,9 @@ The yawed control has eight proposals and no base cover using
 co-planar support. It retains a verified finite DFN route. The
 results qualify this search in the supplied horizontal direction
 and with a base that can be covered by wall sites whose centers
-lie exactly on the plane. Joint inference of horizontal
-direction and inclination and walls with dispersed atomic
-support require their own controls.
+lie exactly on the plane. The [joint search](#infer-yaw-and-lean-together)
+extends the first condition to two inferred angles. The
+requirement for co-planar support remains in this study.
 
 ```bash
 python -m devtools.benchlab.inclined_separator reference "$scratch/reference.json.gz"
@@ -394,4 +396,66 @@ suite and the Python matrix.
 | Reserved input | `3f51cc7222b5c0b24a3b18f029dab7e9a8d70ec9e01e0356d4bf64f3bafbcc4b` |
 | Independent reference | `ce3fa0a542e9fc3302d97bb95405922c299cca7e61ef454503f40c25596a3aad` |
 | Python and Rust observations | `4e5a0c934467606fbdceae8d0891e0b84c18fc88e9a06cb520dafbb7349480e0` |
+| Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
+
+## Infer yaw and lean together
+
+The [spatial separator study](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/spatial_separator.md)
+uses triples of positive-area wall atoms to propose exact
+planes, canonicalized to $x+b y+s z=c$. The witnesses lie on
+opposite sides throughout the search window. Only candidates
+that reach both transverse sides of the box over that whole
+window enter the sweep. At the lower limit the line must be
+covered by the candidate's co-planar wall atoms alone.
+
+The chart uses $u=y+k z$ with $k=bs/(1+b^2)$. Its orthogonal
+metric weights are $D=1+b^2$ and $W=1+s^2/(1+b^2)$.
+The footprint limits in $u$ are $y_\mathrm{min}+kz$ and
+$y_\mathrm{max}+kz$. At an edge the horizontal term in a
+circle equation depends affinely on height, so edge-contact
+heights come from a quadratic. Pair intersections use the same
+metric, with the bounds on $u-kz$ used to test the footprint.
+Each gap witness is mapped back into the full horizontal
+section before deciding which basins it connects.
+
+Each of the mixed, reserved, pure-yaw and pure-lean controls
+returns one verified plane. The mixed case has 41 proposals
+and the reserved case has 38. Of these, 13 and 9, respectively,
+switch or miss the transverse faces. The other rejected
+proposals lack full base coverage. The verified planes use
+atom IDs 5, 6, 7 and 17 and reproduce all three independent
+sphere contacts and five registered slab states for each
+mixed model.
+
+The added diagnostic at 3.056641 Å gives one plane gap
+per mixed wall. It belongs to the west basin in the first
+and to the east basin in the reserved model. The independent
+slab certificate and native section both separate the basin
+witnesses. This check is after the first reopening of the
+line in both sweeps. Full-height event tracking on the plane
+and connectivity in each complete slice have distinct
+evidentiary roles.
+
+```bash
+python -m devtools.benchlab.spatial_separator reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.spatial_separator observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.spatial_separator observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+In `MolI_dev@3.14` on one idle-priority CPU, the independent
+reference took 7.13 s. Observations for the four models took
+7.43 s with Python clipping and 7.05 s with Rust clipping.
+Each stage used less than 160 MiB peak RSS. The earlier
+restricted search and centered overhang replayed byte for byte.
+
+The scoped checkpoint passed 39 tests, Ruff, mypy and the Sphinx
+build. The regular validation checkpoint covers the full suite
+and Python matrix.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Mixed-column input | `f474e3def1975caae677dd275c0024a61c59216d1b6b8247d3a8cf1651d30e4` |
+| Independent reference | `ed7fbaf0108c8b1033e8fff84767fa925a50bbeaf3c7dc22452015436650ce78` |
+| Python and Rust observations | `2f597d50a02c3874b294480fce9636b43ccce1a66b57083ca96cab8f27f82c98` |
 | Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

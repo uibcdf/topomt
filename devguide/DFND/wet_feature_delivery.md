@@ -749,8 +749,11 @@ retains the distinction between a gap and a passage by locating
 the gap witness in the full section. The
 [restricted plane search](oblique_separator.md#infer-the-lean-and-offset-in-a-prescribed-direction)
 recovers an unknown lean and offset from positive-area wall
-atoms when the horizontal direction is supplied. Joint inference
-and more general separating supports still need a transfer.
+atoms when the horizontal direction is supplied. The
+[joint plane search](oblique_separator.md#infer-yaw-and-lean-together)
+recovers both angles and the offset on mixed walls with two
+fixed transverse sides. Footprint switches and more general
+separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

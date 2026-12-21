@@ -72,6 +72,8 @@ The [staggered overhangs](staggered_overhang.md) separate the local
 openings from end-to-end passage in a horizontal section.
 The [inclined overhangs](inclined_overhang.md) compare gaps along
 a moving line with passage through the full horizontal section.
+The [mixed separators](spatial_separator.md) test joint inference
+of direction, lean and position from wall atom triples.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -91,4 +93,5 @@ oblique_separator
 paired_overhang
 staggered_overhang
 inclined_overhang
+spatial_separator
 ```

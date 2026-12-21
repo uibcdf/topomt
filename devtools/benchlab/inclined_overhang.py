@@ -198,7 +198,13 @@ def _check_schedule(schedule: dict, ref: dict) -> list:
 
 def _section_row(model, atlas, ends, plane, z, gaps):
     offset, lean = plane
-    positions = [(x, F(0)) for x in ends] + [(offset - lean * z, y) for y in gaps]
+    return _section_membership(
+        model, atlas, ends, z, [(offset - lean * z, y) for y in gaps]
+    )
+
+
+def _section_membership(model, atlas, ends, z, witnesses):
+    positions = [(x, F(0)) for x in ends] + witnesses
     a, b, *pieces = raised._on_slice(
         model, atlas, raised._section(model, atlas, z), positions, z
     )

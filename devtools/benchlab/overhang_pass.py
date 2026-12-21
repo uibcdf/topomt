@@ -92,7 +92,7 @@ def _intersections(a, b, metric2, height_metric2):
         )
 
 
-def _candidate_events(circles, left, right, metric2, height_metric2):
+def _fixed_edge_events(circles, left, right, metric2, height_metric2):
     for c in circles:
         for y in {left, right} | ({c.y} if left <= c.y <= right else set()):
             radius2 = c.radius2 - metric2 * (y - c.y) ** 2
@@ -109,17 +109,50 @@ def _candidate_events(circles, left, right, metric2, height_metric2):
                         atoms=[c.site],
                     ),
                 )
+
+
+def _moving_edge_events(circles, left, right, metric2, height_metric2, edge_slope):
+    aa = height_metric2 + metric2 * edge_slope**2
+    for circle in circles:
+        reach = _sqrt(circle.radius2 / height_metric2, 128)
+        for sign in (-1, 1):
+            height = _exact(circle.z) + _exact(sign) * reach
+            relative = _exact(circle.y) - _exact(edge_slope) * height
+            if relative.upper >= left and relative.lower <= right:
+                yield height, dict(kind='extremum', atoms=[circle.site])
+        for edge in (left, right):
+            delta = edge + edge_slope * circle.z - circle.y
+            bb = metric2 * edge_slope * delta
+            cc = metric2 * delta**2 - circle.radius2
+            discriminant = bb**2 - aa * cc
+            if discriminant >= 0:
+                root = _sqrt(discriminant, 128)
+                for sign in (-1, 1) if discriminant else (1,):
+                    height = _exact(circle.z) + (
+                        _exact(sign) * root - _exact(bb)
+                    ) / _exact(aa)
+                    yield height, dict(kind='edge_contact', atoms=[circle.site])
+
+
+def _candidate_events(circles, left, right, metric2, height_metric2, edge_slope):
+    if edge_slope:
+        yield from _moving_edge_events(
+            circles, left, right, metric2, height_metric2, edge_slope
+        )
+    else:
+        yield from _fixed_edge_events(circles, left, right, metric2, height_metric2)
     for a, b in combinations(circles, 2):
         for y, height in _intersections(a, b, metric2, height_metric2):
-            if y.upper >= left and y.lower <= right:
+            relative = y - _exact(edge_slope) * height if edge_slope else y
+            if relative.upper >= left and relative.lower <= right:
                 yield height, dict(kind='circle_intersection', atoms=[a.site, b.site])
 
 
-def _events(circles, left, right, low, high, metric2, height_metric2):
+def _events(circles, left, right, low, high, metric2, height_metric2, edge_slope):
     rows = []
     boundary: dict[F, list[dict]] = {low: [], high: []}
     for height, data in sorted(
-        _candidate_events(circles, left, right, metric2, height_metric2),
+        _candidate_events(circles, left, right, metric2, height_metric2, edge_slope),
         key=lambda row: (row[0].lower, row[1]['atoms']),
     ):
         if height.upper < low or height.lower > high:
@@ -195,15 +228,24 @@ def _sweep_circles(
     *,
     metric2=F(1),
     height_metric2=F(1),
+    edge_slope=F(0),
     witness_field='witnesses_y_nm',
 ):
-    events, boundary = _events(circles, left, right, low, high, metric2, height_metric2)
+    events, boundary = _events(
+        circles, left, right, low, high, metric2, height_metric2, edge_slope
+    )
     rows = []
     bounds = [(low, low), *((a, b) for a, b, _ in events), (high, high)]
     for (_, bottom), (top, _) in pairwise(bounds):
         height = (bottom + top) / 2
+        shift = edge_slope * height
         witnesses = _gap_witnesses(
-            circles, height, left, right, metric2, height_metric2=height_metric2
+            circles,
+            height,
+            left + shift,
+            right + shift,
+            metric2,
+            height_metric2=height_metric2,
         )
         rows.append(
             dict(
