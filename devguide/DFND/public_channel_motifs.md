@@ -79,3 +79,11 @@ alternate unit system and input without captured geometry. Ruff, the
 selected mypy modules, report indexes and the warning-free Sphinx HTML
 build passed. The broader stage 6 qualification retains the full suite
 and supported Python matrix.
+
+An isolated Linux/Python 3.14 development wheel from producer
+`58db9cf5dbb47552e3fd578805787c40a48f1d29` passed the public Y example
+with the four expected extents. The installed import resolved to the
+wheel contents, and the embedded version matched the filename and
+metadata. The build used versioningit 2.3.0. Its generated version file
+was the only changed source in the build clone
+(wheel SHA-256 `87beea55e33ddf2b7326980cfdcc30b9b56dd93b5d10c35c2e5f969eef9da7c5`).
