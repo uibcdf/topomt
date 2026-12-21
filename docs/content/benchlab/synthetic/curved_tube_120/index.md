@@ -25,6 +25,9 @@ those fixed endpoints.
 With both ends free, the [widest route](../two_chamber_tube/opening_points.md)
 reaches the interior limit of 2.93295323 Å (rounded). See the
 [three simultaneous contacts](../two_chamber_tube/inspect_openings.ipynb).
+The [throat refinement](throat_refinement.md) finds the same sampled
+area minimum for two tangent scales and locates the minimum
+all-atom clearance farther along the route.
 
 The bend also tests whether a turn is mistaken for a three-terminal
 junction. At 1.4 Å the per-opening distance study keeps two terminal arms
@@ -50,4 +53,5 @@ are available for all 120 channel regions through
 
 system
 dfnd
+throat_refinement
 ```

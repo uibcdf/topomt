@@ -260,6 +260,50 @@ class FeatureAxialThroat(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class FeatureRouteClearance(TypedDict):
+    """Collision clearance and limiting positions on a supplied polyline."""
+
+    feature_id: FeatureID
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    method: Literal['polyline_clearance']
+    probe_radius_nm: float
+    route_nm: list[list[str]]
+    endpoint_opening_ids: list[list[int]]
+    limiting_positions: list[dict[str, Any]]
+    capacity_interval: tuple[Any, Any] | None
+    status: Literal['measured', 'unavailable', 'unresolved']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class FeatureJunctionCandidates(TypedDict):
+    """Junction hypotheses and their support on one captured strict DFN."""
+
+    feature_id: FeatureID
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['terminal_triple_hops']
+    openings: dict[int, dict[str, Any]]
+    regions: dict[int, dict[str, Any]]
+    crossings: list[dict[str, Any]]
+    topologies: list[dict[str, Any]]
+    topology_status: Literal['consistent', 'ambiguous'] | None
+    inference: dict[str, Any] | None
+    status: Literal['candidates', 'unavailable', 'unresolved']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _ClassVolume(TypedDict):
     status: Literal['bounded', 'unresolved', 'exact']
     volume: Any | None
@@ -1320,6 +1364,78 @@ class Topography(Mapping[str, BaseFeature]):
         return _feature_axial_throat(
             getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id)
         )
+
+    def get_feature_route_clearance(
+        self, feature_id: FeatureID, route: Any
+    ) -> FeatureRouteClearance:
+        """Measure the minimum all-atom clearance along a supplied polyline.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a captured shared-face DFND calculation.
+        route : length quantity
+            Two or more Cartesian positions in the captured frame, in
+            traversal order.
+
+        Returns
+        -------
+        FeatureRouteClearance
+            Bounds on the probe radius that fits along this route. Successful
+            measurements include every compatible limiting position and its
+            candidate atoms, with terminal positions flagged separately.
+            Positions use exact rational nm. A route parameter of 2.5 is
+            halfway from vertex 2 to vertex 3, starting at vertex 0.
+
+        Raises
+        ------
+        ValueError
+            Invalid positions or a parent that lacks compatible strict support.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_route_clearance('CHA-1', path)  # doctest: +SKIP
+        >>> result['capacity_interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_route_clearance import _feature_route_clearance
+
+        return _feature_route_clearance(
+            getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id), route
+        )
+
+    def get_feature_junction_candidates(
+        self, feature_id: FeatureID
+    ) -> FeatureJunctionCandidates:
+        """Compare candidate junctions in a parent with three or four openings.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a captured shared-face DFND calculation.
+
+        Returns
+        -------
+        FeatureJunctionCandidates
+            Candidate bands and the residual arms and corridors at each
+            graph width. Opening records include registered mouths where
+            available. Region witnesses are exact rational coordinates in
+            nm. Different junction counts, arm groups or connecting corridors
+            produce an ambiguous topology. The candidate extent uses whole
+            graph regions and can vary within one topology.
+
+        Raises
+        ------
+        ValueError
+            The feature and captured strict support do not match.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_junction_candidates('CHA-1')  # doctest: +SKIP
+        >>> result['topologies']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_junctions import _feature_junction_candidates
+
+        return _feature_junction_candidates(self, self.get_feature_by_id(feature_id))
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:
         """Trace a strict DFND parent to its carrier faces and free passages.

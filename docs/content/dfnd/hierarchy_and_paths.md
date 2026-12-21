@@ -224,6 +224,20 @@ compatible minima remain visible. This measurement describes the chosen
 axis. Three-dimensional chamber extent and the widest possible path
 require separate evidence.
 
+For a supplied polyline, [route clearance](../user/reading_topography.md#measure-clearance-along-a-route)
+checks the endpoints and the intervening segments at the captured probe.
+It minimizes the distance from every source sphere over each closed
+segment and retains possible tied positions. The associated radius
+bound describes the supplied route, with endpoint minima distinguished
+from interior minima.
+
+For three or four openings, [junction hypotheses](../user/reading_topography.md#inspect-candidate-junctions)
+use the graph region distances for each terminal triple. Candidate bands
+retain terminal incidence and interior corridors. Different topology
+signatures can preserve the same set of mouths, as in the paired forks.
+Graph regions supply coordinate witnesses and carrier atoms. Delimiting
+their physical fractions uses a separate spatial calculation.
+
 Native motifs are inspectable under the DFND result. Passing motif dictionaries
 onto a public feature does not establish general spatial subregion promotion or
 arbitrary parent/child relations. A chamber support, a measured path and a

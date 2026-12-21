@@ -788,6 +788,10 @@ Review each result against the [relation contract](../topography_conceptual_cont
 The first shipped scope is a [bounded axial throat](motif_extent_delivery.md#parent-id-measurement).
 It returns the extent on a checked chord between exactly two physical
 openings and gives a reason when that chord cannot yield a resolved motif.
+The [follow-up](motif_extent_delivery.md#refined-bend-spatial-junctions-and-public-queries)
+adds clearance on an explicit polyline and competing graph junctions
+for parents with three or four physical openings. The reserved
+qualification panel tests both operations at their declared scopes.
 
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment

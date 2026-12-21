@@ -37,6 +37,33 @@ def _interval_nm(lo, hi):
     return tuple(puw.quantity(v, 'nm') for v in _outward(lo, hi))
 
 
+def _steric_atoms(network):
+    return {
+        int(i): (tuple(map(F, xyz)), F(radius))
+        for i, xyz, radius in zip(
+            network.atom_indices_map,
+            network.atom_coords,
+            network.atom_radii,
+            strict=True,
+        )
+    }
+
+
+def _segment_sites(start, end, atoms):
+    vector = sub(end, start)
+    length2 = dot(vector, vector)
+    sites = []
+    for i, (position, radius) in atoms.items():
+        delta = sub(position, start)
+        projection = dot(vector, delta) / length2
+        sites.append(
+            _ChordSite(
+                i, projection, dot(delta, delta) - length2 * projection**2, radius
+            )
+        )
+    return length2, sites
+
+
 def _opening_axis(data, graph, comp, points):
     endpoints = []
     for oid in comp['opening_ids']:
@@ -149,10 +176,8 @@ def _feature_axial_throat(data, feature):
     )
     if len(opening_ids) != 2:
         return dict(result, status='unavailable', reason='requires_two_openings')
-    points = {
-        int(i): tuple(map(F, xyz))
-        for i, xyz in zip(network.atom_indices_map, network.atom_coords, strict=True)
-    }
+    atoms = _steric_atoms(network)
+    points = {i: record[0] for i, record in atoms.items()}
     ends = _opening_axis(data, graph, comp, points)
     if not ends or ends[0][0] == ends[1][0]:
         return dict(result, status='unavailable', reason='opening_centers_unassigned')
@@ -162,20 +187,7 @@ def _feature_axial_throat(data, feature):
         axis_nm=[_nm(start), _nm(end)],
         axis_sources=[left_source, right_source],
     )
-    vector = sub(end, start)
-    length2 = dot(vector, vector)
-    sites = []
-    for source_id, radius in zip(
-        network.atom_indices_map, network.atom_radii, strict=True
-    ):
-        i = int(source_id)
-        delta = sub(points[i], start)
-        projection = dot(vector, delta) / length2
-        sites.append(
-            _ChordSite(
-                i, projection, dot(delta, delta) - length2 * projection**2, F(radius)
-            )
-        )
+    length2, sites = _segment_sites(start, end, atoms)
     minima = [(site, max(F(0), min(F(1), site.parameter))) for site in sites]
     bounds = [(site, t, *site.clearance(t, length2)) for site, t in minima]
     lo, hi = min(r[2] for r in bounds), min(r[3] for r in bounds)

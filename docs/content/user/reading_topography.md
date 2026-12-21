@@ -121,6 +121,54 @@ chord that would block a stated, larger probe. Read this extent as a
 one-dimensional motif on the channel. Whole chambers require their own
 three-dimensional support.
 
+## Measure clearance along a route
+
+If you already have a route, give its ordered positions in the same
+coordinate frame as the feature. Here the two positions lie just
+inside the thin tube. You can add intermediate waypoints to follow
+a bend.
+
+```python
+route = puw.quantity([[0, 0, -6.5], [0, 0, 6.5]], 'angstroms')
+route_clearance = topography.get_feature_route_clearance(channel.feature_id, route)
+print(route_clearance['status'], route_clearance['capacity_interval'])
+for p in route_clearance['limiting_positions']:
+    print(p['position_nm'], p['atom_indices'], p['terminal'])
+```
+
+The query checks the full segments between the supplied positions.
+Each limiting position gives the atoms that could set the minimum
+clearance within the numerical bounds. The [bend study](../benchlab/synthetic/curved_tube_120/throat_refinement.md)
+shows why this clearance minimum and a minimum cross-sectional area
+can occur at different points along one route.
+
+## Inspect candidate junctions
+
+On a channel with three or four physical openings, use the parent ID
+to inspect candidate junctions and the arms or corridors between
+them. In the Y, a valid topology has one junction of degree three.
+
+```python
+branched = tpm.get_topography(
+    str(tpm.demo['synthetic']['branched_tube_y.pdb']),
+    method='dfnd', connectivity_policy='shared_faces',
+    probe_radius=puw.quantity(2.4, 'angstroms'),
+)
+(y_channel,) = branched.get_features(by='type', value='channel')
+junctions = branched.get_feature_junction_candidates(y_channel.feature_id)
+for hypothesis in junctions['topologies']:
+    print(hypothesis['degrees'], hypothesis['terminal_groups'])
+```
+
+The grouping refers to physical opening IDs. Use `openings` to
+recover their registered mouth IDs. For each candidate, `inference`
+gives its junction bands and the remaining arms and corridors.
+`regions` gives their witness coordinates and carrier atoms.
+Several boundaries can support the same topology. An `ambiguous`
+topology means that the graph supports different groupings or
+connections. The [paired forks and crossing](../benchlab/synthetic/paired_channel_junctions/physical_parts.md)
+show how spatial volumes help assess these alternatives.
+
 ## Can the probe go around a blockage?
 
 Fix two positions just inside the ends of the tube. Ask for a route

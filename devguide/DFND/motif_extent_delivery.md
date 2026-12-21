@@ -126,3 +126,68 @@ has SHA-256 `db0f54525d7c21ac9667fbb3de9fa6e5a3ca63478146c323fcdcb1b68d905773`.
 The next transfer is a checked curved route with section normals at
 more than one tangent scale. Compare the candidate locations and
 their incidence before selecting an internal boundary.
+
+## Refined bend, spatial junctions and public queries
+
+The [bend refinement](../../docs/content/benchlab/synthetic/curved_tube_120/throat_refinement.md)
+compares two secant scales at eight new planes. The refined area
+minima agree at 9.260 Å from the entry. The separate all-atom
+clearance minimum is at 13.490 Å. The measured route remains
+feasible. An attempt to rebuild the bend certificate exceeded
+180 CPU seconds. The completed replay reused the existing
+checked certificate identified in [bend sections](bend_sections.md)
+and took 86.03 s elapsed with 317,256 KiB peak RSS.
+
+The [physical-part comparison](../../docs/content/benchlab/synthetic/paired_channel_junctions/physical_parts.md)
+verifies the volume of every junction, arm and connector voxel,
+including parts of wet regions that extend across those roles.
+Two nearby junctions and a true four-arm crossing differ in
+physical incidence. On the Y, the independently checked caps
+retain their one-mouth associations while the unrefined and
+thinned graph regions give different extent errors. Whole-region
+assignment can miss a positive volume even when the graph
+correctly locates the terminal corridors.
+
+The [route reader](../../docs/content/user/reading_topography.md#measure-clearance-along-a-route)
+accepts an explicit polyline and returns its clearance and possible
+limiting positions. The [junction reader](../../docs/content/user/reading_topography.md#inspect-candidate-junctions)
+returns all supported cuts for its three- or four-opening parent.
+It separates a split in topology, such as one crossing or two
+linked forks, from changes of spatial support within a topology.
+The 3D partition in this study uses independently declared
+physical boundaries. These volumes qualify the case comparisons.
+A general selector for three-dimensional separating surfaces
+and registration of delimited pieces retain their own open gates.
+
+## Qualification of the delivered queries
+
+The [reserved panel](../../docs/content/benchlab/synthetic/junction_with_narrow_arm/motif_qualification.md)
+checks narrowed, rejoining and near-closure geometries. Python
+and Rust reproduce the same wet and dry identities and verified
+query decisions. On Ixtlilton in `MolI_dev@3.14`, one CPU and
+one worker, the junction query took 0.013 s after 0.48–0.52 s
+of detection for the narrowed arm. The two supplied routes of
+the rejoining arm took 0.41–0.42 s together after 0.27–0.31 s
+of detection. Registration took 0.001–0.011 s per result.
+The four-profile run took 4.27 s elapsed per backend and peaked
+at roughly 188,000 KiB RSS. These timings include no search for
+an optimal route. The physical-part replay took 75–83 s per
+backend and peaked at roughly 300,000 KiB RSS.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| [Refined bend](../../docs/content/benchlab/synthetic/curved_tube_120/throat_refinement_v1.json.gz) | `2f5935bec6d1700c49c975f2ad33c11ee90ed5245025cd4eb4dc58eebc06c618` |
+| [Junction parts](../../docs/content/benchlab/synthetic/paired_channel_junctions/physical_parts_v1.json.gz) | `031aaf2f1b15e0fcacc51dead84594e1277122436ff8ac0fd34c3f3874868f63` |
+| [Public qualification](../../docs/content/benchlab/synthetic/junction_with_narrow_arm/motif_qualification_v1.json.gz) | `388b21d268822df47a4c3af0c4e947c47856ea9c9c4d569d2eb732b182305282` |
+
+The bend replay accepts the existing certificate via
+`python -m devtools.benchlab.curved_throat_study bend.json.gz --certificate "$CERT"`.
+Other replays are `python -m devtools.benchlab.junction_physical_parts
+junctions.json.gz --backend python` and `python -m devtools.benchlab.motif_qualification
+qualification.json.gz --backend python`. Use a fresh output path and repeat
+the latter two with `--backend rust` when available.
+
+The panel qualifies the reported scope of these two queries. The
+feature and motif plan keeps the broader requirements for spatial
+selection, boundary relations, further transfers and coverage by
+feature family.

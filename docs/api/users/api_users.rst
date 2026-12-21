@@ -64,6 +64,10 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Also return the volume centroid, bounds, membership in the requested feature and a separate free probe position.
    * - ``topography.get_feature_axial_throat(feature_id)``
      - Clearance minimum and extent on a verified straight chord between two physical openings of a strict DFND parent. Reports why the motif is unavailable when the chord is blocked or the endpoints cannot be assigned.
+   * - ``topography.get_feature_route_clearance(feature_id, route)``
+     - All-atom bound on the probe radius along a supplied polyline, with candidate limiting atoms and positions. Use explicit length units in the captured frame.
+   * - ``topography.get_feature_junction_candidates(feature_id)``
+     - Graph hypotheses on strict parents with three or four physical openings. Returns candidate supports, terminal arms, corridors and ambiguity between different topologies.
    * - ``topography.dfnd.get_face_contacts()``
      - Full strict DFND subdivision with original faces, solid cells, dry contacts, blocked support, physical openings and passages for every owner.
    * - ``topography.get_channel_mouth_profile(channel_id)``

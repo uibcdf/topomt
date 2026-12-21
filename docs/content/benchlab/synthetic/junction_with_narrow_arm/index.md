@@ -26,6 +26,10 @@ constriction deep in the arm. The graph and cap results track its
 connection to the junction. The observations concern these fixed
 sections and this probe.
 
+The [public qualification](motif_qualification.md) uses the narrowed
+arm as a transfer case, alongside a rejoining route and a tube near
+closure.
+
 {download}`Intervention <input_v1.json>` ·
 {download}`Reference and predictions <observations_v1.json.gz>`
 
@@ -33,4 +37,5 @@ sections and this probe.
 :hidden:
 
 protocol
+motif_qualification
 ```

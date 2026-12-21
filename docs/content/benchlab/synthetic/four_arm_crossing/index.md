@@ -63,6 +63,9 @@ python -m devtools.benchlab.atomic_junction_reference four_arm_crossing referenc
 python -m devtools.benchlab.atomic_junction_study four_arm_crossing dfnd.json
 ```
 
+The [physical-part comparison](../paired_channel_junctions/physical_parts.md)
+quantifies volume shared by the central junction and its four arms.
+
 ```{toctree}
 :hidden:
 

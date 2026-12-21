@@ -284,6 +284,14 @@ can distinguish a blocked chord, competing minima and a resolved
 measurement. Three-dimensional chamber support requires independent
 extent and incidence evidence before registration.
 
+The [route clearance](../docs/content/user/reading_topography.md#measure-clearance-along-a-route)
+is an evaluation on one supplied polyline in the parent's captured frame.
+It preserves limiting positions, terminal status and radius bounds. The
+[junction reader](../docs/content/user/reading_topography.md#inspect-candidate-junctions)
+retains whole-region candidate partitions and groups them by their
+terminal arms and internal corridors. A graph alternative has physical
+opening and crossing IDs without acquiring a separate feature identity.
+
 ## 5. Molecular participants and geometric banks
 
 For [strict DFND contacts](DFND/strict_contact_contract.md), retain

@@ -593,6 +593,9 @@ support bound, connection and extent of this particular Y.
 For offline use, keep the {download}`common-plane notebook <common_planes.ipynb>`
 beside the {download}`section evidence <common_planes_v1.json.gz>`.
 
+The [three-dimensional comparison](../paired_channel_junctions/physical_parts.md)
+measures the overlap between the graph bands and the checked central piece.
+
 ```{toctree}
 :hidden:
 

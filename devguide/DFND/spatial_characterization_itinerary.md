@@ -21,7 +21,7 @@ The steps below subdivide open work. They earn no additional percentage.
 | [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | [Passed on analytic controls, gates and paired tubes](local_moments.md) |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | [Passed on the registered controls](shape_measurements.md) |
 | [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. Widest routes on the [bend](automatic_corridor.md) and [helix](helical_corridor.md), a [closed circuit](toroidal_circuit.md) and [connected sections](transverse_apertures.md). Localization and walls remain |
-| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Partial. The [straight tube](../../docs/content/benchlab/synthetic/two_chamber_tube/inferred_chambers.md) uses a detected throat to delimit both rooms. Shared-plane Y control passed. Wider localization and [public delivery](wet_feature_delivery.md) remain open. |
+| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Partial. The [motif delivery](motif_extent_delivery.md#refined-bend-spatial-junctions-and-public-queries) checks the bent route, the Y and both lattice cases. Wider spatial boundary selection and family-level [public delivery](wet_feature_delivery.md) remain open. |
 
 ### What we already have
 
@@ -426,8 +426,10 @@ a localized measurement.
 uses the normal plane at the detected axial throat to delimit both rooms
 in the paired meshes. The [implementation record](motif_extent_delivery.md#from-the-predicted-throat-to-both-rooms)
 includes comparisons with independently verified half-volumes and tracks
-the same selection when the channel splits. The next corridor transfer
-uses a checked curved route and compares possible section orientations.
+the same selection when the channel splits. The [bend transfer](motif_extent_delivery.md#refined-bend-spatial-junctions-and-public-queries)
+now checks two orientations on a supplied curved route. More general
+spatial delimitation requires testing whether a proposed section
+separates the relevant arms or allows a bypass around it.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

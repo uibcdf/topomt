@@ -79,6 +79,15 @@ individual and pooled volume intervals.
 The [motif extent audit](../two_chamber_tube/motif_extent_audit.md#the-connector-between-the-forks)
 compares the surviving cuts and reports stable, disputed and
 unassigned volumes separately.
+The [physical partition](physical_parts.md) measures every arm,
+both junctions and the intervening corridor, including fractions
+of wet regions that cross a boundary.
+
+```{toctree}
+:hidden:
+
+physical_parts
+```
 
 Replay the independent reference and native measurement from the checkout.
 

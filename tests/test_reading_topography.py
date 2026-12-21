@@ -59,6 +59,10 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['through']['other_patch_ids'] == []
     assert result['axial_throat']['axis_nm'] is not None
     assert result['axial_throat']['reason'] == 'blocked_chord'
+    assert result['route_clearance']['status'] == 'measured'
+    assert result['route_clearance']['limiting_positions']
+    assert result['junctions']['status'] == 'candidates'
+    assert [row['degrees'] for row in result['junctions']['topologies']] == [[3]]
     assert result['axis_access'] == ['open', 'enclosed']
     assert result['axis']['escape']['status'] == 'bracketed'
     mixed = result['mixed']
