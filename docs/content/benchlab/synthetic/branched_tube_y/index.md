@@ -605,6 +605,8 @@ The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#change-
 checks whether each three-arm candidate contains the graph witness and the independent origin.
 The [corridor geometry study](corridor_core.md) locates the junction using
 transverse sections and checks cuts around the resulting points.
+The [junction decision](junction_decision.md) measures the common
+extent at both probes and tests where this result transfers.
 
 ```{toctree}
 :hidden:
@@ -634,4 +636,6 @@ boundary_alternatives
 boundary_alternatives_protocol
 corridor_core
 corridor_core_protocol
+junction_decision
+junction_decision_protocol
 ```

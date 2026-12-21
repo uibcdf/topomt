@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 has [separate acceptance checks](#stage-5-evidence-and-remaining-decisions) for depth, routes, wall passes and spatial junctions. Stage 6 has already delivered selected parent queries and retains responsibility for public interpretation and feature registration. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | The [bounded junction delivery](junction_decision.md) passes on five three-mouth captures and supports review on the parent in stage 6. Stage 5 retains automatic physical boundaries for paired junctions and interior branch roots. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -30,19 +30,14 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 | Part of stage 5 | Verified scope | Remaining decision |
 | --- | --- | --- |
 | Depth tree | [Graph regressions](../../tests/test_bottom_up.py) recover equal peaks, tied passes and simultaneous joins. The [five-node tube](tube_core_fields.md) distinguishes its depth plateau from two capacity peaks. | Preserve this baseline in the junction comparison. |
-| Routes and bypasses | [Fixed-endpoint cuts](point_passage.md) distinguish a direct passage, a bypass and a returning arm. [Curved routes](turning_routes.md) traverse both doglegs and preserve the two-mouth abstention. | Associate each inferred corridor with its local junction, destination and any surviving bypass. |
+| Routes and bypasses | [Fixed-endpoint cuts](point_passage.md) distinguish a direct passage, a bypass and a returning arm. The [registered panel](junction_decision.md) associates the single junction with its three original arms and recovers the native connector between the two linked junctions. | Infer both return roots and their physical extents from the original capture. |
 | Surface passes | [The wall control](surface_pass.md) locates both passes on the designated surface. [The detached-wall control](interior_wall_join.md) supports a wet connection between the basins while excluding a wall-layer connection at the stated tolerance. | Keep the measured scope and the supplied supports explicit when reviewing a surface motif. |
-| Spatial junctions under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) | [Corridor fits](corridor_core_localization.md) pass both Y radii and abstain on the west dogleg. [Turning routes](turning_routes.md) pass both doglegs and miss the Y location budget at 2.35 Å. The two methods produce alternative physical extents. | Evaluate one inference rule on the registered controls. Report its location, original arm destinations, connected extent at the declared scale and unresolved alternatives. |
+| Spatial junctions under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) | The [bounded comparison](junction_decision.md) accepts the location, three destinations and connected common extent of the single junction on both Y profiles and three dogleg profiles. The matched crossing and linked pair pass their native topology and support checks. | Delimit multiple junctions and their connector with inferred physical cuts. Preserve the boundary alternatives and the merged graph candidate at coarser scale. |
 
-The next delivery is a single comparison on the existing Y, doglegs,
-two-mouth bend and paired junctions, with the existing blind and returning
-arms as specificity controls. Fix the candidate rule and comparison
-criteria before replay. Keep the registered tolerances and report each
-control as passed, failed or unresolved. For equally supported spatial
-partitions, keep the common volume, alternative extents and the reason
-the boundary remains uncertain. Use the result to decide what spatial scope
-can be qualified. Extend the panel only to resolve a specific uncertainty
-or to validate a rule revised using the existing cases.
+The [comparison](junction_decision.md#acceptance-and-remaining-scope)
+completes the bounded three-mouth scientific delivery. It also documents
+the supported topology and outstanding physical inference in the other
+five controls. Reuse the registered panel against those specific deficits.
 
 The stage 6 [public review](wet_feature_delivery.md#5-deliver-each-accepted-result-from-a-feature-id)
 can expose a qualified motif with its extent and uncertainty on the parent.
@@ -51,6 +46,13 @@ A separately registered child requires a supported relation under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## Where to resume implementation
+
+**Bounded junction decision, 21 December 2026.** The
+[panel](junction_decision.md) supports a result on an existing
+three-mouth parent with its original arms, common volume and
+admissible boundaries. Test parent readback for this bounded scope
+in stage 6. For stage 5, use the paired junction and side-arm controls
+to infer the remaining physical boundaries.
 
 **Turning routes and radius sensitivity, 21 December 2026.** The
 [turning-route study](turning_routes.md) localizes both doglegs at

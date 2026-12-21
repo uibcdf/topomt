@@ -447,8 +447,12 @@ transects. [Turning routes](turning_routes.md) recover both doglegs
 and expose the difference between a valid physical route and accurate
 core localization on the Y. Replaying fixed cut positions at a larger
 radius distinguishes the loss of a selected west section from
-branch closure. Compare wall support and route detour on the same
-captures and test the combined criterion on a reserved geometry.
+branch closure. The [combined decision](junction_decision.md)
+passes for a single three-mouth junction on both Y captures and
+three dogleg captures. Retain the connected common support and
+its alternative spatial boundaries for the parent-motif review.
+Infer the individual physical extents and roots on the paired
+and side-arm controls to extend that qualification.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

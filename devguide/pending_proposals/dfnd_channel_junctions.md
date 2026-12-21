@@ -1989,3 +1989,16 @@ cuts lose the selected west section. Recomputed cuts preserve the
 three mouths. Stage 5 remains partial. Compare route support against
 local wall evidence and check transfer to a reserved returning or
 blind arm before selecting an extent or registering containment.
+
+## Bounded acceptance on the existing panel, 2026-12-21
+
+The [junction decision](../DFND/junction_decision.md) qualifies a
+single three-mouth junction on five registered captures. Every
+accepted cut has direct arm incidence and the cuts share one
+connected common extent in each capture. In the other five
+controls, the native evidence distinguishes a crossing, paired
+forks, a blind attachment, a verified returning bypass and the
+matched bend. The paired and side-arm controls retain unresolved
+physical extent or root localization. Keep #179 partial for those
+deliveries. The bounded three-mouth result can be reviewed as a
+motif on its parent in stage 6.
