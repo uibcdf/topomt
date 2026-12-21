@@ -1094,6 +1094,29 @@ four pieces remain separate when the probe just touches a wall between
 them. A wider slab joins the pieces and reaches original openings.
 [Compare the connected controls in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#allow-a-turn-within-the-section).
 
+## What forms the wall of a passage segment?
+
+For a slab with explicit caps, add `include_boundary=True` to inspect
+the connected piece containing the station. The `wall` record gives the
+curved surface that bounds the probe center and the corresponding
+limiting contact area on each source atom. Both areas are in nm².
+
+```{code-block} python
+result = topo.get_feature_section_access(
+    feature_id, position, tangent, slab_limits=limits, include_boundary=True,
+)
+boundary = result['boundary']
+print(boundary['wall']['wall']['interval'])
+print(list(boundary['dry_banks']))
+```
+
+The `shores` are clipped mesh polygons between dry tetrahedra and wet
+tetrahedra occupied by the selected piece. Their areas describe that
+structural contact. An atom can contribute curved wall within a wet
+tetrahedron and can belong to several incident banks. The limiting
+contact area stays associated with the atom. [Compare the wall and
+dry support in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#identify-the-wall-and-dry-banks).
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

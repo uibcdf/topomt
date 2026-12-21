@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [sampled section exits](public_section_exit_results.md) and [connected section and slab access](connected_section_access_results.md). Route-wide confinement, dry-side interpretation and transfer beyond the coplanar chart retain separate checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md) and [slab wall and dry shore attribution](slab_boundary_results.md). Route-wide confinement, body reach and transfer beyond the coplanar chart retain separate checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,14 +47,23 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Physical wall and structural dry support, 21 December 2026.** The
+[slab boundary option](slab_boundary_results.md) associates each
+bounded piece with physically limiting sphere patches and original
+dry banks across clipped wet–dry faces. The central tube and groove,
+lattice lane and crossing distinguish wall area, enclosure and
+structural incidence. Reuse the data in comparisons along a route,
+and keep body reach and catalogue review attached to their own
+support.
+
 **Connected section and slab access, 21 December 2026.** The
 [parent query and panel](connected_section_access_results.md) reproduce
 the turns missed by straight rays, the blocked narrow slab at the
 crossing, and the change from four isolated lattice lanes to one piece
 reaching 16 original openings. Virtual cap contacts retain distinct
-identities. Next examine the correspondence between these measured
-intervals, the physical wall and structural dry contacts before any
-new catalogue interpretation.
+identities. The [boundary evaluation](slab_boundary_results.md)
+now matches the physical wall and structural contacts on selected
+slab controls.
 
 **Public section exit panel, 21 December 2026.** The
 [five milestones and results](public_section_exit_results.md) deliver an

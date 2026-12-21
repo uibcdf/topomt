@@ -78,7 +78,8 @@ its role relative to the selected ends. Use the
 when the probe may have to turn. Its scope is the selected piece in
 the supplied window, with contacts on the slab caps and original hull
 recorded separately. A missed straight witness leaves the question open. Wall
-fractions, projections, angular maps and probe-size comparisons can
+and [structural shore areas on the selected slab](slab_boundary_results.md)
+complement the escape result. Fractions, projections, angular maps and probe-size comparisons can
 inform interpretation. None supplies a universal promotion threshold.
 Routine DFND incurs no new work.
 

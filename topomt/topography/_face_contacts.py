@@ -351,6 +351,41 @@ class FeatureWallAreas(_SurfacePair):
     scientific_attribution: dict[str, Any]
 
 
+class _SlabWallAtomAreas(_SurfacePair):
+    incident_dry_bank_ids: list[str]
+
+
+class _SlabWallAreas(_SurfacePair):
+    atoms: dict[int, _SlabWallAtomAreas]
+
+
+class _SlabShore(TypedDict):
+    dry_component_id: str
+    dry_tetrahedron_id: int
+    wet_tetrahedron_id: int
+    wet_carrier_witness_nm: list[str]
+    polygon_nm: list[list[str]]
+    area_squared_nm4: str
+    area: _FreeArea
+
+
+class _SlabDryBank(TypedDict):
+    component_key: str
+    shore_ids: list[int]
+    dry_tetrahedron_ids: list[int]
+    shore_area: _FreeArea
+
+
+class SlabBoundary(TypedDict):
+    """Curved wall and structural shores of the selected connected slab piece."""
+
+    selected_piece_id: int
+    dry_adjacency: str
+    wall: _SlabWallAreas
+    shores: dict[int, _SlabShore]
+    dry_banks: dict[str, _SlabDryBank]
+
+
 class _AtomRole(_SurfacePair):
     kind: Literal['excluded', 'isolated', 'curve', 'patch']
     dimension: int | None

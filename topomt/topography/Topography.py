@@ -39,6 +39,7 @@ from ._face_contacts import (
     FeatureShoreCoverage,
     FeatureShoreReach,
     FeatureWallAreas,
+    SlabBoundary,
     SweptVolume,
 )
 
@@ -135,6 +136,7 @@ class FeatureSectionAccess(TypedDict):
     selected_piece_id: int | None
     unassigned_piece_count: int
     pieces: dict[int, _SectionAccessPiece]
+    boundary: NotRequired[SlabBoundary]
     status: Literal['reaches_hull', 'no_hull_access', 'unresolved', 'unavailable']
     reason: str | None
     source_attribution: dict[str, Any] | None
@@ -1962,6 +1964,7 @@ class Topography(Mapping[str, BaseFeature]):
         normal: Iterable[float],
         *,
         slab_limits: tuple[Any, Any] | None = None,
+        include_boundary: bool = False,
         backend: Literal['auto', 'python', 'rust'] = 'auto',
     ) -> FeatureSectionAccess:
         """Find original hull openings reachable within one section or slab.
@@ -1978,6 +1981,11 @@ class Topography(Mapping[str, BaseFeature]):
             Two Cartesian points whose projections onto the normal bracket
             the station strictly. They define the parallel caps. Omit the
             limits to restrict motion to the station plane.
+        include_boundary : bool, default=False
+            Measure the selected slab piece's curved wall and its
+            structural shores. Requires explicit slab limits. Each
+            shore belongs to a dry bank and faces a wet tetrahedron
+            containing a free center of the selected piece.
         backend : {'auto', 'python', 'rust'}, default 'auto'
             Strict support and point-location backend.
 
@@ -1987,7 +1995,8 @@ class Topography(Mapping[str, BaseFeature]):
             Connected pieces within the requested window and their original
             opening witnesses. The status refers to the piece containing
             the station. Virtual cap contacts are recorded separately.
-            Witnesses use exact rational nm.
+            Witnesses use exact rational nm. A requested slab boundary
+            includes areas in nm², original atom indices and bank IDs.
 
         Raises
         ------
@@ -2011,6 +2020,7 @@ class Topography(Mapping[str, BaseFeature]):
             normal,
             slab_limits,
             backend,
+            include_boundary,
         )
 
     @_section_arguments

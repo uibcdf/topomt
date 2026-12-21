@@ -31,10 +31,22 @@ def _slab_limits(value, caller=None):
         ) from exc
 
 
+def _include_boundary(value, caller=None):
+    if type(value) is bool:
+        return value
+    raise ArgumentError(
+        arg_name='include_boundary',
+        value=value,
+        caller=caller,
+        reason='Expected a boolean.',
+    )
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'position': _position('position'),
     'normal': _normal,
     'slab_limits': _slab_limits,
+    'include_boundary': _include_boundary,
     'backend': _backend,
 }

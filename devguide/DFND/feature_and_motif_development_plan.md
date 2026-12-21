@@ -1203,8 +1203,11 @@ separately verified enclosed interval. Keep the orientation, probe,
 destination patches and uncertainty explicit. The
 [connected-section and slab panel](connected_section_access_results.md)
 now checks turns, wider windows and absence of access in bounded
-cases. Use the dry controls to review which physical wall and
-structural bank descriptors can be attached to those wet supports.
+cases. The [slab boundary panel](slab_boundary_results.md) attaches
+curved wall areas and structural shore incidence to that same connected
+piece. Reuse these observations when reviewing how to compare local
+confinement along a route, with the independent escape and dry controls
+visible.
 
 Review each proposed public interpretation with the maintainer. The
 [hierarchy decision](taxonomy_architecture_decision.md#passage-and-confinement)

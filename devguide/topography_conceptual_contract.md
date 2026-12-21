@@ -83,6 +83,13 @@ parent. Return virtual cap contacts and witnesses to original hull
 openings separately. A conclusion about access within a slab stays
 at that scale. The same parent can occupy multiple pieces there.
 
+The [slab boundary evaluation](DFND/slab_boundary_results.md) reports the
+selected piece's curved wall by original atom and the clipped structural
+shores by original dry bank. A shore requires a witness of the selected
+piece in the incident wet tetrahedron. Membership of a wall atom in a
+bank leaves its curved area attached to its original atom. Reaching a
+shore with the entire probe body requires the separate sweep evidence.
+
 The [point passage query](DFND/point_passage.md) follows the same
 finite space between specified probe centers. It can test which
 openings and routes remain accessible after blocking crossings.

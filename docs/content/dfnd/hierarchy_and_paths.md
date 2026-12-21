@@ -143,6 +143,14 @@ which pieces can reach the original hull. A boundary witness resolves
 to the captured free patch and opening. Reaching a virtual cap
 describes longitudinal access within the selected slab.
 
+On a finite slab, the [optional boundary calculation](../user/reading_topography.md#what-forms-the-wall-of-a-passage-segment)
+integrates expanded-sphere patches from the power cells of the selected
+connected piece. Planar facets enter the signed-flux integral and the
+reported curved wall belongs to the spheres. For structural dry
+neighbors, clip the wet–dry polygons on the common subdivision and
+retain each polygon of positive area facing a wet tetrahedron occupied
+by that piece inside the slab.
+
 ## Capacity merge hierarchy
 
 The strict [capacity motif query](../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)

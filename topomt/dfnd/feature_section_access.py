@@ -42,22 +42,28 @@ def _slab(normal, position, limits, atlas):
     return description, bounds
 
 
-def _pieces(atlas, hull, position, normal, caps):
+def _pieces(atlas, hull, position, normal, caps, keep_cells):
     if not caps:
         plane = integer_plane(normal, dot(normal, position))
         section = atlas.polygon(_plane_polygon(hull, plane))
         groups = defaultdict(list)
         for point, label in section.labels.items():
             groups[label].append(point)
-        return [sorted(groups[p]) for p in section.pieces], section.pieces.index(
-            section.locate_free(position)
+        return (
+            [sorted(groups[p]) for p in section.pieces],
+            section.pieces.index(section.locate_free(position)),
+            None,
         )
 
     for plane in caps:
         hull = solid_clip(hull, plane)
-    side = _Side(atlas, _cells(atlas, hull))
-    return [[cartesian(v) for v in group] for group in side.groups], side.locate(
-        position
+    cells = _cells(atlas, hull)
+    saved = dict(cells) if keep_cells else None
+    side = _Side(atlas, cells if saved is None else saved.items())
+    return (
+        [[cartesian(v) for v in group] for group in side.groups],
+        side.locate(position),
+        (side, saved) if saved is not None else None,
     )
 
 
@@ -97,10 +103,14 @@ def _record_piece(points, locate, hull, caps, parent, patch_to_opening, openings
 
 
 @attributed('component_analysis')
-def _feature_section_access(topo, feature, position, normal, slab_limits, backend):
+def _feature_section_access(
+    topo, feature, position, normal, slab_limits, backend, include_boundary=False
+):
     data = getattr(topo, 'dfnd', None)
     graph, key = _checked_graph(data)
     _, parent = _parent(data, feature)
+    if include_boundary and slab_limits is None:
+        raise ValueError('Boundary areas require explicit slab limits')
     network, probe = data.network, data.dfn.query.probe_radius
     point = _coordinates_nm(position)
     n = tuple(map(F, integer_plane(normal, F(0))[0]))
@@ -143,7 +153,7 @@ def _feature_section_access(topo, feature, position, normal, slab_limits, backen
         )
 
     hull, facets = _hull(network, atlas)
-    groups, selected = _pieces(atlas, facets, p, n, caps)
+    groups, selected, support = _pieces(atlas, facets, p, n, caps, include_boundary)
     _, _, boundary = _incidence(graph, parent)
     openings = _openings(topo, feature, graph, parent, boundary)
     patch_to_opening = {i: oid for oid, o in openings.items() for i in o['patch_ids']}
@@ -166,4 +176,11 @@ def _feature_section_access(topo, feature, position, normal, slab_limits, backen
         status = 'reaches_hull'
     elif piece['unresolved_hull_points']:
         status, reason = 'unresolved', 'hull_opening_ownership_unresolved'
+    if support is not None:
+        from .slab_boundary import _slab_boundary
+
+        side, cells = support
+        out['boundary'] = _slab_boundary(
+            data, graph, parent, openings, atlas, side, cells, caps, selected
+        )
     return dict(out, status=status, reason=reason, selected_piece_id=selected)

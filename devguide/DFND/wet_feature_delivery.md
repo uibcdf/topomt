@@ -675,8 +675,10 @@ selected terminal portions. It reports an unresolved result where the
 four rays have no owned exit. The
 [connected section and slab panel](connected_section_access_results.md)
 checks the selected piece more fully within a bounded window, with
-separate original hull and virtual cap incidence. Route-wide
-confinement, regional dry interpretation and any future catalogue
+separate original hull and virtual cap incidence. The
+[slab boundary panel](slab_boundary_results.md) measures the curved
+wall and structural shores of that selected piece. Route-wide
+confinement, body reach on those shores and any future catalogue
 decision keep their independent acceptance checks.
 
 **Done when** the evidence identifies the supported intervals, bypasses,

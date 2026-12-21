@@ -484,3 +484,13 @@ tangency, then merge and reach 16 original openings at the wider cut.
 The qualification concerns the supplied windows. Keep #180 open
 for the attribution of physical walls and structural banks and
 for the catalogue review.
+
+## Slab wall and structural shores, 21 December 2026
+
+The [bounded comparison](../DFND/slab_boundary_results.md) recovers
+per-atom curved wall and exact clipped shore support on the selected
+piece. The confined lattice lane has four wall atoms and no structural
+shore. The groove has more curved wall than the confined tube over
+the same length, with an open route to the hull. Keep these controls
+when defining a rule along an entire route and when reviewing the
+reach of the probe body across a shore.

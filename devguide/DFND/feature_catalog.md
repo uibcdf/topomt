@@ -41,6 +41,12 @@ finite slab. It attaches a physical path-existence result to the
 given station and window, with original opening witnesses and virtual
 cap access.
 
+With [the slab boundary option](slab_boundary_results.md), a reader can
+inspect each source atom's curved area and the original dry banks of
+the clipped structural shores. This evaluation applies to the same
+bounded piece. A bank can share atom IDs with one or more other banks,
+and curved wall can be present in a piece with zero shores.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

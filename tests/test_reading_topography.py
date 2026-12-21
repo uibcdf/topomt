@@ -105,6 +105,32 @@ def test_reader_recovers_a_turned_path_at_the_crossing():
     assert len(namespace['selected']['openings']) == 2
 
 
+def test_reader_reports_the_wall_of_one_lattice_lane():
+    from fractions import Fraction as F
+
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.simple_cubic_lattice import model_at
+    from topomt import pyunitwizard as puw
+
+    topo, _, (parent,), _ = _capture(model_at(3), 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('## What forms the wall of a passage segment?', 1)[
+        1
+    ]
+    fence = '```'
+    code = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(
+        topo=topo,
+        feature_id=parent.feature_id,
+        tangent=(1, 0, 0),
+        position=puw.quantity([0, F(1, 4), F(1, 4)], 'nm'),
+        limits=tuple(puw.quantity([F(k, 16), 0, 0], 'nm') for k in (-3, 3)),
+    )
+    exec(compile(code, str(page), 'exec'), namespace)
+    assert namespace['result']['status'] == 'no_hull_access'
+    assert len(namespace['boundary']['wall']['atoms']) == 4
+
+
 def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     result = run_reader_page('reading_topography.md')

@@ -139,6 +139,30 @@ includes the physical opening witnesses, virtual cap contacts and
 the independent slab partitions. Both strict backends reproduced it
 byte for byte.
 
+## Identify the wall and dry banks
+
+Ask for [boundary areas of the chosen slab piece](../../user/reading_topography.md#what-forms-the-wall-of-a-passage-segment).
+The curved wall is the expanded-atom surface facing the allowed probe
+centers. A structural shore is a positive-area polygon shared by a dry
+tetrahedron and a wet tetrahedron occupied by the selected piece.
+
+| Slab at the tested probe | Original openings reached | Curved wall (Å²) | Wall atoms | Structural shores | Incident dry banks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tube, central 3 Å | 0 | 6.10058 | 22 | 10 | 1 |
+| Groove, central 3 Å | 1 | 33.04313 | 12 | 14 | 1 |
+| Complete lattice, one lane at tangency | 0 | 24.54369 | 4 | 0 | 0 |
+| Four-arm crossing, narrower slab | 0 | 1.55041 | 8 | 2 | 2 |
+| Four-arm crossing, wider slab | 2 | 7.55551 | 14 | 16 | 3 |
+
+The groove exposes more curved wall than the confined tube and still
+reaches its upper opening. The lattice lane has an enclosing atomic wall
+even though its wet tetrahedra have no incident dry bank. The crossing
+reaches a further dry bank when the wider slab connects both side arms.
+
+{download}`Slab wall and shore evidence <artifacts/local_exits_v1/slab_boundary_v1.json.gz>`
+contains the area intervals by source atom, original bank IDs and the
+clipped polygons with a free-center witness in each incident wet tetrahedron.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)
