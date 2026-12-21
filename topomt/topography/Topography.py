@@ -5,6 +5,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 import molsysmt as msm
 
 from topomt._private.arg_digestion.boundary_passage import _passage_arguments
+from topomt._private.arg_digestion.capacity_motifs import _capacity_arguments
 from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
@@ -575,6 +576,116 @@ class FeatureDepthMotifs(TypedDict):
     cores: list[_DepthCore]
     saddles: list[_DepthSaddle]
     cut: _DepthCut | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _RadiusLink(TypedDict):
+    larger_id: int
+    smaller_id: int | None
+    receiving_region_ids: list[int]
+    receiving_patch_ids: list[int]
+    reason: NotRequired[str]
+
+
+class _CapacitySupport(TypedDict):
+    id: int
+    witness_atom_indices: list[int]
+    witness_nm: list[str]
+
+
+class _CapacityRegion(_CapacitySupport):
+    region_ids: list[int]
+    opening_ids: list[int]
+    witness_region_id: int
+    core_ids: NotRequired[list[int]]
+
+
+class _CapacityOpening(_CapacitySupport):
+    component_id: int
+    patch_ids: list[int]
+    witness_patch_id: int
+
+
+class _CapacityCut(TypedDict):
+    probe_radius_nm: float
+    result_key: str
+    from_capture: bool
+    membership_complete: bool
+    unplaced_region_links: list[_RadiusLink]
+    regions: list[_CapacityRegion]
+    openings: list[_CapacityOpening]
+    source_attribution: dict[str, Any] | None
+
+
+class _RadiusMerge(TypedDict):
+    larger_ids: list[int]
+    smaller_id: int
+
+
+class _RadiusEvents(TypedDict):
+    complete: bool
+    links: list[_RadiusLink]
+    joins: list[_RadiusMerge] | None
+    first_seen_ids: list[int] | None
+
+
+class _CapacityEscape(TypedDict):
+    larger_id: int
+    smaller_id: int
+    opening_ids: list[int]
+
+
+class _CapacityRoute(TypedDict):
+    larger_component_ids: list[int]
+    region_ids: list[int]
+    crossings: list[_DepthCrossing]
+
+
+class _CapacityJoin(TypedDict):
+    smaller_component_id: int
+    larger_component_ids: list[int]
+    routes: list[_CapacityRoute]
+
+
+class _CapacityInterval(TypedDict):
+    larger_probe_nm: float
+    smaller_probe_nm: float
+    larger_result_key: str
+    smaller_result_key: str
+    intermediate_topology: Literal['unmeasured']
+    regions: _RadiusEvents
+    openings: _RadiusEvents
+    escapes: list[_CapacityEscape] | None
+    join_witnesses: list[_CapacityJoin] | None
+
+
+class _CapacityCore(TypedDict):
+    core_id: int
+    first_seen_component_id: int
+    first_seen_result_key: str
+    capacity_interval_nm: tuple[float, float | None]
+    first_join_interval_nm: tuple[float, float] | None
+    prominence_interval_nm: tuple[float, float | None] | None
+
+
+class FeatureCapacityMotifs(TypedDict):
+    """Sampled capacity cores and verified joins on a captured wet parent."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['sampled_probe_capacity']
+    status: Literal['resolved', 'unresolved']
+    openings: dict[int, _DepthOpening]
+    levels: list[_CapacityCut]
+    intervals: list[_CapacityInterval]
+    cores: list[_CapacityCore] | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -2508,6 +2619,58 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_depth_motifs(
             self, self.get_feature_by_id(feature_id), depth_cut_hops
+        )
+
+    @_capacity_arguments
+    def get_feature_capacity_motifs(
+        self,
+        feature_id: FeatureID,
+        probe_radii: Any,
+        *,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureCapacityMotifs:
+        """Follow capacity cores and joins back to a registered wet parent.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet feature from a captured shared-face calculation.
+        probe_radii : length quantity
+            Vector of distinct radii at or above the captured probe, with at
+            least one larger value. The original probe is included automatically.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict clipping backend for additional radius cuts and point location.
+
+        Returns
+        -------
+        FeatureCapacityMotifs
+            The original openings and each sampled subset of the parent, in
+            decreasing radius order. The bounds on branch appearance and
+            first interior join are in nm. The passing endpoint is the smaller
+            radius. A missing larger endpoint means a one-sided capacity bound.
+            Join witnesses give finite routes at the passing cut. Core IDs
+            belong to this sweep and cut-local IDs refer to the supplied result
+            keys. With incomplete component lineage the core inventory is
+            unresolved, with the observed cuts retained.
+
+        Raises
+        ------
+        ArgumentError
+            An input fails its public contract.
+        ValueError
+            Missing or inconsistent strict support, or an unsuitable radius range.
+        ArithmeticError
+            The reported join lacks a finite route in the receiving graph.
+
+        Examples
+        --------
+        >>> motifs = topo.get_feature_capacity_motifs('CHA-1', puw.quantity([2.2, 3.1], 'angstroms'))  # doctest: +SKIP
+        >>> motifs['cores']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_capacity_motifs import _feature_capacity_motifs
+
+        return _feature_capacity_motifs(
+            self, self.get_feature_by_id(feature_id), probe_radii, backend
         )
 
     def get_channel_mouth_profile(self, feature_id: FeatureID) -> ChannelMouthProfile:

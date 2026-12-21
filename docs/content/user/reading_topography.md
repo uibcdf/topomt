@@ -421,6 +421,38 @@ The [two-chamber tube](../benchlab/synthetic/two_chamber_tube/core_fields.md)
 shows how the deepest plateau can change when the mesh changes.
 A surface-pass interpretation additionally requires wall continuity.
 
+## Follow capacity cores as the probe radius changes
+
+Start with a wet feature at the smallest probe radius of interest.
+Supply larger radii to follow the parts of that feature that still
+admit the probe. The query includes the captured radius in the sweep.
+
+```python
+capacity = topography.get_feature_capacity_motifs(
+    channel.feature_id, puw.quantity([1.6, 1.8], 'angstroms'),
+)
+for sample in capacity['levels']:
+    print(sample['probe_radius_nm'], len(sample['regions']), len(sample['openings']))
+```
+
+`cores` records each lobe's sampled appearance, first interior
+join and bounded prominence. The prominence is the difference
+between the lobe's capacity and the radius at which it first joins
+another lobe. `intervals` keeps the original region and opening
+correspondences, gains of exterior access and a finite witness
+route at the passing radius of a join.
+
+The bounds for an observed transition give its passing radius
+and, when observed, a larger failing radius. A larger endpoint of
+`None` gives a one-sided capacity bound. A lobe with no sampled join
+has `first_join_interval_nm=None`. The sweep leaves geometry between
+samples unmeasured. `status='unresolved'` means that at least one
+required correspondence could not be established.
+
+The [two-chamber tube](../benchlab/synthetic/two_chamber_tube/core_fields.md#capacity-peaks-in-the-chambers)
+shows two lobes becoming available, opening separately to the
+outside, then joining inside the hull at a smaller probe radius.
+
 ## Can two pockets share a face?
 
 Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),

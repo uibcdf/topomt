@@ -117,6 +117,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
         for i in c['plateau_region_ids']
         if c['depth_hops'] == 9
     } == set(depths[result['pocket'].feature_id]['deepest_region_ids'])
+    capacity = result['capacity']
+    assert capacity['feature_id'] == channel.feature_id
+    assert [r['probe_radius_nm'] for r in capacity['levels']] == pytest.approx(
+        [0.18, 0.16, 0.14]
+    )
+    assert capacity['levels'][-1]['from_capture']
+    assert capacity['levels'][-1]['regions'][0]['region_ids'] == channel.region_ids
     assert result['gate_counts'] == {'POC-1': (4, 2, 6), 'POC-2': (4, 2, 6)}
     assert 0.0505 < result['shared_lo'] < result['shared_hi'] < 0.0798
     assert result['bodies']['overlap']['status'] == 'bounded'

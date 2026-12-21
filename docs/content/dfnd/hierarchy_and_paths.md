@@ -112,6 +112,19 @@ neither enough levels for this fit nor enough centers for PCA elongation.
 
 ## Capacity merge hierarchy
 
+The strict [capacity motif query](../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
+holds the captured hull and atomic radii fixed. Increasing the probe
+shrinks the free set by inclusion, so each larger-probe component
+belongs to at most one component at a smaller sampled radius.
+Location of a free witness establishes that membership. The sweep
+keeps the lineage ending at the captured parent and returns a
+sampled appearance and first join for each observed lobe. A join
+route uses the original wet regions, face patches and seams of the
+smaller cut. Independent opening tracks distinguish gaining a path
+to the exterior from joining another lobe inside.
+
+### Local-capacity hierarchy
+
 Inside each current component, the implementation processes its admitted
 internal transit edges in descending gate capacity. Basins carry their largest
 node residence capacity. When two basins join at capacity $R_{\rm join}$, a prominence-like

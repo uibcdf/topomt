@@ -11,7 +11,7 @@ from typing import Literal
 
 from devtools.benchlab import two_chamber_tube as tube
 from devtools.benchlab.geometric_votes import _write
-from devtools.benchlab.motif_qualification import _capture
+from devtools.benchlab.motif_qualification import _capture, _state
 from devtools.benchlab.probe_access_volumes import _sum, native_data
 from devtools.benchlab.probe_radius_tree import (
     _opening_id,
@@ -392,14 +392,18 @@ def _read(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def _observations():
+    raw = (tube.CASE / 'core_fields_observations_v1.json.gz').read_bytes()
+    if sha256(raw).hexdigest() != OBSERVATIONS:
+        raise ValueError('Changed core field observations')
+    return json.loads(gzip.decompress(raw))
+
+
 def public_depth(
     case: Literal['original', 'buried'], backend: Literal['python', 'rust']
 ):
     """Read the depth motif from Topography and verify the registered mesh control."""
-    raw = (tube.CASE / 'core_fields_observations_v1.json.gz').read_bytes()
-    if sha256(raw).hexdigest() != OBSERVATIONS:
-        raise ValueError('Changed core field observations')
-    frozen = json.loads(gzip.decompress(raw))['cases'][case]
+    frozen = _observations()['cases'][case]
     (expected,) = frozen['prediction']['fixed_depth'].values()
     radius = _read_input()['fixed_depth_probe_nm']
     model = fixture(radius, case)
@@ -444,10 +448,82 @@ def public_depth(
     )
 
 
+def public_capacity(
+    case: Literal['original', 'buried'], backend: Literal['python', 'rust']
+):
+    """Verify capacity bounds, finite route support and original parent scope."""
+    spec = _read_input()
+    radius = spec['fixed_depth_probe_nm']
+    model = fixture(radius, case)
+    topo, original, (channel,), _ = _capture(model, backend)
+    before, features = _state(topo, original), topo.to_records()
+    report = topo.get_feature_capacity_motifs(
+        channel.feature_id, puw.quantity(spec['probe_radii_nm'], 'nm'), backend=backend
+    )
+    observations = _observations()
+    frozen = observations['cases'][case]['prediction']
+    reference = observations['reference']
+    levels = report['levels']
+    if (
+        model.digest != frozen['model']
+        or report['status'] != 'resolved'
+        or _state(topo, original) != before
+        or topo.to_records() != features
+        or tuple((len(r['regions']), len(r['openings'])) for r in levels) != INVENTORY
+        or len(report['cores']) != 2
+    ):
+        raise ArithmeticError('Public capacity scope differs from the checked tube')
+    for low, high in zip(levels, frozen['tree']['levels'], strict=True):
+        if any(
+            low[k] != high[k] for k in ('probe_radius_nm', 'result_key', 'openings')
+        ):
+            raise ArithmeticError('Public radius cut differs from the frozen reference')
+        if [
+            {k: v for k, v in r.items() if k != 'core_ids'} for r in low['regions']
+        ] != high['regions']:
+            raise ArithmeticError('Public capacity cut differs in finite wet support')
+    births, escapes, joins = [], [], []
+    for interval in report['intervals']:
+        bracket = (interval['smaller_probe_nm'], interval['larger_probe_nm'])
+        for key, name, table in (
+            ('first_seen_ids', 'peak_clearance_nm', births),
+            ('escapes', 'terminal_clearance_nm', escapes),
+            ('join_witnesses', 'throat_clearance_nm', joins),
+        ):
+            found = (
+                interval['regions'][key] if key == 'first_seen_ids' else interval[key]
+            )
+            if found:
+                lo, hi = map(F, reference[name])
+                if not F(bracket[0]) < lo <= hi <= F(bracket[1]):
+                    raise ArithmeticError(f'Public interval does not enclose {name}')
+                table.append(dict(radius_interval_nm=bracket, events=found))
+    if (len(births), len(escapes), len(joins)) != (1, 1, 1):
+        raise ArithmeticError('Expected one sampled interval for each event family')
+    if [len(row[0]['events']) for row in (births, escapes, joins)] != [2, 2, 1]:
+        raise ArithmeticError('The public event inventory differs from the reference')
+    return dict(
+        schema='topomt.benchlab.public-capacity-motifs/1',
+        mesh=case,
+        observations_sha256=OBSERVATIONS,
+        result_key=report['result_key'],
+        mesh_key=report['mesh_key'],
+        cores=report['cores'],
+        levels=[
+            {k: v for k, v in row.items() if k != 'source_attribution'}
+            for row in levels
+        ],
+        births=births,
+        escapes=escapes,
+        joins=joins,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        'stage', choices=('reference', 'prediction', 'score', 'public-depth')
+        'stage',
+        choices=('reference', 'prediction', 'score', 'public-depth', 'public-capacity'),
     )
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--case', choices=CASES, default='original')
@@ -464,6 +540,11 @@ if __name__ == '__main__':
         _write(
             args.scratch / f'{prefix}.public_depth.json.gz',
             public_depth(args.case, args.backend),
+        )
+    elif args.stage == 'public-capacity':
+        _write(
+            args.scratch / f'{prefix}.public_capacity.json.gz',
+            public_capacity(args.case, args.backend),
         )
     else:
         _write(

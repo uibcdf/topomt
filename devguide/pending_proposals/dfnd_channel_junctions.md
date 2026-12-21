@@ -2056,3 +2056,11 @@ recovers the plateau on both meshes of the tube and the two parallel
 passes at the blind arm's tied depth join. Regions, original mouths
 and crossings resolve on the captured result. Retain the distinct
 capacity and wall-continuity checks for their corresponding motifs.
+
+## Sampled capacity cores on the public parent, 2026-12-21
+
+The [two-mesh public replay](../DFND/tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
+records two sampled capacity cores, their separate exterior access
+and the interior join. The smaller passing cut retains a finite
+witness route. Further localization of a limiting throat and the
+surface-pass qualification keep their own geometric evidence.

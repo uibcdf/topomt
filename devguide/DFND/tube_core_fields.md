@@ -108,3 +108,42 @@ A Linux/Python 3.14 development wheel from source commit
 example from an isolated install. The wheel metadata and generated
 version agreed, and the motif implementation matched the committed
 sources (SHA-256 `20c1f396832615deef4e1295a2168ff901420f028c2eebc5a5f8d30e95753238`).
+
+## Registered capacity motifs and interior joins
+
+The [public query](../../docs/content/user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
+retains the branches inside one captured parent. Every larger
+region belongs wholly to one smaller region because the strict
+free sets are nested. Locate one of its free witnesses to establish
+the receiving owner, working upward from the captured cut to fix
+scope. Keep physical openings in a separate lineage. Report the
+first gain of exterior access for a previously enclosed branch.
+
+On descending through the sampled cuts, first appearances define
+the observed cores. A later join has a smaller passing radius and
+a larger failing radius. Compute conservative prominence bounds by
+subtracting the join bracket from the capacity bracket. A core
+already present at the largest radius has a one-sided capacity
+bound. A sweep ending before a join reports its observed extent
+through the captured radius. Representative routes verify the
+receiving finite connection. Exact limiting paths and additional
+events between cuts require further localization.
+
+Both meshes recover two lobes in (3.08, 3.09] Å, two gains of
+exterior access in (2.78, 2.85] Å and one interior join in
+(2.15, 2.20] Å. Each prominence is bounded within 0.88 to 0.94 Å
+to the displayed precision. The three-crossing and zero-crossing
+join witnesses both recover the same event. The reprobes reuse each
+mesh and preserve its wet, dry and public capture.
+
+Run `python -m devtools.benchlab.tube_core_fields public-capacity "$scratch" --case original`
+and repeat with `--case buried` and with `--backend rust`. All
+four replays took about 11 seconds combined on one CPU, with
+peak RSS below 167 MiB. Python and Rust produced identical
+[replay receipts](../../docs/content/benchlab/synthetic/two_chamber_tube/public_capacity_motifs_v1.json.gz)
+with SHA-256 `918e2279edcb8715ab03d9b1d90e81ea8f40b60c2a3f9122e98cc0e134f650d5`.
+
+The focused run passed 54 tests. It included the public reader example,
+the earlier radius-tree replay, a captured lobe whose join lies below
+its sweep, unresolved membership, depth motifs and the channel controls.
+The source type checks and Sphinx HTML build passed.

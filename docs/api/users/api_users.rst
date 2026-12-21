@@ -74,6 +74,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Infer motifs on a strict Channel, including junctions, linked forks and side arms, with physical support and optional volumes.
    * - ``topography.get_feature_depth_motifs(feature_id, depth_cut_hops=None)``
      - Read connected depth maxima, saddle passes and crossing support. An optional integer cut gives connected groups at or above that depth.
+   * - ``topography.get_feature_capacity_motifs(feature_id, probe_radii)``
+     - Follow clipped support within one captured parent through larger probe radii. Returns sampled capacity bounds, first joins, exterior access and finite witness routes.
    * - ``topography.get_feature_section_partition(feature_id, position, normal)``
      - Block the free planar patch containing an interior station and check which pieces and original openings remain connected. Request bounded per-region volume contributions with ``include_volumes=True``.
    * - ``topography.get_feature_joint_partition(feature_id, sections)``

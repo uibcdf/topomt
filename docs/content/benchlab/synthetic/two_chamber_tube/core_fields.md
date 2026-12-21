@@ -19,6 +19,21 @@ inside the tube between the 2.20 and 2.15 Å samples. This agrees
 with the independent power-cell validator at all six sampled
 radii. The geometric limit for the join is 2.17830 Å.
 
+The [public capacity motif query](../../../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
+recovers these events directly from the channel registered at
+2.15 Å. The bounds are the same on both meshes.
+
+| Sampled event | Radius interval (Å) |
+| --- | --- |
+| Appearance of each lobe | (3.08, 3.09] |
+| Access from each lobe to its own mouth | (2.78, 2.85] |
+| First communication inside the hull | (2.15, 2.20] |
+
+At 2.15 Å the original mesh supplies a route with three
+crossings between the two witnesses. In the mesh with buried balls
+those witnesses fall in the same wet region. Both routes verify
+the interior join at the passing radius.
+
 ## Hop depth peaks at the throat
 
 At 2.15 Å, the narrow middle point belongs to the deepest plateau
@@ -51,6 +66,7 @@ lobes return undefined depth.
 {download}`Input and sample radii <core_field_input_v1.json>` ·
 {download}`Recorded observations <core_fields_observations_v1.json.gz>` ·
 {download}`Public depth motifs on both meshes <public_depth_motifs_v1.json.gz>` ·
+{download}`Public capacity motifs, access and interior joins <public_capacity_motifs_v1.json.gz>` ·
 [Study protocol](core_fields_protocol.md).
 
 ```{toctree}

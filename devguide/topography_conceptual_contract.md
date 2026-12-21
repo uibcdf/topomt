@@ -46,6 +46,13 @@ deeper groups. At a chosen cutoff a group can contain several core IDs.
 These are graph motifs on a particular mesh and captured probe radius.
 Surface interpretation needs its own wall support.
 
+The [capacity motif query](../docs/content/user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
+scopes a strict probe-radius sweep to one captured wet parent. It
+retains the sampled lobes, their shape supports and bounds on the
+radii of first appearance and first interior join. Lobe identities
+belong to the sweep. Opening lineage, gained exterior access and the
+evidence of finite interior passage are recorded separately.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both
