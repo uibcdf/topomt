@@ -47,9 +47,9 @@ gives 1.102683 Å³ of differently assigned role volume, compared with
 0.758055 Å³, compared with a 3.563484 Å³ minimum from whole-region
 assignment. The two controls support assigning physical pieces
 to a straight connector and its junctions at specified scales.
-The remaining stage 5 side-arm work must establish roots and
-cut supports when an arm has an interior end or returns to the
-same channel. A curved connector is outside the tested scope.
+The [side-root follow-up](inferred_side_roots.md) qualifies
+interior ends and return attachments on a straight through corridor.
+A curved connector is outside the tested scope.
 
 ## Replay
 

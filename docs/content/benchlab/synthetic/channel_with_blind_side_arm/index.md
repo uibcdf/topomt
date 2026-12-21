@@ -118,6 +118,8 @@ from the 20 outside every simple through route (depth 7).
 The [blocked main passage](../channel_with_rejoining_side_arm/index.md#can-the-side-arm-bypass-a-blockage)
 tests all four gate arrangements. The blind arm remains reachable
 from one end but cannot carry the probe to the other.
+The [inferred-root study](inferred_roots.md) locates the single
+attachment and measures the side-arm volume from the strict channel.
 
 ```{toctree}
 :hidden:
@@ -125,4 +127,6 @@ from one end but cannot carry the probe to the other.
 protocol
 side_arms
 bottom_up
+inferred_roots
+inferred_roots_protocol
 ```

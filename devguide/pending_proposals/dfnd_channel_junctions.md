@@ -2015,3 +2015,15 @@ roles from the reference, compared with 3.671294 Å³ for the retained
 whole-region assignment. The matched crossing keeps a single junction.
 The next stage 5 acceptance test localizes roots on the blind and
 returning arm controls.
+
+## Inferred side roots and stage 5 acceptance, 2026-12-21
+
+The [side-root replay](../DFND/inferred_side_roots.md) recovers the
+one- and two-attachment states, including the opposite root after
+filling one window. With both windows filled the distal volume remains
+enclosed on its own. At the selected aperture plane the measured
+side piece contains the independent reference with at most
+0.131 Å³ of excess on these controls. The matched bend abstains.
+The [acceptance record](../DFND/notebook_laboratory_checkpoint.md#stage-5-evidence-and-remaining-decisions)
+completes stage 5 for the declared static panel. Keep this report
+for follow-up on scope transfer and stage 6 public interpretation.

@@ -24,3 +24,5 @@ The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-ot
 uses this bend as its two-mouth abstention control.
 The [turning-route study](../unequal_arm_junction/turning_routes.md)
 repeats the control with routes allowed to bend.
+The [side-arm study](../channel_with_blind_side_arm/inferred_roots.md)
+also abstains when the two approaches cannot define a straight main axis.

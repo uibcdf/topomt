@@ -90,3 +90,7 @@ python -m devtools.benchlab.side_arm_study rejoined dfnd.json --backend rust
 ```
 
 The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) blocks both planar patches simultaneously and repeats the test after moving and enlarging a wall atom.
+
+The [inferred-root study](../channel_with_blind_side_arm/inferred_roots.md)
+finds both attachments from the channel and measures the distinct
+side volume before and after closing one gate.

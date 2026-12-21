@@ -21,7 +21,7 @@ The steps below subdivide open work. They earn no additional percentage.
 | [2. Measure local moments](#2-measure-local-moments) | Where is the free volume inside each carrier? | Integrals for each region and its clipped parts, with error bounds | [Passed on analytic controls, gates and paired tubes](local_moments.md) |
 | [3. Describe a region of interest](#3-describe-a-region-of-interest) | Which shape descriptors survive subdivision? | Centroid, principal spreads and resolved directions on fixed supports | [Passed on the registered controls](shape_measurements.md) |
 | [4. Follow a corridor](#4-follow-a-corridor) | Where can a probe travel and what surrounds that route? | Checked paths, transverse profiles and wall support | Partial. Widest routes on the [bend](automatic_corridor.md) and [helix](helical_corridor.md), a [closed circuit](toroidal_circuit.md) and [connected sections](transverse_apertures.md). Localization and walls remain |
-| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | Partial. The [motif delivery](motif_extent_delivery.md#refined-bend-spatial-junctions-and-public-queries) checks the bent route, the Y and both lattice cases. Wider spatial boundary selection and family-level [public delivery](wet_feature_delivery.md) remain open. |
+| [5. Locate and review motifs](#5-locate-and-review-motifs) | Can the spatial evidence distinguish a chamber, a fork and a surface opening? | Compared predictions, retained alternatives and a decision for each result | The [declared static panel](notebook_laboratory_checkpoint.md#stage-5-evidence-and-remaining-decisions) is qualified. Wider spatial boundary selection and family-level [public delivery](wet_feature_delivery.md) remain open. |
 
 ### What we already have
 
@@ -453,8 +453,11 @@ three dogleg captures. Retain the connected common support and
 its alternative spatial boundaries for the parent-motif review.
 The [inferred bounds on the crossing and paired forks](inferred_junction_boundaries.md)
 recover the individual junction pieces and the straight connector.
-Keep the measured variation across valid cut offsets. Infer roots
-and extents on the blind and returning side-arm controls next.
+Keep the measured variation across valid cut offsets. The
+[side-root study](inferred_side_roots.md) infers the individual
+attachments and the branch extent in the blind and returning
+controls. Carry these verified supports into the public parent
+review with the scope and abstentions of each method.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally
