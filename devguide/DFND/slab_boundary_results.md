@@ -69,12 +69,26 @@ public query took 0.047–1.355 s per profile. The isolated Rust build
 from `a7e3b3af` had SHA-256
 `98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2`.
 
-The conclusions
-apply to the selected pieces and supplied slabs. Route-wide localization,
+These conclusions apply to the selected pieces and supplied slabs. Route-wide localization,
 body reach onto these shores and catalogue changes remain separate work.
 
 The focused Python 3.14 run passed 75 tests across wall area, section
-access, structural contacts, lapse-free dry support and the executable
+access, structural contacts, dry support and the executable
 reader example. Both strict backends were available. Ruff, targeted
 mypy and both offline indexes passed. Full-suite, platform and release
 matrix checks remain with the regular project checkpoint.
+
+The strict Sphinx build for `26d5f68a085551e6353fed9094263ee7e3a46f02`
+passed with warnings treated as errors. Local validation checked 549
+HTML pages and 240,240 links with notebook execution disabled. The
+download in the built site matches the BenchLab digest above. Pytest
+executed the new reader example.
+
+The wheel built from the same commit reproduced the confined lattice
+lane, its four wall atoms and zero structural shores from the installed
+public query. The changed runtime modules matched the source bytes.
+The installed version and distribution metadata agreed on
+`0.5.0+1080.g26d5f68a.dirty`. The build-generated `topomt/_version.py`
+was the only changed file in the isolated source checkout. The wheel
+SHA-256 was `937be69047f9075e1a971fe94359684a31c96bd07b65794b8ac50717bba7226b`.
+The scratch wheel, Rust build and HTML workspace were retired.
