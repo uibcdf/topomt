@@ -3,8 +3,9 @@
 This [BenchLab transfer](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/oblique_separator.md)
 supports [#179](https://git.uibcdf.org/MolI/topomt/issues/179) and
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180). The selector
-receives the model, the basin witnesses on opposite sides of the
-wall at `y = 0` and the height window. It uses the native wall records
+receives the model, two basin witnesses in the horizontal plane
+and the height window. The original witnesses lie at `y = 0`.
+It uses the native wall records
 and first checks that the witnesses belong to the same finite DFN
 component. Only the four centers of the displaced column are sheared
 in the test input. This gives the column new in-plane orientation
@@ -55,9 +56,9 @@ The detached control has a finite interior DFN route and no reclosure
 among its 45 proposals.
 
 The result qualifies the search on one oblique column and the two
-controls. Tests with more general anchor positions, nonvertical or
-nonplanar walls and multiple verified planes remain open. Public
-feature promotion requires a separate study.
+controls. Nonvertical and nonplanar walls and multiple verified
+planes remain open. Public feature promotion requires a separate
+study.
 
 ## Reproduction
 
@@ -86,3 +87,47 @@ Python matrix evidence belongs to the regular validation checkpoint.
 | Independent reference | `41b7424f6b0cdd41ec5d2b69633538f4799861e46d66c552d4531ad7a04bf5c9` |
 | Python and Rust observations | `7c0cff7f1f73b46a2ad442cb41ad28318027c87e71a3299a8f95ea9dc8434791` |
 | Rust clipping binary | `98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2` |
+
+## Transfer to off-center basin witnesses
+
+Use both horizontal coordinates to build the anchor bisector and
+test the signs of the two witnesses relative to a proposed plane.
+Canonicalize the first nonzero component of the integer normal.
+This lets a normal parallel to the y-axis participate and makes
+the plane search independent of the input order.
+
+Keep the atomic model fixed and run the [reserved witness pairs](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/oblique_anchor_protocol.md).
+The two opposite-basin pairs recover `4x + y = 3/8` in nm, with
+the same three transition intervals as before. Of 35 rising-pair
+and 33 falling-pair proposals, each has one verified separator
+and two unresolved alternatives. The three same-basin candidates
+have no reclosure. The exact reference certifies the clearance
+of each witness column across the height window and checks all
+15 slab and three capped-volume queries. The native slice
+memberships reproduce the five connection states for each pair.
+Reversing the rising pair changes the endpoint order in the
+diagnostics and preserves its proposed planes and their evidence.
+
+```bash
+python -m devtools.benchlab.oblique_anchor_transfer reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.oblique_anchor_transfer observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.oblique_anchor_transfer observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+In `MolI_dev@3.14` on one idle-priority CPU, the independent
+reference took 4.11 s and about 150 MiB peak RSS. Full observations
+took 7.33 s with Python clipping and 7.31 s with Rust clipping,
+each below 160 MiB peak RSS. The original oblique study replayed
+byte for byte.
+
+The scoped checkpoint passed 55 tests, Ruff, mypy and the
+Sphinx build. The regular validation checkpoint owns the full
+suite and Python matrix.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Witness input | `4f79caed59f2e6cde1b0a081738663ad6459c98c8575d8a33a50b4ebfb9cbe8c` |
+| Independent witness reference | `6a12fd85e42d7485e166459290991054c258e3ee5a6d4c980b2dbf53a8675af4` |
+| Python and Rust witness observations | `691419234a83874de2ff5e7719ccddbf9254b6108315f672ee43f2f9e44aeb1c` |
+| Rust clipping binary for the transfer | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

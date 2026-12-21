@@ -30,6 +30,7 @@ INPUT = 'cdb421e3b029688a50d688c8b0e7b283be3b2948eacc93c2be48e3545284e0f8'
 PROTOCOL = '80efef45e3bfb066bd101da3e226341d7097dc327e38028b81c5e71a57020c84'
 REFERENCE = '41b7424f6b0cdd41ec5d2b69633538f4799861e46d66c552d4531ad7a04bf5c9'
 Plane = tuple[int, int, F]
+Anchors = tuple[tuple[F, F], tuple[F, F]]
 
 
 def _normal(x: F, y: F) -> tuple[int, int]:
@@ -38,7 +39,7 @@ def _normal(x: F, y: F) -> tuple[int, int]:
     divisor = gcd(a, b)
     if not divisor:
         raise ValueError('The plane needs a nonzero normal')
-    if a < 0:
+    if a < 0 or (a == 0 and b < 0):
         divisor = -divisor
     return a // divisor, b // divisor
 
@@ -195,12 +196,12 @@ def _schedule(model, plane, window):
     )
 
 
-def _slice(model, atlas, ends, plane, height, gaps):
+def _slice(model, atlas, anchors, plane, height, gaps):
     base, tangent, _ = _coordinates(plane)
     witnesses = [
         tuple(b + d * t for b, d in zip(base, tangent, strict=True)) for t in gaps
     ]
-    positions = [(x, F(0)) for x in ends] + witnesses
+    positions = [*anchors, *witnesses]
     items = raised._on_slice(
         model, atlas, raised._section(model, atlas, height), positions, height
     )
@@ -217,10 +218,12 @@ def _slice(model, atlas, ends, plane, height, gaps):
     )
 
 
-def _propose(model, topo, ends, window):
-    a, b = ends
+def _propose(model, topo, anchors: Anchors, window):
+    (ax, ay), (bx, by) = anchors
+    nx, ny = _normal(bx - ax, by - ay)
+    bisector = nx, ny, (nx * (ax + bx) + ny * (ay + by)) / 2
     choices: dict[Plane, list] = defaultdict(list)
-    choices[(1, 0, (a + b) / 2)].append('anchor_bisector')
+    choices[bisector].append('anchor_bisector')
     (parent,) = [f for f in topo.values() if f.feature_type != 'mouth']
     wall = topo.get_feature_wall_areas(parent.feature_id)['atoms']
     low, high = window
@@ -240,17 +243,17 @@ def _propose(model, topo, ends, window):
     for left, right in combinations(sites, 2):
         x, y = left.center[:2]
         vx, vy = right.center[:2]
-        if vy == y:
-            # A normal with zero x component cannot separate these anchors.
+        if (x, y) == (vx, vy):
             continue
         nx, ny = _normal(vy - y, x - vx)
         offset = nx * x + ny * y
-        if nx * a < offset < nx * b:
+        a, b = sorted((nx * ax + ny * ay, nx * bx + ny * by))
+        if a < offset < b:
             choices[(nx, ny, offset)].append([left.source_id, right.source_id])
     return choices
 
 
-def _score(model, atlas, ends, plane, origins, window):
+def _score(model, atlas, anchors, plane, origins, window):
     row = dict(_plane_record(plane), origins=origins)
     try:
         schedule = _schedule(model, plane, window)
@@ -261,7 +264,7 @@ def _score(model, atlas, ends, plane, origins, window):
             _slice(
                 model,
                 atlas,
-                ends,
+                anchors,
                 plane,
                 F(b['height_nm']),
                 list(map(F, b['witnesses_t_nm'])),
@@ -281,7 +284,7 @@ def _score(model, atlas, ends, plane, origins, window):
 
 def select(
     model: Model,
-    ends: tuple[F, F],
+    anchors: Anchors,
     window: tuple[F, F],
     *,
     backend: Literal['python', 'rust'],
@@ -294,7 +297,7 @@ def select(
     if not isinstance(data, DFNDData) or data.dfn.region_graph is None:
         raise ArithmeticError('The selector needs a finite strict graph')
     _check_model(data, model)
-    a, b = [puw.quantity([x, 0, sum(window) / 2], 'nm') for x in ends]
+    a, b = [puw.quantity([x, y, sum(window) / 2], 'nm') for x, y in anchors]
     route = topo.get_point_passage(a, b, backend=backend)
     if route['status'] != 'connected':
         raise ValueError('The anchors must belong to one native finite component')
@@ -302,8 +305,8 @@ def select(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
     rows = [
-        _score(model, atlas, ends, plane, origins, window)
-        for plane, origins in sorted(_propose(model, topo, ends, window).items())
+        _score(model, atlas, anchors, plane, origins, window)
+        for plane, origins in sorted(_propose(model, topo, anchors, window).items())
     ]
     verified = [r for r in rows if r['status'] == 'verified']
     lower = max(
@@ -325,7 +328,7 @@ def select(
     )
 
 
-def _registered(model, cfg, ends, plane, ref):
+def _registered(model, cfg, anchors, plane, ref):
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
@@ -335,7 +338,7 @@ def _registered(model, cfg, ends, plane, ref):
     rows = []
     for height, slab in zip(cfg['reference_heights_nm'], ref['slabs'], strict=True):
         gaps = overhang._gap_witnesses(circles, height, left, right, metric2)
-        row = _slice(model, atlas, ends, plane, height, gaps)
+        row = _slice(model, atlas, anchors, plane, height, gaps)
         if (
             row['connected'] != slab['connected']
             or row['height_nm'] != slab['height_nm']
@@ -347,32 +350,45 @@ def _registered(model, cfg, ends, plane, ref):
     return rows
 
 
-def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
-    """Check the blind orientation and events against the held-out model."""
-    model, cfg, ends, expected = fixture()
-    window = cfg['window_nm']
-    row = select(model, ends, window, backend=backend)
-    if row['status'] != 'resolved':
-        raise ArithmeticError('The oblique control did not resolve one plane')
-    (chosen,) = row['selected']
-    plane = (*chosen['normal'], F(chosen['offset_nm']))
+def _transition_heights(chosen: dict) -> list[list[str]]:
     schedule = chosen['schedule']
     first = next(i for i, band in enumerate(schedule['bands']) if band['gap_count'])
     (closure,) = chosen['closures']
-    heights = [
+    return [
         schedule['events'][first - 1]['height_nm'],
         closure['closes_nm'],
         closure['opens_nm'],
     ]
+
+
+def _transitions_agree(chosen: dict, reference: list[list[str]]) -> bool:
+    return all(
+        max(F(a[0]), F(b[0])) <= min(F(a[1]), F(b[1]))
+        for a, b in zip(_transition_heights(chosen), reference, strict=True)
+    )
+
+
+def _on_midline(ends: tuple[F, F]) -> Anchors:
+    a, b = ends
+    return (a, F(0)), (b, F(0))
+
+
+def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
+    """Check the blind orientation and events against the held-out model."""
+    model, cfg, ends, expected = fixture()
+    window = cfg['window_nm']
+    anchors = _on_midline(ends)
+    row = select(model, anchors, window, backend=backend)
+    if row['status'] != 'resolved':
+        raise ArithmeticError('The oblique control did not resolve one plane')
+    (chosen,) = row['selected']
+    plane = (*chosen['normal'], F(chosen['offset_nm']))
     if (
         plane != expected
         or _plane_record(plane) != ref['plane']
         or model.digest != ref['model_sha256']
         or PROTOCOL != ref['protocol_sha256']
-        or any(
-            max(F(a[0]), F(b[0])) > min(F(a[1]), F(b[1]))
-            for a, b in zip(heights, ref['transition_heights_nm'], strict=True)
-        )
+        or not _transitions_agree(chosen, ref['transition_heights_nm'])
     ):
         raise ArithmeticError(
             'The selected orientation or transition differs from the reference'
@@ -382,9 +398,11 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
     unit = cfg['unit_nm']
     return dict(
         oblique=row,
-        registered=_registered(model, cfg, ends, plane, ref),
-        axial=select(axial, ends, window, backend=backend),
-        detached=select(banks, (-5 * unit / 2, 5 * unit / 2), window, backend=backend),
+        registered=_registered(model, cfg, anchors, plane, ref),
+        axial=select(axial, anchors, window, backend=backend),
+        detached=select(
+            banks, _on_midline((-5 * unit / 2, 5 * unit / 2)), window, backend=backend
+        ),
     )
 
 

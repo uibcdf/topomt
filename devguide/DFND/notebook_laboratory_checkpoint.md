@@ -197,8 +197,11 @@ offset and transition heights from DFND proposals within one
 declared orientation. The [oblique separator](oblique_separator.md)
 recovers orientation and offset from a discrete set of vertical
 wall proposals. It preserves the distinction between slice closure
-and connected volume and abstains on the detached banks. More
-general separator geometry remains open.
+and connected volume and abstains on the detached banks. The
+[off-center witnesses](oblique_separator.md#transfer-to-off-center-basin-witnesses)
+recover the same separator and all three transitions across the
+two basins. The same-basin pair yields no separator. More general
+separator geometry remains open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

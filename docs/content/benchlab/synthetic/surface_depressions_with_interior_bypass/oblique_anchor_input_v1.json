@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.oblique-anchors/1",
+  "base_input_sha256": "cdb421e3b029688a50d688c8b0e7b283be3b2948eacc93c2be48e3545284e0f8",
+  "anchors_xy_nm": {
+    "rising_pair": [["-5/16", "-1/16"], ["11/32", "3/32"]],
+    "falling_pair": [["-3/16", "1/16"], ["11/32", "-1/16"]],
+    "same_basin": [["-1/4", "-1/16"], ["-1/4", "1/16"]]
+  }
+}

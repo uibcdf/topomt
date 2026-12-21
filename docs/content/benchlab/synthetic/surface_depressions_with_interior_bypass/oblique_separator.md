@@ -42,8 +42,34 @@ atoms for these basin witnesses.
 {download}`Recorded observations <oblique_separator_observations_v1.json.gz>` ·
 [Study protocol](oblique_separator_protocol.md).
 
+## Moving the basin witnesses
+
+To check whether the wall estimate depends on the original alignment,
+we move the witnesses while keeping the atoms and probe fixed. One
+pair has a rising line between the basins, another has a falling line,
+and a third stays within one basin. Each pair supplies its own
+bisector to the search.
+
+| Witness pair | Planes tried | Result |
+| --- | ---: | --- |
+| Opposite basins, rising line | 35 | Recovers the same oblique wall and its three aperture events. Two alternatives remain unresolved. |
+| Opposite basins, falling line | 33 | Recovers the same wall and events. Two alternatives remain unresolved. |
+| Same basin | 3 | All proposals lack a reclosure. The two witnesses stay connected in all five sampled sections. |
+
+Reversing the rising pair preserves the proposals, scores and wall
+estimate. The exact power-cell checks agree with DFND on all 15
+pair-and-slab queries. The volume below the closed section connects
+both witnesses of every pair. The original basin locations and these
+new positions provide evidence for this particular wall and window.
+
+{download}`Witness coordinates <oblique_anchor_input_v1.json>` ·
+{download}`Independent queries <oblique_anchor_reference_v1.json.gz>` ·
+{download}`Recorded search <oblique_anchor_observations_v1.json.gz>` ·
+[Witness transfer protocol](oblique_anchor_protocol.md).
+
 ```{toctree}
 :hidden:
 
 oblique_separator_protocol
+oblique_anchor_protocol
 ```
