@@ -301,6 +301,17 @@ parent result, original openings and fractional volumes. A spatial
 support that independently meets a feature family's invariants can
 receive a registered identity and relation after catalogue review.
 
+The [joint partition](DFND/joint_physical_partition.md) can describe
+the center of a chamber or a connector between two junctions after
+blocking several planar patches. The result records the parent, the
+selected original patches, surviving components and their separating
+fragments. Its identity is scoped to the captured result and the supplied
+cut. A zero-mouth piece can arise from virtual closure of a connected
+channel. For promotion, retain evidence establishing a spatial feature
+under the original probe conditions and the direction of its relation to
+the parent, with the schema and admission checks in the
+[implementation route](topography_implementation_route.md#4-interface-and-evaluation-adoption).
+
 ## 5. Molecular participants and geometric banks
 
 For [strict DFND contacts](DFND/strict_contact_contract.md), retain

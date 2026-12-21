@@ -122,7 +122,8 @@ the plane that separates the chamber and the east arm.
 
 The [section and volume check](../curved_tube_120/section_partition.md#chamber-windows-and-probe-size)
 verifies each of the four marked windows and measures the same
-central support before and after they close.
+central support before and after they close. The [joint partition](joint_partition.md)
+checks which pieces remain when all four windows are blocked together.
 
 ```{toctree}
 :hidden:
@@ -135,4 +136,6 @@ elbow_controls
 window_expansion
 blind_flank
 offset_window
+joint_partition
+joint_partition_protocol
 ```

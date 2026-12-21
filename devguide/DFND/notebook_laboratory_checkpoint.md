@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-20.** The indicator counts completed stages or studies. Each row
+**2026-12-21.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [single-section delivery](physical_section_partition.md) predicts candidate frontiers in the bend and Y, checks blocked patches and bypasses, and exposes clipped connected pieces and regional volumes by parent ID. Independent controls cover chamber windows, paired forks, the changed return arm and closure. Simultaneous spatial boundaries, additional families and feature registration remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [joint-section delivery](joint_physical_partition.md) delimits connected space and original mouths after several cuts. The Y frontiers, paired connector, four-window chamber and reserved returning arm pass independent topology checks. The connector and chamber also match independent regional volumes. Testing ambiguity across alternatives and broad-window or surface families precedes public child registration. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -26,6 +26,14 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
 ## Where to resume implementation
+
+**Joint physical boundaries, 21 December 2026.** Start with the
+[joint partition record](joint_physical_partition.md). The four
+synthetic cases demonstrate conditional spatial delimitation inside
+one captured parent. Next compare alternative extents on the same
+feature across radii and qualify family-specific containment before
+registering children. Keep volume optional and investigate the
+integration cost if repeated measurements become necessary.
 
 **Current handoff, 20 December 2026.** All
 [21 planned profiles](wet_feature_delivery.md#1-establish-the-public-baseline)

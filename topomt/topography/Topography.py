@@ -323,6 +323,56 @@ class FeatureSectionPartition(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class _JointPlane(TypedDict):
+    normal: list[int]
+    offset_nm: str
+    stations_nm: list[list[str]]
+    blocked_patch_witnesses_nm: list[list[str]]
+
+
+class _JointPart(TypedDict):
+    sector: list[int]
+    witness_nm: list[str]
+    opening_ids: list[int]
+    regions: dict[int, tuple[Any, Any]]
+    volume_interval: tuple[Any, Any] | None
+
+
+class _JointPortal(_SectionPortal):
+    plane_id: int
+    blocked: bool
+
+
+class _JointRemainder(_SectionRemainder):
+    boundary_portal_ids: list[int]
+    regions: dict[int, tuple[Any, Any]]
+    volume_interval: tuple[Any, Any] | None
+
+
+class FeatureJointPartition(TypedDict):
+    """Connected pieces when selected planar patches are blocked together."""
+
+    feature_id: FeatureID
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['strict_joint_plane_patches']
+    partition_key: str | None
+    unavailable_sections: list[int]
+    planes: list[_JointPlane]
+    parts: dict[int, _JointPart]
+    portals: dict[int, _JointPortal]
+    blocked_portals: list[int]
+    remaining_components: list[_JointRemainder]
+    status: Literal['separating', 'bypass', 'unavailable']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class FeatureJunctionCandidates(TypedDict):
     """Junction hypotheses and their support on one captured strict DFN."""
 
@@ -1495,6 +1545,58 @@ class Topography(Mapping[str, BaseFeature]):
             self.get_feature_by_id(feature_id),
             position,
             normal,
+            include_volumes,
+        )
+
+    @_section_arguments
+    def get_feature_joint_partition(
+        self,
+        feature_id: FeatureID,
+        sections: Iterable[tuple[Any, Iterable[float]]],
+        *,
+        include_volumes: bool = False,
+    ) -> FeatureJointPartition:
+        """Block several selected planar patches in the same finite parent.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a captured strict shared-face DFND result.
+        sections : iterable of pairs
+            Each pair gives a length-bearing interior position and a nonzero
+            Cartesian normal. A position selects the complete free patch of
+            its plane, including fragments cut by the other planes.
+        include_volumes : bool, default=False
+            Measure the sectors and surviving components, with bounds for
+            each contribution from an original wet region.
+
+        Returns
+        -------
+        FeatureJointPartition
+            Plane arrangement, blocked patches, original opening incidence,
+            and connected components that survive the simultaneous cut.
+            Unavailable stations are identified by their input indices.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid parent identifier, section or measurement option.
+        ValueError
+            The parent lacks compatible captured support.
+        ArithmeticError
+            Geometry, connectivity or original ownership cannot be reconciled.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_joint_partition('CHA-1', sections)  # doctest: +SKIP
+        >>> result['remaining_components']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_joint_partition import _feature_joint_partition
+
+        return _feature_joint_partition(
+            getattr(self, 'dfnd', None),
+            self.get_feature_by_id(feature_id),
+            sections,
             include_volumes,
         )
 

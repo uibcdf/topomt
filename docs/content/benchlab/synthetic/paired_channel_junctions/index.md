@@ -96,6 +96,8 @@ python -m devtools.benchlab.atomic_junction_reference paired_channel_junctions r
 python -m devtools.benchlab.atomic_junction_study paired_channel_junctions dfnd.json
 ```
 
+The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) isolates the connector by blocking its two transverse boundaries together.
+
 ```{toctree}
 :hidden:
 

@@ -88,3 +88,5 @@ The independent winding and window checks establish the return passage.
 python -m devtools.benchlab.side_arm_reference rejoined reference.json
 python -m devtools.benchlab.side_arm_study rejoined dfnd.json --backend rust
 ```
+
+The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) blocks both planar patches simultaneously and repeats the test after moving and enlarging a wall atom.

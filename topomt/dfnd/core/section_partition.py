@@ -1,4 +1,4 @@
-"""Clip the exact finite free-space skeleton by a plane."""
+"""Clip the exact finite free-space skeleton by planar boundaries."""
 
 from collections import defaultdict
 from fractions import Fraction as F
@@ -33,6 +33,19 @@ def solid_clip(faces, plane):
     if not faces or all(plane_value(plane, p) >= 0 for face in faces for p in face):
         return ()
     return _cut_faces(faces, plane)
+
+
+def opposite(plane):
+    """Reverse the orientation of a halfspace."""
+    return tuple(-v for v in plane[0]), -plane[1]
+
+
+def face_polygon(faces, plane):
+    """Recover the polygon on one active plane of a clipped hull."""
+    return _cap(
+        {cartesian(p) for f in faces for p in f if plane_value(plane, p) == 0},
+        plane[0],
+    )
 
 
 def _hull(network, atlas):
@@ -124,19 +137,8 @@ class SectionAtlas:
     def cut(self, point, normal):
         atlas = self.atlas
         plane = integer_plane(normal, dot(normal, point))
-        negative = solid_clip(self.facets, plane)
-        reverse = tuple(-v for v in plane[0]), -plane[1]
-        if not negative or not solid_clip(self.facets, reverse):
-            raise ValueError(
-                'Section plane must pass through the interior of the center hull'
-            )
-        corners = {
-            cartesian(p)
-            for face in negative
-            for p in face
-            if plane_value(plane, p) == 0
-        }
-        section = atlas.polygon(_cap(corners, plane[0]))
+        reverse = opposite(plane)
+        section = self.plane_support(plane)
         sides = []
         for halfspace in (plane, reverse):
             cells = (
@@ -146,3 +148,37 @@ class SectionAtlas:
             )
             sides.append(_Side(atlas, cells))
         return (plane, reverse), sides, section
+
+    def plane_support(self, plane):
+        """Find global planar pieces before any other plane clips them."""
+        negative = solid_clip(self.facets, plane)
+        if not negative or not solid_clip(self.facets, opposite(plane)):
+            raise ValueError(
+                'Section plane must pass through the interior of the center hull'
+            )
+        return self.atlas.polygon(face_polygon(negative, plane))
+
+    def arrangement(self, planes):
+        """Split only surviving sectors and retain each finite free skeleton."""
+        sectors = {(): (self.facets, self.cells)}
+        for plane in planes:
+            divided = {}
+            for signs, (hull, cells) in sectors.items():
+                for sign, cut in ((-1, plane), (1, opposite(plane))):
+                    facets = solid_clip(hull, cut)
+                    if not facets:
+                        continue
+                    split = {
+                        i: part
+                        for i, rings in cells.items()
+                        if (part := solid_clip(rings, cut))
+                    }
+                    if split:
+                        divided[(*signs, sign)] = facets, split
+            sectors = divided
+        result = {}
+        for signs, (facets, cells) in sectors.items():
+            side = _Side(self.atlas, cells.items())
+            if side.groups:
+                result[signs] = facets, side
+        return result

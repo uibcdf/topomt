@@ -201,6 +201,39 @@ controls](../benchlab/synthetic/curved_tube_120/section_partition.md)
 show a rejoining channel where blocking one patch preserves a
 path, and a near-closure tube where one wet region spans the cut.
 
+## What space do several sections delimit together?
+
+Pass several stations with their plane normals to close the selected
+patches at the same time. Here two sections across the thin tube
+delimit a middle piece. Each end piece keeps one of the original mouths.
+
+```python
+joint_partition = topography.get_feature_joint_partition(
+    channel.feature_id,
+    [(puw.quantity([0, 0, z], 'angstroms'), (0, 0, 1)) for z in (-2, 2)],
+)
+for piece in joint_partition['remaining_components']:
+    print(piece['opening_ids'], piece['boundary_portal_ids'])
+```
+
+`boundary_portal_ids` identifies blocked fragments that separate this
+piece from another. On a plane with two free patches, supply a station
+in each patch to close both. An intersecting plane can split a selected
+patch into fragments. The whole selected patch is still blocked.
+If a station is outside the selected feature or cannot admit the
+probe center in the hull interior, the result is `unavailable` and
+`unavailable_sections` identifies the corresponding input positions
+using zero-based indices.
+
+Set `include_volumes=True` to bound the center volume of each
+remaining piece and its fractions from the original wet regions.
+This is an analysis of the supplied virtual boundaries. The pieces
+keep their links to the original feature's openings and have IDs
+only within the returned partition. The [four-window chamber and
+rejoining channel studies](../benchlab/synthetic/chamber_with_four_windows/joint_partition.md)
+show how to use the result to check a chamber boundary or rule out
+a bypass.
+
 ## Can the probe go around a blockage?
 
 Fix two positions just inside the ends of the tube. Ask for a route

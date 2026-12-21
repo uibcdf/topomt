@@ -1,4 +1,4 @@
-"""Argument contracts for partitioning one physical DFND section."""
+"""Argument contracts for partitioning strict DFND support by planes."""
 
 from topomt._private.smonitor import ArgumentError
 
@@ -36,9 +36,28 @@ def _volumes(value, caller=None):
     )
 
 
+def _sections(value, caller=None):
+    from topomt.dfnd._anchor import _coordinates_nm
+    from topomt.dfnd.feature_section_partition import _normal as exact_normal
+
+    try:
+        rows = []
+        for position, normal in value:
+            _coordinates_nm(position)
+            rows.append((position, exact_normal(normal)))
+        if not rows:
+            raise ValueError('At least one section is required')
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ArgumentError(
+            arg_name='sections', value=value, caller=caller, reason=str(exc)
+        ) from exc
+    return rows
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'position': _position('position'),
     'normal': _normal,
     'include_volumes': _volumes,
+    'sections': _sections,
 }

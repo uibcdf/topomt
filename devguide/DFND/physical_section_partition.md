@@ -107,7 +107,8 @@ python -m devtools.benchlab.section_partition_study chamber chamber.json.gz
 python -m devtools.benchlab.section_partition_study threshold threshold.json.gz
 ```
 
-The current qualification covers a single plane and blocking a
-single connected planar patch. Choosing simultaneous boundaries
-for new three-dimensional motifs, nonplanar separators and
-transfer across the full catalogue are open in the spatial itinerary.
+This qualification covers a single plane and blocking a single
+connected planar patch. The [joint partition study](joint_physical_partition.md)
+extends the calculation to several selected patches and measures the
+resulting spatial supports. The [spatial itinerary](spatial_characterization_itinerary.md#5-locate-and-review-motifs)
+tracks transfer across families, boundary ambiguity and promotion.

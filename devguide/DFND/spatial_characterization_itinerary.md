@@ -430,8 +430,14 @@ the same selection when the channel splits. The [bend transfer](motif_extent_del
 checks two orientations on a supplied curved route. The
 [single-section delivery](physical_section_partition.md) now tests
 whether chosen patches separate their relevant mouths or leave a
-bypass. The next spatial step is to select and check several
-boundaries jointly in geometries with competing routes.
+bypass. The [joint-section delivery](joint_physical_partition.md)
+checks several selected patches together in the Y, paired forks,
+four-window chamber and rejoining side arm. The returning path
+remains open for either single cut and closes for their union in
+both the original and reserved geometry. The next comparison is
+between competing physical extents on the same feature across
+probe sizes and families. Keep the zero-mouth piece from a virtual
+cut distinct from the physical closure observed at a larger probe.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

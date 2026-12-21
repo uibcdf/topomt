@@ -37,7 +37,7 @@ def _normal(normal):
     return values
 
 
-def _parts(geometry, side, plane, locate, component, first, side_label):
+def _parts(geometry, side, planes, locate, component, first, part_fields):
     result = {}
     owners = {}
     for i, group in enumerate(side.groups, start=first):
@@ -46,7 +46,7 @@ def _parts(geometry, side, plane, locate, component, first, side_label):
         owners[i] = info['component_id']
         if owners[i] == component:
             result[i] = dict(
-                side=side_label,
+                **part_fields,
                 witness_nm=geometry.atlas.witnesses_nm(witness),
                 opening_ids=[],
                 regions={},
@@ -60,7 +60,10 @@ def _parts(geometry, side, plane, locate, component, first, side_label):
             boundary = [p for p in corners if plane_value(face, p) == 0]
             if (
                 len(boundary) < 3
-                or not any(plane_value(plane, p) < 0 for p in boundary)
+                or any(
+                    not any(plane_value(plane, p) < 0 for p in boundary)
+                    for plane in planes
+                )
                 or len(_cap({cartesian(p) for p in boundary}, face[0])) < 3
             ):
                 continue
@@ -83,7 +86,7 @@ def _intersection(expected, measured):
         raise ArithmeticError('Clipped volumes do not conserve the original wet region')
 
 
-def _with_volumes(geometry, data, graph, component, parts, planes, sides, offsets):
+def _with_volumes(geometry, data, graph, component, parts, sectors):
     atlas = geometry.atlas
     selected = set(component['region_ids'])
     measured = defaultdict(dict)
@@ -98,12 +101,16 @@ def _with_volumes(geometry, data, graph, component, parts, planes, sides, offset
             for rid in members
         }
         by_region = defaultdict(list)
-        for plane, side, first in zip(planes, sides, offsets, strict=True):
+        for planes, side, first in sectors:
             clipped = []
             labels_seen = set()
             for site, _, facets, _, _ in powers:
                 faces = [tuple(homogeneous(p) for p in face) for _, face in facets]
-                rings = solid_clip(faces, plane)
+                rings = faces
+                for plane in planes:
+                    rings = solid_clip(rings, plane)
+                    if not rings:
+                        break
                 if not rings:
                     continue
                 vertices = {cartesian(p) for face in rings for p in face}
@@ -116,7 +123,9 @@ def _with_volumes(geometry, data, graph, component, parts, planes, sides, offset
                     if atlas.power(p, site) > 0
                 }
                 labels_seen.update(labels.values())
-                cut_facets = list(_facets(vertices, [p for p, _ in facets] + [plane]))
+                cut_facets = list(
+                    _facets(vertices, [p for p, _ in facets] + list(planes))
+                )
                 clipped.append((site, vertices, cut_facets, labels, []))
             bounds, _ = _partition_integrals(atlas, clipped, labels_seen)
             for (rid, part), pair in bounds.items():
@@ -136,6 +145,29 @@ def _with_volumes(geometry, data, graph, component, parts, planes, sides, offset
         row['volume_interval'] = _quantity(
             tuple(map(sum, zip(*measured[key].values())))
         )
+    return measured
+
+
+def _original_locator(data, graph, atlas):
+    opening_by_patch = {
+        pid: opening['id']
+        for opening in graph['openings']
+        for pid in opening['patch_ids']
+    }
+
+    @cache
+    def locate(point):
+        hit = locate_anchor(
+            data, puw.quantity([F(v, atlas.scale) for v in point], 'nm')
+        )
+        if hit['component_id'] is None:
+            raise ArithmeticError('A clipped witness has no unique original DFND owner')
+        hit['opening_ids'] = {
+            opening_by_patch[pid] for pid in hit['patch_ids'] if pid in opening_by_patch
+        }
+        return hit
+
+    return locate
 
 
 @attributed('component_analysis')
@@ -173,30 +205,14 @@ def _feature_section_partition(data, feature, position, normal, include_volumes)
     scaled = tuple(v * atlas.scale for v in p)
     planes, sides, section = geometry.cut(scaled, normal)
     offsets = (0, len(sides[0].groups))
-    opening_by_patch = {
-        pid: opening['id']
-        for opening in graph['openings']
-        for pid in opening['patch_ids']
-    }
-
-    @cache
-    def locate(point):
-        hit = locate_anchor(
-            data, puw.quantity([F(v, atlas.scale) for v in point], 'nm')
-        )
-        if hit['component_id'] is None:
-            raise ArithmeticError('A clipped witness has no unique original DFND owner')
-        hit['opening_ids'] = {
-            opening_by_patch[pid] for pid in hit['patch_ids'] if pid in opening_by_patch
-        }
-        return hit
+    locate = _original_locator(data, graph, atlas)
 
     parts, owners = {}, {}
     for side, plane, first, label in zip(
         sides, planes, offsets, ('negative', 'positive'), strict=True
     ):
         rows, membership = _parts(
-            geometry, side, plane, locate, component['id'], first, label
+            geometry, side, (plane,), locate, component['id'], first, {'side': label}
         )
         parts.update(rows)
         owners.update(membership)
@@ -238,7 +254,17 @@ def _feature_section_partition(data, feature, position, normal, include_volumes)
             'Restoring the selected section does not recover the parent'
         )
     if include_volumes:
-        _with_volumes(geometry, data, graph, component, parts, planes, sides, offsets)
+        _with_volumes(
+            geometry,
+            data,
+            graph,
+            component,
+            parts,
+            [
+                ((plane,), side, first)
+                for plane, side, first in zip(planes, sides, offsets, strict=True)
+            ],
+        )
     return dict(
         summary,
         status='bypass' if len(remaining) == 1 else 'separating',

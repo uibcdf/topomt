@@ -248,6 +248,17 @@ the cut without using the ocean as a shortcut. Opening incidence and
 optional volume bounds refer to the original captured parent. A local
 narrowing may support several valid section locations.
 
+The [joint section query](../user/reading_topography.md#what-space-do-several-sections-delimit-together)
+arranges several planes into convex sectors and matches every interface
+fragment to its original free planar patch. An accepted path can avoid
+intersections of two or more planes by a small perturbation within the
+strictly free space, so positive-area interfaces suffice to assemble the
+sectors. Several individually bypassable patches can separate a passage
+when blocked together. The [chamber and returning-arm controls](../benchlab/synthetic/chamber_with_four_windows/joint_partition.md)
+show both ways the arrangement can delimit space. Measuring the surviving
+pieces is optional because it requires integrating clipped wet-region
+fractions within the original mesh.
+
 Native motifs are inspectable under the DFND result. Passing motif dictionaries
 onto a public feature does not establish general spatial subregion promotion or
 arbitrary parent/child relations. A chamber support, a measured path and a

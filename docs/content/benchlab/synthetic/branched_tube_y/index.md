@@ -598,6 +598,8 @@ measures the overlap between the graph bands and the checked central piece.
 The [section test](../curved_tube_120/section_partition.md#from-a-route-or-a-graph-to-a-candidate-section)
 checks that the three proposed frontiers isolate their own arms.
 
+The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) uses three graph frontier witnesses in a single partition and measures the center piece.
+
 ```{toctree}
 :hidden:
 

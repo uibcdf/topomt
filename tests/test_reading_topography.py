@@ -69,6 +69,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
         len(row['opening_ids'])
         for row in result['section_partition']['remaining_components']
     ) == [1, 1]
+    middle, *ends = sorted(
+        result['joint_partition']['remaining_components'],
+        key=lambda row: len(row['opening_ids']),
+    )
+    assert result['joint_partition']['status'] == 'separating'
+    assert not middle['opening_ids'] and len(middle['boundary_portal_ids']) == 2
+    assert sorted(len(end['opening_ids']) for end in ends) == [1, 1]
     assert result['axis_access'] == ['open', 'enclosed']
     assert result['axis']['escape']['status'] == 'bracketed'
     mixed = result['mixed']
