@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. [Turning routes](turning_routes.md) recover both doglegs and test boundary sensitivity at a second probe radius. The Y at 2.35 Å favors the previous corridor fit. Selection of a unique extent and typed containment remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 has [separate acceptance checks](#stage-5-evidence-and-remaining-decisions) for depth, routes, wall passes and spatial junctions. Stage 6 has already delivered selected parent queries and retains responsibility for public interpretation and feature registration. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -25,6 +25,31 @@ atomic coordinates while the probe moves. Changes of molecular conformation
 across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
+### Stage 5 evidence and remaining decisions
+
+| Part of stage 5 | Verified scope | Remaining decision |
+| --- | --- | --- |
+| Depth tree | [Graph regressions](../../tests/test_bottom_up.py) recover equal peaks, tied passes and simultaneous joins. The [five-node tube](tube_core_fields.md) distinguishes its depth plateau from two capacity peaks. | Preserve this baseline in the junction comparison. |
+| Routes and bypasses | [Fixed-endpoint cuts](point_passage.md) distinguish a direct passage, a bypass and a returning arm. [Curved routes](turning_routes.md) traverse both doglegs and preserve the two-mouth abstention. | Associate each inferred corridor with its local junction, destination and any surviving bypass. |
+| Surface passes | [The wall control](surface_pass.md) locates both passes on the designated surface. [The detached-wall control](interior_wall_join.md) supports a wet connection between the basins while excluding a wall-layer connection at the stated tolerance. | Keep the measured scope and the supplied supports explicit when reviewing a surface motif. |
+| Spatial junctions under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) | [Corridor fits](corridor_core_localization.md) pass both Y radii and abstain on the west dogleg. [Turning routes](turning_routes.md) pass both doglegs and miss the Y location budget at 2.35 Å. The two methods produce alternative physical extents. | Evaluate one inference rule on the registered controls. Report its location, original arm destinations, connected extent at the declared scale and unresolved alternatives. |
+
+The next delivery is a single comparison on the existing Y, doglegs,
+two-mouth bend and paired junctions, with the existing blind and returning
+arms as specificity controls. Fix the candidate rule and comparison
+criteria before replay. Keep the registered tolerances and report each
+control as passed, failed or unresolved. For equally supported spatial
+partitions, keep the common volume, alternative extents and the reason
+the boundary remains uncertain. Use the result to decide what spatial scope
+can be qualified. Extend the panel only to resolve a specific uncertainty
+or to validate a rule revised using the existing cases.
+
+The stage 6 [public review](wet_feature_delivery.md#5-deliver-each-accepted-result-from-a-feature-id)
+can expose a qualified motif with its extent and uncertainty on the parent.
+A separately registered child requires a supported relation under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+
 ## Where to resume implementation
 
 **Turning routes and radius sensitivity, 21 December 2026.** The
@@ -33,10 +58,8 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 With the larger west probe, both fixed near cuts still separate the
 three original arms and both fixed far cuts lose the corresponding
 west-arm section. Centered corridor fits remain more accurate on
-the Y control. Next compare a wall-supported route localizer against
-both methods on these captures and on a reserved rejoining or
-blind arm. Keep the distinct extent and typed containment decisions
-open under #179.
+the Y control. Use the [stage 5 comparison](#stage-5-evidence-and-remaining-decisions)
+to evaluate wall and route evidence together on the registered controls.
 
 **Physical corridor localization, 21 December 2026.** The earlier
 [corridor geometry study](corridor_core_localization.md)

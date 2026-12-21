@@ -6,7 +6,10 @@ physical supports. Follow the [spatial characterization itinerary](spatial_chara
 for the order of experiments. A plane through a wet node now has
 paired measurements. [Local moments](local_moments.md) now give
 additive inputs to the shape comparison.
-Stage 6 retains responsibility for public interpretation.
+The [current stage 5 checkpoint](notebook_laboratory_checkpoint.md#stage-5-evidence-and-remaining-decisions)
+records confirmed evidence and the remaining localization and extent
+decisions. Stage 6 retains responsibility for public interpretation and
+the relation required for separately registered features.
 
 The first internal query answers a question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
