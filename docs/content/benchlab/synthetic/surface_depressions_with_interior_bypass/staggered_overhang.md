@@ -25,20 +25,26 @@ changes height between the walls and crosses the east wall at
 
 ## What the separator search reports
 
-The east wall is recovered from its adjacent witnesses in the
-registered window. The west search reports an unresolved plane
-because the upper limit of 3.125 Å coincides with a critical
-height on that plane. In a follow-up diagnostic, raising only
-the search limit to 3.14453125 Å recovers both walls in their
-respective adjacent searches and reproduces all six transition
-heights. Using the two outer witnesses still leaves both walls
-unresolved as end-to-end separators. An open gap on either wall
-can connect the adjacent regions while an outer witness belongs
-to a different piece of the same section.
+The current search recovers both walls in the registered window
+and reproduces all six transition heights. On the west wall,
+two sphere sections reach the footprint edge at exactly 3.125 Å,
+the upper search limit. The sweep logs both contacts at the limit
+and samples only positive-width bands in the open window. An event
+whose height enclosure overlaps a limit and whose position remains
+uncertain leaves the candidate unresolved.
+
+The original run left the west plane unresolved in the registered
+window and recovered it in a diagnostic window extending to
+3.14453125 Å. That run remains available below. Using the two
+outer witnesses still leaves both walls unresolved as end-to-end
+separators. An open gap on either wall can connect the adjacent
+regions while an outer witness belongs to a different piece of
+the same section.
 
 {download}`Input settings <staggered_overhang_input_v1.json>` ·
 {download}`Independent reference <staggered_overhang_reference_v1.json.gz>` ·
-{download}`Recorded observations <staggered_overhang_observations_v1.json.gz>` ·
+{download}`Current observations <staggered_overhang_observations_v2.json.gz>` ·
+{download}`Original observations <staggered_overhang_observations_v1.json.gz>` ·
 [Registered protocol](staggered_overhang_protocol.md).
 
 ```{toctree}

@@ -353,6 +353,8 @@ def _registered(model, cfg, anchors, plane, ref):
 def _transition_heights(chosen: dict) -> list[list[str]]:
     schedule = chosen['schedule']
     first = next(i for i, band in enumerate(schedule['bands']) if band['gap_count'])
+    if first == 0:
+        raise ArithmeticError('The first opening is outside the open sweep window')
     (closure,) = chosen['closures']
     return [
         schedule['events'][first - 1]['height_nm'],

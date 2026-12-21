@@ -7,8 +7,11 @@ from hashlib import sha256
 
 import pytest
 
+from devtools.benchlab import displaced_separator as displaced
+from devtools.benchlab import oblique_separator as separator
 from devtools.benchlab import overhang_pass as study
 from devtools.benchlab.surface_pass import CASE
+from devtools.reference_validator.verify._interval import _sqrt
 from topomt.dfnd import available_dfnd_backends
 
 
@@ -20,6 +23,43 @@ def test_distinct_contacts_preserve_the_short_northern_band():
     assert 0 < hi - lo < F(1, 100000)
     assert result['events'][2]['contributors'][0]['atoms'] == [7, 17]
     assert result['events'][3]['contributors'][0]['atoms'] == [6, 17]
+
+
+def test_exact_window_endpoints_do_not_add_empty_bands():
+    circle = study.Circle(0, F(0), F(1), F(1))
+    result = study._sweep_circles([circle], F(-1, 2), F(1, 2), F(0), F(2))
+    assert result['boundary_events'] == [
+        dict(
+            side='lower', height_nm='0', contributors=[dict(kind='extremum', atoms=[0])]
+        ),
+        dict(
+            side='upper', height_nm='2', contributors=[dict(kind='extremum', atoms=[0])]
+        ),
+    ]
+    assert len(result['events']) == 2
+    assert [row['gap_count'] for row in result['bands']] == [2, 0, 2]
+    for row in result['bands']:
+        low, high = map(F, row['height_band_nm'])
+        assert low < F(row['height_nm']) < high
+    with pytest.raises(ArithmeticError, match='The first opening is outside'):
+        separator._transition_heights(
+            dict(schedule=result, closures=list(displaced._reclosures(result)))
+        )
+
+
+@pytest.mark.parametrize('at_lower', [False, True])
+@pytest.mark.parametrize('use_upper_bound', [False, True])
+def test_uncertain_event_touching_window_limit_still_abstains(
+    at_lower, use_upper_bound
+):
+    circle = study.Circle(0, F(0), F(0), F(2))
+    interval = _sqrt(F(2), 128)
+    height = interval.upper if use_upper_bound else interval.lower
+    low, high = (height, F(2)) if at_lower else (F(0), height)
+    with pytest.raises(
+        ValueError, match='A sweep limit intersects a critical height enclosure'
+    ):
+        study._sweep_circles([circle], F(-2), F(2), low, high)
 
 
 def test_frozen_overhang_reference_and_all_band_routes():

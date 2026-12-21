@@ -117,11 +117,15 @@ def _candidate_events(circles, left, right, metric2):
 
 def _events(circles, left, right, low, high, metric2):
     rows = []
+    boundary: dict[F, list[dict]] = {low: [], high: []}
     for height, data in sorted(
         _candidate_events(circles, left, right, metric2),
         key=lambda row: (row[0].lower, row[1]['atoms']),
     ):
         if height.upper < low or height.lower > high:
+            continue
+        if height.lower == height.upper and height.lower in boundary:
+            boundary[height.lower].append(data)
             continue
         if height.lower <= low or height.upper >= high:
             raise ValueError('A sweep limit intersects a critical height enclosure')
@@ -130,7 +134,7 @@ def _events(circles, left, right, low, high, metric2):
             rows[-1][2].append(data)
         else:
             rows.append([height.lower, height.upper, [data]])
-    return rows
+    return rows, boundary
 
 
 def _blocked_intervals(circles, height, left, right, metric2):
@@ -185,7 +189,7 @@ def sweep(model: Model, cfg: dict, *, plane_nm: F = F(0)) -> dict:
 def _sweep_circles(
     circles, left, right, low, high, *, metric2=F(1), witness_field='witnesses_y_nm'
 ):
-    events = _events(circles, left, right, low, high, metric2)
+    events, boundary = _events(circles, left, right, low, high, metric2)
     rows = []
     bounds = [(low, low), *((a, b) for a, b, _ in events), (high, high)]
     for (_, bottom), (top, _) in pairwise(bounds):
@@ -199,13 +203,22 @@ def _sweep_circles(
                 **{witness_field: list(map(str, witnesses))},
             )
         )
-    return dict(
+    result = dict(
         active_atoms=[c.site for c in circles],
         bands=rows,
         events=[
             dict(height_nm=[str(a), str(b)], contributors=data) for a, b, data in events
         ],
     )
+    # Exact limit events describe the boundary of the sweep, not a sampled band.
+    boundary_events = [
+        dict(side=side, height_nm=str(limit), contributors=boundary[limit])
+        for side, limit in (('lower', low), ('upper', high))
+        if boundary[limit]
+    ]
+    if boundary_events:
+        result['boundary_events'] = boundary_events
+    return result
 
 
 def _span(model, bottom, top):

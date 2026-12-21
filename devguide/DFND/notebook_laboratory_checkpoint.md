@@ -205,10 +205,12 @@ two basins. The same-basin pair yields no separator. The
 retain both tied walls and independently check three witness
 regions in the closed slice. The
 [staggered openings](oblique_separator.md#staggered-openings-and-a-path-that-changes-height)
-resolve each local wall in the extended-window diagnostic and
+resolve each local wall in the registered window and
 certify a path that changes height with no through passage on
-any horizontal slice in the cap. Event handling at window ends
-and more general separator geometry remain open.
+any horizontal slice in the cap. Exact events at a window limit
+are recorded separately. Uncertain events overlapping a limit
+still yield an unresolved proposal. More general separator
+geometry remains open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

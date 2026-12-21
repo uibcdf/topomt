@@ -190,21 +190,22 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
         name: separator.select(model, pair, diagnostic_window, backend=backend)
         for name, pair in pairs.items()
     }
-    for name, plane in ref['planes'].items():
-        row = diagnostic[name]
-        if row['status'] != 'resolved':
-            raise ArithmeticError(
-                f'The extended window did not resolve a plane for {name}'
-            )
-        (chosen,) = row['selected']
-        if dict(
-            normal=chosen['normal'], offset_nm=chosen['offset_nm']
-        ) != plane or not (
-            separator._transitions_agree(chosen, ref['transition_heights_nm'][name])
-        ):
-            raise ArithmeticError(
-                f'The adjacent search differs from the reference for {name}'
-            )
+    for label, window_searches in (('registered', searches), ('extended', diagnostic)):
+        for name, plane in ref['planes'].items():
+            row = window_searches[name]
+            if row['status'] != 'resolved':
+                raise ArithmeticError(
+                    f'The {label} window did not resolve a plane for {name}'
+                )
+            (chosen,) = row['selected']
+            if dict(
+                normal=chosen['normal'], offset_nm=chosen['offset_nm']
+            ) != plane or not (
+                separator._transitions_agree(chosen, ref['transition_heights_nm'][name])
+            ):
+                raise ArithmeticError(
+                    f'The {label} window differs from the reference for {name}'
+                )
     return dict(
         searches=searches,
         diagnostic=dict(

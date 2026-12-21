@@ -740,9 +740,11 @@ distinguish three regions in the closed slice from connected
 volume below it. The
 [staggered openings](oblique_separator.md#staggered-openings-and-a-path-that-changes-height)
 separate the two local passages from end-to-end sectional passage
-and bind a route that changes height to the DFN. The control also
-exposes a search-window endpoint coinciding with a critical height.
-More general separating supports still need a transfer.
+and bind a route that changes height to the DFN. The search now
+recovers both local walls in the registered window by recording
+the exactly coincident upper-limit contacts separately.
+Uncertain limit events and more general separating supports
+still need evidence.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

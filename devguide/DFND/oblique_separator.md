@@ -205,19 +205,33 @@ the west and east walls at 2.958984 Å and 2.998047 Å, respectively.
 The native DFN trace binds that route to one finite component.
 All 21 slab pair queries agree with the native sections.
 
-In the frozen window the west search reports an unresolved candidate
+In the original run the west search reported an unresolved candidate
 because the upper limit, `5/16 nm`, is an exact critical height of
-its sphere sections. The east search resolves its own plane.
-The diagnostic extends the upper limit to `161/512 nm`. Both
-adjacent searches then recover their true planes and transition
-heights. The outer-witness search has 31 candidates without a
-reclosure and two unresolved candidates in that diagnostic.
-For both true planes, the same-slice test requires a gap and the
-outer witnesses to share a sectional piece. A local aperture here
-is compatible with an outer witness in another piece. The case
-records both the endpoint policy and the scope of the outer-witness
-criterion for review under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
-and [#180](https://git.uibcdf.org/MolI/topomt/issues/180).
+its sphere sections. The east search resolved its own plane.
+Both adjacent searches recovered their reference planes and
+transition heights in a diagnostic window with upper limit
+`161/512 nm`.
+
+### Exact events at window limits
+
+A point enclosure at a window limit is recorded in
+`boundary_events` with its height and contributors. The sweep
+uses only strictly interior events to bound its positive-width
+bands. If an event enclosure of positive width intersects a
+limit, the proposal remains unresolved. A gap already present
+in the first sampled band gives no first-opening height in the
+open window.
+
+With this rule each adjacent search recovers its wall in the
+registered window. The west plane reports contacts from source
+atoms 5 and 7 at the upper limit. The outer-witness search has 31
+candidates without a reclosure and two unresolved candidates in
+both windows. For each true plane, the same-slice test requires a
+gap and the outer witnesses to share a sectional piece. A local
+aperture here is compatible with an outer witness in another
+piece. The scope of that criterion remains under
+[#179](https://git.uibcdf.org/MolI/topomt/issues/179) and
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180).
 
 ```bash
 python -m devtools.benchlab.staggered_overhang reference "$scratch/reference.json.gz"
@@ -226,19 +240,23 @@ python -m devtools.benchlab.staggered_overhang observe "$scratch/rust.json.gz" -
 cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
 ```
 
-In `MolI_dev@3.14` on one idle-priority CPU, the independent
-reference took 5.82 s. Observations for both windows and the route
-took 12.23 s with Python clipping and 11.88 s with Rust clipping.
-Peak RSS for each stage was below 165 MiB. The previous
-paired-overhang observations replayed byte for byte.
+The independent reference took 5.82 s. The original observations
+for both windows and the route took 12.23 s with Python clipping
+and 11.88 s with Rust clipping. The current observations took
+11.21 s with Python and 10.21 s with Rust. These are whole-stage
+measurements on one idle-priority CPU in `MolI_dev@3.14`. Peak
+RSS was below 165 MiB. The paired and original overhang controls
+replayed byte for byte on the revised sweep.
 
-The scoped checkpoint passed 47 tests, Ruff, mypy and the Sphinx
-build. Full-suite and Python matrix checks belong to the regular
+The original scoped checkpoint passed 47 tests. The endpoint
+checkpoint passed 52 tests, Ruff, mypy and the Sphinx build.
+Full-suite and Python matrix checks belong to the regular
 validation checkpoint.
 
 | Artifact | SHA-256 |
 | --- | --- |
 | Staggered-column input | `db5a22690369af0e0dcb5e611c30d8214f51d7c79f08a786dc1ef53b21a89a7b` |
 | Independent reference | `6bfd1958d9d8ebd751591e64b72bd8729567f3cf787cbb246bf9a89a333e5acf` |
-| Python and Rust observations | `3821a48797eccedf5676d03f51d67c748cb638ede18f31f2cfa1f16a002da4f1` |
+| Original Python and Rust observations | `3821a48797eccedf5676d03f51d67c748cb638ede18f31f2cfa1f16a002da4f1` |
+| Current Python and Rust observations | `a5fe6dcfd9d126c3880f2e7ac682ae2f9382408b0046029136d653891e22b760` |
 | Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
