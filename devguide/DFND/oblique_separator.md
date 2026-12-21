@@ -59,9 +59,11 @@ The result qualifies the search on one oblique column and the two
 controls. The [paired overhangs](#two-equally-ranked-physical-walls)
 exercise multiple verified planes. The
 [inclined overhangs](#supplied-planes-that-lean-with-height) check
-supplied nonvertical planes. Inferring their orientation and
-handling nonplanar walls remain open. Public feature promotion
-requires a separate study.
+supplied nonvertical planes. The
+[restricted plane search](#infer-the-lean-and-offset-in-a-prescribed-direction)
+recovers lean and offset along a supplied horizontal direction.
+Joint inference and nonplanar walls remain open. Public feature
+promotion requires a separate study.
 
 ## Reproduction
 
@@ -331,4 +333,65 @@ the regular validation checkpoint.
 | Inclined-column input | `ebcea4aa1e9d3226b8ff7039bbf542d2a1188716632870c77145428f871470e4` |
 | Independent reference | `65429ddc82b01421c95beff615ba7dc9669e0009a849998d6937b3401c538e97` |
 | Python and Rust observations | `52098d4e915e4f5a8f1d878ec52eca057cae08b7c7a8a26c365aa3d36e74b745` |
+| Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
+
+## Infer the lean and offset in a prescribed direction
+
+The [follow-up in BenchLab](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/inclined_overhang.md#recovering-the-planes-from-the-wall)
+withholds $s$ and $c$ in the family $x+s z=c$. It starts with the
+positive-area wall sites of the finite DFN component shared by
+both basin witnesses. Each distinct-height pair gives
+$s=(x_a-x_b)/(z_b-z_a)$ and $c=x_a+s z_a$.
+Group identical rational planes and retain those between the
+witnesses throughout the height window.
+
+The co-planar wall atoms must cover the entire transverse line
+at the window's base. The sweep then includes all probe-expanded
+atoms. A qualifying plane has a gap in the shared native
+sectional region in at least one sampled event band. A gap that
+belongs to just one basin contributes its incidence to the
+diagnostics. The search returns all qualifying planes.
+
+The two original inclines, the vertical control and the reserved
+wall each have one verified proposal among five. At the base the
+four alternatives in each case leave open intervals when tested
+with their own support alone. Each accepted plane is supported by
+source IDs 5, 6, 7 and 17. The reserved wall places its x-intercept
+at 1.25 Å and inclines by $s=-1/8$. The inherited eastern witness
+clashed with this wall. Its resolved input uses 3.59375 Å for the
+eastern witness, selected by exact steric clearance before running
+the inference. The reference checks the sphere contacts and all
+five slab queries. Both the steeper and reserved cases show a
+line gap that reaches just one of the two basin regions.
+
+The yawed control has eight proposals and no base cover using
+co-planar support. It retains a verified finite DFN route. The
+results qualify this search in the supplied horizontal direction
+and with a base that can be covered by wall sites whose centers
+lie exactly on the plane. Joint inference of horizontal
+direction and inclination and walls with dispersed atomic
+support require their own controls.
+
+```bash
+python -m devtools.benchlab.inclined_separator reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.inclined_separator observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.inclined_separator observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+On one idle-priority CPU in `MolI_dev@3.14`, the independent
+reference took 4.81 s. Observations for all five controls took
+10.78 s with Python clipping and 9.28 s with Rust clipping, both
+below 160 MiB peak RSS. The supplied inclined and yawed studies
+replayed byte for byte.
+
+The scoped checkpoint passed 35 tests, Ruff, mypy and the
+Sphinx build. The regular validation checkpoint owns the full
+suite and the Python matrix.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Reserved input | `3f51cc7222b5c0b24a3b18f029dab7e9a8d70ec9e01e0356d4bf64f3bafbcc4b` |
+| Independent reference | `ce3fa0a542e9fc3302d97bb95405922c299cca7e61ef454503f40c25596a3aad` |
+| Python and Rust observations | `4e5a0c934467606fbdceae8d0891e0b84c18fc88e9a06cb520dafbb7349480e0` |
 | Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

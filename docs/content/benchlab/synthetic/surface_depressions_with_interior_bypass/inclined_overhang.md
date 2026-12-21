@@ -31,8 +31,40 @@ the two additional diagnostic heights.
 {download}`Recorded observations <inclined_overhang_observations_v1.json.gz>` ·
 [Registered protocol](inclined_overhang_protocol.md).
 
+## Recovering the planes from the wall
+
+In the follow-up search we supply the basin witnesses and height
+window. Pairs of wall atoms at different heights propose the
+inclination and position within the plane family `x + s z = c`.
+The atoms supporting each candidate must cover the full transverse
+line at the lowest height. The search then checks which gaps have
+the same sectional region as both witnesses.
+
+| Column | Inferred `s` | Inferred `c` (Å) | Verified planes / proposed |
+| --- | ---: | ---: | ---: |
+| Gentler lean | 1/8 | 0.9375 | 1 / 5 |
+| Steeper lean | 1/4 | 0.9375 | 1 / 5 |
+| Reserved opposite lean | −1/8 | 1.25 | 1 / 5 |
+| Vertical control | 0 | 0.9375 | 1 / 5 |
+| [Yawed control](oblique_separator.md) | — | — | 0 / 8 |
+
+The reserved case reverses the lean and changes the wall position.
+The inferred plane matches the geometry and the native sections
+agree with the independent reference at all five registered
+heights. The steeper and reserved columns each have a band
+with a gap belonging to just one basin. The search records that
+gap separately from the gaps that link the basins. The yawed
+control lies outside the tested family and retains its finite
+interior route.
+
+{download}`Reserved input <inclined_selector_input_v1.json>` ·
+{download}`Independent reserved reference <inclined_selector_reference_v1.json.gz>` ·
+{download}`Recorded search <inclined_selector_observations_v1.json.gz>` ·
+[Search protocol](inclined_selector_protocol.md).
+
 ```{toctree}
 :hidden:
 
 inclined_overhang_protocol
+inclined_selector_protocol
 ```

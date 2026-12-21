@@ -196,6 +196,38 @@ def _check_schedule(schedule: dict, ref: dict) -> list:
     return closures
 
 
+def _section_row(model, atlas, ends, plane, z, gaps):
+    offset, lean = plane
+    positions = [(x, F(0)) for x in ends] + [(offset - lean * z, y) for y in gaps]
+    a, b, *pieces = raised._on_slice(
+        model, atlas, raised._section(model, atlas, z), positions, z
+    )
+    through = [i for i, piece in enumerate(pieces) if a == b == piece]
+    if a == b and not through:
+        raise ArithmeticError('A connected section has no corresponding plane aperture')
+    return dict(
+        height_nm=str(z),
+        connected=a == b,
+        endpoint_pieces=[a, b],
+        gap_pieces=pieces,
+        through_gap_indices=through,
+    )
+
+
+def _native_bands(model, atlas, ends, plane, schedule):
+    return [
+        _section_row(
+            model,
+            atlas,
+            ends,
+            plane,
+            F(row['height_nm']),
+            list(map(F, row['witnesses_y_nm'])),
+        )
+        for row in schedule['bands']
+    ]
+
+
 def _native_sections(
     model: Model, cfg: dict, ends: tuple[F, F], plane: Plane, schedule: dict, ref: dict
 ) -> dict:
@@ -204,32 +236,16 @@ def _native_sections(
     atlas = ProbeAtlas(
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
-    anchors = [(x, F(0)) for x in ends]
-    offset, lean = plane
-
-    def at(z: F, gaps: list[F]) -> dict:
-        positions = [*anchors, *((offset - lean * z, y) for y in gaps)]
-        a, b, *pieces = raised._on_slice(
-            model, atlas, raised._section(model, atlas, z), positions, z
-        )
-        through = [i for i, piece in enumerate(pieces) if a == b == piece]
-        if a == b and not through:
-            raise ArithmeticError(
-                'A connected section has no corresponding plane aperture'
-            )
-        return dict(
-            height_nm=str(z),
-            connected=a == b,
-            endpoint_pieces=[a, b],
-            gap_pieces=pieces,
-            through_gap_indices=through,
-        )
-
+    _, lean = plane
     circles = _circles(model, plane, cfg['window_nm'])
 
     def compare(slab: dict) -> dict:
         z = F(slab['height_nm'])
-        row = at(
+        row = _section_row(
+            model,
+            atlas,
+            ends,
+            plane,
             z,
             overhang._gap_witnesses(
                 circles,
@@ -246,10 +262,7 @@ def _native_sections(
         return row
 
     return dict(
-        native_bands=[
-            at(F(row['height_nm']), list(map(F, row['witnesses_y_nm'])))
-            for row in schedule['bands']
-        ],
+        native_bands=_native_bands(model, atlas, ends, plane, schedule),
         registered=[compare(slab) for slab in ref['slabs']],
         diagnostic=[compare(slab) for slab in ref['diagnostic_slabs']],
     )

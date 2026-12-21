@@ -1,0 +1,6 @@
+{
+  "schema": "topomt.benchlab.inclined-selector/1",
+  "base_input_sha256": "d78781de264553ed1e3e363fa4d3857eb01416d78a86610b0c69d6ff63de0174",
+  "reserved_wall": {"x_at_zero_nm": "1/8", "lean": "-1/8"},
+  "reserved_witness_x_nm": ["-1/4", "23/64"]
+}

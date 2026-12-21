@@ -212,8 +212,11 @@ are recorded separately. Uncertain events overlapping a limit
 still yield an unresolved proposal. The
 [inclined overhangs](oblique_separator.md#supplied-planes-that-lean-with-height)
 verify the sweep on two supplied nonvertical planes and find
-gaps whose witnesses fail to connect the two basins. Automatic
-inclined-plane proposals and more general separators remain open.
+gaps whose witnesses fail to connect the two basins. The
+[restricted plane search](oblique_separator.md#infer-the-lean-and-offset-in-a-prescribed-direction)
+recovers lean and offset in a family with a given horizontal
+direction, including a reserved opposite lean. Joint inference
+of direction and inclination and more general separators remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

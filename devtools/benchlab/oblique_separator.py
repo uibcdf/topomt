@@ -218,16 +218,9 @@ def _slice(model, atlas, anchors, plane, height, gaps):
     )
 
 
-def _propose(model, topo, anchors: Anchors, window):
-    (ax, ay), (bx, by) = anchors
-    nx, ny = _normal(bx - ax, by - ay)
-    bisector = nx, ny, (nx * (ax + bx) + ny * (ay + by)) / 2
-    choices: dict[Plane, list] = defaultdict(list)
-    choices[bisector].append('anchor_bisector')
-    (parent,) = [f for f in topo.values() if f.feature_type != 'mouth']
-    wall = topo.get_feature_wall_areas(parent.feature_id)['atoms']
+def _wall_sites(model, wall, window):
     low, high = window
-    sites = [
+    return [
         site
         for site in model.atoms
         if (
@@ -240,6 +233,17 @@ def _propose(model, topo, anchors: Anchors, window):
             > 0
         )
     ]
+
+
+def _propose(model, topo, anchors: Anchors, window):
+    (ax, ay), (bx, by) = anchors
+    nx, ny = _normal(bx - ax, by - ay)
+    bisector = nx, ny, (nx * (ax + bx) + ny * (ay + by)) / 2
+    choices: dict[Plane, list] = defaultdict(list)
+    choices[bisector].append('anchor_bisector')
+    (parent,) = [f for f in topo.values() if f.feature_type != 'mouth']
+    wall = topo.get_feature_wall_areas(parent.feature_id)['atoms']
+    sites = _wall_sites(model, wall, window)
     for left, right in combinations(sites, 2):
         x, y = left.center[:2]
         vx, vy = right.center[:2]

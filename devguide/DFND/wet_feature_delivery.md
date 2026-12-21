@@ -746,8 +746,11 @@ the exactly coincident upper-limit contacts separately.
 The [inclined overhangs](oblique_separator.md#supplied-planes-that-lean-with-height)
 check weighted sweeps on supplied nonvertical planes. The test
 retains the distinction between a gap and a passage by locating
-the gap witness in the full section. Inferred nonvertical
-separators and general separating supports still need a transfer.
+the gap witness in the full section. The
+[restricted plane search](oblique_separator.md#infer-the-lean-and-offset-in-a-prescribed-direction)
+recovers an unknown lean and offset from positive-area wall
+atoms when the horizontal direction is supplied. Joint inference
+and more general separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
