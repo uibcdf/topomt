@@ -68,6 +68,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - All-atom bound on the probe radius along a supplied polyline, with candidate limiting atoms and positions. Use explicit length units in the captured frame.
    * - ``topography.get_feature_junction_candidates(feature_id)``
      - Graph hypotheses on strict parents with three or four physical openings. Returns candidate supports, terminal arms, corridors and ambiguity between different topologies.
+   * - ``topography.evaluate_feature_junction(feature_id, center, alternatives)``
+     - Evaluate named triples of physical cuts around a supplied center on a strict three-opening Channel. Returns direct arm incidence, common and alternative extents, and explicit unavailable or unresolved support. Use ``include_volumes=True`` to bound the spatial volumes.
    * - ``topography.get_feature_section_partition(feature_id, position, normal)``
      - Block the free planar patch containing an interior station and check which pieces and original openings remain connected. Request bounded per-region volume contributions with ``include_volumes=True``.
    * - ``topography.get_feature_joint_partition(feature_id, sections)``

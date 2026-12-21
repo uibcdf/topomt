@@ -1,5 +1,7 @@
 """Argument contracts for partitioning strict DFND support by planes."""
 
+from collections.abc import Mapping
+
 from topomt._private.smonitor import ArgumentError
 
 from .digest import arg_digest
@@ -54,10 +56,36 @@ def _sections(value, caller=None):
     return rows
 
 
+def _alternatives(value, caller=None):
+    if not isinstance(value, Mapping) or not value:
+        raise ArgumentError(
+            arg_name='alternatives',
+            value=value,
+            caller=caller,
+            reason='Expected a nonempty mapping of names to triples of sections.',
+        )
+    result = {}
+    for name, sections in value.items():
+        try:
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError('Expected a nonempty alternative name.')
+            rows = _sections(sections, caller=caller)
+            if len(rows) != 3:
+                raise ValueError('Each alternative requires three sections.')
+        except (ArgumentError, ValueError) as exc:
+            raise ArgumentError(
+                arg_name='alternatives', value=value, caller=caller, reason=str(exc)
+            ) from exc
+        result[name] = rows
+    return result
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
+    'center': _position('center'),
     'position': _position('position'),
     'normal': _normal,
     'include_volumes': _volumes,
     'sections': _sections,
+    'alternatives': _alternatives,
 }

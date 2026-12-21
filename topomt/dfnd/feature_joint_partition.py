@@ -21,14 +21,17 @@ from .feature_section_partition import (
 from .identity import _digest
 
 
+def _section_plane(atlas, position, normal):
+    scaled = tuple(v * atlas.scale for v in position)
+    plane = integer_plane(normal, dot(normal, scaled))
+    return (opposite(plane) if next(v for v in plane[0] if v) < 0 else plane), scaled
+
+
 def _selected_planes(geometry, stations):
     atlas = geometry.atlas
     selected = defaultdict(set)
     for p, n in stations:
-        scaled = tuple(v * atlas.scale for v in p)
-        plane = integer_plane(n, dot(n, scaled))
-        if next(v for v in plane[0] if v) < 0:
-            plane = opposite(plane)
+        plane, scaled = _section_plane(atlas, p, n)
         selected[plane].add(scaled)
     planes = sorted(selected)
     supports = [geometry.plane_support(plane) for plane in planes]

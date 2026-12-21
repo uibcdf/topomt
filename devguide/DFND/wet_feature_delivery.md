@@ -796,6 +796,14 @@ The [physical section reader](physical_section_partition.md) adds
 connected halfspace pieces, opening incidence and fractional volume
 bounds after blocking one selected planar patch.
 
+The [public junction evaluator](public_junction_evaluation.md) uses a
+supplied center and named cut triples on a strict three-mouth
+`Channel`. It reports original mouth incidence, admitted and rejected
+alternatives, common and possible support, and optional volume bounds.
+The wall-centered and turning-route proposals are generated in
+BenchLab. Public proposal generation and the transfer to crossings,
+linked forks and side arms remain tracked in stage 6.
+
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment
 or access. Preserve source atoms, units and provenance. Test filtering,

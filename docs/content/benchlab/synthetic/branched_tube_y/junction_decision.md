@@ -27,6 +27,14 @@ The volume assigned by only some cuts is substantial, especially in
 the Y. The result supports a junction with a connected common core and
 several measured boundaries at the tested scales.
 
+The [public query](../../../user/reading_topography.md#do-these-cuts-delimit-a-junction)
+was given the selected center and competing cuts for each of these
+five captures. It recovered the same extents and original mouths.
+The returned volume intervals agreed with the independently checked
+bounds for the common, possible and disputed extents.
+
+{download}`Five public query receipts <public_junction_evaluation_v1.json.gz>`
+
 ## Crossings, interior arms and a matched bend
 
 | Control | Supported finding | Scope of the boundary result |

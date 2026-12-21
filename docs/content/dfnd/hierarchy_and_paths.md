@@ -238,6 +238,13 @@ signatures can preserve the same set of mouths, as in the paired forks.
 Graph regions supply coordinate witnesses and carrier atoms. Delimiting
 their physical fractions uses a separate spatial calculation.
 
+The [physical junction evaluator](../user/reading_topography.md#do-these-cuts-delimit-a-junction)
+checks a supplied center and competing sets of cuts on a three-mouth
+channel. Each accepted set leaves a central piece directly connected
+across the cuts to three separate pieces, each with one original
+opening. It returns the common and possible extent across the accepted
+sets, with optional volume bounds, and records why a set was rejected.
+
 The [physical section query](../user/reading_topography.md#does-a-physical-section-separate-the-passage)
 clips the finite free space into two halfspaces and recovers the
 connections through each free planar patch. Blocking one patch leaves

@@ -169,6 +169,42 @@ topology means that the graph supports different groupings or
 connections. The [paired forks and crossing](../benchlab/synthetic/paired_channel_junctions/physical_parts.md)
 show how spatial volumes help assess these alternatives.
 
+## Do these cuts delimit a junction?
+
+Supply a proposed center and named triples of sections in the
+captured frame. For the Y, compare sections 4 Å and 5 Å from the
+proposed center along the three arms.
+
+```python
+alternatives = {
+    f'{distance:g} Å': [
+        (puw.quantity([-distance, 0, 0], 'angstroms'), (1, 0, 0)),
+        (puw.quantity([distance, 0, 0], 'angstroms'), (1, 0, 0)),
+        (puw.quantity([0, distance, 0], 'angstroms'), (0, 1, 0)),
+    ]
+    for distance in (4, 5)
+}
+physical_junction = branched.evaluate_feature_junction(
+    y_channel.feature_id,
+    puw.quantity([0, 0, 0], 'angstroms'),
+    alternatives,
+)
+print(physical_junction['extent_status'], physical_junction['common_extent_groups'])
+```
+
+A triple qualifies when one connected piece contains the proposed
+center and touches three separate arms, each with one original
+opening. `openings` links those physical opening IDs to their
+registered mouths. `alternatives` describes each decision and the
+portal fragments that separate the accepted arms.
+
+The common extent contains the spatial parts shared by all accepted
+cuts. The possible extent includes every part accepted by at least
+one cut. Request `include_volumes=True` to measure the common,
+possible and disputed volumes and the original wet-region fractions.
+The [junction study](../benchlab/synthetic/branched_tube_y/junction_decision.md)
+compares other proposed centers and cuts on the same Y.
+
 ## Does a physical section separate the passage?
 
 Choose a free interior position and the normal to a plane through

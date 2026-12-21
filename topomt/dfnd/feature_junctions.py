@@ -1,5 +1,7 @@
 """Return junction hypotheses with their captured DFND support and mouths."""
 
+from collections import defaultdict
+
 from topomt._ackredit import attributed
 
 from ._component_graph import _incidence
@@ -7,6 +9,66 @@ from ._junction_extent import extent
 from .face_contacts import _checked_graph
 from .feature_depth import _openings, _parent
 from .identity import _digest
+
+
+def _fan_incidence(original, outcome, portals):
+    """Locate every mouthless piece directly incident to all distinct arms."""
+    if outcome['status'] == 'unavailable':
+        return dict(status='unavailable', sections=outcome['unavailable_sections'])
+    regions = [row['part_ids'] for row in outcome['pieces']]
+    members = {part: i for i, group in enumerate(regions) for part in group}
+    owners = defaultdict(list)
+    for i, piece in enumerate(outcome['pieces']):
+        for mouth in piece['opening_ids']:
+            owners[mouth].append(i)
+    grouped = [
+        row['opening_ids'] for row in outcome['pieces'] if len(row['opening_ids']) > 1
+    ]
+    divided = sorted(oid for oid, pieces in owners.items() if len(pieces) > 1)
+    if set(owners) != original or divided or grouped:
+        return dict(
+            status='merged_or_split_openings',
+            grouped_openings=grouped,
+            divided_openings=divided,
+            missing_openings=sorted(original - owners.keys()),
+            unexpected_openings=sorted(owners.keys() - original),
+        )
+
+    arms = {oid: indices[0] for oid, indices in sorted(owners.items())}
+    other = set(range(len(regions))) - set(arms.values())
+    adjacency = defaultdict(lambda: defaultdict(list))
+    for pid in outcome['blocked_portals']:
+        a, b = (members[part] for part in portals[pid]['part_ids'])
+        if a != b:
+            adjacency[a][b].append(pid)
+            adjacency[b][a].append(pid)
+    centers = {
+        i: {o: adjacency[i][a] for o, a in arms.items()}
+        for i in sorted(other)
+        if set(arms.values()) <= adjacency[i].keys()
+    }
+    if not centers:
+        return dict(
+            status='no_direct_center',
+            enclosed=[
+                dict(
+                    parts=regions[i],
+                    adjacent_openings=[
+                        mouth for mouth, arm in arms.items() if arm in adjacency[i]
+                    ],
+                )
+                for i in sorted(other)
+            ],
+        )
+    return dict(
+        status='admitted' if len(centers) == 1 else 'multiple_centers',
+        centers=[
+            dict(parts=regions[i], separating_portals=separators)
+            for i, separators in centers.items()
+        ],
+        arms={oid: regions[i] for oid, i in arms.items()},
+        unassigned_pieces=[regions[i] for i in sorted(other - centers.keys())],
+    )
 
 
 def _topologies(cuts):

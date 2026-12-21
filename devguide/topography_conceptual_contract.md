@@ -292,6 +292,16 @@ retains whole-region candidate partitions and groups them by their
 terminal arms and internal corridors. A graph alternative has physical
 opening and crossing IDs without acquiring a separate feature identity.
 
+The [physical junction evaluation](../docs/content/user/reading_topography.md#do-these-cuts-delimit-a-junction)
+checks a supplied center and named triples of cuts on a strict
+three-opening Channel. Every accepted extent has direct incidence to
+three distinct original arms. Its identity refers to the captured
+parent, probe, frame, mesh and evaluation-local parts and portals.
+The result preserves the connected groups of the common extent,
+alternative extents, optional volume bounds and unavailable or
+unresolved cases. These measurements are available on demand through
+the parent.
+
 The [physical section query](../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
 returns the clipped connected pieces on the parent, the planar patches
 joining those pieces and the surviving groups after blocking the patch

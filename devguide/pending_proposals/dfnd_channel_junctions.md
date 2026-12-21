@@ -2027,3 +2027,13 @@ side piece contains the independent reference with at most
 The [acceptance record](../DFND/notebook_laboratory_checkpoint.md#stage-5-evidence-and-remaining-decisions)
 completes stage 5 for the declared static panel. Keep this report
 for follow-up on scope transfer and stage 6 public interpretation.
+
+## Parent evaluation of supplied three-mouth cuts, 2026-12-21
+
+The [first public delivery](../DFND/public_junction_evaluation.md)
+checks the center and cut triples from a registered three-mouth
+`Channel`. It keeps the original mouths, physical arm incidence,
+alternative extents and their common and disputed support. The live
+replays cover both Y probes and the three doglegs. The proposal
+generators, paired and crossing results and side-arm roots stay in
+the open issue alongside the public catalogue review.

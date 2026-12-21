@@ -63,6 +63,10 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['route_clearance']['limiting_positions']
     assert result['junctions']['status'] == 'candidates'
     assert [row['degrees'] for row in result['junctions']['topologies']] == [[3]]
+    physical_junction = result['physical_junction']
+    assert physical_junction['status'] == 'supported'
+    assert physical_junction['extent_status'] == 'multiple_extents'
+    assert len(physical_junction['common_extent_groups']) == 1
     assert result['section_partition']['status'] == 'separating'
     assert len(result['section_partition']['portals']) == 1
     assert sorted(

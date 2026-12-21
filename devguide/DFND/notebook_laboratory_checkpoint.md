@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 5 passes on the declared static controls, including the [side-root panel](inferred_side_roots.md). Stage 6 still needs qualified parent readback of the spatial junction and branch supports and a decision on any separately registered features. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 5 passes on the declared static controls, including the [side-root panel](inferred_side_roots.md). Stage 6 has a [parent evaluator for supplied three-mouth junction cuts](public_junction_evaluation.md). Automatic proposals, readback for the linked and side-arm controls, and catalogue decisions remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -46,6 +46,15 @@ A separately registered child requires a supported relation under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## Where to resume implementation
+
+**First public junction evaluator, 21 December 2026.** A registered
+three-mouth `Channel` now returns physical extents, original arm
+incidence and optional volume bounds for a supplied center and named
+cut alternatives. Use the [parent evaluation record](public_junction_evaluation.md)
+for the reproducible readbacks. Next carry the wall-centered and
+turning-route proposal generators into the runtime. Then transfer
+linked junctions, the crossing, and the one- and two-root side arms.
+Review the feature hierarchy after those parent results are qualified.
 
 **Stage 5 acceptance, 21 December 2026.** The
 [side-root replay](inferred_side_roots.md) completes the pending

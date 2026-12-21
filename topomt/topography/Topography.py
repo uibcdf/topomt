@@ -396,6 +396,47 @@ class FeatureJunctionCandidates(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class _JunctionPortal(_SectionPortal):
+    plane_id: int
+
+
+class _JunctionExtent(TypedDict):
+    part_ids: list[int]
+    alternatives: list[str]
+    volume_interval: tuple[Any, Any] | None
+
+
+class FeatureJunctionEvaluation(TypedDict):
+    """Physical support of a supplied junction point and boundary alternatives."""
+
+    feature_id: FeatureID
+    component_id: int | None
+    component_key: str | None
+    result_key: str | None
+    mesh_key: str | None
+    structure_index: int | None
+    probe_radius_nm: float | None
+    method: Literal['three_mouth_section_evaluation']
+    center_nm: list[str]
+    center_region_ids: list[int]
+    openings: dict[int, _DepthOpening]
+    alternatives: dict[str, dict[str, Any]]
+    planes: list[_JointPlane]
+    parts: dict[int, _JointPart]
+    portals: dict[int, _JunctionPortal]
+    extent_status: Literal['single_extent', 'multiple_extents'] | None
+    extents: list[_JunctionExtent]
+    common_part_ids: list[int]
+    common_extent_groups: list[list[int]]
+    possible_part_ids: list[int]
+    disputed_part_ids: list[int]
+    volume_intervals: dict[str, tuple[Any, Any]] | None
+    status: Literal['supported', 'unavailable', 'unresolved']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any] | None
+
+
 class _ClassVolume(TypedDict):
     status: Literal['bounded', 'unresolved', 'exact']
     volume: Any | None
@@ -1633,6 +1674,64 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.feature_junctions import _feature_junction_candidates
 
         return _feature_junction_candidates(self, self.get_feature_by_id(feature_id))
+
+    @_section_arguments
+    def evaluate_feature_junction(
+        self,
+        feature_id: FeatureID,
+        center: Any,
+        alternatives: Mapping[str, Iterable[tuple[Any, Iterable[float]]]],
+        *,
+        include_volumes: bool = False,
+    ) -> FeatureJunctionEvaluation:
+        """Evaluate proposed physical extents on a strict channel with three mouths.
+
+        Parameters
+        ----------
+        feature_id : str
+            Parent Channel from a captured shared-face DFND calculation.
+        center : length quantity
+            Proposed interior center in the captured Cartesian frame.
+        alternatives : mapping
+            Names associated with triples of planar sections. Each section is
+            a pair of a length-bearing position and a nonzero Cartesian normal.
+            The position selects the connected free patch of the plane.
+        include_volumes : bool, default=False
+            Integrate the volume of each clipped piece and its original
+            wet-region contributions.
+
+        Returns
+        -------
+        FeatureJunctionEvaluation
+            A section triple qualifies when one mouthless piece contains the
+            center and touches three separate single-mouth arms directly.
+            Distinct supports retain a common extent, a possible extent and
+            their difference. Part and portal IDs refer to this evaluation.
+            Optional closed volume bounds use cubic nanometers.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid feature identifier, quantity, section or option.
+        ValueError
+            The feature does not match the captured strict component.
+        ArithmeticError
+            Clipped topology or the volume balance cannot be reconciled.
+
+        Examples
+        --------
+        >>> result = topo.evaluate_feature_junction('CHA-1', center, {'near': cuts})  # doctest: +SKIP
+        >>> result['common_extent_groups']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_junction_evaluation import _evaluate_feature_junction
+
+        return _evaluate_feature_junction(
+            self,
+            self.get_feature_by_id(feature_id),
+            center,
+            alternatives,
+            include_volumes,
+        )
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:
         """Trace a strict DFND parent to its carrier faces and free passages.
