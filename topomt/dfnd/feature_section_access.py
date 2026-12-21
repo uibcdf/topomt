@@ -1,0 +1,169 @@
+"""Find connected probe-center destinations in a finite section or slab."""
+
+from collections import defaultdict
+from fractions import Fraction as F
+from functools import cache
+
+from topomt._ackredit import attributed
+
+from ._anchor import _coordinates_nm, _locate_anchor
+from ._component_graph import _incidence
+from .core._homogeneous import cartesian
+from .core.probe_regions import dot, height
+from .core.section_partition import (
+    _cells,
+    _hull,
+    _plane_polygon,
+    _Side,
+    integer_plane,
+    opposite,
+    solid_clip,
+)
+from .face_contacts import _checked_graph
+from .feature_depth import _openings, _parent
+from .identity import _digest
+from .region_graph import _probe_atlas
+
+
+def _slab(normal, position, limits, atlas):
+    lower, upper = sorted(limits, key=lambda p: dot(normal, p))
+    lo, hi = dot(normal, lower), dot(normal, upper)
+    if not lo < dot(normal, position) < hi:
+        raise ValueError('Slab limits must lie on opposite sides of the station plane')
+    bounds = (
+        opposite(integer_plane(normal, lo * atlas.scale)),
+        integer_plane(normal, hi * atlas.scale),
+    )
+    description = dict(
+        lower_plane_point_nm=list(map(str, lower)),
+        upper_plane_point_nm=list(map(str, upper)),
+        thickness_squared_nm2=str((hi - lo) ** 2 / dot(normal, normal)),
+    )
+    return description, bounds
+
+
+def _pieces(atlas, hull, position, normal, caps):
+    if not caps:
+        plane = integer_plane(normal, dot(normal, position))
+        section = atlas.polygon(_plane_polygon(hull, plane))
+        groups = defaultdict(list)
+        for point, label in section.labels.items():
+            groups[label].append(point)
+        return [sorted(groups[p]) for p in section.pieces], section.pieces.index(
+            section.locate_free(position)
+        )
+
+    for plane in caps:
+        hull = solid_clip(hull, plane)
+    side = _Side(atlas, _cells(atlas, hull))
+    return [[cartesian(v) for v in group] for group in side.groups], side.locate(
+        position
+    )
+
+
+def _record_piece(points, locate, hull, caps, parent, patch_to_opening, openings):
+    representative = locate(points[0])
+    row = dict(
+        witness_nm=representative['anchor_nm'],
+        witness_region_ids=representative['region_ids'],
+        caps_reached=[],
+        openings={},
+        unresolved_hull_points=0,
+    )
+    for point in points:
+        if not any(height(plane, point) == 0 for plane in hull):
+            continue
+        hit = locate(point)
+        patches = patch_to_opening.keys() & set(hit['patch_ids'])
+        if hit['component_id'] != parent or hit['hull'] != 'boundary' or not patches:
+            row['unresolved_hull_points'] += 1
+            continue
+        by_opening = defaultdict(list)
+        for pid in sorted(patches):
+            by_opening[patch_to_opening[pid]].append(pid)
+        for oid, ids in sorted(by_opening.items()):
+            row['openings'].setdefault(
+                oid,
+                dict(
+                    mouth_id=openings[oid]['mouth_id'],
+                    witness_nm=hit['anchor_nm'],
+                    witness_patch_ids=ids,
+                ),
+            )
+    for name, plane in zip(('lower', 'upper'), caps):
+        if any(height(plane, p) == 0 for p in points):
+            row['caps_reached'].append(name)
+    return row
+
+
+@attributed('component_analysis')
+def _feature_section_access(topo, feature, position, normal, slab_limits, backend):
+    data = getattr(topo, 'dfnd', None)
+    graph, key = _checked_graph(data)
+    _, parent = _parent(data, feature)
+    network, probe = data.network, data.dfn.query.probe_radius
+    point = _coordinates_nm(position)
+    n = tuple(map(F, integer_plane(normal, F(0))[0]))
+    atlas = _probe_atlas(network, probe, backend)
+    sl, caps = _slab(n, point, slab_limits, atlas) if slab_limits else (None, ())
+
+    @cache
+    def locate(scaled):
+        return _locate_anchor(
+            data, graph, tuple(F(v, atlas.scale) for v in scaled), atlas
+        )
+
+    p = tuple(v * atlas.scale for v in point)
+    station = locate(p)
+    out = dict(
+        feature_id=feature.feature_id,
+        feature_type=feature.feature_type,
+        component_id=parent['id'],
+        component_key=parent['component_key'],
+        result_key=key,
+        mesh_key=_digest('mesh', (network.substrate_key, network.tetra_atoms)),
+        structure_index=getattr(data.input_context, 'structure_index', None),
+        probe_radius_nm=probe,
+        method='connected_section_access',
+        position_nm=station['anchor_nm'],
+        normal=list(map(int, n)),
+        slab=sl,
+        selected_piece_id=None,
+        unassigned_piece_count=0,
+        pieces={},
+        source_attribution=data.attribution,
+    )
+    if (
+        station['fit'] != 'free'
+        or station['hull'] != 'interior'
+        or station['component_id'] != parent['id']
+    ):
+        return dict(
+            out, status='unavailable', reason='requires_free_interior_station_on_parent'
+        )
+
+    hull, facets = _hull(network, atlas)
+    groups, selected = _pieces(atlas, facets, p, n, caps)
+    _, _, boundary = _incidence(graph, parent)
+    openings = _openings(topo, feature, graph, parent, boundary)
+    patch_to_opening = {i: oid for oid, o in openings.items() for i in o['patch_ids']}
+    for i, points in enumerate(groups):
+        owner = locate(points[0])['component_id']
+        if i == selected and owner not in (None, parent['id']):
+            raise ArithmeticError(
+                'The selected section piece crosses original wet owners'
+            )
+        if i != selected and owner != parent['id']:
+            if owner is None:
+                out['unassigned_piece_count'] += 1
+            continue
+        out['pieces'][i] = _record_piece(
+            points, locate, hull, caps, parent['id'], patch_to_opening, openings
+        )
+    piece = out['pieces'][selected]
+    status, reason = 'no_hull_access', None
+    if piece['openings']:
+        status = 'reaches_hull'
+    elif piece['unresolved_hull_points']:
+        status, reason = 'unresolved', 'hull_opening_ownership_unresolved'
+    return dict(out, status=status, reason=reason, selected_piece_id=selected)

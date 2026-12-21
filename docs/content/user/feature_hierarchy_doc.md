@@ -47,7 +47,7 @@ sideways motion. Ask three questions about the same finding.
 | --- | --- |
 | What did the method register? | A regional topographic feature such as `Channel` or `Percolating`, with its own identity and any registered children. |
 | Which sides communicate? | The connected space available to the chosen probe. The entry and exit can even be parts of one opening. |
-| Where does the passage narrow or open to the side? | Measurements along a specified route. [Check straight exits](reading_topography.md#can-the-probe-leave-sideways) through selected sections. A different route through the same feature can give a different profile. |
+| Where does the passage narrow or open to the side? | Measurements along a specified route. [Check straight exits](reading_topography.md#can-the-probe-leave-sideways) or [let the probe turn within the section](reading_topography.md#can-the-probe-reach-an-opening-by-turning). A different route through the same feature can give a different profile. |
 
 The name `Percolating` records a DFND classification rule. In the
 [lattice example](reading_topography.md#can-the-probe-cross-a-lattice),

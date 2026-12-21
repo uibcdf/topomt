@@ -68,6 +68,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - All-atom bound on the probe radius along a supplied polyline, with candidate limiting atoms and positions. Use explicit length units in the captured frame.
    * - ``topography.get_feature_section_exits(feature_id, sections, terminal_sides=None)``
      - Check four straight transverse directions to the finite hull at each station. Returns the actual exit patches and opening IDs and their roles for an optional terminal pair.
+   * - ``topography.get_feature_section_access(feature_id, position, normal, slab_limits=None)``
+     - Find the connected piece containing a station when the probe can turn in a plane or a finite slab. Returns original openings and evidence for reaching the virtual caps.
    * - ``topography.get_feature_junction_candidates(feature_id)``
      - Graph hypotheses on strict parents with three or four physical openings. Returns candidate supports, terminal arms, corridors and ambiguity between different topologies.
    * - ``topography.evaluate_feature_junction(feature_id, center, alternatives)``

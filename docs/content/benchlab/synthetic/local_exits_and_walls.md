@@ -110,6 +110,35 @@ the earlier 6 Å limit.
 records the original graph and catalogue identities and all 108 sampled rays.
 Both strict clipping backends give the same result.
 
+## Allow a turn within the section
+
+The [connected section query](../../user/reading_topography.md#can-the-probe-reach-an-opening-by-turning)
+checks all paths that stay in a supplied plane or in the space between two
+parallel caps. In the [four-arm crossing](four_arm_crossing/index.md), all
+four rays fail in the plane at $x=0.32$ Å. The connected section reaches
+both side arms. Move the section to $x=0.40$ Å and the station piece
+loses both exits. Within a slab from 0.39 to 0.50 Å the station still
+reaches both caps. Extending the slab back to 0.30 Å allows the probe
+to step sideways and reach both side arms.
+
+In the [complete lattice](simple_cubic_lattice/index.md), slabs of
+half-width 1.5625 and 1.875 Å have four separate lanes. All four
+reach both virtual caps and none reaches an original opening.
+At half-width 2.1875 Å the lanes join and reach 16 original openings
+on the side faces. The middle width preserves four lanes at exact
+tangency. These are observations of the selected geometric windows
+at a fixed probe size.
+
+The tube's central section cannot reach the original hull. The groove's
+central section can reach the same upper opening as its straight ray.
+The earlier tube wall and groove strip results supply the independent
+evidence over the full intervals.
+
+{download}`Connected section and slab results <artifacts/local_exits_v1/connected_section_access_v1.json.gz>`
+includes the physical opening witnesses, virtual cap contacts and
+the independent slab partitions. Both strict backends reproduced it
+byte for byte.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

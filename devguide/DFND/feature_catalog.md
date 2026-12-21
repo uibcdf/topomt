@@ -35,6 +35,12 @@ physical opening and the role relative to a chosen terminal pair
 are distinct. A `Percolating` feature can report both sides within
 one physical opening, with every public mouth field left empty.
 
+The [connected section evaluation](connected_section_access_results.md)
+follows the selected piece of one parent in a transverse plane or
+finite slab. It attaches a physical path-existence result to the
+given station and window, with original opening witnesses and virtual
+cap access.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

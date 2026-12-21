@@ -133,6 +133,16 @@ that direction. The original free hull patches identify the physical
 opening of a clear ray. Other orientations or bent paths remain
 possible when every tested direction is blocked.
 
+In the [connected section calculation](../user/reading_topography.md#can-the-probe-reach-an-opening-by-turning),
+restrict the power cells to the section or to the hull clipped by both
+slab caps. Within each resulting convex piece the free region is the
+part strictly outside its owning expanded ball. A free point in a
+face can move away from the ball along that face to reach a free
+vertex. The connected free vertices and edges therefore also recover
+which pieces can reach the original hull. A boundary witness resolves
+to the captured free patch and opening. Reaching a virtual cap
+describes longitudinal access within the selected slab.
+
 ## Capacity merge hierarchy
 
 The strict [capacity motif query](../user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)

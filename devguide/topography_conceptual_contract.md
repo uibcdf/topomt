@@ -76,6 +76,13 @@ and can lie within one physical opening. The sampled result describes
 one station at a given normal. The evidence for continuous lateral
 enclosure across an interval needs its own support.
 
+The [connected section query](../docs/content/user/reading_topography.md#can-the-probe-reach-an-opening-by-turning)
+restricts motion to a plane or the slab between two supplied cap
+positions. Its selected piece is scoped to the station and original
+parent. Return virtual cap contacts and witnesses to original hull
+openings separately. A conclusion about access within a slab stays
+at that scale. The same parent can occupy multiple pieces there.
+
 The [point passage query](DFND/point_passage.md) follows the same
 finite space between specified probe centers. It can test which
 openings and routes remain accessible after blocking crossings.

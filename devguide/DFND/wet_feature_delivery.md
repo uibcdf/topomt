@@ -672,9 +672,12 @@ qualifies sampled exits from the tube, groove, lattices, four-arm
 crossing and offset window through the parent feature ID. The public
 query preserves physical openings and separates them from the two
 selected terminal portions. It reports an unresolved result where the
-four rays have no owned exit. Continuous route confinement, regional
-dry interpretation and any future catalogue decision keep their
-independent acceptance checks.
+four rays have no owned exit. The
+[connected section and slab panel](connected_section_access_results.md)
+checks the selected piece more fully within a bounded window, with
+separate original hull and virtual cap incidence. Route-wide
+confinement, regional dry interpretation and any future catalogue
+decision keep their independent acceptance checks.
 
 **Done when** the evidence identifies the supported intervals, bypasses,
 ambiguities and counterexamples. Freeze each proposed classification

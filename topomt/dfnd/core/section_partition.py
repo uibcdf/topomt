@@ -48,6 +48,15 @@ def face_polygon(faces, plane):
     )
 
 
+def _plane_polygon(facets, plane):
+    negative = solid_clip(facets, plane)
+    if not negative or not solid_clip(facets, opposite(plane)):
+        raise ValueError(
+            'Section plane must pass through the interior of the center hull'
+        )
+    return face_polygon(negative, plane)
+
+
 def _hull(network, atlas):
     incidence = defaultdict(list)
     for row in network.tetra_atoms:
@@ -155,12 +164,7 @@ class SectionAtlas:
 
     def plane_polygon(self, plane):
         """Return the exact finite hull section on an interior plane."""
-        negative = solid_clip(self.facets, plane)
-        if not negative or not solid_clip(self.facets, opposite(plane)):
-            raise ValueError(
-                'Section plane must pass through the interior of the center hull'
-            )
-        return face_polygon(negative, plane)
+        return _plane_polygon(self.facets, plane)
 
     def arrangement(self, planes):
         """Split only surviving sectors and retain each finite free skeleton."""

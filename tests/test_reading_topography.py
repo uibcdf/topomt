@@ -79,6 +79,32 @@ def test_reader_checks_transverse_exits_on_the_groove():
     ]
 
 
+def test_reader_recovers_a_turned_path_at_the_crossing():
+    from fractions import Fraction
+
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.route_escape_study import inputs
+    from topomt import pyunitwizard as puw
+
+    model, _, _ = inputs('four_arm_crossing')
+    topo, _, (parent,), _ = _capture(model, 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split(
+        '## Can the probe reach an opening by turning?', 1
+    )[1]
+    fence = '```'
+    code = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(
+        topo=topo,
+        feature_id=parent.feature_id,
+        tangent=(1, 0, 0),
+        position=puw.quantity([Fraction(4, 125), 0, 0], 'nm'),
+    )
+    exec(compile(code, str(page), 'exec'), namespace)
+    assert namespace['connected']['status'] == 'reaches_hull'
+    assert len(namespace['selected']['openings']) == 2
+
+
 def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     result = run_reader_page('reading_topography.md')

@@ -473,3 +473,14 @@ partial lattices have a passage between disjoint terminal patch sets
 within one opening. The edge control retains conflicting terminal
 roles. Keep #180 open for continuous transverse support and review
 of dry bank descriptors before any change to a public family.
+
+## Connected windows, 21 December 2026
+
+The [connected section and slab panel](../DFND/connected_section_access_results.md)
+resolves the two curved exits missed by rays at the crossing. A
+narrower slab encloses its station laterally while a wider slab reaches
+both side arms. The cubic lattice's four lanes persist at exact
+tangency, then merge and reach 16 original openings at the wider cut.
+The qualification concerns the supplied windows. Keep #180 open
+for the attribution of physical walls and structural banks and
+for the catalogue review.

@@ -10,6 +10,7 @@ from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
+from topomt._private.arg_digestion.section_access import _section_access_arguments
 from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
@@ -92,6 +93,50 @@ class FeatureSectionExits(TypedDict):
     terminal_sides: tuple[tuple[int, ...], tuple[int, ...]] | None
     terminal_passage: Literal['connected'] | None
     stations: list[_SectionExitStation]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _ConnectedSlab(TypedDict):
+    lower_plane_point_nm: list[str]
+    upper_plane_point_nm: list[str]
+    thickness_squared_nm2: str
+
+
+class _SectionAccessOpening(TypedDict):
+    mouth_id: FeatureID | None
+    witness_nm: list[str]
+    witness_patch_ids: list[int]
+
+
+class _SectionAccessPiece(TypedDict):
+    witness_nm: list[str]
+    witness_region_ids: list[int]
+    caps_reached: list[Literal['lower', 'upper']]
+    openings: dict[int, _SectionAccessOpening]
+    unresolved_hull_points: int
+
+
+class FeatureSectionAccess(TypedDict):
+    """Connected probe-center destinations from a station in a plane or slab."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['connected_section_access']
+    position_nm: list[str]
+    normal: list[int]
+    slab: _ConnectedSlab | None
+    selected_piece_id: int | None
+    unassigned_piece_count: int
+    pieces: dict[int, _SectionAccessPiece]
+    status: Literal['reaches_hull', 'no_hull_access', 'unresolved', 'unavailable']
+    reason: str | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -1907,6 +1952,65 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_section_exits(
             self, self.get_feature_by_id(feature_id), sections, terminal_sides, backend
+        )
+
+    @_section_access_arguments
+    def get_feature_section_access(
+        self,
+        feature_id: FeatureID,
+        position: Any,
+        normal: Iterable[float],
+        *,
+        slab_limits: tuple[Any, Any] | None = None,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureSectionAccess:
+        """Find original hull openings reachable within one section or slab.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured shared-face DFND result.
+        position : length quantity
+            Free interior station in the captured frame.
+        normal : iterable of float
+            Nonzero Cartesian normal of the section or the two slab caps.
+        slab_limits : pair of length quantities, optional
+            Two Cartesian points whose projections onto the normal bracket
+            the station strictly. They define the parallel caps. Omit the
+            limits to restrict motion to the station plane.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict support and point-location backend.
+
+        Returns
+        -------
+        FeatureSectionAccess
+            Connected pieces within the requested window and their original
+            opening witnesses. The status refers to the piece containing
+            the station. Virtual cap contacts are recorded separately.
+            Witnesses use exact rational nm.
+
+        Raises
+        ------
+        ArgumentError
+            A position, normal, limit pair or backend is invalid.
+        ValueError
+            The feature has no compatible capture or the limits do not
+            straddle the station plane.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_section_access('CHA-1', station, (1, 0, 0))  # doctest: +SKIP
+        >>> result['pieces'][result['selected_piece_id']]['openings']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_section_access import _feature_section_access
+
+        return _feature_section_access(
+            self,
+            self.get_feature_by_id(feature_id),
+            position,
+            normal,
+            slab_limits,
+            backend,
         )
 
     @_section_arguments

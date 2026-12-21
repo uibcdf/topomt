@@ -1068,6 +1068,32 @@ terminal portions can even lie in the same opening. A crossing
 touching patches with different roles reports `ambiguous`.
 [Compare the tube, groove and lattices in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#read-straight-exits-from-topography).
 
+## Can the probe reach an opening by turning?
+
+Use a connected section when a straight ray misses a possible exit.
+Keep the same station and normal. The probe can follow any continuous
+free path in the plane.
+
+```{code-block} python
+connected = topo.get_feature_section_access(feature_id, position, tangent)
+selected = connected['pieces'][connected['selected_piece_id']]
+print(connected['status'], list(selected['openings']))
+```
+
+Supply `slab_limits=(lower_position, upper_position)` to give the probe
+room to move out of the plane. The two points, with length units, set
+the positions of parallel caps along the normal. Both caps must
+straddle the station. `caps_reached` records which cap planes the
+selected piece touches, and `openings` records reachable openings of
+the original hull with representative witnesses.
+
+If the selected piece has `no_hull_access`, a probe at the station
+would have to leave the specified window before reaching the original
+hull. The answer depends on the slab width. In the complete lattice,
+four pieces remain separate when the probe just touches a wall between
+them. A wider slab joins the pieces and reaches original openings.
+[Compare the connected controls in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#allow-a-turn-within-the-section).
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

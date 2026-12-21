@@ -73,8 +73,11 @@ complete sides. A selection cutting through a patch needs additional
 geometry. Keep route checks optional. Try [stored witnesses](oblique_window.md)
 or the [public section exit query](public_section_exit_results.md) first
 when appropriate. A free ray identifies the original hull patch and
-its role relative to the selected ends. Resolve disputed intervals
-with connected sections or slabs. A missed witness leaves the question open. Wall
+its role relative to the selected ends. Use the
+[connected section and slab query](connected_section_access_results.md)
+when the probe may have to turn. Its scope is the selected piece in
+the supplied window, with contacts on the slab caps and original hull
+recorded separately. A missed straight witness leaves the question open. Wall
 fractions, projections, angular maps and probe-size comparisons can
 inform interpretation. None supplies a universal promotion threshold.
 Routine DFND incurs no new work.

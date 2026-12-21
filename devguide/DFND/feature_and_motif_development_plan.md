@@ -1200,10 +1200,11 @@ registered public feature would need its own spatial and relational evidence.
 positive local escape witnesses on the registered parent.
 Finite terminal passage and actual hull crossings can coexist with a
 separately verified enclosed interval. Keep the orientation, probe,
-destination patches and uncertainty explicit. Next qualify a
-connected-section or finite-slab readback where the sampled directions
-miss the path. Use the dry controls to review which physical wall
-and structural bank descriptors can be attached to a wet parent.
+destination patches and uncertainty explicit. The
+[connected-section and slab panel](connected_section_access_results.md)
+now checks turns, wider windows and absence of access in bounded
+cases. Use the dry controls to review which physical wall and
+structural bank descriptors can be attached to those wet supports.
 
 Review each proposed public interpretation with the maintainer. The
 [hierarchy decision](taxonomy_architecture_decision.md#passage-and-confinement)
