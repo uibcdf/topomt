@@ -56,9 +56,9 @@ The detached control has a finite interior DFN route and no reclosure
 among its 45 proposals.
 
 The result qualifies the search on one oblique column and the two
-controls. Nonvertical and nonplanar walls and multiple verified
-planes remain open. Public feature promotion requires a separate
-study.
+controls. The [paired overhangs](#two-equally-ranked-physical-walls)
+exercise multiple verified planes. Nonvertical and nonplanar walls
+remain open. Public feature promotion requires a separate study.
 
 ## Reproduction
 
@@ -131,3 +131,52 @@ suite and Python matrix.
 | Independent witness reference | `6a12fd85e42d7485e166459290991054c258e3ee5a6d4c980b2dbf53a8675af4` |
 | Python and Rust witness observations | `691419234a83874de2ff5e7719ccddbf9254b6108315f672ee43f2f9e44aeb1c` |
 | Rust clipping binary for the transfer | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
+
+## Two equally ranked physical walls
+
+The [paired overhangs](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/paired_overhang.md)
+place two copies of the displaced column in series at `x = -1/4 nm`
+and `x = 1/4 nm`. Only the four sites of each column intersect its
+plane after expansion by the probe. The separate circle-pair
+quadratics yield the same transition bounds for each wall. The
+detector receives the outer witnesses alone. The center witness
+is reserved for spatial validation.
+
+The native search returns `ambiguous` with both reference planes.
+Each receives six pair proposals from its own four wall sites.
+There are 31 other candidates without a closure between open bands.
+Both verified planes have the same closure interval of about
+0.110076 Å. The three witnesses occupy 3, 1, 3, 1 and 1 distinct
+regions in the registered sections. The validator agrees on all
+15 slab pair queries and connects all three pairs in the volume
+capped at 3.046875 Å. The native finite graph connects the outer
+witnesses in five crossings.
+
+This tie concerns the choice of a single separator. The two walls
+are physically present. A test that staggers their openings would
+isolate local aperture evidence from end-to-end sectional passage.
+The current evidence covers simultaneous closure on two parallel
+planes.
+
+```bash
+python -m devtools.benchlab.paired_overhang reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.paired_overhang observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.paired_overhang observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+In `MolI_dev@3.14` on one idle-priority CPU, the independent
+reference took 4.41 s. The observations took 3.21 s with Python
+clipping and 3.08 s with Rust clipping. All stages used less
+than 160 MiB peak RSS.
+
+The scoped checkpoint passed 58 tests, Ruff, mypy and the Sphinx
+build. The regular validation checkpoint owns the full suite and
+Python matrix.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Paired-column input | `8c575e8a9196db6d7f0709a40aa92e1c212afe4be97077a09c34c7122ccfe970` |
+| Independent reference | `16dbc3fae251399804488caaa8dde959a70178d947a0b4fecf16a25c0b6fb054` |
+| Python and Rust observations | `631ef4927fbc3690a27d2bd523fe9d70c66a4ed9579fd2c6ad2945f2062a13b9` |
+| Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

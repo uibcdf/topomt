@@ -1,0 +1,7 @@
+{
+  "schema": "topomt.benchlab.paired-overhang/1",
+  "base_input_sha256": "d78781de264553ed1e3e363fa4d3857eb01416d78a86610b0c69d6ff63de0174",
+  "outer_half_width_nm": "3/4",
+  "column_offsets_nm": ["-1/4", "1/4"],
+  "witnesses_x_nm": ["-1/2", "0", "1/2"]
+}

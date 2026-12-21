@@ -200,8 +200,11 @@ wall proposals. It preserves the distinction between slice closure
 and connected volume and abstains on the detached banks. The
 [off-center witnesses](oblique_separator.md#transfer-to-off-center-basin-witnesses)
 recover the same separator and all three transitions across the
-two basins. The same-basin pair yields no separator. More general
-separator geometry remains open.
+two basins. The same-basin pair yields no separator. The
+[paired overhangs](oblique_separator.md#two-equally-ranked-physical-walls)
+retain both tied walls and independently check three witness
+regions in the closed slice. Staggered openings and more general
+separator geometry remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

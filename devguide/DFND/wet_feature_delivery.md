@@ -733,9 +733,12 @@ recovers orientation and offset from vertical planes proposed by
 native wall atoms. The
 [off-center witnesses](oblique_separator.md#transfer-to-off-center-basin-witnesses)
 recover the same wall with two different opposing pairs, and the
-same-basin pair yields no separator. The independent slabs agree
-with the native section states. More general separating supports
-still need a transfer.
+same-basin pair yields no separator. The
+[paired overhangs](oblique_separator.md#two-equally-ranked-physical-walls)
+retain both equally supported planes. Independent checks
+distinguish three regions in the closed slice from connected
+volume below it. Staggered openings and more general separating
+supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
