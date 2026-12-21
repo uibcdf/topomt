@@ -103,6 +103,20 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
             assert mixed[fid].feature_type == 'void'
             assert not depth['openings'] and depth['max_depth_hops'] is None
     assert len(depths) == 3 and len(seen) == 250
+    depth_motifs = result['depth_motifs']
+    assert depth_motifs['feature_id'] == result['pocket'].feature_id
+    assert depth_motifs['cut']['depth_hops'] == 8
+    assert sorted(
+        i for group in depth_motifs['cut']['groups'] for i in group['region_ids']
+    ) == sorted(
+        i for i, row in depth_motifs['regions'].items() if row['depth_hops'] >= 8
+    )
+    assert {
+        i
+        for c in depth_motifs['cores']
+        for i in c['plateau_region_ids']
+        if c['depth_hops'] == 9
+    } == set(depths[result['pocket'].feature_id]['deepest_region_ids'])
     assert result['gate_counts'] == {'POC-1': (4, 2, 6), 'POC-2': (4, 2, 6)}
     assert 0.0505 < result['shared_lo'] < result['shared_hi'] < 0.0798
     assert result['bodies']['overlap']['status'] == 'bounded'

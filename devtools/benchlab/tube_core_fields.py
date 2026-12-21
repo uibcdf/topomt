@@ -11,6 +11,7 @@ from typing import Literal
 
 from devtools.benchlab import two_chamber_tube as tube
 from devtools.benchlab.geometric_votes import _write
+from devtools.benchlab.motif_qualification import _capture
 from devtools.benchlab.probe_access_volumes import _sum, native_data
 from devtools.benchlab.probe_radius_tree import (
     _opening_id,
@@ -32,6 +33,7 @@ CASES = ('original', 'buried')
 INPUT = '49502af95f9f8fc2bfe53ace208fb7fb4b8b1bee5f2a0e4dc1a941df170efe82'
 PLAN = '5e96040d57a01ac0745677724479cc4c0f1a962d8502c194b155b2478b94c699'
 INVENTORY = ((0, 0), (2, 0), (2, 0), (2, 2), (2, 2), (1, 2))
+OBSERVATIONS = 'c9679f1bdb5f5b5545bc4b22afd486825339a86506e265ccca580173e39b29b6'
 
 
 def _read_input() -> dict:
@@ -390,9 +392,63 @@ def _read(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def public_depth(
+    case: Literal['original', 'buried'], backend: Literal['python', 'rust']
+):
+    """Read the depth motif from Topography and verify the registered mesh control."""
+    raw = (tube.CASE / 'core_fields_observations_v1.json.gz').read_bytes()
+    if sha256(raw).hexdigest() != OBSERVATIONS:
+        raise ValueError('Changed core field observations')
+    frozen = json.loads(gzip.decompress(raw))['cases'][case]
+    (expected,) = frozen['prediction']['fixed_depth'].values()
+    radius = _read_input()['fixed_depth_probe_nm']
+    model = fixture(radius, case)
+    topo, _, (channel,), _ = _capture(model, backend)
+    report = topo.get_feature_depth_motifs(
+        channel.feature_id, depth_cut_hops=expected['deepest']
+    )
+    depths = {str(i): row['depth_hops'] for i, row in report['regions'].items()}
+    plateaus = [(c['depth_hops'], c['plateau_region_ids']) for c in report['cores']]
+    recorded = [(p['depth'], p['regions']) for p in expected['birth_plateaus']]
+    throat = locate_anchor(topo.dfnd, puw.quantity([0, 0, 0], 'nm'), backend=backend)
+    if (
+        model.digest != frozen['prediction']['model']
+        or depths != expected['depths']
+        or plateaus != recorded
+        or len(report['openings']) != 2
+        or report['saddles']
+        or not set(throat['region_ids']) <= set(plateaus[0][1])
+    ):
+        raise ArithmeticError('Public depth motifs differ from the checked tube')
+    sealed, _, voids, _ = _capture(fixture(0.285, case), backend)
+    enclosure = [
+        sealed.get_feature_depth_motifs(void.feature_id, depth_cut_hops=0)
+        for void in voids
+    ]
+    if len(enclosure) != 2 or any(
+        row['status'] != 'enclosed' or row['cut'] is not None for row in enclosure
+    ):
+        raise ArithmeticError('The enclosed lobes cannot have mouth-depth motifs')
+    return dict(
+        schema='topomt.benchlab.public-depth-motifs/1',
+        mesh=case,
+        observations_sha256=OBSERVATIONS,
+        result_key=report['result_key'],
+        mesh_key=report['mesh_key'],
+        probe_radius_nm=radius,
+        cores=report['cores'],
+        cut=report['cut'],
+        openings=report['openings'],
+        throat_region_ids=throat['region_ids'],
+        enclosed_feature_ids=[row['feature_id'] for row in enclosure],
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('reference', 'prediction', 'score'))
+    parser.add_argument(
+        'stage', choices=('reference', 'prediction', 'score', 'public-depth')
+    )
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--case', choices=CASES, default='original')
     parser.add_argument('--backend', choices=('python', 'rust'), default='python')
@@ -404,6 +460,11 @@ if __name__ == '__main__':
         _write(ref_path, physical())
     elif args.stage == 'prediction':
         _write(pred_path, predict(args.case, args.backend))
+    elif args.stage == 'public-depth':
+        _write(
+            args.scratch / f'{prefix}.public_depth.json.gz',
+            public_depth(args.case, args.backend),
+        )
     else:
         _write(
             args.scratch / f'{prefix}.score.json.gz',

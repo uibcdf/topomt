@@ -42,8 +42,15 @@ region, depth from a mouth is undefined.
 SciPy/Qhull supplied both meshes. The Python and Rust DFND clipping
 backends agreed on the results for each mesh.
 
+The [public depth motif query](../../../user/reading_topography.md#find-depth-cores-and-saddles)
+recovers the single core and its cut directly from the channel ID on
+both meshes. The regions incident to the axial witness coincide with
+the reported plateau in each capture. At 2.85 Å the two enclosed
+lobes return undefined depth.
+
 {download}`Input and sample radii <core_field_input_v1.json>` ·
 {download}`Recorded observations <core_fields_observations_v1.json.gz>` ·
+{download}`Public depth motifs on both meshes <public_depth_motifs_v1.json.gz>` ·
 [Study protocol](core_fields_protocol.md).
 
 ```{toctree}

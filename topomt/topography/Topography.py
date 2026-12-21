@@ -5,6 +5,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 import molsysmt as msm
 
 from topomt._private.arg_digestion.boundary_passage import _passage_arguments
+from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
@@ -507,6 +508,73 @@ class FeatureDepthProfile(TypedDict):
     regions: dict[int, _DepthRegion]
     max_depth_hops: int | None
     deepest_region_ids: list[int]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _DepthMotifRegion(_DepthRegion):
+    atom_indices: list[int]
+
+
+class _DepthCore(TypedDict):
+    core_id: int
+    depth_hops: int
+    plateau_region_ids: list[int]
+    first_join_depth_hops: int | None
+
+
+class _DepthCrossing(TypedDict):
+    region_ids: list[int]
+    patch_ids: list[int]
+    seam_ids: list[int]
+
+
+class _DepthSaddleContact(TypedDict):
+    core_ids: list[int]
+    crossings: list[_DepthCrossing]
+
+
+class _DepthPass(TypedDict):
+    region_ids: list[int]
+    contacts: list[_DepthSaddleContact]
+
+
+class _DepthSaddle(TypedDict):
+    depth_hops: int
+    joining_core_groups: list[list[int]]
+    passes: list[_DepthPass]
+
+
+class _DepthCutGroup(TypedDict):
+    region_ids: list[int]
+    core_ids: list[int]
+
+
+class _DepthCut(TypedDict):
+    depth_hops: int
+    groups: list[_DepthCutGroup]
+
+
+class FeatureDepthMotifs(TypedDict):
+    """Depth cores and joining passes on the captured finite wet graph."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    length_unit: Literal['nm']
+    probe_radius_nm: float
+    distance_unit: Literal['interior_crossings']
+    method: Literal['nearest_opening_bottom_up']
+    status: Literal['resolved', 'enclosed']
+    openings: dict[int, _DepthOpening]
+    regions: dict[int, _DepthMotifRegion]
+    cores: list[_DepthCore]
+    saddles: list[_DepthSaddle]
+    cut: _DepthCut | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -2398,6 +2466,49 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.feature_depth import _feature_depth
 
         return _feature_depth(self, feature)
+
+    @_depth_arguments
+    def get_feature_depth_motifs(
+        self, feature_id: FeatureID, *, depth_cut_hops: int | None = None
+    ) -> FeatureDepthMotifs:
+        """Find depth cores and saddle passes of one strict DFND parent.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured shared-face calculation.
+        depth_cut_hops : int, optional
+            Minimum depth of the regions to include in the cut. A cut above
+            every depth has no groups. Omit it to return just the motifs
+            and their region inventory.
+
+        Returns
+        -------
+        FeatureDepthMotifs
+            Connected maxima of nearest-opening hop depth and the plateaus
+            linking deeper groups at each merge. Crossing pairs are ordered
+            from a pass to a deeper region and retain their patch and seam
+            IDs. Each cut group reports all core IDs it contains. A core's
+            ID is the smallest region ID of its birth plateau in this mesh.
+            For an enclosed parent, depths and the cut are undefined.
+
+        Raises
+        ------
+        ArgumentError
+            The cut is not a nonnegative integer or the ID has the wrong type.
+        ValueError
+            The registered parent or its captured support is missing or inconsistent.
+
+        Examples
+        --------
+        >>> motifs = topo.get_feature_depth_motifs('CHA-1', depth_cut_hops=2)  # doctest: +SKIP
+        >>> motifs['cut']['groups']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_depth_motifs import _feature_depth_motifs
+
+        return _feature_depth_motifs(
+            self, self.get_feature_by_id(feature_id), depth_cut_hops
+        )
 
     def get_channel_mouth_profile(self, feature_id: FeatureID) -> ChannelMouthProfile:
         """Measure distances and first-exit probabilities to every mouth of a channel.

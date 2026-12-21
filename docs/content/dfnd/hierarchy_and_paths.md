@@ -30,6 +30,13 @@ in this study.
 
 Use the [component analysis API](component_analysis.md) to apply this
 sweep, absorbing walks and path-ensemble measurements to a captured DFN.
+From a registered parent, the [depth motif query](../user/reading_topography.md#find-depth-cores-and-saddles)
+returns each birth plateau and the first depth at which its group joins
+another. At a merge, retain the plateaus that contact two or more
+previously distinct deeper groups, together with the free crossings that
+connect them. A plateau touching only one deeper group contributes to
+growth at that depth. A depth cut includes every region at or above the
+chosen count, with the core IDs of each resulting connected group.
 
 The [three-arm junction experiment](../benchlab/synthetic/branched_tube_y/junction.ipynb)
 measures a separate hop count from each opening of a finite strict component.

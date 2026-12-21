@@ -77,3 +77,28 @@ The eight native stages used
 Ixtlilton. The independent reference is a separate stage. The
 [frozen record](../../docs/content/benchlab/synthetic/two_chamber_tube/core_fields_observations_v1.json.gz)
 has SHA-256 `c9679f1bdb5f5b5545bc4b22afd486825339a86506e265ccca580173e39b29b6`.
+
+## Registered depth motifs
+
+The [public query](../../docs/content/user/reading_topography.md#find-depth-cores-and-saddles)
+returns the depth tree's local maxima and joins from the wet parent's
+feature ID. Each pass at a join keeps every crossing to the deeper
+groups, including the face and seam IDs. A cut groups the original
+wet regions at or above the chosen depth. The
+[blind-arm control](../../tests/test_feature_depth_motifs.py) confirms
+that the join at seven crossings retains two tied passes leading to
+the same pair of deeper cores.
+
+Replay the two physical mesh controls in `MolI_dev@3.14` with
+`python -m devtools.benchlab.tube_core_fields public-depth "$scratch" --case original`.
+Use the same route with `--case buried` and repeat with `--backend rust`.
+Each backend reproduced the original depth fields, axial witness
+incidence, both openings and absence of a depth tree for the enclosed
+lobes. The runs took about five seconds per backend and at most 166 MiB
+peak RSS on one CPU. The
+[public receipts](../../docs/content/benchlab/synthetic/two_chamber_tube/public_depth_motifs_v1.json.gz)
+have SHA-256 `aa6ccc607c18834e129026eafb7ab2e4bd9588280042d4b0818b46c93c9fa951`.
+
+The focused regression run passed 50 tests, including the public guide
+example, the original depth profile, bottom-up analysis and the channel
+motif controls. The production type checks and Sphinx HTML build passed.

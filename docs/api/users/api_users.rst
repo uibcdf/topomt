@@ -72,6 +72,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Evaluate named triples of physical cuts around a supplied center on a strict three-opening Channel. Returns direct arm incidence, common and alternative extents, and explicit unavailable or unresolved support. Use ``include_volumes=True`` to bound the spatial volumes.
    * - ``topography.get_feature_channel_motifs(feature_id)``
      - Infer motifs on a strict Channel, including junctions, linked forks and side arms, with physical support and optional volumes.
+   * - ``topography.get_feature_depth_motifs(feature_id, depth_cut_hops=None)``
+     - Read connected depth maxima, saddle passes and crossing support. An optional integer cut gives connected groups at or above that depth.
    * - ``topography.get_feature_section_partition(feature_id, position, normal)``
      - Block the free planar patch containing an interior station and check which pieces and original openings remain connected. Request bounded per-region volume contributions with ``include_volumes=True``.
    * - ``topography.get_feature_joint_partition(feature_id, sections)``

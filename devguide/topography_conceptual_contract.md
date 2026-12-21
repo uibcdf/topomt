@@ -39,6 +39,13 @@ establishes enclosure. A depth field on a fixed mesh is an evaluation.
 Tied deepest regions carry witnesses and retain their individual
 support. Their depth does not promote a landmark or a new feature.
 
+The [depth motif query](../docs/content/user/reading_topography.md#find-depth-cores-and-saddles)
+uses the same registered support. It reports connected depth maxima,
+their first join levels, and the saddle plateaus and crossings linking
+deeper groups. At a chosen cutoff a group can contain several core IDs.
+These are graph motifs on a particular mesh and captured probe radius.
+Surface interpretation needs its own wall support.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both

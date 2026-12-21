@@ -395,6 +395,32 @@ at 1.2 Å has four such openings. To decide whether a feature has a
 way out, read `status` and `openings`. Counting children alone can
 miss these exits.
 
+## Find depth cores and saddles
+
+Start from the ID of the pocket. A depth core is a connected plateau
+at a local maximum of hop depth. As the depth cutoff decreases,
+distinct deeper groups can meet through one or more saddle passes.
+
+```python
+depth_motifs = mixed.get_feature_depth_motifs(pocket.feature_id, depth_cut_hops=8)
+for core in depth_motifs['cores']:
+    print(core['plateau_region_ids'], core['depth_hops'], core['first_join_depth_hops'])
+for group in depth_motifs['cut']['groups']:
+    print(group['core_ids'], group['region_ids'])
+```
+
+The cut retains every connected group at depth eight or deeper.
+The core IDs tell you which maxima lie in each group. Read `saddles`
+for the passes at each join and the face patches or seams that
+connect them to the deeper groups. Equal passes are retained. Each
+region record gives a free witness and its carrier atoms on the
+captured mesh. An enclosed feature has undefined mouth depth and
+returns no depth motifs.
+
+The [two-chamber tube](../benchlab/synthetic/two_chamber_tube/core_fields.md)
+shows how the deepest plateau can change when the mesh changes.
+A surface-pass interpretation additionally requires wall continuity.
+
 ## Can two pockets share a face?
 
 Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),

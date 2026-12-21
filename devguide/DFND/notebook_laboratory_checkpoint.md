@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 now has [automatic Channel motifs](public_channel_motifs.md) for the declared junction and side-arm controls. They are available from the parent. The broader review of cores, saddles, confinement and dry-side interpretation remains open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md) and [public depth motifs](tube_core_fields.md#registered-depth-motifs) on the declared controls. Capacity cores, surface interpretation of saddles, confinement and dry-side interpretation remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -46,6 +46,13 @@ A separately registered child requires a supported relation under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## Where to resume implementation
+
+**Public depth motifs, 21 December 2026.** The
+[parent query](tube_core_fields.md#registered-depth-motifs) recovers
+the depth core on both meshes of the two-chamber tube and preserves
+the tied saddle passes on the blind control. Next carry the sampled
+capacity cores and radii bounding their interior join through the
+parent interface. Surface passes retain their wall-continuity controls.
 
 **Inferred Channel motifs, 21 December 2026.** The
 [public query](public_channel_motifs.md) generates wall-centered and

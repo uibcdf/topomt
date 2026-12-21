@@ -1166,6 +1166,11 @@ path and commit in the owning study as work lands.
 
 ### Read cores and saddles on the parent feature
 
+The [depth motif delivery](tube_core_fields.md#registered-depth-motifs)
+qualifies the fixed-probe graph result from the parent. It exposes
+local maxima, saddle crossings and one selected depth cut. The
+capacity and surface interpretations below retain their own controls.
+
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |
 | Chamber core by probe capacity | The connected region around a local clearance maximum at a stated radius above its join with a neighboring lobe. Return its spatial support, peak or plateau, joining radius and prominence (peak minus join, in Å), with bounds. If the sweep ends before a join, report the observed interval. |

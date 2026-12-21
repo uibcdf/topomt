@@ -2048,3 +2048,11 @@ bend and fully closed side branch it returns the unresolved reason.
 The catalogue presents these results as on-demand motifs of the
 captured Channel. Keep #179 for geometric transfer and any independently
 supported feature registration.
+
+## Read the depth cores and saddles from the parent, 2026-12-21
+
+The [public depth motif query](../DFND/tube_core_fields.md#registered-depth-motifs)
+recovers the plateau on both meshes of the tube and the two parallel
+passes at the blind arm's tied depth join. Regions, original mouths
+and crossings resolve on the captured result. Retain the distinct
+capacity and wall-continuity checks for their corresponding motifs.
