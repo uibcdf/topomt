@@ -3,39 +3,31 @@
 import argparse
 import gzip
 import json
-from collections import defaultdict
 from dataclasses import replace
 from fractions import Fraction as F
-from itertools import pairwise
 from pathlib import Path
 from typing import Literal
 
 from devtools.benchlab import surface_pass as base
 from devtools.benchlab.aperture import Sections
 from devtools.benchlab.geometric_votes import _write
+from devtools.benchlab.motif_qualification import _state
 from devtools.benchlab.probe_access_volumes import native_result
 from devtools.benchlab.shape_study import locate
-from devtools.benchlab.side_arm_study import simple_transit
 from devtools.reference_validator.model import Atom, Box, Model, point
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.context import CheckedTopology
-from devtools.reference_validator.verify.edge_volume import _closest
 from topomt import pyunitwizard as puw
-from topomt._ackredit import attributed, scientific_call
-from topomt.dfnd._component_graph import _partition
+from topomt._ackredit import attributed
+from topomt.dfnd._wall_chart import _births as _births
+from topomt.dfnd._wall_chart import _predict_wall_passes, _wall_chart
 from topomt.dfnd.api import _topography_from_dfnd_result
-from topomt.dfnd.core._homogeneous import planar_skeletons
-from topomt.dfnd.core.mesh_seams import _area
-from topomt.dfnd.core.probe_regions import ProbeAtlas, _cap, cross, sub
 from topomt.dfnd.data import DFNDData
 
 INPUT = 'c696ad0616a4b2b722c4fa22accab45bb97dbba1b3b7e9f5bd235fa983e29952'
 PROTOCOL = '44afd1c7d47682276b28863af25b0c762da9f0716ab0b2dc47fb8b5236c48f5b'
 REFERENCE = '09996f3156059ed2b42a707f6182dc8048cff55cd65ad5f29e808686d3a479d2'
 CASES = ('symmetric', 'asymmetric')
-VERTICAL = (0, 0, 1)
-Point = tuple[F, ...]
-Edge = tuple[Point, Point]
 
 
 def fixture(case: str) -> tuple[Model, dict, dict]:
@@ -80,157 +72,17 @@ def _chart(model: Model, atoms: list[Atom]):
         if a.center[2]
     ):
         raise ValueError('An upper ball intersects the possible floor heights')
-    atlas = ProbeAtlas(
-        [a.center for a in floor], [a.radius for a in floor], model.probe
+    return _wall_chart(
+        {atom.source_id: (atom.center, atom.radius) for atom in floor},
+        model.probe,
+        (model.domain.lower[:2], model.domain.upper[:2]),
     )
-    if len(atlas.sites) != len(floor):
-        raise ValueError('Duplicate wall centers')
-    lo, hi = model.domain.lower, model.domain.upper
-    bounds = tuple(
-        point((x * atlas.scale, y * atlas.scale, 0))
-        for x, y in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))
-    )
-    planes = [
-        [atlas.bisector(i, j) for j in atlas.sites if j != i] for i in atlas.sites
-    ]
-    edges: dict[Edge, set[int]] = defaultdict(set)
-    vertices: set[Point] = set()
-    covered = F(0)
-    for i, (points, sides) in enumerate(planar_skeletons(bounds, planes)):
-        face = _cap(points, VERTICAL)
-        area = _area(face, (0, 1))
-        if not area:
-            continue
-        covered += area
-        vertices.update(points)
-        for edge in sides:
-            edges[edge].add(i)
-    if covered != _area(bounds, (0, 1)):
-        raise ArithmeticError('The clipped power cells do not cover the footprint')
-    # Split both copies of shared collinear edges at every incident vertex.
-    common: dict[Edge, set[int]] = defaultdict(set)
-    for (a, b), owners in edges.items():
-        points = sorted(
-            p for p in vertices if a <= p <= b and not any(cross(sub(p, a), sub(b, a)))
-        )
-        for edge in pairwise(points):
-            common[edge].update(owners)
-    scale2 = atlas.scale**2
-    heights = {
-        p: F(-min(atlas.power(p, i) for i in atlas.sites), scale2)
-        for p in sorted(vertices)
-    }
-    if min(heights.values()) <= 0:
-        raise ValueError('The floor must define positive height throughout the chart')
-    saddles = {}
-    for edge, owners in sorted(common.items()):
-        owner = min(owners)
-        peak = _closest(atlas.xyz[owner], *edge)
-        height = F(-atlas.power(peak, owner), scale2)
-        if height < max(heights[p] for p in edge) or height != F(
-            -min(atlas.power(peak, i) for i in atlas.sites), scale2
-        ):
-            raise ArithmeticError('An edge peak is outside its stated wall carrier')
-        saddles[edge] = height, peak, [floor[i].source_id for i in sorted(owners)]
-    return atlas, heights, saddles
-
-
-def _births(heights, saddles):
-    """Record plateaus that have no incident lower-height component."""
-    by_level = defaultdict(set)
-    immediate = {p: set() for p in heights}
-    for p, height in heights.items():
-        by_level[height].add(p)
-    for (a, b), (threshold, _, _) in saddles.items():
-        for p, q in ((a, b), (b, a)):
-            if heights[p] == threshold:
-                immediate[p].add(q)
-    return [
-        (level, group)
-        for level, tied in sorted(by_level.items())
-        for group in _partition(immediate, tied)
-        if not any(heights[q] < level for p in group for q in immediate[p])
-    ]
-
-
-def _trigger_edges(heights, saddles, selected):
-    """Contract older components and retain every simple joining route at the event."""
-    by_level = defaultdict(list)
-    for edge, (threshold, _, _) in saddles.items():
-        by_level[threshold].append(edge)
-    links = {p: set() for p in heights}
-    start, end = selected
-    start_level = max(heights[start], heights[end])
-    for level, added in sorted(by_level.items()):
-        active = (
-            [p for p in heights if heights[p] <= level] if level >= start_level else ()
-        )
-        before = _partition(links, active)
-        for a, b in added:
-            links[a].add(b)
-            links[b].add(a)
-        if not active:
-            continue
-        after = _partition(links, active)
-        if not any(start in group and end in group for group in after):
-            continue
-        # Give every new crossing a node. This keeps parallel tied crossings
-        # distinct when the already connected basins collapse to single nodes.
-        event_links: dict[int, set[int]] = defaultdict(set)
-        owner = {p: i for i, group in enumerate(before) for p in group}
-        crossings = {}
-        for edge in added:
-            a, b = [owner[p] for p in edge]
-            if a == b:
-                continue
-            i = len(before) + len(crossings)
-            crossings[i] = edge
-            event_links[i].update((a, b))
-            event_links[a].add(i)
-            event_links[b].add(i)
-        routes = scientific_call(
-            'networkx',
-            simple_transit,
-            event_links,
-            {0: {owner[start]}, 1: {owner[end]}},
-        )
-        return level, [crossings[i] for i in sorted(routes & crossings.keys())]
-    raise ArithmeticError('The two wall basins never meet within the supplied chart')
 
 
 @attributed('geometry', route='benchlab', retain=False)
 def detect(model: Model, atoms: list[Atom]) -> dict:
     """Find the two lowest births and report the crossings at their first join."""
-    atlas, heights, saddles = _chart(model, atoms)
-    births = _births(heights, saddles)
-    if len(births) < 2 or len(births) > 2 and births[1][0] == births[2][0]:
-        raise ValueError('The chart does not define two unambiguous lowest basins')
-    chosen = sorted(births[:2], key=lambda b: b[1])
-    level, edges = _trigger_edges(heights, saddles, [group[0] for _, group in chosen])
-
-    def xy(p):
-        return [str(F(v) / atlas.scale) for v in p[:2]]
-
-    def basin(row):
-        height, group = row
-        return dict(height2_nm2=str(height), vertices_xy_nm=[xy(p) for p in group])
-
-    passes: dict[Point, dict] = {}
-    for edge in edges:
-        _, p, atoms_on_edge = saddles[edge]
-        row = passes.setdefault(
-            p, dict(xy_nm=xy(p), limiting_atoms=[], support_edges=[])
-        )
-        row['limiting_atoms'] = sorted(set(row['limiting_atoms']).union(atoms_on_edge))
-        row['support_edges'].append([xy(v) for v in edge])
-    return dict(
-        selected_basins=list(map(basin, chosen)),
-        births=list(map(basin, births)),
-        first_join_height2_nm2=str(level),
-        passes=[passes[p] for p in sorted(passes)],
-        graph_vertices=len(heights),
-        graph_edges=len(saddles),
-    )
+    return _predict_wall_passes(*_chart(model, atoms))
 
 
 def oracle(case: str) -> dict:
@@ -395,14 +247,90 @@ def observe(case: str, ref: dict, *, backend: Literal['python', 'rust']) -> dict
     )
 
 
+def public_passes(backend: Literal['python', 'rust']) -> dict:
+    """Replay the public wall reader against the independent positive and negative controls."""
+    from devtools.benchlab import interior_wall_join
+
+    def evaluate(model, thickness=None):
+        network, capture = native_result(model, backend=backend)
+        topo = _topography_from_dfnd_result(None, network, capture)
+        (parent,) = [f for f in topo.values() if f.feature_type != 'mouth']
+        before, features = _state(topo, capture), topo.to_records()
+        result = topo.get_feature_surface_passes(
+            parent.feature_id,
+            [a.source_id for a in model.atoms if a.center[2] == 0],
+            layer_thickness=puw.quantity(thickness, 'nm')
+            if thickness is not None
+            else None,
+            backend=backend,
+        )
+        if before != _state(topo, capture) or features != topo.to_records():
+            raise ArithmeticError(
+                'Surface analysis changed the native capture or features'
+            )
+        # The wall and path evidence are comparable across backends.
+        return {
+            k: v
+            for k, v in result.items()
+            if k not in ('source_attribution', 'scientific_attribution')
+        }
+
+    positive = {}
+    for name, expected in read_reference().items():
+        model, _, _ = fixture(name)
+        report = evaluate(model)
+        if (
+            model.digest != expected['model_sha256']
+            or report['status'] != 'connected'
+            or report['first_join_height2_nm2'] != expected['first_join_height2_nm2']
+            or [p['xy_nm'] for p in report['passes']] != expected['first_passes_xy_nm']
+            or [b['vertices_xy_nm'] for b in report['basins']]
+            != [[p] for p in expected['basins_xy_nm']]
+        ):
+            raise ArithmeticError(
+                'The public wall pass differs from the capped reference'
+            )
+        positive[name] = report
+    model, _, _ = interior_wall_join.fixture()
+    expected = interior_wall_join.read_reference()
+    detached = {}
+    for layer, status in (
+        (F(0), 'separate'),
+        (F(1, 20), 'separate'),
+        (F(1, 16), 'unresolved'),
+    ):
+        report = evaluate(model, layer)
+        if (
+            model.digest != expected['model_sha256']
+            or report['status'] != status
+            or [b['vertices_xy_nm'] for b in report['basins']]
+            != [[p] for p in expected['basins_xy_nm']]
+            or report['passes']
+            or report['interior']['status'] != 'connected'
+        ):
+            raise ArithmeticError(
+                'The public wall layer or interior route differs from the reference'
+            )
+        detached[str(layer)] = report
+    return dict(
+        schema='topomt.benchlab.public-surface-passes/1',
+        positive_reference_sha256=REFERENCE,
+        detached_reference_sha256=interior_wall_join.REFERENCE,
+        continuous_walls=positive,
+        detached_walls=detached,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('reference', 'observe'))
+    parser.add_argument('stage', choices=('reference', 'observe', 'public'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--backend', choices=('python', 'rust'), default='python')
     args = parser.parse_args()
     if args.stage == 'reference':
         _write(args.output, {name: reference(name) for name in CASES})
+    elif args.stage == 'public':
+        _write(args.output, public_passes(args.backend))
     else:
         _write(
             args.output,

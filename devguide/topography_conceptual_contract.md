@@ -53,6 +53,14 @@ radii of first appearance and first interior join. Lobe identities
 belong to the sweep. Opening lineage, gained exterior access and the
 evidence of finite interior passage are recorded separately.
 
+The [surface pass query](../docs/content/user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
+reports wall-height motifs on the declared coplanar support of a wet
+parent. It preserves the wall frame, tied joining passes, positive-area
+supports and corresponding free probe-center witnesses. A separate
+finite route retains the depth join through the volume. A certified
+wall-layer separation applies to the two identified banks and the
+stated dilation.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both

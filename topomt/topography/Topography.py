@@ -12,6 +12,7 @@ from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
+from topomt._private.arg_digestion.surface_passes import _surface_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
 from topomt.topography.input_context import InputContext
@@ -686,6 +687,85 @@ class FeatureCapacityMotifs(TypedDict):
     levels: list[_CapacityCut]
     intervals: list[_CapacityInterval]
     cores: list[_CapacityCore] | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _WallChartFrame(TypedDict):
+    chart_axes: list[int]
+    normal_axis: int
+    normal_sign: int
+    plane_coordinate_nm: str
+
+
+class _WallWitness(TypedDict):
+    xy_nm: list[str]
+    lift_nm: list[str]
+    region_ids: list[int]
+    regions_by_atom: dict[int, list[int]]
+
+
+class _WallBasin(TypedDict):
+    height2_nm2: str
+    vertices_xy_nm: list[list[str]]
+    atom_indices: list[int]
+    witnesses: list[_WallWitness]
+
+
+class _WallPass(TypedDict):
+    xy_nm: list[str]
+    limiting_atoms: list[int]
+    support_edges: list[list[list[str]]]
+    witness: _WallWitness
+
+
+class _WallLayerSeparation(TypedDict):
+    status: Literal['separate', 'unresolved']
+    thickness_nm: str
+    endpoint_groups: list[list[int]]
+    ball_groups: list[list[int]]
+
+
+class _WallDepthJoin(TypedDict):
+    depth_hops: int
+    endpoint_depths_hops: list[list[int]]
+    region_ids: list[int]
+
+
+class _WallInteriorRoute(TypedDict):
+    region_ids: list[int]
+    crossings: list[_DepthCrossing]
+
+
+class _WallInterior(TypedDict):
+    status: Literal['connected']
+    route: _WallInteriorRoute
+    depth_join: _WallDepthJoin | None
+
+
+class FeatureSurfacePasses(TypedDict):
+    """First wall-height passes and the separate finite interior route."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['coplanar_wall_height']
+    wall_atom_indices: list[int]
+    frame: _WallChartFrame | None
+    openings: dict[int, _DepthOpening]
+    basins: list[_WallBasin]
+    passes: list[_WallPass]
+    interior: _WallInterior | None
+    layer_separation: _WallLayerSeparation | None
+    first_join_height2_nm2: str | None
+    first_join_height_interval_nm: tuple[str, str] | None
+    status: Literal['connected', 'separate', 'unresolved']
+    reason: str | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -2501,6 +2581,67 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.wall_areas import _feature_wall_areas
 
         return _feature_wall_areas(getattr(self, 'dfnd', None), feature)
+
+    @_surface_arguments
+    def get_feature_surface_passes(
+        self,
+        feature_id: FeatureID,
+        wall_atom_indices: Iterable[int],
+        *,
+        layer_thickness: Any | None = None,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureSurfacePasses:
+        """Check wall-height passes on a designated coplanar wall of a wet feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a captured shared-face calculation.
+        wall_atom_indices : iterable of int
+            Source indices of the atoms defining one exposed wall of an
+            axis-aligned rectangular atomic-center hull. Select the wall
+            whose surface continuity is being tested.
+        layer_thickness : length quantity, optional
+            Nonnegative extra dilation for the conservative separation test,
+            with zero thickness used when omitted.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict point location backend for the lifted witnesses.
+
+        Returns
+        -------
+        FeatureSurfacePasses
+            On a supported continuous wall chart, the two lowest basins
+            and all passes at their first height join. The frame gives the
+            original axes for the chart and its inward normal. Wall heights
+            and witness coordinates refer to the captured probe. For two
+            separated banks, reports the closed-ball layer bound and the
+            independent finite interior route. A common ball group leaves
+            the layer bound unresolved. If the chart or witnesses cannot
+            be qualified, the result includes the reason.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public contract.
+        ValueError
+            Invalid source atom indices or inconsistent captured support.
+        ArithmeticError
+            The wall geometry and the finite graph evidence disagree.
+
+        Examples
+        --------
+        >>> view = topo.get_feature_surface_passes('POC-1', wall_indices)  # doctest: +SKIP
+        >>> view['passes']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_surface_passes import _feature_surface_passes
+
+        return _feature_surface_passes(
+            self,
+            self.get_feature_by_id(feature_id),
+            wall_atom_indices,
+            layer_thickness,
+            backend,
+        )
 
     @_shore_arguments
     def get_feature_atom_contacts(self, feature_id: FeatureID) -> FeatureAtomContacts:

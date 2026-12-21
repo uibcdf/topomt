@@ -7,8 +7,6 @@ from itertools import combinations
 from pathlib import Path
 from typing import Literal
 
-import networkx as nx  # type: ignore[import-untyped]
-
 from devtools.benchlab.catalog_topology import _check_public
 from devtools.benchlab.channel_mouth_sets import directed_mouth_sets
 from devtools.benchlab.graph_arms_study import _source
@@ -19,6 +17,7 @@ from devtools.benchlab.side_arm_reference import BLIND, PAIRS, REJOINED, STATES,
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed, scientific_call
 from topomt.dfnd._anchor import locate_anchor
+from topomt.dfnd._component_graph import _simple_transit as simple_transit
 from topomt.dfnd.api import _topography_from_dfnd_result
 
 REF_SHA = {
@@ -27,24 +26,6 @@ REF_SHA = {
     'blind_left_blocked': 'aa33cabb85b182b276ec2fc8116b75fe17b533c1fcbeec80af661183d6d56c4e',
     'rejoined_left_blocked': '0e3936fdabd096d29ac163c88e5bb57c6bfac2faba93a7835538190c670e2f2e',
 }
-
-
-def simple_transit(
-    adjacency: dict[int, set[int]], mouths: dict[int, set[int]]
-) -> set[int]:
-    """Return regions on at least one simple path between the two absorbing mouths."""
-    if len(mouths) != 2 or any(
-        not s or not s <= adjacency.keys() for s in mouths.values()
-    ):
-        raise ValueError('Simple transit needs two supported mouths')
-    graph = nx.Graph(adjacency)
-    terminals = ('inlet', 'outlet')
-    for marker, support in zip(terminals, mouths.values(), strict=True):
-        graph.add_edges_from((marker, v) for v in support)
-    # Closing any simple inlet–outlet path makes a cycle through this edge.
-    graph.add_edge(*terminals)
-    block = next(b for b in nx.biconnected_components(graph) if set(terminals) <= b)
-    return set(adjacency).intersection(block)
 
 
 def _component(graph, row):

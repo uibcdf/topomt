@@ -194,3 +194,23 @@ def bottom_up(adjacency: dict[int, set[int]], mouth_regions: set[int]) -> dict:
         previous, columns = current, new_columns
     (order,) = columns.values()
     return dict(status='resolved', depths=depths, levels=levels, region_order=order)
+
+
+def _simple_transit(
+    adjacency: dict[int, set[int]], mouths: dict[int, set[int]]
+) -> set[int]:
+    """Return regions on at least one simple path between the two absorbing mouths."""
+    import networkx as nx
+
+    if len(mouths) != 2 or any(
+        not s or not s <= adjacency.keys() for s in mouths.values()
+    ):
+        raise ValueError('Simple transit needs two supported mouths')
+    graph = nx.Graph(adjacency)
+    terminals = ('inlet', 'outlet')
+    for marker, support in zip(terminals, mouths.values(), strict=True):
+        graph.add_edges_from((marker, v) for v in support)
+    # Closing any simple inlet–outlet path makes a cycle through this edge.
+    graph.add_edge(*terminals)
+    block = next(b for b in nx.biconnected_components(graph) if set(terminals) <= b)
+    return set(adjacency).intersection(block)

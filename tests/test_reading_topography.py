@@ -27,6 +27,31 @@ def run_reader_page(name):
     return namespace
 
 
+def test_wall_reader_example_recovers_both_tied_passes():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.surface_pass import fixture
+
+    model, _ = fixture()
+    topo, _, (parent,), _ = _capture(model, 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('## Does the saddle lie on a continuous wall?', 1)[
+        1
+    ]
+    section = section.split('\n## ', 1)[0]
+    fence = '```'
+    block = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(
+        topo=topo,
+        feature_id=parent.feature_id,
+        wall_atom_indices=[a.source_id for a in model.atoms if a.center[2] == 0],
+    )
+    exec(compile(block, str(page), 'exec'), namespace)
+    result = namespace['surface_passes']
+    assert result['status'] == 'connected'
+    assert result['interior']['depth_join']['depth_hops'] == 0
+    assert len(result['passes']) == 2
+
+
 def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     result = run_reader_page('reading_topography.md')

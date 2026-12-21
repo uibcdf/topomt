@@ -1170,8 +1170,11 @@ The [depth motif delivery](tube_core_fields.md#registered-depth-motifs)
 qualifies the fixed-probe graph result from the parent. It exposes
 local maxima, saddle crossings and one selected depth cut. The
 [sampled capacity delivery](tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
-recovers capacity and join brackets and finite route witnesses.
-Exact peak and throat localization and surface interpretation
+recovers capacity and join brackets and finite route witnesses. The
+[coplanar wall query](surface_wall_sweep.md#registered-parent-query)
+locates tied surface passes and distinguishes a continuous wall
+from a detached pair linked through the interior. Exact capacity
+peak and throat localization and noncoplanar wall interpretation
 retain their own controls.
 
 | Proposed native motif | What the reader should be able to recover |

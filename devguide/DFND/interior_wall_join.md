@@ -47,6 +47,11 @@ an unresolved result from this bound. There the
 evidence for a connection. A common overlap group is compatible
 with both connected and disconnected physical wall patches.
 
+The [registered parent query](surface_wall_sweep.md#registered-parent-query)
+exposes this negative control alongside the two positive wall controls.
+It preserves the interior route and reports the unresolved tangency on
+the same wet parent.
+
 ## Replay
 
 ```bash

@@ -77,9 +77,21 @@ of direction, lean and position from wall atom triples.
 The [changing footprint](switching_footprint.md) follows a separator
 as one end of the horizontal cut moves to a different hull face.
 
+## Read the result from Topography
+
+Use [the surface-pass query](../../../user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
+on the registered parent, supplying the source atom indices of the floor.
+The symmetric floor returns both first passes. Moving the northern row
+leaves a single earlier pass at 2.70633 Å. The detached floor gives a
+five-crossing interior route and certifies that the two wall layers are
+separate at 0.5 Å thickness. At 0.625 Å the closed-ball bound permits a
+tangent contact, so the wall-layer result is unresolved. The interior
+route remains present in both cases.
+
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
 {download}`Native observations <observations_v1.json.gz>` ·
+{download}`Registered parent results <public_surface_passes_v1.json.gz>` ·
 [Study protocol](protocol.md).
 
 The [boundary alternatives study](../branched_tube_y/boundary_alternatives.md#different-wall-routes-can-cross-one-planar-patch)

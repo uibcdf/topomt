@@ -453,6 +453,34 @@ The [two-chamber tube](../benchlab/synthetic/two_chamber_tube/core_fields.md#cap
 shows two lobes becoming available, opening separately to the
 outside, then joining inside the hull at a smaller probe radius.
 
+## Does the saddle lie on a continuous wall?
+
+On a captured `shared_faces` feature, supply the source indices of
+the atoms forming the wall you want to inspect. The supported chart
+is a coplanar wall on one face of a rectangular atomic-center hull.
+The query locates the two lowest basins on that wall and preserves
+all passes at the first height that connects them.
+
+```{code-block} python
+surface_passes = topo.get_feature_surface_passes(feature_id, wall_atom_indices)
+print(surface_passes['status'])
+for wall_pass in surface_passes['passes']:
+    print(wall_pass['xy_nm'], wall_pass['limiting_atoms'])
+```
+
+`frame` gives the original coordinate axes of the chart.
+`first_join_height_interval_nm` bounds the wall height above its
+base plane. Each pass has a free probe-center witness and its
+supporting atoms and regions. `interior` reports the independent
+route through the finite wet component and the shared depth level
+when there is an exterior opening.
+
+For two detached banks, `layer_thickness` sets the extra
+dilation used to test separation. A result of `separate` excludes
+a path within that wall layer, even when `interior` reports a
+connection. A contact between the closed dilated balls leaves the
+layer test unresolved. [Compare both controls in BenchLab](../benchlab/synthetic/surface_depressions_with_interior_bypass/index.md).
+
 ## Can two pockets share a face?
 
 Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),

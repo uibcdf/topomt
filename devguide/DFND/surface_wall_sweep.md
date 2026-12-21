@@ -53,7 +53,48 @@ incident regions. Verify the rank and location before evaluating
 the analytic dividing plane or caps. The separate power-cell
 certificates confirm the below-cap memberships and the full-hull
 connectivity. Both Python and Rust clipping recover the same
-observations on SciPy/Qhull. The selector is a BenchLab experiment.
+observations on SciPy/Qhull. This comparison qualified the original
+BenchLab selector.
+
+## Registered parent query
+
+`Topography.get_feature_surface_passes()` takes the declared floor atom
+indices on a rectangular, axis-aligned hull. It certifies a band clear of
+other atoms across the chart. It recovers the two lowest basins and checks
+positive wall area from each limiting atom when lifting each pass into the
+captured parent. The two original crossings and the single earlier crossing
+on the shifted floor agree with their independent section and connectivity
+references. The output includes exact squared join height, a height interval,
+source atoms and the route and depth of the separate finite graph join.
+
+The detached case uses the same query. It reports the five-crossing
+interior route at every thickness. The wall layers are separate at zero
+and at 0.05 nm. At 0.0625 nm the closed-ball comparison is tangent and
+the layer result is unresolved. The raised-wall geometry remains outside
+the coplanar contract. The query leaves feature registration, wet and dry
+graphs and exterior ownership intact.
+
+Replay the registered parent on the two strict clipping backends.
+
+```bash
+python -m devtools.benchlab.surface_wall_sweep public "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.surface_wall_sweep public "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+On Ixtlilton, each replay took 7.05 s, with peak RSS of 170,116 KiB for
+Python and 170,580 KiB for Rust. The isolated Rust companion built from
+`7b07a0a9` had SHA-256
+`277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83`.
+The [registered results](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/public_surface_passes_v1.json.gz)
+are byte-identical and have SHA-256
+`1c8a43134857d8e765f3847caca874b6c95f510434fb6504f42953ca494e3406`.
+The focused suite passed all 84 tests with both strict backends
+available, including the guide's executable example, the raised
+control, depth and side-arm regressions and the reporting checks.
+Ruff, targeted mypy and the report and findings indexes passed.
+The selected run covers this delivery. The complete suite and support
+matrix remain with the regular qualification checkpoint.
 
 ## Replay
 

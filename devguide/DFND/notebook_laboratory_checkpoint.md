@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs) and [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins). Surface passes, confinement and dry-side interpretation retain separate public-delivery checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins) and [coplanar wall passes](surface_wall_sweep.md#registered-parent-query). Confinement, dry-side interpretation and transfer beyond the coplanar chart retain separate checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,13 +47,18 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Coplanar surface passes on the registered parent, 21 December 2026.**
+The [query and replay](surface_wall_sweep.md#registered-parent-query)
+keep the original tied passes, recover the earlier single pass on the
+moved row and certify wall-layer separation at 0.5 Å for the detached
+banks with interior communication. Preserve the raised-wall and overhang
+controls for transfer. Next qualify the confinement and percolation
+evidence on the tube, groove and lattice before changing catalogue promotion.
+
 **Public sampled capacity motifs, 21 December 2026.** The
 [parent query](tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
 recovers two sampled lobes, separate exterior access and a bracketed
-interior join on both meshes of the two-chamber tube. Next qualify
-surface passes on the declared wall support from the registered
-parent. The [detached-wall control](interior_wall_join.md) distinguishes
-an interior join from a continuous surface pass.
+interior join on both meshes of the two-chamber tube.
 
 **Public depth motifs, 21 December 2026.** The
 [parent query](tube_core_fields.md#registered-depth-motifs) recovers

@@ -5,7 +5,6 @@ import gzip
 import json
 from dataclasses import replace
 from fractions import Fraction as F
-from itertools import combinations
 from pathlib import Path
 from typing import Literal
 
@@ -18,9 +17,8 @@ from devtools.benchlab.surface_wall_sweep import _bind_pass, _births, _chart
 from devtools.reference_validator.model import Box, Model, point
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.context import CheckedTopology
-from devtools.reference_validator.verify.geometry import _squared
 from topomt import pyunitwizard as puw
-from topomt.dfnd._component_graph import _partition
+from topomt.dfnd._wall_chart import _closed_ball_groups
 from topomt.dfnd.api import _topography_from_dfnd_result
 from topomt.dfnd.data import DFNDData
 
@@ -66,13 +64,8 @@ def fixture() -> tuple[Model, dict, dict]:
 def _ball_groups(model: Model, thickness: F) -> list[list[int]]:
     if thickness < 0:
         raise ValueError('Wall-layer thickness must be nonnegative')
-    links: dict[int, set[int]] = {a.source_id: set() for a in model.atoms}
-    for a, b in combinations(model.atoms, 2):
-        total_radius = a.radius + b.radius + 2 * (model.probe + thickness)
-        if _squared(a.center, b.center) <= total_radius**2:
-            links[a.source_id].add(b.source_id)
-            links[b.source_id].add(a.source_id)
-    return _partition(links, links)
+    atoms = {a.source_id: (a.center, a.radius) for a in model.atoms}
+    return _closed_ball_groups(atoms, model.probe + thickness)
 
 
 def wall_separation(model: Model, start: set[int], end: set[int], thickness: F) -> dict:

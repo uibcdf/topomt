@@ -2062,5 +2062,14 @@ capacity and wall-continuity checks for their corresponding motifs.
 The [two-mesh public replay](../DFND/tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
 records two sampled capacity cores, their separate exterior access
 and the interior join. The smaller passing cut retains a finite
-witness route. Further localization of a limiting throat and the
-surface-pass qualification keep their own geometric evidence.
+witness route. Further localization of a limiting throat requires
+its own geometric evidence.
+
+## Surface passes on the registered parent, 2026-12-21
+
+The [public replay](../DFND/surface_wall_sweep.md#registered-parent-query)
+recovers the two tied first passes on the symmetric wall and the
+earlier single pass on the shifted row. The detached control retains
+finite communication and certifies wall-layer separation at 0.5 Å.
+The catalogue keeps these as results on the parent. Raised and
+overhanging walls retain their own geometric transfer checks.

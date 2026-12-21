@@ -38,6 +38,15 @@ connect them. A plateau touching only one deeper group contributes to
 growth at that depth. A depth cut includes every region at or above the
 chosen count, with the core IDs of each resulting connected group.
 
+The [surface pass query](../user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
+uses the upper envelope of expanded spheres on a designated
+coplanar wall. It follows connected sublevel sets of wall height,
+processing equal events together. Lifted probe centers associate the
+two basins and pass witnesses with their spherical wall patches.
+The finite interior route and its hop-depth join have separate
+support. For detached banks a disjoint closed-ball cover at the
+requested thickness certifies wall-layer separation.
+
 The [three-arm junction experiment](../benchlab/synthetic/branched_tube_y/junction.ipynb)
 measures a separate hop count from each opening of a finite strict component.
 In the Y-shaped tube at a probe radius of 2.4 Å, all three openings belong

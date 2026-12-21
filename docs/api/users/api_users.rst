@@ -76,6 +76,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Read connected depth maxima, saddle passes and crossing support. An optional integer cut gives connected groups at or above that depth.
    * - ``topography.get_feature_capacity_motifs(feature_id, probe_radii)``
      - Follow clipped support within one captured parent through larger probe radii. Returns sampled capacity bounds, first joins, exterior access and finite witness routes.
+   * - ``topography.get_feature_surface_passes(feature_id, wall_atom_indices)``
+     - Check a designated coplanar wall for its first joining passes. Returns wall support and a separate finite interior route, with a conservative separation test for detached banks.
    * - ``topography.get_feature_section_partition(feature_id, position, normal)``
      - Block the free planar patch containing an interior station and check which pieces and original openings remain connected. Request bounded per-region volume contributions with ``include_volumes=True``.
    * - ``topography.get_feature_joint_partition(feature_id, sections)``
