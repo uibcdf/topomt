@@ -800,9 +800,10 @@ The [public junction evaluator](public_junction_evaluation.md) uses a
 supplied center and named cut triples on a strict three-mouth
 `Channel`. It reports original mouth incidence, admitted and rejected
 alternatives, common and possible support, and optional volume bounds.
-The wall-centered and turning-route proposals are generated in
-BenchLab. Public proposal generation and the transfer to crossings,
-linked forks and side arms remain tracked in stage 6.
+The [channel motif query](public_channel_motifs.md) infers the proposals
+from the parent and extends checked readback to the static crossing,
+linked forks and straight-corridor side arms. The measured pieces
+and their alternative boundaries are available as motifs on the parent.
 
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment

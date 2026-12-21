@@ -34,6 +34,9 @@ The matched bend checks abstention when the two ends fail to define
 a straight shared axis. This experiment measures attachment and
 volume on the straight through-corridor controls.
 
+The [public channel query results](../branched_tube_y/junction_decision.md#crossings-interior-arms-and-a-matched-bend)
+recover the roots and bounded branch volumes from the registered parent.
+
 [Registered protocol](inferred_roots_protocol.md) ·
 {download}`Blind arm <inferred_roots_v1.json.gz>` ·
 {download}`Both gates filled <inferred_roots_closed_v1.json.gz>` ·

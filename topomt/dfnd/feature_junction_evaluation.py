@@ -90,47 +90,129 @@ def _evaluate_candidate(opening_ids, parts, portals, blocked, incident, on_cut):
     )
 
 
-def _evaluate_all(
-    atlas,
-    planes,
-    supports,
-    portals,
-    offsets,
-    sectors,
-    choices,
-    center,
-    opening_ids,
-    parts,
-):
-    by_plane = {plane: i for i, plane in enumerate(planes)}
-    patch_of_portal = {}
-    for pid, row in portals.items():
-        plane_id = row['plane_id']
-        point = tuple(F(x) * atlas.scale for x in row['witness_nm'])
-        patch_of_portal[pid] = (plane_id, supports[plane_id].locate_free(point))
-    scaled = tuple(x * atlas.scale for x in center)
-    heights = tuple(dot(n, scaled) - offset for n, offset in planes)
-    incident = _center_parts(scaled, offsets, sectors, heights)
-    center_patches = {
-        (i, supports[i].locate_free(scaled)) for i, h in enumerate(heights) if h == 0
-    }
-    results = {}
-    for label, stations in choices.items():
-        chosen = set()
-        for point, direction in stations:
-            plane, station = _section_plane(atlas, point, direction)
-            i = by_plane[plane]
-            chosen.add((i, supports[i].locate_free(station)))
-        blocked = {p for p, key in patch_of_portal.items() if key in chosen}
-        results[label] = _evaluate_candidate(
-            opening_ids,
-            parts,
-            portals,
-            blocked,
-            incident,
-            not chosen.isdisjoint(center_patches),
+class _ChannelCuts:
+    """Compare named cut sets on one disjoint arrangement of the parent."""
+
+    def __init__(self, geometry, data, graph, component, choices):
+        self.geometry = geometry
+        self.data, self.graph, self.component = data, graph, component
+        self.atlas = geometry.atlas
+        self.planes, self.supports, blocked, self.records = _selected_planes(
+            geometry, [station for rows in choices.values() for station in rows]
         )
-    return results
+        self.sectors = geometry.arrangement(self.planes)
+        locate = _original_locator(data, graph, self.atlas)
+        self.parts, owners, self.offsets, self.clipped = _arrangement_parts(
+            geometry, self.sectors, self.planes, locate, component
+        )
+        self.portals = _portals(
+            geometry,
+            self.sectors,
+            self.offsets,
+            owners,
+            self.parts,
+            self.planes,
+            self.supports,
+            blocked,
+        )
+        self._measured = None
+        self._portal_patches = {}
+        for pid, row in self.portals.items():
+            i = row['plane_id']
+            point = tuple(F(x) * self.atlas.scale for x in row['witness_nm'])
+            self._portal_patches[pid] = (i, self.supports[i].locate_free(point))
+        by_plane = {plane: i for i, plane in enumerate(self.planes)}
+        self.patch_sets = {}
+        for name, stations in choices.items():
+            selected = set()
+            for point, direction in stations:
+                plane, p = _section_plane(self.atlas, point, direction)
+                i = by_plane[plane]
+                selected.add((i, self.supports[i].locate_free(p)))
+            self.patch_sets[name] = selected
+        self.blocked_sets = {
+            name: {
+                pid for pid, patch in self._portal_patches.items() if patch in selected
+            }
+            for name, selected in self.patch_sets.items()
+        }
+
+    def incident(self, point):
+        scaled = tuple(x * self.atlas.scale for x in point)
+        heights = tuple(dot(n, scaled) - offset for n, offset in self.planes)
+        return (
+            _center_parts(scaled, self.offsets, self.sectors, heights),
+            {
+                (i, self.supports[i].locate_free(scaled))
+                for i, h in enumerate(heights)
+                if h == 0
+            },
+        )
+
+    def fan(self, center):
+        incident, center_patches = self.incident(center)
+        return {
+            label: _evaluate_candidate(
+                self.component['opening_ids'],
+                self.parts,
+                self.portals,
+                blocked,
+                incident,
+                not self.patch_sets[label].isdisjoint(center_patches),
+            )
+            for label, blocked in self.blocked_sets.items()
+        }
+
+    def remaining(self, label):
+        blocked = self.blocked_sets[label]
+        return _remaining(
+            self.parts,
+            {i: row | {'blocked': i in blocked} for i, row in self.portals.items()},
+            {},
+        )
+
+    def partition(self, label, anchors):
+        """Associate proposed anchors with parts remaining after one cut set."""
+        pieces = self.remaining(label)
+        owners = {part: i for i, row in enumerate(pieces) for part in row['part_ids']}
+        locations = {}
+        for name, (incident, patches) in anchors.items():
+            candidates = {owners[part] for part in incident}
+            if len(candidates) == 1 and self.patch_sets[label].isdisjoint(patches):
+                locations[name] = candidates.pop()
+        return dict(
+            status='separating' if len(pieces) > 1 else 'bypass',
+            pieces=pieces,
+            blocked_portals=sorted(self.blocked_sets[label]),
+            anchors=locations,
+        )
+
+    def measured(self):
+        if self._measured is None:
+            self._measured = _with_volumes(
+                self.geometry,
+                self.data,
+                self.graph,
+                self.component,
+                self.parts,
+                self.clipped,
+            )
+        return self._measured
+
+    def overlay(self):
+        return dict(
+            planes=self.records,
+            parts=self.parts,
+            portals={
+                i: {k: v for k, v in p.items() if k != 'blocked'}
+                for i, p in self.portals.items()
+            },
+        )
+
+
+def _parts_volume(ids, measured):
+    pairs = [pair for part in ids for pair in measured[part].values()]
+    return _quantity(tuple(map(sum, zip(*pairs)))) if pairs else _quantity((F(0), F(0)))
 
 
 def _extent_summary(results, portals, measured):
@@ -154,14 +236,6 @@ def _extent_summary(results, portals, measured):
             adjacency[a].add(b)
             adjacency[b].add(a)
 
-    def volume(ids):
-        pairs = [pair for part in ids for pair in measured[part].values()]
-        return (
-            _quantity(tuple(map(sum, zip(*pairs))))
-            if pairs
-            else _quantity((F(0), F(0)))
-        )
-
     return dict(
         status='supported',
         reason=None,
@@ -170,7 +244,7 @@ def _extent_summary(results, portals, measured):
             dict(
                 part_ids=list(ids),
                 alternatives=names,
-                volume_interval=volume(ids) if measured else None,
+                volume_interval=_parts_volume(ids, measured) if measured else None,
             )
             for ids, names in sorted(extents.items())
         ],
@@ -179,9 +253,9 @@ def _extent_summary(results, portals, measured):
         possible_part_ids=sorted(possible),
         disputed_part_ids=sorted(disputed),
         volume_intervals={
-            'common': volume(common),
-            'possible': volume(possible),
-            'disputed': volume(disputed),
+            'common': _parts_volume(common, measured),
+            'possible': _parts_volume(possible, measured),
+            'disputed': _parts_volume(disputed, measured),
         }
         if measured
         else None,
@@ -262,43 +336,17 @@ def _evaluate_captured(topo, feature, received, alternatives, include_volumes, o
             reason='no_available_sections',
         )
     geometry = SectionAtlas(network, data.dfn.query.probe_radius)
-    planes, supports, blocked, records = _selected_planes(
-        geometry, [station for rows in available.values() for station in rows]
-    )
-    sectors = geometry.arrangement(planes)
-    locate = _original_locator(data, graph, geometry.atlas)
-    parts, owners, offsets, clipped = _arrangement_parts(
-        geometry, sectors, planes, locate, component
-    )
-    portals = _portals(
-        geometry, sectors, offsets, owners, parts, planes, supports, blocked
-    )
-    results = _evaluate_all(
-        geometry.atlas,
-        planes,
-        supports,
-        portals,
-        offsets,
-        sectors,
-        available,
-        received,
-        opening_ids,
-        parts,
-    )
+    cuts = _ChannelCuts(geometry, data, graph, component, available)
+    results = cuts.fan(received)
     measured = (
-        _with_volumes(geometry, data, graph, component, parts, clipped)
+        cuts.measured()
         if include_volumes
         and any(row['status'] == 'admitted' for row in results.values())
         else {}
     )
     return dict(
         out,
-        planes=records,
-        parts=parts,
+        **cuts.overlay(),
         alternatives=results | rejected,
-        portals={
-            i: {k: v for k, v in p.items() if k != 'blocked'}
-            for i, p in portals.items()
-        },
-        **_extent_summary(results, portals, measured),
+        **_extent_summary(results, cuts.portals, measured),
     )

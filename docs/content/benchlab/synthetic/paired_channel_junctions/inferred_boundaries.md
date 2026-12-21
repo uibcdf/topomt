@@ -41,6 +41,10 @@ the physical assignment on these two systems. The other passing
 cuts show that the same junction and arm connectivity can support
 different extents.
 
+The [public channel query results](../branched_tube_y/junction_decision.md#crossings-interior-arms-and-a-matched-bend)
+recover these arm assignments and the first passing offset from the
+registered parent.
+
 [Initial protocol](inferred_boundaries_protocol.md) ·
 [Offset refinement protocol](inferred_boundaries_refinement_protocol.md) ·
 {download}`Paired junctions, five offsets and reference bounds <inferred_boundaries_v1.json.gz>` ·

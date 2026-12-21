@@ -25,6 +25,7 @@ from devtools.benchlab.wall_rays import along
 from devtools.reference_validator.model import point, record_digest
 from devtools.reference_validator.power_cells import topology_certificate
 from devtools.reference_validator.verify.geometry import _squared, segment_is_free
+from topomt.dfnd._channel_roles import assign_partition as assign_partition
 from topomt.dfnd._component_graph import _incidence
 from topomt.dfnd.feature_depth import _parent
 
@@ -33,64 +34,6 @@ REFINEMENT = 'f4cd5ae4ca047e3edf3b9b0759076c293ed745eb553e7dd733680630ef8e3c0b'
 VOLUMES = '031aaf2f1b15e0fcacc51dead84594e1277122436ff8ac0fd34c3f3874868f63'
 OFFSETS = (F(1), F(2))
 REFINED_OFFSETS = tuple(F(i, 4) for i in range(4, 9))
-
-
-def assign_partition(
-    candidate: dict,
-    portals: dict,
-    arms: list[list[int]],
-    connector: str | None,
-    *,
-    prefix: str = '',
-) -> dict:
-    """Check complete pieces and exactly the predicted local arm incidences."""
-    if candidate['status'] != 'separating':
-        return dict(status=candidate['status'])
-    pieces = candidate['pieces']
-    expected_mouths = {o for group in arms for o in group}
-    mouth_pieces = {
-        piece['opening_ids'][0]: i
-        for i, piece in enumerate(pieces)
-        if len(piece['opening_ids']) == 1
-    }
-    if mouth_pieces.keys() != expected_mouths or sum(
-        len(r['opening_ids']) for r in pieces
-    ) != len(expected_mouths):
-        return dict(status='wrong_exterior_arms')
-    locations = {
-        f'j{i}': candidate['anchors'].get(f'{prefix}j{i}') for i in range(len(arms))
-    }
-    if connector is not None:
-        locations[connector] = candidate['anchors'].get(f'{prefix}{connector}')
-    locations.update({f'm{o}': i for o, i in mouth_pieces.items()})
-    if set(locations.values()) != set(range(len(pieces))) or len(locations) != len(
-        pieces
-    ):
-        return dict(status='unresolved_piece_assignment')
-    expected = {
-        tuple(sorted((f'j{i}', f'm{o}'))) for i, ids in enumerate(arms) for o in ids
-    }
-    if connector is not None:
-        expected.update(tuple(sorted((connector, f'j{i}'))) for i in range(len(arms)))
-    owner = {
-        part: role
-        for role, index in locations.items()
-        for part in pieces[index]['part_ids']
-    }
-    contacts: dict[tuple[str, str], list[int]] = {}
-    for pid in candidate['blocked_portals']:
-        a, b = (owner[p] for p in portals[pid]['part_ids'])
-        if a != b:
-            contacts.setdefault((min(a, b), max(a, b)), []).append(pid)
-    if set(contacts) != expected:
-        return dict(
-            status='wrong_incidence', contacts=[list(v) for v in sorted(contacts)]
-        )
-    return dict(
-        status='admitted',
-        roles={name: pieces[i]['part_ids'] for name, i in locations.items()},
-        portals={f'{a}/{b}': sorted(ids) for (a, b), ids in sorted(contacts.items())},
-    )
 
 
 def _centers(model, data, component, checker, graph, band):

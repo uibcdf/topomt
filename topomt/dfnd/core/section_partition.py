@@ -151,12 +151,16 @@ class SectionAtlas:
 
     def plane_support(self, plane):
         """Find global planar pieces before any other plane clips them."""
+        return self.atlas.polygon(self.plane_polygon(plane))
+
+    def plane_polygon(self, plane):
+        """Return the exact finite hull section on an interior plane."""
         negative = solid_clip(self.facets, plane)
         if not negative or not solid_clip(self.facets, opposite(plane)):
             raise ValueError(
                 'Section plane must pass through the interior of the center hull'
             )
-        return self.atlas.polygon(face_polygon(negative, plane))
+        return face_polygon(negative, plane)
 
     def arrangement(self, planes):
         """Split only surviving sectors and retain each finite free skeleton."""

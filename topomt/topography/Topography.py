@@ -437,6 +437,27 @@ class FeatureJunctionEvaluation(TypedDict):
     scientific_attribution: dict[str, Any] | None
 
 
+class FeatureChannelMotifs(TypedDict):
+    """Inferred spatial motifs and evidence retained by the parent Channel."""
+
+    feature_id: FeatureID
+    component_id: int | None
+    component_key: str | None
+    result_key: str | None
+    mesh_key: str | None
+    structure_index: int | None
+    probe_radius_nm: float | None
+    openings: dict[int, _DepthOpening]
+    evidence: dict[str, Any]
+    motifs: list[dict[str, Any]]
+    strategy: str | None
+    overlay: dict[str, Any] | None
+    status: Literal['supported', 'unavailable', 'unresolved']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any] | None
+
+
 class _ClassVolume(TypedDict):
     status: Literal['bounded', 'unresolved', 'exact']
     volume: Any | None
@@ -1731,6 +1752,46 @@ class Topography(Mapping[str, BaseFeature]):
             center,
             alternatives,
             include_volumes,
+        )
+
+    @_section_arguments
+    def get_feature_channel_motifs(
+        self, feature_id: FeatureID, *, include_volumes: bool = False
+    ) -> FeatureChannelMotifs:
+        """Infer checked spatial motifs on a captured strict DFND Channel.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered Channel in the captured frame at its original probe.
+        include_volumes : bool, default=False
+            Integrate clipped wet pieces and return their bounded volumes.
+
+        Returns
+        -------
+        FeatureChannelMotifs
+            Supported motifs, original mouth records and evidence for the
+            cut alternatives. Positions are in the captured Cartesian
+            frame. A result can be unresolved or unavailable with a reason.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public input contract.
+        ValueError
+            The feature's support has diverged from the captured parent.
+        ArithmeticError
+            The strict geometry or volume balance cannot be reconciled.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_channel_motifs('CHA-1')  # doctest: +SKIP
+        >>> result['motifs']  # doctest: +SKIP
+        """
+        from topomt.dfnd.channel_motifs import _channel_motifs
+
+        return _channel_motifs(
+            self, self.get_feature_by_id(feature_id), include_volumes
         )
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:

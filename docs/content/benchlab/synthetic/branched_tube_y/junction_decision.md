@@ -35,6 +35,15 @@ bounds for the common, possible and disputed extents.
 
 {download}`Five public query receipts <public_junction_evaluation_v1.json.gz>`
 
+The [automatic query](../../../user/reading_topography.md#find-junctions-and-side-arms)
+obtains the centers and candidate cuts from each captured channel.
+We verified all five cases above and the seven controls for linked
+forks, a four-way crossing, side attachments and inconclusive
+geometries. The Python and Rust strict clipping replays delivered
+identical receipts.
+
+{download}`Twelve automatic motif results <public_channel_motifs_v1.json.gz>`
+
 ## Crossings, interior arms and a matched bend
 
 | Control | Supported finding | Scope of the boundary result |

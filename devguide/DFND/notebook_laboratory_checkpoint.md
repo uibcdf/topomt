@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 5 passes on the declared static controls, including the [side-root panel](inferred_side_roots.md). Stage 6 has a [parent evaluator for supplied three-mouth junction cuts](public_junction_evaluation.md). Automatic proposals, readback for the linked and side-arm controls, and catalogue decisions remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 now has [automatic Channel motifs](public_channel_motifs.md) for the declared junction and side-arm controls. They are available from the parent. The broader review of cores, saddles, confinement and dry-side interpretation remains open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,14 +47,21 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Inferred Channel motifs, 21 December 2026.** The
+[public query](public_channel_motifs.md) generates wall-centered and
+turning-route proposals and verifies their cuts. The same parent entry
+point resolves the matched crossing, linked pair and straight-corridor
+side branches. The catalogue records their supporting geometry as native
+motifs on the Channel. The next broader stage 6 review covers
+[cores and saddles](feature_and_motif_development_plan.md#read-cores-and-saddles-on-the-parent-feature)
+and [passage and confinement](taxonomy_architecture_decision.md#passage-and-confinement).
+Keep the new junction results as regression controls during those reviews.
+
 **First public junction evaluator, 21 December 2026.** A registered
 three-mouth `Channel` now returns physical extents, original arm
 incidence and optional volume bounds for a supplied center and named
 cut alternatives. Use the [parent evaluation record](public_junction_evaluation.md)
-for the reproducible readbacks. Next carry the wall-centered and
-turning-route proposal generators into the runtime. Then transfer
-linked junctions, the crossing, and the one- and two-root side arms.
-Review the feature hierarchy after those parent results are qualified.
+for the reproducible readbacks and the original recorded comparison.
 
 **Stage 5 acceptance, 21 December 2026.** The
 [side-root replay](inferred_side_roots.md) completes the pending

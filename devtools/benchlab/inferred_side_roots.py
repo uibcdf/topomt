@@ -27,6 +27,7 @@ from devtools.reference_validator.power_contracts import domain_planes
 from devtools.reference_validator.verify._interval import _sqrt
 from devtools.reference_validator.verify.geometry import _squared, segment_is_free
 from devtools.reference_validator.verify.polytope import _cross, _dot
+from topomt.dfnd._channel_roles import side_piece as side_piece
 from topomt.dfnd.feature_depth import _parent
 
 PROTOCOL = '29c35d8c9ea6dbc0b0dbf460d4433faf74bc77cbcb0dc3a08189b50b57c4cbfb'
@@ -40,30 +41,6 @@ def area_contenders(areas: dict) -> list[str]:
     bounds = {n: _interval(v) for n, v in areas.items()}
     upper = min(x.upper for x in bounds.values())
     return [name for name, value in bounds.items() if value.lower <= upper]
-
-
-def side_piece(
-    candidate: dict, portals: dict, mouths: list[int], distal: list[str]
-) -> dict:
-    """Require a separate mouthless piece and every blocked portal on its boundary."""
-    if candidate['status'] != 'separating':
-        return dict(status=candidate['status'])
-    pieces = candidate['pieces']
-    if len(pieces) != 2 or sorted(row['opening_ids'] for row in pieces) != [
-        [],
-        sorted(mouths),
-    ]:
-        return dict(status='unsupported_split')
-    (i,) = [j for j, row in enumerate(pieces) if not row['opening_ids']]
-    if not distal or any(candidate['anchors'].get(key) != i for key in distal):
-        return dict(status='lost_distal_support')
-    side_parts = pieces[i]['part_ids']
-    blocked = candidate['blocked_portals']
-    if not blocked or any(
-        len(set(portals[p]['part_ids']).intersection(side_parts)) != 1 for p in blocked
-    ):
-        return dict(status='wrong_attachment')
-    return dict(status='admitted', side_parts=side_parts, portals=blocked)
 
 
 def _main_axis(model, sections, checker, graph, mouths):

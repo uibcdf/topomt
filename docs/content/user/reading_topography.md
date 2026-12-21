@@ -169,6 +169,31 @@ topology means that the graph supports different groupings or
 connections. The [paired forks and crossing](../benchlab/synthetic/paired_channel_junctions/physical_parts.md)
 show how spatial volumes help assess these alternatives.
 
+## Find junctions and side arms
+
+Ask a registered `Channel` for spatial motifs at the captured probe radius.
+The query uses the original mouth geometry to propose routes and cuts and
+then checks which connected pieces remain at each cut.
+
+```python
+channel_motifs = branched.get_feature_channel_motifs(y_channel.feature_id)
+for motif in channel_motifs['motifs']:
+    print(motif['kind'], motif.get('center_nm'), motif.get('degree'))
+```
+
+For a three-mouth junction, the report retains the routes, verified cut
+alternatives and the space shared across those alternatives. On four-mouth
+controls it can distinguish one crossing from two forks linked by a straight
+connector. For a straight two-mouth corridor it checks for a side arm with
+one or two attachments and reports their positions. These are motifs on the
+existing channel. The geometry is returned in the captured frame.
+
+Inspect `status`, `reason` and `evidence` when the query cannot resolve a
+motif. Use `include_volumes=True` to integrate the clipped pieces when their
+volumes are needed. The
+[BenchLab studies](../benchlab/synthetic/branched_tube_y/junction_decision.md)
+show which cuts and arm assignments were independently checked.
+
 ## Do these cuts delimit a junction?
 
 Supply a proposed center and named triples of sections in the

@@ -2037,3 +2037,14 @@ alternative extents and their common and disputed support. The live
 replays cover both Y probes and the three doglegs. The proposal
 generators, paired and crossing results and side-arm roots stay in
 the open issue alongside the public catalogue review.
+
+## Inferred Channel motifs from a public parent, 2026-12-21
+
+The [public motif query](../DFND/public_channel_motifs.md) generates
+wall and turning-route candidates and verifies the resulting pieces.
+The public panel includes the four-mouth crossing, a straight linked
+pair, and the one- and two-attachment side arms. For the matched
+bend and fully closed side branch it returns the unresolved reason.
+The catalogue presents these results as on-demand motifs of the
+captured Channel. Keep #179 for geometric transfer and any independently
+supported feature registration.

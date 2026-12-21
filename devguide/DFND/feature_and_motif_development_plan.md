@@ -1128,6 +1128,14 @@ to molecular examples. [Six-atom coordinates](../../topomt/data/systems/syntheti
 
 ## 6. Review and deliver each result
 
+**Channel motif delivery, 21 December 2026.** The [public query](public_channel_motifs.md)
+infers a junction, linked forks, a crossing or an interior side arm
+from its registered Channel on the declared support. Motifs retain the
+captured frame, local extent, original mouths and admitted alternatives.
+The broader chapter also covers depth and capacity cores, saddles,
+confinement and dry-side interpretation. It retains those separate
+scientific and public-delivery checks.
+
 **Partial delivery, 14 December 2026.** The [nearest-opening profile](feature_depth_and_sections.md)
 is available directly on a strict parent. It preserves ties, locations,
 query and physical openings independently of mouth registration.

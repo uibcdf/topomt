@@ -302,6 +302,13 @@ alternative extents, optional volume bounds and unavailable or
 unresolved cases. These measurements are available on demand through
 the parent.
 
+The [channel motif query](../docs/content/user/reading_topography.md#find-junctions-and-side-arms)
+infers physical supports from a strict Channel on demand. A junction, its
+connector and a side arm keep their evidence and evaluation-local roles
+on the parent. Supported cuts, competing extents and unresolved cases
+remain visible. Registering a new topographic feature requires a separate
+identity and a validated spatial relation.
+
 The [physical section query](../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
 returns the clipped connected pieces on the parent, the planar patches
 joining those pieces and the surviving groups after blocking the patch

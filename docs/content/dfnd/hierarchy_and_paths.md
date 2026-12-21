@@ -245,6 +245,14 @@ across the cuts to three separate pieces, each with one original
 opening. It returns the common and possible extent across the accepted
 sets, with optional volume bounds, and records why a set was rejected.
 
+The [channel motif query](../user/reading_topography.md#find-junctions-and-side-arms)
+proposes boundaries using wall-centered approaches, with turning routes
+as a fallback on three-mouth controls. On the four-mouth controls it uses
+the graph to propose exterior arm groups, then verifies incidence between
+the physical pieces. On two-mouth controls with a checked straight axis,
+it scans for lateral apertures and tests whether they bound one side space.
+Each measured extent refers to the captured probe radius and tested sections.
+
 The [physical section query](../user/reading_topography.md#does-a-physical-section-separate-the-passage)
 clips the finite free space into two halfspaces and recovers the
 connections through each free planar patch. Blocking one patch leaves

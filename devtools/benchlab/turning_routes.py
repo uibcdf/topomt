@@ -2,8 +2,7 @@
 
 from collections import defaultdict
 from fractions import Fraction as F
-from heapq import heappop, heappush
-from itertools import combinations, pairwise, product
+from itertools import pairwise, product
 from math import isqrt
 
 from devtools.benchlab import corridor_path as route
@@ -16,66 +15,13 @@ from devtools.reference_validator.verify._interval import _sqrt
 from devtools.reference_validator.verify.geometry import _squared
 from devtools.reference_validator.verify.polytope import _evaluate, _integer_coordinates
 from devtools.reference_validator.verify.power_cells import _edge_clear
+from topomt.dfnd._channel_turns import choose_junction as choose_junction
 from topomt.dfnd.core._homogeneous import cartesian, power_numerator
 from topomt.dfnd.core.section_partition import SectionAtlas
 from topomt.dfnd.feature_depth import _parent
 
 COST_SCALE = 1 << 36
 SCALES = (3, 6)
-
-
-def _distances(edges, start, sinks):
-    costs = {start: 0}
-    previous = {}
-    queue = [(0, start)]
-    while queue:
-        cost, u = heappop(queue)
-        if cost != costs[u] or u in sinks:
-            continue
-        for v, length in edges[u]:
-            arrival = cost + length
-            if v not in costs or arrival < costs[v]:
-                costs[v] = arrival
-                previous[v] = u
-                heappush(queue, (arrival, v))
-    return costs, previous
-
-
-def choose_junction(edges: dict, terminals: list[int]) -> dict:
-    """Minimize the maximum terminal-pair detour on a finite physical graph.
-
-    Every edge weight must be a positive length at a common scale. A
-    terminal can receive routes but only the start of a search can
-    generate outgoing routes. Return all equally ranked interior vertices.
-    """
-    if len(terminals) != 3 or len(set(terminals)) != 3:
-        raise ValueError('Expected three distinct terminal vertices')
-    searches = {i: _distances(edges, i, set(terminals) - {i}) for i in terminals}
-    all_costs = [costs for costs, _ in searches.values()]
-    common = set.intersection(*(set(c) for c in all_costs)) - set(terminals)
-    if not common:
-        return dict(status='insufficient_routes', centers={})
-    pairs = list(combinations(terminals, 2))
-    between = {(i, j): searches[i][0][j] for i, j in pairs}
-
-    def score(k):
-        lengths = {i: costs[k] for i, (costs, _) in searches.items()}
-        excess = max(lengths[i] + lengths[j] - between[i, j] for i, j in pairs)
-        return excess, sum(lengths.values())
-
-    minimum = min(map(score, common))
-    centers = {}
-    for k in sorted(v for v in common if score(v) == minimum):
-        paths = {}
-        for i, (_, previous) in searches.items():
-            u = k
-            sequence = [u]
-            while u != i:
-                u = previous[u]
-                sequence.append(u)
-            paths[i] = sequence
-        centers[k] = paths
-    return dict(status='localized', maximum_detour=minimum[0], centers=centers)
 
 
 def station(path: list[tuple], distance: F) -> tuple | None:

@@ -129,7 +129,7 @@ Component correspondence: a distinguished **node/atom** of a component.
 | Component element | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
 | distinguished location on a feature | **`generic_point`** *(Feature0D)* | depth-point / pit / apex / summit / saddle_point / ridge_tip | Proposed landmarks. A local-capacity depth region can cover several nodes. |
-| localized meeting of corridors | possible junction landmark | bifurcation | Proposed. A junction may extend over a region. A representative point and the number of incident arms each need evidence. [Junction study](../pending_proposals/dfnd_channel_junctions.md) |
+| localized meeting of corridors | possible junction landmark | bifurcation | Available as a motif on qualified Channel supports. The representative point, incident arms and spatial extent have separate evidence. [Public channel motifs](public_channel_motifs.md) |
 
 ## Neutral
 
@@ -156,6 +156,8 @@ Motifs describe internal or boundary substructure on identified support. An admi
 | `external_mouth` → `Mouth` | localized opening support on an eligible parent | ✅ |
 | `chamber` | candidate subregion (merge-tree basin) | 🔶 provisional |
 | `throat` / `bottleneck` | an internal constriction in the local-capacity merge tree. The native `bottleneck` selects the most prominent throat. A physical limiting radius between specified endpoints needs a complete route analysis. | 🔶 provisional |
+| `junction`, `connector` | connected physical pieces with checked exterior or interior arms | Available from a [Channel motif query](public_channel_motifs.md). Roles are local to the inferred support. |
+| `blind_arm`, `returning_arm` | one lateral piece with one or two verified attachments to a through corridor | Available from the same query on the qualified straight-axis controls. |
 | Chamber window | The boundary where a chamber meets a particular arm. A throat may coincide with it. In the [staggered case](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md) the narrower section can lie beyond it. | A supplied window can be part of a [joint partition](joint_physical_partition.md). Its selected fragments are query-local evidence. Automatic window-motif or child registration is pending. |
 | `funnel` | the **access** zone that *directs* solvent inward: a steady, appreciable narrowing of the clearance with depth (a directing truncated cone, distinct from a tube). `morphometrics['funnel']` = {gradient, steadiness, is_funnel}. NOT a leaf of `open_concavity` -- the tapering of a closed cavity is the `occlusion` descriptor, not a name | 🔶 provisional (gradient/steadiness thresholds, S12) |
 | `depth_region` | a connected part of one layer of equal hop distance from an exterior contact | Available in `local_capacity`. An enclosed component uses zero as its depth convention. |

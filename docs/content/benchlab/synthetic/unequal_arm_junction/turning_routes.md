@@ -58,6 +58,9 @@ how far it extends into each arm. They support retaining the common
 core and the range of admissible extents during the study.
 A physical rule for selecting a unique boundary remains open.
 
+The [public channel query results](../branched_tube_y/junction_decision.md#junctions-with-three-exterior-mouths)
+reproduce the center and accepted extents for all three dogleg controls.
+
 [Protocol](turning_routes_protocol.md) ·
 {download}`West dogleg <turning_routes_west_v1.json.gz>` ·
 {download}`West dogleg at the larger probe <turning_routes_west_larger_v1.json.gz>` ·
