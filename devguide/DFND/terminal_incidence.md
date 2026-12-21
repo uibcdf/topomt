@@ -47,16 +47,12 @@ capture. No relation or feature ID is assigned by this experiment.
   keeps the original inputs frozen and measures membership without
   ranking the alternatives.
 
-The topological rule is ready for use as a check on these candidate
-cuts. It cannot qualify a center's physical localization on its own.
-Combining it with the single minimum-total-hop witness still permits
-the wrong location. Keep both the topology and independent
-localization criteria in #179. The next test should derive and freeze a
-physically localized candidate from the three approaching corridors,
-then compare alternative frontier families on the same inputs and on
-a reserved junction. Examine physical distances and wall support
-before adding a narrower selection rule. Keep the chamber's local
-window evidence and radius counterexample separate.
+Keep both topology and independent physical localization criteria in
+#179. The [corridor geometry study](corridor_core_localization.md)
+supplies the follow-up on the same Y, both unequal forks and a reserved
+dogleg. It measures location and checks new cut proposals against this
+incidence criterion. Keep the chamber's local window evidence and
+radius counterexample separate.
 
 ## Reproduction
 

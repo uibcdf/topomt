@@ -52,6 +52,9 @@ against the independent construction origin.
 {download}`Atomic input for both systems <input_v1.json>` ·
 {download}`References, predictions and interval scores <observations_v1.json.gz>`
 
+The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-other-junctions)
+transfers from the Y and adds a reserved arm with an interior dogleg.
+
 ```{toctree}
 :hidden:
 

@@ -36,6 +36,9 @@ closure.
 The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#displace-the-junction-and-narrow-one-arm)
 replays the same two central extents after narrowing the west arm.
 
+The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-other-junctions)
+checks whether the fitted approaches still meet at the physical junction.
+
 ```{toctree}
 :hidden:
 

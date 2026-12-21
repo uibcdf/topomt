@@ -1965,3 +1965,14 @@ window tests narrow the alternatives only in the wider chamber. At
 the graph witness, yet exclude the construction center. The criterion
 qualifies direct attachments. Selection still needs independent
 physical localization and typed containment evidence under #37 and #38.
+
+## Geometry of approaching corridors, 2026-12-21
+
+The [corridor geometry study](../DFND/corridor_core_localization.md)
+recovers the construction center within 1 Å in both Y captures and at
+the construction coordinates in both unequal-fork controls. Its cuts
+delimit pieces that contain the corresponding fit and the independent
+center, with distinct extents on the same probe. The dogleg retains the
+original three-arm topology and gives unresolved center localization.
+Follow curved approaches and compare extent stability before review of
+a public child feature under #37 and #38.

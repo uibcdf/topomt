@@ -19,3 +19,6 @@ terminal corridor should be assigned here.
 
 The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#displace-the-junction-and-narrow-one-arm)
 records the two-mouth bend as a negative control for the three-arm check.
+
+The [corridor geometry study](../branched_tube_y/corridor_core.md#transfer-to-other-junctions)
+uses this bend as its two-mouth abstention control.

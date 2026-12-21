@@ -603,6 +603,8 @@ compares both thinning orders and all tied frontier choices on a common arrangem
 
 The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#change-probe-radius-on-the-y)
 checks whether each three-arm candidate contains the graph witness and the independent origin.
+The [corridor geometry study](corridor_core.md) locates the junction using
+transverse sections and checks cuts around the resulting points.
 
 ```{toctree}
 :hidden:
@@ -630,4 +632,6 @@ section_limit_protocol
 common_planes
 boundary_alternatives
 boundary_alternatives_protocol
+corridor_core
+corridor_core_protocol
 ```

@@ -441,9 +441,11 @@ wall. The [terminal incidence study](terminal_incidence.md) now verifies
 the direct arm attachments on the unequal fork and both staggered
 chambers. It identifies three satellite centers on the Y at 2.35 Å
 that contain the minimum-total-hop witness and miss the independent
-origin. Develop an independently qualified physical localization
-criterion before ranking the remaining extents. Keep actual closure
-from the separate larger-probe capture.
+origin. The [corridor geometry study](corridor_core_localization.md)
+localizes both Y captures and both unequal forks from their terminal
+transects. Test continuation through the reserved dogleg and fit the
+resulting cut extents before ranking them. Keep actual closure from
+the separate larger-probe capture.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally
