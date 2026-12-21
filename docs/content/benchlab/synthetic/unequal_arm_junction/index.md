@@ -44,6 +44,11 @@ The [narrow-arm intervention](../junction_with_narrow_arm/index.md)
 tests whether the smallest transverse area of a distal constriction
 can displace these cut planes.
 
+The [terminal incidence study](incidence_gate.md) checks whether each
+opening has a separate arm and whether those arms meet the same
+center. It compares two candidate extents and tests the graph witness
+against the independent construction origin.
+
 {download}`Atomic input for both systems <input_v1.json>` ·
 {download}`References, predictions and interval scores <observations_v1.json.gz>`
 
@@ -51,4 +56,7 @@ can displace these cut planes.
 :hidden:
 
 protocol
+incidence_gate
+incidence_gate_protocol
+core_witness_protocol
 ```

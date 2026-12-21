@@ -1955,6 +1955,13 @@ test patch identity and station admission. The wall passes share a
 full-height patch with an interior bypass. Their independent cap
 continues to distinguish the lower apertures.
 
-Next compare the family-specific incidence gate and spatial alternatives
-on the unequal-arm junction and staggered chamber. Keep #179 open for
-selection and keep the typed containment gate under #37 and #38.
+## Direct attachment and core witness, 2026-12-21
+
+The [terminal incidence study](../DFND/terminal_incidence.md) transfers
+the arm check to both unequal forks and to both staggered chamber
+variants. Each unequal fork admits two spatial supports. The local
+window tests narrow the alternatives only in the wider chamber. At
+2.35 Å in the Y, three small regions contact all three arms and include
+the graph witness, yet exclude the construction center. The criterion
+qualifies direct attachments. Selection still needs independent
+physical localization and typed containment evidence under #37 and #38.

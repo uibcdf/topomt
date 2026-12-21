@@ -437,10 +437,13 @@ remains open for either single cut and closes for their union in
 both the original and reserved geometry. The [boundary-alternative
 delivery](boundary_alternatives.md) overlays competing cuts at each of
 two Y radii, then transfers to offset and wide windows and an exposed
-wall. The next selector should check arm incidence first and carry
-several extents when that check leaves a tie. Test any proposed tie
-rule on the unequal-arm junction and staggered chamber. Retain the
-actual closure observed in a separate larger-probe capture.
+wall. The [terminal incidence study](terminal_incidence.md) now verifies
+the direct arm attachments on the unequal fork and both staggered
+chambers. It identifies three satellite centers on the Y at 2.35 Å
+that contain the minimum-total-hop witness and miss the independent
+origin. Develop an independently qualified physical localization
+criterion before ranking the remaining extents. Keep actual closure
+from the separate larger-probe capture.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

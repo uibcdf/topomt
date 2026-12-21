@@ -132,6 +132,9 @@ landmark a minimum area selects when the sampling grid moves.
 changes hands when two windows move and every arm keeps its exit.
 [TopoMT #179](https://git.uibcdf.org/MolI/topomt/issues/179)
 
+The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#stagger-the-chamber-closures)
+compares the direct attachments and disputed volumes in both chamber variants.
+
 ```{toctree}
 :hidden:
 

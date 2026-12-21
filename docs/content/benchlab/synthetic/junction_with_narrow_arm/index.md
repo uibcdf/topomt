@@ -33,6 +33,9 @@ closure.
 {download}`Intervention <input_v1.json>` ·
 {download}`Reference and predictions <observations_v1.json.gz>`
 
+The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#displace-the-junction-and-narrow-one-arm)
+replays the same two central extents after narrowing the west arm.
+
 ```{toctree}
 :hidden:
 

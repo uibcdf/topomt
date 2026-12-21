@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [boundary-alternative study](boundary_alternatives.md) distinguishes the Y center volume from its opening grouping across two radii. Offset, broad-window and wall controls check physical fit, extent and the meaning of a shared planar patch. A feature registration rule still needs reliable candidate selection and independently qualified containment. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [terminal incidence study](terminal_incidence.md) checks direct arm attachments on both unequal fork controls and both staggered chambers. At 2.35 Å in the Y, three satellite regions pass incidence and contain the graph witness while missing the construction origin. Physical localization and typed containment remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -26,6 +26,14 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
 ## Where to resume implementation
+
+**Direct arm incidence and localization, 21 December 2026.** The
+[terminal incidence study](terminal_incidence.md) accepts two extents
+on each unequal fork and four extents on each staggered chamber before
+local checks. At 2.35 Å the Y needs physically supported localization
+of the center in addition to a valid arm grouping. Compare a core
+derived from approaching corridors and wall evidence with the
+existing graph witness and the reserved junctions.
 
 **Which cuts delimit the same support, 21 December 2026.** The
 [boundary-alternative study](boundary_alternatives.md) measures overlap

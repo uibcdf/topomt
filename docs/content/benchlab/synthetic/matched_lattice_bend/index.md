@@ -16,3 +16,6 @@ terminal corridor should be assigned here.
 
 {download}`Shared input <../unequal_arm_junction/input_v1.json>` ·
 {download}`Reference and observation <../unequal_arm_junction/observations_v1.json.gz>`
+
+The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#displace-the-junction-and-narrow-one-arm)
+records the two-mouth bend as a negative control for the three-arm check.

@@ -601,6 +601,9 @@ checks that the three proposed frontiers isolate their own arms.
 The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) uses three graph frontier witnesses in a single partition and measures the center piece. The [boundary alternatives study](boundary_alternatives.md)
 compares both thinning orders and all tied frontier choices on a common arrangement.
 
+The [terminal incidence study](../unequal_arm_junction/incidence_gate.md#change-probe-radius-on-the-y)
+checks whether each three-arm candidate contains the graph witness and the independent origin.
+
 ```{toctree}
 :hidden:
 
