@@ -726,8 +726,10 @@ passage under the declared layer bound. The [raised-wall transfer](raised_wall_p
 localizes and checks a positive pass with noncoplanar centers.
 The [overhang transfer](overhang_pass.md) follows nonmonotone
 apertures on a supplied separator and separates slice closure
-from full-volume connectivity. Automatic separator placement
-still needs a reserved transfer.
+from full-volume connectivity. The [displaced separator](displaced_separator.md)
+recovers the held-out offset within a declared orientation and
+abstains on the detached banks. Automatic orientation and more
+general separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

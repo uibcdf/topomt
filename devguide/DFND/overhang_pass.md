@@ -53,8 +53,8 @@ and one opening. Its native graph connects the two witnesses at
 the closure height by four crossings.
 
 This transfer resolves the nonmonotone state sequence on a supplied
-separator. Automatic choice of a separating support is a distinct
-localization criterion.
+separator. The [displaced follow-up](displaced_separator.md) recovers
+its position from the DFND within a declared orientation.
 
 ## Replay
 

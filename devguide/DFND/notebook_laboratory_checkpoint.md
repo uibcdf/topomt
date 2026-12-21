@@ -192,7 +192,9 @@ monotone sequence of sections and positive native wall support.
 The [overhang transfer](overhang_pass.md) resolves the opening,
 closure and reopening on a supplied separator. The closed
 horizontal slice coexists with a connected volume below it.
-Automatic localization of a separating support remains open.
+The [displaced separator](displaced_separator.md) recovers its
+offset and transition heights from DFND proposals within one
+declared orientation. Automatic orientation remains open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

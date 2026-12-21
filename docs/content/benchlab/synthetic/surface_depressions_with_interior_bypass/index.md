@@ -62,6 +62,8 @@ The [raised-wall control](raised_wall.md) locates a true wall pass
 when one of the supporting atoms lies above the others.
 The [overhang control](overhang.md) follows a passage that opens,
 closes and reopens as a horizontal cut rises.
+The [displaced separator](displaced_separator.md) infers the plane
+position from the captured walls and route crossings.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -76,4 +78,5 @@ wall_sweep
 interior_only
 raised_wall
 overhang
+displaced_separator
 ```

@@ -65,11 +65,11 @@ def fixture() -> tuple[Model, dict]:
     )
 
 
-def _circles(model, low, high):
+def _circles(model, low, high, plane_nm=F(0)):
     circles = []
     for a in model.atoms:
         x, y, z = a.center
-        radius2 = (a.radius + model.probe) ** 2 - x * x
+        radius2 = (a.radius + model.probe) ** 2 - (x - plane_nm) ** 2
         if radius2 >= max(low - z, F(0), z - high) ** 2:
             circles.append(Circle(a.source_id, y, z, radius2))
     return circles
@@ -168,7 +168,7 @@ def _gap_witnesses(circles, height, left, right):
 
 
 @attributed('geometry', route='benchlab', retain=False)
-def sweep(model: Model, cfg: dict) -> dict:
+def sweep(model: Model, cfg: dict, *, plane_nm: F = F(0)) -> dict:
     """Isolate critical heights before sampling the aperture in each band."""
     if not isinstance(model.domain, Box):
         raise ValueError('The middle-plane sweep uses a rectangular footprint')
@@ -176,7 +176,9 @@ def sweep(model: Model, cfg: dict) -> dict:
     low, high = cfg['window_nm']
     if not model.domain.lower[2] <= low < high <= model.domain.upper[2]:
         raise ValueError('The sweep interval must lie inside the hull')
-    circles = _circles(model, low, high)
+    if not model.domain.lower[0] < plane_nm < model.domain.upper[0]:
+        raise ValueError('The separator must lie inside the hull')
+    circles = _circles(model, low, high, plane_nm)
     events = _events(circles, left, right, low, high)
     rows = []
     bounds = [(low, low), *((a, b) for a, b, _ in events), (high, high)]
@@ -260,15 +262,16 @@ def read_reference() -> dict:
     )
 
 
-def _native_row(model, atlas, unit, height, gaps):
-    ends = [(-unit, F(0)), (unit, F(0))]
+def _native_row(model, atlas, ends_x, height, gaps):
+    ends = [(x, F(0)) for x in ends_x]
     owners = raised._on_slice(
         model, atlas, raised._section(model, atlas, height), ends, height
     )
     paths = []
     for y in gaps:
         path = [
-            point((x, v, height)) for x, v in (ends[0], (-unit, y), (unit, y), ends[1])
+            point((x, v, height))
+            for x, v in (ends[0], (ends_x[0], y), (ends_x[1], y), ends[1])
         ]
         if not all(segment_is_free(model, a, b) for a, b in pairwise(path)):
             raise ArithmeticError(
@@ -300,10 +303,11 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
         [a.center for a in model.atoms], [a.radius for a in model.atoms], model.probe
     )
     unit = cfg['unit_nm']
+    ends = (-unit, unit)
     schedule = sweep(model, cfg)
     bands = [
         _native_row(
-            model, atlas, unit, F(r['height_nm']), list(map(F, r['witnesses_y_nm']))
+            model, atlas, ends, F(r['height_nm']), list(map(F, r['witnesses_y_nm']))
         )
         for r in schedule['bands']
     ]
@@ -315,7 +319,7 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
         row = _native_row(
             model,
             atlas,
-            unit,
+            ends,
             z,
             _gap_witnesses(circles, z, domain.lower[1], domain.upper[1]),
         )

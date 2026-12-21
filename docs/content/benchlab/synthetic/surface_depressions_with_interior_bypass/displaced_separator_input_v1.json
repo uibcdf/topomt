@@ -1,0 +1,7 @@
+{
+  "schema": "topomt.benchlab.displaced-separator/1",
+  "base_input_sha256": "b4e72455706efb821bc1b8f16d07002881dd6a96ae003e4f9413bc39d6d226a8",
+  "column_shift_lattice_units": "3/8",
+  "overhang_drop_lattice_units": "1/512",
+  "anchor_x_lattice_units": ["-1", "11/8"]
+}
