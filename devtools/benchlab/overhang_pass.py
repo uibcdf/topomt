@@ -149,10 +149,17 @@ def _candidate_events(circles, left, right, metric2, height_metric2, edge_slope)
 
 
 def _events(circles, left, right, low, high, metric2, height_metric2, edge_slope):
+    candidates = _candidate_events(
+        circles, left, right, metric2, height_metric2, edge_slope
+    )
+    return _group_events(candidates, low, high)
+
+
+def _group_events(candidates, low, high):
     rows = []
     boundary: dict[F, list[dict]] = {low: [], high: []}
     for height, data in sorted(
-        _candidate_events(circles, left, right, metric2, height_metric2, edge_slope),
+        candidates,
         key=lambda row: (row[0].lower, row[1]['atoms']),
     ):
         if height.upper < low or height.lower > high:
@@ -234,16 +241,32 @@ def _sweep_circles(
     events, boundary = _events(
         circles, left, right, low, high, metric2, height_metric2, edge_slope
     )
+    return _sweep_rows(
+        circles,
+        low,
+        high,
+        events,
+        boundary,
+        lambda z: (left + edge_slope * z, right + edge_slope * z),
+        metric2,
+        height_metric2,
+        witness_field,
+    )
+
+
+def _sweep_rows(
+    circles, low, high, events, boundary, limits, metric2, height_metric2, witness_field
+):
     rows = []
     bounds = [(low, low), *((a, b) for a, b, _ in events), (high, high)]
     for (_, bottom), (top, _) in pairwise(bounds):
         height = (bottom + top) / 2
-        shift = edge_slope * height
+        left, right = limits(height)
         witnesses = _gap_witnesses(
             circles,
             height,
-            left + shift,
-            right + shift,
+            left,
+            right,
             metric2,
             height_metric2=height_metric2,
         )

@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts agree on common planes. The [wall pass control](surface_pass.md) resolves two tied passes and a shorter interior bypass at a single graph-depth join. Automatic localization and family-specific public delivery remain open. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. Checked controls distinguish paired forks and a blind arm from a return passage. The [four-window experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/lineage.md) recovers the central void. [Two bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/elbow_controls.md) distinguish exterior hop ties from equal chamber/arm profile votes. Passage and confinement can coexist. The two Y cuts agree on common planes. The [wall pass control](surface_pass.md) resolves two tied passes and a shorter interior bypass at a single graph-depth join. The [latest motif checks](motif_extent_delivery.md) add a hull face switch, quantify disputed volume and deliver a parent-ID axial measurement. Three-dimensional delimitation and transfer across motif families remain open. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -218,8 +218,11 @@ recovers lean and offset in a family with a given horizontal
 direction, including a reserved opposite lean. The
 [joint plane search](oblique_separator.md#infer-yaw-and-lean-together)
 recovers both angles and the offset for mixed walls with the
-same active transverse sides throughout the window. Footprint
-switches and more general separators remain open.
+same active transverse sides throughout the window. The
+[changing footprint](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/switching_footprint.md)
+also verifies an exact transition between two hull faces in a box.
+[The same delivery](motif_extent_delivery.md) audits room and fork ownership
+and checks a first axial query. More general separating supports remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

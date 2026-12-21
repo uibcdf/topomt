@@ -74,6 +74,8 @@ The [inclined overhangs](inclined_overhang.md) compare gaps along
 a moving line with passage through the full horizontal section.
 The [mixed separators](spatial_separator.md) test joint inference
 of direction, lean and position from wall atom triples.
+The [changing footprint](switching_footprint.md) follows a separator
+as one end of the horizontal cut moves to a different hull face.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -94,4 +96,5 @@ paired_overhang
 staggered_overhang
 inclined_overhang
 spatial_separator
+switching_footprint
 ```

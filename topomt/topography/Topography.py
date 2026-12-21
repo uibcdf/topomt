@@ -221,6 +221,45 @@ class FeatureCenterVolume(_CenterVolume):
     scientific_attribution: dict[str, Any]
 
 
+class _AxialExtent(TypedDict):
+    comparison_probe_radius: Any
+    comparison_probe_radius_nm: str
+    inner_endpoints_nm: list[list[str]]
+    outer_endpoints_nm: list[list[str]]
+    length_interval: tuple[Any, Any]
+
+
+class _AxialThroat(TypedDict):
+    position_nm: list[str]
+    probe_capacity_interval: tuple[Any, Any]
+    support_atom_indices: list[int]
+    extent: _AxialExtent
+
+
+class FeatureAxialThroat(TypedDict):
+    """A bounded throat motif along a verified straight opening chord."""
+
+    feature_id: FeatureID
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    method: Literal['straight_opening_chord']
+    probe_radius_nm: float
+    opening_ids: list[int]
+    axis_nm: list[list[str]] | None
+    axis_sources: list[
+        Literal['opening_center', 'projected_opening_center', 'patch_witness']
+    ]
+    candidates_nm: list[list[str]]
+    status: Literal['located', 'unavailable', 'unresolved', 'ambiguous']
+    reason: str | None
+    throat: _AxialThroat | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _ClassVolume(TypedDict):
     status: Literal['bounded', 'unresolved', 'exact']
     volume: Any | None
@@ -1244,6 +1283,42 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_volume(
             getattr(self, 'dfnd', None), feature, include_centroid=include_centroid
+        )
+
+    def get_feature_axial_throat(self, feature_id: FeatureID) -> FeatureAxialThroat:
+        """Locate a clearance bottleneck on the chord between two DFND openings.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a captured shared-face DFND calculation.
+
+        Returns
+        -------
+        FeatureAxialThroat
+            Verified opening endpoints, their sources, the axial minimum
+            and its candidate limiting atoms. The comparison radius is halfway
+            between the minimum's upper bound and the lower clearance bound at
+            the less open endpoint.
+            Inner and outer segments bound the connected interval around the
+            minimum that would block this comparison probe on the chord.
+            Position strings are exact received-frame coordinates in nm.
+            Nonlocated results report a reason and any axial alternatives.
+
+        Raises
+        ------
+        ValueError
+            The feature and captured strict support do not match.
+
+        Examples
+        --------
+        >>> trial = topo.get_feature_axial_throat('CHA-1')  # doctest: +SKIP
+        >>> trial['status'], trial['throat']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_axial_throat import _feature_axial_throat
+
+        return _feature_axial_throat(
+            getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id)
         )
 
     def get_feature_face_contacts(self, feature_id: FeatureID) -> FeatureFaceContacts:

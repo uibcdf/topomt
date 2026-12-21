@@ -89,6 +89,8 @@ The [same tube on a different mesh](buried_split.md) shows how two
 rooms can separate while every pair of neighbouring tetrahedra keeps
 its crossing. [Measuring both rooms](throat_volumes.md) shows how
 much of a single wet node can belong to each side before closure.
+The [motif extent audit](motif_extent_audit.md) compares admissible
+cuts and reads the axial throat from a registered parent on both meshes.
 The [route study](axial_path.md) finds the same limiting radius on
 both meshes and tests a turn in a second tube.
 The [automatic opening study](opening_points.md) recovers both end
@@ -116,4 +118,5 @@ moving_throat
 mouth_competition
 axial_path
 core_fields
+motif_extent_audit
 ```

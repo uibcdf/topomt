@@ -276,6 +276,14 @@ Neither role establishes exterior contact. Preserve the distinction
 between a reference window, a provisional throat and a registered
 `Mouth`. [Example and interpretation](../docs/content/dfnd/hierarchy_and_paths.md#where-a-chamber-meets-an-arm)
 
+The public [axial throat measurement](../docs/content/user/reading_topography.md#where-does-a-straight-passage-narrow)
+uses a registered strict DFND parent ID. The result identifies the original
+feature, mesh and two physical openings. Its inner and outer segments
+bound a one-dimensional motif for a stated comparison radius. The reader
+can distinguish a blocked chord, competing minima and a resolved
+measurement. Three-dimensional chamber support requires independent
+extent and incidence evidence before registration.
+
 ## 5. Molecular participants and geometric banks
 
 For [strict DFND contacts](DFND/strict_contact_contract.md), retain

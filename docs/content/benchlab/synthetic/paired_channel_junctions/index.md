@@ -76,7 +76,11 @@ the transverse sections and scoring rules and the
 {download}`replay data <corridor_observations_v1.json.gz>` keep the
 individual and pooled volume intervals.
 
-To replay the independent reference and the native measurement from the checkout:
+The [motif extent audit](../two_chamber_tube/motif_extent_audit.md#the-connector-between-the-forks)
+compares the surviving cuts and reports stable, disputed and
+unassigned volumes separately.
+
+Replay the independent reference and native measurement from the checkout.
 
 ```bash
 python -m devtools.benchlab.atomic_junction_reference paired_channel_junctions reference.json

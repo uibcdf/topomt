@@ -6,7 +6,7 @@ import json
 from collections import defaultdict
 from dataclasses import dataclass, replace
 from fractions import Fraction as F
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 from typing import Literal
 
@@ -51,6 +51,129 @@ class Plane:
         return dict(
             x_at_zero_nm=str(self.offset), yaw=str(self.yaw), lean=str(self.lean)
         )
+
+
+@dataclass(frozen=True)
+class _Edge:
+    intercept: F
+    slope: F
+    face: str
+
+    def at(self, z: F) -> F:
+        return self.intercept + self.slope * z
+
+
+def _footprint_bands(domain: Box, plane: Plane, window: tuple[F, F]):
+    """Resolve the active hull faces exactly in the chart's transverse coordinate."""
+    _, _, shift = plane.coordinates()
+    lower = [_Edge(domain.lower[1], shift, 'y_min')]
+    upper = [_Edge(domain.upper[1], shift, 'y_max')]
+    if plane.yaw:
+        x_edges = sorted(
+            (
+                _Edge(
+                    (plane.offset - x) / plane.yaw, shift - plane.lean / plane.yaw, name
+                )
+                for x, name in ((domain.lower[0], 'x_min'), (domain.upper[0], 'x_max'))
+            ),
+            key=lambda e: e.intercept,
+        )
+        lower.append(x_edges[0])
+        upper.append(x_edges[1])
+    lo, hi = window
+    levels = {lo, hi}
+    for edge_a, edge_b in (*combinations(lower, 2), *combinations(upper, 2)):
+        if edge_a.slope != edge_b.slope:
+            z = (edge_b.intercept - edge_a.intercept) / (edge_a.slope - edge_b.slope)
+            if lo < z < hi:
+                levels.add(z)
+    bands = []
+    for a, b in pairwise(sorted(levels)):
+        z = (a + b) / 2
+        left = max(lower, key=lambda e: e.at(z))
+        right = min(upper, key=lambda e: e.at(z))
+        if any(left.at(h) >= right.at(h) for h in (a, b)):
+            raise ArithmeticError('The plane loses its transverse footprint')
+        bands.append((a, b, left, right))
+    return bands
+
+
+def _affine_events(circles, left: _Edge, right: _Edge, transverse, vertical):
+    def inside(u, z):
+        a, b = (
+            _exact(edge.intercept) + _exact(edge.slope) * z for edge in (left, right)
+        )
+        return u.upper >= a.lower and u.lower <= b.upper
+
+    for circle in circles:
+        reach = _sqrt(circle.radius2 / vertical, 128)
+        for sign in (-1, 1):
+            z = _exact(circle.z) + _exact(sign) * reach
+            if inside(_exact(circle.y), z):
+                yield z, dict(kind='extremum', atoms=[circle.site])
+        for edge in (left, right):
+            du = edge.at(circle.z) - circle.y
+            a = vertical + transverse * edge.slope**2
+            b = transverse * edge.slope * du
+            disc = b * b - a * (transverse * du * du - circle.radius2)
+            if disc >= 0:
+                root = _sqrt(disc, 128)
+                for sign in (-1, 1) if disc else (1,):
+                    z = _exact(circle.z) + (_exact(sign) * root - _exact(b)) / _exact(a)
+                    yield (
+                        z,
+                        dict(kind='edge_contact', atoms=[circle.site], face=edge.face),
+                    )
+    for a, b in combinations(circles, 2):
+        for u, z in overhang._intersections(a, b, transverse, vertical):
+            if inside(u, z):
+                yield z, dict(kind='circle_intersection', atoms=[a.site, b.site])
+
+
+def _changing_schedule(circles, plane, footprint, window):
+    """Merge exact face changes with conservatively enclosed aperture events."""
+    transverse, vertical, _ = plane.coordinates()
+    lo, hi = window
+    switches = []
+    candidates = []
+    for i, (a, b, left, right) in enumerate(footprint):
+        if i:
+            _, _, before_left, before_right = footprint[i - 1]
+            switches.append(
+                dict(
+                    height_nm=str(a),
+                    before=[before_left.face, before_right.face],
+                    after=[left.face, right.face],
+                )
+            )
+            candidates.append((_exact(a), dict(kind='footprint_switch', atoms=[])))
+        candidates.extend(
+            (z, row)
+            for z, row in _affine_events(circles, left, right, transverse, vertical)
+            if a <= z.upper and z.lower <= b
+        )
+    events, boundary = overhang._group_events(candidates, lo, hi)
+
+    def limits(z):
+        left, right = next(
+            (left, right) for low, high, left, right in footprint if low <= z <= high
+        )
+        return left.at(z), right.at(z)
+
+    return dict(
+        overhang._sweep_rows(
+            circles,
+            lo,
+            hi,
+            events,
+            boundary,
+            limits,
+            transverse,
+            vertical,
+            'witnesses_u_nm',
+        ),
+        footprint_switches=switches,
+    )
 
 
 def fixture(name: str) -> tuple[Model, dict, tuple[F, F], Plane]:
@@ -130,41 +253,51 @@ def _section(model, atlas, ends, plane: Plane, z: F, gaps: list[F]) -> dict:
     )
 
 
-def _score(model, atlas, ends, window, plane: Plane, support):
+def _score(model, atlas, ends, window, plane: Plane, support, follow_face_switches):
     row = dict(plane.record(), support_atoms=sorted(support))
     domain = model.domain
     left, right = domain.lower[1], domain.upper[1]
-    if any(
-        not domain.lower[0] <= plane.x_at(y, z) <= domain.upper[0]
+    stays_on_y = all(
+        domain.lower[0] <= plane.x_at(y, z) <= domain.upper[0]
         for y in (left, right)
         for z in window
-    ):
+    )
+    if not stays_on_y and not follow_face_switches:
         return dict(row, status='outside_footprint')
     transverse, vertical, shift = plane.coordinates()
     circles = _circles(model, plane, window)
     carrier = [c for c in circles if c.site in support]
     low, high = window
     try:
+        footprint = [] if stays_on_y else _footprint_bands(domain, plane, window)
+        if footprint:
+            _, _, lower, upper = footprint[0]
+            base = lower.at(low), upper.at(low)
+        else:
+            base = left + shift * low, right + shift * low
         gaps = overhang._gap_witnesses(
             carrier,
             low,
-            left + shift * low,
-            right + shift * low,
+            *base,
             transverse,
             height_metric2=vertical,
         )
         if gaps:
             return dict(row, status='open_at_base')
-        schedule = overhang._sweep_circles(
-            circles,
-            left,
-            right,
-            low,
-            high,
-            metric2=transverse,
-            height_metric2=vertical,
-            edge_slope=shift,
-            witness_field='witnesses_u_nm',
+        schedule = (
+            _changing_schedule(circles, plane, footprint, window)
+            if footprint
+            else overhang._sweep_circles(
+                circles,
+                left,
+                right,
+                low,
+                high,
+                metric2=transverse,
+                height_metric2=vertical,
+                edge_slope=shift,
+                witness_field='witnesses_u_nm',
+            )
         )
         bands = [
             _section(
@@ -196,13 +329,14 @@ def select(
     window: tuple[F, F],
     *,
     backend: Literal['python', 'rust'],
+    follow_face_switches: bool = False,
 ) -> dict:
     """Retain planes with verified base coverage and sectional passage."""
     sites, atlas, context = restricted._search_context(
         model, ends, window, backend=backend
     )
     proposals = [
-        _score(model, atlas, ends, window, plane, support)
+        _score(model, atlas, ends, window, plane, support, follow_face_switches)
         for plane, support in sorted(_propose(sites, ends, window).items())
     ]
     return restricted._search_result(proposals, context)

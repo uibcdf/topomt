@@ -94,6 +94,33 @@ components. `empty_side` means one or both selections lack free patches.
 Check that the chosen atoms cover the intended ends before interpreting
 an empty side as closure.
 
+## Where does a straight passage narrow?
+
+Ask for a throat along a straight chord between two physical openings.
+The query uses the same probe and feature ID as the captured result.
+
+```python
+axial_throat = topography.get_feature_axial_throat(channel.feature_id)
+print(axial_throat['status'], axial_throat['reason'])
+if axial_throat['throat'] is not None:
+    narrowing = axial_throat['throat']
+    print(narrowing['position_nm'], narrowing['probe_capacity_interval'])
+    print(narrowing['extent']['length_interval'])
+```
+
+The thin tube gives `unavailable` with reason `blocked_chord`. Both
+endpoints belong to the tube's mouths. Their straight chord intersects
+an atom expanded by the 1.4 Å probe radius. The boundary passage query
+above still finds a connected route between the ends.
+
+In the [two-chamber tube](../benchlab/synthetic/two_chamber_tube/motif_extent_audit.md#read-the-axial-narrowing-from-the-parent),
+the chord is free at the captured probe. The query reports `located`
+and returns the narrowing's position, clearance bounds and candidate
+limiting atoms. It also bounds the length of the connected part of the
+chord that would block a stated, larger probe. Read this extent as a
+one-dimensional motif on the channel. Whole chambers require their own
+three-dimensional support.
+
 ## Can the probe go around a blockage?
 
 Fix two positions just inside the ends of the tube. Ask for a route

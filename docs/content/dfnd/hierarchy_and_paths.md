@@ -212,6 +212,18 @@ bottleneck, and query-local display IDs do not establish cross-probe identity.
 
 ## Public interpretation
 
+A strict result with two physical openings supports an [axial throat query](../user/reading_topography.md#where-does-a-straight-passage-narrow)
+on its registered parent. The query verifies each endpoint on a free
+opening patch and checks clearance along the entire chord against all
+input spheres. When the chord supports a resolved interior minimum,
+the returned inner and outer segments bound the connected part of the
+chord around that minimum that a larger comparison probe cannot occupy.
+The comparison radius lies halfway between the upper bound on minimum
+clearance and the smaller lower clearance bound at the ends. Multiple
+compatible minima remain visible. This measurement describes the chosen
+axis. Three-dimensional chamber extent and the widest possible path
+require separate evidence.
+
 Native motifs are inspectable under the DFND result. Passing motif dictionaries
 onto a public feature does not establish general spatial subregion promotion or
 arbitrary parent/child relations. A chamber support, a measured path and a

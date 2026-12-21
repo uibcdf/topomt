@@ -752,8 +752,14 @@ recovers an unknown lean and offset from positive-area wall
 atoms when the horizontal direction is supplied. The
 [joint plane search](oblique_separator.md#infer-yaw-and-lean-together)
 recovers both angles and the offset on mixed walls with two
-fixed transverse sides. Footprint switches and more general
-separating supports still need a transfer.
+fixed transverse sides. The [changing footprint](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/switching_footprint.md)
+checks a transfer between two sides of a box at a rational corner event.
+More general hulls and separating supports remain open.
+
+The [motif extent audit](../../docs/content/benchlab/synthetic/two_chamber_tube/motif_extent_audit.md)
+quantifies agreement and disagreement about assignment on the paired tube
+and junction controls. Correct opening incidence alone leaves a disputed
+extent around the junctions and connector.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
@@ -773,6 +779,10 @@ Review each result against the [relation contract](../topography_conceptual_cont
 | Localized core, throat band or junction region | Motif with extent, method and uncertainty on the parent | A proposed landmark or internal boundary needs a reproducible point or boundary, its own meaning and a supported relation. Preserve the extent. |
 | Exterior opening | Physical aperture with owner and support | Register a `Mouth` only for an eligible parent under the catalogue rules. Verify both directions of the link. |
 | Delimited chamber or subpocket | Motif until independently supported as a region | Require its own extent, identity, validated family and acyclic `part_of` relation. The current boundary and point links cannot represent a nested 2D catalogue feature. |
+
+The first shipped scope is a [bounded axial throat](motif_extent_delivery.md#parent-id-measurement).
+It returns the extent on a checked chord between exactly two physical
+openings and gives a reason when that chord cannot yield a resolved motif.
 
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment
