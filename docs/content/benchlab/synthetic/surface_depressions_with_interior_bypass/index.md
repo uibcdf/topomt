@@ -82,6 +82,9 @@ as one end of the horizontal cut moves to a different hull face.
 {download}`Native observations <observations_v1.json.gz>` ·
 [Study protocol](protocol.md).
 
+The [boundary alternatives study](../branched_tube_y/boundary_alternatives.md#different-wall-routes-can-cross-one-planar-patch)
+tests how the two wall paths and the upper bypass are assigned on the full-height plane.
+
 ```{toctree}
 :hidden:
 

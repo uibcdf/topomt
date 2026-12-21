@@ -135,6 +135,9 @@ in a passage that rejoins the trunk. In the plugged control both
 orientations can escape from every region of the main channel. The
 separate distal void has no mouth from which to define this experiment.
 
+The [boundary alternatives study](../branched_tube_y/boundary_alternatives.md#a-broad-window-can-have-more-than-one-track)
+compares two stations in the same window and moves the whole cut beyond it.
+
 ```{toctree}
 :hidden:
 

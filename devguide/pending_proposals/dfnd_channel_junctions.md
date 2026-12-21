@@ -1942,3 +1942,19 @@ intervening layer area. Shifting the grid gives two competing
 minima. Keep separate window and throat roles and preserve ties.
 Continue with disjoint volume and wall support and both Y cuts under
 #179. Carry the public ownership check through each experiment.
+
+## Shared arrangements and ambiguous boundaries, 2026-12-21
+
+The [boundary-alternative study](../DFND/boundary_alternatives.md)
+compares all tied graph frontiers on one physical arrangement per probe.
+At 2.4 Å both graph thinning orders give the same anchored central
+extent while leaving a pair of mouths together. The previously verified
+first band separates the three arms. At 2.35 Å the tied choices separate
+the arms but disagree on central extent. The wide and offset windows
+test patch identity and station admission. The wall passes share a
+full-height patch with an interior bypass. Their independent cap
+continues to distinguish the lower apertures.
+
+Next compare the family-specific incidence gate and spatial alternatives
+on the unequal-arm junction and staggered chamber. Keep #179 open for
+selection and keep the typed containment gate under #37 and #38.

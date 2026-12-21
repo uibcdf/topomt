@@ -81,6 +81,9 @@ remain before local extinction.
 [Inspect the geometry and scores in Jupyter](inspect.ipynb).
 {download}`Physical reference <reference_v1.json.gz>` · {download}`Original volume comparison <carrier_scores_v1.json.gz>` · {download}`Independent regional bounds <bounded_scores_v1.json.gz>`
 
+The [boundary alternatives study](../branched_tube_y/boundary_alternatives.md#a-window-can-move-inside-its-plane)
+checks how a recentered station changes an otherwise unavailable cut.
+
 ```{toctree}
 :hidden:
 

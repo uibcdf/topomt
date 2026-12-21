@@ -3,7 +3,6 @@
 from collections import defaultdict
 from fractions import Fraction as F
 from functools import cache
-from itertools import product
 
 from devtools.benchlab.bend_section_reference import _intersections
 from devtools.benchlab.section_partition_reference import _point
@@ -11,6 +10,7 @@ from devtools.reference_validator.power_contracts import proposed_planes
 from devtools.reference_validator.verify.polytope import (
     _canonical,
     _dimension,
+    _dot,
     _evaluate,
     _integer_coordinates,
 )
@@ -49,16 +49,16 @@ def _sectors(solver, proof, planes):
             continue
         declared = proposed_planes(solver.model, atoms.get(record['atom_id']))
         full.append((vertices, edges, tuple(declared[i] for i in record['support'])))
-    sectors = {}
-    for signs in product((-1, 1), repeat=len(planes)):
-        cuts = [tuple(-s * v for v in p) for s, p in zip(signs, planes, strict=True)]
-        cells = full
-        for cut in cuts:
-            cells = [clipped for cell in cells if (clipped := _clip(cell, cut))]
-            if not cells:
-                break
-        if cells:
-            sectors[signs] = (cells, cuts)
+    sectors = {(): (full, ())}
+    for plane in planes:
+        next_sectors = {}
+        for signs, (cells, cuts) in sectors.items():
+            for sign in (-1, 1):
+                cut = tuple(-sign * v for v in plane)
+                pieces = [part for cell in cells if (part := _clip(cell, cut))]
+                if pieces:
+                    next_sectors[(*signs, sign)] = (pieces, (*cuts, cut))
+        sectors = next_sectors
     return sectors
 
 
@@ -138,7 +138,7 @@ def _hull_openings(solver, skeleton, cells, cuts):
     return outlets
 
 
-def verify_joint(solver, proof, observed, openings):
+def verify_joint(solver, proof, observed, openings, *, alternatives=None):
     """Match exact free parts, cap fragments, inherited mouths and combined cuts."""
     planes, caps, selected = [], [], []
     for row in observed['planes']:
@@ -189,8 +189,8 @@ def verify_joint(solver, proof, observed, openings):
     if sorted(native.values()) != parent:
         raise ArithmeticError('Independent clipped components disagree')
     expected = {k: link for k, link in edges.items() if link[0] in parent}
-    native_edges = {}
-    for row in observed['portals'].values():
+    native_edges, portal_ids, patch_ids = {}, {}, {}
+    for portal, row in observed['portals'].items():
         a, b = row['part_ids']
         signs = tuple(observed['parts'][a]['sector'])
         i = row['plane_id']
@@ -202,6 +202,9 @@ def verify_joint(solver, proof, observed, openings):
                 'Multiple native fragments match one reference portal'
             )
         native_edges[key] = native[a], native[b], row['blocked']
+        if alternatives is not None:
+            portal_ids[key] = portal
+            patch_ids[key] = i, caps[i].locate(p)
     if expected != native_edges:
         raise ArithmeticError('Independent cap fragments or selected patches disagree')
     groups = _parts(parent, [(a, b) for a, b, cut in expected.values() if not cut])
@@ -211,10 +214,36 @@ def verify_joint(solver, proof, observed, openings):
     )
     if groups != surviving:
         raise ArithmeticError('Independent surviving components disagree')
-    return dict(
+    result = dict(
         parts=len(parent),
         portals=len(expected),
         blocked=sum(cut for _, _, cut in expected.values()),
         surviving_components=len(groups),
         certificate_sha256=solver.checker.result['certificate_sha256'],
     )
+    if alternatives is not None:
+        result['alternative_components'] = {}
+        for name, (stations, comparison) in alternatives.items():
+            chosen = set()
+            for p, n in stations:
+                plane = _canonical((*n, _dot(n, p)))
+                if next(v for v in plane[:3] if v) < 0:
+                    plane = tuple(-v for v in plane)
+                i = planes.index(plane)
+                chosen.add((i, caps[i].locate(p)))
+            blocked = {k for k, hit in patch_ids.items() if hit in chosen}
+            groups = _parts(
+                parent,
+                [(a, b) for k, (a, b, _) in expected.items() if k not in blocked],
+            )
+            actual = sorted(
+                sorted(native[i] for i in g['part_ids']) for g in comparison['pieces']
+            )
+            if groups != actual or {portal_ids[k] for k in blocked} != set(
+                comparison['blocked_portals']
+            ):
+                raise ArithmeticError(
+                    f'Independent alternative partition disagrees: {name}'
+                )
+            result['alternative_components'][name] = len(groups)
+    return result

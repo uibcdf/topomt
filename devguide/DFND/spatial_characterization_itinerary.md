@@ -434,10 +434,13 @@ bypass. The [joint-section delivery](joint_physical_partition.md)
 checks several selected patches together in the Y, paired forks,
 four-window chamber and rejoining side arm. The returning path
 remains open for either single cut and closes for their union in
-both the original and reserved geometry. The next comparison is
-between competing physical extents on the same feature across
-probe sizes and families. Keep the zero-mouth piece from a virtual
-cut distinct from the physical closure observed at a larger probe.
+both the original and reserved geometry. The [boundary-alternative
+delivery](boundary_alternatives.md) overlays competing cuts at each of
+two Y radii, then transfers to offset and wide windows and an exposed
+wall. The next selector should check arm incidence first and carry
+several extents when that check leaves a tie. Test any proposed tie
+rule on the unequal-arm junction and staggered chamber. Retain the
+actual closure observed in a separate larger-probe capture.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

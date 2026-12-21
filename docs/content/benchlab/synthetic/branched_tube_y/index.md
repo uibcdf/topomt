@@ -598,7 +598,8 @@ measures the overlap between the graph bands and the checked central piece.
 The [section test](../curved_tube_120/section_partition.md#from-a-route-or-a-graph-to-a-candidate-section)
 checks that the three proposed frontiers isolate their own arms.
 
-The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) uses three graph frontier witnesses in a single partition and measures the center piece.
+The [joint section study](../chamber_with_four_windows/joint_partition.md#other-connected-passages) uses three graph frontier witnesses in a single partition and measures the center piece. The [boundary alternatives study](boundary_alternatives.md)
+compares both thinning orders and all tied frontier choices on a common arrangement.
 
 ```{toctree}
 :hidden:
@@ -624,4 +625,6 @@ cut_extent
 common_planes_protocol
 section_limit_protocol
 common_planes
+boundary_alternatives
+boundary_alternatives_protocol
 ```

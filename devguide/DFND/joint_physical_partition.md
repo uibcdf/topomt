@@ -106,12 +106,14 @@ Measurement width for these controls is at most `1e-9 nm³`.
 | [Rejoining and reserved arm](../../docs/content/benchlab/synthetic/channel_with_rejoining_side_arm/joint_partition_v1.json.gz) | `44d978a3bab677c59ebf7f111493587ce6c46bd9066e0758f30ce6fa4a698754` |
 
 The candidate gate now accepts several simultaneous planar boundaries.
+The [boundary-alternative study](boundary_alternatives.md) overlays and
+compares distinct choices, preserving their separate mouth groups.
 The central piece of a virtual cut by itself shows that the selected
 patches enclose that space. A chamber promoted to the public catalogue
 would also need independent evidence for its role and extent under
 the original conditions, stable site and boundary attribution across
 relevant alternatives, and a validated typed containment relation.
-In particular, compare the two Y starting supports across radii, then
-test broad windows, offset openings and grooves. Retain ambiguity
+Use the resulting controls on the Y, broad windows, offset openings
+and the surface depression to qualify a family rule. Retain ambiguity
 where alternatives delimit materially different volume. Stage 5
 remains partial. This delivery registers no new child findings.

@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [joint-section delivery](joint_physical_partition.md) delimits connected space and original mouths after several cuts. The Y frontiers, paired connector, four-window chamber and reserved returning arm pass independent topology checks. The connector and chamber also match independent regional volumes. Testing ambiguity across alternatives and broad-window or surface families precedes public child registration. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **4 of 6 stages (67%)** | Stage 5 is partial. The [boundary-alternative study](boundary_alternatives.md) distinguishes the Y center volume from its opening grouping across two radii. Offset, broad-window and wall controls check physical fit, extent and the meaning of a shared planar patch. A feature registration rule still needs reliable candidate selection and independently qualified containment. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -26,6 +26,14 @@ across trajectory frames, conformational MSMs and adaptive sampling have a
 [separate itinerary](dynamic_topology.md) and lower priority.
 
 ## Where to resume implementation
+
+**Which cuts delimit the same support, 21 December 2026.** The
+[boundary-alternative study](boundary_alternatives.md) measures overlap
+within each captured radius and retains every original mouth. Use the
+actual arm grouping as the first gate for a candidate. Score alternative
+extents that pass that gate by their exclusive volume and local wall
+evidence. Compare the remaining choices on the unequal-arm junction and
+the staggered chamber before registering a subordinate feature.
 
 **Joint physical boundaries, 21 December 2026.** Start with the
 [joint partition record](joint_physical_partition.md). The four
