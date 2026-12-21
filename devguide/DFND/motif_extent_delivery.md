@@ -93,3 +93,36 @@ The bounded result is a motif on the chosen chord. Future work
 includes transferring to bent and multi-opening channels and
 delimiting junctions and chambers in three dimensions. Stage 5
 remains partial pending the family-wide delivery conditions.
+
+## From the predicted throat to both rooms
+
+The [BenchLab transfer](../../docs/content/benchlab/synthetic/two_chamber_tube/inferred_chambers.md)
+uses the parent query to predict the normal plane and integrates the
+clipped volume of each wet region. It compares the result with the
+[frozen supplied-plane certificates](../../docs/content/benchlab/synthetic/two_chamber_tube/throat_volumes.md).
+At the first separated radius the comparison transfers the last
+connected plane as a fixed selection. The two connected radii of
+each control recover `x = -1/4 nm` on both meshes. Each side keeps its
+original hull opening. Intersecting volume bounds from the two
+backends, both meshes and the independent reference support the
+reported volumes.
+
+The 20-site mesh has two positive room contributions from region 7
+at 2.15 Å. At closure, each resulting DFN component coincides with
+one clipped side in the control. The records include the carrier
+atoms, original hull patch and terminal region IDs, source result
+and mesh keys, reference certificate hashes and the dry result
+digest for the requested probe. Python and Rust produced byte-identical
+archives for all 12 observations. One worker on Ixtlilton under
+`MolI_dev@3.14` used 53.0 s and 175,000 KiB peak RSS for Python and
+53.2 s and 176,000 KiB for Rust, rounded to the displayed precision.
+The study used SciPy/Qhull for both meshes and the isolated Rust
+clipping binary SHA-256
+`277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83`.
+
+Replay with `python -m devtools.benchlab.inferred_chambers chambers.json.gz --backend python`.
+The [artifact](../../docs/content/benchlab/synthetic/two_chamber_tube/inferred_chambers_v1.json.gz)
+has SHA-256 `db0f54525d7c21ac9667fbb3de9fa6e5a3ca63478146c323fcdcb1b68d905773`.
+The next transfer is a checked curved route with section normals at
+more than one tangent scale. Compare the candidate locations and
+their incidence before selecting an internal boundary.

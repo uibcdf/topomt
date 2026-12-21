@@ -47,6 +47,9 @@ axial extent. The extent describes the connected interval on
 that chord blocked by a stated, larger comparison probe.
 The center-volume audit above describes three-dimensional
 support and ownership of the rooms at the captured radius.
+The [inferred chamber study](inferred_chambers.md) starts from
+this public axial query and checks the actual volume and mouth
+on each side of the derived plane.
 
 From a TopoMT source checkout, construct the registered control and read the
 motif on its parent. The BenchLab helpers receive the exact input centers and

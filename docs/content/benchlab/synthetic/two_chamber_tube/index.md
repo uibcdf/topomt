@@ -91,6 +91,8 @@ its crossing. [Measuring both rooms](throat_volumes.md) shows how
 much of a single wet node can belong to each side before closure.
 The [motif extent audit](motif_extent_audit.md) compares admissible
 cuts and reads the axial throat from a registered parent on both meshes.
+The [inferred chamber study](inferred_chambers.md) uses that throat
+to place the cut and measure both three-dimensional rooms.
 The [route study](axial_path.md) finds the same limiting radius on
 both meshes and tests a turn in a second tube.
 The [automatic opening study](opening_points.md) recovers both end
@@ -119,4 +121,5 @@ mouth_competition
 axial_path
 core_fields
 motif_extent_audit
+inferred_chambers
 ```

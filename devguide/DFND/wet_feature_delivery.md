@@ -761,6 +761,11 @@ quantifies agreement and disagreement about assignment on the paired tube
 and junction controls. Correct opening incidence alone leaves a disputed
 extent around the junctions and connector.
 
+The [inferred chamber cut](../../docs/content/benchlab/synthetic/two_chamber_tube/inferred_chambers.md)
+uses the detected throat to measure both rooms on the matched meshes.
+Retain the split carrier's volume per side and the known terminal
+incidence when testing any transfer to a curved corridor.
+
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
 unassigned regions. Record alternative partitions where the evidence
