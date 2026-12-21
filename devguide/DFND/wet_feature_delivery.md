@@ -728,8 +728,10 @@ The [overhang transfer](overhang_pass.md) follows nonmonotone
 apertures on a supplied separator and separates slice closure
 from full-volume connectivity. The [displaced separator](displaced_separator.md)
 recovers the held-out offset within a declared orientation and
-abstains on the detached banks. Automatic orientation and more
-general separating supports still need a transfer.
+abstains on the detached banks. The [oblique separator](oblique_separator.md)
+recovers orientation and offset from vertical planes proposed by
+native wall atoms. The independent slabs agree with the native
+section states. More general separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

@@ -64,6 +64,8 @@ The [overhang control](overhang.md) follows a passage that opens,
 closes and reopens as a horizontal cut rises.
 The [displaced separator](displaced_separator.md) infers the plane
 position from the captured walls and route crossings.
+The [oblique separator](oblique_separator.md) infers the orientation
+and position of a tilted vertical wall from its DFND support.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -79,4 +81,5 @@ interior_only
 raised_wall
 overhang
 displaced_separator
+oblique_separator
 ```

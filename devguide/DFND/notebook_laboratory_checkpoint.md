@@ -194,7 +194,11 @@ closure and reopening on a supplied separator. The closed
 horizontal slice coexists with a connected volume below it.
 The [displaced separator](displaced_separator.md) recovers its
 offset and transition heights from DFND proposals within one
-declared orientation. Automatic orientation remains open.
+declared orientation. The [oblique separator](oblique_separator.md)
+recovers orientation and offset from a discrete set of vertical
+wall proposals. It preserves the distinction between slice closure
+and connected volume and abstains on the detached banks. More
+general separator geometry remains open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 

@@ -47,8 +47,9 @@ four-crossing route. The detached control has its own independent
 wall-separation certificate.
 
 This study validates recovery of a plane offset and the event order
-within a declared orientation. Automatic orientation and nonplanar
-separator selection remain open.
+within a declared orientation. The [oblique transfer](oblique_separator.md)
+searches over orientations of vertical planes from native wall atoms.
+Selection on more general separating surfaces remains open.
 
 ## Replay
 

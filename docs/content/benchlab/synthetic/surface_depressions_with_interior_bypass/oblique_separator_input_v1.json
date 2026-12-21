@@ -1,0 +1,5 @@
+{
+  "schema": "topomt.benchlab.oblique-separator/1",
+  "base_input_sha256": "d78781de264553ed1e3e363fa4d3857eb01416d78a86610b0c69d6ff63de0174",
+  "column_horizontal_shear": "1/4"
+}
