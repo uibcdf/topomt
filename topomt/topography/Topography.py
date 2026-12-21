@@ -8,6 +8,7 @@ from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
+from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
@@ -276,6 +277,47 @@ class FeatureRouteClearance(TypedDict):
     limiting_positions: list[dict[str, Any]]
     capacity_interval: tuple[Any, Any] | None
     status: Literal['measured', 'unavailable', 'unresolved']
+    reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _SectionPart(TypedDict):
+    side: Literal['negative', 'positive']
+    witness_nm: list[str]
+    opening_ids: list[int]
+    regions: dict[int, tuple[Any, Any]]
+    volume_interval: tuple[Any, Any] | None
+
+
+class _SectionPortal(TypedDict):
+    part_ids: list[int]
+    witness_nm: list[str]
+
+
+class _SectionRemainder(TypedDict):
+    part_ids: list[int]
+    opening_ids: list[int]
+
+
+class FeatureSectionPartition(TypedDict):
+    """Clipped connected supports and finite bypasses across a physical plane."""
+
+    feature_id: FeatureID
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    position_nm: list[str]
+    normal: list[str]
+    method: Literal['strict_plane_patch']
+    parts: dict[int, _SectionPart]
+    portals: dict[int, _SectionPortal]
+    selected_portal: int | None
+    remaining_components: list[_SectionRemainder]
+    status: Literal['separating', 'bypass', 'unavailable']
     reason: str | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
@@ -1401,6 +1443,59 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_route_clearance(
             getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id), route
+        )
+
+    @_section_arguments
+    def get_feature_section_partition(
+        self,
+        feature_id: FeatureID,
+        position: Any,
+        normal: Iterable[float],
+        *,
+        include_volumes: bool = False,
+    ) -> FeatureSectionPartition:
+        """Check what disconnects when one free patch of a plane is blocked.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a captured shared-face DFND calculation.
+        position : length quantity
+            One free interior position on the plane in the captured frame.
+        normal : iterable of float
+            Nonzero Cartesian normal. Its length is immaterial.
+        include_volumes : bool, default=False
+            Integrate each clipped part and its original wet-region fractions.
+
+        Returns
+        -------
+        FeatureSectionPartition
+            Original openings on each spatial part and all connections through
+            the plane. The selected free patch is omitted from the bypass
+            calculation. An inaccessible station reports unavailability.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid feature identifier, coordinates or normal.
+        ValueError
+            The parent lacks compatible captured support.
+        ArithmeticError
+            Clipped connectivity, ownership or volume cannot be reconciled.
+
+        Examples
+        --------
+        >>> cut = topo.get_feature_section_partition('CHA-1', station, (1, 0, 0))  # doctest: +SKIP
+        >>> cut['status'], cut['remaining_components']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_section_partition import _feature_section_partition
+
+        return _feature_section_partition(
+            getattr(self, 'dfnd', None),
+            self.get_feature_by_id(feature_id),
+            position,
+            normal,
+            include_volumes,
         )
 
     def get_feature_junction_candidates(

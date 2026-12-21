@@ -792,6 +792,9 @@ The [follow-up](motif_extent_delivery.md#refined-bend-spatial-junctions-and-publ
 adds clearance on an explicit polyline and competing graph junctions
 for parents with three or four physical openings. The reserved
 qualification panel tests both operations at their declared scopes.
+The [physical section reader](physical_section_partition.md) adds
+connected halfspace pieces, opening incidence and fractional volume
+bounds after blocking one selected planar patch.
 
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment

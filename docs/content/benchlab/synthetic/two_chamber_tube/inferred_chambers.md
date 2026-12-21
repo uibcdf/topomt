@@ -43,6 +43,10 @@ This experiment delimits volumes on a straight axial control.
 For a curved route, the orientation and extent of its separating
 surface need their own geometric and connectivity checks.
 
+The [physical section query](../curved_tube_120/section_partition.md#chamber-windows-and-probe-size)
+also checks the near-closure interval. It compares its wet-region
+fractions with the independent room measurements below closure.
+
 {download}`Per-region volume and opening records <inferred_chambers_v1.json.gz>` ·
 [Registered protocol](inferred_chambers_protocol.md).
 

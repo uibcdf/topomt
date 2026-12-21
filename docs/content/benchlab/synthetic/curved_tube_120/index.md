@@ -28,6 +28,8 @@ reaches the interior limit of 2.93295323 Å (rounded). See the
 The [throat refinement](throat_refinement.md) finds the same sampled
 area minimum for two tangent scales and locates the minimum
 all-atom clearance farther along the route.
+The [physical section check](section_partition.md) tests whether
+blocking either narrowing interrupts the route between the mouths.
 
 The bend also tests whether a turn is mistaken for a three-terminal
 junction. At 1.4 Å the per-opening distance study keeps two terminal arms
@@ -54,4 +56,5 @@ are available for all 120 channel regions through
 system
 dfnd
 throat_refinement
+section_partition
 ```

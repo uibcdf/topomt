@@ -427,9 +427,11 @@ uses the normal plane at the detected axial throat to delimit both rooms
 in the paired meshes. The [implementation record](motif_extent_delivery.md#from-the-predicted-throat-to-both-rooms)
 includes comparisons with independently verified half-volumes and tracks
 the same selection when the channel splits. The [bend transfer](motif_extent_delivery.md#refined-bend-spatial-junctions-and-public-queries)
-now checks two orientations on a supplied curved route. More general
-spatial delimitation requires testing whether a proposed section
-separates the relevant arms or allows a bypass around it.
+checks two orientations on a supplied curved route. The
+[single-section delivery](physical_section_partition.md) now tests
+whether chosen patches separate their relevant mouths or leave a
+bypass. The next spatial step is to select and check several
+boundaries jointly in geometries with competing routes.
 
 **Compare on identical inputs.** Save the graph prediction first.
 Add measured spatial support, then probe-radius evidence. Finally

@@ -191,3 +191,8 @@ The panel qualifies the reported scope of these two queries. The
 feature and motif plan keeps the broader requirements for spatial
 selection, boundary relations, further transfers and coverage by
 feature family.
+
+The [single-section delivery](physical_section_partition.md) now
+checks whether chosen passages disconnect or have a bypass.
+It attaches clipped pieces, original opening incidence and optional
+fractional volumes to the registered parent.

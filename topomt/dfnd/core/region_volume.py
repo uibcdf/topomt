@@ -196,12 +196,13 @@ def _local_owners(atlas, support, planes, graph, members, seams=None):
     return owners
 
 
-def _power_parts(atlas, ids, graph, members, *, seams=None):
+def _power_parts(atlas, ids, graph, members, *, seams=None, support=None):
     """Yield full power cells and verify their partition on exhaustion."""
     planes = list(atlas.planes(ids).values())
     if not planes:
         raise ValueError('A flat carrier cannot contain a wet region')
-    support = atlas._build(ids)
+    if support is None:
+        support = atlas._build(ids)
     owners = _local_owners(atlas, support, planes, graph, members, seams)
     labels = {point: owners[key] for point, key in support.labels.items()}
     partition = F(0)

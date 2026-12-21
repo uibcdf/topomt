@@ -1,0 +1,148 @@
+"""Clip the exact finite free-space skeleton by a plane."""
+
+from collections import defaultdict
+from fractions import Fraction as F
+from itertools import pairwise
+from math import gcd, lcm
+
+from ._homogeneous import (
+    _cut_faces,
+    cartesian,
+    clear_between_free_ends,
+    homogeneous,
+    power_numerator,
+)
+from .mesh_seams import boundary_faces
+from .probe_regions import Partition, ProbeAtlas, _cap, dot, sub
+
+
+def integer_plane(normal, offset):
+    """Encode an oriented rational halfspace in the atlas frame."""
+    factor = lcm(offset.denominator, *(v.denominator for v in normal))
+    row = tuple(int(v * factor) for v in (*normal, offset))
+    divisor = gcd(*row)
+    return tuple(v // divisor for v in row[:3]), row[3] // divisor
+
+
+def plane_value(plane, vertex):
+    return dot(plane[0], vertex) - plane[1] * vertex[3]
+
+
+def solid_clip(faces, plane):
+    """Retain the closed clipping of a full-dimensional part."""
+    if not faces or all(plane_value(plane, p) >= 0 for face in faces for p in face):
+        return ()
+    return _cut_faces(faces, plane)
+
+
+def _hull(network, atlas):
+    incidence = defaultdict(list)
+    for row in network.tetra_atoms:
+        ids = tuple(sorted(map(int, row)))
+        for face, plane in atlas.planes(ids).items():
+            incidence[face].append(plane)
+    hull, _ = boundary_faces(atlas, incidence)
+    coplanar = defaultdict(set)
+    for face in hull:
+        n, b = incidence[face][0]
+        coplanar[integer_plane(n, b)].update(atlas.xyz[i] for i in face)
+    if not coplanar:
+        raise ValueError('Section partition requires a full-dimensional center hull')
+    facets = [
+        tuple(homogeneous(p) for p in _cap(vertices, n))
+        for (n, _), vertices in coplanar.items()
+    ]
+    return tuple(coplanar), facets
+
+
+def _cells(atlas, hull):
+    for i in atlas.sites:
+        center = atlas.xyz[i]
+        adjacent = sorted(
+            (j for j in atlas.sites if j != i),
+            key=lambda j: dot(sub(atlas.xyz[j], center), sub(atlas.xyz[j], center)),
+        )
+        faces = hull
+        for j in adjacent:
+            faces = solid_clip(faces, atlas.bisector(i, j))
+            if not faces:
+                break
+        if faces and any(
+            power_numerator(p, center, atlas.weights[i]) > 0 for f in faces for p in f
+        ):
+            yield i, faces
+
+
+class _Side:
+    def __init__(self, atlas, cells):
+        self.atlas = atlas
+        groups = Partition()
+        values: dict[tuple, int] = {}
+        self.cells = {}
+        for i, faces in cells:
+            vertices = set(p for face in faces for p in face)
+            self.cells[i] = vertices
+            center = atlas.xyz[i]
+            for p in vertices - values.keys():
+                q = values[p] = power_numerator(p, center, atlas.weights[i])
+                if q > 0:
+                    groups.parent[p] = p
+            for face in faces:
+                for a, b in pairwise(face + face[:1]):
+                    if (
+                        values[a] > 0
+                        and values[b] > 0
+                        and groups.root(a) != groups.root(b)
+                        and clear_between_free_ends(a, b, center, values[a])
+                    ):
+                        groups.join(a, b)
+        self.groups = sorted((sorted(p) for p in groups.groups()), key=lambda g: g[0])
+        self.labels = {p: i for i, group in enumerate(self.groups) for p in group}
+
+    def locate(self, point, site=None):
+        """Locate a strictly free point known to be on this closed side."""
+        h = homogeneous(point)
+        if h in self.labels:
+            return self.labels[h]
+        if site not in self.cells:
+            site = min(self.cells, key=lambda i: (self.atlas.power(point, i), i))
+        radial = sub(point, self.atlas.xyz[site])
+        vertex = max(self.cells[site], key=lambda p: F(dot(radial, p), p[3]))
+        if vertex not in self.labels:
+            raise ArithmeticError('Free point has no incident clipped component')
+        return self.labels[vertex]
+
+
+class SectionAtlas:
+    """Reuse a finite atom-center hull and its exact power cells for cuts."""
+
+    def __init__(self, network, probe):
+        self.atlas = atlas = ProbeAtlas(network.atom_coords, network.atom_radii, probe)
+        self.hull_planes, self.facets = _hull(network, atlas)
+        self.cells = dict(_cells(atlas, self.facets))
+
+    def cut(self, point, normal):
+        atlas = self.atlas
+        plane = integer_plane(normal, dot(normal, point))
+        negative = solid_clip(self.facets, plane)
+        reverse = tuple(-v for v in plane[0]), -plane[1]
+        if not negative or not solid_clip(self.facets, reverse):
+            raise ValueError(
+                'Section plane must pass through the interior of the center hull'
+            )
+        corners = {
+            cartesian(p)
+            for face in negative
+            for p in face
+            if plane_value(plane, p) == 0
+        }
+        section = atlas.polygon(_cap(corners, plane[0]))
+        sides = []
+        for halfspace in (plane, reverse):
+            cells = (
+                (i, region)
+                for i, faces in self.cells.items()
+                if (region := solid_clip(faces, halfspace))
+            )
+            sides.append(_Side(atlas, cells))
+        return (plane, reverse), sides, section

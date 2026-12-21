@@ -10,43 +10,55 @@ from devtools.reference_validator.verify.polytope import _dot, _integer_coordina
 from devtools.reference_validator.verify.power_cells import _edge_clear, _parts
 
 
-def _fragment(a, b, u, v, w):
+def _interval_fragment(a, b, u, v, lower, upper):
     # Intersect the segment with the two parallel planes in edge coordinates.
-    if min(u, v) > w or max(u, v) < -w:
+    if min(u, v) > upper or max(u, v) < lower:
         return None
     if u == v:
         return a, b
 
     def clip(t):
-        f = (min(w, max(-w, t)) - u) / (v - u)
+        f = (min(upper, max(lower, t)) - u) / (v - u)
         return point([x + f * (y - x) for x, y in zip(a, b, strict=True)])
 
     return clip(u), clip(v)
 
 
 def _partition(solver, p, n, w):
+    return interval_partition(solver, p, n, -w, w)
+
+
+def interval_partition(solver, p, n, lower, upper, *, caps=None):
+    """Connect clipped original edges with independently verified cap pieces."""
     height = {v: _dot(n, v) - _dot(n, p) for v in solver.vertices}
     ids = {
         _integer_coordinates(v): i
-        for i, v in enumerate(sorted(v for v in solver.regions if abs(height[v]) <= w))
+        for i, v in enumerate(
+            sorted(v for v in solver.regions if lower <= height[v] <= upper)
+        )
     }
     labels = {
         _integer_coordinates(v): {oid}
         for v, oid in solver.outlets.items()
-        if abs(height[v]) <= w
+        if lower <= height[v] <= upper
     }
     links: list[tuple[int, int]] = []
     # A clipped polytope edge lies on an original edge or on a cap.
     # On each cap retain a spanning connection within every checked part.
-    for level in sorted({-w, w}):
+    for level in sorted({lower, upper}):
         if not min(height.values()) < level < max(height.values()):
             continue
-        shift = level / _dot(n, n)
-        plane = solver.cut(point([a + shift * b for a, b in zip(p, n, strict=True)]), n)
+        if caps is not None and level in caps:
+            plane = caps[level]
+        else:
+            shift = level / _dot(n, n)
+            plane = solver.cut(
+                point([a + shift * b for a, b in zip(p, n, strict=True)]), n
+            )
         for group, part in zip(plane.groups, plane.parts, strict=True):
             links.extend(pairwise(ids.setdefault(q, len(ids)) for q in group))
             labels.setdefault(group[0], set()).update(part['openings'])
-    if w:
+    if lower < upper:
         seen = set()
         for points, edges in solver.cells:
             for i, j in edges:
@@ -54,7 +66,7 @@ def _partition(solver, p, n, w):
                 if (a, b) in seen:
                     continue
                 seen.add((a, b))
-                ends = _fragment(a, b, height[a], height[b], w)
+                ends = _interval_fragment(a, b, height[a], height[b], lower, upper)
                 if ends is None:
                     continue
                 x, y = map(_integer_coordinates, ends)

@@ -595,6 +595,8 @@ beside the {download}`section evidence <common_planes_v1.json.gz>`.
 
 The [three-dimensional comparison](../paired_channel_junctions/physical_parts.md)
 measures the overlap between the graph bands and the checked central piece.
+The [section test](../curved_tube_120/section_partition.md#from-a-route-or-a-graph-to-a-candidate-section)
+checks that the three proposed frontiers isolate their own arms.
 
 ```{toctree}
 :hidden:

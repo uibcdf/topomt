@@ -120,6 +120,10 @@ same station and compares its graph and chamber votes with the straight arm.
 The [offset window control](offset_window.md) moves the passage within
 the plane that separates the chamber and the east arm.
 
+The [section and volume check](../curved_tube_120/section_partition.md#chamber-windows-and-probe-size)
+verifies each of the four marked windows and measures the same
+central support before and after they close.
+
 ```{toctree}
 :hidden:
 

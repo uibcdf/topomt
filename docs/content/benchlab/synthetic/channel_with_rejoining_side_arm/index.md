@@ -60,6 +60,11 @@ Checking the actual plane intersection preserved the bypass.
 
 ## Why the walkers can miss the return
 
+The [physical section comparison](../curved_tube_120/section_partition.md#blind-and-rejoining-arms)
+blocks the main patch while leaving the return patch open. It
+repeats the cut after closing the left gate and after enlarging
+one wall atom in an independently checked transfer.
+
 The [spatial comparison](../channel_with_wide_blind_side_arm/index.md#how-far-does-the-arm-extend)
 finds a depth group containing all the distal volume with just 0.072 Å³
 from below the section. The second window still provides a return route.

@@ -32,6 +32,10 @@ with a substantial difference in estimated extent.
 The [junction query](../../../user/reading_topography.md#inspect-candidate-junctions)
 lets you recover the candidate arms and corridors from a parent
 ID. Use the clipped physical volumes to judge spatial extent.
+The [section study](../curved_tube_120/section_partition.md#from-a-route-or-a-graph-to-a-candidate-section)
+checks that both connector boundaries interrupt the paired route.
+The same central test in the four-arm crossing leaves the north
+and south mouths incident on both sides.
 
 {download}`Physical parts and all alternative-cut errors <physical_parts_v1.json.gz>` ·
 [Registered protocol](physical_parts_protocol.md).

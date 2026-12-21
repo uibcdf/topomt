@@ -169,6 +169,38 @@ topology means that the graph supports different groupings or
 connections. The [paired forks and crossing](../benchlab/synthetic/paired_channel_junctions/physical_parts.md)
 show how spatial volumes help assess these alternatives.
 
+## Does a physical section separate the passage?
+
+Choose a free interior position and the normal to a plane through
+it. Here we test the middle of the thin tube. The normal sets the
+orientation. Its magnitude is immaterial.
+
+```python
+section_partition = topography.get_feature_section_partition(
+    channel.feature_id,
+    puw.quantity([0, 0, 0], 'angstroms'),
+    (0, 0, 1),
+)
+print(section_partition['status'])
+print([row['opening_ids'] for row in section_partition['remaining_components']])
+```
+
+The result is `separating`. The two mouths belong to different
+connected pieces after blocking the section at the station.
+The query blocks the one connected free patch of the plane
+containing that station. Other free patches remain available.
+A `bypass` means the parent stays connected through those
+other patches. A mouth that spans the plane can belong to
+several remaining pieces, so inspect the opening list of each piece
+when asking whether a particular pair of mouths stays connected.
+
+Use `include_volumes=True` to recover volume bounds for every
+halfspace piece and its contributions from original wet regions.
+The same region can contribute to both sides. The [BenchLab
+controls](../benchlab/synthetic/curved_tube_120/section_partition.md)
+show a rejoining channel where blocking one patch preserves a
+path, and a near-closure tube where one wet region spans the cut.
+
 ## Can the probe go around a blockage?
 
 Fix two positions just inside the ends of the tube. Ask for a route

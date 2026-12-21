@@ -292,6 +292,15 @@ retains whole-region candidate partitions and groups them by their
 terminal arms and internal corridors. A graph alternative has physical
 opening and crossing IDs without acquiring a separate feature identity.
 
+The [physical section query](../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
+returns the clipped connected pieces on the parent, the planar patches
+joining those pieces and the surviving groups after blocking the patch
+at the station. A clipped wet region may supply separately measured
+fractions to more than one piece. These query-local pieces retain the
+parent result, original openings and fractional volumes. A spatial
+support that independently meets a feature family's invariants can
+receive a registered identity and relation after catalogue review.
+
 ## 5. Molecular participants and geometric banks
 
 For [strict DFND contacts](DFND/strict_contact_contract.md), retain

@@ -238,6 +238,16 @@ signatures can preserve the same set of mouths, as in the paired forks.
 Graph regions supply coordinate witnesses and carrier atoms. Delimiting
 their physical fractions uses a separate spatial calculation.
 
+The [physical section query](../user/reading_topography.md#does-a-physical-section-separate-the-passage)
+clips the finite free space into two halfspaces and recovers the
+connections through each free planar patch. Blocking one patch leaves
+all other connections available. At strictly free points, a path on the
+closed halfspace can be displaced slightly into its interior, retaining
+clearance. The clipped topology therefore supplies the side pieces of
+the cut without using the ocean as a shortcut. Opening incidence and
+optional volume bounds refer to the original captured parent. A local
+narrowing may support several valid section locations.
+
 Native motifs are inspectable under the DFND result. Passing motif dictionaries
 onto a public feature does not establish general spatial subregion promotion or
 arbitrary parent/child relations. A chamber support, a measured path and a
