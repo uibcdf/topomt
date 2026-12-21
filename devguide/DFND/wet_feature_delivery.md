@@ -737,8 +737,12 @@ same-basin pair yields no separator. The
 [paired overhangs](oblique_separator.md#two-equally-ranked-physical-walls)
 retain both equally supported planes. Independent checks
 distinguish three regions in the closed slice from connected
-volume below it. Staggered openings and more general separating
-supports still need a transfer.
+volume below it. The
+[staggered openings](oblique_separator.md#staggered-openings-and-a-path-that-changes-height)
+separate the two local passages from end-to-end sectional passage
+and bind a route that changes height to the DFN. The control also
+exposes a search-window endpoint coinciding with a critical height.
+More general separating supports still need a transfer.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

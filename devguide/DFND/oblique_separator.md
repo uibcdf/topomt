@@ -153,10 +153,9 @@ capped at 3.046875 Å. The native finite graph connects the outer
 witnesses in five crossings.
 
 This tie concerns the choice of a single separator. The two walls
-are physically present. A test that staggers their openings would
-isolate local aperture evidence from end-to-end sectional passage.
-The current evidence covers simultaneous closure on two parallel
-planes.
+are physically present. The paired geometry gives simultaneous
+closure on two parallel planes. The [staggered variant](#staggered-openings-and-a-path-that-changes-height)
+isolates local aperture evidence from end-to-end sectional passage.
 
 ```bash
 python -m devtools.benchlab.paired_overhang reference "$scratch/reference.json.gz"
@@ -179,4 +178,67 @@ Python matrix.
 | Paired-column input | `8c575e8a9196db6d7f0709a40aa92e1c212afe4be97077a09c34c7122ccfe970` |
 | Independent reference | `16dbc3fae251399804488caaa8dde959a70178d947a0b4fecf16a25c0b6fb054` |
 | Python and Rust observations | `631ef4927fbc3690a27d2bd523fe9d70c66a4ed9579fd2c6ad2945f2062a13b9` |
+| Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |
+
+## Staggered openings and a path that changes height
+
+The [staggered variant](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/staggered_overhang.md)
+raises the eastern column by `1/256 nm`. The independent
+sphere-pair quadratics give the following transition heights.
+
+| Column | Northern opening (Å) | Northern closure (Å) | Southern opening (Å) |
+| --- | ---: | ---: | ---: |
+| West | 2.948523 | 2.964430 | 3.074506 |
+| East | 2.987586 | 3.003492 | 3.113568 |
+
+For each wall and height band, take the lower bound on each
+ball's horizontal section at the farther vertical endpoint.
+Merge the resulting guaranteed blocked intervals. On the east
+wall they cover the full transverse interval from 0 to 2.96875 Å.
+On the west wall they cover the interval from 2.96875 Å to
+3.046875 Å in three contiguous bands. A path between the two
+outer witnesses has to cross both planes. These covers rule
+out such a path at every fixed height within the cap. The
+power-cell validator connects all three witness pairs in that
+volume. The explicit route uses seven clear segments and crosses
+the west and east walls at 2.958984 Å and 2.998047 Å, respectively.
+The native DFN trace binds that route to one finite component.
+All 21 slab pair queries agree with the native sections.
+
+In the frozen window the west search reports an unresolved candidate
+because the upper limit, `5/16 nm`, is an exact critical height of
+its sphere sections. The east search resolves its own plane.
+The diagnostic extends the upper limit to `161/512 nm`. Both
+adjacent searches then recover their true planes and transition
+heights. The outer-witness search has 31 candidates without a
+reclosure and two unresolved candidates in that diagnostic.
+For both true planes, the same-slice test requires a gap and the
+outer witnesses to share a sectional piece. A local aperture here
+is compatible with an outer witness in another piece. The case
+records both the endpoint policy and the scope of the outer-witness
+criterion for review under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+and [#180](https://git.uibcdf.org/MolI/topomt/issues/180).
+
+```bash
+python -m devtools.benchlab.staggered_overhang reference "$scratch/reference.json.gz"
+python -m devtools.benchlab.staggered_overhang observe "$scratch/python.json.gz" --backend python
+python -m devtools.benchlab.staggered_overhang observe "$scratch/rust.json.gz" --backend rust
+cmp "$scratch/python.json.gz" "$scratch/rust.json.gz"
+```
+
+In `MolI_dev@3.14` on one idle-priority CPU, the independent
+reference took 5.82 s. Observations for both windows and the route
+took 12.23 s with Python clipping and 11.88 s with Rust clipping.
+Peak RSS for each stage was below 165 MiB. The previous
+paired-overhang observations replayed byte for byte.
+
+The scoped checkpoint passed 47 tests, Ruff, mypy and the Sphinx
+build. Full-suite and Python matrix checks belong to the regular
+validation checkpoint.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Staggered-column input | `db5a22690369af0e0dcb5e611c30d8214f51d7c79f08a786dc1ef53b21a89a7b` |
+| Independent reference | `6bfd1958d9d8ebd751591e64b72bd8729567f3cf787cbb246bf9a89a333e5acf` |
+| Python and Rust observations | `3821a48797eccedf5676d03f51d67c748cb638ede18f31f2cfa1f16a002da4f1` |
 | Rust clipping binary | `277930f7bfd12d4255ca863c30c0a73b752702615ed99e9d45ec64631c075c83` |

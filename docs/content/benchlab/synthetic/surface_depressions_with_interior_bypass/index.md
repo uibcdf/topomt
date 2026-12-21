@@ -68,6 +68,8 @@ The [oblique separator](oblique_separator.md) infers the orientation
 and position of a tilted vertical wall from its DFND support.
 The [paired overhangs](paired_overhang.md) test whether the search
 retains two equally supported separators along one connected passage.
+The [staggered overhangs](staggered_overhang.md) separate the local
+openings from end-to-end passage in a horizontal section.
 
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
@@ -85,4 +87,5 @@ overhang
 displaced_separator
 oblique_separator
 paired_overhang
+staggered_overhang
 ```

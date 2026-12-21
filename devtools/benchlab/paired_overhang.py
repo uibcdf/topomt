@@ -59,22 +59,26 @@ def fixture() -> tuple[Model, dict, tuple[F, F, F], tuple[F, F]]:
     return Model(atoms, base.probe, domain, INPUT), cfg, (a, b, c), (west, east)
 
 
-def _transitions(model: Model, offsets: tuple[F, F]) -> list:
-    rows = []
-    for x, shift in zip(offsets, (0, COPY_ID_SHIFT), strict=True):
-        intersects = {
-            site.source_id
-            for site in model.atoms
-            if abs(site.center[0] - x) <= site.radius + model.probe
-        }
-        if intersects != {i + shift for i in (5, 6, 7, 17)}:
-            raise ArithmeticError('Other spheres intersect the separator plane')
-        rows.append(
-            [
-                displaced._circle_height(model, (a + shift, b + shift), upper=upper)
-                for a, b, upper in ((6, 7, True), (6, 17, False), (5, 6, True))
-            ]
-        )
+def _column_transitions(model: Model, x: F, shift: int) -> list[list[str]]:
+    intersects = {
+        site.source_id
+        for site in model.atoms
+        if abs(site.center[0] - x) <= site.radius + model.probe
+    }
+    if intersects != {i + shift for i in (5, 6, 7, 17)}:
+        raise ArithmeticError('Other spheres intersect the separator plane')
+    return [
+        displaced._circle_height(model, (a + shift, b + shift), upper=upper)
+        for a, b, upper in ((6, 7, True), (6, 17, False), (5, 6, True))
+    ]
+
+
+def _transitions(model: Model, offsets: tuple[F, F]) -> list[list[str]]:
+    west, east = offsets
+    rows = [
+        _column_transitions(model, west, 0),
+        _column_transitions(model, east, COPY_ID_SHIFT),
+    ]
     if rows[0] != rows[1]:
         raise ArithmeticError('The two columns do not have coincident transitions')
     return rows[0]
@@ -153,13 +157,17 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
         for row in search['selected']
     ):
         raise ArithmeticError('A selected plane has an unexpected aperture schedule')
+    return dict(selection=search, sections=_sections(model, xs, ref['slabs']))
+
+
+def _sections(model: Model, xs: tuple[F, F, F], slabs: list[dict]) -> list[dict]:
     atlas = ProbeAtlas(
         [site.center for site in model.atoms],
         [site.radius for site in model.atoms],
         model.probe,
     )
     sections = []
-    for row in ref['slabs']:
+    for row in slabs:
         z = F(row['height_nm'])
         a, b, c = raised._on_slice(
             model, atlas, raised._section(model, atlas, z), [(x, F(0)) for x in xs], z
@@ -178,7 +186,7 @@ def observe(ref: dict, *, backend: Literal['python', 'rust']) -> dict:
                 witness_regions=len({a, b, c}),
             )
         )
-    return dict(selection=search, sections=sections)
+    return sections
 
 
 if __name__ == '__main__':

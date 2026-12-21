@@ -1,0 +1,9 @@
+{
+  "schema": "topomt.benchlab.staggered-overhang/1",
+  "base_input_sha256": "8c575e8a9196db6d7f0709a40aa92e1c212afe4be97077a09c34c7122ccfe970",
+  "east_column_rise_nm": "1/256",
+  "reference_heights_nm": ["9/32", "303/1024", "19/64", "307/1024", "39/128", "79/256", "5/16"],
+  "coverage_handover_nm": "19/64",
+  "cap_height_nm": "39/128",
+  "route_y_nm": "27/128"
+}

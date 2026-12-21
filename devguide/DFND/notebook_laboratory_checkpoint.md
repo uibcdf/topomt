@@ -203,8 +203,12 @@ recover the same separator and all three transitions across the
 two basins. The same-basin pair yields no separator. The
 [paired overhangs](oblique_separator.md#two-equally-ranked-physical-walls)
 retain both tied walls and independently check three witness
-regions in the closed slice. Staggered openings and more general
-separator geometry remain open.
+regions in the closed slice. The
+[staggered openings](oblique_separator.md#staggered-openings-and-a-path-that-changes-height)
+resolve each local wall in the extended-window diagnostic and
+certify a path that changes height with no through passage on
+any horizontal slice in the cap. Event handling at window ends
+and more general separator geometry remain open.
 Numerical precision on larger sweeps and narrow coverage intervals
 remain outside the present evidence.
 
