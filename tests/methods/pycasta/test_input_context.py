@@ -34,7 +34,9 @@ def source(tmp_path):
         coordinates=msm.get(second, coordinates=True)
         + puw.quantity([0.2, -0.1, 0.3], 'nm'),
     )
-    msm.append_structures(result, msm.convert(second, to_form='molsysmt.Structures'))
+    msm.append_structures(
+        result, msm.convert(second, to_form='molsysmt.Structures'), in_place=True
+    )
     return result
 
 
