@@ -1,13 +1,13 @@
 ---
 summary: Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions.
 issue: https://git.uibcdf.org/MolI/topomt/issues/183
-status: partial
+status: resolved
 opened: 2026-12-06
-closed:
+closed: 2026-12-22
 severity: medium
 verification: measured
 area: [dfnd, benchlab, validation]
-guard: tests/test_junction_walk.py::test_frozen_y_and_bend_separate_exit_balance_from_junction_geometry
+guard: tests/test_pinhole_kinetics.py::test_frozen_pinhole_reproduces_origin_and_both_entries_with_checked_tail
 normative:
 blocked_by: []
 supersedes: []
@@ -84,7 +84,7 @@ fractions. For example, the eastern distal region receives 3.51% of visits
 from eastern injection and 0.32% from northern injection. Counts of jumps
 cannot supply equilibrium region volumes or a physical free-energy barrier.
 The analytic three-arm controls explain the effect of unequal arm lengths.
-The [geometric report](dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
+The [geometric report](../pending_proposals/dfnd_channel_junctions.md#individual-opening-fronts-and-competing-exits-2026-12-07)
 gives the spatial tests. Coplanar seams, measured free-area weighting for
 these graphs, sealed classes and physical timing retain their own criteria.
 
@@ -174,7 +174,7 @@ At region 55 the two next hops lead directly into separate exclusive arms.
 763 eastern entrants, 646 western entrants and all 10,000 northern entrants
 visit it. The per-entry exit totals also count walkers that chose an arm
 elsewhere. These measurements describe the directed equal-patch experiment.
-The [junction report](dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
+The [junction report](../pending_proposals/dfnd_channel_junctions.md#the-choice-of-arm-from-each-entrance)
 tests which of its boundaries separate the original DFN.
 [Node and crossing counts](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#where-does-a-walker-commit-to-one-arm)
 
@@ -251,7 +251,7 @@ largest reported center-first interval for either start law is
 narrower than $6 \times 10^{-11}$. Ocean escape has zero probability
 before a target from every registered start.
 
-See the [decision and replay](dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
+See the [decision and replay](../pending_proposals/dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
 This control tests competing targets. Entry through each external
 mouth, held-out path statistics, waiting and successful transit
 still have separate acceptance criteria.
@@ -280,7 +280,49 @@ contribution to each event, including the transient tail. It falls below
 $10^{-8}$ for all 85 band nodes under both kernels. All 1,020 joint
 intervals overlap those from harmonic elimination. This numerical
 check shares the graph and the area inventory with the solver.
-[Geometric interpretation and reproduction](dfnd_channel_junctions.md#first-crossing-and-later-return-on-the-same-branch)
+[Geometric interpretation and reproduction](../pending_proposals/dfnd_channel_junctions.md#first-crossing-and-later-return-on-the-same-branch)
 
-Keep the pinhole, conditional times, survival and disconnected controls
-open. These 170 calculations check paired probabilities in graph steps.
+These 170 calculations check paired probabilities in graph steps. The
+pinhole, conditional time and disconnected controls received a separate
+replay below.
+
+## Resolution, 22 December 2026
+
+The [frozen pinhole replay](../evidence/dfnd_absorbing_walk_v1/pinhole_kinetics_v1.json)
+reproduces the origin and both mouth-entry experiments under equal and
+free-area weights. It also replays uniform entry with area-weighted
+steps. From the origin the small-exit fraction is 30.74% by count and
+3.35% by area. With matched area entry, opposite-mouth crossing
+probabilities are 0.7071% from the large mouth and 42.6964% from the small
+mouth. Both directions give 266.41 steps conditional on successful
+transit. The medians to either exit are 3 and 4 steps. The final hull
+crossing counts as one step.
+
+Forward mass propagation checks the linear system for absorption, visits,
+the first hit of the origin and the exit-weighted moment. At termination
+less than `1e-13` of each source remains inside. A 64-step survival bound
+gives an omitted first moment below `7.7e-10` steps. The observed moment
+discrepancy is below `7.2e-10` steps. The tail estimate and observed errors
+use binary64 inputs and arithmetic. The [planar geometry checks](../../tests/test_crossing_area.py)
+and [seam and parallel-crossing checks](../../tests/test_branch_areas.py)
+exercise earlier area inputs, including opposite diagonals and separated
+free portions of a face.
+
+The analytic three-state control separates a mean dwell of 3 arbitrary
+units, a first arrival after 8 units with possible returns and a
+successful final flight of 1 unit. Assign conditional time only on
+positive success probability. The [dumbbell anchor guard](../../tests/test_dfnd_anchor.py)
+checks that the two sealed rooms communicate at 1.4 Å and separate at
+2.2 Å while both anchors still fit. From one room a finite-graph walk
+then has zero probability of hitting the other. A physical clock remains
+under [#185](https://git.uibcdf.org/MolI/topomt/issues/185).
+
+```bash
+python -m devtools.benchlab.pinhole_kinetics pinhole_kinetics.json
+```
+
+The focused walk and geometry selection passed 32 tests in 28.78 s, at
+329,028 KiB peak RSS. The final pinhole replay and the additional wall,
+source-ownership and reporting controls passed in a further 19-test
+selection. The [final receipt](../evidence/dfnd_absorbing_walk_v1/pinhole_kinetics_v1.json)
+has SHA-256 `b8ae06aad526d4d897379e25fcd0c535f41123cd19dd3fc8b9b4f9209a9bdbe5`.

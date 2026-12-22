@@ -209,7 +209,7 @@ connected depth groups the maximum moves to group 82, a single region
 whose witness lies 0.880 Å from the origin. Both pass the spatial scale on
 this Y. In an unequal tree the entropy maximum moves away from the known
 junction. A balance maximum therefore needs independent corridor and
-wall evidence before being interpreted as a branch. The [walk study under #183](dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+wall evidence before being interpreted as a branch. The [walk study under #183](../archive/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
 records the coarse-graining error, visit laws and numerical checks.
 
 Stage 5 remains partial. The probes favor their corresponding mouths at
@@ -388,7 +388,7 @@ before changing the estimator or publishing a motif. The later side-arm,
 rejoining-corridor and [chamber-window controls](#one-four-way-graph-with-two-different-central-volumes)
 below extend this Y experiment under #179.
 [Y spatial comparison](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#how-much-of-the-y-belongs-to-the-fork)
-· [Directed trap analysis](dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
+· [Directed trap analysis](../archive/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
 
 ## Can a trapped region still carry traffic between mouths?
 
@@ -1459,7 +1459,7 @@ python -B -m pytest --receptor=llm -p no:cacheprovider -q \
 
 Keep #179 partial. Retain all five meshes as controls for new placement
 rules. Separate spatial support assignment from transition weighting
-before testing physical crossing measures with [#183](dfnd_patch_first_passage.md).
+before testing physical crossing measures with [#183](../archive/dfnd_patch_first_passage.md).
 Keep the two-offset window test distinct. No change to DFND, public
 descriptors or feature registration follows from these failed criteria.
 
@@ -1506,8 +1506,8 @@ Before comparing more walks, hold physical absorbing sections fixed
 across meshes and separate their effect from changes in the walk.
 The present projections move with the triangulation. Test the
 displaced windows separately. Keep #179 open for review and retain
-the synthetic counterexample. See also the [volume](dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes)
-and [walk](dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber)
+the synthetic counterexample. See also the [volume](../archive/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes)
+and [walk](../archive/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber)
 records.
 
 Reproduce in a scratch directory with one numerical thread and
@@ -1558,7 +1558,7 @@ walk under a change of triangulation.
 Retain the throat as a local constriction and the window as a
 chamber-to-arm transition. A section can play both roles. Neither
 the minimum cost nor the hit preference establishes a window.
-See [paired absorption checks](dfnd_patch_first_passage.md#first-crossing-and-eventual-target).
+See [paired absorption checks](../archive/dfnd_patch_first_passage.md#first-crossing-and-eventual-target).
 No public assignment changes. Reproduce on one numerical thread.
 
 ```bash
@@ -1821,7 +1821,7 @@ The replay used the imported function. The decompressed records
 match byte for byte after accounting for Ackredit recording
 `devtools.benchlab.throat_volumes.pair` there and `__main__.pair`
 in the CLI run. The retained record is the unmodified CLI output.
-The [weight check](dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+The [weight check](../archive/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
 reuses those volumes. The following study extends the measurement
 to signed moments.
 

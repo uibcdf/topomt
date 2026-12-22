@@ -6,11 +6,12 @@ Likewise, two points on the same exposed wall can both have a route into a
 pocket and give very different chances of reaching it before escape.
 This study asks what geometry alone can tell us about these observations.
 
-**Development plan, updated 2026-12-14.** The two-mouth and Y studies
-give graph observations. The shell and staggered chamber supply bounded
-volumes. The five [acceptance decisions](#how-to-carry-the-study-into-benchlab)
-remain open. The [feature and motif plan](feature_and_motif_development_plan.md)
-provides anchors, volumes and routes.
+**Development plan, updated 2026-12-22.** The five
+[synthetic studies](#how-to-carry-the-study-into-benchlab) use anchors,
+volumes and routes from the [feature and motif plan](feature_and_motif_development_plan.md).
+Equilibrium on fixed finite supports and first-passage statistics in
+graph steps have passed their synthetic criteria. The funnel, calibrated
+clock and maximum-caliber predictions remain open.
 
 ## Spatial inputs from the DFN
 
@@ -40,7 +41,7 @@ weights on both meshes. Across the narrow closure bracket the left
 fraction changes from 0.060200657 to 0.060200565. The latter refers
 to an ensemble prepared in both rooms. A probe starting on the
 right has zero probability of reaching the left inside the hull
-after closure. [Intervals and free energy](../pending_proposals/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+after closure. [Intervals and free energy](../archive/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
 
 A walk on the original DFN observes a **node**. Assigning its visits
 to subvolumes in proportion to their sizes would assume uniform mixing
@@ -117,14 +118,14 @@ gives a dimensionless log ratio of −0.336. The study retains all four
 coordinates, the entry laws and the comparison with the 71 depth groups.
 The coordinate can pool disconnected arms. A bottleneck interpretation
 needs an explicit transition and a check against spatial resolution.
-[BenchLab profiles](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb) · [Configurational-weight record](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
+[BenchLab profiles](../../docs/content/benchlab/synthetic/branched_tube_y/profiles.ipynb) · [Configurational-weight record](../archive/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
 
 On the same Y, the uphill experiment assigns each region an exact probability
 of escape or of reaching a particular closed level group. Downhill paths
 identify the viable routes in reverse. Removing the traps before drawing
 walks changes the exit split even among successful paths. Specify the
 direction, terminal law and ensemble when interpreting visit frequencies
-or an occupation profile. [Per-region trap experiment](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
+or an occupation profile. [Per-region trap experiment](../archive/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap)
 
 **A worked radius change.** In `shell_with_opening` the verified models for
 1.4 and 3.0 Å differ only in probe radius. In their common finite hull, allowed
@@ -235,7 +236,7 @@ the splitting probabilities from each distal landmark favor its own mouth.
 The most balanced choice is near the reference origin in the saved fine
 and grouped walks. An unequal-arm tree moves that maximum away from its
 junction. This experiment also measures how much equal-depth aggregation
-changes each exit probability. [Measurements and remaining physical criteria](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+changes each exit probability. [Measurements and remaining physical criteria](../archive/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
 
 The public channel profile uses these original-region fields. At the Y
 origin the probability of an eastern exit drops by 8.05 percentage points
@@ -268,7 +269,7 @@ The [paired section walks](../../docs/content/benchlab/synthetic/chamber_with_st
 demonstrate why the destination matters. Subdividing the same terminal
 passage preserves its summed area for each source. Changing the internal
 regions can still change the first-hit probabilities. The
-[stepwise check](../pending_proposals/dfnd_patch_first_passage.md#first-crossing-and-eventual-target)
+[stepwise check](../archive/dfnd_patch_first_passage.md#first-crossing-and-eventual-target)
 also measures returns that end on the other side of the first section.
 
 The pilot compares equal weight per connected patch with weight proportional
@@ -417,8 +418,8 @@ uses the five studies below. Each experiment holds the atomic geometry fixed.
 
 | Study and owner | What can start with today's evidence | What qualifies the result |
 | --- | --- | --- |
-| [Equilibrium weights, #182](../pending_proposals/dfnd_probe_configurational_weights.md) | Reuse the [split regions and five fixed boxes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes). Reproduce the shell ratio and ideal tetrahedron controls. | Bound disjoint regions, check subdivision and recover the shell free-energy and entropy differences. Then verify the [wall area by atom](#wall-area-from-the-change-in-habitable-volume) against the change in habitable volume. Its chemical application belongs to [#151](https://git.uibcdf.org/MolI/topomt/issues/151). |
-| [Kinetics in graph steps, #183](../pending_proposals/dfnd_patch_first_passage.md) | Reuse the [area and seam checks](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Reproduce the frozen pinhole pilot from the origin and both mouths. | Match physical crossing counts and areas on independent controls. Check probabilities, visits, survival and conditional passage times against propagation or sampled paths with error estimates. Recover the three-state waiting and flight controls and the disconnected dumbbell. |
+| [Equilibrium weights, #182](../archive/dfnd_probe_configurational_weights.md) | Qualified on the shell, split carriers, matched meshes and wall controls. | Disjoint regions and subdivision conserve weight. The shell free-energy difference and the [wall area by atom](#wall-area-from-the-change-in-habitable-volume) agree with the stated references. Its chemical application belongs to [#151](https://git.uibcdf.org/MolI/topomt/issues/151). |
+| [Kinetics in graph steps, #183](../archive/dfnd_patch_first_passage.md) | Qualified on the frozen pinhole, analytic three-state chain, area and seam controls and disconnected dumbbell. | Propagation checks first hits, visits, survival and conditional transit. Connected passages and zero-success paths keep their separate outcomes. |
 | [In-hull funnel, #184](../pending_proposals/dfnd_in_hull_funnel.md) | Reproduce the analytic strip and freeze a fixture with an independently identified shelf, entrance and core. | Check wall-restricted geometric reach first. Use the qualified walk for the conditional capture map. Compare success, detachment and escape for each landing patch against positive and negative controls. |
 | [Diffusive clock, #185](../pending_proposals/dfnd_probe_diffusive_clock.md) | Exercise the reflecting/absorbing interval. A DFN prediction in seconds requires local volumes, calibrated conductances and an independent time reference. | Predict held-out times, report error under refinement and test the dependence on the entrance into each region. |
 | [Maximum caliber, #186](../pending_proposals/dfnd_probe_maximum_caliber.md) | Test the analytic two-exit reweighting on the saved prior. Independent fit and hold-out observations for an empirical claim are still needed. | Recover the imposed exit fraction and unchanged conditional durations. Flag incompatible constraints when the prior assigns zero probability. Test a new prediction against the reserved observation and report which parameters the data identify. |

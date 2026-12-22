@@ -1,13 +1,13 @@
 ---
 summary: Bound disjoint probe-center volumes and propagate their uncertainty to chamber weights and entropic free-energy differences.
 issue: https://git.uibcdf.org/MolI/topomt/issues/182
-status: partial
+status: resolved
 opened: 2026-12-06
-closed:
+closed: 2026-12-22
 severity: medium
 verification: measured
 area: [dfnd, benchlab, validation]
-guard: tests/test_junction_profiles.py::test_y_profiles_reproduce_fine_and_grouped_weights_from_original_evidence
+guard: tests/test_probe_equilibrium.py::test_shell_free_energy_tracks_fit_across_closure_and_loss_of_fit
 normative:
 blocked_by: []
 supersedes: []
@@ -100,14 +100,14 @@ against the unsplit integral and the global partition against the
 full domain. A two-mouth tube control bisects a split carrier and
 rejects a duplicated witness. The chamber experiment stores both
 the complete and clipped open volumes separately from the earlier
-larger-probe launch weights. See [replay and interpretation](dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
+larger-probe launch weights. See [replay and interpretation](../pending_proposals/dfnd_channel_junctions.md#free-volumes-and-crossing-areas-on-the-same-five-meshes).
 The measured volume of a projected target can change even at fixed
 steric access. Keep the chamber-weight criterion tied to a fixed
-spatial definition. The wall-area study remains open.
+spatial definition. The wall-area check was still open at this point.
 
 ## Two sides of the same throat, 2026-12-14
 
-The [paired throat experiment](dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
+The [paired throat experiment](../pending_proposals/dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
 compares two meshes of each tube at three radii. For uniform
 preparation on **all** free positions in the finite hull at a
 given radius, $p_L=V_L/(V_L+V_R)$ and
@@ -143,9 +143,9 @@ by source atom and adjacent component. It passes equal and unequal
 sector ratios, volume loss integrated over a disjoint interval and
 an independent check of three partially buried quarter caps at each
 vertex of a cube. The [well, groove and tube](../../docs/content/benchlab/synthetic/surface_groove/opening_shape.md)
-retain the two separate well components and their atoms. Keep this
-study partial. Check the specific overlapping tetrahedron and the
-volume response across changing connectivity before broader use.
+retain the two separate well components and their atoms. At this point the
+overlapping tetrahedron and volume response through changes in connectivity
+were still pending.
 
 ## Acceptance criteria
 
@@ -159,3 +159,29 @@ volume response across changing connectivity before broader use.
   on the ideal tetrahedron, unequal contributions on its authored variant
   and exposed areas on a partially buried control. Retain source atoms
   and incident regions for regional chemistry. [Wall-area study](../DFND/probe_thermodynamics_and_kinetics.md#wall-area-from-the-change-in-habitable-volume)
+
+## Resolution, 22 December 2026
+
+The [shell replay](../../tests/test_probe_equilibrium.py) reads the three frozen
+all-atom reference receipts at 1.4, 3.0 and 5.0 Å and checks their model
+identity before rebuilding each strict graph. The public center volumes
+agree with the reference bounds. The sealed-to-open volume ratio is
+0.08194866, giving a configurational change of +2.501662 in units of
+`kBT` and an entropy change of −2.501662 in units of `kB`. The sealed
+component has positive fit volume and zero ocean-accessible volume.
+At 5 Å fit is exactly zero. A bounded interval touching zero remains
+distinct from proved zero in the ratio checks.
+
+The [subdivision panel](../../tests/test_throat_volumes.py) verifies two
+physical chambers on each of two meshes, including a case that divides one
+wet node between the chambers. Both positive weights and their log ratio
+agree across the mesh pair. The [moving wall checks](../../tests/test_feature_moving_wall.py)
+match the volume decrease through sphere overlap, sealing and final loss
+of fit. The [unequal-radius and per-region checks](../../tests/test_feature_wall_areas.py)
+retain the original atom IDs, and the [localized wall checks](../../tests/test_feature_slab_boundary.py)
+preserve ownership on clipped belts and a selected lattice lane.
+
+The 26-test equilibrium panel on Python 3.14 passed in 49.03 s, with
+194,308 KiB peak RSS. The acceptance applies to uniform hard-probe positions
+in the tested finite supports. Chemical characterization and transport
+remain separate follow-ups.

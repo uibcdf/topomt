@@ -146,7 +146,7 @@ on the same frozen Y. It includes four equilibrium profiles, source-specific
 excursion visits and the effect of grouping 85 regions into 71 connected
 nearest-depth groups. The independent whole-hull integral and the sphere-octant
 control exercise the volumes used in the logarithms.
-[Volume guard and acceptance criteria](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
+[Volume guard and acceptance criteria](../archive/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube)
 
 The Y volume and graph checks, earlier Python and Rust replays, public
 reader, DFND book and governance checks passed together (52 selected
@@ -161,7 +161,7 @@ positions each arm strongly favors its own mouth. Ideal trees of equal and
 unequal arm length explain why the entropy maximum alone cannot define
 a branch. The [regressions](../../tests/test_junction_walk.py) check the
 analytic probabilities, the directed fronts, the independent propagation
-and the effect of grouping. [Kinetics record and scope](../pending_proposals/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
+and the effect of grouping. [Kinetics record and scope](../archive/dfnd_patch_first_passage.md#first-exit-fields-on-the-y-and-bend)
 
 In `MolI_dev@3.14` on Ixtlilton, 66 distinct selected source tests passed,
 including the two original backend replays and seven walk controls. Ruff

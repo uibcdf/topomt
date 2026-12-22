@@ -78,7 +78,7 @@ between pieces explicitly before inferring reachability.
 ## 1. Divide a wet region
 
 **First experiment under #179, also a subdivision check for
-[#182](../pending_proposals/dfnd_probe_configurational_weights.md).**
+[#182](../archive/dfnd_probe_configurational_weights.md).**
 Use the [four-ring tube](../../docs/content/benchlab/synthetic/two_chamber_tube/buried_split.md).
 Its throat is at $x=-1/4$ nm. The earlier [single-cut control](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/cut_membership.md)
 used a different tube and $x=0$. Keep the two fixtures distinct.

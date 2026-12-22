@@ -13,7 +13,7 @@ denominator and the reason.
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
 | [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **6 of 6 stages (100%)** | The [stage 6 closeout](stage_6_closeout.md) covers the declared static synthetic panel, public family interpretation, certified axial chamber registration, and measured ambiguity for supplied nonaxial windows. Wider admission and catalogue refinements retain separate acceptance checks. |
-| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
+| [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **2 of 5 studies (40%)** | [Equilibrium weights #182](../archive/dfnd_probe_configurational_weights.md#resolution-22-december-2026) and [first passage in graph steps #183](../archive/dfnd_patch_first_passage.md#resolution-22-december-2026) passed the synthetic controls. The funnel, a calibrated clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
 orders wider geometry experiments and identifies the measurements the
@@ -1640,7 +1640,7 @@ meshes recover the same physical volumes. At separation each child
 belongs to one side and the whole-node error vanishes. This checks
 a supplied partition. The [measurement record](../pending_proposals/dfnd_channel_junctions.md#dividing-one-wet-region-2026-12-14)
 keeps the precision failure and its correction in the study writer,
-costs, limitations and replay commands. The [prepared weights](../pending_proposals/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
+costs, limitations and replay commands. The [prepared weights](../archive/dfnd_probe_configurational_weights.md#two-sides-of-the-same-throat-2026-12-14)
 also agree across meshes. Wall areas remain open.
 
 On Ixtlilton in `MolI_dev@3.14` the CLI run took 98.81 s on one CPU
@@ -2477,7 +2477,7 @@ of mouths. It retains the three distal arms and also detaches one isolated
 region. All 31 separator members and the full partition are saved. Use
 this result as the baseline for a smaller graph-based support under #179.
 Users can already request the two per-mouth descriptors for any eligible
-strict DFND channel. [First-passage progress](../pending_proposals/dfnd_patch_first_passage.md#per-mouth-descriptors-on-a-public-channel)
+strict DFND channel. [First-passage progress](../archive/dfnd_patch_first_passage.md#per-mouth-descriptors-on-a-public-channel)
 
 The [outward-walk experiment](../../docs/content/benchlab/synthetic/branched_tube_y/index.md#can-walks-directed-away-from-one-mouth-find-the-fork)
 qualifies the distal arm assignments, but the three entry-specific boundaries
@@ -2488,7 +2488,7 @@ inward steps needed to route through the original construction landmarks.
 Allowing level steps after local pruning leaves one closed two-region
 trap on the eastern-entry Y. Reverse reachability from the western and
 northern exits retains 71 of 85 regions and all four hull patches.
-All 10,000 walkers on those regions exit. [Pruning experiment](../pending_proposals/dfnd_patch_first_passage.md#nondecreasing-walks-after-pruning-the-eastern-entry-graph)
+All 10,000 walkers on those regions exit. [Pruning experiment](../archive/dfnd_patch_first_passage.md#nondecreasing-walks-after-pruning-the-eastern-entry-graph)
 
 The same experiment from each of the three mouths identifies 55 as the only
 region with an immediate choice of both remaining arms for every entry.
