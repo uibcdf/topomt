@@ -47,6 +47,15 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Local probe-body reach, 21 December 2026.** The
+[two route windows](slab_probe_body_results.md) preserve original wet and
+dry supports and certify contact with atoms outside the center support.
+The tube has structural shores beyond the body's reach and reachable
+polygons outside the structural slice. The archive bounds a positive
+past-beach contribution in 13 distinct dry cells per control. Next bound
+the full swept union with all eligible dry targets, or transfer the wall
+pass checks to noncoplanar geometry.
+
 **Matched lattice through-routes, 21 December 2026.** The
 [transfer](paired_lattice_route_coverage_results.md) finds a short
 confined entrance and a long laterally accessible stretch in both

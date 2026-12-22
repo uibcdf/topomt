@@ -33,6 +33,17 @@ def _oriented_cell(faces):
     return vertices, facets
 
 
+def _selected_parts(side, cells, selected):
+    for i, faces in cells.items():
+        labels = {
+            cartesian(v): side.labels[v] for v in side.cells[i] if v in side.labels
+        }
+        if selected not in labels.values():
+            continue
+        vertices, facets = _oriented_cell(faces)
+        yield i, vertices, facets, labels, None
+
+
 def _curved_wall(atlas, side, cells, selected, network):
     source = list(map(int, network.atom_indices_map))
     if len(set(source)) != len(atlas.xyz) or len(atlas.sites) != len(atlas.xyz):
@@ -41,17 +52,8 @@ def _curved_wall(atlas, side, cells, selected, network):
         )
     if any(r <= 0 for r in atlas.radii):
         raise ValueError('Wall ownership requires positive expanded radii')
-    partitions = []
-    carriers = {}
-    for i, faces in cells.items():
-        labels = {
-            cartesian(v): side.labels[v] for v in side.cells[i] if v in side.labels
-        }
-        if selected not in labels.values():
-            continue
-        vertices, facets = _oriented_cell(faces)
-        partitions.append((i, vertices, facets, labels, None))
-        carriers[i] = faces
+    partitions = list(_selected_parts(side, cells, selected))
+    carriers = {part[0]: cells[part[0]] for part in partitions}
     wall = _partition_walls(atlas, partitions, range(len(side.groups)))[selected]
     rows = {}
     for site, (lo, hi) in wall.items():

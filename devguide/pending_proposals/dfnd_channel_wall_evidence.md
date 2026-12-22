@@ -15,6 +15,13 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Probe-body reach by window, 21 December 2026.** The
+[tube and crossing study](../DFND/slab_probe_body_results.md) matches the
+frozen wall and opening evidence and verifies dry placements beyond the
+center cuts. The support, contactable atoms and physically reached
+shore polygons differ. Full local swept-volume bounds and transfer to
+noncoplanar wall geometry remain separate.
+
 **Matched through-routes, 21 December 2026.** The
 [paired-lattice comparison](../DFND/paired_lattice_route_coverage_results.md)
 finds a short confined entrance followed by lateral escape in both

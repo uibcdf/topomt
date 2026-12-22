@@ -560,6 +560,14 @@ reader on the mixed ring at matching depth. Whole-hull bounds intersect
 across the three square bipyramid tilings. These tests establish the
 listed decisions on small controls. Widths on larger hulls remain open.
 
+**Route-local reach, 21 December.** The [slab controls](slab_probe_body_results.md)
+restrict the source to one connected center piece and retain the original
+dry targets. The proved placements extend beyond virtual caps and include
+contactable atoms outside the selected tetrahedral support. The sum of
+disjoint certified dry subsets gives a lower bound. An upper bound on the
+clipped-source sweep and targets with no shore witness are the next
+volume checks.
+
 **Handoff.** The [threshold controls](shore_reach_bounds.md) and
 [remote coverage](component_shore_reach.md) support proceeding to
 [atom roles](#2d-attribute-the-boundary). Neither a positive planar

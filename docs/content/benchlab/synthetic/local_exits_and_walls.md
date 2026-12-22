@@ -246,6 +246,32 @@ witnesses, and the start and end of each interval along the route.
 The [paired-lattice transfer](pathological_jittered_cube/lattice_exposure.md#follow-the-same-route-across-both-lattices)
 checks the original regular and displaced cases at 0.4 Å.
 
+## What can the probe body reach from a window?
+
+The window restricts the probe center. The sphere can still reach a
+shore or extend into a dry tetrahedron beyond a cutting plane. We checked
+this separately in the confined middle of the tube and in a window of
+the crossing with two side exits.
+
+| Measurement | Tube | Crossing |
+| --- | ---: | ---: |
+| Atoms supporting the wet piece | 8 | 19 |
+| Atoms the probe can touch | 22 | 14 |
+| Structural shores reached | 8 of 10 | 16 of 16 |
+| Other shores reached | 7 | 4 |
+| Dry tetrahedra with certified positive body reach | 13 | 13 |
+
+In the tube, the probe can touch 14 atoms outside the tetrahedra that
+support the piece. In the crossing, five supporting atoms contribute no
+verified contact. We also found dry placements as far as 1.121 Å beyond
+a cutting plane in the tube and 0.750 Å in the crossing. The counts and
+distances refer to each selected window and probe. The dry witnesses
+certify positive partial volume in the indicated cells.
+
+{download}`Probe-body placements and atom contacts <artifacts/local_exits_v1/slab_probe_body_v1.json.gz>`
+contains the exact center, shore and dry-cell witnesses, per-cell volume
+certificates and atomic contact constructions.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

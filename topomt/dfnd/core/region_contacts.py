@@ -69,10 +69,15 @@ def _cell_section(atlas, i, vertices, facets):
 
 def _region_contacts(atlas, ids, parts, walls, selected):
     """Retain the highest dimension per region and site, including tied sites."""
-    contacts: dict[int, dict[int, tuple]] = {r: {} for r in walls if r in selected}
     # The affine corner test discards only strictly dominated sites. A
     # tied atom may have no full-dimensional power cell in this carrier.
     candidates = atlas._corner_values(ids, tuple(atlas.xyz[i] for i in ids))
+    return _partition_contacts(atlas, parts, walls, selected, candidates)
+
+
+def _partition_contacts(atlas, parts, walls, selected, candidates):
+    """Classify limiting contacts on an explicitly supplied partition."""
+    contacts: dict[int, dict[int, tuple]] = {r: {} for r in walls if r in selected}
     for i, vertices, facets, labels, _ in parts:
         owners: dict[int, list] = {}
         for v in sorted(vertices):
