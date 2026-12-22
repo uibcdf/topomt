@@ -1,0 +1,65 @@
+# Spatial support for Topography findings
+
+Decision for [TopoMT #37](https://git.uibcdf.org/MolI/topomt/issues/37).
+This Python contract covers a strict DFND wet feature, its Mouths, the two
+certified axial chamber motifs, and the original Pocketeer pocket adapter.
+
+## Records
+
+`Topography.get_feature_spatial_support(feature_id)` returns an immutable
+`SpatialSupport` or `UnavailableSpatialSupport`. The display ID addresses the
+registry entry. It does not form part of the spatial reference.
+
+| Record | Required information | Meaning |
+| --- | --- | --- |
+| `SpatialContext` | Input `source_id`, original `structure_index`, `geometry_key`, `result_key`, `probe_radius_nm` | A captured input occurrence, actual subdivision and probe query. Read the captured atom order, selection, transform and units through `Topography.input_context`. Keys are opaque and source-scoped. |
+| `SpatialSupport` | Method, context, kind, support key | A recovered support definition with `status='available'`. A probe-center region has dimension 3. A free opening patch has dimension 2. The legacy feature dimensions serve separate catalogue purposes. |
+| `UnavailableSpatialSupport` | Reason and, where supplied, provider method, run and original record ID | `status='unavailable'`. `not_captured` covers unadopted or unbound entries. `region_not_recoverable` describes the original Pocketeer output. The original sphere records and reported voxel-estimated volume remain usable under their provider definitions. |
+
+Available identifies a captured mathematical support. Computing its measure,
+sampling its interior, or reconstructing a portable surface is a separate
+operation. A computed zero belongs to that operation's result. Provider runtime
+availability belongs to the provider execution route. This query does not run a
+provider, calculate a measurement, or import an optional engine.
+
+Strict DFND region and opening keys are bound by the native receiver. The
+geometry key includes the subdivision as well as the captured atom/radius
+substrate. A reprobe on that mesh keeps its geometry key and source occurrence
+and gets a new result key. Filters, labels, and later classification annotations
+are excluded from the spatial identity. Equal lining atom sets or equal volume
+intervals do not establish equal supports. Independently captured inputs have
+distinct occurrence IDs even when their geometry and query keys agree.
+
+Each certified axial chamber motif includes a `spatial_support` with the same
+context as its channel. Its key describes the parent region intersected with the
+oriented, reduced exact half-space, with one connected part certified on that
+side. The key is independent of display labels, local partition IDs and clipped
+volume estimates. Sibling supports can share native region IDs on opposite
+sides of the plane. This receipt applies to the captured probe, not to the
+reprobes used to measure the core and throat capacities.
+
+## Ownership and compatibility
+
+`Topography.features` is a read-only mapping. Existing registry methods own
+writes. The receiving route stores support when admitting the feature. Public
+`add_feature` receives no certified support, even for a detached feature with
+matching IDs or editable legacy provenance attributes. Rename moves the stored
+association. Removal or replacement drops it, while previously returned records
+remain historical. Both copy modes preserve the captured record with independent
+registries. Existing Python pickle restores the records when present. Older
+pickles without support records declare `not_captured`.
+
+The established Mapping, native DFND data and provider output types remain
+available. Feature convenience attributes still allow editing. Such edits
+cannot rewrite the support record. The new types are an additive Python read
+contract. Opaque keys are scoped to the method's support definition. This is
+not a versioned portable interchange format, a cross-version pickle promise or
+a cross-source correspondence mechanism.
+
+## Containment
+
+The axial evidence connects each clipped extent to its channel spatially.
+[TopoMT #38](https://git.uibcdf.org/MolI/topomt/issues/38) owns a registered
+`part_of` relation and its typed endpoints, acyclicity, and lifecycle. This
+support contract binds the spatial endpoint before the catalogue decides how to
+admit that endpoint as a topographic feature.
