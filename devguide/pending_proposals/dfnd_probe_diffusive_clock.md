@@ -139,6 +139,11 @@ The refined straight reference ran in 16.24 s at 298,384 KiB peak RSS.
 The held-out reference ran in 21.77 s at 384,684 KiB peak RSS. Both
 used one pinned CPU and one numerical thread in `MolI_dev@3.14`.
 
+The focused test selection passed 26 tests in 16.07 s. Ruff, mypy and
+both offline indexes passed. The strict Sphinx build of `0b820218`
+verified 556 pages and 247,118 local links with notebook execution
+disabled. The generated BenchLab download matched the frozen receipt.
+
 The two candidate clocks fail the temporal acceptance criterion.
 For the next transport comparison, measure the distribution of
 first departure from a finite band around the actual entry face.
