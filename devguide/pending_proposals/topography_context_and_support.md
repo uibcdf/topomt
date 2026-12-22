@@ -53,6 +53,15 @@ The broader neutral support/availability and versioned public Topography
 interchange gates remain open. Existing source-bound native pickle restoration
 is not such a format.
 
+The [spatial support slice](../topography_spatial_support.md) implements the
+first typed neutral references on strict DFND regions and Mouths, and on the
+two clipped axial chamber motifs. The committed original Pocketeer fixture
+retains its original run, measurements and alpha spheres with an explicit
+unavailable region reference. Registry membership is read-only through
+`features` and support follows the validated registry lifecycle. The new guard
+is `tests/test_topography_spatial_support.py`. This slice leaves general
+support operations, classification provenance and versioned interchange open.
+
 ## Why
 
 Cached geometry, source identity and recoverable support must describe the
@@ -81,8 +90,8 @@ with their bounds. The [five gate states](dfnd_channel_junctions.md#comparing-th
 use certified regional volumes. Automatic construction of comparable
 partitions from arbitrary features and providers remains with this proposal.
 
-Retain the complete issue acceptance criteria. Remaining work must define and
-test concrete public types/schema, equal lining with distinct support, compatible
-source mapping and frame recovery, Topography setter/registry migration, and
-honest unavailable geometry operations. Native snapshot tests alone do not close
-this public gate.
+Retain the complete issue acceptance criteria. Extend availability to named
+geometry operations, qualify additional producer definitions and keep their
+classification derivations distinct from support. Review remaining legacy
+mutation surfaces before treating this contextual read boundary as a general
+public registry and interchange guarantee.

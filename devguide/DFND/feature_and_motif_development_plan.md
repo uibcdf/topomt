@@ -1199,6 +1199,9 @@ The [axial chamber readback](axial_chamber_motifs.md) delivers
 the two clipped motifs from that throat, with their core
 association, original mouths and shared interior portal.
 Both volumes and the portal area are independently checked.
+The [spatial support contract](../topography_spatial_support.md) identifies
+each clipped region in the same captured context as the channel. It preserves
+the two identities when the clipping plane divides a wet region between them.
 A registered relation for a nested chamber follows the
 [public relation review](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
 

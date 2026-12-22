@@ -17,8 +17,11 @@ adoption remain open.
 The subsequent [input-context slice](topography_input_context.md) delivers
 selected-frame molecular recovery, shared numerical storage, explicit source
 mapping and source-rebinding rejection. The original input reference remains
-a compatibility reference. Neutral support/availability, provider context
-adoption and remaining public mutation/provenance gates are still open.
+a compatibility reference. The [spatial support slice](topography_spatial_support.md)
+binds typed references for strict DFND regions and Mouths and records explicit
+unavailability for original Pocketeer pockets. The two certified axial chambers
+carry individual clipped references. Provider-wide context adoption, additional
+support capabilities and versioned interchange remain open.
 The provider-output delivery below is historical and remains independently
 usable; broader provider work is paused. No runtime gate is closed by this audit.
 

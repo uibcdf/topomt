@@ -1,6 +1,7 @@
 import copy
 from collections.abc import Iterable, Iterator, Mapping
 from fractions import Fraction
+from types import MappingProxyType
 from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overload
 
 import molsysmt as msm
@@ -21,6 +22,7 @@ from topomt._private.arg_digestion.surface_passes import _surface_arguments
 from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
 from topomt.provider_output import ProviderRun
 from topomt.topography.input_context import InputContext
+from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
 from ..features.BaseFeature import (
     BaseFeature,
@@ -901,6 +903,7 @@ class _AxialChamberMotif(TypedDict):
     mouth_id: FeatureID | None
     volume_interval: tuple[Any, Any]
     regions: dict[int, tuple[Any, Any]]
+    spatial_support: SpatialSupport | UnavailableSpatialSupport
 
 
 class _AxialChambers(TypedDict):
@@ -1232,6 +1235,9 @@ class Topography(Mapping[str, BaseFeature]):
     ) -> None:
         # main store: id → feature
         self._features: dict[FeatureID, BaseFeature] = {}
+        self._spatial_supports: dict[
+            FeatureID, SpatialSupport | UnavailableSpatialSupport
+        ] = {}
         self.provider_runs: dict[str, ProviderRun] = {}
 
         # derived indexes
@@ -1358,13 +1364,18 @@ class Topography(Mapping[str, BaseFeature]):
             feature._topography = new_topography
         return new_topography
 
+    def __setstate__(self, state: dict[str, Any]) -> None:
+        self.__dict__.update(state)
+        self.__dict__.setdefault('_spatial_supports', {})
+
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # internal helpers
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
     @property
-    def features(self) -> dict[FeatureID, BaseFeature]:
-        return self._features
+    def features(self) -> Mapping[FeatureID, BaseFeature]:
+        """Read the feature registry. Use registry methods to change membership."""
+        return MappingProxyType(self._features)
 
     @property
     def attribution(self) -> Optional[dict[str, Any]]:
@@ -1468,6 +1479,13 @@ class Topography(Mapping[str, BaseFeature]):
 
     def add_feature(self, feature: BaseFeature) -> FeatureID | None:
         """Atomically add a feature and update all derived indexes."""
+        return self._add_feature(feature, None)
+
+    def _add_feature(
+        self,
+        feature: BaseFeature,
+        spatial_support: SpatialSupport | UnavailableSpatialSupport | None,
+    ) -> FeatureID | None:
         if (
             isinstance(feature, BaseFeature)
             and feature.feature_id in self._features
@@ -1505,6 +1523,8 @@ class Topography(Mapping[str, BaseFeature]):
         self._add_to_indexes(feature)
         self._children_of[feature_id] = set()
         self._parents_of[feature_id] = set()
+        if spatial_support is not None:
+            self._spatial_supports[feature_id] = spatial_support
         return feature_id if generated_id else None
 
     def replace_feature(
@@ -1526,6 +1546,7 @@ class Topography(Mapping[str, BaseFeature]):
             _validate_child_parent_compat(feature, self._features[parent_id])
         self._remove_from_indexes(previous)
         self._features[feature_id] = feature
+        self._spatial_supports.pop(feature_id, None)
         feature._topography = self
         self._add_to_indexes(feature)
         previous._topography = None
@@ -1547,6 +1568,10 @@ class Topography(Mapping[str, BaseFeature]):
             (new_feature_id if key == feature_id else key): value
             for key, value in self._features.items()
         }
+        if feature_id in self._spatial_supports:
+            self._spatial_supports[new_feature_id] = self._spatial_supports.pop(
+                feature_id
+            )
         for ids in (
             *self._by_dimensionality.values(),
             *self._by_shape.values(),
@@ -1570,6 +1595,7 @@ class Topography(Mapping[str, BaseFeature]):
         if feature_id not in self._features:
             raise KeyError(feature_id)
         feature = self._features.pop(feature_id)
+        self._spatial_supports.pop(feature_id, None)
         self._remove_from_indexes(feature)
         self._children_of.pop(feature_id, None)
         self._parents_of.pop(feature_id, None)
@@ -1897,6 +1923,44 @@ class Topography(Mapping[str, BaseFeature]):
             )
         else:
             return self._features[feature_id]
+
+    def get_feature_spatial_support(
+        self, feature_id: FeatureID
+    ) -> SpatialSupport | UnavailableSpatialSupport:
+        """Read a registered finding's captured spatial reference.
+
+        Parameters
+        ----------
+        feature_id : str
+            Current display ID in this Topography.
+
+        Returns
+        -------
+        SpatialSupport or UnavailableSpatialSupport
+            Immutable support at its original query, or the reason a reference
+            is unavailable. Geometry measures remain separate operations.
+
+        Raises
+        ------
+        KeyError
+            If the feature is absent from this registry.
+        TypeError or ValueError
+            If the supplied ID is not a nonempty string.
+
+        Examples
+        --------
+        >>> from topomt import Topography
+        >>> topo = Topography()
+        >>> site = topo.add_new_feature('pocket')
+        >>> topo.get_feature_spatial_support(site).reason
+        'not_captured'
+        """
+        self._validate_feature_id(feature_id)
+        if feature_id not in self._features:
+            raise KeyError(feature_id)
+        if feature_id in self._spatial_supports:
+            return self._spatial_supports[feature_id]
+        return UnavailableSpatialSupport(reason='not_captured')
 
     @_passage_arguments
     def get_boundary_passage(

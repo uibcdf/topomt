@@ -17,14 +17,28 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / 'docs/content/user'
 
 
-def run_reader_page(name):
+def run_reader_page(name, *, before_heading=None):
     page = GUIDE / name
-    blocks = re.findall(r'^```python\n(.*?)^```$', page.read_text(), re.M | re.S)
+    text = page.read_text()
+    if before_heading is not None:
+        text, _, _ = text.partition(f'\n## {before_heading}\n')
+    blocks = re.findall(r'^```python\n(.*?)^```$', text, re.M | re.S)
     assert blocks, f'Expected a runnable reader example in {page}'
     namespace: dict[str, Any] = {}
     for block in blocks:
         exec(compile(block, str(page), 'exec'), namespace)
     return namespace
+
+
+def test_reader_recovers_channel_and_opening_spatial_supports():
+    example = run_reader_page(
+        'reading_topography.md',
+        before_heading='Which exit can a walker reach from here?',
+    )
+    support, openings = example['channel_support'], example['mouth_supports']
+    assert len({support, *openings}) == 3
+    assert support.dimension == 3 and all(o.dimension == 2 for o in openings)
+    assert all(o.context == support.context for o in openings)
 
 
 def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
@@ -54,6 +68,10 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     readback = namespace['chambers']
     assert readback['status'] == 'resolved'
     assert len(readback['motifs']) == 2
+    support = topo.get_feature_spatial_support(parent.feature_id)
+    assert all(
+        m['spatial_support'].context == support.context for m in readback['motifs']
+    )
 
 
 def test_wall_reader_example_recovers_both_tied_passes():

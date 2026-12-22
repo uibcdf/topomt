@@ -46,6 +46,34 @@ The center panel shows the actual atomic centers in side view. The terminal view
 
 The [feature map](feature_hierarchy_doc.md) explains how a channel is classified and how to read a relation such as “mouth of”. The [result guide](interpreting_results.md) shows how a saved CASTp measurement and an empty result can be interpreted through the same public vocabulary.
 
+## Identify the space a finding describes
+
+For a finding from `shared_faces`, `get_feature_spatial_support` identifies
+its region or opening at the captured probe radius. In this tube, the channel
+describes a three-dimensional region for the center of the probe. The two mouths
+describe distinct two-dimensional openings into that region.
+
+```python
+channel_support = topography.get_feature_spatial_support(channel.feature_id)
+mouth_supports = [
+    topography.get_feature_spatial_support(mouth.feature_id)
+    for mouth in topography.children_of(channel.feature_id)
+]
+print(channel_support.kind, channel_support.context.probe_radius_nm)
+print([opening.kind for opening in mouth_supports])
+```
+
+The channel and both mouths share a capture context and have distinct support
+keys. Renaming a finding preserves its support. Use `topography.input_context`
+to recover the source frame and atom order. Compare references within the same
+captured source and query. A different probe radius gives a different query
+even when it reuses the triangulation.
+
+An `unavailable` record gives a reason. For example, an original Pocketeer
+pocket retains its alpha spheres and reported volume while the exact region
+described by that volume is unavailable. Use the corresponding measurement
+method when you need an area or a volume for a DFND support.
+
 ## Which exit can a walker reach from here?
 
 For a DFND channel found with `shared_faces`, select one of its interior
@@ -494,7 +522,7 @@ interior portal reports the free area at the cut.
 chambers = topo.get_feature_axial_capacity(feature_id, include_chambers=True)['chambers']
 if chambers['status'] == 'resolved':
     for chamber in chambers['motifs']:
-        print(chamber['mouth_id'], chamber['volume_interval'])
+        print(chamber['mouth_id'], chamber['volume_interval'], chamber['spatial_support'].kind)
     print(chambers['portal']['area_interval'])
 ```
 
@@ -502,7 +530,9 @@ For the two-chamber tube at 2.15 Å, both rooms have a volume of
 about 7.92382 Å³, and the interior portal has an area of about
 0.00320951 Å². `shared_region_ids` identifies native wet regions
 that contribute volume to both sides. The chamber motifs belong to
-the channel and to this probe, frame and section.
+the channel and to this probe, frame and section. The support reference
+distinguishes each clipped region even when the two chambers draw from
+the same native wet region.
 
 ## Does the saddle lie on a continuous wall?
 

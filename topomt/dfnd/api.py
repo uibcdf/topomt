@@ -17,10 +17,12 @@ from ..features import (
     Pocket,
     Void,
 )
+from ..topography.spatial_support import SpatialContext, SpatialSupport
 from ..topography.Topography import Topography
 from .config import DFNDMeshConfig, DFNDQuery
 from .data import DFNDData
 from .graph import DelaunayFlowNetwork
+from .identity import _digest
 
 _FEATURE_CLASS_BY_FAMILY = {
     'pockets': Pocket,
@@ -307,13 +309,23 @@ def _topography_from_dfnd_result(
         selection=network.mesh_config.selection,
         structure_indices=network.mesh_config.structure_indices,
     )
-    topography.dfnd = DFNDData(network, result)
+    data = DFNDData(network, result)
+    topography.dfnd = data
     topography._input_context = network.input_context
 
     # Promote each wet component to a concavity feature, and each of its mouth motifs
     # (external links) to a child Mouth feature. The local component_id remains a
     # display selector; contextual provenance uses component_key.
-    components = topography.dfnd.dfn.components
+    components = data.dfn.components
+    context = None
+    if data.dfn.region_graph is not None:
+        context = SpatialContext(
+            source_id=network.input_context.source_id,
+            structure_index=network.input_context.structure_index,
+            geometry_key=_digest('mesh', (network.substrate_key, network.tetra_atoms)),
+            result_key=data.dfn.parameters['result_key'],
+            probe_radius_nm=data.dfn.query.probe_radius,
+        )
     for family_key, default_class in _FEATURE_CLASS_BY_FAMILY.items():
         for record in result['wet'][family_key]:
             component = components.get(f'WET-{record["id"]}')
@@ -359,7 +371,14 @@ def _topography_from_dfnd_result(
                 feature.accessible_atom_indices = list(
                     getattr(component, 'accessible_atom_indices', [])
                 )
-            topography.add_feature(feature)
+            support = (
+                SpatialSupport(
+                    'dfnd', context, 'probe_center_region', feature.source_id
+                )
+                if context is not None
+                else None
+            )
+            topography._add_feature(feature, support)
             if family_key not in _FAMILIES_WITH_MOUTHS:
                 continue
             for link in record['mouths']:
@@ -389,7 +408,14 @@ def _topography_from_dfnd_result(
                 mouth.R_gate_min = puw.quantity(link['R_gate_min'], 'nm')
                 mouth.R_gate_mean = puw.quantity(link['R_gate_mean'], 'nm')
                 mouth.R_gate_max = puw.quantity(link['R_gate_max'], 'nm')
-                topography.add_feature(mouth)
+                support = (
+                    SpatialSupport(
+                        'dfnd', context, 'probe_center_opening', mouth.source_id
+                    )
+                    if context is not None and link.get('patch_ids')
+                    else None
+                )
+                topography._add_feature(mouth, support)
                 topography.connect_features(mouth, feature)
 
     return topography

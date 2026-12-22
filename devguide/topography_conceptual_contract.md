@@ -398,6 +398,12 @@ on the parent. Supported cuts, competing extents and unresolved cases
 remain visible. Registering a new topographic feature requires a separate
 identity and a validated spatial relation.
 
+The [spatial support query](topography_spatial_support.md) identifies the
+captured probe-center region of a strict DFND feature and the free patch
+support of its Mouths. The two certified axial chambers carry individual
+references in their parent's context even when they share underlying
+wet-region contributions.
+
 The [physical section query](../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
 returns the clipped connected pieces on the parent, the planar patches
 joining those pieces and the surviving groups after blocking the patch

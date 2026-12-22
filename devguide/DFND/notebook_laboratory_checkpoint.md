@@ -47,15 +47,21 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Captured spatial references, 22 December 2026.** The first
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+[spatial support contract](../topography_spatial_support.md) binds the
+channel and its Mouths to the captured mesh/query and distinguishes the
+two chamber extents within the same context. Test the registered relation
+contract under [#38](https://git.uibcdf.org/MolI/topomt/issues/38) next.
+Use the two chambers to check that disjoint clipped extents can share
+native wet-region IDs and still have unambiguous containment evidence.
+
 **Delimited axial chambers, 21 December 2026.** The
 [chamber motifs](axial_chamber_motifs.md) retain both connected
 extents, clipped wet volumes, the original mouths and their
 interior portal. An original wet region can contribute to both
-motifs. Review the spatial identity under
-[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and the
-registered `part_of` contract under
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38), then review
-the route-scoped interpretations in the catalogue.
+motifs. Each chamber can now be addressed by its clipped spatial
+reference while remaining a motif on the channel.
 
 **Axial capacity on matched rings, 21 December 2026.** The
 [public certificate](public_axial_capacity.md) localizes both

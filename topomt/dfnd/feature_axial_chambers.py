@@ -3,9 +3,12 @@
 from fractions import Fraction as F
 
 from topomt import pyunitwizard as puw
+from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
 from .core.probe_regions import dot, sub
+from .core.section_partition import integer_plane, opposite
 from .feature_section_partition import _feature_section_partition
+from .identity import _digest
 
 
 def _unmeasured_axial_chambers(reason):
@@ -62,6 +65,19 @@ def _axial_chambers(access, axis, capacity, backend):
         return dict(out, status='unresolved', reason='uncertain_portal_area')
 
     openings = access.openings
+    support = access.topo.get_feature_spatial_support(access.feature.feature_id)
+    # A legacy or replaced feature can reach this calculation through valid
+    # native labels. Only a captured parent gives its parts public references.
+    context = (
+        support.context
+        if isinstance(support, SpatialSupport)
+        and support.key == access.parent['component_key']
+        and support.context.source_id == access.data.input_context.source_id
+        and support.context.result_key == access.context['result_key']
+        and support.context.geometry_key == access.context['mesh_key']
+        else None
+    )
+    plane = integer_plane(normal, dot(normal, position))
     motifs = []
     for side, sign, core, opening_id in zip(
         ('negative', 'positive'),
@@ -81,6 +97,19 @@ def _axial_chambers(access, axis, capacity, backend):
         volume = row['volume_interval']
         if puw.get_value(volume[0], to_unit='nm**3') <= 0:
             return dict(out, status='unresolved', reason='uncertain_chamber_volume')
+        half_space = plane if sign == -1 else opposite(plane)
+        spatial_support = (
+            SpatialSupport(
+                'dfnd',
+                context,
+                'probe_center_region',
+                _digest(
+                    'axial-chamber-v1', (access.parent['component_key'], half_space)
+                ),
+            )
+            if context is not None
+            else UnavailableSpatialSupport(reason='not_captured')
+        )
         motifs.append(
             dict(
                 kind='chamber',
@@ -93,6 +122,7 @@ def _axial_chambers(access, axis, capacity, backend):
                 mouth_id=openings[opening_id]['mouth_id'],
                 volume_interval=volume,
                 regions=row['regions'],
+                spatial_support=spatial_support,
             )
         )
     a, b = motifs

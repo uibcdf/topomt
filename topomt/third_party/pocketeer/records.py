@@ -8,6 +8,7 @@ from topomt import Topography
 from topomt import pyunitwizard as puw
 from topomt.features import Pocket
 from topomt.provider_output import ExternalMeasurement, ProviderRun
+from topomt.topography.spatial_support import UnavailableSpatialSupport
 
 
 def pockets_to_topography(
@@ -130,7 +131,8 @@ def pockets_to_topography(
                 ),
             }
 
-        topography.add_feature(
+        source_record_id = f'pocketeer:{pocket.pocket_id}'
+        topography._add_feature(
             Pocket(
                 atom_indices=sorted(atom_indices),
                 center=puw.convert(
@@ -142,7 +144,7 @@ def pockets_to_topography(
                 ),
                 score=float(pocket.score),
                 source='pocketeer',
-                source_id=f'pocketeer:{pocket.pocket_id}',
+                source_id=source_record_id,
                 alpha_sphere_centers=puw.convert(
                     puw.quantity(alpha_sphere_centers, 'angstroms'), to_unit='nm'
                 ),
@@ -163,7 +165,13 @@ def pockets_to_topography(
                 provider_run_id=run.run_id,
                 external_measurements=external_measurements,
                 alpha_sphere_measurements=sphere_measurements,
-            )
+            ),
+            UnavailableSpatialSupport(
+                reason='region_not_recoverable',
+                method='pocketeer',
+                provider_run_id=run.run_id,
+                source_record_id=source_record_id,
+            ),
         )
 
     return topography
