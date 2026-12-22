@@ -61,3 +61,20 @@ The next route-wide comparison needs an explicit method for choosing
 window lengths and assigning terminal portions of openings. Test that
 method on withheld geometries before proposing a catalogue rule. The
 physical reach of the probe body into dry support remains a separate study.
+
+## Documentation and installed wheel check
+
+For `1b3aedf80a6a65f3c1e60eec2268c2755083a14a`, Sphinx built with warnings
+treated as errors. The site check validated 549 HTML pages and 240,249 local
+links with notebook execution off. The built route archive matches the
+source digest above. Pytest separately ran the new reader example.
+
+The installed wheel recovered 16, 0 and 0 openings across the three lattice
+windows, with four wall atoms on the middle lane. It also reproduced the
+separated-gates result using the experimental T-Rux receiver and retained
+the loaded native binary digest. The changed runtime modules matched the
+source bytes. The wheel had SHA-256
+`68657917a836b0d31ee1f0303ed0e1ff9ca7329bdec7f531b0179d9a083de5f8`.
+Distribution metadata and the installed import both reported
+`0.5.0+1083.g1b3aedf8.dirty`. The generated `topomt/_version.py` was the
+only changed file in the isolated source checkout after the build.

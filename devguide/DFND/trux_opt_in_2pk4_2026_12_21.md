@@ -103,3 +103,5 @@ The focused Python 3.14 run passed 99 tests. Ruff and both offline report
 checks passed. Targeted mypy passed on the new modules and configuration.
 A wider comparison reproduced the 11 typing diagnostics already present
 at the base revision, with no new diagnostics.
+The [installed wheel check](route_access_profile_results.md#documentation-and-installed-wheel-check)
+reproduced the symbolic separated-gates case with the shared editable.
