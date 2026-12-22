@@ -481,6 +481,40 @@ a path within that wall layer, even when `interior` reports a
 connection. A contact between the closed dilated balls leaves the
 layer test unresolved. [Compare both controls in BenchLab](../benchlab/synthetic/surface_depressions_with_interior_bypass/index.md).
 
+## Can the probe pass through a cut in a noncoplanar wall?
+
+Start with the feature ID and choose two or more strictly free points in
+each plane you want to inspect. To test whether the probe can change
+height between the points, also provide a lower plane. Motion then stays
+inside the atomic-center hull and between those two planes. Supply named
+separator planes to inspect every gap on the corresponding section lines.
+
+For the gentler wall in [the inclined overhang study](../benchlab/synthetic/surface_depressions_with_interior_bypass/inclined_overhang.md),
+`left` and `right` are the two basin points at 3.0078 Å.
+The wall plane is `x + z/8 = 0.09375 nm`.
+
+```{code-block} python
+layers = topo.get_feature_layer_passage(
+    feature_id,
+    (0, 0, 1),
+    [[left, right]],
+    lower_plane=puw.quantity([0, 0, 0], 'nm'),
+    separators={'wall': (puw.quantity([0.09375, 0, 0], 'nm'), (1, 0, 0.125))},
+)
+row = layers['layers'][0]
+print(row['section']['anchor_groups'])           # [[0], [1]]
+print(row['capped_volume']['anchor_groups'])     # [[0, 1]]
+print(row['separators']['wall']['gaps'])          # []
+```
+
+At this height the section separates the basins. The lower volume
+allows a route that changes height. At some other levels a gap can
+reach only one basin. Inspect its `anchor_indices` and
+`connects_opposite_anchors` to tell whether it connects the selected
+points on opposite sides. Each supplied separator and each free gap
+has its own record. To locate a wall saddle between sampled planes,
+use an independent height bracket or a wall-height analysis.
+
 ## Can two pockets share a face?
 
 Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),

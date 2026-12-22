@@ -83,6 +83,37 @@ complement the escape result. Fractions, projections, angular maps and probe-siz
 inform interpretation. None supplies a universal promotion threshold.
 Routine DFND incurs no new work.
 
+#### Evidence for the catalogue review
+
+The [paired lattices](paired_lattice_route_coverage_results.md) both have
+49 physical openings at 0.4 Å. At the 0.8 Å window scale their chosen
+through-routes have about 1 Å of confined entrance followed by nearly
+13 Å with lateral escape. The original catalogue reports one
+`Percolating` and one `Channel`. Keep the short entrance as local
+evidence, with its terminal patches and measured transition interval.
+Extrapolating it to either whole lattice would require coverage of the
+rest of the finite support.
+
+The [route controls](route_window_coverage_results.md) give a confined
+20.489 Å narrow tube, a 9 Å groove with continuous lateral escape and a
+four-arm crossing with both kinds of interval. A probe diameter is an
+explicit starting scale for the assessment. State the extent that was
+checked, confirm that both terminal portions have the intended role
+and retain unresolved intervals. The exactly tangent window in the
+complete lattice tests whether a method mistakes a single closed
+section for a finite band of confinement.
+
+**Proposal for [#180](https://git.uibcdf.org/MolI/topomt/issues/180).**
+Use the existing family and IDs for the whole support and describe
+local confinement and escape by route, window scale and interval.
+Reserve any whole-feature promotion for a supported rule that covers
+the claimed extent and handles distinct routes. Keep physical
+openings accessible from either parent. Show the relevant original
+patches, since an opening can serve a terminal and lateral role.
+Use [layer passage](public_layer_passage.md) as an evaluation of
+chosen cuts in a depression. A wall saddle becomes a localized motif
+when its location and wall support are established.
+
 ## 6. Faces and constrictions
 
 ### 6.1 Coast, shore and beach

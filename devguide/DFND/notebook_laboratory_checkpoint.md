@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Scale selection for route-wide confinement, body reach and transfer beyond the coplanar chart retain separate checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [sampled layer passage on noncoplanar walls](public_layer_passage.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Localization of noncoplanar wall events and the catalogue review retain separate acceptance checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,13 +47,19 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Layer passage from a registered feature, 21 December 2026.** The
+[public panel](public_layer_passage.md) transfers raised, inclined,
+paired and staggered wall observations, including a change of hull
+face. It exposes every gap of the supplied separators at each level.
+Qualify public localization of wall events and review the catalogue
+with the retained section, cap and atomic-boundary evidence.
+
 **Complete dry sweep from a window, 21 December 2026.** The
 [volume enclosure](slab_past_beach_results.md) covers all 586 original dry
 cells in the two frozen controls and establishes which are reached.
 Three reached targets have no shore on the selected parent. The total
-volume intervals retain their precision status. Next transfer the wall
-pass checks to noncoplanar geometry and keep the volume-width controls
-for later refinement.
+volume intervals retain their precision status and provide the baseline
+for refining bounds along a route.
 
 **Local probe-body reach, 21 December 2026.** The
 [two route windows](slab_probe_body_results.md) preserve original wet and

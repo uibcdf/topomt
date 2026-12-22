@@ -9,6 +9,7 @@ from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.capacity_motifs import _capacity_arguments
 from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
+from topomt._private.arg_digestion.layer_passage import _layer_passage_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
 from topomt._private.arg_digestion.route_access import _route_access_arguments
@@ -904,6 +905,72 @@ class FeatureSurfacePasses(TypedDict):
     first_join_height_interval_nm: tuple[str, str] | None
     status: Literal['connected', 'separate', 'unresolved']
     reason: str | None
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class _LayerAnchor(TypedDict):
+    position_nm: list[str]
+    fit: Literal['free', 'contact', 'overlap']
+    hull: Literal['interior', 'boundary', 'outside', 'unresolved']
+    component_id: int | None
+    region_ids: list[int]
+    reason: str | None
+
+
+class _LayerPartition(TypedDict):
+    status: Literal['connected', 'separate', 'unavailable']
+    anchor_groups: list[list[int]]
+
+
+class _LayerInteriorRoute(TypedDict):
+    start_anchor: int
+    end_anchor: int
+    route: _WallInteriorRoute
+
+
+class _LayerGap(TypedDict):
+    witness_nm: list[str]
+    anchor_indices: list[int]
+    connects_opposite_anchors: bool
+
+
+class _LayerSeparatorGaps(TypedDict):
+    status: Literal['intersects', 'no_interior_chord', 'unavailable']
+    gaps: list[_LayerGap]
+
+
+class _LayerSeparator(TypedDict):
+    normal: list[int]
+    offset_nm: str
+
+
+class _LayerPassage(TypedDict):
+    plane_offset_nm: str
+    anchors: list[_LayerAnchor]
+    section: _LayerPartition
+    capped_volume: _LayerPartition | None
+    interior_routes: list[_LayerInteriorRoute]
+    separators: dict[str, _LayerSeparatorGaps]
+
+
+class FeatureLayerPassage(TypedDict):
+    """Connectivity of supplied anchors in sections and capped volumes."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['finite_layer_passage']
+    normal: list[int]
+    lower_plane_offset_nm: str | None
+    openings: dict[int, _DepthOpening]
+    separators: dict[str, _LayerSeparator]
+    layers: list[_LayerPassage]
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
@@ -2962,6 +3029,83 @@ class Topography(Mapping[str, BaseFeature]):
             self.get_feature_by_id(feature_id),
             wall_atom_indices,
             layer_thickness,
+            backend,
+        )
+
+    @_layer_passage_arguments
+    def get_feature_layer_passage(
+        self,
+        feature_id: FeatureID,
+        normal: Iterable[int | float | Fraction],
+        layers: Iterable[Iterable[Any]],
+        *,
+        lower_plane: Any | None = None,
+        separators: Mapping[str, tuple[Any, Iterable[int | float | Fraction]]]
+        | None = None,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureLayerPassage:
+        """Test passage between anchors in parallel sections and capped volumes.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet feature from a captured shared-face calculation.
+        normal : iterable of real
+            Oriented nonzero Cartesian normal with three components.
+        layers : iterable of iterables of length quantities
+            At least one layer, with two or more Cartesian points per layer.
+            All anchors in a layer must have the same projection onto the
+            normal. Each must be strictly free inside the center hull and
+            belong to the selected feature to evaluate its layer.
+        lower_plane : length quantity, optional
+            A Cartesian point defining a common parallel lower plane, below
+            every layer in the direction of the normal. When supplied, also
+            compare connectivity in the volume between both planes.
+        separators : mapping of str to (length quantity, iterable of real), optional
+            Named transverse planes, each defined by a Cartesian point and a
+            nonzero normal. Use these planes to inspect gaps on their
+            intersections with the layers.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Backend for strict point location, sections and separator chords.
+
+        Returns
+        -------
+        FeatureLayerPassage
+            Partitions of zero-based anchor indices in each section and
+            optional capped volume. A layer is ``unavailable`` if any anchor
+            lacks strictly free interior support on this feature. For a
+            separated section, finite graph routes connect the first anchor
+            to a representative of each other section group. These routes
+            may leave the section or cap. On each separator, report every
+            free gap and the anchors that can reach it in the same section.
+            Plane offsets are projections in nm onto their returned
+            primitive integer normals. Intermediate levels and the location
+            of wall saddles require separate evidence.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public contract.
+        ValueError
+            Invalid planes or inconsistent captured feature support.
+        ArithmeticError
+            The supplied anchors disagree with the captured wet component.
+
+        Examples
+        --------
+        >>> layers = [[left, right]]  # doctest: +SKIP
+        >>> result = topo.get_feature_layer_passage('POC-1', (0, 0, 1), layers)  # doctest: +SKIP
+        >>> result['layers'][0]['section']['anchor_groups']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_layer_passage import _feature_layer_passage
+
+        return _feature_layer_passage(
+            self,
+            self.get_feature_by_id(feature_id),
+            normal,
+            layers,
+            lower_plane,
+            separators,
             backend,
         )
 

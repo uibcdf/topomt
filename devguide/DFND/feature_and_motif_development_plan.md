@@ -1136,6 +1136,13 @@ The broader chapter also covers depth and capacity cores, saddles,
 confinement and dry-side interpretation. It retains those separate
 scientific and public-delivery checks.
 
+**Layer passage delivery, 21 December 2026.** The [registered evaluation](public_layer_passage.md)
+checks noncoplanar and overhanging walls on supplied levels. It separates
+section closure, cap passage and the full finite graph. Named separators
+retain their free gaps and the basin points that reach each gap. The
+remaining qualification includes public event localization and the
+catalogue review on the declared controls.
+
 **Partial delivery, 14 December 2026.** The [nearest-opening profile](feature_depth_and_sections.md)
 is available directly on a strict parent. It preserves ties, locations,
 query and physical openings independently of mouth registration.
@@ -1174,8 +1181,8 @@ recovers capacity and join brackets and finite route witnesses. The
 [coplanar wall query](surface_wall_sweep.md#registered-parent-query)
 locates tied surface passes and distinguishes a continuous wall
 from a detached pair linked through the interior. Exact capacity
-peak and throat localization and noncoplanar wall interpretation
-retain their own controls.
+peak and throat localization and the localization of noncoplanar
+wall events retain their own controls.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

@@ -783,6 +783,12 @@ fixed transverse sides. The [changing footprint](../../docs/content/benchlab/syn
 checks a transfer between two sides of a box at a rational corner event.
 More general hulls and separating supports remain open.
 
+The [registered layer passage query](public_layer_passage.md) transfers
+the tested section and cap decisions to a feature ID. Its named separators
+preserve one-sided gaps and parallel alternatives as evaluations. Returning
+a localized wall event on a noncoplanar support requires an additional
+height and position bracket and attribution to the limiting wall.
+
 The [motif extent audit](../../docs/content/benchlab/synthetic/two_chamber_tube/motif_extent_audit.md)
 quantifies agreement and disagreement about assignment on the paired tube
 and junction controls. Correct opening incidence alone leaves a disputed

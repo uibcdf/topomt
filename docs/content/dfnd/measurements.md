@@ -28,6 +28,7 @@ connectivity and interpretation.
 | `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
+| `topography.get_feature_layer_passage(feature_id, normal, layers)` | Connected groups of probe-center anchors on parallel planes, with optional capped volumes and every free gap on supplied separators. [Example](../user/reading_topography.md#can-the-probe-pass-through-a-cut-in-a-noncoplanar-wall). |
 | `topography.get_feature_atom_contacts(feature_id)` | Support atoms, wall atoms and all atoms the probe can touch from this parent, including contacts of zero area. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |

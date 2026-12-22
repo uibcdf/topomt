@@ -61,6 +61,13 @@ finite route retains the depth join through the volume. A certified
 wall-layer separation applies to the two identified banks and the
 stated dilation.
 
+The [layer passage query](DFND/public_layer_passage.md) evaluates
+chosen probe-center anchors in parallel sections and optional capped
+volumes. Named transverse planes keep every free chord piece and its
+incidence to the supplied anchors. A gap and a route through it have
+separate evidence. This is an evaluation on the owning feature. An
+inferred surface motif still requires localization of the wall event.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both

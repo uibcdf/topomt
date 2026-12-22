@@ -52,6 +52,34 @@ def test_wall_reader_example_recovers_both_tied_passes():
     assert len(result['passes']) == 2
 
 
+def test_layer_passage_reader_distinguishes_a_closed_cut_from_its_cap():
+    from fractions import Fraction
+
+    from devtools.benchlab.inclined_overhang import fixture
+    from devtools.benchlab.motif_qualification import _capture
+    from topomt import pyunitwizard as puw
+
+    model, _, xs, _ = fixture('reclosing')
+    topo, _, (parent,), _ = _capture(model, 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = (
+        page.read_text()
+        .split('## Can the probe pass through a cut in a noncoplanar wall?', 1)[1]
+        .split('\n## ', 1)[0]
+    )
+    fence = '```'
+    block = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    left, right = [puw.quantity([x, 0, Fraction(77, 256)], 'nm') for x in xs]
+    namespace = dict(
+        topo=topo, feature_id=parent.feature_id, left=left, right=right, puw=puw
+    )
+    exec(compile(block, str(page), 'exec'), namespace)
+    row = namespace['row']
+    assert row['section']['anchor_groups'] == [[0], [1]]
+    assert row['capped_volume']['anchor_groups'] == [[0, 1]]
+    assert row['separators']['wall']['gaps'] == []
+
+
 def test_reader_checks_transverse_exits_on_the_groove():
     from devtools.benchlab import local_exit_reference as ref
     from devtools.benchlab.local_exit_study import _receive

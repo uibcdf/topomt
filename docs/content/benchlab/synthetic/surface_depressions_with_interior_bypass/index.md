@@ -88,6 +88,14 @@ separate at 0.5 Å thickness. At 0.625 Å the closed-ball bound permits a
 tangent contact, so the wall-layer result is unresolved. The interior
 route remains present in both cases.
 
+Use [the layer passage query](../../../user/reading_topography.md#can-the-probe-pass-through-a-cut-in-a-noncoplanar-wall)
+on the raised wall, inclined walls or paired columns. At 3.0078 Å in the
+gentler inclined wall, the two basins separate in the section and connect
+inside the capped volume. The staggered columns have west–center and
+center–east passages at different levels. The three basins all connect
+in the cap up to 3.046875 Å. Each supplied separator keeps its own free
+gaps and their basin incidence.
+
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
 {download}`Native observations <observations_v1.json.gz>` ·
