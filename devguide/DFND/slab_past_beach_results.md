@@ -60,3 +60,12 @@ was identical byte for byte across backends and has SHA-256
 `2b8d735bf7c7379f8bff5f1320630050a330270ab295144a26140834f80fcc59`.
 The focused sweep, section and reporting run passed 58 tests.
 Ruff, targeted mypy and the report indexes passed.
+A broader run including the expensive whole-passage fixtures reached the
+145 s time limit. The focused run excludes seven legacy frozen or refined
+fixtures. The previous route-window body archive reproduced byte for byte
+after sharing the source-window reader.
+
+The serial Sphinx build at `3e08740d` passed with warnings treated as
+errors and the local documentation extensions supplied by `topomt-dev`.
+Site verification covered 549 pages and 240,270 local links. The generated
+download matched the checked-in archive.
