@@ -8,7 +8,7 @@ Use one probe diameter as the primary reporting scale for a window around
 a declared station. Preserve the fixed 3 Å result and the two-diameter
 result when either differs. In all cases keep the normal, requested and
 effective caps, and the probe radius. Window scale is part of the physical
-question. The two longer controls can include a route that turns into a
+question. A wider window can include a route that turns into a
 side branch or that first travels along the chosen path. This comparison
 does not select a route, infer a segment boundary or assign a family.
 
@@ -73,6 +73,9 @@ entire route remain separate from this comparison of declared stations.
 Both backends produced the same
 [window archive](../../docs/content/benchlab/synthetic/artifacts/local_exits_v1/route_window_policy_v1.json.gz),
 SHA-256 `d57dd7629c4d566a60843ade7ddd25b90afd946a29d6c86fafd3d1d5840ff0aa`.
+The replays select their backend for strict detection and support location.
+They share the same bounded slab reader. The analytical coverage and
+clearance tests supply the independent physical checks.
 The six profiles include 20 comparison and crossing windows, one
 terminal-only control and an explicit mixed edge witness. On Ixtlilton the
 complete sequential replays, including capture and the independent tests,
@@ -83,3 +86,9 @@ isolated Rust clipping binary had SHA-256
 Original wet and dry identities, hull opening ownership and the public
 registry agree before and after each profile. The focused run passed 41
 tests. Ruff, targeted mypy and the offline report checks passed.
+
+The warnings-as-errors Sphinx build at
+`8f564ba00193fd8a2b9cff7ae971cb2bc38acc1c` passed. The site check validated
+549 HTML pages and 240,257 local links with notebook execution disabled.
+The built window archive and rectangular model match the versioned
+downloads byte for byte.
