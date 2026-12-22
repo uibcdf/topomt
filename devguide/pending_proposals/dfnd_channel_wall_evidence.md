@@ -15,6 +15,14 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Matched through-routes, 21 December 2026.** The
+[paired-lattice comparison](../DFND/paired_lattice_route_coverage_results.md)
+finds a short confined entrance followed by lateral escape in both
+original 0.4 Å captures. The transition bounds overlap and each case
+retains its 49 physical openings. The observation concerns the selected
+through-line. The next physical measurement is probe-body reach on
+individual stretches.
+
 **Continuous coverage on supplied routes, 21 December 2026.** The
 [route-wide bounds](../DFND/route_window_coverage_results.md) certify
 lateral confinement over the entire 20.49 Å tube route and lateral exit

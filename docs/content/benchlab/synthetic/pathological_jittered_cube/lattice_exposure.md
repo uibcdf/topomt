@@ -93,6 +93,30 @@ exposure over part of the interior. These results leave open whether
 a particular route elsewhere in either lattice has a confined stretch.
 A reader looking for such a passage needs evidence along the route.
 
+## Follow the same route across both lattices
+
+Extend the line through the seven stations to the original hull on both
+ends. At a probe radius of 0.4 Å the entire line is passable in both
+lattices. Use a moving window one probe diameter wide to measure whether
+the probe can escape to a lateral opening. The end facets come from the
+actual hull of each case.
+
+| Lattice | Route length (Å) | Confined entrance (Å) | Lateral escape (Å) | Unresolved transition (Å) |
+| --- | ---: | ---: | ---: | ---: |
+| Regular | 14.00 | 1.00 | 12.90 | 0.10 |
+| Displaced | 14.27 | 1.09 | 13.08 | 0.10 |
+
+Both routes start with a short confined stretch, followed by lateral
+escape over most of the passage. Their transition bounds overlap when
+measured from the respective entrances. The short entrance and the long
+exposed stretch therefore describe both routes, even though the public
+families differ. A single route supports a local characterization of each
+lattice.
+
+{download}`Through-route profiles <../artifacts/local_exits_v1/paired_lattice_route_coverage_v1.json.gz>`
+includes the interval bounds, terminal facets, witnesses, and all 49
+physical openings with their original patch and owner IDs in each case.
+
 ## Inspect the measurements
 
 The [protocol](lattice_protocol.md) defines the predictions, supports

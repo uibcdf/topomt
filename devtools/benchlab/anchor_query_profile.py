@@ -15,7 +15,7 @@ from topomt import pyunitwizard as puw
 from topomt.dfnd import _anchor as anchor
 
 
-def _profile(size, backend, repeats):
+def _fixture(size):
     half = F(size - 1, 4)
     centers = list(product((F(i, 2) - half for i in range(size)), repeat=3))
     model = Model.from_spheres(
@@ -24,9 +24,14 @@ def _profile(size, backend, repeats):
         F(3, 16),
         domain=Box((-half,) * 3, (half,) * 3),
     ).with_center_hull()
-    topo, _, (parent,), preparation = _capture(model, backend)
     route = puw.quantity([[-half, F(1, 4), F(1, 4)], [half, F(1, 4), F(1, 4)]], 'nm')
     intervals = [(0, F(i, 32), F(i + 7, 32)) for i in range(5, 21)]
+    return model, route, intervals
+
+
+def _profile(size, backend, repeats):
+    model, route, intervals = _fixture(size)
+    topo, _, (parent,), preparation = _capture(model, backend)
     modes = {
         'exhaustive': (False, False),
         'boxes': (True, False),
@@ -46,7 +51,7 @@ def _profile(size, backend, repeats):
             options = {}
             if use_boxes is not None:
                 options['_MIN_BOX_CELLS'] = 0 if use_boxes else tetrahedra + 1
-                options['_MIN_BIN_SITES'] = 0 if use_bins else len(centers) + 1
+                options['_MIN_BIN_SITES'] = 0 if use_bins else len(model.atoms) + 1
             anchor_times, setup_times = [], []
 
             def timed_locate(*args, **kwargs):
@@ -87,7 +92,7 @@ def _profile(size, backend, repeats):
         raise RuntimeError(f'Profile depends on the selected filter: {digests}')
     return dict(
         size=size,
-        atoms=len(centers),
+        atoms=len(model.atoms),
         tetrahedra=tetrahedra,
         preparation=preparation,
         profile_sha256=digests.pop(),

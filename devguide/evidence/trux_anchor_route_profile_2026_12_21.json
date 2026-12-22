@@ -1,0 +1,147 @@
+{
+  "environment": "MolI_dev@3.14",
+  "host": "ixtlilton",
+  "workers": 1,
+  "repeats": 9,
+  "rust_clipping_sha256": "9b250c00b309b999c4c84cae6e409c9fcfd4875c00614ff8859fcc54676f1069",
+  "results": {
+    "python": {
+      "provider": {
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "provider": "trux",
+        "version": "0.1.0",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "limits": {
+          "max_sites": 40000,
+          "max_cells": 600000,
+          "max_walk_steps": 4096,
+          "max_tie_events": 600000
+        }
+      },
+      "model_sha256": "63998800f03768b96d23db46689c6bcd755c6223c3e3b474ecb88a8b41b05ab0",
+      "workload": "mixed",
+      "tetrahedra": 384,
+      "setup": {
+        "no_locator_mesh_s": 0.05375809990800917,
+        "with_locator_mesh_s": 0.05325757199898362,
+        "row_mapping_s": 0.0012242089724168181,
+        "locator_bytes": 15288,
+        "row_mapping_bytes": 3072
+      },
+      "route_sha256": "2dd94a94cf0ce7fa23c3145bb458145b211310182a3285eebf0cf03e47452d53",
+      "anchors": 124,
+      "binary64_anchors": 49,
+      "incidence_audit": 60,
+      "hull_statuses": [
+        "boundary",
+        "interior"
+      ],
+      "filters_s": [
+        1.1625037599587813,
+        1.1636925810016692,
+        1.2137145199812949,
+        1.2418989379657432,
+        1.3529971829848364,
+        1.2355709041003138,
+        1.2434110200265422,
+        1.2465943369315937,
+        1.2270569780375808
+      ],
+      "locator_s": [
+        1.2511955189984292,
+        1.1513048319611698,
+        1.2923587010009214,
+        1.2614384550834075,
+        1.2620787940686569,
+        1.2283396830316633,
+        1.2677775770425797,
+        1.3587669860571623,
+        1.2313727430300787
+      ],
+      "filters_median_s": 1.2355709041003138,
+      "locator_median_s": 1.2614384550834075,
+      "paired_saving_median_s": -0.019539517117664218,
+      "eligible_anchor_median_s": 0.08338486205320805,
+      "single_anchor": {
+        "user_binary64": {
+          "filters_s": 0.0008454719791188836,
+          "locator_s": 0.0007640779949724674
+        },
+        "generated_rational": {
+          "filters_s": 0.0006676580524072051,
+          "locator_s": 0.0006879559950903058
+        }
+      }
+    },
+    "rust": {
+      "provider": {
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "provider": "trux",
+        "version": "0.1.0",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "limits": {
+          "max_sites": 40000,
+          "max_cells": 600000,
+          "max_walk_steps": 4096,
+          "max_tie_events": 600000
+        }
+      },
+      "model_sha256": "63998800f03768b96d23db46689c6bcd755c6223c3e3b474ecb88a8b41b05ab0",
+      "workload": "mixed",
+      "tetrahedra": 384,
+      "setup": {
+        "no_locator_mesh_s": 0.05212441796902567,
+        "with_locator_mesh_s": 0.05222926300484687,
+        "row_mapping_s": 0.001142112072557211,
+        "locator_bytes": 15288,
+        "row_mapping_bytes": 3072
+      },
+      "route_sha256": "2dd94a94cf0ce7fa23c3145bb458145b211310182a3285eebf0cf03e47452d53",
+      "anchors": 124,
+      "binary64_anchors": 49,
+      "incidence_audit": 60,
+      "hull_statuses": [
+        "boundary",
+        "interior"
+      ],
+      "filters_s": [
+        1.1243525110185146,
+        1.1467056800611317,
+        1.2704834329197183,
+        1.138031244976446,
+        1.163441087002866,
+        1.1169785870006308,
+        1.0949792030733079,
+        1.1214301229920238,
+        1.1432435179594904
+      ],
+      "locator_s": [
+        1.1107863119104877,
+        1.1903462240006775,
+        1.1682113049319014,
+        1.1507717319764197,
+        1.1507303660036996,
+        1.1688667699927464,
+        1.255529109039344,
+        1.1352629540488124,
+        1.1306505540851504
+      ],
+      "filters_median_s": 1.138031244976446,
+      "locator_median_s": 1.1507717319764197,
+      "paired_saving_median_s": -0.012740486999973655,
+      "eligible_anchor_median_s": 0.04845822264906019,
+      "single_anchor": {
+        "user_binary64": {
+          "filters_s": 0.0008544799638912082,
+          "locator_s": 0.0007420359179377556
+        },
+        "generated_rational": {
+          "filters_s": 0.0005882390541955829,
+          "locator_s": 0.0005854869959875941
+        }
+      }
+    }
+  }
+}

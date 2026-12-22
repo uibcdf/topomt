@@ -243,6 +243,8 @@ location.
 {download}`Route-wide confinement and lateral escape profiles <artifacts/local_exits_v1/route_window_coverage_v1.json.gz>`
 includes exact length bounds, checked windows, their original hull
 witnesses, and the start and end of each interval along the route.
+The [paired-lattice transfer](pathological_jittered_cube/lattice_exposure.md#follow-the-same-route-across-both-lattices)
+checks the original regular and displaced cases at 0.4 Å.
 
 ## Inspect or reproduce a measurement
 

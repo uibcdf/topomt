@@ -54,7 +54,7 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`review_python_ecosystem_policy_adoption.md`](review_python_ecosystem_policy_adoption.md) — [#56](https://github.com/uibcdf/topomt/issues/56) — Review TopoMT Python ecosystem policy adoption. *(active, measured)*
 - [`wide_tube_boundary_numerics.md`](wide_tube_boundary_numerics.md) — [#184](https://github.com/uibcdf/topomt/issues/184) — Resolve wide-tube physical boundary ordering within the numerical margin. *(active, measured)*
 
-### Partial (14)
+### Partial (13)
 
 - [`castp3_terminal_oxygen_policy.md`](castp3_terminal_oxygen_policy.md) — [#84](https://github.com/uibcdf/topomt/issues/84) — Determine terminal-oxygen radius and inclusion policy before extending the empirical CASTp profile. *(partial, measured)*
 - [`dfn_component_analysis_api.md`](dfn_component_analysis_api.md) — [#194](https://git.uibcdf.org/MolI/topomt/issues/194) — Standardize depth, passage and path-ensemble measurements on an original strict wet DFN component. *(partial, measured)*
@@ -64,7 +64,6 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`dfnd_conformational_msm.md`](dfnd_conformational_msm.md) — [#192](https://git.uibcdf.org/MolI/topomt/issues/192) — Determine which associations between topographic features a conformational state model can recover. *(partial, measured)*
 - [`dfnd_dry_tetrahedron_prefilter.md`](dfnd_dry_tetrahedron_prefilter.md) — [#158](https://git.uibcdf.org/MolI/topomt/issues/158) — Test a cheap certificate for skipping dry tetrahedra before constructing the strict DFN. *(partial, measured)*
 - [`dfnd_patch_first_passage.md`](dfnd_patch_first_passage.md) — [#183](https://git.uibcdf.org/MolI/topomt/issues/183) — Qualify equal-patch and free-area walks on the strict DFN, including coplanar overlaps, parallel passages and sealed regions. *(partial, measured)*
-- [`dfnd_prepared_anchor_queries.md`](dfnd_prepared_anchor_queries.md) — [#199](https://git.uibcdf.org/MolI/topomt/issues/199) — Accelerate repeated exact DFND anchor queries on a prepared result. *(partial, reproduced)*
 - [`dfnd_probe_configurational_weights.md`](dfnd_probe_configurational_weights.md) — [#182](https://git.uibcdf.org/MolI/topomt/issues/182) — Bound disjoint probe-center volumes and propagate their uncertainty to chamber weights and entropic free-energy differences. *(partial, measured)*
 - [`dfnd_reference_validation_panel.md`](dfnd_reference_validation_panel.md) — [#76](https://github.com/uibcdf/topomt/issues/76) — Reconcile DFND synthetic reference assumptions and freeze independent validation evidence. *(partial, measured)*
 - [`noarch_distribution_adoption.md`](noarch_distribution_adoption.md) — [#78](https://github.com/uibcdf/topomt/issues/78) — Adopt the distribution policy and a guarded single-file noarch publication route. *(partial, measured)*

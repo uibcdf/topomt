@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (83)
+### Resolved (84)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -47,6 +47,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_periodic_openmm_frames.md`](dfnd_periodic_openmm_frames.md) — [#172](https://git.uibcdf.org/MolI/topomt/issues/172) — Verify finite-hull DFND receiving on imaged periodic OpenMM frames and measure worker scaling. *(resolved, measured)*
 - [`dfnd_periodic_sustained_lysozyme.md`](dfnd_periodic_sustained_lysozyme.md) — [#175](https://git.uibcdf.org/MolI/topomt/issues/175) — Verify staged OpenMM snapshots and measure repeated continuous DFND runs on periodic 2LYZ. *(resolved, measured)*
 - [`dfnd_physical_boundary_refinement.md`](dfnd_physical_boundary_refinement.md) — [#151](https://github.com/uibcdf/topomt/issues/151) — Refine physical boundary patches beyond native whole-face exterior clusters. *(resolved, measured)*
+- [`dfnd_prepared_anchor_queries.md`](dfnd_prepared_anchor_queries.md) — [#199](https://git.uibcdf.org/MolI/topomt/issues/199) — Accelerate repeated exact DFND anchor queries on a prepared result. *(resolved, reproduced)*
 - [`dfnd_python_planar_clipping.md`](dfnd_python_planar_clipping.md) — [#162](https://git.uibcdf.org/MolI/topomt/issues/162) — Reduce rational arithmetic in planar clipping for ordinary Python DFND queries. *(resolved, measured)*
 - [`dfnd_query_gateway.md`](dfnd_query_gateway.md) — [#179](https://github.com/uibcdf/topomt/issues/179) — Validate explicit DFNDQuery objects at the shared public dispatcher. *(resolved, measured)*
 - [`dfnd_radius_model_dispatch.md`](dfnd_radius_model_dispatch.md) — [#171](https://github.com/uibcdf/topomt/issues/171) — Register explicit DFND radius-model validation at the public dispatcher. *(resolved, reproduced)*

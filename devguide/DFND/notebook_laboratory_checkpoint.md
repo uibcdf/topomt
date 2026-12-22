@@ -47,6 +47,13 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Matched lattice through-routes, 21 December 2026.** The
+[transfer](paired_lattice_route_coverage_results.md) finds a short
+confined entrance and a long laterally accessible stretch in both
+original 0.4 Å lattices. The transition bounds overlap. Next compare
+probe-body reach on a confined tube stretch and an exposed stretch of
+the crossing. Keep the measured supports and atom roles explicit.
+
 **Continuous route coverage, 21 December 2026.** The
 [complete-route profiles](route_window_coverage_results.md) use common
 inner and enclosing outer slabs to bound each interval at a probe
@@ -57,11 +64,11 @@ lengths. Refine those bounds if needed and carry the separate probe-body
 and noncoplanar wall-transfer checks forward.
 
 **Repeated exact anchors, 21 December 2026.** The
-[prepared-query study](../pending_proposals/dfnd_prepared_anchor_queries.md)
-validates conservative cell filtering and exact sphere fit in route and
-section queries. The provider locator remains an optional follow-up. Resume
-the route-wide BenchLab work with placement and coverage of windows on a
-verified path.
+[receiving study](../archive/dfnd_prepared_anchor_queries.md) validates
+conservative cell filtering and exact sphere fit in route and section
+queries. The T-Rux locator returned the same incidences within a mixed
+route query. The complete profile showed no repeatable time saving from
+the locator on this workload, so the delivered filters close #199.
 
 **Window scale and terminal roles, 21 December 2026.** The
 [frozen policy and replay](route_window_policy_results.md) use a probe

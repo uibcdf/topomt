@@ -1,7 +1,10 @@
 """Check continuous interval logic independently of the DFND slab solver."""
 
+import gzip
+import json
 from fractions import Fraction as F
 
+from devtools.benchlab import local_exit_reference as local
 from devtools.benchlab.route_window_coverage import _crossing, _partition
 
 
@@ -55,3 +58,23 @@ def test_crossing_samples_the_actual_through_route_and_covers_its_length():
         t = (F(row['start']) + F(row['end'])) / 2
         assert F(row['outer']['station_nm'][0]) == a + t * (b - a)
     assert sum(F(v[0]) for v in profile['lengths_nm'].values()) == b - a
+
+
+def test_paired_lattice_receipt_preserves_openings_and_overlapping_transition_bounds():
+    path = local.ARTIFACTS / 'paired_lattice_route_coverage_v1.json.gz'
+    receipt = json.loads(gzip.decompress(path.read_bytes()))
+    cases = receipt['cases']
+    bounds = []
+    for name, family in (
+        ('pathological_perfect_cube', {'percolating': 1}),
+        ('pathological_jittered_cube', {'channel': 1, 'mouth': 49}),
+    ):
+        case = cases[name]
+        assert case['catalogue']['public_families'] == family
+        assert len(case['openings']) == 49
+        assert len({o['component_id'] for o in case['openings']}) == 1
+        assert all(o['patch_ids'] for o in case['openings'])
+        (transition,) = [r for r in case['intervals'] if r['status'] == 'unresolved']
+        bounds.append([F(transition[k][0]) for k in ('arc_start_nm', 'arc_end_nm')])
+    a, b = bounds
+    assert max(a[0], b[0]) <= min(a[1], b[1])

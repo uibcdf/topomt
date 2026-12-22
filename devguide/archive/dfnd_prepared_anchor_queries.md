@@ -1,13 +1,13 @@
 ---
 summary: Accelerate repeated exact DFND anchor queries on a prepared result.
 issue: https://git.uibcdf.org/MolI/topomt/issues/199
-status: partial
+status: resolved
 opened: 2026-12-21
-closed:
+closed: 2026-12-21
 severity: medium
 verification: reproduced
 area: [dfnd]
-guard: tests/test_dfnd_anchor_index.py
+guard: tests/test_dfnd_anchor_index.py::test_anchor_box_filter_keeps_exact_faces_edges_and_vertices
 normative:
 blocked_by: []
 supersedes: []
@@ -110,15 +110,51 @@ the box-filter variant.
 
 ## Scope and exclusions
 
-The T-Rux locator remains experimental. Reassess its contribution on an
-opt-in mesh with a representative mix of exact binary64 user points and
-rational internal witnesses. If candidate enumeration is then a substantial
-cost, evaluate an optional batch query for intersections with outward
-enclosures of rational points. Require a superset of the intersecting closed
-cells, stable row IDs, coverage at exact shared boundaries, and separate
-setup, footprint and latency measurements. TopoMT can verify its original
-rational witnesses against that superset. [T-Rux #2](https://git.uibcdf.org/MolI/trux/issues/2)
-and [TopoMT #198](https://git.uibcdf.org/MolI/topomt/issues/198) record the existing
+The one-CPU receiving check uses the same public `get_feature_route_access`
+workflow and the same opt-in symbolic T-Rux mesh in both arms. The 125-site
+lattice has 384 tetrahedra on that provider. The route has binary64 user
+vertices and sixteen windows, eight with dyadic parameters and eight with
+denominator 33. The experimental arm uses `locate_incident` for exactly
+representable points and the current conservative boxes for rational
+points. Both arms use the existing exact fit, plane and ownership predicates.
+
+All 124 anchor dictionaries and the complete public profile matched. The
+49 eligible profile anchors and 11 additional controls matched exhaustive
+carrier IDs, exact-zero faces, and hull status. Controls include source
+vertices and one exterior point. The profile digests also match between the
+Python and Rust clipping backends.
+
+| Clipping backend | Filters, profile median | With locator, profile median | Median paired saving | Locator faster |
+| --- | ---: | ---: | ---: | ---: |
+| Python | 1,236 ms | 1,261 ms | −19.5 ms | 3 of 9 |
+| Rust | 1,138 ms | 1,151 ms | −12.7 ms | 4 of 9 |
+
+On the same prepared mesh one eligible anchor took 0.85 to 0.76 ms with
+Python clipping and 0.85 to 0.74 ms with Rust clipping. All eligible
+anchors together took 83 ms in the Python baseline and 48 ms in the Rust
+baseline, so their entire cost accounts for only about 7% and 4% of the
+respective complete profiles. Requesting the locator kept triangulation
+times around 52–54 ms and retained 15,288 bytes. Mapping its rows once cost
+about 1.2 ms and retained 3,072 bytes. The environment was `MolI_dev@3.14`
+with T-Rux 0.1.0 native SHA-256
+`ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774`.
+The isolated Rust clipping build had SHA-256
+`9b250c00b309b999c4c84cae6e409c9fcfd4875c00614ff8859fcc54676f1069`.
+The [timing record](../evidence/trux_anchor_route_profile_2026_12_21.json)
+includes all paired measurements and the common public result digest.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m devtools.benchlab.trux_anchor_profile --repeats 9
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m devtools.benchlab.trux_anchor_profile --backend rust --repeats 9
+```
+
+Keep the delivered boxes and atom bins for this workflow. The experiment
+qualifies the provider's incidence contract for the measured inputs and
+leaves the locator available for separate investigation of workloads with
+more binary64 queries. A conservative box candidate primitive remains
+conditional on an independently measured provider-side bottleneck.
+[T-Rux #2](https://git.uibcdf.org/MolI/trux/issues/2) and
+[TopoMT #198](https://git.uibcdf.org/MolI/topomt/issues/198) record the
 provider and receiving boundaries.
 
 ## Acceptance criteria
