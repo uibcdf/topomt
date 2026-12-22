@@ -1190,7 +1190,10 @@ recovers capacity and join brackets and finite route witnesses. The
 [coplanar wall query](surface_wall_sweep.md#registered-parent-query)
 locates tied surface passes and distinguishes a continuous wall
 from a detached pair linked through the interior. Exact capacity
-peak and throat localization retain their own controls.
+peak and throat localization now pass on the
+[matched-ring axial controls](public_axial_capacity.md), with
+native brackets and two certified paths. Other support geometries
+retain separate qualification.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

@@ -34,6 +34,18 @@ crossings between the two witnesses. In the mesh with buried balls
 those witnesses fall in the same wet region. Both routes verify
 the interior join at the passing radius.
 
+### Localizing both cores and the throat
+
+The [axial capacity query](../../../user/reading_topography.md#locate-a-chamber-peak-and-the-throat-between-chambers)
+recovers the same two peak locations and central throat on both
+triangulations. The ring atoms 4–7 limit the throat. DFND and the
+independent validator connect the chambers at
+`0.21783008588991062 nm` and separate them at
+`0.21783008588991065 nm`, the next representable radius.
+The query returns an axial path and an off-axis detour that crosses
+the same limiting point. The core locations and the throat each
+retain their captured atom and region support.
+
 ## Hop depth peaks at the throat
 
 At 2.15 Å, the narrow middle point belongs to the deepest plateau

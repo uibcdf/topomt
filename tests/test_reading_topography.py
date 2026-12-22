@@ -27,6 +27,29 @@ def run_reader_page(name):
     return namespace
 
 
+def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.tube_core_fields import fixture
+
+    topo, _, (parent,), _ = _capture(fixture(0.215, 'original'), 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = (
+        page.read_text()
+        .split('### Locate a chamber peak and the throat between chambers', 1)[1]
+        .split('\n## ', 1)[0]
+    )
+    fence = '```'
+    block = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = dict(topo=topo, feature_id=parent.feature_id)
+    exec(compile(block, str(page), 'exec'), namespace)
+    result = namespace['capacity']
+    assert result['status'] == 'resolved'
+    assert len(result['cores']) == 2
+    (throat,) = result['throats']
+    assert throat['position_nm'] == ['0', '0', '0']
+    assert len(throat['routes_nm']) == 2
+
+
 def test_wall_reader_example_recovers_both_tied_passes():
     from devtools.benchlab.motif_qualification import _capture
     from devtools.benchlab.surface_pass import fixture

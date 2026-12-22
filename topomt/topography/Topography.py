@@ -776,10 +776,13 @@ class _CapacityEscape(TypedDict):
     opening_ids: list[int]
 
 
-class _CapacityRoute(TypedDict):
-    larger_component_ids: list[int]
+class _FiniteCrossingRoute(TypedDict):
     region_ids: list[int]
     crossings: list[_DepthCrossing]
+
+
+class _CapacityRoute(_FiniteCrossingRoute):
+    larger_component_ids: list[int]
 
 
 class _CapacityJoin(TypedDict):
@@ -830,6 +833,71 @@ class FeatureCapacityMotifs(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class _AxialCoreSupport(TypedDict):
+    probe_radius_nm: float
+    result_key: str
+    component_id: int
+    region_ids: list[int]
+    opening_ids: list[int]
+
+
+class _AxialCapacityCore(TypedDict):
+    core_id: int
+    position_interval_nm: list[list[str]]
+    witness_nm: list[str]
+    capacity_interval_nm: list[str]
+    first_join_capacity_interval_nm: list[str]
+    first_join_throat_indices: list[int]
+    prominence_interval_nm: list[str]
+    probe_bracket_nm: tuple[float, float]
+    atom_indices: list[int]
+    region_ids: list[int]
+    support: _AxialCoreSupport | None
+
+
+class _AxialCapacityCut(TypedDict):
+    result_key: str
+    component_ids: list[int | None]
+    anchor_region_ids: list[list[int]]
+    route: _FiniteCrossingRoute | None
+
+
+class _AxialCapacityThroat(TypedDict):
+    core_ids: list[int]
+    position_nm: list[str]
+    capacity_interval_nm: list[str]
+    atom_indices: list[int]
+    passing_probe_nm: float
+    failing_probe_nm: float
+    passing: _AxialCapacityCut
+    failing: _AxialCapacityCut
+    status: Literal['verified', 'unresolved']
+    routes_nm: list[list[list[str]]]
+
+
+class FeatureAxialCapacity(TypedDict):
+    """Spatially certified adjoining chambers and throats on an axial support."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+    method: Literal['certified_axial_capacity']
+    status: Literal['resolved', 'unresolved', 'unavailable']
+    reason: str | None
+    axis_nm: list[list[str]] | None
+    opening_ids: list[int]
+    contained_atom_indices: list[int]
+    cores: list[_AxialCapacityCore]
+    throats: list[_AxialCapacityThroat]
+
+
 class _WallChartFrame(TypedDict):
     chart_axes: list[int]
     normal_axis: int
@@ -871,14 +939,9 @@ class _WallDepthJoin(TypedDict):
     region_ids: list[int]
 
 
-class _WallInteriorRoute(TypedDict):
-    region_ids: list[int]
-    crossings: list[_DepthCrossing]
-
-
 class _WallInterior(TypedDict):
     status: Literal['connected']
-    route: _WallInteriorRoute
+    route: _FiniteCrossingRoute
     depth_join: _WallDepthJoin | None
 
 
@@ -926,7 +989,7 @@ class _LayerPartition(TypedDict):
 class _LayerInteriorRoute(TypedDict):
     start_anchor: int
     end_anchor: int
-    route: _WallInteriorRoute
+    route: _FiniteCrossingRoute
 
 
 class _LayerGap(TypedDict):
@@ -3466,6 +3529,54 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _feature_depth_motifs(
             self, self.get_feature_by_id(feature_id), depth_cut_hops
+        )
+
+    @_capacity_arguments
+    def get_feature_axial_capacity(
+        self,
+        feature_id: FeatureID,
+        *,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureAxialCapacity:
+        """Certify chamber peaks and throat limits on a matched-ring axis.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet feature from a captured shared-face calculation
+            with two physical openings.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict backend for reprobes on the captured mesh.
+
+        Returns
+        -------
+        FeatureAxialCapacity
+            Spatial and radius enclosures on supports whose matching
+            transverse atom rings certify the axial clearance maximum
+            in each section. Each throat links adjacent capacity cores
+            and includes passing and failing DFN observations. The route
+            witnesses keep the limiting section and the original atom
+            support. Each core includes its first join bounds, prominence
+            and wet component at a probe chosen between them. An unavailable
+            result gives the reason if the geometry cannot establish the
+            axial certificate.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public contract.
+        ValueError
+            The captured feature support is inconsistent.
+
+        Examples
+        --------
+        >>> geometry = topo.get_feature_axial_capacity('CHA-1')  # doctest: +SKIP
+        >>> geometry['throats']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_axial_capacity import _feature_axial_capacity
+
+        return _feature_axial_capacity(
+            self, self.get_feature_by_id(feature_id), backend
         )
 
     @_capacity_arguments

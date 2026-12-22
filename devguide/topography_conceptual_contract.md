@@ -53,6 +53,13 @@ radii of first appearance and first interior join. Lobe identities
 belong to the sweep. Opening lineage, gained exterior access and the
 evidence of finite interior passage are recorded separately.
 
+The [axial capacity query](DFND/public_axial_capacity.md) qualifies
+the same core and throat roles on a matched-ring support. It certifies
+physical locations and capacity bounds, locates the core supports at a
+stated probe and retains the original meshes' passing and failing
+regions. A different triangulation can give different native crossings
+for the same physical throat.
+
 The [surface pass query](../docs/content/user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
 reports wall-height motifs on the declared coplanar support of a wet
 parent. It preserves the wall frame, tied joining passes, positive-area

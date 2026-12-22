@@ -143,6 +143,12 @@ peak RSS below 167 MiB. Python and Rust produced identical
 [replay receipts](../../docs/content/benchlab/synthetic/two_chamber_tube/public_capacity_motifs_v1.json.gz)
 with SHA-256 `918e2279edcb8715ab03d9b1d90e81ea8f40b60c2a3f9122e98cc0e134f650d5`.
 
+The [axial capacity certificate](public_axial_capacity.md) now localizes
+both peaks and the throat on these two meshes, records the native pass
+and fail at adjacent binary64 radii and verifies a second route with
+the same limiting capacity. The sampled query remains available for a
+general parent and an explicit radius sequence.
+
 The focused run passed 54 tests. It included the public reader example,
 the earlier radius-tree replay, a captured lobe whose join lies below
 its sweep, unresolved membership, depth motifs and the channel controls.

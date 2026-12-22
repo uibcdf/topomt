@@ -453,6 +453,36 @@ The [two-chamber tube](../benchlab/synthetic/two_chamber_tube/core_fields.md#cap
 shows two lobes becoming available, opening separately to the
 outside, then joining inside the hull at a smaller probe radius.
 
+### Locate a chamber peak and the throat between chambers
+
+The two-chamber tube has two openings and matching transverse atom
+rings. For this geometry Topography can certify the highest
+clearance in each section, using the chord between the openings.
+The chamber peaks and the limit at the interior throat follow
+from this clearance profile.
+
+```{code-block} python
+capacity = topo.get_feature_axial_capacity(feature_id)
+for core in capacity['cores']:
+    print(core['position_interval_nm'], core['capacity_interval_nm'])
+for throat in capacity['throats']:
+    print(throat['position_nm'], throat['passing_probe_nm'], throat['failing_probe_nm'])
+```
+
+For the tube, the peaks lie at about ±3.23762 Å and the throat is
+at the center, with a limiting radius of 2.17830 Å. Each core
+retains the wet regions at a stated radius between its first join
+and peak, as well as a bound on its prominence. The throat carries
+the atom IDs that limit the passage and the original DFN witnesses
+on the two sides of the radius bracket. `routes_nm` gives
+paths that attain the same limiting capacity, including a checked
+detour in this example. The numeric positions and intervals in this
+result use nm.
+
+Use the [sampled capacity query](#follow-capacity-cores-as-the-probe-radius-changes)
+to inspect capacity on general wet features and the axial certificate
+when its ring and opening conditions are available.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

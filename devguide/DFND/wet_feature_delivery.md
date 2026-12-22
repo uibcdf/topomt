@@ -804,6 +804,13 @@ uses the detected throat to measure both rooms on the matched meshes.
 Retain the split carrier's volume per side and the known terminal
 incidence when testing any transfer to a curved corridor.
 
+The [axial capacity query](public_axial_capacity.md) qualifies both
+peak locations and the throat limit on the same two meshes.
+It retains the sampled component supporting each core and the
+passing and failing native support on either side of the throat
+radius. Use this result with the chamber cut when reviewing
+which extents have the evidence required for a relation.
+
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and
 unassigned regions. Record alternative partitions where the evidence

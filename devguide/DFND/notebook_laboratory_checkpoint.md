@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [layer passage](public_layer_passage.md), [localized wall events](public_wall_events.md), [separator inference and wall-pass motifs](public_wall_separator_inference.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Exact capacity localization, public relations and the catalogue review retain separate acceptance checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [certified axial capacity](public_axial_capacity.md), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [layer passage](public_layer_passage.md), [localized wall events](public_wall_events.md), [separator inference and wall-pass motifs](public_wall_separator_inference.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Public relations, catalogue interpretation and transfer of capacity certificates beyond the matched-ring scope retain separate acceptance checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,17 +47,21 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Axial capacity on matched rings, 21 December 2026.** The
+[public certificate](public_axial_capacity.md) localizes both
+cores and the central throat of the two-chamber tube. The independent
+validator agrees on both meshes at the passing and failing throat
+radii, which are adjacent binary64 values. The physical alternative
+route uses the same limiting point. Review the distinction between
+a core motif and a delimited chamber with its measured extent and
+the supported parent relation, then the catalogue interpretation.
+
 **Wall inference and motifs, 21 December 2026.** The
 [inference query](public_wall_separator_inference.md) resolves the
 separator from two supplied basin tracks and admits a wall-pass
 motif when the event's two atoms bound the joining gap and support
 positive wall area at its wet regions. It retains the paired
 and detached walls as ambiguous sectional alternatives.
-Pick up the remaining [capacity localization](tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
-on the two-chamber tube and its matched meshes. Keep the radius
-bracket, local throat position and competing passage supports as
-separate results under [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
-and [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 
 **Wall events on supplied separators, 21 December 2026.** The
 [public result](public_wall_events.md) isolates the raised-wall
