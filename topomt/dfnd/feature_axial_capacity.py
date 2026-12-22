@@ -14,6 +14,7 @@ from .core._homogeneous import homogeneous
 from .core.axial_capacity import _axial_events, _probe_limits
 from .core.probe_regions import ProbeAtlas, along, height
 from .face_contacts import _checked_graph
+from .feature_axial_chambers import _axial_chambers, _unmeasured_axial_chambers
 from .feature_axial_throat import _nm, _opening_axis, _steric_atoms
 from .feature_section_access import _SectionAccess
 from .point_passage import _adjacency, _path
@@ -104,7 +105,7 @@ def _routes(left, throat, right, transverse, atoms, hull, high):
 
 
 @attributed('component_analysis')
-def _feature_axial_capacity(topo, feature, backend):
+def _feature_axial_capacity(topo, feature, backend, *, include_chambers=False):
     access = _SectionAccess(topo, feature, backend)
     data, parent = access.data, access.parent
     atoms = _steric_atoms(data.network)
@@ -117,6 +118,10 @@ def _feature_axial_capacity(topo, feature, backend):
         cores=[],
         throats=[],
     )
+    if include_chambers:
+        result['chambers'] = _unmeasured_axial_chambers(
+            'requires_resolved_axial_capacity'
+        )
     if len(parent['opening_ids']) != 2:
         return dict(result, status='unavailable', reason='requires_two_openings')
     ends = _opening_axis(
@@ -215,6 +220,8 @@ def _feature_axial_capacity(topo, feature, backend):
                 ),
             )
         )
+    if include_chambers and complete:
+        result['chambers'] = _axial_chambers(access, axis, result, backend)
     return dict(
         result,
         status='resolved' if complete else 'unresolved',

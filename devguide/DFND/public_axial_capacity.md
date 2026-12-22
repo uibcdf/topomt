@@ -134,3 +134,7 @@ Other profiles retain the [sampled capacity query](tube_core_fields.md#registere
 and need a certificate appropriate to their support. Registration
 of a nested feature requires its independently delimited extent
 and a supported relation to the parent.
+
+The [chamber option](axial_chamber_motifs.md) uses the same
+physical throat to return both clipped motifs at the captured
+probe, their original mouths and the intervening portal.

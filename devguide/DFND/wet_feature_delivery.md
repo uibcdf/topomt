@@ -809,7 +809,11 @@ peak locations and the throat limit on the same two meshes.
 It retains the sampled component supporting each core and the
 passing and failing native support on either side of the throat
 radius. Use this result with the chamber cut when reviewing
-which extents have the evidence required for a relation.
+which extents have the evidence required for a relation. On the
+[two-chamber readback](axial_chamber_motifs.md), both parts at the
+captured probe have independently checked volumes, terminal mouths
+and one shared interior portal. The parent query returns their
+connected extents and shared carrier fractions as motifs.
 
 **Done when** the study scores location, missed and excess volume,
 incident openings and false branches separately. Retain shared and

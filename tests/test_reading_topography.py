@@ -48,6 +48,12 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     (throat,) = result['throats']
     assert throat['position_nm'] == ['0', '0', '0']
     assert len(throat['routes_nm']) == 2
+    chambers = section.split('### Measure the two chambers at the captured probe', 1)[1]
+    block = chambers.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    readback = namespace['chambers']
+    assert readback['status'] == 'resolved'
+    assert len(readback['motifs']) == 2
 
 
 def test_wall_reader_example_recovers_both_tied_passes():

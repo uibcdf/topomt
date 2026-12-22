@@ -46,6 +46,21 @@ The query returns an axial path and an off-axis detour that crosses
 the same limiting point. The core locations and the throat each
 retain their captured atom and region support.
 
+### Measuring each chamber at a 2.15 Å probe
+
+The [chamber option](../../../user/reading_topography.md#measure-the-two-chambers-at-the-captured-probe)
+places a section through the certified throat. The free patch
+has area **0.003209507 Å²** and joins two connected rooms, each
+with a probe-center volume of **7.923815790 Å³** and its own
+original mouth. Independent clipped models verify both volumes
+and locate the portal and mouth on distinct boundary patches
+of each room.
+
+In the twelve-site mesh every wet region contributes to one room.
+The mesh with buried atoms has one wet region that straddles the
+cut. It contributes **0.004265520 Å³** to each room. The physical
+volumes and portal area agree across the two meshes.
+
 ## Hop depth peaks at the throat
 
 At 2.15 Å, the narrow middle point belongs to the deepest plateau

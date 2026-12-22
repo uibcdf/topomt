@@ -1195,6 +1195,13 @@ peak and throat localization now pass on the
 native brackets and two certified paths. Other support geometries
 retain separate qualification.
 
+The [axial chamber readback](axial_chamber_motifs.md) delivers
+the two clipped motifs from that throat, with their core
+association, original mouths and shared interior portal.
+Both volumes and the portal area are independently checked.
+A registered relation for a nested chamber follows the
+[public relation review](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
+
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |
 | Chamber core by probe capacity | The connected region around a local clearance maximum at a stated radius above its join with a neighboring lobe. Return its spatial support, peak or plateau, joining radius and prominence (peak minus join, in Å), with bounds. If the sweep ends before a join, report the observed interval. |

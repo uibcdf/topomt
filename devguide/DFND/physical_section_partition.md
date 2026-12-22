@@ -56,6 +56,11 @@ reproduces the independent left and right bounds. The clipped
 parts are evaluations on a parent. Nested feature registration
 requires the spatial relation and family checks under #37 and #38.
 
+The [axial chamber delivery](axial_chamber_motifs.md) uses that
+partition at a certified single throat and returns both
+connected rooms as parent motifs. Each keeps the original mouth
+and core witness. The selected portal keeps its free area.
+
 ## Verify against a separate construction
 
 The reference starts from verified full-hull power cells. For each

@@ -483,6 +483,27 @@ Use the [sampled capacity query](#follow-capacity-cores-as-the-probe-radius-chan
 to inspect capacity on general wet features and the axial certificate
 when its ring and opening conditions are available.
 
+### Measure the two chambers at the captured probe
+
+Set `include_chambers=True` to cut the supported channel through
+its certified throat. Each chamber motif includes its original
+mouth, wet-region contributions and probe-center volume. The
+interior portal reports the free area at the cut.
+
+```{code-block} python
+chambers = topo.get_feature_axial_capacity(feature_id, include_chambers=True)['chambers']
+if chambers['status'] == 'resolved':
+    for chamber in chambers['motifs']:
+        print(chamber['mouth_id'], chamber['volume_interval'])
+    print(chambers['portal']['area_interval'])
+```
+
+For the two-chamber tube at 2.15 Å, both rooms have a volume of
+about 7.92382 Å³, and the interior portal has an area of about
+0.00320951 Å². `shared_region_ids` identifies native wet regions
+that contribute volume to both sides. The chamber motifs belong to
+the channel and to this probe, frame and section.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

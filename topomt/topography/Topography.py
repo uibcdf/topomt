@@ -875,6 +875,43 @@ class _AxialCapacityThroat(TypedDict):
     routes_nm: list[list[list[str]]]
 
 
+class _AxialChamberSection(TypedDict):
+    position_nm: list[str]
+    normal: list[str]
+    status: Literal['separating', 'bypass', 'unavailable']
+    part_count: int
+    portal_count: int
+
+
+class _AxialChamberPortal(_SectionPortal):
+    portal_id: int
+    core_ids: list[int]
+    limiting_atom_indices: list[int]
+    area_interval: tuple[Any, Any]
+
+
+class _AxialChamberMotif(TypedDict):
+    kind: Literal['chamber']
+    part_id: int
+    core_id: int
+    side: Literal['negative', 'positive']
+    witness_nm: list[str]
+    core_witness_nm: list[str]
+    opening_id: int
+    mouth_id: FeatureID | None
+    volume_interval: tuple[Any, Any]
+    regions: dict[int, tuple[Any, Any]]
+
+
+class _AxialChambers(TypedDict):
+    status: Literal['resolved', 'unresolved', 'unavailable']
+    reason: str | None
+    section: _AxialChamberSection | None
+    portal: _AxialChamberPortal | None
+    motifs: list[_AxialChamberMotif]
+    shared_region_ids: list[int]
+
+
 class FeatureAxialCapacity(TypedDict):
     """Spatially certified adjoining chambers and throats on an axial support."""
 
@@ -896,6 +933,7 @@ class FeatureAxialCapacity(TypedDict):
     contained_atom_indices: list[int]
     cores: list[_AxialCapacityCore]
     throats: list[_AxialCapacityThroat]
+    chambers: NotRequired[_AxialChambers]
 
 
 class _WallChartFrame(TypedDict):
@@ -3537,6 +3575,7 @@ class Topography(Mapping[str, BaseFeature]):
         feature_id: FeatureID,
         *,
         backend: Literal['auto', 'python', 'rust'] = 'auto',
+        include_chambers: bool = False,
     ) -> FeatureAxialCapacity:
         """Certify chamber peaks and throat limits on a matched-ring axis.
 
@@ -3547,6 +3586,9 @@ class Topography(Mapping[str, BaseFeature]):
             with two physical openings.
         backend : {'auto', 'python', 'rust'}, default 'auto'
             Strict backend for reprobes on the captured mesh.
+        include_chambers : bool, default False
+            For a verified single throat, measure two connected rooms and
+            the intervening free patch at the original probe.
 
         Returns
         -------
@@ -3560,6 +3602,10 @@ class Topography(Mapping[str, BaseFeature]):
             and wet component at a probe chosen between them. An unavailable
             result gives the reason if the geometry cannot establish the
             axial certificate.
+            The optional chamber motifs carry clipped region volumes, the
+            original physical opening and registered mouth, when present.
+            The shared interior patch carries its free area. Chamber
+            qualification has its own status and reason.
 
         Raises
         ------
@@ -3576,7 +3622,10 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.feature_axial_capacity import _feature_axial_capacity
 
         return _feature_axial_capacity(
-            self, self.get_feature_by_id(feature_id), backend
+            self,
+            self.get_feature_by_id(feature_id),
+            backend,
+            include_chambers=include_chambers,
         )
 
     @_capacity_arguments

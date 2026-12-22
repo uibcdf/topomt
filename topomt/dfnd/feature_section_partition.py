@@ -11,6 +11,7 @@ from topomt._ackredit import attributed
 from ._anchor import _coordinates_nm, locate_anchor
 from ._component_graph import _partition
 from .core._homogeneous import cartesian, homogeneous
+from .core.opening_area import _planar_integrals
 from .core.probe_regions import _cap
 from .core.region_volume import _facets, _partition_integrals, _power_parts
 from .core.section_partition import SectionAtlas, plane_value, solid_clip
@@ -18,6 +19,7 @@ from .face_contacts import _checked_graph
 from .feature_depth import _parent
 from .feature_volume import _outward, _wet_carriers
 from .identity import _digest
+from .opening_areas import _measurement
 
 
 def _normal(normal):
@@ -148,7 +150,7 @@ def _with_volumes(geometry, data, graph, component, parts, sectors):
     return measured
 
 
-def _original_locator(data, graph, atlas):
+def _original_locator(data, graph, atlas, *, backend='auto'):
     opening_by_patch = {
         pid: opening['id']
         for opening in graph['openings']
@@ -158,7 +160,9 @@ def _original_locator(data, graph, atlas):
     @cache
     def locate(point):
         hit = locate_anchor(
-            data, puw.quantity([F(v, atlas.scale) for v in point], 'nm')
+            data,
+            puw.quantity([F(v, atlas.scale) for v in point], 'nm'),
+            backend=backend,
         )
         if hit['component_id'] is None:
             raise ArithmeticError('A clipped witness has no unique original DFND owner')
@@ -171,7 +175,16 @@ def _original_locator(data, graph, atlas):
 
 
 @attributed('component_analysis')
-def _feature_section_partition(data, feature, position, normal, include_volumes):
+def _feature_section_partition(
+    data,
+    feature,
+    position,
+    normal,
+    include_volumes,
+    *,
+    include_portal_area=False,
+    backend='auto',
+):
     graph, key = _checked_graph(data)
     _, component = _parent(data, feature)
     p, normal = _coordinates_nm(position), _normal(normal)
@@ -194,7 +207,7 @@ def _feature_section_partition(data, feature, position, normal, include_volumes)
         remaining_components=[],
         source_attribution=data.attribution,
     )
-    anchor = locate_anchor(data, position)
+    anchor = locate_anchor(data, position, backend=backend)
     if anchor['component_id'] != component['id'] or anchor['hull'] != 'interior':
         return dict(
             summary, status='unavailable', reason='requires_free_interior_station'
@@ -205,7 +218,7 @@ def _feature_section_partition(data, feature, position, normal, include_volumes)
     scaled = tuple(v * atlas.scale for v in p)
     planes, sides, section = geometry.cut(scaled, normal)
     offsets = (0, len(sides[0].groups))
-    locate = _original_locator(data, graph, atlas)
+    locate = _original_locator(data, graph, atlas, backend=backend)
 
     parts, owners = {}, {}
     for side, plane, first, label in zip(
@@ -253,6 +266,12 @@ def _feature_section_partition(data, feature, position, normal, include_volumes)
         raise ArithmeticError(
             'Restoring the selected section does not recover the parent'
         )
+    if include_portal_area:
+        polygon = geometry.plane_polygon(planes[0])
+        areas, _ = _planar_integrals(atlas, polygon, section)
+        portals[selected]['area_interval'] = _measurement(areas[selected_witness])[
+            'interval'
+        ]
     if include_volumes:
         _with_volumes(
             geometry,

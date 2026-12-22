@@ -60,6 +60,14 @@ stated probe and retains the original meshes' passing and failing
 regions. A different triangulation can give different native crossings
 for the same physical throat.
 
+The [measured axial chambers](DFND/axial_chamber_motifs.md)
+are local motifs on that same parent. Their identities combine
+the capture, the certified cut and their connected side support.
+Each carries its own region-volume intersections and incidence
+to the parent channel's registered mouth. Shared original wet
+regions can contribute to both motifs. Their common interior
+portal has geometric area and incidence to both chambers.
+
 The [surface pass query](../docs/content/user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
 reports wall-height motifs on the declared coplanar support of a wet
 parent. It preserves the wall frame, tied joining passes, positive-area

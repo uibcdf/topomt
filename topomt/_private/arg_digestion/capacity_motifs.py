@@ -24,8 +24,20 @@ def _sweep_radii(value, caller=None):
     return _radii(value, caller=caller)
 
 
+def _include_chambers(value, caller=None):
+    if type(value) is bool:
+        return value
+    raise ArgumentError(
+        arg_name='include_chambers',
+        value=value,
+        caller=caller,
+        reason='Expected a boolean.',
+    )
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'probe_radii': _sweep_radii,
+    'include_chambers': _include_chambers,
     'backend': _backend,
 }
