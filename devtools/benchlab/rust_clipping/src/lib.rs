@@ -57,30 +57,47 @@ fn left_turn(a: &Point, b: &Point, c: &Point, i: usize, j: usize) -> bool {
     dx * (&c[j] * &a[3] - &a[j] * &c[3]) > dy * (&c[i] * &a[3] - &a[i] * &c[3])
 }
 
-fn section_polygon(points: BTreeSet<Point>, plane: &Plane) -> Vec<Point> {
-    let mut ordered: Vec<_> = points.into_iter().collect();
+fn section_polygon(points: &[Point], mut ordered: Vec<usize>, plane: &Plane) -> Vec<usize> {
     if ordered.len() < 3 {
+        ordered.sort_unstable_by(|&a, &b| points[a].cmp(&points[b]));
         return ordered;
     }
     let omit = (0..3).max_by_key(|&axis| plane[axis].abs()).unwrap();
     let i = (omit + 1) % 3;
     let j = (omit + 2) % 3;
-    ordered.sort_by(|a, b| coord_cmp(a, b, i).then_with(|| coord_cmp(a, b, j)));
-    fn half<'a>(order: impl Iterator<Item = &'a Point>, i: usize, j: usize) -> Vec<&'a Point> {
+    ordered.sort_unstable_by(|&a, &b| {
+        let (a, b) = (&points[a], &points[b]);
+        coord_cmp(a, b, i)
+            .then_with(|| coord_cmp(a, b, j))
+            .then_with(|| a.cmp(b))
+    });
+    fn half(
+        points: &[Point],
+        order: impl Iterator<Item = usize>,
+        i: usize,
+        j: usize,
+    ) -> Vec<usize> {
         let mut hull = Vec::new();
-        for p in order {
-            while hull.len() >= 2 && !left_turn(hull[hull.len() - 2], hull[hull.len() - 1], p, i, j)
+        for id in order {
+            while hull.len() >= 2
+                && !left_turn(
+                    &points[hull[hull.len() - 2]],
+                    &points[hull[hull.len() - 1]],
+                    &points[id],
+                    i,
+                    j,
+                )
             {
                 hull.pop();
             }
-            hull.push(p);
+            hull.push(id);
         }
         hull.pop();
         hull
     }
-    let mut boundary = half(ordered.iter(), i, j);
-    boundary.extend(half(ordered.iter().rev(), i, j));
-    boundary.into_iter().cloned().collect()
+    let mut boundary = half(points, ordered.iter().copied(), i, j);
+    boundary.extend(half(points, ordered.into_iter().rev(), i, j));
+    boundary
 }
 
 fn append_distinct(polygon: &mut Vec<Point>, p: &Point) {
@@ -122,59 +139,125 @@ fn cut_polygon(faces: &mut Faces, plane: &Plane) {
     }
 }
 
-fn cut_spatial(
-    faces: &mut Faces,
-    plane: &Plane,
-    mut intersect: impl FnMut(&Point, &Point, &BigInt, &BigInt) -> Point,
-) {
-    let mut values = HashMap::new();
-    for p in faces.iter().flatten() {
-        let id = values.len();
-        values.entry(p).or_insert_with(|| (id, evaluate(plane, p)));
+struct SpatialCell {
+    points: Vec<Point>,
+    faces: Vec<Vec<usize>>,
+}
+
+impl SpatialCell {
+    fn new(domain: &[Vec<Point>]) -> Self {
+        let mut points = Vec::new();
+        let mut known = HashMap::new();
+        let faces = domain
+            .iter()
+            .map(|face| {
+                face.iter()
+                    .map(|p| {
+                        *known.entry(p).or_insert_with(|| {
+                            let id = points.len();
+                            points.push(p.clone());
+                            id
+                        })
+                    })
+                    .collect()
+            })
+            .collect();
+        Self { points, faces }
     }
-    if values.values().all(|(_, h)| !h.is_positive()) {
-        return;
-    }
-    if values.values().all(|(_, h)| h.is_positive()) {
-        faces.clear();
-        return;
-    }
-    let mut retained = Vec::new();
-    let mut section = BTreeSet::new();
-    let mut intersections = HashMap::new();
-    for face in faces.iter() {
-        let mut polygon = Vec::new();
-        let mut a = face.last().unwrap();
-        for b in face {
-            let (a_id, u) = &values[a];
-            let (b_id, v) = &values[b];
-            if crosses(u, v) {
-                // Adjacent facets often traverse the same edge in reverse.
-                // A strict sign change gives one point for this edge and plane.
-                let edge = (*a_id.min(b_id), *a_id.max(b_id));
-                let p = intersections.entry(edge).or_insert_with(|| {
-                    let p = intersect(a, b, u, v);
-                    section.insert(p.clone());
-                    p
-                });
-                append_distinct(&mut polygon, p);
-            }
-            if !v.is_positive() {
-                append_distinct(&mut polygon, b);
-                if v.is_zero() {
-                    section.insert(b.clone());
+
+    fn cut(
+        &mut self,
+        plane: &Plane,
+        mut intersect: impl FnMut(&Point, &Point, &BigInt, &BigInt) -> Point,
+    ) {
+        let mut values = vec![None; self.points.len()];
+        for &id in self.faces.iter().flatten() {
+            values[id].get_or_insert_with(|| evaluate(plane, &self.points[id]));
+        }
+        if values.iter().flatten().all(|h| !h.is_positive()) {
+            return;
+        }
+        if values.iter().flatten().all(|h| h.is_positive()) {
+            self.faces.clear();
+            return;
+        }
+
+        let mut retained = Vec::new();
+        // Seed the cap with exact contacts. Even after a degenerate cut,
+        // distinct edges that produce the same point must share its ID.
+        let mut section: Vec<usize> = values
+            .iter()
+            .enumerate()
+            .filter_map(|(i, h)| h.as_ref().is_some_and(BigInt::is_zero).then_some(i))
+            .collect();
+        let mut intersections = HashMap::new();
+        for face in &self.faces {
+            let mut polygon = Vec::new();
+            let mut a = *face.last().unwrap();
+            for &b in face {
+                let u = values[a].as_ref().unwrap();
+                let v = values[b].as_ref().unwrap();
+                if crosses(u, v) {
+                    let edge = (a.min(b), a.max(b));
+                    let id = *intersections.entry(edge).or_insert_with(|| {
+                        let p = intersect(&self.points[a], &self.points[b], u, v);
+                        if let Some(&id) = section.iter().find(|&&i| self.points[i] == p) {
+                            return id;
+                        }
+                        let id = self.points.len();
+                        self.points.push(p);
+                        section.push(id);
+                        id
+                    });
+                    if !polygon.contains(&id) {
+                        polygon.push(id);
+                    }
                 }
+                if !v.is_positive() && !polygon.contains(&b) {
+                    polygon.push(b);
+                }
+                a = b;
             }
-            a = b;
+            if !polygon.is_empty() {
+                retained.push(polygon);
+            }
         }
-        if !polygon.is_empty() {
-            retained.push(polygon);
+        if !section.is_empty() {
+            retained.push(section_polygon(&self.points, section, plane));
+        }
+        self.faces = retained;
+        if self.points.len() > 2 * self.faces.iter().map(Vec::len).sum::<usize>() {
+            self.points = Self::retain_points(&self.points, &mut self.faces);
         }
     }
-    if !section.is_empty() {
-        retained.push(section_polygon(section, plane));
+
+    fn retain_points(points: &[Point], faces: &mut [Vec<usize>]) -> Vec<Point> {
+        let mut indices = vec![None; points.len()];
+        let mut used = Vec::new();
+        for id in faces.iter_mut().flatten() {
+            *id = *indices[*id].get_or_insert_with(|| {
+                let new_id = used.len();
+                used.push(points[*id].clone());
+                new_id
+            });
+        }
+        used
     }
-    *faces = retained;
+
+    fn skeleton(mut self) -> Skeleton {
+        let points = Self::retain_points(&self.points, &mut self.faces);
+        let mut edges = BTreeSet::new();
+        for face in &self.faces {
+            let mut previous = *face.last().unwrap();
+            for &current in face {
+                if previous != current {
+                    edges.insert((previous.min(current), previous.max(current)));
+                }
+                previous = current;
+            }
+        }
+        (points, edges.into_iter().collect())
+    }
 }
 
 fn facets(corners: &[Point], spatial: bool) -> Faces {
@@ -194,13 +277,19 @@ fn facets(corners: &[Point], spatial: bool) -> Faces {
 }
 
 fn clip_owner(domain: &[Vec<Point>], cuts: &[Plane], spatial: bool) -> Skeleton {
+    if spatial {
+        let mut cell = SpatialCell::new(domain);
+        for plane in cuts {
+            cell.cut(plane, intersection);
+            if cell.faces.is_empty() {
+                return (vec![], vec![]);
+            }
+        }
+        return cell.skeleton();
+    }
     let mut cell = domain.to_vec();
     for plane in cuts {
-        if spatial {
-            cut_spatial(&mut cell, plane, intersection);
-        } else {
-            cut_polygon(&mut cell, plane);
-        }
+        cut_polygon(&mut cell, plane);
         if cell.is_empty() {
             return (vec![], vec![]);
         }
@@ -365,9 +454,9 @@ mod tests {
             point(0, 1, 0, 1),
             point(0, 0, 1, 1),
         ];
-        let mut domain = facets(&corners, true);
+        let mut cell = SpatialCell::new(&facets(&corners, true));
         let mut constructions = Vec::new();
-        cut_spatial(&mut domain, &point(2, 0, 0, 1), |a, b, u, v| {
+        cell.cut(&point(2, 0, 0, 1), |a, b, u, v| {
             let p = intersection(a, b, u, v);
             constructions.push(p.clone());
             p
@@ -377,7 +466,13 @@ mod tests {
             constructions,
             [point(1, 0, 0, 2), point(1, 0, 1, 2), point(1, 1, 0, 2)]
         );
-        let mut cap = domain.last().unwrap().clone();
+        let mut cap: Vec<_> = cell
+            .faces
+            .last()
+            .unwrap()
+            .iter()
+            .map(|&i| cell.points[i].clone())
+            .collect();
         cap.sort();
         assert_eq!(cap, constructions);
     }
@@ -395,5 +490,25 @@ mod tests {
         assert_eq!(vertices, vec![point(0, 0, 0, 1)]);
         assert!(edges.is_empty());
         assert!(clip_owner(&faces, &[point(1, 1, 1, -1)], true).0.is_empty());
+    }
+
+    #[test]
+    fn successive_spatial_cuts_retain_existing_rational_vertices_in_order() {
+        let corners = [
+            point(0, 0, 0, 1),
+            point(1, 0, 0, 1),
+            point(0, 1, 0, 1),
+            point(0, 0, 1, 1),
+        ];
+        let cuts = [
+            point(2, 0, 0, 1),
+            point(0, 0, 1, 0),
+            point(-2, 0, 0, -1),
+            point(0, 3, 0, 1),
+        ];
+        assert_eq!(
+            clip_owner(&facets(&corners, true), &cuts, true),
+            (vec![point(1, 0, 0, 2), point(3, 2, 0, 6)], vec![(0, 1)])
+        );
     }
 }

@@ -96,8 +96,10 @@ return to SciPy. The earlier 3PTB, 5CNA and 2LYZ studies give the separate
 prototype comparisons. A longer frame sequence and held-out tied meshes
 remain useful for qualification. Keep the incident locator and final
 cospherical labels as separate receiving experiments under T-Rux #2 and #3.
-The next measured runtime target is local strict partition construction in
-TopoMT. This case gives no new provider request for T-Rux.
+The [strict spatial clipping follow-up](indexed_spatial_clipping_2026_12_21.md)
+reduces repeated native work within local partitions and compares the raw
+wet and dry results and public registrations on fixed SciPy meshes.
+The 2PK4 case gives no new provider request for T-Rux.
 
 The focused Python 3.14 run passed 99 tests. Ruff and both offline report
 checks passed. Targeted mypy passed on the new modules and configuration.

@@ -925,6 +925,14 @@ original openings and public result for the archived frame. Complete-query
 timings overlap. Retain Qhull as the operational reference and keep
 provider-specific location and face labels as separate receiving studies.
 
+**Strict spatial clipping, 2026-12-21.** The
+[native replay](indexed_spatial_clipping_2026_12_21.md) keeps vertex IDs
+across the successive planes of a spatial power cell. Raw wet, dry and
+public fingerprints match on 1CRN and 2LYZ. Median strict query latency
+fell by about 4% on both pinned SciPy meshes with one worker. The next
+runtime comparison should distinguish native planar support cost from
+spatial support and retain the original synthetic topology controls.
+
 **Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
 found 68 matching tetrahedron inventories and nine explicit ties.
 The [second snapshot](tetrarex_symbolic_replay.md) resolved all 77
