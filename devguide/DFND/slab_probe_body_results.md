@@ -65,3 +65,8 @@ Both produced the same [archive](../../docs/content/benchlab/synthetic/artifacts
 SHA-256 `428b72e243e78458431c94dc172a9aa6ba2ff8c43a8dd8fcc06fcc032ce7d33b`.
 The focused route, section, shore, atom-contact and reporting suite passed
 78 tests. Ruff, targeted mypy and the offline report indexes passed.
+The earlier wall and structural-shore archive also reproduced byte for
+byte. The serial Sphinx build at `2906375c` passed with warnings treated
+as errors, using documentation extensions available from the local
+`topomt-dev` prefix. Site verification covered 549 pages and 240,267
+local links. The generated download matched the checked-in archive.
