@@ -47,6 +47,15 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Continuous route coverage, 21 December 2026.** The
+[complete-route profiles](route_window_coverage_results.md) use common
+inner and enclosing outer slabs to bound each interval at a probe
+diameter. The through-route stays laterally confined in the dense tube,
+opens sideways in the middle of the crossing and has continuous upward
+access in the groove. The lattice controls preserve unresolved transition
+lengths. Refine those bounds if needed and carry the separate probe-body
+and noncoplanar wall-transfer checks forward.
+
 **Repeated exact anchors, 21 December 2026.** The
 [prepared-query study](../pending_proposals/dfnd_prepared_anchor_queries.md)
 validates conservative cell filtering and exact sphere fit in route and

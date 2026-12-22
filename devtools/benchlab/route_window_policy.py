@@ -176,10 +176,19 @@ class _WindowStudy:
         )
 
     def window(self, station, requested):
-        access, axis = self.access, self.axis
+        axis = self.axis
         lo, hi = requested
         bounds = (max(lo, self.lower), min(hi, self.upper))
         limits = [along(station, self.normal, p - station[axis]) for p in bounds]
+        return dict(
+            self.oriented_window(station, self.normal, limits),
+            requested_nm=list(map(str, requested)),
+            effective_nm=list(map(str, bounds)),
+            truncated=bounds != requested,
+        )
+
+    def oriented_window(self, station, normal, limits):
+        access = self.access
         position = access.scaled(station)
         hit = access.locate(position)
         if (
@@ -190,9 +199,9 @@ class _WindowStudy:
             raise ValueError(
                 'The declared window requires a free interior station on the parent'
             )
-        _, caps = _slab(self.normal, station, limits, access.atlas)
+        _, caps = _slab(normal, station, limits, access.atlas)
         groups, selected, _ = _pieces(
-            access.atlas, access.hull[1], position, self.normal, caps, False
+            access.atlas, access.hull[1], position, normal, caps, False
         )
         points = groups[selected]
         kept = {}
@@ -220,9 +229,6 @@ class _WindowStudy:
             status = 'terminal_only' if any(counts.values()) else 'no_hull_access'
         return dict(
             status=status,
-            requested_nm=list(map(str, requested)),
-            effective_nm=list(map(str, bounds)),
-            truncated=bounds != requested,
             piece_count=len(groups),
             caps_reached=[
                 label
@@ -314,7 +320,7 @@ def _lattice_control(step, backend):
     return dict(study.report(station, rows), terminal_only_control=tip)
 
 
-def _transfer(backend):
+def _transfer_inputs():
     fixture = json.loads(local._checked_bytes(TRANSFER, TRANSFER_SHA))
     steps = tuple(map(F, fixture['grid_steps']))
     indices = fixture['indices_each_axis']
@@ -329,8 +335,14 @@ def _transfer(backend):
         probe,
         domain=Box(point([-v for v in steps]), point(steps)),
     ).with_center_hull()
-    topo, _, (parent,), _ = _capture(model, backend)
     route = [point(list(map(F, fixture[k]))) for k in ('route_start', 'route_end')]
+    return fixture, model, route
+
+
+def _transfer(backend):
+    fixture, model, route = _transfer_inputs()
+    radius, probe = model.atoms[0].radius, model.probe
+    topo, _, (parent,), _ = _capture(model, backend)
     study = _WindowStudy(topo, parent, model, 0, backend, _axis_ends(model, 0), route)
     station = point(list(map(F, fixture['station'])))
     rows = study.at_scales(station)

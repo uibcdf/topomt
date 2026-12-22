@@ -15,6 +15,16 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Continuous coverage on supplied routes, 21 December 2026.** The
+[route-wide bounds](../DFND/route_window_coverage_results.md) certify
+lateral confinement over the entire 20.49 Å tube route and lateral exit
+throughout the groove transect. In the crossing they isolate a central
+exit interval and two transitions with explicit unresolved lengths.
+The complete cubic and reserved rectangular lattice profiles preserve
+narrow negative controls within their unresolved intervals. Local probe
+body reach and transfer to the original pair of displaced and regular
+lattices remain separate from these route-center bounds.
+
 **Hierarchy agreed with the maintainer, 16 December 2026.** Use
 [finite passage and local confinement](../DFND/taxonomy_architecture_decision.md#passage-and-confinement)
 as compatible observations. Preserve the native families and opening

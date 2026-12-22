@@ -213,6 +213,37 @@ reported separately.
 includes the original hull witnesses, requested and effective windows,
 terminal facets and independent paths or coverage bounds.
 
+## Where along a route is there a side exit?
+
+Move a window one probe diameter wide along a checked route. For each
+stretch, use a smaller slab common to every window position. A side exit
+within that slab is reachable from everywhere on the stretch. A larger
+slab contains every window over the stretch. If that whole slab has no
+side exit, all those window positions are laterally confined. We keep the
+remaining stretches unresolved after two rounds of subdivision.
+
+| Route | Length (Å) | Laterally confined (Å) | Lateral escape (Å) | Unresolved (Å) |
+| --- | ---: | ---: | ---: | ---: |
+| Narrow dense tube | 20.49 | 20.49 | 0 | 0 |
+| Surface groove transect | 9 | 0 | 9 | 0 |
+| Four-arm crossing, west to east | 15 | 12.19 | 2.34 | 0.47 |
+| Cubic lattice at 0.625 Å | 10 | 0 | 10 | 0 |
+| Cubic lattice at 1.875 Å | 10 | 0 | 8.33 | 1.67 |
+| Rectangular lattice at 1.25 Å | 12.5 | 0 | 11.25 | 1.25 |
+
+The tube can reach its physical ends while remaining laterally confined
+throughout the route. In the crossing, the central 2.34 Å with lateral
+access lies between two confined stretches, with 0.23 Å unresolved at
+each transition. In the rectangular lattice, the independently known
+confined band at the center is about 0.077 Å wide. It lies within the
+unresolved range of the chosen refinement. The center of the 1.875 Å
+cubic lattice is a tangent case with no finite confined span at that
+location.
+
+{download}`Route-wide confinement and lateral escape profiles <artifacts/local_exits_v1/route_window_coverage_v1.json.gz>`
+includes exact length bounds, checked windows, their original hull
+witnesses, and the start and end of each interval along the route.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

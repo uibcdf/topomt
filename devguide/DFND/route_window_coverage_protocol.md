@@ -6,8 +6,8 @@ Use the existing physical terminal facet assignments and one probe diameter
 as the primary window width. Verify every segment of the supplied polyline
 against the independent all-atom model inside the atomic-center hull. Use
 each straight leg as the slab normal. Report arclength per leg and keep
-orientation changes at vertices explicit. The lengths cover the route;
-isolated turns and endpoints have no assigned pointwise label.
+orientation changes at vertices explicit. The lengths cover the route
+and leave isolated turns and endpoints without a pointwise label.
 
 For each nonzero leg parameterized from 0 to 1, let `h` be the probe radius
 in units of leg length. Use `ceil(1/h_lower)` equal initial intervals. For
