@@ -114,6 +114,9 @@ the three data files to explore them in Jupyter.
 These synthetic fixtures isolate side access. The study includes no
 external detector comparison. For a bent route through an enclosed tube,
 see the [narrow straight tube](../straight_tube_narrow_dense/index.md).
+The [diffusion follow-up](diffusive_clock.md) uses the fully enclosed
+square passage to compare exit times on the strict DFN with an independent
+spatial calculation.
 
 ```{toctree}
 :hidden:
@@ -124,4 +127,5 @@ dfnd
 wall_fraction_protocol
 directions_protocol
 inspect_boundaries
+diffusive_clock
 ```

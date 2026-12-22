@@ -58,6 +58,11 @@ in the box at each probe. The {download}`reference results <reference_v1.json>`
 give the region owning each chamber and opening, the three axial segment
 checks, and the model and topology certificate hashes.
 
+At a probe radius of 2.03125 Å this geometry also serves as the held-out
+[diffusion clock control](../square_window_passage/diffusive_clock.md).
+The test compares both mouth outcomes and exit times on the original
+and buried-atom triangulations.
+
 ## What DFND observes
 
 Both strict backends reproduce all four rows, including the owner of each

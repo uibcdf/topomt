@@ -95,3 +95,54 @@ or entry-resolved states on that geometry.
 ```bash
 python -m devtools.benchlab.diffusive_interval diffusive_interval.json
 ```
+
+## Paired tube experiment, 22 December 2026
+
+The [frozen protocol](../evidence/dfnd_tube_clock_v1/protocol.md) holds
+diffusivity, five axial preparations and scoring thresholds fixed. The
+fully confined square-window passage is the primary tube. The
+two-chamber tube at 2.03125 Å is the held-out case. The independent
+Cartesian diffusion reference uses all-atom point and segment checks,
+reflecting steric boundaries and both absorbing end planes. The
+[symmetry refinement](../evidence/dfnd_tube_clock_v1/symmetry_refinement.md)
+preserves the same equations and physical preparations in a smaller
+lattice.
+
+Both references meet the prescribed successive-grid criterion. The
+maximum relative change in mean exit time was 2.61% in the straight
+tube and 0.89% in the held-out tube. The final levels had 167,328
+transient sites representing 606,267 sites at 1/512 nm for the straight
+tube and 375,491 sites at 1/256 nm for the held-out tube. These
+checks measure grid sensitivity under the chosen reflecting-boundary
+discretization.
+
+| Strict DFN clock | Worst mean-time error, straight | Worst mean-time error, held out | Worst exit-probability error, both tubes |
+| --- | ---: | ---: | ---: |
+| One state per region | 67.62% | 696.44% | 2.46 percentage points |
+| Entry-face states | 67.27% | 686.28% | 2.46 percentage points |
+
+On the original held-out mesh, the two symmetric near-mouth preparations
+take 0.315 ns in the reference. The entry-face model gives 0.697 and
+2.475 ns. Adding the [verified buried atoms](../../docs/content/benchlab/synthetic/two_chamber_tube/core_fields_protocol.md)
+preserves the same free set and integrated volume. The entrance-resolved
+prediction becomes 0.604 ns at both starts. This corrects the mesh
+asymmetry on those preparations and leaves a 91.89% worst temporal error
+on that mesh. Population conservation and exit-probability agreement
+therefore support different conclusions from the time comparison.
+
+The [BenchLab report and receipt](../../docs/content/benchlab/synthetic/square_window_passage/diffusive_clock.md)
+provide all starts, conditional times, residual estimates and
+reproduction commands. The receipt records source and input identities
+and has SHA-256
+`918e501c1b6cacedfc870487bd9db136132e17c4035e4f9a505afb20122faffe`.
+The refined straight reference ran in 16.24 s at 298,384 KiB peak RSS.
+The held-out reference ran in 21.77 s at 384,684 KiB peak RSS. Both
+used one pinned CPU and one numerical thread in `MolI_dev@3.14`.
+
+The two candidate clocks fail the temporal acceptance criterion.
+For the next transport comparison, measure the distribution of
+first departure from a finite band around the actual entry face.
+This can test whether calibrated entrance-conditioned waiting and
+transfer distributions preserve times across remeshing. The same
+held-out tube and time tolerances provide the check. The current
+observations describe the tested clock models on verified geometry.
