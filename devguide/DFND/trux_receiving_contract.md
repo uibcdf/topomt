@@ -223,3 +223,7 @@ give the original values. They make no provider-to-provider speed claim.
 The [operational opt-in receiver and archived 2PK4 comparison](trux_opt_in_2pk4_2026_12_21.md)
 record the shared editable and compare preparation, strict clipping and
 public registration through the production receiver under [TopoMT #198](https://git.uibcdf.org/MolI/topomt/issues/198).
+The [2PK4 and 5CNA replay with the current strict clipper](trux_current_clipper_replay_2026_12_22.md)
+separates triangulation, table handling, local partitions, assembly and
+public projection. Both providers reproduce the wet, dry and public
+fingerprints on the pinned inputs.
