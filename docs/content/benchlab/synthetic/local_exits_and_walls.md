@@ -187,6 +187,32 @@ belongs to its window size.
 contains the selected intervals, endpoint openings, exact length bounds
 and wall areas. Both strict backends reproduced it byte for byte.
 
+## How does the window size affect escape?
+
+Center a window on a declared route station and try three widths. We
+compare a fixed 3 Å window, one probe diameter and two probe diameters.
+At the central station of the tube, all three windows are covered laterally.
+In the groove and at the tested station in the crossing, the probe reaches
+a side within all three. The complete lattice at 1.875 Å requires the
+widest of the three to reach a side from the central station.
+
+In the [rectangular lattice transfer](simple_cubic_lattice/index.md#does-the-window-scale-transfer-to-a-rectangular-lattice),
+the 2.5 Å window confines the center while the same station reaches a
+side within 3 Å. Each result describes the paths available within its
+window. The larger window gives the probe room to travel along the lane
+before turning to the side.
+
+At the small probe in the complete lattice, both ends and lateral exits
+use the same original opening. The study assigns roles by the physical
+hull faces reached. On an edge shared by a terminal and a lateral face,
+the witness is ambiguous. Within that same window, separate witnesses
+reach the interior of each physical side. The virtual cutting caps are
+reported separately.
+
+{download}`Window scales and physical terminal roles <artifacts/local_exits_v1/route_window_policy_v1.json.gz>`
+includes the original hull witnesses, requested and effective windows,
+terminal facets and independent paths or coverage bounds.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

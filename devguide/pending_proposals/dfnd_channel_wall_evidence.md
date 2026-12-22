@@ -505,3 +505,15 @@ crossing and complete lattice change their access result with slab width.
 For a route-wide interpretation, choose the scale and terminal-side
 policy with independent controls. The present interval data can be read
 directly from the original feature.
+
+## Window scale and terminal roles, 21 December 2026
+
+The [frozen comparison](../DFND/route_window_policy_results.md) checks
+the fixed 3 Å, one-diameter and two-diameter windows. The rectangular
+transfer yields different lateral decisions at 3 Å and one diameter with
+an independent geometrical explanation. A physical opening in the
+complete cubic lattice spans both ends and lateral faces. The study
+keeps their patch roles and reports an edge witness as ambiguous when it
+belongs to terminal and lateral support. The window policy applies to
+supplied stations. Route-wide placement and catalogue review retain
+their own acceptance checks.

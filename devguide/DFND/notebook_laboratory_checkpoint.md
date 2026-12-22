@@ -47,6 +47,16 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Window scale and terminal roles, 21 December 2026.** The
+[frozen policy and replay](route_window_policy_results.md) use a probe
+diameter as the primary reporting scale at a supplied station and retain
+the fixed and wider outcomes where they differ. The reserved rectangle
+confines the center in a one-diameter window while the fixed 3 Å window
+admits the independent side path. Original facet and patch roles separate
+ends and lateral exits even inside one physical opening. Continue with
+selection of intervals along verified routes and keep the separate
+body-reach and noncoplanar wall-transfer checks.
+
 **Access at different scales along a route, 21 December 2026.** The
 [route profile](route_access_profile_results.md) verifies the supplied
 polyline and recovers independently supported bounded access, original

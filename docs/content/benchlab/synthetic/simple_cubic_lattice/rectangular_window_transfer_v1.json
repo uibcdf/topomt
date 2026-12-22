@@ -1,0 +1,18 @@
+{
+  "schema": "topomt.benchlab.rectangular-window-transfer/1",
+  "length_unit": "nm",
+  "grid_steps": ["5/8", "1/2", "1/2"],
+  "indices_each_axis": [-1, 0, 1],
+  "source_order": "lexicographic_xyz",
+  "atom_radius": "5/32",
+  "probe_radius": "1/8",
+  "route_start": ["-5/8", "1/4", "1/4"],
+  "route_end": ["5/8", "1/4", "1/4"],
+  "station": ["0", "1/4", "1/4"],
+  "lateral_path_nm": [["0", "1/4", "1/4"], ["9/64", "1/4", "1/4"], ["9/64", "1/2", "1/4"]],
+  "expected_by_window": {
+    "fixed_3_angstrom": "lateral_access",
+    "one_probe_diameter": "no_hull_access",
+    "two_probe_diameters": "lateral_access"
+  }
+}

@@ -108,6 +108,22 @@ one axis by 0.078125 Å. The four windows now connect in two stages
 about 0.051 Å apart. The [predictions](sweep_protocol.md) explain
 why a coarse sweep makes these different geometries look alike.
 
+## Does the window scale transfer to a rectangular lattice?
+
+Stretch the original lattice along x to a spacing of 6.25 Å. Keep 5 Å
+spacing along y and z and assign the atoms radius 1.5625 Å. The 1.25 Å
+probe can follow the line $y=z=2.5$ Å between the two x faces.
+
+At $x=0$ a window one probe diameter wide spans $-1.25$ to $1.25$ Å.
+On each lateral face, an atom in the $x=0$ plane covers every possible
+exit point within that window. In a 3 Å window, the probe can first move
+to $x=1.40625$ Å and then travel sideways to $y=5$ Å at $z=2.5$ Å.
+Both legs stay between the caps and clear every atom. The two strict
+backends recover this change in access on the same route.
+
+Download the {download}`rectangular model <rectangular_window_transfer_v1.json>`
+and compare it with the [other window controls](../local_exits_and_walls.md#how-does-the-window-size-affect-escape).
+
 ## Check the result
 
 The [predictions](protocol.md) came before the DFND run. The lateral
