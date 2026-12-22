@@ -1,8 +1,9 @@
 # Delimit chamber motifs from a certified axial throat
 
 **21 December 2026 · [#178](https://git.uibcdf.org/MolI/topomt/issues/178),
-[#179](https://git.uibcdf.org/MolI/topomt/issues/179) and
-[#37](https://git.uibcdf.org/MolI/topomt/issues/37).**
+[#179](https://git.uibcdf.org/MolI/topomt/issues/179),
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).**
 
 Use [`get_feature_axial_capacity(feature_id, include_chambers=True)`](../../docs/content/user/reading_topography.md#measure-the-two-chambers-at-the-captured-probe)
 to read two connected chambers at the captured probe. It reuses
@@ -85,6 +86,26 @@ The process peaked at 175,864 KiB including capture and both
 backends. The chamber option includes the verified throat,
 clipped connectivity and the area and volume calculations.
 
+### Verification
+
+The 50 focused tests passed, including native reprobes, the
+independent chamber checks, source reordering, renamed mouths,
+single and joint sections and the reader example. Ruff, targeted
+mypy and the two development indexes passed.
+
+The wheel from `3a2f2e2a` passed seven installed chamber and
+reader tests on both strict backends. The five changed runtime
+modules match their source bytes. Wheel SHA-256
+`5baaa3baf26c6c8dfba287b5e07690bb6f7f88e52437d06b764fb0ea5ffa51b2`.
+The isolated build used Versioningit 2.3.0 from the existing
+auxiliary environment and generated its version module,
+which accounts for the `.dirty` suffix.
+
+The strict serial Sphinx build passed on `3a2f2e2a`. Its navigation
+check covered 549 HTML pages and 240,302 local links. Notebook
+execution was disabled for the HTML build. The chamber example
+ran independently in the focused and installed-package tests.
+
 ## Relation review
 
 The two independently checked extents support geometric
@@ -102,6 +123,10 @@ both chamber motifs. The same atom or region IDs can therefore
 appear on both sides. For separate registration, choose a
 canonical relation and identity policy under the
 [public relation contract](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
-Keep the current boundary and point connectors for the roles
-they already support. The first transfer to a nonaxial channel
-needs a qualified separator and independent extent checks.
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) owns the
+context and recoverable support of the endpoints.
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) owns typed
+relations and the canonical `part_of` graph. Preserve the current
+boundary and point connector roles. Use the chamber case as a
+consumer of both contracts. The first transfer to a nonaxial
+channel needs a qualified separator and independent extent checks.

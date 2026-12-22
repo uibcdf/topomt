@@ -51,9 +51,11 @@ A separately registered child requires a supported relation under
 [chamber motifs](axial_chamber_motifs.md) retain both connected
 extents, clipped wet volumes, the original mouths and their
 interior portal. An original wet region can contribute to both
-motifs. Review the registered `part_of` contract and feature
-identity under [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
-then review the route-scoped interpretations in the catalogue.
+motifs. Review the spatial identity under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and the
+registered `part_of` contract under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38), then review
+the route-scoped interpretations in the catalogue.
 
 **Axial capacity on matched rings, 21 December 2026.** The
 [public certificate](public_axial_capacity.md) localizes both
