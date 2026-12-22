@@ -191,3 +191,6 @@ CPU with one numerical thread.
 The 24 focused tests passed in 18.09 s, including the analytic
 finite-band reduction, the frozen receipt checks, the earlier tube
 transport and volume checks, and the reporting protocol.
+The strict Sphinx build of `42ffe150` produced 556 pages and the
+local link check passed for 247,121 links. The generated download
+matched the frozen receipt. Notebook execution was disabled.
