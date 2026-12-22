@@ -8,7 +8,8 @@ certified axial chamber motifs, and the original Pocketeer pocket adapter.
 
 `Topography.get_feature_spatial_support(feature_id)` returns an immutable
 `SpatialSupport` or `UnavailableSpatialSupport`. The display ID addresses the
-registry entry. It does not form part of the spatial reference.
+registry entry. It does not form part of the spatial reference. The types
+live in `topomt.topography.spatial_support`.
 
 | Record | Required information | Meaning |
 | --- | --- | --- |
@@ -63,3 +64,41 @@ The axial evidence connects each clipped extent to its channel spatially.
 `part_of` relation and its typed endpoints, acyclicity, and lifecycle. This
 support contract binds the spatial endpoint before the catalogue decides how to
 admit that endpoint as a topographic feature.
+
+For the bounded chamber case, prove the directed containment from the
+connected half-space intersection, the retained parent support, and the
+original mouth and portal incidences. Matching contexts is necessary for
+admission. A copied support key, an overlapping atom list, or equal region
+IDs cannot replace that containment evidence. A chamber in this example is
+open to its terminal Mouth at the captured probe. A closed result from a
+larger reprobe belongs to a different query and cannot supply the child.
+
+Use the two matched-ring captures to test the relation, including the native
+region shared by both clipped chambers. Reject unsupported endpoints, distinct
+source occurrences with identical numerical keys, mismatched probes and
+stale support after replacement. Check that renaming and copying preserve
+the evidence and that removing an endpoint follows the registry's declared
+policy. Keep the legacy Mouth links and the chamber containment semantics
+individually queryable.
+
+## Verification
+
+The [focused guard](../tests/test_topography_spatial_support.py) failed
+before implementation and passes at `aea82d4f`. It uses both tube capture
+variants across the native chamber and support panels, a synthetic selected
+trajectory with distinct frames, and the saved original Pocketeer 2PK4 run.
+The checks cover equal lining with different openings, reporting-filter
+identity, new source occurrences, probe/mesh reuse, immutable references,
+registry copy/rename/replace/removal and old pickle state. The original
+Pocketeer control retains 44 alpha spheres and its run and volume while the
+neutral region reference remains unavailable.
+
+The serial panels pass 124 tests in `MolI_dev@3.14`, including the
+individual reader examples and the complete reading page. The broad run
+reached its time limit with the reading page still running. That test
+passed in isolation in 107.21 s. Ruff, the two developer indexes and mypy
+on the four directly scoped modules pass. The native API's wider mypy check
+reports 18 pre-existing diagnostics, against 19 in the baseline shadow file.
+The strict documentation build at `aea82d4f` verifies 549 pages and 240,305
+local links with notebook execution off. This is source-development evidence
+for the captured support slice of #37.
