@@ -1140,8 +1140,15 @@ scientific and public-delivery checks.
 checks noncoplanar and overhanging walls on supplied levels. It separates
 section closure, cap passage and the full finite graph. Named separators
 retain their free gaps and the basin points that reach each gap. The
-remaining qualification includes public event localization and the
-catalogue review on the declared controls.
+layer result supplies sectional and capped connectivity for the wall
+event and catalogue reviews.
+
+**Wall-event delivery, 21 December 2026.** The [public wall-event query](public_wall_events.md)
+locates exposed contacts on a named separator, including opening and
+closure of noncoplanar wall gaps. It retains limiting source atoms,
+coincident candidates, exact window limits and the sectional evidence
+from the neighboring bands. Qualify inference of the separating wall
+and the interpretation of a single event as a wall motif.
 
 **Partial delivery, 14 December 2026.** The [nearest-opening profile](feature_depth_and_sections.md)
 is available directly on a strict parent. It preserves ties, locations,
@@ -1181,8 +1188,8 @@ recovers capacity and join brackets and finite route witnesses. The
 [coplanar wall query](surface_wall_sweep.md#registered-parent-query)
 locates tied surface passes and distinguishes a continuous wall
 from a detached pair linked through the interior. Exact capacity
-peak and throat localization and the localization of noncoplanar
-wall events retain their own controls.
+peak and throat localization and the inference of noncoplanar
+separators retain their own controls.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

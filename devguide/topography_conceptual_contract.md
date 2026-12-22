@@ -68,6 +68,13 @@ incidence to the supplied anchors. A gap and a route through it have
 separate evidence. This is an evaluation on the owning feature. An
 inferred surface motif still requires localization of the wall event.
 
+The [wall-event query](DFND/public_wall_events.md) locates critical
+contacts on the supplied separators of a registered feature.
+Position and height bounds retain source atoms and simultaneous contacts.
+The adjacent sectional samples carry basin and gap incidence.
+The query supplies evidence for a wall motif, with the separator,
+window and parent identity needed to read it.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both

@@ -96,6 +96,12 @@ center–east passages at different levels. The three basins all connect
 in the cap up to 3.046875 Å. Each supplied separator keeps its own free
 gaps and their basin incidence.
 
+The [wall-event query](../../../user/reading_topography.md#where-does-a-gap-open-or-close-on-a-wall)
+recovers the exact height and position bounds of the two raised-wall
+openings at 2.94852 Å and 3.07451 Å. The inclined control also recovers
+the northern reclosure at 2.98491 Å and reopening at 3.04200 Å. Use the
+adjacent samples to inspect which basin points connect around each event.
+
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
 {download}`Native observations <observations_v1.json.gz>` ·

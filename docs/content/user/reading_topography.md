@@ -512,8 +512,41 @@ allows a route that changes height. At some other levels a gap can
 reach only one basin. Inspect its `anchor_indices` and
 `connects_opposite_anchors` to tell whether it connects the selected
 points on opposite sides. Each supplied separator and each free gap
-has its own record. To locate a wall saddle between sampled planes,
-use an independent height bracket or a wall-height analysis.
+has its own record.
+
+## Where does a gap open or close on a wall?
+
+If you know a plane that cuts across the wall, give its position and
+normal to `get_feature_wall_events`. Supply basin points on the lower
+and upper planes of the window. The query checks that each point can
+follow its straight track between levels within the feature.
+
+The [raised-wall example](../benchlab/synthetic/surface_depressions_with_interior_bypass/raised_wall.md)
+uses a vertical plane at `x = 0` and looks for events between 2.8125 Å
+and 3.0859375 Å.
+
+```{code-block} python
+end_layers = [
+    [puw.quantity([x, 0, z], 'nm') for x in (-0.25, 0.25)]
+    for z in (0.28125, 0.30859375)
+]
+sweep = topo.get_feature_wall_events(
+    feature_id, (0, 0, 1), end_layers,
+    separators={'wall': (puw.quantity([0, 0, 0], 'nm'), (1, 0, 0))},
+)
+wall = sweep['separators']['wall']
+for event in wall['events']:
+    for contact in event['contacts']:
+        if contact['aperture_change'] == 'opens':
+            print(event['height_interval_nm'], contact['atom_indices'])
+```
+
+The two openings are at about 2.94852 Å and 3.07451 Å. Each has
+Cartesian position bounds and its limiting atom IDs. Look up
+`before_band` and `after_band` in `wall['bands']` to inspect
+which basin points reach each gap and which wet regions its witness
+belongs to. A gap can open on the wall with only one basin able to
+reach it at the sampled height.
 
 ## Can two pockets share a face?
 

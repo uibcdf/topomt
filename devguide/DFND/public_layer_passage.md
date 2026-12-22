@@ -89,7 +89,7 @@ belong to the regular qualification checkpoint.
 
 | Decision | Evidence and acceptance |
 | --- | --- |
-| Localize continuous-wall events | The sampled query qualifies cap connectivity and every supplied separator on these controls. Transfer a checked event window, source atoms and spatial bracket to a public result for raised, tilted and overhanging walls. Preserve competing candidates. General separator inference and geometric transfer require separate qualification. |
+| Localize continuous-wall events | [The wall-event query](public_wall_events.md) returns event windows, limiting atoms and spatial enclosures for supplied separators. Preserve competing contacts and assess how to infer the separator and promote a supported wall motif. |
 | Deliver localized structures | Keep supplied-layer results as evaluations. A localized wall saddle can become a motif under evidence of wall continuity and contact. For a separately registered chamber, throat or subpocket, agree on identity, boundaries and a supported relation before promotion. |
 | Review confinement and passage names | The [review under #180](taxonomy_architecture_decision.md#evidence-for-the-catalogue-review) proposes retaining the whole-feature labels and exposing confinement by route and scale. Confirm the distinction between tube, pocket and open depression against the wall and escape controls. A threshold or catalogue change needs a maintainer decision and its own regression. |
 | Close qualification | Run the affected replay and reader checks with an installed artifact. Keep the route volume-width follow-up under [the dry sweep record](slab_past_beach_results.md). |

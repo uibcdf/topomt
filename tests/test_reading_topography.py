@@ -80,6 +80,31 @@ def test_layer_passage_reader_distinguishes_a_closed_cut_from_its_cap():
     assert row['separators']['wall']['gaps'] == []
 
 
+def test_wall_event_reader_locates_the_two_raised_wall_apertures():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.raised_wall_pass import fixture
+    from topomt import pyunitwizard as puw
+
+    model, _ = fixture()
+    topo, _, (parent,), _ = _capture(model, 'python')
+    page = GUIDE / 'reading_topography.md'
+    section = (
+        page.read_text()
+        .split('## Where does a gap open or close on a wall?', 1)[1]
+        .split('\n## ', 1)[0]
+    )
+    fence = '```'
+    block = section.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    namespace = {'topo': topo, 'feature_id': parent.feature_id, 'puw': puw}
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert [
+        c['atom_indices']
+        for e in namespace['wall']['events']
+        for c in e['contacts']
+        if c['aperture_change'] == 'opens'
+    ] == [[6, 7], [5, 6]]
+
+
 def test_reader_checks_transverse_exits_on_the_groove():
     from devtools.benchlab import local_exit_reference as ref
     from devtools.benchlab.local_exit_study import _receive

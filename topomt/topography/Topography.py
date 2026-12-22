@@ -975,6 +975,65 @@ class FeatureLayerPassage(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class _WallEventContact(TypedDict):
+    kinds: list[
+        Literal['sphere_contact', 'sphere_extremum', 'hull_contact', 'hull_vertex']
+    ]
+    position_interval_nm: list[list[str]]
+    atom_indices: list[int]
+    on_hull: bool
+    occluded: bool
+    aperture_change: Literal['opens', 'closes'] | None
+
+
+class _WallEventLevel(TypedDict):
+    height_interval_nm: list[str]
+    order: Literal['isolated', 'coincident', 'unresolved']
+    contacts: list[_WallEventContact]
+    before_band: int | None
+    after_band: int | None
+
+
+class _WallEventGap(_LayerGap):
+    region_ids: list[int]
+
+
+class _WallEventBand(TypedDict):
+    height_nm: str
+    anchors_nm: list[list[str]]
+    anchor_groups: list[list[int]]
+    status: Literal['intersects', 'no_interior_chord']
+    gaps: list[_WallEventGap]
+
+
+class _WallEventSweep(_LayerSeparator):
+    status: Literal['evaluated', 'no_interior_separator']
+    boundary_contacts: dict[Literal['lower', 'upper'], list[_WallEventContact]]
+    bands: list[_WallEventBand]
+    events: list[_WallEventLevel]
+
+
+class FeatureWallEvents(TypedDict):
+    """Critical contacts on supplied separators and nearby sectional samples."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['separator_wall_events']
+    normal: list[int]
+    window_offsets_nm: list[str]
+    status: Literal['evaluated', 'unavailable']
+    reason: str | None
+    separators: dict[str, _WallEventSweep]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _MouthPassage(TypedDict):
     distance_hops: int
     first_exit_probability: float
@@ -3105,6 +3164,71 @@ class Topography(Mapping[str, BaseFeature]):
             normal,
             layers,
             lower_plane,
+            separators,
+            backend,
+        )
+
+    @_layer_passage_arguments
+    def get_feature_wall_events(
+        self,
+        feature_id: FeatureID,
+        normal: Iterable[int | float | Fraction],
+        layers: Iterable[Iterable[Any]],
+        *,
+        separators: Mapping[str, tuple[Any, Iterable[int | float | Fraction]]],
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureWallEvents:
+        """Locate exposed sphere and hull events on supplied separator planes.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet feature from a captured shared-face calculation.
+        normal : iterable of real
+            Oriented nonzero Cartesian normal with three components.
+        layers : iterable of iterables of length quantities
+            Two layers with matching lists of at least two Cartesian anchors,
+            ordered along the normal. Corresponding anchors are joined by
+            strictly free straight segments inside the selected feature.
+        separators : mapping of str to (length quantity, iterable of real)
+            Named transverse planes. Each plane uses a Cartesian point and a
+            nonzero normal. Supply at least one plane that crosses the wall.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Backend for strict point location and the sampled sections.
+
+        Returns
+        -------
+        FeatureWallEvents
+            Event height bounds, Cartesian position bounds and source atoms
+            for exposed contacts on each separator. A transverse contact of
+            two spheres can identify a local gap opening or closure. The
+            sampled section groups and gap incidence on either side show
+            which anchors communicate at those heights. Each height is an
+            offset in nm along the returned primitive integer normal.
+            Exact window-edge contacts have their own records. A result
+            describes the supplied separators and the tested sections.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public contract.
+        ValueError
+            The window, separators or captured wet support are invalid.
+
+        Examples
+        --------
+        >>> result = topo.get_feature_wall_events(  # doctest: +SKIP
+        ...     'POC-1', (0, 0, 1), [lower, upper], separators=planes
+        ... )
+        >>> result['separators']['wall']['events']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_wall_events import _feature_wall_events
+
+        return _feature_wall_events(
+            self,
+            self.get_feature_by_id(feature_id),
+            normal,
+            layers,
             separators,
             backend,
         )

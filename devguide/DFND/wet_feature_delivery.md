@@ -785,9 +785,10 @@ More general hulls and separating supports remain open.
 
 The [registered layer passage query](public_layer_passage.md) transfers
 the tested section and cap decisions to a feature ID. Its named separators
-preserve one-sided gaps and parallel alternatives as evaluations. Returning
-a localized wall event on a noncoplanar support requires an additional
-height and position bracket and attribution to the limiting wall.
+preserve one-sided gaps and parallel alternatives as evaluations.
+[The wall-event query](public_wall_events.md) attaches height and
+position brackets and the limiting atoms to each supplied wall support.
+The sampled basin incidence and cap result retain their own scope.
 
 The [motif extent audit](../../docs/content/benchlab/synthetic/two_chamber_tube/motif_extent_audit.md)
 quantifies agreement and disagreement about assignment on the paired tube

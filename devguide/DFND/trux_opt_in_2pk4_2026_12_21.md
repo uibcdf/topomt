@@ -107,3 +107,22 @@ A wider comparison reproduced the 11 typing diagnostics already present
 at the base revision, with no new diagnostics.
 The [installed wheel check](route_access_profile_results.md#documentation-and-installed-wheel-check)
 reproduced the symbolic separated-gates case with the shared editable.
+
+## Face label restoration and a wall event control
+
+[T-Rux PR #9](https://git.uibcdf.org/MolI/trux/pulls/9) proposes the
+optional byte array in unique-face table order. The reported isolated
+build gives zero final cospherical faces on separated gates despite
+two construction ties. Both symbolic orders of rough surface give
+141 identical parent supports and 112 internal cospherical faces.
+The dry graph still identifies the distinct subdivisions. Use the
+labels as diagnostics on the declared controls, as discussed in
+[TopoMT #198](https://git.uibcdf.org/MolI/topomt/issues/198).
+
+The active editable still reported `0.1.0` and native SHA-256
+`ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774`.
+On the raised-wall control, SciPy/Qhull produced 26 tetrahedra and
+the editable T-Rux provider with symbolic ties produced 24. They
+returned the same two wall events, atom pairs, geometric bounds
+and sectional samples with the Rust clipper. Gap region IDs refer
+to each capture's own mesh. [Wall study](public_wall_events.md).
