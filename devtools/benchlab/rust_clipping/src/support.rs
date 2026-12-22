@@ -49,7 +49,10 @@ pub(super) fn free_skeleton(
     assemble(sites, |i| clip_owner(&domain, &cuts[i], spatial))
 }
 
-pub(super) fn assemble(sites: &[Point], clip: impl Fn(usize) -> super::Skeleton) -> FreeSkeleton {
+pub(super) fn assemble(
+    sites: &[Point],
+    mut clip: impl FnMut(usize) -> super::Skeleton,
+) -> FreeSkeleton {
     let mut known = HashMap::new();
     let mut vertices = Vec::new();
     let mut powers = Vec::new();

@@ -929,9 +929,14 @@ provider-specific location and face labels as separate receiving studies.
 [native replay](indexed_spatial_clipping_2026_12_21.md) keeps vertex IDs
 across the successive planes of a spatial power cell. Raw wet, dry and
 public fingerprints match on 1CRN and 2LYZ. Median strict query latency
-fell by about 4% on both pinned SciPy meshes with one worker. The next
-runtime comparison should distinguish native planar support cost from
-spatial support and retain the original synthetic topology controls.
+fell by about 4% on both pinned SciPy meshes with one worker.
+
+**Strict planar clipping, 2026-12-21.** The
+[triangle projection replay](shared_planar_projections_2026_12_21.md)
+shares reconstructed vertices between power cells of the same triangle.
+The 2LYZ triangle replay saves 31% of construction time. On a prepared
+mesh, strict query and public projection take 8% less time in 2LYZ and
+14% less in 1CRN. The complete wet, dry and public fingerprints agree.
 
 **Mesh identity, 2026-12-15.** The [first TetraRex review](tetrarex_mesh_review.md)
 found 68 matching tetrahedron inventories and nine explicit ties.

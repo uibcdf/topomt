@@ -310,28 +310,30 @@ impl AtomFrame {
         let ids: Vec<_> = owners.iter().map(|a| a.id).collect();
         let sites: Vec<_> = ids.iter().map(|&i| self.atoms[i].clone()).collect();
         let spatial = corners.len() == 4;
-        let triangle = corners.len() == 3 && planar::has_area(&corners);
+        let mut triangle = (corners.len() == 3 && planar::has_area(&corners))
+            .then(|| planar::Triangle::new(&corners));
         let interval = corners.len() == 2 && corners[0] != corners[1];
         let domain = facets(&corners, spatial);
         let skeleton = support::assemble(&sites, |owner| {
             let a = &owners[owner];
             let cutters = owners
                 .iter()
-                .filter(|b| a.powers.iter().zip(&b.powers).any(|(x, y)| x > y));
-            if triangle {
-                return planar::triangle(
-                    &corners,
-                    cutters.map(|b| std::array::from_fn(|k| &a.powers[k] - &b.powers[k])),
+                .enumerate()
+                .filter(|(_, b)| a.powers.iter().zip(&b.powers).any(|(x, y)| x > y));
+            if let Some(triangle) = triangle.as_mut() {
+                return triangle.clip(
+                    owner,
+                    cutters.map(|(j, b)| (j, std::array::from_fn(|k| &a.powers[k] - &b.powers[k]))),
                 );
             }
             if interval {
                 return planar::interval(
                     &corners,
-                    cutters.map(|b| std::array::from_fn(|k| &a.powers[k] - &b.powers[k])),
+                    cutters.map(|(_, b)| std::array::from_fn(|k| &a.powers[k] - &b.powers[k])),
                 );
             }
             let cuts: Vec<Plane> = cutters
-                .map(|b| {
+                .map(|(_, b)| {
                     let (i, j) = (a.id, b.id);
                     std::array::from_fn(|d| {
                         if d == 3 {
@@ -496,7 +498,7 @@ mod tests {
                     .iter()
                     .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
                 assert_eq!(
-                    planar::triangle(&c, heights),
+                    planar::Triangle::new(&c).clip(0, (1..).zip(heights)),
                     clip_owner(&facets(&c, false), planes, false)
                 );
                 let heights = planes
@@ -558,7 +560,7 @@ mod tests {
                     .iter()
                     .map(|plane| std::array::from_fn(|i| evaluate(plane, &c[i])));
                 assert_eq!(
-                    planar::triangle(&c, lines),
+                    planar::Triangle::new(&c).clip(0, (1..).zip(lines)),
                     clip_owner(&domain, &cuts, false)
                 );
                 let lines = cuts

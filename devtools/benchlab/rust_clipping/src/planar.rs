@@ -4,6 +4,7 @@ use super::{primitive, Point, Skeleton};
 use num_bigint::{BigInt, Sign};
 use num_traits::{One, Signed, Zero};
 use std::cmp::Ordering;
+use std::collections::HashMap;
 
 // The input is an ordered convex ring, or the remaining interval or point.
 // Match the undirected, lexicographically ordered edge IDs of the Cartesian clipper.
@@ -73,9 +74,47 @@ pub(super) fn has_area(corners: &[Point]) -> bool {
         .any(|&(i, j)| &u[i] * &v[j] != &u[j] * &v[i])
 }
 
+enum Position {
+    Corner(usize),
+    Intersection(Weights, Junction),
+}
+
 struct Vertex {
-    weights: Weights,
+    position: Position,
     incoming: usize, // Supporting line of the edge from the previous vertex.
+}
+
+#[derive(Clone, Copy)]
+enum LineSource {
+    Side(usize),
+    Owner(usize),
+}
+
+struct Line {
+    weights: Weights,
+    source: LineSource,
+}
+
+#[derive(Eq, Hash, PartialEq)]
+enum Junction {
+    Side { side: usize, owners: [usize; 2] },
+    Interior([usize; 3]),
+}
+
+impl Junction {
+    fn new(owner: usize, incoming: LineSource, cutter: usize) -> Self {
+        match incoming {
+            LineSource::Side(side) => Self::Side {
+                side,
+                owners: [owner.min(cutter), owner.max(cutter)],
+            },
+            LineSource::Owner(other) => {
+                let mut owners = [owner, other, cutter];
+                owners.sort_unstable();
+                Self::Interior(owners)
+            }
+        }
+    }
 }
 
 fn unit(i: usize) -> Weights {
@@ -97,26 +136,34 @@ fn crossing(edge: &Weights, cut: &Weights) -> Weights {
     }
 }
 
-pub(super) fn triangle(corners: &[Point], cuts: impl Iterator<Item = Weights>) -> Skeleton {
+fn triangle_ring(owner: usize, cuts: impl Iterator<Item = (usize, Weights)>) -> Vec<Vertex> {
     // Each line gives an affine power difference at the original three corners.
     // Every current edge stays on an original side or an earlier cutting line.
-    let mut lines: Vec<_> = (0..3).map(unit).collect();
+    let mut lines: Vec<_> = (0..3)
+        .map(|i| Line {
+            weights: unit(i),
+            source: LineSource::Side(i),
+        })
+        .collect();
     let mut polygon: Vec<_> = (0..3)
         .map(|i| Vertex {
-            weights: unit(i),
+            position: Position::Corner(i),
             incoming: (i + 1) % 3,
         })
         .collect();
-    for cut in cuts {
+    for (cutter, cut) in cuts {
         let side: Vec<_> = polygon
             .iter()
-            .map(|v| super::support::dot(&cut, &v.weights).sign())
+            .map(|v| match &v.position {
+                Position::Corner(i) => cut[*i].sign(),
+                Position::Intersection(weights, _) => super::support::dot(&cut, weights).sign(),
+            })
             .collect();
         if !side.contains(&Sign::Plus) {
             continue;
         }
         if side.iter().all(|&s| s == Sign::Plus) {
-            return (vec![], vec![]);
+            return Vec::new();
         }
         let new_line = lines.len();
         let last = polygon.len() - 1;
@@ -130,8 +177,12 @@ pub(super) fn triangle(corners: &[Point], cuts: impl Iterator<Item = Weights>) -
             );
             // A collapsed segment traverses the same edge in both directions.
             if crossed && (last != 1 || i == 0) {
+                let edge = &lines[v.incoming];
                 next.push(Vertex {
-                    weights: crossing(&lines[v.incoming], &cut),
+                    position: Position::Intersection(
+                        crossing(&edge.weights, &cut),
+                        Junction::new(owner, edge.source, cutter),
+                    ),
                     incoming: if enters && last != 1 {
                         new_line
                     } else {
@@ -146,19 +197,108 @@ pub(super) fn triangle(corners: &[Point], cuts: impl Iterator<Item = Weights>) -
                 next.push(v);
             }
         }
-        lines.push(cut);
+        lines.push(Line {
+            weights: cut,
+            source: LineSource::Owner(cutter),
+        });
         polygon = next;
     }
-    boundary(
-        polygon
-            .iter()
-            .map(|v| {
-                primitive(std::array::from_fn(|i| {
-                    &v.weights[0] * &corners[0][i]
-                        + &v.weights[1] * &corners[1][i]
-                        + &v.weights[2] * &corners[2][i]
-                }))
-            })
-            .collect(),
-    )
+    polygon
+}
+
+pub(super) struct Triangle<'a> {
+    corners: &'a [Point],
+    projections: HashMap<Junction, Point>,
+}
+
+impl<'a> Triangle<'a> {
+    pub(super) fn new(corners: &'a [Point]) -> Self {
+        Self {
+            corners,
+            projections: HashMap::new(),
+        }
+    }
+
+    pub(super) fn clip(
+        &mut self,
+        owner: usize,
+        cuts: impl Iterator<Item = (usize, Weights)>,
+    ) -> Skeleton {
+        let corners = self.corners;
+        boundary(
+            triangle_ring(owner, cuts)
+                .into_iter()
+                .map(|v| match v.position {
+                    Position::Corner(i) => corners[i].clone(),
+                    Position::Intersection(weights, key) => {
+                        // Changing the owner only changes the basis of the same two equalities.
+                        // A strict crossing gives their unique intersection. Keep its Cartesian
+                        // normalization for the other owners of this triangle.
+                        self.projections
+                            .entry(key)
+                            .or_insert_with(|| {
+                                primitive(std::array::from_fn(|i| {
+                                    &weights[0] * &corners[0][i]
+                                        + &weights[1] * &corners[1][i]
+                                        + &weights[2] * &corners[2][i]
+                                }))
+                            })
+                            .clone()
+                    }
+                })
+                .collect(),
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{clip_owner, evaluate, facets};
+
+    fn norm2(p: &Point) -> BigInt {
+        p[..3].iter().map(|x| x * x).sum()
+    }
+
+    #[test]
+    fn three_owners_recover_one_shared_interior_vertex_and_three_edge_vertices() {
+        let shift = BigInt::one() << 83_u32;
+        let corners = [[0, 0, 0, 1], [8, 0, 0, 1], [4, 7, 0, 1]].map(|p| {
+            let mut point = p.map(BigInt::from);
+            point[0] += &shift;
+            point
+        });
+        let mut triangle = Triangle::new(&corners);
+        let mut intersections = std::collections::HashSet::new();
+        for (i, a) in corners.iter().enumerate() {
+            let planes = corners
+                .iter()
+                .enumerate()
+                .filter(|&(j, _)| j != i)
+                .map(|(_, b)| {
+                    std::array::from_fn(|k| {
+                        if k == 3 {
+                            norm2(b) - norm2(a)
+                        } else {
+                            (&b[k] - &a[k]) << 1
+                        }
+                    })
+                })
+                .collect::<Vec<_>>();
+            let other = (0..corners.len()).filter(|&j| j != i);
+            let cuts = other.zip(
+                planes
+                    .iter()
+                    .map(|p| corners.each_ref().map(|v| evaluate(p, v))),
+            );
+            let observed = triangle.clip(i, cuts);
+            assert_eq!(
+                observed,
+                clip_owner(&facets(&corners, false), &planes, false)
+            );
+            intersections.extend(observed.0.into_iter().filter(|v| !corners.contains(v)));
+        }
+        assert_eq!(intersections.len(), 4);
+        assert_eq!(triangle.projections.len(), intersections.len());
+    }
 }
