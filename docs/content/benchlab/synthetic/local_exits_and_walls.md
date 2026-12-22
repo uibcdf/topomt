@@ -272,6 +272,26 @@ certify positive partial volume in the indicated cells.
 contains the exact center, shore and dry-cell witnesses, per-cell volume
 certificates and atomic contact constructions.
 
+## How much dry volume can the probe sweep?
+
+For the two selected windows, keep the center in the same connected
+piece and measure the space covered by the probe in **all** original
+dry tetrahedra. The calculation counts overlapping placements once.
+
+| Measurement | Confined tube | Exposed crossing |
+| --- | ---: | ---: |
+| Dry volume swept (Å³) | 6.6278–7.3507 | 0.06625–0.12115 |
+| Dry cells reached | 14 of 402 | 15 of 184 |
+| Reached cells without a shore on the selected component | 1 | 2 |
+
+The three cells without a shore have explicit placements with the center
+inside the selected window. Every examined dry cell has a reached or
+excluded decision. The reported intervals preserve the uncertainty of
+the total volume at the chosen refinement budget.
+
+{download}`Complete dry-sweep intervals and witnesses <artifacts/local_exits_v1/slab_past_beach_v1.json.gz>`
+contains the bounds for every original dry cell and the support identities.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

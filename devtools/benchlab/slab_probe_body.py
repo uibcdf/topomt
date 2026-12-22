@@ -232,8 +232,7 @@ def _reach_targets(
     )
 
 
-def _observe(topo, model, station, axis, lower, upper, backend, expected):
-    before = _snapshot(topo)
+def _selected_slab(topo, station, axis, lower, upper, backend):
     access = _SectionAccess(topo, _single_parent(topo), backend)
     normal = tuple(F(i == axis) for i in range(3))
     limits = [
@@ -252,6 +251,14 @@ def _observe(topo, model, station, axis, lower, upper, backend, expected):
         access.parent['id'],
         access.patch_opening,
         access.openings,
+    )
+    return access, description, caps, piece, (side, cells, selected)
+
+
+def _observe(topo, model, station, axis, lower, upper, backend, expected):
+    before = _snapshot(topo)
+    access, description, caps, piece, (side, cells, selected) = _selected_slab(
+        topo, station, axis, lower, upper, backend
     )
     parts = list(_selected_parts(side, cells, selected))
     carriers = {part[0]: cells[part[0]] for part in parts}
@@ -315,6 +322,18 @@ def _observe(topo, model, station, axis, lower, upper, backend, expected):
     )
 
 
+def _case_sources(backend):
+    original = local.model_for(local.TUBE, 1.4)
+    topo, _, model = _receive(local.TUBE, 1.4, backend, original)
+    model = model.with_center_hull()
+    station = local.station_positions(local.TUBE, local.tube_path(model))[3]
+    yield local.TUBE, topo, model, station, 2, F(-3, 20), F(3, 20)
+    model, _, _ = inputs('four_arm_crossing')
+    model = model.with_center_hull()
+    topo, _, _, _ = _capture(model, backend)
+    yield 'crossing_wide', topo, model, (F(1, 25), F(0), F(0)), 0, F(3, 100), F(1, 20)
+
+
 def replay(backend: Literal['python', 'rust']) -> dict:
     """Retest the two previously checked windows with exact body witnesses."""
     local._checked_bytes(PROTOCOL, PROTOCOL_SHA)
@@ -323,29 +342,12 @@ def replay(backend: Literal['python', 'rust']) -> dict:
     ]
     results = {}
     start = perf_counter()
-    original = local.model_for(local.TUBE, 1.4)
-    topo, _, model = _receive(local.TUBE, 1.4, backend, original)
-    model = model.with_center_hull()
-    station = local.station_positions(local.TUBE, local.tube_path(model))[3]
-    results[local.TUBE] = _observe(
-        topo, model, station, 2, F(-3, 20), F(3, 20), backend, expected[local.TUBE]
-    )
-    print(local.TUBE, f'{perf_counter() - start:.2f}s', flush=True)
-    start = perf_counter()
-    model, _, _ = inputs('four_arm_crossing')
-    model = model.with_center_hull()
-    topo, _, _, _ = _capture(model, backend)
-    results['crossing_wide'] = _observe(
-        topo,
-        model,
-        (F(1, 25), F(0), F(0)),
-        0,
-        F(3, 100),
-        F(1, 20),
-        backend,
-        expected['crossing_wide'],
-    )
-    print('crossing_wide', f'{perf_counter() - start:.2f}s', flush=True)
+    for name, topo, model, station, axis, lower, upper in _case_sources(backend):
+        results[name] = _observe(
+            topo, model, station, axis, lower, upper, backend, expected[name]
+        )
+        print(name, f'{perf_counter() - start:.2f}s', flush=True)
+        start = perf_counter()
     return dict(
         schema='topomt.benchlab.slab-probe-body/1',
         protocol_sha256=PROTOCOL_SHA,

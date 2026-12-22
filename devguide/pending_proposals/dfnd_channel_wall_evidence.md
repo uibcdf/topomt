@@ -15,6 +15,13 @@ supersedes: []
 
 # Which walls make a passage a channel?
 
+**Complete dry sweep by window, 21 December 2026.** The
+[volume intervals](../DFND/slab_past_beach_results.md) account for all
+586 original dry cells of the two source windows. Three reached cells
+have no shore on their respective parents. Cell reach is decided for
+both controls. The aggregate intervals retain their width status. The
+wall-pass transfer beyond coplanar charts remains the next geometric check.
+
 **Probe-body reach by window, 21 December 2026.** The
 [tube and crossing study](../DFND/slab_probe_body_results.md) matches the
 frozen wall and opening evidence and verifies dry placements beyond the

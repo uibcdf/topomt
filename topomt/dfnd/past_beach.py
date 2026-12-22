@@ -45,6 +45,14 @@ def _targets(data, atlas, dry, *, include_wet=False):
 
 
 def _candidates(atlas, partitions, targets, radius, source_depth):
+    sources = (
+        ([atlas.xyz[i] for i in ids], owners, parts)
+        for ids, owners, parts in partitions
+    )
+    return _assign_candidates(atlas, sources, targets, radius, source_depth)
+
+
+def _assign_candidates(atlas, sources, targets, radius, source_depth):
     """Build each source tree once and assign it to all nearby targets."""
     points = {i: _projectable(t) for i, t in targets.items()}
     boxes = {i: _box(x) for i, x in points.items()}
@@ -53,8 +61,8 @@ def _candidates(atlas, partitions, targets, radius, source_depth):
     margin = ceil(radius * _GRID) + 2
     radius2 = radius**2
     clouds: dict[int, list] = {i: [] for i in targets}
-    for ids, owners, parts in partitions:
-        box = _box(_projectable([atlas.xyz[i] for i in ids]))
+    for vertices, owners, parts in sources:
+        box = _box(_projectable(vertices))
         stop = bisect_right(starts, box[0][1] + margin)
         near = [
             i

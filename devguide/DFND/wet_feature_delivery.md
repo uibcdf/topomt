@@ -564,9 +564,11 @@ listed decisions on small controls. Widths on larger hulls remain open.
 restrict the source to one connected center piece and retain the original
 dry targets. The proved placements extend beyond virtual caps and include
 contactable atoms outside the selected tetrahedral support. The sum of
-disjoint certified dry subsets gives a lower bound. An upper bound on the
-clipped-source sweep and targets with no shore witness are the next
-volume checks.
+disjoint certified dry subsets gives a lower bound. The
+[complete clipped-source sweep](slab_past_beach_results.md) bounds the
+union across both original dry partitions. It proves positive reach in
+three cells without a shore and reports the remaining uncertainty in the
+total volume.
 
 **Handoff.** The [threshold controls](shore_reach_bounds.md) and
 [remote coverage](component_shore_reach.md) support proceeding to

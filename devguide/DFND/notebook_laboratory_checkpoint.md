@@ -47,6 +47,14 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Complete dry sweep from a window, 21 December 2026.** The
+[volume enclosure](slab_past_beach_results.md) covers all 586 original dry
+cells in the two frozen controls and establishes which are reached.
+Three reached targets have no shore on the selected parent. The total
+volume intervals retain their precision status. Next transfer the wall
+pass checks to noncoplanar geometry and keep the volume-width controls
+for later refinement.
+
 **Local probe-body reach, 21 December 2026.** The
 [two route windows](slab_probe_body_results.md) preserve original wet and
 dry supports and certify contact with atoms outside the center support.
