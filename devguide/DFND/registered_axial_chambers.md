@@ -46,8 +46,9 @@ The nonaxial controls qualify section measurements and their physical
 incidence. The bend permits alternative valid planes, and the four-window
 chamber uses several supplied cuts. Extending automatic chamber admission
 requires a criterion for choosing the chamber boundaries and checking their
-extent on a held-out geometry. The [section reader](../../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
-exposes the bounded geometric answer in the meantime.
+extent on a held-out geometry. The [chamber reader](../../docs/content/user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts)
+reports the bounded extent and preserves distinct alternatives on the original
+Channel.
 
 ## Catalogue review
 

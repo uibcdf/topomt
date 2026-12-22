@@ -52,9 +52,10 @@ The [result](../../docs/content/benchlab/synthetic/artifacts/local_exits_v1/conn
 has SHA-256 `41ffefcbf8a6f60ae12e15cdc8b62f7d3570461168fc9c7952b1329244e5e8e9`.
 It qualifies the connected-plane and slab readback on these controls.
 Automatic route segmentation, the choice of slab width and general
-catalogue promotion have separate acceptance criteria. Continue with
-wet support, structural dry bank contacts and the physical wall of the
-qualified intervals. Stage 6 remains open.
+catalogue promotion have separate acceptance criteria. At this point in
+Stage 6 the next controls concerned wet support, structural dry bank
+contacts and the physical wall of the qualified intervals. The
+[closeout](stage_6_closeout.md) records their later delivery.
 
 The focused Python 3.14 run passed 82 tests with both strict capture
 backends available. It includes the new executable reader, the

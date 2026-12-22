@@ -1,12 +1,12 @@
 # Development plan for topographic features and motifs from the DFN
 
-**Status, 2026-12-21.** Stages 1–5 have passed on their declared
+**Status, 2026-12-22.** All six stages have passed on their declared
 static controls. The [side-root study](inferred_side_roots.md)
 qualifies the blind and returning branches on a straight corridor.
 The [current stage 5 checkpoint](notebook_laboratory_checkpoint.md#stage-5-evidence-and-remaining-decisions)
 records the verified scopes and their open transfer questions.
-Stage 6 retains responsibility for public interpretation and the
-relation required for separately registered features.
+The [stage 6 closeout](stage_6_closeout.md) records the public
+interpretation and the qualified relation for separately registered features.
 
 The first internal query answers a question on
 `shell_with_opening`. At the origin, can the probe fit, and if so, which
@@ -1127,6 +1127,13 @@ disjoint reachable intervals and threshold contact before assigning those labels
 to molecular examples. [Six-atom coordinates](../../topomt/data/systems/synthetic/separated_gates.pdb) · [Gate-to-gate path and barrier](../../docs/content/benchlab/synthetic/separated_gates/system.ipynb)
 
 ## 6. Review and deliver each result
+
+**Completed on the declared static panel, 22 December 2026.** The
+[closeout](stage_6_closeout.md) records the family decisions, preservation
+of the wet and dry graphs, and bounded measures from the public feature.
+Ambiguous nonaxial windows now return their common, possible and
+disputed chamber extents. Automatic selection and wider feature admission
+retain separate scientific criteria.
 
 **Channel motif delivery, 21 December 2026.** The [public query](public_channel_motifs.md)
 infers a junction, linked forks, a crossing or an interior side arm

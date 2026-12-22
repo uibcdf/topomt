@@ -44,10 +44,10 @@ from the first run. The [checkpoint](notebook_laboratory_checkpoint.md#where-to-
 tracks execution. Keep the acceptance criteria here fixed during a run.
 
 This is the public delivery view of [stages 5 and 6](feature_and_motif_development_plan.md#6-review-and-deliver-each-result).
-Keep the [two research counters](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans).
-Four of six geometry stages have met their experimental criteria. That
-fraction measures work on the underlying methods. The public scope below
-needs its own evidence by family. The [spatial itinerary](spatial_characterization_itinerary.md)
+The [stage 6 closeout](stage_6_closeout.md) qualifies the declared static
+panel. The [two research counters](notebook_laboratory_checkpoint.md#implementation-progress-for-the-two-plans)
+measure the underlying stages and the separate probe studies. Further
+public scope needs evidence by family. The [spatial itinerary](spatial_characterization_itinerary.md)
 supplies individual experiments. The [registry contract](../topography_conceptual_contract.md)
 governs identity, measurements and relations.
 
@@ -968,6 +968,12 @@ would give two systems most of the weight.
    change the two research counters.
 
 #### Review of defaults
+
+The [four-case comparison](stage_6_closeout.md#review-of-query-policies)
+supports keeping `shared_faces` and `positive_area` explicit for the
+geometric panel. It documents the different wet registration and dry
+grouping that a default change could bring. Existing defaults are
+`local_capacity` and `face`.
 
 Evaluate `shared_faces` with `positive_area` as the candidate DFND
 defaults. First compare `local_capacity` with `shared_faces` at fixed

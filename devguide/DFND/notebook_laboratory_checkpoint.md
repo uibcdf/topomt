@@ -2,7 +2,7 @@
 
 ## Implementation progress for the two plans
 
-**2026-12-21.** The indicator counts completed stages or studies. Each row
+**2026-12-22.** The indicator counts completed stages or studies. Each row
 in its plan's delivery table has equal weight and earns one unit when its
 acceptance criteria have reproducible evidence. Partial work is listed
 separately. The percentage measures deliveries, each of which can take a
@@ -12,13 +12,13 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [certified axial capacity](public_axial_capacity.md), [delimited chamber motifs](axial_chamber_motifs.md), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [layer passage](public_layer_passage.md), [localized wall events](public_wall_events.md), [separator inference and wall-pass motifs](public_wall_separator_inference.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Registered relations, catalogue interpretation and transfer beyond the matched-ring scope retain separate acceptance checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **6 of 6 stages (100%)** | The [stage 6 closeout](stage_6_closeout.md) covers the declared static synthetic panel, public family interpretation, certified axial chamber registration, and measured ambiguity for supplied nonaxial windows. Wider admission and catalogue refinements retain separate acceptance checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
-orders the remaining geometry experiments within stages 5 and 6 and
-identifies the measurements the five probe studies can reuse. Its
-steps leave the two counts above unchanged.
+orders wider geometry experiments and identifies the measurements the
+five probe studies can reuse. These follow-ups have their own acceptance
+criteria.
 
 The immediate priority is static geometry. The second plan also uses fixed
 atomic coordinates while the probe moves. Changes of molecular conformation
@@ -51,7 +51,9 @@ A separately registered child requires a supported relation under
 [admission controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
 verify that several east cuts independently delimit a connected center with
 identical arm ownership and different volumes. The study preserves common and
-variable support and withholds a unique boundary. The
+disputed support through the [public chamber query](../../docs/content/user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts).
+The two-scale sustained-narrowing selector missed the construction window
+by 0.625 Å on all three controls. The
 [stage 6 family review](stage_6_family_coverage.md) records the scopes still
 needed for catalogue and nested-feature admission.
 
@@ -59,11 +61,11 @@ needed for catalogue and nested-feature admission.
 [containment delivery](registered_axial_chambers.md) registers two bounded
 Chambers explicitly and keeps each chamber's original Mouth and portal as
 evidence under [#38](https://git.uibcdf.org/MolI/topomt/issues/38). The bend and
-four-window replays qualify nonaxial section evidence. The next scientific
-admission check is to select a nonaxial chamber boundary and verify its extent
-on a held-out input. The catalogue review keeps whole-feature names and
-route- or probe-specific observations distinct. The broader family coverage
-and public interpretation remain part of stage 6.
+four-window replays qualify nonaxial section evidence. Wider automatic
+admission requires selecting a nonaxial chamber boundary and verifying its
+extent on a held-out input. The catalogue review keeps whole-feature names
+and route- or probe-specific observations distinct. Its broader tests
+remain tracked in the [stage 6 closeout](stage_6_closeout.md#remaining-research).
 
 **Captured spatial references, 22 December 2026.** The first
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
