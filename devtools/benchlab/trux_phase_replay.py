@@ -55,7 +55,9 @@ def _timed(fn, seconds, key):
     return wrapped
 
 
-def _run(path, provider, trx):
+def _run(
+    path, provider, trx, *, tie_policy='strict', query=QUERY, signature=_signature
+):
     gc.collect()
     seconds: dict[str, float] = defaultdict(float)
     partitions = region_graph._cell_partitions
@@ -68,14 +70,18 @@ def _run(path, provider, trx):
 
     calls = [
         (delaunay_mesh, 'Delaunay', 'triangulation'),
-        (trx, 'triangulate', 'triangulation'),
+        (
+            trx,
+            'triangulate' if tie_policy == 'strict' else 'triangulate_with_report',
+            'triangulation',
+        ),
         (_trux, '_check_topology', 'validate_returned_tables'),
         (DelaunayFlowNetwork, '_rebuild_face_table', 'rebuild_tables'),
         (DelaunayFlowNetwork, '_rebuild_edge_table', 'rebuild_tables'),
         (DelaunayFlowNetwork, '_initialize_geometry', 'mesh_preparation'),
         (region_graph, '_build_region_graph', 'region_graph_total'),
     ]
-    config = DFNDMeshConfig(triangulation_provider=provider)
+    config = DFNDMeshConfig(triangulation_provider=provider, trux_tie_policy=tie_policy)
     with ExitStack() as scope:
         for owner, name, phase in calls:
             scope.enter_context(
@@ -87,7 +93,7 @@ def _run(path, provider, trx):
         start = perf_counter()
         network = DelaunayFlowNetwork(str(path), **config.to_dict())
         prepared = perf_counter()
-        raw = network.get_topography(query=QUERY, backend='rust', workers=1)
+        raw = network.get_topography(query=query, backend='rust', workers=1)
         queried = perf_counter()
         topo = _topography_from_dfnd_result(str(path), network, raw)
         end = perf_counter()
@@ -122,7 +128,7 @@ def _run(path, provider, trx):
     expected = 'validate_returned_tables' if provider == 'trux' else 'rebuild_tables'
     if active_table_work != {expected}:
         raise ArithmeticError('The replay did not exercise the expected receiver route')
-    return exclusive | counts, _signature(network, raw, topo)
+    return exclusive | counts, signature(network, raw, topo)
 
 
 def _pairs(path, repetitions, trx):

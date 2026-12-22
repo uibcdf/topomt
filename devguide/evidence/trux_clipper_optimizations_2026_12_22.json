@@ -1,0 +1,4162 @@
+{
+  "exact_controls": {
+    "control": "111 lower-power queries match an independent full scan, plus 12 exact synthetic supports",
+    "rational": "432 exact clips agree with independent rational coordinates.",
+    "wide": "400 ordered lower-power queries match an independent integer scan; 16 exact supports and witnesses match."
+  },
+  "molecule_results": {
+    "2pk4": {
+      "comparison_to_scipy": {
+        "dry_components": true,
+        "dry_edges": true,
+        "face_gates": true,
+        "inventory": true,
+        "mesh": true,
+        "mesh_edges": true,
+        "openings": true,
+        "prepared": true,
+        "public_descriptors": true,
+        "public_features": true,
+        "wet_cells": true,
+        "wet_components": true,
+        "wet_patches": true,
+        "wet_seams": true
+      },
+      "inventory": {
+        "cells": 4782,
+        "dry_cells": 4168,
+        "dry_components": 4,
+        "dry_edges": 8056,
+        "features": {
+          "mouth": 13,
+          "pocket": 13,
+          "void": 3
+        },
+        "openings": 13,
+        "sites": 745,
+        "wet_components": 16,
+        "wet_nodes": 692
+      },
+      "medians": {
+        "base": {
+          "dry_face_rows": 0.07845632150201709,
+          "input_preparation": 0.7762658150022617,
+          "local_partitions": 1.6831350379561627,
+          "mesh_preparation": 1.607443870499992,
+          "other_strict_query": 1.0361211554991314,
+          "other_substrate": 0.76252650099741,
+          "pair_total_s": [
+            4.598658086000796,
+            4.93600230499942
+          ],
+          "peak_query_rss_kib": 370936.0,
+          "public_projection": 0.26654589849931654,
+          "rebuild_tables": 0.0,
+          "strict_query": 2.8933404265007994,
+          "total": 4.767330195500108,
+          "triangulation": 0.05588711900054477,
+          "validate_returned_tables": 0.012764435499775573,
+          "wet_graph_assembly": 0.17408423304550524
+        },
+        "index": {
+          "dry_face_rows": 0.0849049410007865,
+          "input_preparation": 0.7781401360007294,
+          "local_partitions": 1.7084213038906455,
+          "mesh_preparation": 1.6412621039999067,
+          "other_strict_query": 1.064013082499514,
+          "other_substrate": 0.7941308785011643,
+          "pair_total_s": [
+            4.87475844599976,
+            4.866916513998149
+          ],
+          "peak_query_rss_kib": 371188.0,
+          "public_projection": 0.26903720399968734,
+          "rebuild_tables": 0.0,
+          "strict_query": 2.96053817199936,
+          "total": 4.870837479998954,
+          "triangulation": 0.055660243499005446,
+          "validate_returned_tables": 0.013330845999007579,
+          "wet_graph_assembly": 0.1881037856092007
+        },
+        "projective": {
+          "dry_face_rows": 0.08226189550077834,
+          "input_preparation": 0.8248538215029839,
+          "local_partitions": 1.4880850059453223,
+          "mesh_preparation": 1.700324235502194,
+          "other_strict_query": 1.0264016815017385,
+          "other_substrate": 0.8037178784998105,
+          "pair_total_s": [
+            4.708164637999289,
+            4.623865298002784
+          ],
+          "peak_query_rss_kib": 371084.0,
+          "public_projection": 0.2507110989990906,
+          "rebuild_tables": 0.0,
+          "strict_query": 2.714979633499752,
+          "total": 4.666014968001036,
+          "triangulation": 0.05827685599979304,
+          "validate_returned_tables": 0.013475679499606485,
+          "wet_graph_assembly": 0.20049294605269097
+        },
+        "reciprocal": {
+          "dry_face_rows": 0.008460417499009054,
+          "input_preparation": 0.74796023500312,
+          "local_partitions": 1.3655751360511204,
+          "mesh_preparation": 1.552332359000502,
+          "other_strict_query": 0.8342152299974259,
+          "other_substrate": 0.7386869699985255,
+          "pair_total_s": [
+            4.2170068269988406,
+            4.471287661999668
+          ],
+          "peak_query_rss_kib": 372284.0,
+          "public_projection": 0.41370166650085594,
+          "rebuild_tables": 0.0,
+          "strict_query": 2.378113218997896,
+          "total": 4.344147244499254,
+          "triangulation": 0.0530306174987345,
+          "validate_returned_tables": 0.012654536500122049,
+          "wet_graph_assembly": 0.1783228529493499
+        }
+      },
+      "ordered_dry_edges": 8056,
+      "same_scipy_mesh": {
+        "ordered_dry_edges": true,
+        "ordered_dry_sha256": true,
+        "signature": true
+      },
+      "same_trux_mesh": {
+        "ordered_dry_edges": true,
+        "ordered_dry_sha256": true,
+        "signature": true
+      }
+    },
+    "5cna": {
+      "comparison_to_scipy": {
+        "dry_components": true,
+        "dry_edges": true,
+        "face_gates": true,
+        "inventory": true,
+        "mesh": true,
+        "mesh_edges": true,
+        "openings": true,
+        "prepared": true,
+        "public_descriptors": true,
+        "public_features": true,
+        "wet_cells": true,
+        "wet_components": true,
+        "wet_patches": true,
+        "wet_seams": true
+      },
+      "inventory": {
+        "cells": 51985,
+        "dry_cells": 47620,
+        "dry_components": 4,
+        "dry_edges": 93028,
+        "features": {
+          "mouth": 30,
+          "pocket": 30,
+          "void": 93
+        },
+        "openings": 30,
+        "sites": 7830,
+        "wet_components": 123,
+        "wet_nodes": 4913
+      },
+      "medians": {
+        "base": {
+          "dry_face_rows": 0.9186438409997209,
+          "input_preparation": 1.307928547001211,
+          "local_partitions": 30.70866962362925,
+          "mesh_preparation": 8.712345362000633,
+          "other_strict_query": 12.41309308649943,
+          "other_substrate": 6.6668141084992385,
+          "pair_total_s": [
+            57.735725529000774,
+            57.150826114000665
+          ],
+          "peak_query_rss_kib": 1208988.0,
+          "public_projection": 3.4575508814996283,
+          "rebuild_tables": 0.0,
+          "strict_query": 45.27337957800046,
+          "total": 57.44327582150072,
+          "triangulation": 0.6025732079997397,
+          "validate_returned_tables": 0.13502949850044388,
+          "wet_graph_assembly": 2.1516168678717804
+        },
+        "index": {
+          "dry_face_rows": 1.060443991500506,
+          "input_preparation": 1.2811913219993585,
+          "local_partitions": 27.50392396260213,
+          "mesh_preparation": 8.729801231998863,
+          "other_strict_query": 12.973578593499042,
+          "other_substrate": 6.749906519000433,
+          "pair_total_s": [
+            53.90137174299889,
+            55.885342071000196
+          ],
+          "peak_query_rss_kib": 1209580.0,
+          "public_projection": 3.5974037525011227,
+          "rebuild_tables": 0.0,
+          "strict_query": 42.56615192249956,
+          "total": 54.89335690699954,
+          "triangulation": 0.5748745575001522,
+          "validate_returned_tables": 0.12382883349891927,
+          "wet_graph_assembly": 2.0886493663983856
+        },
+        "projective": {
+          "dry_face_rows": 0.927907844497895,
+          "input_preparation": 1.326792176003437,
+          "local_partitions": 23.54698950169586,
+          "mesh_preparation": 8.585475897001743,
+          "other_strict_query": 12.16041185100039,
+          "other_substrate": 6.470039184498091,
+          "pair_total_s": [
+            49.1432360300023,
+            50.562981347997265
+          ],
+          "peak_query_rss_kib": 1209548.0,
+          "public_projection": 3.465686575498694,
+          "rebuild_tables": 0.0,
+          "strict_query": 37.801946216499346,
+          "total": 49.85310868899978,
+          "triangulation": 0.643660492500203,
+          "validate_returned_tables": 0.14498404400001164,
+          "wet_graph_assembly": 2.094544863803094
+        },
+        "reciprocal": {
+          "dry_face_rows": 0.1177185129999998,
+          "input_preparation": 1.333061737999742,
+          "local_partitions": 23.534789223156622,
+          "mesh_preparation": 8.793153597000128,
+          "other_strict_query": 11.209775793997323,
+          "other_substrate": 6.743608979501005,
+          "pair_total_s": [
+            49.163763044001826,
+            48.87011449199781
+          ],
+          "peak_query_rss_kib": 1211324.0,
+          "public_projection": 3.3508195280010113,
+          "rebuild_tables": 0.0,
+          "strict_query": 36.87296564299868,
+          "total": 49.01693876799982,
+          "triangulation": 0.5811030229997414,
+          "validate_returned_tables": 0.13537985649963957,
+          "wet_graph_assembly": 2.1284006258447334
+        }
+      },
+      "ordered_dry_edges": 93028,
+      "same_scipy_mesh": {
+        "ordered_dry_edges": true,
+        "ordered_dry_sha256": true,
+        "signature": true
+      },
+      "same_trux_mesh": {
+        "ordered_dry_edges": true,
+        "ordered_dry_sha256": true,
+        "signature": true
+      }
+    }
+  },
+  "process_resources": {
+    "2pk4-a-base": "elapsed=6.89 peak_rss_kib=403500",
+    "2pk4-a-index": "elapsed=7.31 peak_rss_kib=405300",
+    "2pk4-a-projective": "elapsed=7.19 peak_rss_kib=403864",
+    "2pk4-a-reciprocal": "elapsed=6.54 peak_rss_kib=406064",
+    "2pk4-b-base": "elapsed=7.54 peak_rss_kib=404932",
+    "2pk4-b-index": "elapsed=7.38 peak_rss_kib=405236",
+    "2pk4-b-projective": "elapsed=7.20 peak_rss_kib=404864",
+    "2pk4-b-reciprocal": "elapsed=6.88 peak_rss_kib=404264",
+    "2pk4-ref-reference": "elapsed=7.74 peak_rss_kib=404488",
+    "2pk4-ref-reference-reciprocal": "elapsed=7.52 peak_rss_kib=407228",
+    "5cna-a-base": "elapsed=68.28 peak_rss_kib=1490004",
+    "5cna-a-index": "elapsed=64.75 peak_rss_kib=1472856",
+    "5cna-a-projective": "elapsed=59.19 peak_rss_kib=1489060",
+    "5cna-a-reciprocal": "elapsed=59.04 peak_rss_kib=1483996",
+    "5cna-b-base": "elapsed=67.46 peak_rss_kib=1490204",
+    "5cna-b-index": "elapsed=66.48 peak_rss_kib=1490812",
+    "5cna-b-projective": "elapsed=60.97 peak_rss_kib=1473852",
+    "5cna-b-reciprocal": "elapsed=59.14 peak_rss_kib=1482420",
+    "5cna-ref-reference": "elapsed=70.84 peak_rss_kib=1466512",
+    "5cna-ref-reference-reciprocal": "elapsed=67.28 peak_rss_kib=1475736",
+    "separated_gates-0.10-base": "elapsed=2.78 peak_rss_kib=278400",
+    "separated_gates-0.10-index": "elapsed=2.69 peak_rss_kib=278364",
+    "separated_gates-0.10-projective": "elapsed=2.68 peak_rss_kib=278384",
+    "separated_gates-0.10-reciprocal": "elapsed=2.60 peak_rss_kib=278132",
+    "separated_gates-0.10-reference": "elapsed=2.68 peak_rss_kib=278588",
+    "separated_gates-0.14-base": "elapsed=2.71 peak_rss_kib=278464",
+    "separated_gates-0.14-index": "elapsed=2.69 peak_rss_kib=278552",
+    "separated_gates-0.14-projective": "elapsed=2.77 peak_rss_kib=278100",
+    "separated_gates-0.14-reciprocal": "elapsed=2.72 peak_rss_kib=278524",
+    "separated_gates-0.14-reference": "elapsed=2.75 peak_rss_kib=278572",
+    "separated_gates-0.16-base": "elapsed=2.78 peak_rss_kib=278452",
+    "separated_gates-0.16-index": "elapsed=2.64 peak_rss_kib=278440",
+    "separated_gates-0.16-projective": "elapsed=2.67 peak_rss_kib=278312",
+    "separated_gates-0.16-reciprocal": "elapsed=2.80 peak_rss_kib=278264",
+    "separated_gates-0.16-reference": "elapsed=2.79 peak_rss_kib=278524"
+  },
+  "replay_sources": {
+    "/fast_data/home/liliana/repos@MolI/topomt/devtools/benchlab/trux_clipper_replay.py": "55cd1f8063ff8caf9e7008d30d7c835985c547fd42a365c7f39cb55186d108ad",
+    "/fast_data/home/liliana/repos@MolI/topomt/devtools/benchlab/trux_phase_replay.py": "3b233c7a9cebf0fba9d00d38ed350f0d197895343d862ca28cc18209772ac351"
+  },
+  "runs": {
+    "2pk4-a-base": {
+      "case": "2pk4",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 371020,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.07899556400298025,
+        "input_preparation": 0.7367675110035634,
+        "local_partitions": 1.6238136249303352,
+        "mesh_preparation": 1.5275167510008032,
+        "other_strict_query": 1.0157376850002038,
+        "other_substrate": 0.7229919359961059,
+        "public_projection": 0.2553590259994962,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.8157823090004968,
+        "total": 4.598658086000796,
+        "triangulation": 0.0540796790010063,
+        "validate_returned_tables": 0.013677625000127591,
+        "wet_graph_assembly": 0.17623099906995776
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-a-index": {
+      "case": "2pk4",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 371220,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.08803629099929822,
+        "input_preparation": 0.7592573610018007,
+        "local_partitions": 1.712596019897319,
+        "mesh_preparation": 1.5955204490019241,
+        "other_strict_query": 1.099095021996618,
+        "other_substrate": 0.7698192470015783,
+        "public_projection": 0.27586545400117757,
+        "rebuild_tables": 0.0,
+        "strict_query": 3.003372542996658,
+        "total": 4.87475844599976,
+        "triangulation": 0.05325617699782015,
+        "validate_returned_tables": 0.013187664000724908,
+        "wet_graph_assembly": 0.19168150110272109
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-a-projective": {
+      "case": "2pk4",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 371384,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.08116975799930515,
+        "input_preparation": 0.8280399820032471,
+        "local_partitions": 1.5229161219576781,
+        "mesh_preparation": 1.6911755370019819,
+        "other_strict_query": 1.0298226610029815,
+        "other_substrate": 0.7902492200009874,
+        "public_projection": 0.25586753499737824,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.761121565999929,
+        "total": 4.708164637999289,
+        "triangulation": 0.058619434999855,
+        "validate_returned_tables": 0.014266899997892324,
+        "wet_graph_assembly": 0.20838278303926927
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-a-reciprocal": {
+      "case": "2pk4",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 372464,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.00855879300070228,
+        "input_preparation": 0.7222914140038483,
+        "local_partitions": 1.3291788819915382,
+        "mesh_preparation": 1.507133569000871,
+        "other_strict_query": 0.8124720319974585,
+        "other_substrate": 0.7188584549985535,
+        "public_projection": 0.39537479399950826,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.3144984639984614,
+        "total": 4.2170068269988406,
+        "triangulation": 0.053151301999605494,
+        "validate_returned_tables": 0.012832397998863598,
+        "wet_graph_assembly": 0.1728475500094646
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-b-base": {
+      "case": "2pk4",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 370852,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.07791707900105393,
+        "input_preparation": 0.8157641190009599,
+        "local_partitions": 1.7424564509819902,
+        "mesh_preparation": 1.687370989999181,
+        "other_strict_query": 1.056504625998059,
+        "other_substrate": 0.8020610659987142,
+        "public_projection": 0.27773277099913685,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.970898544001102,
+        "total": 4.93600230499942,
+        "triangulation": 0.057694559000083245,
+        "validate_returned_tables": 0.011851245999423554,
+        "wet_graph_assembly": 0.17193746702105273
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-b-index": {
+      "case": "2pk4",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 371156,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.08177359100227477,
+        "input_preparation": 0.797022910999658,
+        "local_partitions": 1.704246587883972,
+        "mesh_preparation": 1.6870037589978892,
+        "other_strict_query": 1.02893114300241,
+        "other_substrate": 0.8184425100007502,
+        "public_projection": 0.2622089539981971,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.9177038010020624,
+        "total": 4.866916513998149,
+        "triangulation": 0.058064310000190744,
+        "validate_returned_tables": 0.01347402799729025,
+        "wet_graph_assembly": 0.18452607011568034
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-b-projective": {
+      "case": "2pk4",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 370784,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.08335403300225153,
+        "input_preparation": 0.8216676610027207,
+        "local_partitions": 1.4532538899329666,
+        "mesh_preparation": 1.709472934002406,
+        "other_strict_query": 1.0229807020004955,
+        "other_substrate": 0.8171865369986335,
+        "public_projection": 0.24555466300080298,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.6688377009995747,
+        "total": 4.623865298002784,
+        "triangulation": 0.05793427699973108,
+        "validate_returned_tables": 0.012684459001320647,
+        "wet_graph_assembly": 0.19260310906611267
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-b-reciprocal": {
+      "case": "2pk4",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 372104,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+          "faces": 9610,
+          "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+          "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+          "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+          "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+          "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.008362041997315828,
+        "input_preparation": 0.7736290560023917,
+        "local_partitions": 1.4019713901107025,
+        "mesh_preparation": 1.5975311490001332,
+        "other_strict_query": 0.8559584279973933,
+        "other_substrate": 0.7585154849984974,
+        "public_projection": 0.4320285390022036,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.441727973997331,
+        "total": 4.471287661999668,
+        "triangulation": 0.05290993299786351,
+        "validate_returned_tables": 0.0124766750013805,
+        "wet_graph_assembly": 0.1837981558892352
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-ref-reference": {
+      "case": "2pk4",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6",
+      "peak_query_rss_kib": 369608,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "a17ece31113b4598f28d28231e15d245f51baedd49ee362a29e52fc9929a7744",
+          "faces": 9610,
+          "flags_sha256": "822195e90c7cc63578ac91566e9eb9da6a149a5ca694ab24617ac462946af8f2",
+          "public_sha256": "0333fca0daf94711ba8ac079d1bdd18c0a2fd96f136bb3900660a35554a07453",
+          "raw_sha256": "70d0a14931b619b43e9c9dbb19c04bf1e489c5574a7fe9eb2452dc6ecbb7736c",
+          "substrate_key": "substrate-7a3035abd9ff4d43119b40eeb608bc2f37ea8e2ae2f04f80052eb93f495adc8c",
+          "substrate_sha256": "93882e3750b74b095c2c127665b5e0f009bda88ff017bd0d345f264a0c58176d",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.08510415599812404,
+        "input_preparation": 0.8586682180030039,
+        "local_partitions": 1.8112519890601106,
+        "mesh_preparation": 1.6724705840024399,
+        "other_strict_query": 1.105970354998135,
+        "other_substrate": 0.74174991000109,
+        "public_projection": 0.2814558460013359,
+        "rebuild_tables": 0.05561999699784792,
+        "strict_query": 3.1111925109980803,
+        "total": 5.065118941001856,
+        "triangulation": 0.016432459000498056,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.1939701669398346
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "2pk4-ref-reference-reciprocal": {
+      "case": "2pk4",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6",
+      "peak_query_rss_kib": 370748,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "a17ece31113b4598f28d28231e15d245f51baedd49ee362a29e52fc9929a7744",
+          "faces": 9610,
+          "flags_sha256": "822195e90c7cc63578ac91566e9eb9da6a149a5ca694ab24617ac462946af8f2",
+          "public_sha256": "0333fca0daf94711ba8ac079d1bdd18c0a2fd96f136bb3900660a35554a07453",
+          "raw_sha256": "70d0a14931b619b43e9c9dbb19c04bf1e489c5574a7fe9eb2452dc6ecbb7736c",
+          "substrate_key": "substrate-7a3035abd9ff4d43119b40eeb608bc2f37ea8e2ae2f04f80052eb93f495adc8c",
+          "substrate_sha256": "93882e3750b74b095c2c127665b5e0f009bda88ff017bd0d345f264a0c58176d",
+          "suspect_incidences": 9718,
+          "tetrahedra": 4782
+        },
+        "normalized": {
+          "dry_components": "d5121208af62b28ce5c00d5e7598dc857883b18a5cc39f4bb63fadaf26908595",
+          "dry_edges": "a21ecc816d8a6665c498fbe83300050a8dc265894d2ee3f0b14a063aa1e73d3a",
+          "face_gates": "c057684c2c5d9db210ccc2515908e67f9b11285883bce16c9d667936c77ec76a",
+          "inventory": {
+            "cells": 4782,
+            "dry_cells": 4168,
+            "dry_components": 4,
+            "dry_edges": 8056,
+            "features": {
+              "mouth": 13,
+              "pocket": 13,
+              "void": 3
+            },
+            "openings": 13,
+            "sites": 745,
+            "wet_components": 16,
+            "wet_nodes": 692
+          },
+          "mesh": "cbd0b9fbbe0daa1af0e1de9c920d4ec714a7430e5a9e3a296971c743c4e5c834",
+          "mesh_edges": "16d636812a05d88e2fd3a89d759c4f66435449432f64eeb5955a3a6a022994cd",
+          "openings": "acea28b248df2d44e1072911d12795c768bde6a8893eae865c0d68e8b3dc1d15",
+          "prepared": "aeb497d30f1653dd2a5b9b43afbe032755a5250aaa93ecb8a7137afb15fc12f9",
+          "public_descriptors": "5ea0a7b55b41a7f50be09171859a86e28ccc2e84a0c1caacb178a9300aaa7524",
+          "public_features": "1d2f6556c499c5cda61ded6b03c51f50d32eb08cc9dceaea89545926f371a452",
+          "wet_cells": "1a3ec6a099bdd1174a73656d06bc764c9ce128432e4489554d1a03c2f0ea8907",
+          "wet_components": "36e8f2ae85df373c05c910b43a1dc008969eb1acf65ca42fdde196becddc62b7",
+          "wet_patches": "9944eb4a18387e7f6551cd764769b5c77327f6ee8f64d999d09f1d8ac9f24303",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.009244950000720564,
+        "input_preparation": 0.8239644630011753,
+        "local_partitions": 1.7329224523527955,
+        "mesh_preparation": 1.6308493789983913,
+        "other_strict_query": 0.8613215790028335,
+        "other_substrate": 0.735651565995795,
+        "public_projection": 0.43527084900051705,
+        "rebuild_tables": 0.056499794001865666,
+        "strict_query": 2.777991294002277,
+        "total": 4.844111522001185,
+        "triangulation": 0.014733555999555392,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.18374726264664787
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-a-base": {
+      "case": "5cna",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1208916,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.9622567070000514,
+        "input_preparation": 1.3304060299997218,
+        "local_partitions": 30.483883664084715,
+        "mesh_preparation": 8.875395617000322,
+        "other_strict_query": 12.690317305998178,
+        "other_substrate": 6.760536199002672,
+        "public_projection": 3.4771544670002186,
+        "rebuild_tables": 0.0,
+        "strict_query": 45.383175445000234,
+        "total": 57.735725529000774,
+        "triangulation": 0.6482548339990899,
+        "validate_returned_tables": 0.13619855399883818,
+        "wet_graph_assembly": 2.2089744749173406
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-a-index": {
+      "case": "5cna",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1209412,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 1.0686114330019336,
+        "input_preparation": 1.272162102999573,
+        "local_partitions": 26.617082225711783,
+        "mesh_preparation": 8.79655644399827,
+        "other_strict_query": 12.933976975000405,
+        "other_substrate": 6.8145959110006515,
+        "public_projection": 3.5503548240012606,
+        "rebuild_tables": 0.0,
+        "strict_query": 41.55446047499936,
+        "total": 53.90137174299889,
+        "triangulation": 0.5874987780007359,
+        "validate_returned_tables": 0.12229965199730941,
+        "wet_graph_assembly": 2.003401274287171
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-a-projective": {
+      "case": "5cna",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1209616,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.8635398169972177,
+        "input_preparation": 1.3863093440049852,
+        "local_partitions": 23.107362712431495,
+        "mesh_preparation": 8.601298496003437,
+        "other_strict_query": 11.93112996399941,
+        "other_substrate": 6.413399424996896,
+        "public_projection": 3.428329254998971,
+        "rebuild_tables": 0.0,
+        "strict_query": 37.11360827899989,
+        "total": 49.1432360300023,
+        "triangulation": 0.6552191910013789,
+        "validate_returned_tables": 0.1463705360001768,
+        "wet_graph_assembly": 2.075115602568985
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-a-reciprocal": {
+      "case": "5cna",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1211436,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.12153338799907942,
+        "input_preparation": 1.4122635120002087,
+        "local_partitions": 23.457558866008185,
+        "mesh_preparation": 9.297820510000747,
+        "other_strict_query": 10.946448009999585,
+        "other_substrate": 7.173631886998919,
+        "public_projection": 3.337512277001224,
+        "rebuild_tables": 0.0,
+        "strict_query": 36.528430256999854,
+        "total": 49.163763044001826,
+        "triangulation": 0.5836210470006336,
+        "validate_returned_tables": 0.12830406400098582,
+        "wet_graph_assembly": 2.1244233809920843
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-b-base": {
+      "case": "5cna",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1209060,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.8750309749993903,
+        "input_preparation": 1.2854510640027002,
+        "local_partitions": 30.93345558317378,
+        "mesh_preparation": 8.549295107000944,
+        "other_strict_query": 12.135868867000681,
+        "other_substrate": 6.573092017995805,
+        "public_projection": 3.437947295999038,
+        "rebuild_tables": 0.0,
+        "strict_query": 45.16358371100068,
+        "total": 57.150826114000665,
+        "triangulation": 0.5568915820003895,
+        "validate_returned_tables": 0.13386044300204958,
+        "wet_graph_assembly": 2.0942592608262203
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-b-index": {
+      "case": "5cna",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1209748,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 1.0522765499990783,
+        "input_preparation": 1.2902205409991439,
+        "local_partitions": 28.390765699492476,
+        "mesh_preparation": 8.663046019999456,
+        "other_strict_query": 13.013180211997678,
+        "other_substrate": 6.6852171270002145,
+        "public_projection": 3.6444526810009847,
+        "rebuild_tables": 0.0,
+        "strict_query": 43.577843369999755,
+        "total": 55.885342071000196,
+        "triangulation": 0.5622503369995684,
+        "validate_returned_tables": 0.12535801500052912,
+        "wet_graph_assembly": 2.1738974585096003
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-b-projective": {
+      "case": "5cna",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1209480,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.9922758719985723,
+        "input_preparation": 1.2672750080018886,
+        "local_partitions": 23.986616290960228,
+        "mesh_preparation": 8.569653298000048,
+        "other_strict_query": 12.38969373800137,
+        "other_substrate": 6.526678943999286,
+        "public_projection": 3.5030438959984167,
+        "rebuild_tables": 0.0,
+        "strict_query": 38.4902841539988,
+        "total": 50.562981347997265,
+        "triangulation": 0.632101793999027,
+        "validate_returned_tables": 0.14359755199984647,
+        "wet_graph_assembly": 2.1139741250372026
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-b-reciprocal": {
+      "case": "5cna",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1211212,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+          "faces": 104063,
+          "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+          "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+          "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+          "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+          "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.11390363800092018,
+        "input_preparation": 1.2538599639992754,
+        "local_partitions": 23.61201958030506,
+        "mesh_preparation": 8.288486683999508,
+        "other_strict_query": 11.473103577995062,
+        "other_substrate": 6.3135860720030905,
+        "public_projection": 3.3641267790007987,
+        "rebuild_tables": 0.0,
+        "strict_query": 37.2175010289975,
+        "total": 48.87011449199781,
+        "triangulation": 0.5785849989988492,
+        "validate_returned_tables": 0.14245564899829333,
+        "wet_graph_assembly": 2.1323778706973826
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-ref-reference": {
+      "case": "5cna",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176",
+      "peak_query_rss_kib": 1195564,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "fad85b460b7be941a1145108727f8c8923c6bec9faced38f321b3b494ef224e5",
+          "faces": 104063,
+          "flags_sha256": "bff2e9d4483a9ad4b54b52139b2d9bc8a94213cfb61bd6ff868c081119023f90",
+          "public_sha256": "8ce0d8a2ccd56015239af877430cabf3cf43eb41c3e5251c064eb19148bf2d3a",
+          "raw_sha256": "49847188af4702a57e9682385ca697776e283ab95a592de5512ef5be9c14a53e",
+          "substrate_key": "substrate-de3ae12933cd47283f7ce24e60683c3b58a0820db213aa26337cf9bdc79c5e35",
+          "substrate_sha256": "868c8663f08ff82c9d72be6bb60c06e8b701c74b712bbb201c6d1134d502830b",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.9691715869994368,
+        "input_preparation": 1.264268749000621,
+        "local_partitions": 33.27172229493226,
+        "mesh_preparation": 9.318237062001572,
+        "other_strict_query": 12.459236636997957,
+        "other_substrate": 7.0804824420047225,
+        "public_projection": 3.402731776001019,
+        "rebuild_tables": 0.7712793869977759,
+        "strict_query": 47.811434010000085,
+        "total": 60.532402848002675,
+        "triangulation": 0.2022064839984523,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 2.080475078069867
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "5cna-ref-reference-reciprocal": {
+      "case": "5cna",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176",
+      "peak_query_rss_kib": 1197192,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "fad85b460b7be941a1145108727f8c8923c6bec9faced38f321b3b494ef224e5",
+          "faces": 104063,
+          "flags_sha256": "bff2e9d4483a9ad4b54b52139b2d9bc8a94213cfb61bd6ff868c081119023f90",
+          "public_sha256": "8ce0d8a2ccd56015239af877430cabf3cf43eb41c3e5251c064eb19148bf2d3a",
+          "raw_sha256": "49847188af4702a57e9682385ca697776e283ab95a592de5512ef5be9c14a53e",
+          "substrate_key": "substrate-de3ae12933cd47283f7ce24e60683c3b58a0820db213aa26337cf9bdc79c5e35",
+          "substrate_sha256": "868c8663f08ff82c9d72be6bb60c06e8b701c74b712bbb201c6d1134d502830b",
+          "suspect_incidences": 103130,
+          "tetrahedra": 51985
+        },
+        "normalized": {
+          "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+          "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+          "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+          "inventory": {
+            "cells": 51985,
+            "dry_cells": 47620,
+            "dry_components": 4,
+            "dry_edges": 93028,
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "openings": 30,
+            "sites": 7830,
+            "wet_components": 123,
+            "wet_nodes": 4913
+          },
+          "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+          "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+          "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+          "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+          "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+          "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+          "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+          "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+          "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 0.12175759299861966,
+        "input_preparation": 1.3290145430000848,
+        "local_partitions": 31.182068798207183,
+        "mesh_preparation": 9.00943641000049,
+        "other_strict_query": 11.310194046000106,
+        "other_substrate": 6.725209230000473,
+        "public_projection": 3.3741394220014627,
+        "rebuild_tables": 0.7851641150009527,
+        "strict_query": 44.571439744999225,
+        "total": 56.95501557700118,
+        "triangulation": 0.17004852199897869,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 2.0791769007919356
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.10-base": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276944,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.1,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "a5b2c2c40b7786183db8635e914fdd63220f990470172477789c6bbc61c0cf7b",
+          "raw_sha256": "5170b0aad921791172d7a0cf574f7781b3aa76934acce540df80a1214a9b75ab",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "percolating": 1
+            },
+            "openings": 1,
+            "sites": 6,
+            "wet_components": 1,
+            "wet_nodes": 4
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "ce8f6ca11a471a48c83dd82ca87d444a7a277a856b0697b2455f6b40e4c1163d",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ce5fa0eb2eb32aff21e9a0dcd5f282599973ec111c0f0dd57dae949e608561ed",
+          "public_features": "82380a838e0691c7a8a893ab42999a736b3f3edfe8ea3bc65be57d0f2e382562",
+          "wet_cells": "86fbc914dd9bc3ff12bf315f54f8d8319c7cfcebf21dea8891a294b5d211be73",
+          "wet_components": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+          "wet_patches": "c0821dcdee0442237dde2015c82fef28a0ad94a3e4efbe703364a31b68ce067e",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "connected"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.791999915847555e-06,
+        "input_preparation": 0.6265509669974563,
+        "local_partitions": 0.0023464619989681523,
+        "mesh_preparation": 0.788969929999439,
+        "other_strict_query": 0.011184036997292424,
+        "other_substrate": 0.16074325300360215,
+        "public_projection": 0.020876452002994483,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.014608236997446511,
+        "total": 0.82445461899988,
+        "triangulation": 0.0007814540003892034,
+        "validate_returned_tables": 0.0008942559979914222,
+        "wet_graph_assembly": 0.001077738001185935
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.10-index": {
+      "case": "separated_gates",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276912,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.1,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "a5b2c2c40b7786183db8635e914fdd63220f990470172477789c6bbc61c0cf7b",
+          "raw_sha256": "5170b0aad921791172d7a0cf574f7781b3aa76934acce540df80a1214a9b75ab",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "percolating": 1
+            },
+            "openings": 1,
+            "sites": 6,
+            "wet_components": 1,
+            "wet_nodes": 4
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "ce8f6ca11a471a48c83dd82ca87d444a7a277a856b0697b2455f6b40e4c1163d",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ce5fa0eb2eb32aff21e9a0dcd5f282599973ec111c0f0dd57dae949e608561ed",
+          "public_features": "82380a838e0691c7a8a893ab42999a736b3f3edfe8ea3bc65be57d0f2e382562",
+          "wet_cells": "86fbc914dd9bc3ff12bf315f54f8d8319c7cfcebf21dea8891a294b5d211be73",
+          "wet_components": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+          "wet_patches": "c0821dcdee0442237dde2015c82fef28a0ad94a3e4efbe703364a31b68ce067e",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "connected"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.2959982238244265e-06,
+        "input_preparation": 0.6388261750034872,
+        "local_partitions": 0.002465973000653321,
+        "mesh_preparation": 0.8039741980028339,
+        "other_strict_query": 0.011880958001711406,
+        "other_substrate": 0.16349477199764806,
+        "public_projection": 0.021733859000960365,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.015360183999291621,
+        "total": 0.8410682410030859,
+        "triangulation": 0.0007705340030952357,
+        "validate_returned_tables": 0.0008827169986034278,
+        "wet_graph_assembly": 0.0010132529969268944
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.10-projective": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276768,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.1,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "a5b2c2c40b7786183db8635e914fdd63220f990470172477789c6bbc61c0cf7b",
+          "raw_sha256": "5170b0aad921791172d7a0cf574f7781b3aa76934acce540df80a1214a9b75ab",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "percolating": 1
+            },
+            "openings": 1,
+            "sites": 6,
+            "wet_components": 1,
+            "wet_nodes": 4
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "ce8f6ca11a471a48c83dd82ca87d444a7a277a856b0697b2455f6b40e4c1163d",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ce5fa0eb2eb32aff21e9a0dcd5f282599973ec111c0f0dd57dae949e608561ed",
+          "public_features": "82380a838e0691c7a8a893ab42999a736b3f3edfe8ea3bc65be57d0f2e382562",
+          "wet_cells": "86fbc914dd9bc3ff12bf315f54f8d8319c7cfcebf21dea8891a294b5d211be73",
+          "wet_components": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+          "wet_patches": "c0821dcdee0442237dde2015c82fef28a0ad94a3e4efbe703364a31b68ce067e",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "connected"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.926001227227971e-06,
+        "input_preparation": 0.6347728319997259,
+        "local_partitions": 0.002338878999580629,
+        "mesh_preparation": 0.8092715839993616,
+        "other_strict_query": 0.010671538999304175,
+        "other_substrate": 0.17289360300128465,
+        "public_projection": 0.02148990000205231,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.0141057289984019,
+        "total": 0.8448672129998158,
+        "triangulation": 0.0007804559973010328,
+        "validate_returned_tables": 0.0008246930010500364,
+        "wet_graph_assembly": 0.0010953109995170962
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.10-reciprocal": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276684,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.1,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "a5b2c2c40b7786183db8635e914fdd63220f990470172477789c6bbc61c0cf7b",
+          "raw_sha256": "5170b0aad921791172d7a0cf574f7781b3aa76934acce540df80a1214a9b75ab",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "percolating": 1
+            },
+            "openings": 1,
+            "sites": 6,
+            "wet_components": 1,
+            "wet_nodes": 4
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "ce8f6ca11a471a48c83dd82ca87d444a7a277a856b0697b2455f6b40e4c1163d",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ce5fa0eb2eb32aff21e9a0dcd5f282599973ec111c0f0dd57dae949e608561ed",
+          "public_features": "82380a838e0691c7a8a893ab42999a736b3f3edfe8ea3bc65be57d0f2e382562",
+          "wet_cells": "86fbc914dd9bc3ff12bf315f54f8d8319c7cfcebf21dea8891a294b5d211be73",
+          "wet_components": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+          "wet_patches": "c0821dcdee0442237dde2015c82fef28a0ad94a3e4efbe703364a31b68ce067e",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "connected"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.870000000461005e-05,
+        "input_preparation": 0.5765882289997535,
+        "local_partitions": 0.0024148569973476697,
+        "mesh_preparation": 0.7320505349998712,
+        "other_strict_query": 0.01052689499920234,
+        "other_substrate": 0.15384583300328813,
+        "public_projection": 0.019670503999805078,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.013979740000650054,
+        "total": 0.7657007790003263,
+        "triangulation": 0.0007393989981210325,
+        "validate_returned_tables": 0.0008770739987085108,
+        "wet_graph_assembly": 0.0010379880041000433
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.10-reference": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277148,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.1,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "df2b4de5054ae67f0af4a7ef8906f55657da7a529a357380522d2c04687612d4",
+          "raw_sha256": "7d547f2555152fab1e344cbb77ea20814027c8971162157f776e3d4a5fd35d05",
+          "substrate_key": "substrate-d0a8eba5296a0cf40ca0698244a3ffe5d72f5de62e217384b4cae362744ab4ae",
+          "substrate_sha256": "be4cfd3665bbe9c1e656cb61fcdcd551a4d2f6542bbf74aebe7421d5f7731160",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "percolating": 1
+            },
+            "openings": 1,
+            "sites": 6,
+            "wet_components": 1,
+            "wet_nodes": 4
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "ce8f6ca11a471a48c83dd82ca87d444a7a277a856b0697b2455f6b40e4c1163d",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ce5fa0eb2eb32aff21e9a0dcd5f282599973ec111c0f0dd57dae949e608561ed",
+          "public_features": "82380a838e0691c7a8a893ab42999a736b3f3edfe8ea3bc65be57d0f2e382562",
+          "wet_cells": "86fbc914dd9bc3ff12bf315f54f8d8319c7cfcebf21dea8891a294b5d211be73",
+          "wet_components": "5a4541e31d1178b1e242649e05786c62e1193bd8da47fd81e9f255ea81e5c593",
+          "wet_patches": "c0821dcdee0442237dde2015c82fef28a0ad94a3e4efbe703364a31b68ce067e",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "connected"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 4.797999281436205e-06,
+        "input_preparation": 0.6255292509995343,
+        "local_partitions": 0.002821758997015422,
+        "mesh_preparation": 0.7080444249986613,
+        "other_strict_query": 0.013664276000781683,
+        "other_substrate": 0.08161757899870281,
+        "public_projection": 0.022212200998183107,
+        "rebuild_tables": 0.0005373419990064576,
+        "strict_query": 0.017832195000664797,
+        "total": 0.7480888209975092,
+        "triangulation": 0.00036025300141773187,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.0013461600028676912
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.14-base": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277008,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "29401af10c9390eba8f782b01c0f558f1ee131c2525a9249a34161ea6bb8336b",
+          "raw_sha256": "2eb8949391324d77c7136e08f412c749fe0f6f0f67d99420671072d61ca14b8d",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.3149993871338665e-06,
+        "input_preparation": 0.643504349001887,
+        "local_partitions": 0.0025085300039791036,
+        "mesh_preparation": 0.7979029509988322,
+        "other_strict_query": 0.010778962001495529,
+        "other_substrate": 0.15279475399438525,
+        "public_projection": 0.019061208997300128,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.01473590300156502,
+        "total": 0.8317000629976974,
+        "triangulation": 0.0007431740013998933,
+        "validate_returned_tables": 0.0008606740011600778,
+        "wet_graph_assembly": 0.001448410996090388
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.14-index": {
+      "case": "separated_gates",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277112,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "29401af10c9390eba8f782b01c0f558f1ee131c2525a9249a34161ea6bb8336b",
+          "raw_sha256": "2eb8949391324d77c7136e08f412c749fe0f6f0f67d99420671072d61ca14b8d",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.9240003388840705e-06,
+        "input_preparation": 0.6252567190022091,
+        "local_partitions": 0.002687010000954615,
+        "mesh_preparation": 0.8003185340021446,
+        "other_strict_query": 0.012018476998491678,
+        "other_substrate": 0.17331628200190607,
+        "public_projection": 0.020479394999711076,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.016359672998078167,
+        "total": 0.8371576019999338,
+        "triangulation": 0.0008605019975220785,
+        "validate_returned_tables": 0.000885031000507297,
+        "wet_graph_assembly": 0.001654185998631874
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.14-projective": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276660,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "29401af10c9390eba8f782b01c0f558f1ee131c2525a9249a34161ea6bb8336b",
+          "raw_sha256": "2eb8949391324d77c7136e08f412c749fe0f6f0f67d99420671072d61ca14b8d",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.006997187389061e-06,
+        "input_preparation": 0.6389267439990363,
+        "local_partitions": 0.002780621001875261,
+        "mesh_preparation": 0.8112404429994058,
+        "other_strict_query": 0.011677852002321742,
+        "other_substrate": 0.17068866399858962,
+        "public_projection": 0.02169942700129468,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.016186804001335986,
+        "total": 0.8491266740020365,
+        "triangulation": 0.0007790970012138132,
+        "validate_returned_tables": 0.0008459380005660933,
+        "wet_graph_assembly": 0.0017283309971389826
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.14-reciprocal": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277084,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "29401af10c9390eba8f782b01c0f558f1ee131c2525a9249a34161ea6bb8336b",
+          "raw_sha256": "2eb8949391324d77c7136e08f412c749fe0f6f0f67d99420671072d61ca14b8d",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.3936997826676816e-05,
+        "input_preparation": 0.6470836530024826,
+        "local_partitions": 0.0027858580033353064,
+        "mesh_preparation": 0.8238016790019174,
+        "other_strict_query": 0.012953082001331495,
+        "other_substrate": 0.17496157999994466,
+        "public_projection": 0.022306234001007397,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.017490344998805085,
+        "total": 0.8635982580017298,
+        "triangulation": 0.0008148939996317495,
+        "validate_returned_tables": 0.0009415519998583477,
+        "wet_graph_assembly": 0.0017514049941382837
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.14-reference": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277132,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "e03e78cd546b102402a8c70b8810771a624c7010941ff14e0b6cbb4444553001",
+          "raw_sha256": "eb9effde137ba58339bacd8116f09951d86b9dde59f1702fff78d48f708ac282",
+          "substrate_key": "substrate-d0a8eba5296a0cf40ca0698244a3ffe5d72f5de62e217384b4cae362744ab4ae",
+          "substrate_sha256": "be4cfd3665bbe9c1e656cb61fcdcd551a4d2f6542bbf74aebe7421d5f7731160",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 4.555997293209657e-06,
+        "input_preparation": 0.632907763003459,
+        "local_partitions": 0.00276952199783409,
+        "mesh_preparation": 0.7101834730019618,
+        "other_strict_query": 0.014600696002162294,
+        "other_substrate": 0.0764124349989288,
+        "public_projection": 0.02366987099958351,
+        "rebuild_tables": 0.0005401540001912508,
+        "strict_query": 0.01924642700032564,
+        "total": 0.753099771001871,
+        "triangulation": 0.0003231209993828088,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.0018762090003292542
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.16-base": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277012,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.16,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "95c2869ed4319443e28aca7339cfc9ab9c16a296ff5fa64f67a6ac04c118427d",
+          "raw_sha256": "05a20c924106b265d80d66ce1e50f1b32c096b1ec5f90c35241fdfba6079d17a",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.1099992813542485e-06,
+        "input_preparation": 0.6531819650008401,
+        "local_partitions": 0.003069442002015421,
+        "mesh_preparation": 0.8276703580013418,
+        "other_strict_query": 0.013153120999049861,
+        "other_substrate": 0.17265292099909857,
+        "public_projection": 0.021168965999095235,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.018295472000318114,
+        "total": 0.8671347960007552,
+        "triangulation": 0.0008229270024457946,
+        "validate_returned_tables": 0.0010125449989573099,
+        "wet_graph_assembly": 0.0020729089992528316
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.16-index": {
+      "case": "separated_gates",
+      "clipper_sha256": "b8fa63cb04e9992772a397ba58ed7ec2f549c8096b074dea77b9b3bd7c67010c",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277000,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.16,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "95c2869ed4319443e28aca7339cfc9ab9c16a296ff5fa64f67a6ac04c118427d",
+          "raw_sha256": "05a20c924106b265d80d66ce1e50f1b32c096b1ec5f90c35241fdfba6079d17a",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.925000783056021e-06,
+        "input_preparation": 0.6191001930019411,
+        "local_partitions": 0.002537964999646647,
+        "mesh_preparation": 0.7898846610005421,
+        "other_strict_query": 0.011250791998463683,
+        "other_substrate": 0.1690309659934428,
+        "public_projection": 0.018751035997411236,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.015466787001059856,
+        "total": 0.8241024839990132,
+        "triangulation": 0.0008311440033139661,
+        "validate_returned_tables": 0.000922358001844259,
+        "wet_graph_assembly": 0.0016780300029495265
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.16-projective": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277032,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.16,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "95c2869ed4319443e28aca7339cfc9ab9c16a296ff5fa64f67a6ac04c118427d",
+          "raw_sha256": "05a20c924106b265d80d66ce1e50f1b32c096b1ec5f90c35241fdfba6079d17a",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 4.0429986256640404e-06,
+        "input_preparation": 0.6317534520021582,
+        "local_partitions": 0.003079869999055518,
+        "mesh_preparation": 0.8021405460021924,
+        "other_strict_query": 0.013330372999917017,
+        "other_substrate": 0.16885321800145903,
+        "public_projection": 0.02043888000116567,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.018491363000066485,
+        "total": 0.8410707890034246,
+        "triangulation": 0.0007311020017368719,
+        "validate_returned_tables": 0.0008027739968383685,
+        "wet_graph_assembly": 0.00208112000109395
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.16-reciprocal": {
+      "case": "separated_gates",
+      "clipper_sha256": "7a9697d82f6fd208201f3907db591ea2148dd1d4543b532dfea805edbf224d90",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 276984,
+      "provider": "trux",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.16,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": true,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "95c2869ed4319443e28aca7339cfc9ab9c16a296ff5fa64f67a6ac04c118427d",
+          "raw_sha256": "05a20c924106b265d80d66ce1e50f1b32c096b1ec5f90c35241fdfba6079d17a",
+          "substrate_key": "substrate-ccfe012515e2a073bb6c91ff2a3d07194051515e4a7da06320d59dbbb81f218a",
+          "substrate_sha256": "63f2908f8987a4658232ddd1317fd143f0c75eb47dddd5491038703155be8e2f",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "symbolic",
+      "timings_s": {
+        "dry_face_rows": 3.9737999031785876e-05,
+        "input_preparation": 0.6638244730020233,
+        "local_partitions": 0.002878382998460438,
+        "mesh_preparation": 0.8334749750029005,
+        "other_strict_query": 0.012376434002362657,
+        "other_substrate": 0.16792970700043952,
+        "public_projection": 0.02096683199852123,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.017003300999931525,
+        "total": 0.8714451080013532,
+        "triangulation": 0.0008412120005232282,
+        "validate_returned_tables": 0.0008795829999144189,
+        "wet_graph_assembly": 0.00174848399910843
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    },
+    "separated_gates-0.16-reference": {
+      "case": "separated_gates",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        18
+      ],
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "peak_query_rss_kib": 277084,
+      "provider": "scipy",
+      "python": "3.14.10",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.16,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "reciprocal": false,
+      "schema": "topomt.benchlab.trux-clipper-replay/1",
+      "scipy": "1.18.1",
+      "signature": {
+        "exact": {
+          "dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "faces": 12,
+          "flags_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "public_sha256": "1bcef01dba3e4b91f414a00500eb8c9be2959be44a5fd130246891112a9df5d0",
+          "raw_sha256": "a1460d596eccba49dcca2a959378cd8e56fee3a67f521b20b49a5a7a0d441726",
+          "substrate_key": "substrate-d0a8eba5296a0cf40ca0698244a3ffe5d72f5de62e217384b4cae362744ab4ae",
+          "substrate_sha256": "be4cfd3665bbe9c1e656cb61fcdcd551a4d2f6542bbf74aebe7421d5f7731160",
+          "suspect_incidences": 0,
+          "tetrahedra": 4
+        },
+        "normalized": {
+          "dry_components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "dry_edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "face_gates": "77c643adf1729a43be33e3df32f8f1fd65bff5a405981dd4780128f539b4a812",
+          "inventory": {
+            "cells": 4,
+            "dry_cells": 0,
+            "dry_components": 0,
+            "dry_edges": 0,
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "openings": 2,
+            "sites": 6,
+            "wet_components": 2,
+            "wet_nodes": 6
+          },
+          "mesh": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+          "mesh_edges": "b16d74709c28127de657e5c5edd3a07d82c91e72b53521aecbc21c8d819fbcd0",
+          "openings": "d18faf8d805b28c94f62beae3e675aa3f84ec8585fa20d8fa212090cd07d11cd",
+          "prepared": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+          "public_descriptors": "ef299fcca9e0cb1357074461a3d18b98a8d97bcc3f9800b25d2b6ffde54514f0",
+          "public_features": "5b14402494e87f1d856dd5b9a48923b046ba4a84c27a8979b493d2533998f1b1",
+          "wet_cells": "37014c840dd6ac31568fdd03e23a98eccb45ad6e28f2d78bdef00c3d1f01d1bd",
+          "wet_components": "af64370f74a3c4ded892fffcb830e80f5bc302d43f1b53be87f8901e7ebda42d",
+          "wet_patches": "942c1c6f28d55a8878d221b919a91ca9ead882a6a6cb45ee77d8acc685a7a5c1",
+          "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passage": "separate"
+      },
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "tie_policy": "strict",
+      "timings_s": {
+        "dry_face_rows": 4.743000317830592e-06,
+        "input_preparation": 0.6608116470015375,
+        "local_partitions": 0.0029981029983900953,
+        "mesh_preparation": 0.7417375639997772,
+        "other_strict_query": 0.015488631001062458,
+        "other_substrate": 0.0800620850022824,
+        "public_projection": 0.021687869000743376,
+        "rebuild_tables": 0.0005159149986866396,
+        "strict_query": 0.020602985001460183,
+        "total": 0.7840284180019808,
+        "triangulation": 0.0003479169972706586,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.0021162510020076297
+      },
+      "trux": {
+        "checkout": "/fast_data/home/liliana/repos@MolI/trux",
+        "checkout_commit": "5c0923603fb5a65ac52ec286c014c2513eebf5ec",
+        "checkout_dirty": true,
+        "limits": {
+          "max_cells": 600000,
+          "max_sites": 40000,
+          "max_tie_events": 600000,
+          "max_walk_steps": 4096
+        },
+        "module": "/fast_data/home/liliana/repos@MolI/trux/python/trux/__init__.py",
+        "native_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+        "provider": "trux",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": "topomt.benchlab.trux-clipper-comparison/1",
+  "source_revision": "9197ea1796cfa63f04e09aaf3b86502d3d076fd7",
+  "tie_results": {
+    "0.10": {
+      "comparison_to_scipy": {
+        "dry_components": true,
+        "dry_edges": true,
+        "face_gates": true,
+        "inventory": true,
+        "mesh": true,
+        "mesh_edges": true,
+        "openings": true,
+        "prepared": true,
+        "public_descriptors": true,
+        "public_features": true,
+        "wet_cells": true,
+        "wet_components": true,
+        "wet_patches": true,
+        "wet_seams": true
+      },
+      "inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "percolating": 1
+        },
+        "openings": 1,
+        "sites": 6,
+        "wet_components": 1,
+        "wet_nodes": 4
+      },
+      "passage": "connected",
+      "scipy_inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "percolating": 1
+        },
+        "openings": 1,
+        "sites": 6,
+        "wet_components": 1,
+        "wet_nodes": 4
+      }
+    },
+    "0.14": {
+      "comparison_to_scipy": {
+        "dry_components": true,
+        "dry_edges": true,
+        "face_gates": true,
+        "inventory": true,
+        "mesh": true,
+        "mesh_edges": true,
+        "openings": true,
+        "prepared": true,
+        "public_descriptors": true,
+        "public_features": true,
+        "wet_cells": true,
+        "wet_components": true,
+        "wet_patches": true,
+        "wet_seams": true
+      },
+      "inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "openings": 2,
+        "sites": 6,
+        "wet_components": 2,
+        "wet_nodes": 6
+      },
+      "passage": "separate",
+      "scipy_inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "openings": 2,
+        "sites": 6,
+        "wet_components": 2,
+        "wet_nodes": 6
+      }
+    },
+    "0.16": {
+      "comparison_to_scipy": {
+        "dry_components": true,
+        "dry_edges": true,
+        "face_gates": true,
+        "inventory": true,
+        "mesh": true,
+        "mesh_edges": true,
+        "openings": true,
+        "prepared": true,
+        "public_descriptors": true,
+        "public_features": true,
+        "wet_cells": true,
+        "wet_components": true,
+        "wet_patches": true,
+        "wet_seams": true
+      },
+      "inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "openings": 2,
+        "sites": 6,
+        "wet_components": 2,
+        "wet_nodes": 6
+      },
+      "passage": "separate",
+      "scipy_inventory": {
+        "cells": 4,
+        "dry_cells": 0,
+        "dry_components": 0,
+        "dry_edges": 0,
+        "features": {
+          "mouth": 2,
+          "pocket": 2
+        },
+        "openings": 2,
+        "sites": 6,
+        "wet_components": 2,
+        "wet_nodes": 6
+      }
+    }
+  },
+  "validation": {
+    "pytest": "PASS exit=0 | 30 passed | 33.44s",
+    "rust": "ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s",
+    "rust_builds": {
+      "base": "build_elapsed=37.52 peak_rss_kib=355200",
+      "index": "build_elapsed=27.93 peak_rss_kib=290408",
+      "projective": "build_elapsed=21.83 peak_rss_kib=241276"
+    }
+  }
+}
