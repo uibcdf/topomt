@@ -53,6 +53,11 @@ separator from two supplied basin tracks and admits a wall-pass
 motif when the event's two atoms bound the joining gap and support
 positive wall area at its wet regions. It retains the paired
 and detached walls as ambiguous sectional alternatives.
+Pick up the remaining [capacity localization](tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
+on the two-chamber tube and its matched meshes. Keep the radius
+bracket, local throat position and competing passage supports as
+separate results under [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
+and [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
 
 **Wall events on supplied separators, 21 December 2026.** The
 [public result](public_wall_events.md) isolates the raised-wall

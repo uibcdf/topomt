@@ -102,6 +102,25 @@ The process peaked at 183,460 KiB RSS across capture and both strict
 backends. The optional inference includes the positive-area wall
 measurement, proposal search and event readback.
 
+### Verification
+
+The 84 focused tests passed on the two strict backends, including
+the original sectional queries and the independent wall controls.
+Ruff, targeted mypy and the two developer-guide indexes passed.
+The wheel from `9d50f4b2556e4f3296d14e61c5b127ea9098ccd2` passed
+the 15 selected inference and reader tests. The five changed
+runtime modules matched the checkout bytes. Wheel SHA-256
+`4a161a31991e9c0061e7fb64796fc22345b931c7a716337b4a4f79e20b876179`.
+The isolated build used Versioningit 2.3.0 from the existing
+auxiliary development environment. Its generated version module
+accounts for the wheel's `.dirty` suffix.
+
+The same source commit passed the strict serial Sphinx build and
+the local navigation check covering 549 pages and 240,287 links.
+Notebook execution was disabled for HTML. The user example passed
+in the focused and installed-package tests. Full-suite and release
+qualification retain their separate checkpoints.
+
 ### Geometric plan closeout
 
 This closes the supplied-track wall-inference checks inside stage 6.
