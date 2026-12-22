@@ -463,8 +463,17 @@ Relations carry a kind, typed endpoints, analysis/characterization context,
 definition, evidence, and provenance. Participant and feature identifiers occupy
 distinct namespaces. Their endpoint arity and direction are part of the kind.
 
-Initial semantic kinds include `part_of`, `bounded_by`/`mouth_of`, adjacency,
-overlap, and derivation. These are concepts awaiting concrete schema decisions.
+Certified axial registration is the first public containment path. Each
+`Chamber` has one `part_of` relation directed to its captured `Channel` and
+an individual clipped support. The relation retains the original exterior
+Mouth, its opening, and the positive-area interior portal as evidence. Both
+endpoints share a source occurrence, frame, subdivision and probe query.
+The [registration contract](DFND/registered_axial_chambers.md) defines
+admission and registry lifecycle for this scope.
+
+The wider relation design also covers `bounded_by`/`mouth_of`, adjacency,
+overlap, and derivation. The chamber scope establishes a concrete `part_of`
+representation for one pair of endpoint types.
 Containment is acyclic; geometric adjacency can be symmetric; a measurement's
 target-to-participant direction is explicit. Cross-result correspondence belongs
 to a comparison/collection context. Do not apply containment rules to every edge.

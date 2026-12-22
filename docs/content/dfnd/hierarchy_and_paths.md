@@ -345,10 +345,11 @@ show both ways the arrangement can delimit space. Measuring the surviving
 pieces is optional because it requires integrating clipped wet-region
 fractions within the original mesh.
 
-Native motifs are inspectable under the DFND result. Passing motif dictionaries
-onto a public feature does not establish general spatial subregion promotion or
-arbitrary parent/child relations. A chamber support, a measured path and a
-public child feature each require their declared invariants.
+Native motifs can be read on the parent result. For matched-ring channels,
+the [certified chamber registration](../user/reading_topography.md#register-the-chambers-within-the-channel)
+requires a positive-area interior portal and two connected one-sided regions.
+Each must contain a verified core and retain its own original terminal Mouth.
+The `part_of` relation records the captured geometry for each region.
 
 Historical hierarchy toys provide engineering evidence for these descriptors.
 They are not automatically new qualified BenchLab cases or a guarantee of

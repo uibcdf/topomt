@@ -62,8 +62,10 @@ a cross-source correspondence mechanism.
 The axial evidence connects each clipped extent to its channel spatially.
 [TopoMT #38](https://git.uibcdf.org/MolI/topomt/issues/38) owns a registered
 `part_of` relation and its typed endpoints, acyclicity, and lifecycle. This
-support contract binds the spatial endpoint before the catalogue decides how to
-admit that endpoint as a topographic feature.
+support contract binds the endpoints of the
+[certified axial registration](DFND/registered_axial_chambers.md). Removing a
+registered chamber discards its live support; the channel or referenced Mouth
+can be removed or replaced after deleting the dependent chamber entries.
 
 For the bounded chamber case, prove the directed containment from the
 connected half-space intersection, the retained parent support, and the

@@ -47,6 +47,16 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Registered axial chambers, 22 December 2026.** The
+[containment delivery](registered_axial_chambers.md) registers two bounded
+Chambers explicitly and keeps each chamber's original Mouth and portal as
+evidence under [#38](https://git.uibcdf.org/MolI/topomt/issues/38). The bend and
+four-window replays qualify nonaxial section evidence. The next scientific
+admission check is to select a nonaxial chamber boundary and verify its extent
+on a held-out input. The catalogue review keeps whole-feature names and
+route- or probe-specific observations distinct. The broader family coverage
+and public interpretation remain part of stage 6.
+
 **Captured spatial references, 22 December 2026.** The first
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
 [spatial support contract](../topography_spatial_support.md) binds the

@@ -48,6 +48,11 @@ retain their captured atom and region support.
 
 ### Measuring each chamber at a 2.15 Å probe
 
+The two measured regions can also be
+[registered within the channel](../../../user/reading_topography.md#register-the-chambers-within-the-channel).
+Reading `part_of` from a chamber ID gives its clipped volume, the original
+mouth and its portal at the captured probe.
+
 The [chamber option](../../../user/reading_topography.md#measure-the-two-chambers-at-the-captured-probe)
 places a section through the certified throat. The free patch
 has area **0.003209507 Å²** and joins two connected rooms, each

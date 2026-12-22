@@ -1202,8 +1202,9 @@ Both volumes and the portal area are independently checked.
 The [spatial support contract](../topography_spatial_support.md) identifies
 each clipped region in the same captured context as the channel. It preserves
 the two identities when the clipping plane divides a wet region between them.
-A registered relation for a nested chamber follows the
-[public relation review](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
+The [registered chamber path](registered_axial_chambers.md) uses this
+evidence to admit each chamber as an opt-in nested feature and register
+its directed containment relation. Wider promotion keeps its own tests.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

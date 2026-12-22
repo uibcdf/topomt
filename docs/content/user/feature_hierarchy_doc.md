@@ -12,7 +12,7 @@ volume, surface, path or site set. [Comparing feature extents](feature_extent.md
 
 | Catalogue dimension | Shape family | How to read it | Current examples and availability |
 | --- | --- | --- | --- |
-| 2D region | `concavity` | The surface recedes around empty space. | `Void`, `Pocket`, `Channel`, `OpenConcavity`, `Groove`, `Cleft` and `BranchedChannel` are registered. Their definitions depend on the method. |
+| 2D region | `concavity` | The surface recedes around empty space. | `Void`, `Pocket`, `Channel`, `OpenConcavity`, `Groove`, `Cleft` and `BranchedChannel` are registered. A certified `Chamber` can be registered within a supported DFND channel. |
 | 2D region | `convexity` | The surface projects outward. | A protrusion or a `ridge_cap` (the convex patch at a crest) belongs here. Automatic regional relief detection remains under study. |
 | 2D region | `mixed` | A localized region combines shape characters. | An interface patch can be studied in this family once its support and participants have been established. General public patch detection is under development. |
 | 2D region | `neutral` | The method gives the region a positive classification outside the three shape descriptions above. | DFND reports `Percolating` for a resident region with zero native wall faces. Its physical openings can be inspected separately. |
@@ -76,6 +76,7 @@ measurements on a feature. The routes have no separate public feature IDs.
 | Observation | What it means in a result | How to inspect it |
 | --- | --- | --- |
 | A particular mouth is an opening of a particular channel. | Two identifiable findings are linked. Both mouths can share the same parent. | For the [tube](reading_topography.md), follow `children_of(channel.feature_id)`, then `parents_of(mouth.feature_id)`. |
+| A certified chamber is part of a channel. | The clipped region has its own support in the channel's captured context. The original mouth and interior portal appear in the evidence. | [Register the chambers](reading_topography.md#register-the-chambers-within-the-channel) and inspect `get_part_of_relations`. |
 | Which passages belong to this feature? | Neighbors can share a face while using different parts of it. | [Trace two pockets](reading_topography.md#can-two-pockets-share-a-face) with `get_feature_face_contacts` on a shared-face DFND result. |
 | What bounds the piece of a passage near a station? | The curved wall has original source atoms. Positive-area mesh shores give its structural dry neighbors. | [Measure the selected slab](reading_topography.md#what-forms-the-wall-of-a-passage-segment) with `include_boundary=True`. |
 | Where can a probe leave a supplied route? | Original openings reachable inside each transverse window, with length bounds and optional walls and dry banks. | [Compare windows along the route](reading_topography.md#compare-access-along-a-route). |

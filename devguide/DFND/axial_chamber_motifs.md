@@ -130,3 +130,6 @@ relations and the canonical `part_of` graph. Preserve the current
 boundary and point connector roles. Use the chamber case as a
 consumer of both contracts. The first transfer to a nonaxial
 channel needs a qualified separator and independent extent checks.
+
+**22 December continuation.** The [registration study](registered_axial_chambers.md)
+uses these two extents as its positive control for the opt-in `Chamber` entries.

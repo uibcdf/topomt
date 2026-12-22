@@ -854,6 +854,13 @@ from the parent and extends checked readback to the static crossing,
 linked forks and straight-corridor side arms. The measured pieces
 and their alternative boundaries are available as motifs on the parent.
 
+The [axial registration guard](registered_axial_chambers.md) exercises the
+first nested feature scope. One certified separating portal and two connected
+extents with distinct original mouths qualify two `Chamber` features and
+their `part_of` relations. Selection of a general chamber boundary remains
+a scientific qualification question for nonaxial and multiply connected
+parents.
+
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment
 or access. Preserve source atoms, units and provenance. Test filtering,

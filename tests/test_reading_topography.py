@@ -72,6 +72,14 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     assert all(
         m['spatial_support'].context == support.context for m in readback['motifs']
     )
+    registration = chambers.split('### Register the chambers within the channel', 1)[1]
+    block = registration.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[
+        0
+    ]
+    exec(compile(block, str(page), 'exec'), namespace)
+    relations = topo.get_part_of_relations(parent.feature_id)
+    assert {r.child_id for r in relations} == {namespace['left'], namespace['right']}
+    assert all(r.parent_support == support for r in relations)
 
 
 def test_wall_reader_example_recovers_both_tied_passes():

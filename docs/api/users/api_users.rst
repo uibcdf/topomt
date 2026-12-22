@@ -28,6 +28,10 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Register a supported point or boundary relation.
    * - ``topography.get_feature_spatial_support(feature_id)``
      - Immutable support reference at the captured input, mesh and query, or an explicit reason why a reference is unavailable. Strict DFND regions and mouth openings carry distinct support kinds.
+   * - ``topography.register_axial_chambers(feature_id)``
+     - Register two certified chamber regions within a matched-ring DFND channel and return their IDs.
+   * - ``topography.get_part_of_relations(feature_id)``
+     - Read certified chamber-to-channel containment, including the original Mouth, portal and clipped volume evidence.
    * - ``topography.get_feature_depth_profile(feature_id)``
      - Nearest exterior opening depth in interior crossings for strict DFND pockets, channels, voids and percolating features. Includes local regions, all deepest ties and opening supports. Enclosed depth is undefined.
    * - ``topography.get_feature_face_contacts(feature_id)``

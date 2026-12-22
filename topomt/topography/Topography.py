@@ -6,6 +6,7 @@ from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overloa
 
 import molsysmt as msm
 
+from topomt import pyunitwizard as puw
 from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.capacity_motifs import _capacity_arguments
 from topomt._private.arg_digestion.depth_motifs import _depth_arguments
@@ -19,9 +20,10 @@ from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt._private.arg_digestion.surface_passes import _surface_arguments
-from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY
+from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY, Chamber
 from topomt.provider_output import ProviderRun
 from topomt.topography.input_context import InputContext
+from topomt.topography.relations import PartOf
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
 from ..features.BaseFeature import (
@@ -1258,6 +1260,8 @@ class Topography(Mapping[str, BaseFeature]):
         # parent/child relations (by id)
         self._children_of: dict[FeatureID, set[FeatureID]] = {}
         self._parents_of: dict[FeatureID, set[FeatureID]] = {}
+        # Each certified chamber has one directed containment relation.
+        self._part_of: dict[FeatureID, PartOf] = {}
 
         # molecular system references
         self._molecular_system: Any | None = None
@@ -1367,6 +1371,7 @@ class Topography(Mapping[str, BaseFeature]):
     def __setstate__(self, state: dict[str, Any]) -> None:
         self.__dict__.update(state)
         self.__dict__.setdefault('_spatial_supports', {})
+        self.__dict__.setdefault('_part_of', {})
 
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # internal helpers
@@ -1479,6 +1484,8 @@ class Topography(Mapping[str, BaseFeature]):
 
     def add_feature(self, feature: BaseFeature) -> FeatureID | None:
         """Atomically add a feature and update all derived indexes."""
+        if isinstance(feature, BaseFeature) and feature.feature_type == 'chamber':
+            raise ValueError('Register chambers through their certified channel.')
         return self._add_feature(feature, None)
 
     def _add_feature(
@@ -1540,6 +1547,12 @@ class Topography(Mapping[str, BaseFeature]):
         previous = self._features[feature_id]
         if feature is previous:
             return previous
+        if self.get_part_of_relations(feature_id):
+            raise ValueError(
+                'Remove the dependent chamber before replacing an endpoint.'
+            )
+        if feature.feature_type == 'chamber':
+            raise ValueError('Register chambers through their certified channel.')
         for child_id in self._children_of[feature_id]:
             _validate_child_parent_compat(self._features[child_id], feature)
         for parent_id in self._parents_of[feature_id]:
@@ -1572,6 +1585,12 @@ class Topography(Mapping[str, BaseFeature]):
             self._spatial_supports[new_feature_id] = self._spatial_supports.pop(
                 feature_id
             )
+        self._part_of = {
+            (new_feature_id if key == feature_id else key): relation._renamed(
+                feature_id, new_feature_id
+            )
+            for key, relation in self._part_of.items()
+        }
         for ids in (
             *self._by_dimensionality.values(),
             *self._by_shape.values(),
@@ -1594,6 +1613,13 @@ class Topography(Mapping[str, BaseFeature]):
         self._validate_feature_id(feature_id)
         if feature_id not in self._features:
             raise KeyError(feature_id)
+        if any(
+            r.child_id != feature_id for r in self.get_part_of_relations(feature_id)
+        ):
+            raise ValueError(
+                'Remove the dependent chamber before removing an endpoint.'
+            )
+        self._part_of.pop(feature_id, None)
         feature = self._features.pop(feature_id)
         self._spatial_supports.pop(feature_id, None)
         self._remove_from_indexes(feature)
@@ -1666,6 +1692,8 @@ class Topography(Mapping[str, BaseFeature]):
         feature_class = _FEATURE_TYPE_REGISTRY.get(feature_type.lower())
         if feature_class is None:
             raise ValueError(f'Unknown feature_type {feature_type!r}')
+        if feature_class is Chamber:
+            raise ValueError('Register chambers through their certified channel.')
 
         new_feature_id = False
         if feature_id is None:
@@ -1961,6 +1989,36 @@ class Topography(Mapping[str, BaseFeature]):
         if feature_id in self._spatial_supports:
             return self._spatial_supports[feature_id]
         return UnavailableSpatialSupport(reason='not_captured')
+
+    def get_part_of_relations(self, feature_id: FeatureID) -> tuple[PartOf, ...]:
+        """Read certified containment involving a registered feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            ID of a chamber, parent channel, or the original Mouth in the
+            containment evidence.
+
+        Returns
+        -------
+        tuple of PartOf
+            Immutable, directed child-to-parent records in parent and side
+            order. The legacy boundary links are read through ``children_of``.
+
+        Raises
+        ------
+        KeyError
+            If the feature is absent from this registry.
+        """
+        self._validate_feature_id(feature_id)
+        if feature_id not in self._features:
+            raise KeyError(feature_id)
+        relations = (
+            r
+            for r in self._part_of.values()
+            if feature_id in (r.child_id, r.parent_id, r.mouth_id)
+        )
+        return tuple(sorted(relations, key=lambda r: (r.parent_id, r.side, r.child_id)))
 
     @_passage_arguments
     def get_boundary_passage(
@@ -3693,6 +3751,125 @@ class Topography(Mapping[str, BaseFeature]):
         )
 
     @_capacity_arguments
+    def register_axial_chambers(
+        self,
+        feature_id: FeatureID,
+        *,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> tuple[FeatureID, FeatureID]:
+        """Register the two chambers certified within a matched-ring Channel.
+
+        Parameters
+        ----------
+        feature_id : str
+            A captured shared-face DFND Channel with two original Mouths.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict backend used to check the axial throat and its two pieces.
+
+        Returns
+        -------
+        tuple of str
+            Chamber IDs in axial order. Repeating the request reuses existing
+            chambers on the same support. The directed containment and original
+            opening evidence are available through ``get_part_of_relations``.
+
+        Raises
+        ------
+        ValueError
+            The channel, its openings or its two clipped extents do not support
+            certified chamber registration. The registry is unchanged.
+
+        Examples
+        --------
+        >>> left, right = topo.register_axial_chambers('CHA-1')  # doctest: +SKIP
+        >>> (relation,) = topo.get_part_of_relations(left)  # doctest: +SKIP
+        """
+        parent = self.get_feature_by_id(feature_id)
+        support = self.get_feature_spatial_support(feature_id)
+        if parent.feature_type != 'channel' or not isinstance(support, SpatialSupport):
+            raise ValueError(
+                'Chamber registration requires a channel with captured support.'
+            )
+        report = self.get_feature_axial_capacity(
+            feature_id, backend=backend, include_chambers=True
+        )['chambers']
+        section, portal = report['section'], report['portal']
+        if report['status'] != 'resolved' or section is None or portal is None:
+            raise ValueError(f'Cannot certify both chambers ({report["reason"]}).')
+        left, right = report['motifs']
+        if left['spatial_support'] == right['spatial_support']:
+            raise ValueError('The two chambers require distinct captured support.')
+
+        low, high = portal['area_interval']
+        area = (
+            float(puw.get_value(low, to_unit='nm**2')),
+            float(puw.get_value(high, to_unit='nm**2')),
+        )
+        admitted = {
+            r.child_support: r.child_id
+            for r in self.get_part_of_relations(feature_id)
+            if r.parent_id == feature_id
+        }
+        ids: list[FeatureID] = []
+        pending: list[tuple[Chamber, PartOf]] = []
+        for row in (left, right):
+            child_support = row['spatial_support']
+            if (
+                not isinstance(child_support, SpatialSupport)
+                or child_support.context != support.context
+                or child_support == support
+            ):
+                raise ValueError('Chamber support must belong to the captured channel.')
+            mouth_id = row['mouth_id']
+            if mouth_id is None:
+                raise ValueError('Each chamber requires its original registered Mouth.')
+            mouth_support = self.get_feature_spatial_support(mouth_id)
+            if (
+                not isinstance(mouth_support, SpatialSupport)
+                or mouth_support.kind != 'probe_center_opening'
+                or mouth_support.context != support.context
+            ):
+                raise ValueError(
+                    'The chamber Mouth must belong to the captured support.'
+                )
+            if child_support in admitted:
+                ids.append(admitted[child_support])
+                continue
+
+            child_id = self._make_next_feature_id('chamber', reserved=tuple(ids))
+            chamber = Chamber(feature_id=child_id, source_id=child_support.key)
+            low, high = row['volume_interval']
+            volume = (
+                float(puw.get_value(low, to_unit='nm**3')),
+                float(puw.get_value(high, to_unit='nm**3')),
+            )
+            relation = PartOf(
+                child_id=child_id,
+                parent_id=feature_id,
+                child_support=child_support,
+                parent_support=support,
+                mouth_id=mouth_id,
+                mouth_support=mouth_support,
+                opening_id=row['opening_id'],
+                portal_id=portal['portal_id'],
+                side=row['side'],
+                position_nm=tuple(section['position_nm']),
+                normal=tuple(section['normal']),
+                core_witness_nm=tuple(row['core_witness_nm']),
+                volume_interval_nm3=volume,
+                portal_area_interval_nm2=area,
+            )
+            pending.append((chamber, relation))
+            ids.append(child_id)
+
+        # Neither endpoint admission nor measurement changes the registry above.
+        for chamber, relation in pending:
+            self._add_feature(chamber, relation.child_support)
+            self._part_of[relation.child_id] = relation
+        a, b = ids
+        return a, b
+
+    @_capacity_arguments
     def get_feature_capacity_motifs(
         self,
         feature_id: FeatureID,
@@ -3875,7 +4052,9 @@ class Topography(Mapping[str, BaseFeature]):
     # auxiliary functions
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-    def _make_next_feature_id(self, feature_type: FeatureType) -> FeatureID:
+    def _make_next_feature_id(
+        self, feature_type: FeatureType, *, reserved: tuple[FeatureID, ...] = ()
+    ) -> FeatureID:
         """
         Generate the next default feature id for a given feature type.
         E.g., for feature_type 'pocket', returns 'POC-1', 'VOI-20', etc.
@@ -3883,7 +4062,7 @@ class Topography(Mapping[str, BaseFeature]):
 
         prefix = _FEATURE_PREFIXES.get(feature_type, feature_type[:3].upper())
         index = 1
-        while f'{prefix}-{index}' in self._features:
+        while f'{prefix}-{index}' in self._features or f'{prefix}-{index}' in reserved:
             index += 1
         return f'{prefix}-{index}'
 

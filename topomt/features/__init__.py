@@ -18,6 +18,7 @@ from ._feature_constants import (
 )
 from .BaseFeature import BaseFeature
 from .BranchedChannel import BranchedChannel
+from .Chamber import Chamber
 from .Channel import Channel
 from .Cleft import Cleft
 from .Feature0D import Feature0D
@@ -42,6 +43,7 @@ _FEATURE_TYPE_REGISTRY = {
     'void': Void,
     'mouth': Mouth,
     'channel': Channel,
+    'chamber': Chamber,
     'branched_channel': BranchedChannel,
     'percolating': Percolating,
 }

@@ -534,6 +534,27 @@ the channel and to this probe, frame and section. The support reference
 distinguishes each clipped region even when the two chambers draw from
 the same native wet region.
 
+### Register the chambers within the channel
+
+When you need to address each chamber by its own feature ID, register the two
+certified regions. Each `Chamber` is part of the original `Channel` at the
+captured probe. The relation records the original mouth on that side, the
+interior portal, and the volume of the clipped region.
+
+```{code-block} python
+left, right = topo.register_axial_chambers(feature_id)
+for chamber_id in (left, right):
+    (relation,) = topo.get_part_of_relations(chamber_id)
+    print(chamber_id, relation.kind, relation.parent_id, relation.mouth_id)
+    print(relation.volume_interval_nm3)
+```
+
+The original `Mouth` links remain available through `children_of`. Use
+`get_part_of_relations` for containment. Registration requires a certified
+matched-ring throat separating two connected regions with one original mouth
+each. Remove dependent chambers before removing or replacing their channel or
+original mouths.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

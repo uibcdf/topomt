@@ -10,6 +10,7 @@ _FEATURE_PREFIXES = {
     'void': 'VOI',
     'mouth': 'MOU',
     'channel': 'CHA',
+    'chamber': 'CHM',
     'branched_channel': 'BCH',
     'percolating': 'PRC',
 }
@@ -26,6 +27,7 @@ _FEATURE_TYPE_ALIASES = {
     'Void': 'void',
     'Mouth': 'mouth',
     'Channel': 'channel',
+    'Chamber': 'chamber',
     'BranchedChannel': 'branched_channel',
     'Percolating': 'percolating',
 }
@@ -42,6 +44,7 @@ _FEATURE_TYPE_TO_CLASS_NAME = {
     'void': 'Void',
     'mouth': 'Mouth',
     'channel': 'Channel',
+    'chamber': 'Chamber',
     'branched_channel': 'BranchedChannel',
     'percolating': 'Percolating',
 }
@@ -79,6 +82,7 @@ _FEATURE_TYPES_BY_SHAPE_TYPE = {
         'groove',
         'cleft',
         'channel',
+        'chamber',
         'branched_channel',
     ],
     'convexity': [
