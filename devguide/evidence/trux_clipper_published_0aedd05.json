@@ -1,0 +1,206 @@
+{
+  "build_resources": "build_elapsed=57.98 peak_rss_kib=351876",
+  "observations": [
+    {
+      "case_key": "2pk4-a-projective",
+      "clipper_sha256": "c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157",
+      "cpu_affinity": [
+        18
+      ],
+      "equal_fields": [
+        "signature",
+        "ordered_dry_edges",
+        "ordered_dry_sha256",
+        "source_sha256",
+        "query",
+        "tie_policy"
+      ],
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "passage": null,
+      "peak_query_rss_kib": 371056,
+      "process_resources": "elapsed=7.17 peak_rss_kib=403536",
+      "receipt_sha256": "cf3e176c57fe78afa1e1b56c872e77e032918deed9cf8bf6eff450db7b6097ee",
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "timings_s": {
+        "dry_face_rows": 0.09193923999919207,
+        "input_preparation": 0.7681004639962339,
+        "local_partitions": 1.4243200699092995,
+        "mesh_preparation": 1.626108224998461,
+        "other_strict_query": 1.1210626169995521,
+        "other_substrate": 0.7886362579993147,
+        "public_projection": 0.2549578889993427,
+        "rebuild_tables": 0.0,
+        "strict_query": 2.7400814319989877,
+        "total": 4.6211475459967915,
+        "triangulation": 0.0551396080008999,
+        "validate_returned_tables": 0.014231895002012607,
+        "wet_graph_assembly": 0.19469874509013607
+      },
+      "upstream_receipt_sha256": "54670bb7503216c830a44aa257da40872a66eba6b1e96dbe8edc722f379fb59a"
+    },
+    {
+      "case_key": "5cna-a-projective",
+      "clipper_sha256": "c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157",
+      "cpu_affinity": [
+        18
+      ],
+      "equal_fields": [
+        "signature",
+        "ordered_dry_edges",
+        "ordered_dry_sha256",
+        "source_sha256",
+        "query",
+        "tie_policy"
+      ],
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "passage": null,
+      "peak_query_rss_kib": 1209364,
+      "process_resources": "elapsed=62.16 peak_rss_kib=1488776",
+      "receipt_sha256": "2899511afd04b81f3598ec70f084ed478c330619cd80e53a1ff6f061d00b1d9f",
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "timings_s": {
+        "dry_face_rows": 0.8557633719974547,
+        "input_preparation": 1.3194382430010592,
+        "local_partitions": 24.989784913279436,
+        "mesh_preparation": 9.029761849000352,
+        "other_strict_query": 12.228109822000988,
+        "other_substrate": 6.99542058899533,
+        "public_projection": 3.340208612000424,
+        "rebuild_tables": 0.0,
+        "strict_query": 39.30127127000014,
+        "total": 51.67124173100092,
+        "triangulation": 0.5820378180033003,
+        "validate_returned_tables": 0.13286519900066196,
+        "wet_graph_assembly": 2.0833765347197186
+      },
+      "upstream_receipt_sha256": "05b3552a6916fd30d9e714589d51df931f14fe2ad282c77cbc669c1c0b108736"
+    },
+    {
+      "case_key": "separated_gates-0.10-projective",
+      "clipper_sha256": "c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157",
+      "cpu_affinity": [
+        18
+      ],
+      "equal_fields": [
+        "signature",
+        "ordered_dry_edges",
+        "ordered_dry_sha256",
+        "source_sha256",
+        "query",
+        "tie_policy"
+      ],
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "passage": "connected",
+      "peak_query_rss_kib": 276900,
+      "process_resources": "elapsed=2.62 peak_rss_kib=278180",
+      "receipt_sha256": "3c5a9f268130a7d43127918aac45a1db3c755a268d4c029c1a7bd5257810467f",
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "timings_s": {
+        "dry_face_rows": 4.599998646881431e-06,
+        "input_preparation": 0.5784115390015359,
+        "local_partitions": 0.002201315997808706,
+        "mesh_preparation": 0.743869360001554,
+        "other_strict_query": 0.01225686600082554,
+        "other_substrate": 0.16369279500213452,
+        "public_projection": 0.022312698998575797,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.015613076000590809,
+        "total": 0.7817951350007206,
+        "triangulation": 0.0008273489984276239,
+        "validate_returned_tables": 0.0009376769994560163,
+        "wet_graph_assembly": 0.0011548940019565634
+      },
+      "upstream_receipt_sha256": "ef675b73434a4b22d248bd4838477a2746ca5adcb20e5ff7feff06b1b6ca6c89"
+    },
+    {
+      "case_key": "separated_gates-0.14-projective",
+      "clipper_sha256": "c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157",
+      "cpu_affinity": [
+        18
+      ],
+      "equal_fields": [
+        "signature",
+        "ordered_dry_edges",
+        "ordered_dry_sha256",
+        "source_sha256",
+        "query",
+        "tie_policy"
+      ],
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "passage": "separate",
+      "peak_query_rss_kib": 276968,
+      "process_resources": "elapsed=2.69 peak_rss_kib=278408",
+      "receipt_sha256": "ecc710d212f2d765893e96bce3c37f0958549bbbaac793cb185d6357248a9fb0",
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "timings_s": {
+        "dry_face_rows": 4.085002728970721e-06,
+        "input_preparation": 0.6431859999975131,
+        "local_partitions": 0.002491789000487188,
+        "mesh_preparation": 0.7970414419978624,
+        "other_strict_query": 0.012122354997700313,
+        "other_substrate": 0.15225822499633068,
+        "public_projection": 0.020458024999243207,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.016141366999363527,
+        "total": 0.8336408339964692,
+        "triangulation": 0.0007380490023933817,
+        "validate_returned_tables": 0.0008591680016252212,
+        "wet_graph_assembly": 0.0015272230011760257
+      },
+      "upstream_receipt_sha256": "bf168dbfe71d48035686a005c7789cba168aee774eebeccdd046007bb7d16988"
+    },
+    {
+      "case_key": "separated_gates-0.16-projective",
+      "clipper_sha256": "c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157",
+      "cpu_affinity": [
+        18
+      ],
+      "equal_fields": [
+        "signature",
+        "ordered_dry_edges",
+        "ordered_dry_sha256",
+        "source_sha256",
+        "query",
+        "tie_policy"
+      ],
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 0,
+      "ordered_dry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "passage": "separate",
+      "peak_query_rss_kib": 276976,
+      "process_resources": "elapsed=2.67 peak_rss_kib=278416",
+      "receipt_sha256": "2d234b966b3a714564034e098ad7f3b4eb2d23bd725662f7d88ad7c6b8b93b25",
+      "source_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "timings_s": {
+        "dry_face_rows": 3.7860008887946606e-06,
+        "input_preparation": 0.6009680099996331,
+        "local_partitions": 0.0024969209989649244,
+        "mesh_preparation": 0.7663419780001277,
+        "other_strict_query": 0.011509373998705996,
+        "other_substrate": 0.1635458250020747,
+        "public_projection": 0.022077369001635816,
+        "rebuild_tables": 0.0,
+        "strict_query": 0.015794951999851037,
+        "total": 0.8042142990016146,
+        "triangulation": 0.0008980219972727355,
+        "validate_returned_tables": 0.0009301210011471994,
+        "wet_graph_assembly": 0.0017886570021801163
+      },
+      "upstream_receipt_sha256": "fd5df41d4c2c566910ab7a51cd2774658cbaac886275fdfebdfeff9c8b673e67"
+    }
+  ],
+  "prior_receipts_sha256": "ce64bb2fd11763826bc87457fa4d936899c3ad1bdf926375aa79ca13d6853736",
+  "receiver_tests": "ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+  "schema": "topomt.benchlab.trux-published-clipping-replay/1",
+  "supplier_report_sha256": "6544b1e8aea693fcb84a398181144165cf1360cbc66aacd5906ce171496563e6",
+  "topomt_source_commit": "e104a0d0f15d312fad9299126c4896af4f6b7dba",
+  "trux_source_commit": "0aedd05523335c363de59487d4071b73d0fd744c"
+}

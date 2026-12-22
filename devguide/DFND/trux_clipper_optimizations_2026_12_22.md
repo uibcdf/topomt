@@ -80,9 +80,11 @@ signatures agree at each radius.
 
 ## Receiving decision
 
-Prioritize the linked normalization and exact index for a published,
-pinnable Rust revision under T-Rux #10 and #11. The most expensive measured
-phase remains local DFND partitioning. The current triangulation outputs
+The exact index and linked normalization are available for receiver
+testing at [T-Rux PR #12](https://git.uibcdf.org/MolI/trux/pulls/12).
+The [published source replay](#replay-the-published-t-rux-source)
+records the pinned revision. The most expensive measured phase
+remains local DFND partitioning. The current triangulation outputs
 already support the dry-face change with either provider. That change
 can be reviewed in TopoMT as a separate patch using the ordered row
 digest and both reciprocal-slot comparisons as guards.
@@ -163,3 +165,46 @@ Repeat for `2pk4`. For `separated_gates`, run at `--probe 0.10`, `0.14`,
 and `0.16` nm and compare the two fixed anchor points against the
 [independent case reference](../../docs/content/benchlab/synthetic/separated_gates/index.md).
 The synthetic T-Rux runs explicitly select symbolic ties.
+
+## Replay the published T-Rux source
+
+The source for the two Rust primitives is
+`0aedd05523335c363de59487d4071b73d0fd744c` on Forgejo.
+Its [Rust API contract](https://git.uibcdf.org/MolI/trux/src/commit/0aedd05523335c363de59487d4071b73d0fd744c/devguide/exact_geometry.md)
+defines closed queries, callback order, exact wide cases and handling
+of zero denominators. The installed editable used for triangulation
+and this source dependency have separate identities.
+
+Fetch the exact Forgejo commit to disposable scratch and detach at
+that SHA. Copy the standalone TopoMT receiver into a sibling directory.
+Apply `receiver.patch` from the lattice trial and `receiver-provider.patch`
+from the normalization trial. Point the trial's Cargo dependency
+`t-rux` at the checked-out source. Build the trial offline with the
+same Rust features and an isolated target directory. The published
+provider source already exports both primitives. The production
+companion's manifest remains independent of this trial.
+
+Compare each new receipt with the corresponding `projective` arm
+from the original run. Compare the complete normalized and exact
+signatures, ordered dry rows, input hashes, query and tie policy.
+Report the loaded Python triangulator and trial clipping-library
+hashes separately.
+
+TopoMT fetched this exact SHA in a clean temporary checkout. The
+offline receiver build took 57.98 s on one CPU. Its native binary
+SHA-256 was
+`c30e54e42366f236cef67fa82ec19fda26ce48b1ce3e064ed37fe5f25a0e1157`.
+The installed editable still reported
+`ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774`
+as its triangulation binary. All five replays matched the original
+TopoMT and the T-Rux supplier's receipts on the fields above.
+The linked receiver's 16 Rust tests passed. These single runs verify
+receiving the published source. The speed comparison remains the
+paired panel above.
+
+The supplier's receipts are in
+`/fast_data_2/MolI/topomt/local_data/benchlab/trux-exact-geometry-0aedd05/`.
+The [TopoMT replay receipt](../evidence/trux_clipper_published_0aedd05.json)
+records both sources and binaries, observed phase timings and matched
+fields. Its SHA-256 is
+`103d86f6054ee8e4acc1ed7d1fdd77acae33410c0304957c0745be9a22375af3`.
