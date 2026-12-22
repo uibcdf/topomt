@@ -145,9 +145,49 @@ verified 556 pages and 247,118 local links with notebook execution
 disabled. The generated BenchLab download matched the frozen receipt.
 
 The two candidate clocks fail the temporal acceptance criterion.
-For the next transport comparison, measure the distribution of
-first departure from a finite band around the actual entry face.
-This can test whether calibrated entrance-conditioned waiting and
-transfer distributions preserve times across remeshing. The same
-held-out tube and time tolerances provide the check. The current
-observations describe the tested clock models on verified geometry.
+The following comparison replaces the exponential time of a region
+with its local first-departure law on a finite band.
+
+## First departure from a finite entry band, 22 December 2026
+
+The [registered protocol](../evidence/dfnd_tube_clock_v1/entry_band_protocol.md)
+uses the same free-center reference and prepares the probe on a
+section inside a finite band. Departure ends at either adjacent
+landmark. To distinguish incoming sides we propagate an upstream
+preparation and condition its landing flux on reaching the target
+before the opposite plane. For each finite band the results retain
+the first two exit-conditioned moments. At the central band they
+also retain the joint transforms at two prescribed Laplace parameters.
+All seven original straight-tube landmarks and the central throat
+landmark in the two-chamber case have recorded native axial patch IDs.
+
+The [BenchLab comparison](../../docs/content/benchlab/synthetic/square_window_passage/diffusive_clock.md#what-changes-when-the-clock-measures-first-departure-from-a-band)
+composes the local laws with the same five initial preparations.
+In the two-chamber tube at 1/256 nm the worst mean-time errors for
+uniform restart were 0.359% and 0.910% for the two widths. Retaining
+arrival side gives 0.271% and 0.468%. The straight-tube check at
+1/512 nm keeps both models below 0.18%. Exit-probability errors across
+the four cases are at most 0.042 percentage points. The local time
+comparison across successive grids is less stable than the aggregate
+exit times. The maximum local variation at the finest comparison is
+3.67% in the straight tube and 4.99% in the two-chamber tube.
+
+This qualifies the axial reduction against the whole Cartesian
+diffusion model on the declared tubes. Both use the same underlying
+spatial diffusion generator. To qualify the physical clock on the
+strict DFN, construct local transport laws for actual wet pieces
+and their entrances, then check them on an independent held-out
+geometry and its buried-site retessellation. The previous region
+and entry-face clocks retain their recorded time discrepancies.
+
+The [frozen results](../../docs/content/benchlab/synthetic/square_window_passage/finite_entry_bands_v1.json.gz)
+have SHA-256
+`cf0f26380aae47936ae794d003ef728220b161e90f9728adaafaed3fa5530cb7`.
+The straight refinement at 1/512 nm took 57.33 s at 681,596 KiB
+peak RSS. The two-chamber run at 1/128 and 1/256 nm took 124.24 s
+at 752,328 KiB peak RSS. Each ran in `MolI_dev@3.14` on one pinned
+CPU with one numerical thread.
+
+The 24 focused tests passed in 18.09 s, including the analytic
+finite-band reduction, the frozen receipt checks, the earlier tube
+transport and volume checks, and the reporting protocol.

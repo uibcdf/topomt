@@ -70,3 +70,55 @@ python -m devtools.benchlab.tube_diffusive_clock two_chambers chambers-reference
 ```
 
 {download}`Frozen tube diffusion and DFN comparison <diffusive_clock_v1.json.gz>`
+
+## What changes when the clock measures first departure from a band?
+
+Place transverse landmarks along the tube. From one landmark, the
+probe wanders between its two neighbors until it first reaches either
+of them. That time defines one step of a reduced transport model.
+Because the stopping planes are separated, a microscopic recrossing
+of the launch plane does not register as a new arrival.
+
+For each band we solve the local diffusion problem on the same
+Cartesian lattice used for the whole-tube reference. One model starts
+each new step uniformly across the launch section. The other uses the
+distribution arriving from the previous side before escape from the
+upstream band. We test two landmark spacings in each tube. The
+registered DFN supplies the original region and face identities at the
+landmarks. The time and exit laws come from the local diffusion solves.
+
+| Tube and axial spacing between landmarks | Worst time error, uniform restart | Worst time error, entry-side restart |
+| --- | ---: | ---: |
+| Straight, 1.875 Å | <0.001% | <0.001% |
+| Straight, 0.9375 Å | 0.176% | <0.001% |
+| Two chambers, 2.5 Å | 0.359% | 0.271% |
+| Two chambers, 1.25 Å | 0.910% | 0.468% |
+
+Errors compare the reduced model with a direct spatial solve for all
+five starts on each tube. Exit probabilities differ by at most
+0.042 percentage points. Using the side of entry reduces the
+worst mean-time error on the two-chamber tube, while even uniform
+restart keeps it below 1%.
+
+Local time distributions show more structure. For the wider center
+band of the two-chamber tube the mean is 0.344 ns and the conditional
+standard deviation of departure through either side is 0.212 ns.
+An exponential waiting time with the same mean has standard deviation
+0.344 ns. In the finer two-chamber bands, switching the incoming side
+changes a local exit probability by up to 1.31 percentage points.
+The largest local mean-time change between grids is 4.99%. The
+download includes the conditional moments and Laplace transforms of
+the central bands.
+
+These results qualify the reduction of the tested spatial models to
+axial bands. A transport model that constructs the local time laws
+from arbitrary wet regions and their permeable faces requires a
+separate check.
+
+```bash
+python -m devtools.benchlab.tube_entry_bands straight straight-bands.json.gz
+python -m devtools.benchlab.tube_entry_bands straight straight-fine-bands.json.gz --resolutions 512
+python -m devtools.benchlab.tube_entry_bands two_chambers chamber-bands.json.gz
+```
+
+{download}`Finite-band diffusion and restart laws <finite_entry_bands_v1.json.gz>`
