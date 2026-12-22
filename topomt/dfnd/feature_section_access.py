@@ -6,7 +6,7 @@ from functools import cached_property
 
 from topomt._ackredit import attributed
 
-from ._anchor import _coordinates_nm, _locate_anchor
+from ._anchor import _AnchorLookup, _coordinates_nm
 from ._component_graph import _incidence
 from .core._homogeneous import cartesian
 from .core.probe_regions import dot, height
@@ -113,6 +113,7 @@ class _SectionAccess:
         _, self.parent = _parent(self.data, feature)
         network, probe = self.data.network, self.data.dfn.query.probe_radius
         self.atlas = _probe_atlas(network, probe, backend)
+        self._lookup = _AnchorLookup(self.data, self.graph, self.atlas)
         self._locations = {}
         self.context = dict(
             feature_id=feature.feature_id,
@@ -132,9 +133,7 @@ class _SectionAccess:
     def locate(self, scaled):
         if scaled not in self._locations:
             point = tuple(F(v, self.atlas.scale) for v in scaled)
-            self._locations[scaled] = _locate_anchor(
-                self.data, self.graph, point, self.atlas
-            )
+            self._locations[scaled] = self._lookup.locate(point)
         return self._locations[scaled]
 
     @cached_property

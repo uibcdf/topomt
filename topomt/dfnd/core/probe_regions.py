@@ -293,6 +293,22 @@ class ProbeAtlas:
         boxes = product(range(x0, x1 + 1), range(y0, y1 + 1), range(z0, z1 + 1))
         return (i for box in boxes for i in self._bins.get(box, ()))
 
+    def _fit_power_sign(self, point):
+        """Classify a rational point by the sign of its smallest site power."""
+        x, y, z, denominator = point
+        radius = isqrt(self._largest_weight) * denominator
+        # Every sphere touching or containing the point has its center within
+        # this box. Round the inclusive bounds to integer site coordinates.
+        low = tuple(-((radius - v) // denominator) for v in (x, y, z))
+        high = tuple((v + radius) // denominator for v in (x, y, z))
+        contact = False
+        for i in self._box_sites(low, high):
+            power = power_numerator(point, self.xyz[i], self.weights[i])
+            if power < 0:
+                return -1
+            contact |= power == 0
+        return 0 if contact else 1
+
     def _lower_power_sites(self, point, vertex):
         """Yield sites strictly below the vertex power at a rational point."""
         # The common |point|² cancels. Clear the three denominators only once

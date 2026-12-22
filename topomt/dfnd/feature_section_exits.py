@@ -5,7 +5,7 @@ from functools import cache
 
 from topomt._ackredit import attributed
 
-from ._anchor import _coordinates_nm, _locate_anchor
+from ._anchor import _AnchorLookup, _coordinates_nm
 from ._channel_geometry import _clear_segment, ray
 from ._component_graph import _incidence
 from .boundary_passage import _patch_passage
@@ -130,10 +130,11 @@ def _feature_section_exits(topo, feature, sections, terminal_sides, backend):
 
     atlas = _probe_atlas(network, probe, backend)
     planes, _ = _hull(network, atlas)
+    lookup = _AnchorLookup(data, graph, atlas)
 
     @cache
     def locate(position):
-        return _locate_anchor(data, graph, position, atlas)
+        return lookup.locate(position)
 
     return dict(
         feature_id=feature.feature_id,

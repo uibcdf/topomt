@@ -1,6 +1,7 @@
 """Internal point queries on the finite strict DFN of a single frame and probe."""
 
 from fractions import Fraction
+from functools import cached_property
 from numbers import Real
 from typing import Any, Literal
 
@@ -13,6 +14,56 @@ from .core._homogeneous import homogeneous, power_numerator
 from .core.probe_regions import height
 from .data import DFNDData
 from .region_graph import _probe_atlas
+
+_MIN_BOX_CELLS = 128
+_MIN_BIN_SITES = 96
+
+
+class _TetrahedronBoxes:
+    """Filter candidates against the immutable binary64 site coordinates."""
+
+    def __init__(self, coordinates, tetrahedra):
+        corners = coordinates[tetrahedra]
+        self.lower = corners.min(axis=1)
+        self.upper = corners.max(axis=1)
+
+    def candidates(self, point):
+        try:
+            rounded = np.asarray(point, dtype=np.float64)
+        except OverflowError:
+            return None
+        # Rounding is monotone and the box endpoints are already binary64.
+        # An exact point in a closed box stays inside when rounded. Only the
+        # exact plane tests may accept a cell or identify an incident face.
+        return np.flatnonzero(
+            ((self.lower <= rounded) & (rounded <= self.upper)).all(axis=1)
+        )
+
+
+class _AnchorLookup:
+    """Reuse candidate filters for one strict result and its prepared atlas."""
+
+    def __init__(self, data, graph, atlas):
+        self.data = data
+        self.graph = graph
+        self.atlas = atlas
+
+    @cached_property
+    def boxes(self):
+        mesh = self.data.network
+        if len(mesh.tetra_atoms) >= _MIN_BOX_CELLS:
+            return _TetrahedronBoxes(mesh.atom_coords, mesh.tetra_atoms)
+        return None
+
+    def locate(self, position):
+        return _locate_anchor(
+            self.data,
+            self.graph,
+            position,
+            self.atlas,
+            boxes=self.boxes,
+            binned_fit=len(self.atlas.sites) >= _MIN_BIN_SITES,
+        )
 
 
 def _coordinates_nm(coordinates):
@@ -32,9 +83,10 @@ def _coordinates_nm(coordinates):
         raise ValueError('Anchor coordinates must be finite real numbers') from exc
 
 
-def _containing_cells(atlas, tetrahedra, point):
+def _containing_cells(atlas, tetrahedra, point, candidates=None):
     """Retain every full-dimensional closed carrier and its incident faces."""
-    for tid, row in enumerate(tetrahedra):
+    for tid in range(len(tetrahedra)) if candidates is None else map(int, candidates):
+        row = tetrahedra[tid]
         atoms = tuple(sorted(map(int, row)))
         corners = [atlas.xyz[i] for i in atoms]
         if any(
@@ -128,16 +180,23 @@ def locate_anchor(
     return _locate_anchor(data, graph, position, atlas)
 
 
-def _locate_anchor(data, graph, position, atlas):
+def _locate_anchor(data, graph, position, atlas, *, boxes=None, binned_fit=False):
     """Locate a received Cartesian point using an already prepared atlas."""
     network = data.network
     point = tuple(x * atlas.scale for x in position)
     h = homogeneous(point)
-    power = min(power_numerator(h, atlas.xyz[i], atlas.weights[i]) for i in atlas.sites)
+    power = (
+        atlas._fit_power_sign(h)
+        if binned_fit
+        else min(
+            power_numerator(h, atlas.xyz[i], atlas.weights[i]) for i in atlas.sites
+        )
+    )
     fit = 'free'
     if power <= 0:
         fit = 'overlap' if power < 0 else 'contact'
-    cells = list(_containing_cells(atlas, network.tetra_atoms, point))
+    candidates = boxes.candidates(position) if boxes is not None else None
+    cells = list(_containing_cells(atlas, network.tetra_atoms, point, candidates))
     hull = 'outside'
     if cells:
         on_hull = any(

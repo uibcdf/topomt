@@ -47,6 +47,13 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Repeated exact anchors, 21 December 2026.** The
+[prepared-query study](../pending_proposals/dfnd_prepared_anchor_queries.md)
+validates conservative cell filtering and exact sphere fit in route and
+section queries. The provider locator remains an optional follow-up. Resume
+the route-wide BenchLab work with placement and coverage of windows on a
+verified path.
+
 **Window scale and terminal roles, 21 December 2026.** The
 [frozen policy and replay](route_window_policy_results.md) use a probe
 diameter as the primary reporting scale at a supplied station and retain
