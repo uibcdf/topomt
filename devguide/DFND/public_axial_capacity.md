@@ -108,6 +108,27 @@ Peak RSS was 174,332 KiB including imports, capture and queries
 through both backends. The query includes the exact certificate,
 the core support and throat observations, and the path check.
 
+### Verification
+
+The focused suite passed 68 tests, including the independently
+checked tube thresholds, the reader example, the earlier axial
+and sampled capacity queries, and the wall and passage controls.
+Ruff, targeted mypy and both development indexes passed.
+
+A wheel built from `8aeaae55bb39398ff8196b2f4fb593e79f482318`
+passed six installed axial tests with the two clipping backends.
+Its three runtime modules matched their source bytes. Wheel SHA-256
+`a300a34c2afeb8506052581fb340e6ffbd6495dbdad84aebca5817e7fc06585a`.
+The build used Versioningit 2.3.0 from the existing auxiliary
+development environment. The checkout generated its version module
+during the isolated build, which accounts for the `.dirty` suffix.
+
+The strict serial Sphinx build and local link check passed for
+the same source commit. They covered 549 pages and 240,295 links.
+Notebook execution was disabled for HTML. The axial reader example
+passed in both the source and installed test panels. Full-suite
+and public distribution qualification retain separate checkpoints.
+
 This qualification covers the matched-ring axial geometry.
 Other profiles retain the [sampled capacity query](tube_core_fields.md#registered-capacity-motifs-and-interior-joins)
 and need a certificate appropriate to their support. Registration

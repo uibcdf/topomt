@@ -55,6 +55,10 @@ radii, which are adjacent binary64 values. The physical alternative
 route uses the same limiting point. Review the distinction between
 a core motif and a delimited chamber with its measured extent and
 the supported parent relation, then the catalogue interpretation.
+Use the [section partition](physical_section_partition.md) at the
+certified throat to compare the chamber extents on both meshes. A
+chamber relation needs its own extent and the
+[containment decision](../topography_conceptual_contract.md#6-relations-and-spatial-interfaces).
 
 **Wall inference and motifs, 21 December 2026.** The
 [inference query](public_wall_separator_inference.md) resolves the
