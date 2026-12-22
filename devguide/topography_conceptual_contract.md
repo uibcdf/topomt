@@ -391,6 +391,16 @@ alternative extents, optional volume bounds and unavailable or
 unresolved cases. These measurements are available on demand through
 the parent.
 
+The [physical chamber evaluation](../docs/content/user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts)
+checks named sets of internal windows on a captured strict Channel. An
+admitted piece contains the supplied center and has no original opening.
+Its portals lead directly to distinct arms, each owning one of the original
+openings. All accepted alternatives use one common partition, so the
+intersection, union and disputed pieces have the same evaluation-local
+support. Independent volume bounds are available on request. These
+observations stay on the parent. Registration of a `Chamber` uses the
+separate qualified containment path.
+
 The [channel motif query](../docs/content/user/reading_topography.md#find-junctions-and-side-arms)
 infers physical supports from a strict Channel on demand. A junction, its
 connector and a side arm keep their evidence and evaluation-local roles

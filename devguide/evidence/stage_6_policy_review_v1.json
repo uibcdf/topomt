@@ -1,0 +1,282 @@
+{
+  "host": "ixtlilton",
+  "probe_nm": 0.14,
+  "python": "3.14.10",
+  "records": {
+    "pathological_jittered_cube": {
+      "input_sha256": "1b3e369dc0255c3fe1e9aa84e3d918ae75dbadb8734f35b3bca1d36e604aa079",
+      "mesh_s": 0.111471,
+      "policies": {
+        "local_capacity/face": {
+          "detection_s": 0.684526,
+          "dry_banks": 2,
+          "dry_cells": 137,
+          "feature_types": {
+            "groove": 1,
+            "mouth": 4,
+            "open_concavity": 3
+          },
+          "physical_openings": null,
+          "registration_s": 0.025219,
+          "result_key": "result-edcbeea5178e6280fc30c5ddba21e360a91f267326cf444fed1527b6e1fb9ea0"
+        },
+        "shared_faces/edge": {
+          "detection_s": 1.161803,
+          "dry_banks": 1,
+          "dry_cells": 202,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.00536,
+          "result_key": "result-81fc4fff2a564a6cf9b99e634d346a5b542d4755e48e99c5569f950923e5e942"
+        },
+        "shared_faces/face": {
+          "detection_s": 0.971228,
+          "dry_banks": 1,
+          "dry_cells": 202,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.006255,
+          "result_key": "result-db4e1c217ef597decee9d823eb5992e1a981c382568d214bdbdf2a6fba52e03c"
+        },
+        "shared_faces/positive_area": {
+          "detection_s": 0.923688,
+          "dry_banks": 1,
+          "dry_cells": 202,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.006271,
+          "result_key": "result-20b988d0e8a54126015e815b0690d2197258da0c734fe2f9593326ae5a79589f"
+        },
+        "shared_faces/vertex": {
+          "detection_s": 0.957923,
+          "dry_banks": 1,
+          "dry_cells": 202,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.005982,
+          "result_key": "result-33754260dc9f39b56f99265be164c8e1b21f62097f397d169b35b66ce2a8c018"
+        }
+      },
+      "substrate_key": "substrate-8f4434115858cd39bd33bdc24db77d68eeeb400f5961d72324d3080c4ffd1ca0"
+    },
+    "separated_gates": {
+      "input_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "mesh_s": 0.539895,
+      "policies": {
+        "local_capacity/face": {
+          "detection_s": 0.037985,
+          "dry_banks": 0,
+          "dry_cells": 0,
+          "feature_types": {
+            "percolating": 1
+          },
+          "physical_openings": null,
+          "registration_s": 0.001905,
+          "result_key": "result-687bba27108d0eaf58292138e2149d4d291214b0468063b59aec7df35cf9ff04"
+        },
+        "shared_faces/edge": {
+          "detection_s": 0.02056,
+          "dry_banks": 0,
+          "dry_cells": 0,
+          "feature_types": {
+            "mouth": 2,
+            "pocket": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.00094,
+          "result_key": "result-c6dbfa4e9619849456be1ae2df46d57cdb4c72e03fa48429c99b61c995937199"
+        },
+        "shared_faces/face": {
+          "detection_s": 0.021689,
+          "dry_banks": 0,
+          "dry_cells": 0,
+          "feature_types": {
+            "mouth": 2,
+            "pocket": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.001273,
+          "result_key": "result-68b9e89e2d981ee3433cc264e85f2cc49b808ee9af4357bb833b1b8aef60b62c"
+        },
+        "shared_faces/positive_area": {
+          "detection_s": 0.022325,
+          "dry_banks": 0,
+          "dry_cells": 0,
+          "feature_types": {
+            "mouth": 2,
+            "pocket": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.00113,
+          "result_key": "result-17c8098b8d3a239bd064cfc974ecacd291eb17e94b89a5cff9d01280c4fdbb8b"
+        },
+        "shared_faces/vertex": {
+          "detection_s": 0.018394,
+          "dry_banks": 0,
+          "dry_cells": 0,
+          "feature_types": {
+            "mouth": 2,
+            "pocket": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.000932,
+          "result_key": "result-494286ba5263603cb96519c322252d04f9498420cf728bc9bd9deb8e2ec82adc"
+        }
+      },
+      "substrate_key": "substrate-d0a8eba5296a0cf40ca0698244a3ffe5d72f5de62e217384b4cae362744ab4ae"
+    },
+    "surface_groove": {
+      "input_sha256": "3ed2bb83a6b047b262c9f1d022547701e8b39b97657111bafd9bcb0b43530d91",
+      "mesh_s": 0.245514,
+      "policies": {
+        "local_capacity/face": {
+          "detection_s": 3.543331,
+          "dry_banks": 1,
+          "dry_cells": 819,
+          "feature_types": {
+            "groove": 1,
+            "mouth": 3,
+            "open_concavity": 2
+          },
+          "physical_openings": null,
+          "registration_s": 0.025903,
+          "result_key": "result-246b64fd9cbcb502f4f051218e718a305e60afe92e45007b21ccb6b9e1063444"
+        },
+        "shared_faces/edge": {
+          "detection_s": 1.298976,
+          "dry_banks": 1,
+          "dry_cells": 675,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.016602,
+          "result_key": "result-79bb595b798b7cd8b26b69ec6bc887d04cf1cc7360fe53b698fe4b38a140f128"
+        },
+        "shared_faces/face": {
+          "detection_s": 1.178512,
+          "dry_banks": 9,
+          "dry_cells": 675,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.016806,
+          "result_key": "result-86385e3be620ad71c005c7047e8118968012ea67537d5df543c3c5eece0dd8d6"
+        },
+        "shared_faces/positive_area": {
+          "detection_s": 1.212212,
+          "dry_banks": 1,
+          "dry_cells": 675,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.018125,
+          "result_key": "result-112d0b7c39badf315b0a9a108e635a5022abdc4ba40d7b05249a5a417c0bcb0c"
+        },
+        "shared_faces/vertex": {
+          "detection_s": 1.170373,
+          "dry_banks": 1,
+          "dry_cells": 675,
+          "feature_types": {
+            "mouth": 1,
+            "pocket": 1
+          },
+          "physical_openings": 1,
+          "registration_s": 0.019272,
+          "result_key": "result-de7f5016123de592104aea81f6e655328e98c9765469833fbea543648b92ac26"
+        }
+      },
+      "substrate_key": "substrate-6806b7641a92acf28a7290b33551d403df337cc8897d937bd7c05615a4f2e62c"
+    },
+    "thin_tube_r35": {
+      "input_sha256": "234564b2167eee996254dcfea18e7803bc214fbb2a8524bf5cbcbd3abeeaa8a9",
+      "mesh_s": 0.097281,
+      "policies": {
+        "local_capacity/face": {
+          "detection_s": 0.707535,
+          "dry_banks": 1,
+          "dry_cells": 111,
+          "feature_types": {
+            "channel": 1,
+            "groove": 1,
+            "mouth": 8,
+            "open_concavity": 5
+          },
+          "physical_openings": null,
+          "registration_s": 0.014626,
+          "result_key": "result-04642c88e0e470ccb7861dd9a06fd86d57fdaf138b9fdf876d34c8150dd44855"
+        },
+        "shared_faces/edge": {
+          "detection_s": 0.331319,
+          "dry_banks": 1,
+          "dry_cells": 130,
+          "feature_types": {
+            "channel": 1,
+            "mouth": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.003855,
+          "result_key": "result-9eb4e11427cc638ab83831540554f9dd16323090941460012398083253ea7530"
+        },
+        "shared_faces/face": {
+          "detection_s": 0.341422,
+          "dry_banks": 1,
+          "dry_cells": 130,
+          "feature_types": {
+            "channel": 1,
+            "mouth": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.003355,
+          "result_key": "result-9ae438b30aa0ec930c723c183029c55e352ae0fcf46e3f3746401a932d6a7131"
+        },
+        "shared_faces/positive_area": {
+          "detection_s": 0.326926,
+          "dry_banks": 1,
+          "dry_cells": 130,
+          "feature_types": {
+            "channel": 1,
+            "mouth": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.003948,
+          "result_key": "result-1e260ec04002149a36ecbf42a6e161fdd19f1fc27bc2689b1986bc0cda720fe0"
+        },
+        "shared_faces/vertex": {
+          "detection_s": 0.28498,
+          "dry_banks": 1,
+          "dry_cells": 130,
+          "feature_types": {
+            "channel": 1,
+            "mouth": 2
+          },
+          "physical_openings": 2,
+          "registration_s": 0.004473,
+          "result_key": "result-c84e95a1b451a6bfe04c2d23ad3db0d0db72bbd1591723a9a950f59421579c1f"
+        }
+      },
+      "substrate_key": "substrate-0eae935db0f9a02661bbab8dff59bc25c9b9ad8b8a4cdb1b63c5fcc2948067e8"
+    }
+  },
+  "schema": "topomt.benchlab.stage-six-policy-review/1",
+  "scipy": "1.18.1",
+  "strict_backend": "python",
+  "workers": 1
+}

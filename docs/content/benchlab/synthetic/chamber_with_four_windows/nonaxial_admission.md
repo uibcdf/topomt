@@ -32,7 +32,25 @@ a future localization rule.
 
 These bounds apply to the three tested cuts and the three fixed windows.
 The result keeps the individual partitions, their physical incidence and
-their volume intervals. [Inspect supplied joint cuts in Topography](../../../user/reading_topography.md#what-space-do-several-sections-delimit-together).
+their volume intervals. [Read the common, possible and disputed chamber
+extents in Topography](../../../user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts).
+
+## Does sustained narrowing choose the reference window?
+
+At each candidate plane, we compared the mean accessible cross-sectional
+area in the chamber-side sleeve with the means in two successive sleeves
+toward the outlet. The comparison used two sleeve lengths, half the probe
+radius and the full radius. The [profile protocol](nonaxial_profile_protocol.md)
+sets out how interval bounds determine which station the rule can select.
+
+In all three controls the rule selected **1.875 Å**, whereas construction
+places the reference window at **2.500 Å**. It finds the start of sustained
+narrowing 0.625 Å early and excludes approximately 0.314 Å³ of the
+reference center volume in the first two controls and 0.241 Å³ in the local
+wall control. Minimum section area and the earliest full-sleeve closure
+both select 2.500 Å here. In the [lateral-offset series](../chamber_with_laterally_offset_window/index.md)
+each matched the reference in only two of six controls with competing necks.
+The measured window alternatives remain available for interpretation.
 
 ## Reproduce the comparison
 
@@ -44,15 +62,18 @@ input identity and independent volume and topology certificate references.
 python -m devtools.benchlab.nonaxial_chamber_admission near_elbow near_elbow.json.gz
 python -m devtools.benchlab.nonaxial_chamber_admission stepped_outlet stepped_outlet.json.gz
 python -m devtools.benchlab.nonaxial_chamber_admission stepped_wall stepped_wall.json.gz
+python -m devtools.benchlab.nonaxial_window_profile window_profile.json.gz
 ```
 
 {download}`Near elbow <nonaxial_near_elbow_v1.json.gz>` ·
 {download}`Stepped outlet <nonaxial_stepped_outlet_v1.json.gz>` ·
-{download}`Local wall control <nonaxial_stepped_wall_v1.json.gz>`
+{download}`Local wall control <nonaxial_stepped_wall_v1.json.gz>` ·
+{download}`Window profile <nonaxial_window_profile_v1.json.gz>`
 
 ```{toctree}
 :hidden:
 
 nonaxial_admission_protocol
 nonaxial_wall_control_protocol
+nonaxial_profile_protocol
 ```

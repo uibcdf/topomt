@@ -1,10 +1,11 @@
-"""Evaluate supplied physical junction extents on a captured strict channel."""
+"""Evaluate supplied junction and chamber extents on a captured strict channel."""
 
 from collections import defaultdict
 from fractions import Fraction as F
 
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
+from topomt.topography.spatial_support import SpatialSupport
 
 from ._anchor import _coordinates_nm, locate_anchor
 from ._component_graph import _incidence, _partition
@@ -61,7 +62,9 @@ def _center_parts(scaled, offsets, sectors, heights):
     return incident
 
 
-def _evaluate_candidate(opening_ids, parts, portals, blocked, incident, on_cut):
+def _evaluate_candidate(
+    opening_ids, parts, portals, blocked, incident, on_cut, outside_reason
+):
     blocked_view = {i: row | {'blocked': i in blocked} for i, row in portals.items()}
     pieces = _remaining(parts, blocked_view, {})
     fan = _fan_incidence(
@@ -76,9 +79,7 @@ def _evaluate_candidate(opening_ids, parts, portals, blocked, incident, on_cut):
         return dict(evidence, status='unresolved', reason=fan['status'])
     (core,) = fan['centers']
     if not incident <= set(core['parts']):
-        return dict(
-            evidence, status='unresolved', reason='center_outside_junction_piece'
-        )
+        return dict(evidence, status='unresolved', reason=outside_reason)
     return dict(
         evidence,
         status='admitted',
@@ -149,7 +150,7 @@ class _ChannelCuts:
             },
         )
 
-    def fan(self, center):
+    def fan(self, center, *, outside_reason='center_outside_junction_piece'):
         incident, center_patches = self.incident(center)
         return {
             label: _evaluate_candidate(
@@ -159,6 +160,7 @@ class _ChannelCuts:
                 blocked,
                 incident,
                 not self.patch_sets[label].isdisjoint(center_patches),
+                outside_reason,
             )
             for label, blocked in self.blocked_sets.items()
         }
@@ -262,7 +264,9 @@ def _extent_summary(results, portals, measured):
     )
 
 
-def _evaluate_feature_junction(topo, feature, center, alternatives, include_volumes):
+def _evaluate_feature_sections(
+    topo, feature, center, alternatives, include_volumes, *, chamber=False
+):
     received = _coordinates_nm(center)
     data = getattr(topo, 'dfnd', None)
     out = dict(
@@ -273,7 +277,9 @@ def _evaluate_feature_junction(topo, feature, center, alternatives, include_volu
         mesh_key=None,
         structure_index=None,
         probe_radius_nm=None,
-        method='three_mouth_section_evaluation',
+        method='chamber_section_evaluation'
+        if chamber
+        else 'three_mouth_section_evaluation',
         center_nm=list(map(str, received)),
         center_region_ids=[],
         openings={},
@@ -290,6 +296,8 @@ def _evaluate_feature_junction(topo, feature, center, alternatives, include_volu
         volume_intervals=None,
         source_attribution=None,
     )
+    if chamber:
+        out['source_id'] = None
     if data is None or not data.dfn.region_graph or feature.source != 'dfnd':
         return dict(
             out,
@@ -298,12 +306,14 @@ def _evaluate_feature_junction(topo, feature, center, alternatives, include_volu
             scientific_attribution=None,
         )
     return _evaluate_captured(
-        topo, feature, received, alternatives, include_volumes, out
+        topo, feature, received, alternatives, include_volumes, out, chamber
     )
 
 
 @attributed('component_analysis')
-def _evaluate_captured(topo, feature, received, alternatives, include_volumes, out):
+def _evaluate_captured(
+    topo, feature, received, alternatives, include_volumes, out, chamber
+):
     data = topo.dfnd
     graph, key = _checked_graph(data)
     _, component = _parent(data, feature)
@@ -320,7 +330,22 @@ def _evaluate_captured(topo, feature, received, alternatives, include_volumes, o
         openings=_openings(topo, feature, graph, component, terminals),
         source_attribution=data.attribution,
     )
-    if feature.feature_type != 'channel' or len(opening_ids) != 3:
+    if chamber:
+        support = topo.get_feature_spatial_support(feature.feature_id)
+        if (
+            not isinstance(support, SpatialSupport)
+            or support.context.source_id != data.input_context.source_id
+            or support.context.result_key != key
+            or support.context.geometry_key != out['mesh_key']
+            or support.key != component['component_key']
+        ):
+            return dict(out, status='unavailable', reason='requires_matching_capture')
+        out['source_id'] = support.context.source_id
+        if feature.feature_type != 'channel' or len(opening_ids) < 2:
+            return dict(
+                out, status='unavailable', reason='requires_multiopening_channel'
+            )
+    elif feature.feature_type != 'channel' or len(opening_ids) != 3:
         return dict(out, status='unavailable', reason='requires_three_opening_channel')
     hit = locate_anchor(data, puw.quantity(list(received), 'nm'))
     if hit['hull'] != 'interior' or hit['component_id'] != component['id']:
@@ -337,7 +362,11 @@ def _evaluate_captured(topo, feature, received, alternatives, include_volumes, o
         )
     geometry = SectionAtlas(network, data.dfn.query.probe_radius)
     cuts = _ChannelCuts(geometry, data, graph, component, available)
-    results = cuts.fan(received)
+    results = (
+        cuts.fan(received, outside_reason='center_outside_chamber_piece')
+        if chamber
+        else cuts.fan(received)
+    )
     measured = (
         cuts.measured()
         if include_volumes

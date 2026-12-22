@@ -552,9 +552,7 @@ class _JunctionExtent(TypedDict):
     volume_interval: tuple[Any, Any] | None
 
 
-class FeatureJunctionEvaluation(TypedDict):
-    """Physical support of a supplied junction point and boundary alternatives."""
-
+class _FeatureSectionEvaluation(TypedDict):
     feature_id: FeatureID
     component_id: int | None
     component_key: str | None
@@ -562,7 +560,6 @@ class FeatureJunctionEvaluation(TypedDict):
     mesh_key: str | None
     structure_index: int | None
     probe_radius_nm: float | None
-    method: Literal['three_mouth_section_evaluation']
     center_nm: list[str]
     center_region_ids: list[int]
     openings: dict[int, _DepthOpening]
@@ -581,6 +578,19 @@ class FeatureJunctionEvaluation(TypedDict):
     reason: str | None
     source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any] | None
+
+
+class FeatureJunctionEvaluation(_FeatureSectionEvaluation):
+    """Physical support of a supplied junction point and boundary alternatives."""
+
+    method: Literal['three_mouth_section_evaluation']
+
+
+class FeatureChamberEvaluation(_FeatureSectionEvaluation):
+    """Extent supported by supplied chamber windows on one captured channel."""
+
+    method: Literal['chamber_section_evaluation']
+    source_id: str | None
 
 
 class FeatureChannelMotifs(TypedDict):
@@ -2723,14 +2733,73 @@ class Topography(Mapping[str, BaseFeature]):
         >>> result = topo.evaluate_feature_junction('CHA-1', center, {'near': cuts})  # doctest: +SKIP
         >>> result['common_extent_groups']  # doctest: +SKIP
         """
-        from topomt.dfnd.feature_junction_evaluation import _evaluate_feature_junction
+        from topomt.dfnd.feature_junction_evaluation import _evaluate_feature_sections
 
-        return _evaluate_feature_junction(
+        return _evaluate_feature_sections(
             self,
             self.get_feature_by_id(feature_id),
             center,
             alternatives,
             include_volumes,
+        )
+
+    @_section_arguments
+    def evaluate_feature_chamber(
+        self,
+        feature_id: FeatureID,
+        center: Any,
+        window_alternatives: Mapping[str, Iterable[tuple[Any, Iterable[float]]]],
+        *,
+        include_volumes: bool = False,
+    ) -> FeatureChamberEvaluation:
+        """Compare proposed chamber boundaries on a captured DFND Channel.
+
+        Parameters
+        ----------
+        feature_id : str
+            Strict shared-face DFND Channel with two or more original openings.
+        center : length quantity
+            Proposed free interior point in the captured Cartesian frame.
+        window_alternatives : mapping
+            Names associated with proposed sets of windows. Each window is a
+            length-bearing position and nonzero Cartesian normal. The position
+            selects the connected free patch of the plane.
+        include_volumes : bool, default=False
+            Integrate the optional volume bounds in cubic nanometers.
+
+        Returns
+        -------
+        FeatureChamberEvaluation
+            An alternative qualifies when the center lies in the unique
+            mouthless piece directly connected across blocked patches to all
+            original single-mouth arms. The result gives each supported
+            extent, their intersection, their union and the disputed pieces.
+            The extents refer to the supplied windows and stay on the parent
+            feature.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid feature identifier, position, window or measurement option.
+        ValueError
+            The feature does not match the captured strict component.
+        ArithmeticError
+            Clipped topology or volume balance cannot be reconciled.
+
+        Examples
+        --------
+        >>> result = topo.evaluate_feature_chamber('CHA-1', center, {'inner': cuts})  # doctest: +SKIP
+        >>> result['common_extent_groups']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_junction_evaluation import _evaluate_feature_sections
+
+        return _evaluate_feature_sections(
+            self,
+            self.get_feature_by_id(feature_id),
+            center,
+            window_alternatives,
+            include_volumes,
+            chamber=True,
         )
 
     @_section_arguments

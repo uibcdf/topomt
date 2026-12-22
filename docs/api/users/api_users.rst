@@ -32,6 +32,8 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Register two certified chamber regions within a matched-ring DFND channel and return their IDs.
    * - ``topography.get_part_of_relations(feature_id)``
      - Read certified chamber-to-channel containment, including the original Mouth, portal and clipped volume evidence.
+   * - ``topography.evaluate_feature_chamber(feature_id, center, window_alternatives)``
+     - Evaluate supplied chamber windows and compare the common, possible and disputed extents in the same captured Channel. Use ``include_volumes=True`` for numerical bounds.
    * - ``topography.get_feature_depth_profile(feature_id)``
      - Nearest exterior opening depth in interior crossings for strict DFND pockets, channels, voids and percolating features. Includes local regions, all deepest ties and opening supports. Enclosed depth is undefined.
    * - ``topography.get_feature_face_contacts(feature_id)``

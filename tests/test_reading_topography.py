@@ -82,6 +82,27 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     assert all(r.parent_support == support for r in relations)
 
 
+def test_chamber_reader_keeps_the_volume_in_dispute():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.nonaxial_chamber_admission import _inputs
+    from topomt import pyunitwizard as puw
+
+    model, *_ = _inputs('stepped_outlet')
+    topo, _, (parent,), _ = _capture(model, 'python')
+    page = GUIDE / 'reading_topography.md'
+    snippet = page.read_text().split(
+        '## How much of a chamber is shared by several cuts?', 1
+    )[1]
+    snippet = snippet.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(topo=topo, feature_id=parent.feature_id, puw=puw)
+    exec(compile(snippet, str(page), 'exec'), namespace)
+    result = namespace['chamber_evaluation']
+    assert result['extent_status'] == 'multiple_extents'
+    assert puw.get_value(
+        result['volume_intervals']['disputed'][0], to_unit='angstroms**3'
+    ) == pytest.approx(0.6273333366)
+
+
 def test_wall_reader_example_recovers_both_tied_passes():
     from devtools.benchlab.motif_qualification import _capture
     from devtools.benchlab.surface_pass import fixture

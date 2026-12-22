@@ -1,10 +1,12 @@
 """Reject a chamber boundary when the same mouths fit different extents."""
 
 from fractions import Fraction as F
+from hashlib import sha256
 
 import pytest
 
 from devtools.benchlab import nonaxial_chamber_admission as study
+from devtools.benchlab import nonaxial_window_profile as profile
 from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.elbow_evaluation import changed_balls_clear_box
 from devtools.reference_validator.model import Box
@@ -51,6 +53,25 @@ def test_distal_change_preserves_the_box_but_the_local_edit_can_reach_it():
     distal = changed_balls_clear_box(near, step, largest)
     assert distal['certified'] and F(distal['min_distance_squared_nm2']) == F(25, 256)
     assert not changed_balls_clear_box(step, wall, largest)['certified']
+
+
+def test_frozen_profile_rejects_the_sampled_sustained_narrowing_selector():
+    folder = study.elbow.CASE
+    saved = _read(
+        folder / 'nonaxial_window_profile_v1.json.gz',
+        '085bba804ce978f5e87a5031ebef86b70742f5b24c25642f4128ef2bac3d0ee5',
+    )
+    assert (
+        sha256((folder / 'nonaxial_profile_protocol.md').read_bytes()).hexdigest()
+        == saved['protocol_sha256']
+        == profile.PROTOCOL
+    )
+    assert set(saved['cases']) == set(RECEIPTS)
+    for case, result in saved['cases'].items():
+        model, *_ = study._inputs(case)
+        assert result['source_sha256'] == model.digest
+        assert F(result['reference_window_nm']) - F(result['selected_nm']) == F(1, 16)
+        assert result['minimum_area_nm'] == result['earliest_closure_nm'] == ['1/4']
 
 
 @pytest.mark.parametrize('case', RECEIPTS)

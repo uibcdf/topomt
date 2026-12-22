@@ -36,9 +36,13 @@ want to reproduce them.
 | Developing extensions | Complete physical boundary patches and their attachment; general relief features and localized molecular interface relations. | [Boundaries](exterior_and_boundaries.md), [interfaces](interfaces.md) |
 
 These are availability statements. A software output called canonical is not
-thereby a certified physical path or a validated biological detector. The default query uses local capacities. A
+thereby a certified physical path or a validated biological detector. The DFND
+query defaults to local capacities (`local_capacity`) and dry adjacency by
+shared atom triples (`face`). Those choices preserve existing results. A
 {ref}`shared-face query <shared-face-dfn>` resolves which openings a probe can
-reach through each cell and across the finite hull. The
+reach through each cell and across the finite hull. Request
+`dry_adjacency='positive_area'` with it to group dry cells that share positive
+surface area even across a change of diagonal. The
 [validation chapter](validation_and_scope.md) explains the independent controls.
 
 Three questions help interpret a strict result. [Which cells touch?](dry_topography.md#when-the-diagonals-differ)

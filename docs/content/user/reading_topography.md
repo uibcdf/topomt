@@ -323,6 +323,37 @@ rejoining channel studies](../benchlab/synthetic/chamber_with_four_windows/joint
 show how to use the result to check a chamber boundary or rule out
 a bypass.
 
+## How much of a chamber is shared by several cuts?
+
+On the [stepped outlet](../benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md),
+three proposed window sets leave the same four arms and delimit different
+central regions. Use the captured `topo` and `feature_id` to compare them in
+one arrangement. The center and window positions below are in nanometers.
+
+```{code-block} python
+fixed = [
+    (puw.quantity([-0.25, 0, 0], 'nm'), (1, 0, 0)),
+    (puw.quantity([0, -0.25, 0], 'nm'), (0, 1, 0)),
+    (puw.quantity([0, 0.25, 0], 'nm'), (0, 1, 0)),
+]
+windows = {
+    name: [*fixed, (puw.quantity([x, 0, 0], 'nm'), (1, 0, 0))]
+    for name, x in [('inner', 0.1875), ('middle', 0.25), ('outer', 0.3125)]
+}
+chamber_evaluation = topo.evaluate_feature_chamber(
+    feature_id, puw.quantity([0, 0, 0], 'nm'), windows, include_volumes=True
+)
+print(chamber_evaluation['extent_status'])
+print(chamber_evaluation['volume_intervals'])
+```
+
+`multiple_extents` means that these windows support several chamber shapes.
+The common extent lies in every admitted shape, the possible extent is their
+union, and the disputed part belongs to some of them. In this case the disputed
+volume is about **0.62733 Å³**. Read `alternatives` for the individual portal
+and opening assignments or the reason a window set was rejected. These extents
+are evaluations on the original Channel at its captured probe radius.
+
 ## Can the probe go around a blockage?
 
 Fix two positions just inside the ends of the tube. Ask for a route

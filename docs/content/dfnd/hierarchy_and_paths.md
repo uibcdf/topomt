@@ -345,6 +345,13 @@ show both ways the arrangement can delimit space. Measuring the surviving
 pieces is optional because it requires integrating clipped wet-region
 fractions within the original mesh.
 
+The [chamber evaluator](../user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts)
+represents the supplied alternatives on one disjoint arrangement. It checks
+the core witness and the direct incidence to single-mouth arms. Intersection
+and union of the surviving center pieces give the common and possible
+supports. Integrate their difference over disjoint pieces to obtain a disputed
+volume. The chosen window sets define the scope of the uncertainty.
+
 Native motifs can be read on the parent result. For matched-ring channels,
 the [certified chamber registration](../user/reading_topography.md#register-the-chambers-within-the-channel)
 requires a positive-area interior portal and two connected one-sided regions.
