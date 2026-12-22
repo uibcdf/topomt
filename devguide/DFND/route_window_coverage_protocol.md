@@ -44,8 +44,10 @@ confinement at the primary scale and does not infer a topographic family.
   against exact intersections of their planes and the input hull.
 - Surface groove. Use the transect from x = −0.45 to +0.45 nm at y = 0,
   z = 0.55 nm. Verify the upward escape segment in each inner slab.
-- Four-arm crossing. Use the original west–east route and check the
-  independent two-turn path to the north arm inside each inner slab.
+- Four-arm crossing. Use the original full west–east route. Check the
+  independent two-turn path to the north arm wherever that path lies
+  inside the slab. A slab near an end can exclude the x-coordinate of
+  the turn and then needs its own connected-piece evidence.
 - Both probes of the complete cubic lattice and the reserved rectangular
   transfer. Use the original through-lane. For each tested slab, the bound
   on distance to the nearest x row is attained at a clipped slab end or at
