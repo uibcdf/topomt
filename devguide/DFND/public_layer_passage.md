@@ -28,7 +28,7 @@ groups, including support crossings and source opening identities.
 | [Raised wall](raised_wall_pass.md) | Caps below the first, between the two, and above the second pass. | 0, 1 and 2 free gaps. The first sampled connection is between 2.81250 and 2.96875 Å, enclosing the independent northern wall event. At the highest sample both gaps connect the basins. |
 | [Inclined overhang](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/inclined_overhang.md) | Five registered planes and two diagnostic heights for each lean. | Both leans show a one-sided gap at 2.929688 Å. At 3.0078125 Å the gentler case separates in the section and connects in the cap. The steeper case connects in both. The higher 3.046875 Å section is open for both leans. |
 | [Paired overhangs](oblique_separator.md#two-equally-ranked-physical-walls) | Two equally ranked separators with simultaneous opening and closure. | Both supplied separators remain inspectable. Their closed section has three anchor groups. The lower volume connects all three. |
-| [Staggered overhangs](oblique_separator.md#staggered-openings-and-a-path-that-changes-height) | Pairwise certificates on seven sections and on the cap through 3.046875 Å. | The west and east passage records preserve their different joining heights. At the cap height the full section has three groups, while the cap connects all three. |
+| [Staggered overhangs](oblique_separator.md#staggered-openings-and-a-path-that-changes-height) | Pairwise certificates on seven thin slabs and on the cap through 3.046875 Å. | The west and east passage records preserve their different joining heights. At the cap height the full section has three groups, while the cap connects all three. |
 | [Changing footprint](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/switching_footprint.md) | Five thin slabs, including the level where the separator hits a hull edge. | The section memberships match the references, and the reported gaps are on the yawed and inclined separator on both sides of the switch. |
 
 The [public regression panel](../../tests/test_feature_layer_passage.py)
@@ -62,6 +62,28 @@ The whole profiling process peaked at 182,620 KiB RSS including imports,
 detection and all queries. These are small isolated controls. The query
 runs on demand and currently builds the clipped power-cell support
 when the caller asks for cap connectivity.
+
+## Verification
+
+The focused suite passed 65 tests, including the original wall and
+section controls, the public layer query, the executable reader and
+reporting. Ruff, targeted mypy and both development indexes passed.
+The wheel built from `a8d93ad8686d9f1247ce79c469d56dbaf7ad59c8`
+passed all 16 layer and reader tests from the installed package with
+both strict backends. The wheel's three changed runtime modules match
+the source. Its SHA-256 is
+`84dd33c90a01e452998b0ece0858e39336f6682b6e268747e134047d47edb53e`.
+The version suffix `.dirty` reflects the generated `topomt/_version.py`
+in the isolated build. The build used the existing Versioningit 2.3.0
+from the auxiliary development environment under its declared 2.x
+build constraint.
+
+The serial Sphinx build passed with warnings treated as errors.
+The site checker inspected 549 pages and 240,276 local links from
+the same source commit. Notebook execution was disabled in that
+build. The public example ran separately in the focused and
+installed-package tests. The full test suite and support matrix
+belong to the regular qualification checkpoint.
 
 ## Stage 6 acceptance still to review
 
