@@ -1,0 +1,332 @@
+{
+  "checks": {
+    "geometry_snapshot": "PASS exit=0 | 33 passed | 7.05s | 1 warnings\n\nwarnings: 1 in 1 groups\n  DeprecationWarning x1 | tests/test_dfnd_geometry_snapshot.py:112 | Setting the shape on a NumPy array has been deprecated in NumPy 2.5.",
+    "tests": "PASS exit=0 | 59 passed | 35.13s",
+    "type_diagnostics_existing": [
+      "topomt/dfnd/graph.py:976: error: Need type annotation for \"face_patches\" (hint: \"face_patches: dict[<type>, <type>] = ...\")  [var-annotated]",
+      "topomt/dfnd/graph.py:992: error: Need type annotation for \"residence_regions\" (hint: \"residence_regions: list[<type>] = ...\")  [var-annotated]",
+      "topomt/dfnd/graph.py:993: error: Need type annotation for \"external_links\" (hint: \"external_links: list[<type>] = ...\")  [var-annotated]",
+      "topomt/dfnd/graph.py:1122: error: Value of type \"Any | None\" is not indexable  [index]",
+      "topomt/dfnd/graph.py:1123: error: Value of type \"Any | None\" is not indexable  [index]",
+      "topomt/dfnd/graph.py:1126: error: Value of type \"Any | None\" is not indexable  [index]",
+      "topomt/dfnd/graph.py:1379: error: Need type annotation for \"external_link_keys_by_component\"  [var-annotated]",
+      "topomt/dfnd/graph.py:1468: error: Need type annotation for \"dry_motifs_by_component\"  [var-annotated]"
+    ]
+  },
+  "original_receipt_sha256": "ce64bb2fd11763826bc87457fa4d936899c3ad1bdf926375aa79ca13d6853736",
+  "runs": {
+    "2pk4-scipy": {
+      "archive_arm": "2pk4-ref-reference",
+      "baseline_commit": "e94d10d9f550342b238e0412d08764ee9cf41497",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        17
+      ],
+      "dry_row_median_s": {
+        "legacy": 0.08929110600001877,
+        "production": 0.006476678998296848
+      },
+      "dry_row_repeat_s": {
+        "legacy": [
+          0.0923798789990542,
+          0.08814645100210328,
+          0.08834787199884886,
+          0.08929110600001877,
+          0.09347019300184911
+        ],
+        "production": [
+          0.00637554800050566,
+          0.006476678998296848,
+          0.006972960996790789,
+          0.005992070997308474,
+          0.007525271001213696
+        ]
+      },
+      "exact_fingerprints": {
+        "dry_sha256": "a17ece31113b4598f28d28231e15d245f51baedd49ee362a29e52fc9929a7744",
+        "faces": 9610,
+        "flags_sha256": "822195e90c7cc63578ac91566e9eb9da6a149a5ca694ab24617ac462946af8f2",
+        "public_sha256": "0333fca0daf94711ba8ac079d1bdd18c0a2fd96f136bb3900660a35554a07453",
+        "raw_sha256": "70d0a14931b619b43e9c9dbb19c04bf1e489c5574a7fe9eb2452dc6ecbb7736c",
+        "substrate_key": "substrate-7a3035abd9ff4d43119b40eeb608bc2f37ea8e2ae2f04f80052eb93f495adc8c",
+        "substrate_sha256": "93882e3750b74b095c2c127665b5e0f009bda88ff017bd0d345f264a0c58176d",
+        "suspect_incidences": 9718,
+        "tetrahedra": 4782
+      },
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6",
+      "peak_query_rss_kib": 373680,
+      "process_resources": "elapsed=8.44 peak_rss_kib=406640",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "same_mesh_archived_fields_match": true,
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "timings_s": {
+        "dry_face_rows": 0.008089244998700451,
+        "input_preparation": 0.8216948859990225,
+        "local_partitions": 1.8580776209528267,
+        "mesh_preparation": 1.649447097999655,
+        "other_strict_query": 0.9157307499990566,
+        "other_substrate": 0.7497895630003768,
+        "public_projection": 0.43480160999752115,
+        "rebuild_tables": 0.062305329000082565,
+        "strict_query": 2.971306119001383,
+        "total": 5.055554826998559,
+        "triangulation": 0.01565732000017306,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 0.19749774804949993
+      }
+    },
+    "2pk4-trux": {
+      "archive_arm": "2pk4-a-base",
+      "baseline_commit": "e94d10d9f550342b238e0412d08764ee9cf41497",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        17
+      ],
+      "dry_row_median_s": {
+        "legacy": 0.09587889999966137,
+        "production": 0.006472292003309121
+      },
+      "dry_row_repeat_s": {
+        "legacy": [
+          0.09856784799922025,
+          0.09587889999966137,
+          0.09073206599714467,
+          0.0967948340003204,
+          0.0938256330009608
+        ],
+        "production": [
+          0.006656150999333477,
+          0.006329064999590628,
+          0.006472292003309121,
+          0.00635520799914957,
+          0.007288930999493459
+        ]
+      },
+      "exact_fingerprints": {
+        "dry_sha256": "c8dcd62399f1f6e48c928e673db5d225349475a2db7a1d3a1361c7a646a4126e",
+        "faces": 9610,
+        "flags_sha256": "c91c7986a06b778baf785cb3b3b70629fded0d34798620aff8fb43e0616612c1",
+        "public_sha256": "470ba6c8ac62a4f8863c29f896d4245719348d784eff56cf0064d10c63ae1bbb",
+        "raw_sha256": "ea788b2b3b025284965e36b1a82e12f26e70033744db1c0129a5ab4fe24a8573",
+        "substrate_key": "substrate-3fe21431ee28268ef6caea7f03c5fd9fe308f37bca22a46822c632ddcdaef9a8",
+        "substrate_sha256": "a62ad235edb5795cc40124a1370174d0d11cea3696bde02fa1a4308b66283ad9",
+        "suspect_incidences": 9718,
+        "tetrahedra": 4782
+      },
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 8056,
+      "ordered_dry_sha256": "b4f37ba2d4a138127d42693e460799078625c5cc0563fc7d4902d3b58fb011d7",
+      "peak_query_rss_kib": 375044,
+      "process_resources": "elapsed=8.45 peak_rss_kib=408804",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "same_mesh_archived_fields_match": true,
+      "source_sha256": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+      "timings_s": {
+        "dry_face_rows": 0.0093836679989181,
+        "input_preparation": 0.8274217260004662,
+        "local_partitions": 1.8690551591171243,
+        "mesh_preparation": 1.7131436000017857,
+        "other_strict_query": 0.9834343170005013,
+        "other_substrate": 0.8191042450052919,
+        "public_projection": 0.4640020029983134,
+        "rebuild_tables": 0.0,
+        "strict_query": 3.050798993001081,
+        "total": 5.22794459600118,
+        "triangulation": 0.05360881099841208,
+        "validate_returned_tables": 0.013008817997615552,
+        "wet_graph_assembly": 0.19830951688345522
+      }
+    },
+    "5cna-scipy": {
+      "archive_arm": "5cna-ref-reference",
+      "baseline_commit": "e94d10d9f550342b238e0412d08764ee9cf41497",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        17
+      ],
+      "dry_row_median_s": {
+        "legacy": 1.1324712249988806,
+        "production": 0.28357012800188386
+      },
+      "dry_row_repeat_s": {
+        "legacy": [
+          2.933682544000476,
+          0.9848916250011825,
+          1.1324712249988806,
+          1.1479510069984826,
+          0.9743028179982502
+        ],
+        "production": [
+          0.11496340899975621,
+          0.28357012800188386,
+          0.2960623420003685,
+          0.11398857599851908,
+          0.289922675001435
+        ]
+      },
+      "exact_fingerprints": {
+        "dry_sha256": "fad85b460b7be941a1145108727f8c8923c6bec9faced38f321b3b494ef224e5",
+        "faces": 104063,
+        "flags_sha256": "bff2e9d4483a9ad4b54b52139b2d9bc8a94213cfb61bd6ff868c081119023f90",
+        "public_sha256": "8ce0d8a2ccd56015239af877430cabf3cf43eb41c3e5251c064eb19148bf2d3a",
+        "raw_sha256": "49847188af4702a57e9682385ca697776e283ab95a592de5512ef5be9c14a53e",
+        "substrate_key": "substrate-de3ae12933cd47283f7ce24e60683c3b58a0820db213aa26337cf9bdc79c5e35",
+        "substrate_sha256": "868c8663f08ff82c9d72be6bb60c06e8b701c74b712bbb201c6d1134d502830b",
+        "suspect_incidences": 103130,
+        "tetrahedra": 51985
+      },
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176",
+      "peak_query_rss_kib": 1200200,
+      "process_resources": "elapsed=77.45 peak_rss_kib=1463116",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "same_mesh_archived_fields_match": true,
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "timings_s": {
+        "dry_face_rows": 0.12414186599926325,
+        "input_preparation": 1.4439667860024201,
+        "local_partitions": 33.43077597934462,
+        "mesh_preparation": 9.44840769000075,
+        "other_strict_query": 11.98833577899859,
+        "other_substrate": 7.0566790710036,
+        "public_projection": 2.6077084159987862,
+        "rebuild_tables": 0.7543788479961222,
+        "strict_query": 47.605084414000885,
+        "total": 59.66120052000042,
+        "triangulation": 0.19338298499860684,
+        "validate_returned_tables": 0.0,
+        "wet_graph_assembly": 2.185972655657679
+      }
+    },
+    "5cna-trux": {
+      "archive_arm": "5cna-a-base",
+      "baseline_commit": "e94d10d9f550342b238e0412d08764ee9cf41497",
+      "clipper_sha256": "25c9744bca91d273408f0b6ed0b23ea51db1856f727d31da8e217d8fcc6e1265",
+      "cpu_affinity": [
+        17
+      ],
+      "dry_row_median_s": {
+        "legacy": 1.0301991859996633,
+        "production": 0.27224252900123247
+      },
+      "dry_row_repeat_s": {
+        "legacy": [
+          2.9745737129996996,
+          0.9492993999992905,
+          1.04381222399752,
+          1.0301991859996633,
+          0.8611774580022029
+        ],
+        "production": [
+          0.12760565200005658,
+          0.28229982999982894,
+          0.27224252900123247,
+          0.10104413199951523,
+          0.27758495599846356
+        ]
+      },
+      "exact_fingerprints": {
+        "dry_sha256": "3756fee1dbebddccb0b37182c4a3f1ec282579808615cc5c1b16c1a2d1bd3ff6",
+        "faces": 104063,
+        "flags_sha256": "c101ed1c9dd01e9d64b6c280bc1e4a90102a1f165bdc6c64c9d77eb28dfea9ee",
+        "public_sha256": "773979a4c2ecdce2fe69da355fe8d1f494e94d62345d5632bae58ec621c77fdf",
+        "raw_sha256": "6bce90748b9738d2eee1f2f23f8cf3806a9c0ec3f0b84a835585e0a2949b9eba",
+        "substrate_key": "substrate-392f991c5e4d5c15e256f6cbffde20ed61beddd4ec39e7f3d43f36497d80c898",
+        "substrate_sha256": "a5de46a12aad82b3d50bb21b55520330af8970f227e6f0779ca78ca0f78c5fde",
+        "suspect_incidences": 103130,
+        "tetrahedra": 51985
+      },
+      "installed_trux_sha256": "ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774",
+      "ordered_dry_edges": 93028,
+      "ordered_dry_sha256": "d185eb870c2af28e82b6db53089dd069b5a9cea0c790405cfd60c37edd1e3c64",
+      "peak_query_rss_kib": 1213828,
+      "process_resources": "elapsed=75.32 peak_rss_kib=1493596",
+      "query": {
+        "boundary_max_associations": 4096,
+        "boundary_max_atoms": 512,
+        "boundary_max_events": 100000,
+        "boundary_max_faces": 512,
+        "boundary_max_path_tests": 4096,
+        "boundary_tolerance": 1e-07,
+        "connectivity_policy": "shared_faces",
+        "dry_adjacency": "face",
+        "gate_intrusion_policy": "flag_only",
+        "permeability_tolerance": 0.0,
+        "physical_boundary": true,
+        "probe_radius": 0.14,
+        "residence_tolerance": 0.0,
+        "transit_policy": "with_connectors"
+      },
+      "same_mesh_archived_fields_match": true,
+      "source_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "timings_s": {
+        "dry_face_rows": 0.11141916600172408,
+        "input_preparation": 1.3592393130020355,
+        "local_partitions": 33.600758033284365,
+        "mesh_preparation": 9.22633464500177,
+        "other_strict_query": 11.288634746000753,
+        "other_substrate": 7.080896604998998,
+        "public_projection": 2.382417818000249,
+        "rebuild_tables": 0.0,
+        "strict_query": 47.13295304900021,
+        "total": 58.74170551200223,
+        "triangulation": 0.6428541089990176,
+        "validate_returned_tables": 0.14334461800171994,
+        "wet_graph_assembly": 2.24356026971509
+      }
+    }
+  },
+  "schema": "topomt.benchlab.production-dry-face-slots/1",
+  "source_sha256": {
+    "tests/test_dfnd_wet_dry_adjacency.py": "dd76bcb56e70e7213328b1cfffdf37db8b5531cd75bb1c97c0a5b45ed78fbc6a",
+    "topomt/dfnd/graph.py": "fabbbf35daa6da62ec9374f01f6b497f61526fcef14ce0be1b7fe391cbc95e2e"
+  }
+}

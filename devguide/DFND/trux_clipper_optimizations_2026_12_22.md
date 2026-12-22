@@ -81,13 +81,13 @@ signatures agree at each radius.
 ## Receiving decision
 
 The exact index and linked normalization are available for receiver
-testing at [T-Rux PR #12](https://git.uibcdf.org/MolI/trux/pulls/12).
+testing in T-Rux's private `main` through
+[T-Rux PR #12](https://git.uibcdf.org/MolI/trux/pulls/12).
 The [published source replay](#replay-the-published-t-rux-source)
 records the pinned revision. The most expensive measured phase
 remains local DFND partitioning. The current triangulation outputs
-already support the dry-face change with either provider. That change
-can be reviewed in TopoMT as a separate patch using the ordered row
-digest and both reciprocal-slot comparisons as guards.
+already support the [production dry-face selection](#dry-face-selection-in-topomt)
+with either provider.
 SciPy/Qhull remains the operational reference and default. This
 delivery qualifies the three experiments on the declared panel.
 
@@ -118,6 +118,8 @@ are the retained record. Their SHA-256 is
 
 Run in `MolI_dev@3.14` from the TopoMT checkout. The production sources
 measured here are at `9197ea1796cfa63f04e09aaf3b86502d3d076fd7`.
+Use `e104a0d0f15d312fad9299126c4896af4f6b7dba` for the full original
+replay with both Python dry-face builders.
 The T-Rux source checkout was `5c0923603fb5a65ac52ec286c014c2513eebf5ec`
 with the local lattice module. The editable's actual triangulator was
 version `0.1.0` with native SHA-256
@@ -208,3 +210,44 @@ The [TopoMT replay receipt](../evidence/trux_clipper_published_0aedd05.json)
 records both sources and binaries, observed phase timings and matched
 fields. Its SHA-256 is
 `103d86f6054ee8e4acc1ed7d1fdd77acae33410c0304957c0745be9a22375af3`.
+
+## Dry-face selection in TopoMT
+
+The normal dry-face builder now reads each interior face once from the
+mesh's ordered source and destination tables. It selects pairs of dry
+cells whose two face incidences are blocked. The row keeps both local
+slots, the existing face ID and the existing source atom triple.
+Face, edge and vertex connectivity policies share these face records.
+Positive-area connectivity uses geometric contact polygons.
+
+The [reciprocal-slot regression](../../tests/test_dfnd_wet_dry_adjacency.py)
+derives the expected ordered rows directly from both providers'
+neighbor tables. It also exercises a permeable incidence on each
+side, a wet neighbor, and an empty dry set. The runtime uses the
+already validated slots during a probe query.
+
+| Case | Provider | Ordered dry-face rows | Previous builder (s) | Production builder (s) |
+| --- | --- | ---: | ---: | ---: |
+| 2PK4 | SciPy/Qhull | 8,056 | 0.089 | 0.0065 |
+| 2PK4 | T-Rux | 8,056 | 0.096 | 0.0065 |
+| 5CNA | SciPy/Qhull | 93,028 | 1.132 | 0.284 |
+| 5CNA | T-Rux | 93,028 | 1.030 | 0.272 |
+
+Each complete strict query used the standalone Rust clipper and a 1.4 Å
+probe with one worker in `MolI_dev@3.14`. It reproduced the corresponding
+archived substrate, exact raw DFND, public result, and ordered dry-face
+digest on the same provider. The table reports the median of five
+alternating calls to each builder on the captured dry and permeability
+arrays. The baseline method was read from
+`e94d10d9f550342b238e0412d08764ee9cf41497`. Each timed pair produced equal
+ordered rows. These times describe dry-face enumeration. The complete
+queries and validation work peaked at 1,493,596 KiB RSS.
+
+Ninety-two focused Python tests passed, including topology, dry banks,
+both mesh providers and serialized geometry. Repository-wide Ruff and
+both offline development indexes passed. The focused mypy check reports
+the same eight diagnostics on the candidate and baseline.
+The [production verification receipt](../evidence/dfnd_dry_face_slots_2026_12_22.json)
+retains all timings, matched fingerprints and input identities.
+Its SHA-256 is
+`04bea001eae55163f9ad9a510c2131e65e1d55720610e3ba86c6697ed224c5d7`.

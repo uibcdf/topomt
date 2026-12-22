@@ -1840,56 +1840,43 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             'flags': ['candidate'],
         }
 
-    def _dry_face_edges(self, dry_mask, face_permeable):
-        # Always collect dry-dry non-permeable face records as metadata
-        # (independent of which connectivity criterion is active). They tag
-        # which inter-tetrahedral walls bound the cluster.
-        dry_edges: list[dict[str, Any]] = []
-        for tetrahedron_index in range(self.n_tetrahedra):
-            if not dry_mask[tetrahedron_index]:
-                continue
-            for face_index, neighbor in enumerate(
-                self.simplex_neighbors[tetrahedron_index]
-            ):
-                neighbor = int(neighbor)
-                if neighbor == -1 or tetrahedron_index >= neighbor:
-                    continue
-                target_face_indices = np.where(
-                    self.simplex_neighbors[neighbor] == tetrahedron_index
-                )[0]
-                target_face_index = (
-                    int(target_face_indices[0]) if len(target_face_indices) else -1
-                )
-                shared_face_non_permeable = not bool(
-                    face_permeable[tetrahedron_index, face_index]
-                )
-                if target_face_index >= 0:
-                    shared_face_non_permeable = shared_face_non_permeable and not bool(
-                        face_permeable[neighbor, target_face_index]
-                    )
-                if dry_mask[neighbor] and shared_face_non_permeable:
-                    dry_edges.append(
-                        {
-                            'source_tetrahedron_id': int(tetrahedron_index),
-                            'target_tetrahedron_id': int(neighbor),
-                            'source_face_index': int(face_index),
-                            'target_face_index': target_face_index,
-                            'face_id': int(
-                                self.face_ids_per_tet_face[
-                                    tetrahedron_index, face_index
-                                ]
-                            ),
-                            'face_atoms_local': [
-                                int(atom)
-                                for atom in self.face_atom_keys_per_tet_face[
-                                    tetrahedron_index,
-                                    face_index,
-                                ]
-                            ],
-                        }
-                    )
-
-        return dry_edges
+    def _dry_face_edges(
+        self, dry_mask: np.ndarray, face_permeable: np.ndarray
+    ) -> list[dict[str, Any]]:
+        """Collect blocked dry-dry faces in source-cell and local-face order."""
+        # Face-neighbor pairs already follow source row and face slot order.
+        sources, targets = self.sources, self.targets
+        source_faces, target_faces = self.edge_source_faces, self.edge_target_faces
+        blocked = (
+            dry_mask[sources]
+            & dry_mask[targets]
+            & ~face_permeable[sources, source_faces]
+            & ~face_permeable[targets, target_faces]
+        )
+        sources, targets, source_faces, target_faces = (
+            rows[blocked] for rows in (sources, targets, source_faces, target_faces)
+        )
+        face_ids = self.face_ids_per_tet_face[sources, source_faces].tolist()
+        face_atoms = self.face_atom_keys_per_tet_face[sources, source_faces].tolist()
+        return [
+            {
+                'source_tetrahedron_id': source,
+                'target_tetrahedron_id': target,
+                'source_face_index': source_face,
+                'target_face_index': target_face,
+                'face_id': face_id,
+                'face_atoms_local': atoms,
+            }
+            for source, target, source_face, target_face, face_id, atoms in zip(
+                sources.tolist(),
+                targets.tolist(),
+                source_faces.tolist(),
+                target_faces.tolist(),
+                face_ids,
+                face_atoms,
+                strict=True,
+            )
+        ]
 
     def _build_dry_components(
         self, dry_mask, face_permeable, min_size, dry_adjacency='face', *, contacts=None

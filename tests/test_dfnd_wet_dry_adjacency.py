@@ -17,8 +17,12 @@ The canonical fixture is ``two_blocks(gap=5.0)``: a solvent-wide gap so two dry
 banks emerge and the wet gap is an interface pocket lined by both banks.
 """
 
-import numpy as np
+from pathlib import Path
 
+import numpy as np
+import pytest
+
+import topomt as tpm
 from topomt.dfnd import synthetic as syn
 from topomt.dfnd.data import DFNDData
 from topomt.dfnd.graph import DelaunayFlowNetwork
@@ -35,6 +39,55 @@ def _dfnd(coords, radii, probe_radius=1.4):
 def _two_blocks_dfnd():
     coords, radii = syn.two_blocks(gap=5.0, seed=0)
     return _dfnd(coords, radii)
+
+
+@pytest.mark.parametrize('provider', ['scipy', 'trux'])
+def test_ordered_dry_face_rows_use_precomputed_reciprocal_slots(provider, monkeypatch):
+    config = {}
+    if provider == 'trux':
+        pytest.importorskip('trux')
+        config = dict(triangulation_provider='trux', trux_tie_policy='symbolic')
+    path = Path(tpm.__file__).parent / 'data/systems/synthetic/separated_gates.pdb'
+    network = DelaunayFlowNetwork(str(path), **config)
+    neighbors = network.simplex_neighbors.tolist()
+    expected = [
+        {
+            'source_tetrahedron_id': source,
+            'target_tetrahedron_id': target,
+            'source_face_index': face,
+            'target_face_index': neighbors[target].index(source),
+            'face_id': int(network.face_ids_per_tet_face[source, face]),
+            'face_atoms_local': network.face_atom_keys_per_tet_face[
+                source, face
+            ].tolist(),
+        }
+        for source, row in enumerate(neighbors)
+        for face, target in enumerate(row)
+        if source < target
+    ]
+    assert len(expected) >= 3
+
+    def unexpected_search(*args, **kwargs):
+        pytest.fail('Dry-face rows should use the stored reciprocal face slots')
+
+    monkeypatch.setattr(np, 'where', unexpected_search)
+    dry = np.ones(len(neighbors), dtype=bool)
+    permeable = np.zeros((len(neighbors), 4), dtype=bool)
+    assert network._dry_face_edges(dry, permeable) == expected
+
+    first, second = expected[:2]
+    permeable[first['source_tetrahedron_id'], first['source_face_index']] = True
+    permeable[second['target_tetrahedron_id'], second['target_face_index']] = True
+    assert network._dry_face_edges(dry, permeable) == expected[2:]
+
+    wet = expected[-1]['target_tetrahedron_id']
+    dry[wet] = False
+    assert network._dry_face_edges(dry, permeable) == [
+        row
+        for row in expected[2:]
+        if wet not in (row['source_tetrahedron_id'], row['target_tetrahedron_id'])
+    ]
+    assert network._dry_face_edges(np.zeros_like(dry), permeable) == []
 
 
 # -- typed family mapping: channels must not be dropped ---------------------------
