@@ -124,6 +124,8 @@ The [section and volume check](../curved_tube_120/section_partition.md#chamber-w
 verifies each of the four marked windows and measures the same
 central support before and after they close. The [joint partition](joint_partition.md)
 checks which pieces remain when all four windows are blocked together.
+The [nonaxial admission study](nonaxial_admission.md) shows how different
+sections can keep the same four arms while changing the chamber extent.
 
 ```{toctree}
 :hidden:
@@ -138,4 +140,5 @@ blind_flank
 offset_window
 joint_partition
 joint_partition_protocol
+nonaxial_admission
 ```

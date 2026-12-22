@@ -917,6 +917,9 @@ changes. A cached bound must meet the requested accuracy.
 
 #### Coverage matrix
 
+The [stage 6 family record](stage_6_family_coverage.md) links the current
+bounded controls to the remaining scientific scope of each family.
+
 Track **detection, classification, spatial extent, geometry, boundary
 atoms, motifs and relations, public access and independent validation**
 for each applicable family in the [family table](#acceptance-by-family).

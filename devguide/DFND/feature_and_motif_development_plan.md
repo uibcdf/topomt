@@ -1205,6 +1205,11 @@ the two identities when the clipping plane divides a wet region between them.
 The [registered chamber path](registered_axial_chambers.md) uses this
 evidence to admit each chamber as an opt-in nested feature and register
 its directed containment relation. Wider promotion keeps its own tests.
+The [nonaxial incidence experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
+passes on every candidate in the stepped outlet and its local wall control.
+It measures a positive difference between the common and possible extents
+and withholds a unique boundary. Any further selection criterion must
+discriminate these alternatives without using their reference window labels.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

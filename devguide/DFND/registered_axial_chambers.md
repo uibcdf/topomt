@@ -105,3 +105,9 @@ and from the installed package.
 The full stage still requires family-level review and qualification. The
 implementation here establishes public containment for two axial chambers;
 the verified nonaxial sections retain their supplied geometry and scope.
+
+**Nonaxial continuation.** The
+[tested alternatives](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
+preserve a common chamber and a measurable interval of disputed volume despite
+identical ownership and incidence. The bounded study retains each alternative
+and requires additional spatial evidence before admitting a unique child.

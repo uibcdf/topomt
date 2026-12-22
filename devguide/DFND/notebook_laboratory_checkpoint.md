@@ -47,6 +47,14 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Nonaxial chamber alternatives, 22 December 2026.** The
+[admission controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
+verify that several east cuts independently delimit a connected center with
+identical arm ownership and different volumes. The study preserves common and
+variable support and withholds a unique boundary. The
+[stage 6 family review](stage_6_family_coverage.md) records the scopes still
+needed for catalogue and nested-feature admission.
+
 **Registered axial chambers, 22 December 2026.** The
 [containment delivery](registered_axial_chambers.md) registers two bounded
 Chambers explicitly and keeps each chamber's original Mouth and portal as
