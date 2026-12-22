@@ -90,6 +90,26 @@ ties. Both returned the same physical events and sampled incidence
 after excluding mesh-local gap region IDs. This test used the
 existing `0.1.0` editable. [Provider details](trux_opt_in_2pk4_2026_12_21.md#face-label-restoration-and-a-wall-event-control).
 
+## Verification
+
+The focused run passed 70 tests. Ruff, targeted mypy and both
+developer-guide indexes passed. A wheel from
+`db840fd317fc7efd08ec5f3358f41219776bf6ee` passed the 15 selected
+tests for the wall-event query and reader with both clipping
+backends available. The installed modules match the checkout bytes.
+The wheel SHA-256 is
+`b66256cc369f1dbed2d78148db36e2256d9b3d7a3c00ddc6e248c4e7f5be1b04`.
+Versioningit 2.3.0 was used from the existing auxiliary development
+environment. The isolated build generated `topomt/_version.py`
+and marked the version with `.dirty`. Full distribution
+qualification retains its separate checkpoint.
+
+The strict serial Sphinx build and the local navigation check
+passed on the implementation commit. The check covered 549 HTML
+pages and 240,282 local links and found the new wall-events heading.
+Notebook execution was disabled for HTML. The reader example passed
+in both the source and installed test panels.
+
 ## Remaining stage 6 acceptance
 
 The observed wall events qualify within their specified separators
