@@ -90,6 +90,18 @@ SciPy/Qhull supplied the subdivision. The isolated clipping wheel was
 `topomt_dfnd_rust-0.1.0-cp311-abi3-linux_x86_64.whl`, SHA-256
 `3d9b8d4a7f41ab59673c4180481ab5a2b144eda5cb625c3590bfe91fbf36ecf2`.
 
+The wheel built from `af480198` passed the ten installed chamber and reader
+tests with both strict backends available. The five changed runtime modules
+matched the source bytes. Wheel SHA-256
+`9706212e809fdf934586ea5b92fa9c752caa42b949fbce8f0d6f9b7cc2a6c906`.
+Versioningit 2.3.0 generated the version module in the isolated checkout,
+which accounts for the `.dirty` suffix. Ruff, focused mypy and the two
+developer indexes passed.
+
+The strict Sphinx build from `af480198` verified 549 pages and 240,310 local
+links with notebook execution off. The registration example ran from source
+and from the installed package.
+
 The full stage still requires family-level review and qualification. The
 implementation here establishes public containment for two axial chambers;
 the verified nonaxial sections retain their supplied geometry and scope.
