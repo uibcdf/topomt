@@ -743,6 +743,11 @@ independently of walker visits. An internal section where a shelf narrows into
 a pocket can serve as this entrance. The exterior mouth remains the boundary
 at which an excursion can escape.
 
+The [qualified shelf panel](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
+uses verified landing squares, a supplied entrance section and a lowered
+core. It preserves the difference between an unrestricted connection
+and a wall-following path and reports the competing walk outcomes.
+
 1. Divide the exposed support into identifiable patches. Start the probe
    center on the solvent side of each patch, inside the atomic-center hull
    $H$. Test for a path to the core that stays in the finite component.

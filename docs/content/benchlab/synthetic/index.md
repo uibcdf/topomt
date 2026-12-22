@@ -91,6 +91,7 @@ asymmetric_dumbbell/index
 two_openings_pinhole/index
 void_with_island/index
 surface_depressions_with_interior_bypass/index
+surface_shelf_to_core/index
 surface_groove/index
 pathological_thin_tube_r20/index
 pathological_thin_tube_r25/index

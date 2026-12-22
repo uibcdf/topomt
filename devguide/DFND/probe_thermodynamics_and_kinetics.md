@@ -9,9 +9,10 @@ This study asks what geometry alone can tell us about these observations.
 **Development plan, updated 2026-12-22.** The five
 [synthetic studies](#how-to-carry-the-study-into-benchlab) use anchors,
 volumes and routes from the [feature and motif plan](feature_and_motif_development_plan.md).
-Equilibrium on fixed finite supports and first-passage statistics in
-graph steps have passed their synthetic criteria. The funnel, calibrated
-clock and maximum-caliber predictions remain open.
+Equilibrium on fixed finite supports, first-passage statistics in graph
+steps and wall-following access on the supplied shelf controls have
+passed their synthetic criteria. The calibrated clock and maximum-caliber
+predictions remain open.
 
 ## Spatial inputs from the DFN
 
@@ -420,7 +421,7 @@ uses the five studies below. Each experiment holds the atomic geometry fixed.
 | --- | --- | --- |
 | [Equilibrium weights, #182](../archive/dfnd_probe_configurational_weights.md) | Qualified on the shell, split carriers, matched meshes and wall controls. | Disjoint regions and subdivision conserve weight. The shell free-energy difference and the [wall area by atom](#wall-area-from-the-change-in-habitable-volume) agree with the stated references. Its chemical application belongs to [#151](https://git.uibcdf.org/MolI/topomt/issues/151). |
 | [Kinetics in graph steps, #183](../archive/dfnd_patch_first_passage.md) | Qualified on the frozen pinhole, analytic three-state chain, area and seam controls and disconnected dumbbell. | Propagation checks first hits, visits, survival and conditional transit. Connected passages and zero-success paths keep their separate outcomes. |
-| [In-hull funnel, #184](../pending_proposals/dfnd_in_hull_funnel.md) | Reproduce the analytic strip and freeze a fixture with an independently identified shelf, entrance and core. | Check wall-restricted geometric reach first. Use the qualified walk for the conditional capture map. Compare success, detachment and escape for each landing patch against positive and negative controls. |
+| [In-hull funnel, #184](../archive/dfnd_in_hull_funnel.md) | Qualified on the attached, detached and filled shelf controls at two probe radii, and on the analytic strip. | Geometric witnesses establish wall-restricted reach. The declared walk separates entry, capture, detachment, recrossing and ocean escape for each landing. |
 | [Diffusive clock, #185](../pending_proposals/dfnd_probe_diffusive_clock.md) | Exercise the reflecting/absorbing interval. A DFN prediction in seconds requires local volumes, calibrated conductances and an independent time reference. | Predict held-out times, report error under refinement and test the dependence on the entrance into each region. |
 | [Maximum caliber, #186](../pending_proposals/dfnd_probe_maximum_caliber.md) | Test the analytic two-exit reweighting on the saved prior. Independent fit and hold-out observations for an empirical claim are still needed. | Recover the imposed exit fraction and unchanged conditional durations. Flag incompatible constraints when the prior assigns zero probability. Test a new prediction against the reserved observation and report which parameters the data identify. |
 
