@@ -6,6 +6,8 @@ import pytest
 
 from devtools.benchlab import nonaxial_chamber_admission as study
 from devtools.benchlab.asymmetric_chamber import _read
+from devtools.benchlab.elbow_evaluation import changed_balls_clear_box
+from devtools.reference_validator.model import Box
 
 RECEIPTS = {
     'near_elbow': '1be4e5bbd914cc2e2d0a8398dd85daa4a14253564baac4ed2455375392498988',
@@ -39,6 +41,16 @@ def test_two_valid_cuts_with_positive_difference_remain_ambiguous():
     assert result['variable_volume_nm3'] == ['2/5', '3/5']
     assert study.extent_envelope(volumes[:1])['status'] == 'one_sampled_boundary'
     assert study.extent_envelope([])['status'] == 'no_supported_boundary'
+
+
+def test_distal_change_preserves_the_box_but_the_local_edit_can_reach_it():
+    near, _, _, box = study._inputs('near_elbow')
+    step, *_ = study._inputs('stepped_outlet')
+    wall, *_ = study._inputs('stepped_wall')
+    largest = Box(box.lower, (F(5, 16), *box.upper[1:]))
+    distal = changed_balls_clear_box(near, step, largest)
+    assert distal['certified'] and F(distal['min_distance_squared_nm2']) == F(25, 256)
+    assert not changed_balls_clear_box(step, wall, largest)['certified']
 
 
 @pytest.mark.parametrize('case', RECEIPTS)

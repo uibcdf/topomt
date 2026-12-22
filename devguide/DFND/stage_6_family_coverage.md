@@ -25,9 +25,9 @@ work under [TopoMT #38](https://git.uibcdf.org/MolI/topomt/issues/38),
 ## Executed review, 22 December 2026
 
 The family review passed 107 tests in 130.36 s on `MolI_dev@3.14`, with
-peak RSS 396,540 KiB. The three new archive checks passed in a separate
-panel that also repeats the two logic guards. The combined selections have
-110 distinct passing tests. The exercised panels include input/support
+peak RSS 396,540 KiB. The three new archive checks and the box-isolation
+check passed in a separate panel that also repeats the two logic guards.
+The combined selections have 111 distinct passing tests. The panels cover input/support
 and atom-contact ownership, strict opening areas and center volumes, the
 open shell and depressions, lateral exits, both lattices, the toroidal
 transition and registered `part_of`. Ruff, focused mypy and the offline
@@ -42,3 +42,19 @@ wheel has SHA-256
 `f8c4c58b28a57de6afcdc920c8adaf82042ae29a122b2f9c602a01bd5eb80597`.
 The [admission study archives](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md#reproduce-the-comparison)
 retain the model identities and checked bounds.
+
+An exact distance-to-box check explains the equality of the elbow and
+stepped volumes. Each changed atom in the distal edit is at least 3.125 Å
+from the largest candidate box, farther than its expanded radius. The local
+wall edit reaches the box and independently changes the measured extent.
+
+The follow-up of the [returning-arm replay](registered_axial_chambers.md#verification)
+matched the frozen blind, blocked-return and enlarged-wall variants on both
+strict backends. The first two variants separate and the enlarged-wall case
+retains a verified bypass. Sharing each checked reference between backends
+took 86.20 s in total, with peak RSS 200,828 KiB. These runs and the previously
+verified return case complete the four-variant replay.
+
+The strict Sphinx build of `aaedff7c` verified 552 HTML pages and 243,210
+local links. Notebook execution was disabled. The new BenchLab section links
+all three frozen receipts and both protocols.
