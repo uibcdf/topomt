@@ -548,6 +548,26 @@ which basin points reach each gap and which wet regions its witness
 belongs to. A gap can open on the wall with only one basin able to
 reach it at the sampled height.
 
+### Find the wall from two basin tracks
+
+If you know the basin points and the window, ask Topography to
+propose the separator from the parent feature's wall atoms. Use the
+same `end_layers` as in the raised-wall example.
+
+```{code-block} python
+inferred = topo.infer_feature_wall_separators(feature_id, (0, 0, 1), end_layers)
+print(inferred['status'])  # resolved
+for motif in inferred['motifs']:
+    print(motif['height_interval_nm'], motif['atom_indices'])
+```
+
+The raised-wall example finds one plane, at `x = 0`. Both local
+openings are in its event schedule. The northern gap joins the
+previously separate basin samples and qualifies as a wall-pass motif.
+The southern gap is a later alternative. Multiple admissible walls
+give `ambiguous` with their separate evidence. For example, the
+paired overhangs give two wall planes.
+
 ## Can two pockets share a face?
 
 Yes. In [separated gates](../benchlab/synthetic/separated_gates/index.md),

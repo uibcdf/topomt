@@ -789,6 +789,10 @@ preserve one-sided gaps and parallel alternatives as evaluations.
 [The wall-event query](public_wall_events.md) attaches height and
 position brackets and the limiting atoms to each supplied wall support.
 The sampled basin incidence and cap result retain their own scope.
+The [inference query](public_wall_separator_inference.md) now
+proposes the wall from positive-area lining atoms. It preserves
+ambiguous alternatives and binds motifs to the limiting atoms of
+both the event and the newly connected gap on a resolved wall.
 
 The [motif extent audit](../../docs/content/benchlab/synthetic/two_chamber_tube/motif_extent_audit.md)
 quantifies agreement and disagreement about assignment on the paired tube

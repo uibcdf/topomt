@@ -104,6 +104,14 @@ def test_wall_event_reader_locates_the_two_raised_wall_apertures():
         if c['aperture_change'] == 'opens'
     ] == [[6, 7], [5, 6]]
 
+    inference = section.split('### Find the wall from two basin tracks', 1)[1]
+    block = inference.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    result = namespace['inferred']
+    assert result['status'] == 'resolved'
+    (motif,) = result['motifs']
+    assert motif['atom_indices'] == [6, 7]
+
 
 def test_reader_checks_transverse_exits_on_the_groove():
     from devtools.benchlab import local_exit_reference as ref

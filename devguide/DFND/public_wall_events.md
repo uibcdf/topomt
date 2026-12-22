@@ -113,9 +113,10 @@ in both the source and installed test panels.
 ## Remaining stage 6 acceptance
 
 The observed wall events qualify within their specified separators
-and windows. To issue a wall motif without that input, qualify the
-selection of the wall plane, control contact and basin ownership, and
-preserve ambiguous selections. For a nested feature, review the
-spatial extent, identity and relation independently. Continue the
+and windows. The [wall inference query](public_wall_separator_inference.md)
+adds plane proposals, support for local motifs and readback of
+ambiguous alternatives from supplied basin tracks. For a nested
+feature, review the spatial extent, identity and relation
+independently. Continue the
 [catalogue review](taxonomy_architecture_decision.md#evidence-for-the-catalogue-review)
 with route-specific confinement and original opening evidence.

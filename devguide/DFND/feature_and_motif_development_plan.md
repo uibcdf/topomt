@@ -1147,8 +1147,10 @@ event and catalogue reviews.
 locates exposed contacts on a named separator, including opening and
 closure of noncoplanar wall gaps. It retains limiting source atoms,
 coincident candidates, exact window limits and the sectional evidence
-from the neighboring bands. Qualify inference of the separating wall
-and the interpretation of a single event as a wall motif.
+from the neighboring bands. The [separator inference](public_wall_separator_inference.md)
+uses supplied basin tracks and delivers wall-pass motifs when both the
+selected plane and the contact-to-gap correspondence qualify.
+It keeps the sectional observations of ambiguous walls.
 
 **Partial delivery, 14 December 2026.** The [nearest-opening profile](feature_depth_and_sections.md)
 is available directly on a strict parent. It preserves ties, locations,
@@ -1188,8 +1190,7 @@ recovers capacity and join brackets and finite route witnesses. The
 [coplanar wall query](surface_wall_sweep.md#registered-parent-query)
 locates tied surface passes and distinguishes a continuous wall
 from a detached pair linked through the interior. Exact capacity
-peak and throat localization and the inference of noncoplanar
-separators retain their own controls.
+peak and throat localization retain their own controls.
 
 | Proposed native motif | What the reader should be able to recover |
 | --- | --- |

@@ -102,6 +102,13 @@ openings at 2.94852 Å and 3.07451 Å. The inclined control also recovers
 the northern reclosure at 2.98491 Å and reopening at 3.04200 Å. Use the
 adjacent samples to inspect which basin points connect around each event.
 
+The [wall inference query](../../../user/reading_topography.md#find-the-wall-from-two-basin-tracks)
+finds the raised, tilted and oblique walls from the registered parent
+and the prescribed basin tracks. Its raised-wall result reports a
+motif at the first joining gap. The symmetric control retains two
+tied motifs. The paired columns and detached banks keep both verified
+sectional planes with their separate evidence.
+
 {download}`Atomic input and settings <input_v1.json>` ·
 {download}`Independent reference <reference_v1.json.gz>` ·
 {download}`Native observations <observations_v1.json.gz>` ·

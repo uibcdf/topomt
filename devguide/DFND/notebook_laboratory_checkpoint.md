@@ -12,7 +12,7 @@ denominator and the reason.
 
 | Plan | Complete | Progress within an open delivery |
 | --- | ---: | --- |
-| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [layer passage](public_layer_passage.md), [localized events on supplied noncoplanar separators](public_wall_events.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Automatic wall interpretation, public relations and the catalogue review retain separate acceptance checks. |
+| [DFN geometry, features and motifs](feature_and_motif_development_plan.md) | **5 of 6 stages (83%)** | Stage 6 has [automatic Channel motifs](public_channel_motifs.md), [depth motifs](tube_core_fields.md#registered-depth-motifs), [sampled capacity motifs](tube_core_fields.md#registered-capacity-motifs-and-interior-joins), [coplanar wall passes](surface_wall_sweep.md#registered-parent-query), [layer passage](public_layer_passage.md), [localized wall events](public_wall_events.md), [separator inference and wall-pass motifs](public_wall_separator_inference.md), [sampled section exits](public_section_exit_results.md), [connected section and slab access](connected_section_access_results.md), [slab wall and dry shore attribution](slab_boundary_results.md) and [bounds along supplied routes](route_access_profile_results.md). Exact capacity localization, public relations and the catalogue review retain separate acceptance checks. |
 | [Thermodynamics and kinetics of a probe on a fixed DFN](probe_thermodynamics_and_kinetics.md#how-to-carry-the-study-into-benchlab) | **0 of 5 studies (0%)** | The shell has independent volume bounds. The Y has [85 disjoint local volumes and four equilibrium depth profiles](../pending_proposals/dfnd_probe_configurational_weights.md#configurational-weights-on-the-three-arm-tube) (#182), fine and grouped first exits, and [original uphill and downhill walks with exact trap probabilities](../pending_proposals/dfnd_patch_first_passage.md#fugitive-walks-and-the-cost-of-escaping-a-trap) (#183). The staggered chamber adds [split volumes](../pending_proposals/dfnd_probe_configurational_weights.md#split-carriers-and-fixed-boxes) and [area weights including seams](../pending_proposals/dfnd_patch_first_passage.md#free-crossings-on-the-staggered-chamber). Wall areas, transit, the funnel, a clock and maximum-caliber predictions retain open criteria. |
 
 The [spatial itinerary](spatial_characterization_itinerary.md#order-of-work)
@@ -47,12 +47,19 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Wall inference and motifs, 21 December 2026.** The
+[inference query](public_wall_separator_inference.md) resolves the
+separator from two supplied basin tracks and admits a wall-pass
+motif when the event's two atoms bound the joining gap and support
+positive wall area at its wet regions. It retains the paired
+and detached walls as ambiguous sectional alternatives.
+
 **Wall events on supplied separators, 21 December 2026.** The
 [public result](public_wall_events.md) isolates the raised-wall
 openings, inclined wall reclosure, coincident contacts and changes
 of the hull boundary. It binds neighboring gap samples to the
-original support. Qualify how to propose the wall before interpreting
-its event as a motif.
+original support. The inference uses these observations to admit
+or defer the local motif.
 
 **Layer passage from a registered feature, 21 December 2026.** The
 [public panel](public_layer_passage.md) transfers raised, inclined,

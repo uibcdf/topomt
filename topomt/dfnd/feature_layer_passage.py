@@ -31,15 +31,21 @@ def _anchor_partition(labels):
     )
 
 
-def _separator_gaps(atlas, polygon, support, plane, anchors, labels):
+def _separator_chord(polygon, plane):
     at = {p: height(plane, p) for p in polygon}
     if min(at.values()) >= 0 or max(at.values()) <= 0:
-        return dict(status='no_interior_chord', gaps=[])
+        return None
     cut = {p for p, level in at.items() if level == 0}
     for a, b in pairwise(polygon + polygon[:1]):
         if at[a] * at[b] < 0:
             cut.add(along(a, b, at[a] / (at[a] - at[b])))
-    segment = (min(cut), max(cut))
+    return min(cut), max(cut)
+
+
+def _separator_gaps(atlas, polygon, support, plane, anchors, labels):
+    segment = _separator_chord(polygon, plane)
+    if segment is None:
+        return dict(status='no_interior_chord', gaps=[])
     gaps = []
     for p in atlas.polygon(segment).pieces:
         label = support.locate_free(p)

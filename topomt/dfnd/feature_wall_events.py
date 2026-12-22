@@ -94,17 +94,54 @@ def _read_separator(access, atoms, n, plane, tracks, lower, upper):
     )
 
 
-@attributed('component_analysis')
-def _feature_wall_events(topo, feature, normal, layers, separators, backend):
+def _wall_window(n, layers):
     if len(layers) != 2 or len(layers[0]) != len(layers[1]):
         raise ValueError('Provide two layers with matching anchor counts')
-    n, _ = integer_plane(normal, F(0))
     start, end = layers
     lower, upper = dot(n, start[0]), dot(n, end[0])
     if lower >= upper:
         raise ValueError('The two layers must have increasing plane offsets')
     if any(dot(n, p) != lower for p in start) or any(dot(n, p) != upper for p in end):
         raise ValueError('All anchors in a layer must lie on the same plane')
+    return lower, upper, list(zip(start, end, strict=True))
+
+
+def _wall_track_problem(access, tracks):
+    for track in tracks:
+        for point in track:
+            hit = access.locate(access.scaled(point))
+            if (
+                hit['fit'] != 'free'
+                or hit['hull'] != 'interior'
+                or hit['component_id'] != access.parent['id']
+            ):
+                return 'anchor_has_no_matching_parent'
+    atlas = access.atlas
+    radius = max(atlas.radii)
+    if any(
+        not _clear_segment(
+            atlas, homogeneous(access.scaled(a)), homogeneous(access.scaled(b)), radius
+        )
+        for a, b in tracks
+    ):
+        return 'anchor_track_crosses_exclusion'
+    return None
+
+
+def _wall_atoms(access):
+    atlas = access.atlas
+    sources = access.data.network.atom_indices_map
+    scale = atlas.scale
+    return [
+        (int(source), tuple(F(v, scale) for v in p), F(w, scale**2))
+        for source, p, w in zip(sources, atlas.xyz, atlas.weights, strict=True)
+    ]
+
+
+@attributed('component_analysis')
+def _feature_wall_events(topo, feature, normal, layers, separators, backend):
+    n, _ = integer_plane(normal, F(0))
+    lower, upper, tracks = _wall_window(n, layers)
     if not separators:
         raise ValueError('Provide at least one named separator')
     planes = {}
@@ -122,32 +159,9 @@ def _feature_wall_events(topo, feature, normal, layers, separators, backend):
         window_offsets_nm=[str(lower), str(upper)],
         separators={},
     )
-    for point in (*start, *end):
-        hit = access.locate(access.scaled(point))
-        if (
-            hit['fit'] != 'free'
-            or hit['hull'] != 'interior'
-            or hit['component_id'] != access.parent['id']
-        ):
-            return dict(
-                out, status='unavailable', reason='anchor_has_no_matching_parent'
-            )
-    tracks = list(zip(start, end, strict=True))
-    atlas = access.atlas
-    radius = max(atlas.radii)
-    if any(
-        not _clear_segment(
-            atlas, homogeneous(access.scaled(a)), homogeneous(access.scaled(b)), radius
-        )
-        for a, b in tracks
-    ):
-        return dict(out, status='unavailable', reason='anchor_track_crosses_exclusion')
-    sources = access.data.network.atom_indices_map
-    scale = atlas.scale
-    atoms = [
-        (int(source), tuple(F(v, scale) for v in p), F(w, scale**2))
-        for source, p, w in zip(sources, atlas.xyz, atlas.weights, strict=True)
-    ]
+    if reason := _wall_track_problem(access, tracks):
+        return dict(out, status='unavailable', reason=reason)
+    atoms = _wall_atoms(access)
     return dict(
         out,
         status='evaluated',

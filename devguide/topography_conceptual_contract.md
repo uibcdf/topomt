@@ -75,6 +75,14 @@ The adjacent sectional samples carry basin and gap incidence.
 The query supplies evidence for a wall motif, with the separator,
 window and parent identity needed to read it.
 
+The [wall inference query](DFND/public_wall_separator_inference.md)
+proposes separators from the parent's positive-area wall atoms.
+On a resolved wall, match the exact limiting atoms of a gap opening
+to the atoms bounding the newly connected gap in the adjacent sample.
+A wall-pass motif records the height, position, source atoms and
+incident wet regions with positive wall area. Alternative planes
+remain inspectable evaluations when their selection is ambiguous.
+
 The [boundary passage query](DFND/boundary_passage.md) evaluates two
 parts of the hull in one strict result. A connection through the
 exterior cannot establish passage. Keep the finite owners on both

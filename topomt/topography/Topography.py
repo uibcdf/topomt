@@ -1034,6 +1034,55 @@ class FeatureWallEvents(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class _SupportedWallJoin(TypedDict):
+    event_index: int
+    contact_index: int
+    atom_indices: list[int]
+    gap_witness_nm: list[str]
+    gap_region_ids: list[int]
+    gap_bounding_atoms: list[int]
+    wall_regions_by_atom: dict[int, list[int]]
+
+
+class _InferredWallSeparator(_WallEventSweep):
+    support_atom_indices: list[int]
+    supported_joins: list[_SupportedWallJoin]
+
+
+class _WallPassMotif(_SupportedWallJoin):
+    kind: Literal['wall_pass']
+    height_interval_nm: list[str]
+    position_interval_nm: list[list[str]]
+    separator: _LayerSeparator
+
+
+class FeatureWallSeparatorInference(TypedDict):
+    """Supported plane candidates and evidence of their local wall joins."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    probe_radius_nm: float
+    method: Literal['wall_separator_inference']
+    normal: list[int]
+    window_offsets_nm: list[str]
+    wall_atom_indices: list[int]
+    pair_count: int
+    triplet_count: int
+    max_triplets: int
+    status: Literal['resolved', 'ambiguous', 'unresolved', 'unavailable']
+    reason: str | None
+    rejected: dict[str, int]
+    candidates: list[_InferredWallSeparator]
+    motifs: list[_WallPassMotif]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _MouthPassage(TypedDict):
     distance_hops: int
     first_exit_probability: float
@@ -3230,6 +3279,73 @@ class Topography(Mapping[str, BaseFeature]):
             normal,
             layers,
             separators,
+            backend,
+        )
+
+    @_layer_passage_arguments
+    def infer_feature_wall_separators(
+        self,
+        feature_id: FeatureID,
+        normal: Iterable[int | float | Fraction],
+        layers: Iterable[Iterable[Any]],
+        *,
+        max_triplets: int = 4096,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> FeatureWallSeparatorInference:
+        """Find wall planes separating two basin tracks of a strict wet feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet feature from a captured shared-face calculation.
+        normal : iterable of real
+            Oriented nonzero Cartesian normal with three components.
+        layers : iterable of iterables of length quantities
+            Lower and upper layers, with two basin anchors each.
+            Corresponding anchors define strictly free straight tracks.
+        max_triplets : int, default 4096
+            Maximum number of wall atom triples to examine. The result is
+            unresolved when the complete search would exceed this budget.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Backend for exact anchor location and sectional geometry.
+
+        Returns
+        -------
+        FeatureWallSeparatorInference
+            Every candidate whose wall atoms cover the base chord and whose
+            free separator reaches both anchors in at least one section.
+            One candidate gives a resolved result. Multiple candidates
+            remain ambiguous. A supported join pairs an opening event with
+            its gap connecting previously separate anchors. The pair uses
+            the same two limiting atoms and positive wall area in the
+            incident regions. Distinct tied pairs can share an event height.
+            Supported joins on a resolved wall are available as parent
+            motifs with spatial and height bounds. Ambiguous candidates
+            retain their own join evidence for inspection.
+            These evaluations belong to the supplied basin tracks and window.
+
+        Raises
+        ------
+        ArgumentError
+            An argument fails its public contract.
+        ValueError
+            Invalid layers or inconsistent captured wet support.
+
+        Examples
+        --------
+        >>> inference = topo.infer_feature_wall_separators(  # doctest: +SKIP
+        ...     'POC-1', (0, 0, 1), [lower, upper]
+        ... )
+        >>> inference['candidates']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_wall_separator_inference import _infer_wall_separators
+
+        return _infer_wall_separators(
+            self,
+            self.get_feature_by_id(feature_id),
+            normal,
+            layers,
+            max_triplets,
             backend,
         )
 

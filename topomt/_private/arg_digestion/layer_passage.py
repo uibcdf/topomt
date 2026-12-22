@@ -1,6 +1,7 @@
 """Argument contracts for finite passage in parallel probe-center layers."""
 
 from collections.abc import Mapping
+from numbers import Integral
 
 from topomt._private.smonitor import ArgumentError
 
@@ -64,11 +65,23 @@ def _separators(value, caller=None):
         ) from exc
 
 
+def _max_triplets(value, caller=None):
+    if isinstance(value, Integral) and not isinstance(value, bool) and value > 0:
+        return int(value)
+    raise ArgumentError(
+        arg_name='max_triplets',
+        value=value,
+        caller=caller,
+        reason='Expected a positive integer.',
+    )
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'normal': _normal,
     'layers': _layers,
     'lower_plane': _lower_plane,
     'separators': _separators,
+    'max_triplets': _max_triplets,
     'backend': _backend,
 }
