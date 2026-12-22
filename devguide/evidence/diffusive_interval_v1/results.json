@@ -1,0 +1,623 @@
+{
+  "local_departures": {
+    "diffusion": [
+      {
+        "coefficient_of_variation": 1.5430334996209192,
+        "fractional_position": 0.125,
+        "mean_ns": 0.00133514404296875,
+        "right_exit_probability": 0.125
+      },
+      {
+        "coefficient_of_variation": 0.816496580927726,
+        "fractional_position": 0.5,
+        "mean_ns": 0.0030517578125,
+        "right_exit_probability": 0.5
+      },
+      {
+        "coefficient_of_variation": 1.5430334996209192,
+        "fractional_position": 0.875,
+        "mean_ns": 0.00133514404296875,
+        "right_exit_probability": 0.875
+      }
+    ],
+    "jump": {
+      "coefficient_of_variation": 1,
+      "mean_ns": 0.01220703125,
+      "right_exit_probability": 0.5
+    },
+    "width_nm": "1/32"
+  },
+  "profiles": {
+    "double_diffusivity": {
+      "analytic_mean_ns": 6.119791666666667,
+      "diffusivity_nm2_per_ns": "2/25",
+      "grids": [
+        {
+          "absolute_error_ns": 0.03255208333333304,
+          "cells": 8,
+          "mean_ns": 6.15234375,
+          "relative_error": 0.005319148936170164
+        },
+        {
+          "absolute_error_ns": 0.008138020833333037,
+          "cells": 16,
+          "mean_ns": 6.1279296875,
+          "relative_error": 0.0013297872340425048
+        },
+        {
+          "absolute_error_ns": 0.0020345052083330373,
+          "cells": 32,
+          "mean_ns": 6.121826171875,
+          "relative_error": 0.0003324468085105899
+        },
+        {
+          "absolute_error_ns": 0.0005086263020830373,
+          "cells": 64,
+          "mean_ns": 6.12030029296875,
+          "relative_error": 8.311170212761119e-05
+        }
+      ],
+      "left_end": "reflecting",
+      "length_nm": "1",
+      "starting_interval_nm": [
+        "0",
+        "1/4"
+      ]
+    },
+    "held_out": {
+      "analytic_mean_ns": 2.9296875,
+      "diffusivity_nm2_per_ns": "1/25",
+      "grids": [
+        {
+          "absolute_error_ns": 0.14648437500000222,
+          "cells": 8,
+          "mean_ns": 3.076171875000002,
+          "relative_error": 0.05000000000000076
+        },
+        {
+          "absolute_error_ns": 0.03662109375000222,
+          "cells": 16,
+          "mean_ns": 2.966308593750002,
+          "relative_error": 0.012500000000000759
+        },
+        {
+          "absolute_error_ns": 0.009155273437500888,
+          "cells": 32,
+          "mean_ns": 2.938842773437501,
+          "relative_error": 0.0031250000000003033
+        },
+        {
+          "absolute_error_ns": 0.0022888183593638978,
+          "cells": 64,
+          "mean_ns": 2.931976318359364,
+          "relative_error": 0.0007812499999962104
+        }
+      ],
+      "left_end": "absorbing",
+      "length_nm": "3/2",
+      "starting_interval_nm": [
+        "9/8",
+        "3/2"
+      ]
+    },
+    "primary": {
+      "analytic_mean_ns": 12.239583333333334,
+      "diffusivity_nm2_per_ns": "1/25",
+      "grids": [
+        {
+          "absolute_error_ns": 0.06510416666666607,
+          "cells": 8,
+          "mean_ns": 12.3046875,
+          "relative_error": 0.005319148936170164
+        },
+        {
+          "absolute_error_ns": 0.016276041666666075,
+          "cells": 16,
+          "mean_ns": 12.255859375,
+          "relative_error": 0.0013297872340425048
+        },
+        {
+          "absolute_error_ns": 0.0040690104166660745,
+          "cells": 32,
+          "mean_ns": 12.24365234375,
+          "relative_error": 0.0003324468085105899
+        },
+        {
+          "absolute_error_ns": 0.0010172526041660745,
+          "cells": 64,
+          "mean_ns": 12.2406005859375,
+          "relative_error": 8.311170212761119e-05
+        }
+      ],
+      "left_end": "reflecting",
+      "length_nm": "1",
+      "starting_interval_nm": [
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  "protocol_sha256": "dce3cbf5418849510c5998fb5c28b4c5f00429eeace12084dc1877ac5355793b",
+  "schema": "topomt.benchlab.diffusive-interval/1",
+  "scientific_attribution": {
+    "ackredit": {
+      "context": {
+        "producer": {
+          "name": "TopoMT",
+          "version": "0.5.0+590.g8567b85.dirty"
+        }
+      },
+      "items": [
+        {
+          "authors": [
+            "Diego Prada-Gracia",
+            "Liliana M. Moreno-Vargas"
+          ],
+          "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+          "title": "TopoMT",
+          "type": "software",
+          "url": "https://github.com/uibcdf/topomt",
+          "version": "0.5.0+590.g8567b85.dirty"
+        },
+        {
+          "authors": [
+            "Pauli Virtanen",
+            "Ralf Gommers",
+            "Travis E. Oliphant",
+            "Matt Haberland",
+            "Tyler Reddy",
+            "David Cournapeau",
+            "Evgeni Burovski",
+            "Pearu Peterson",
+            "Warren Weckesser",
+            "Jonathan Bright",
+            "St\u00e9fan J. van der Walt",
+            "Matthew Brett",
+            "Joshua Wilson",
+            "K. Jarrod Millman",
+            "Nikolay Mayorov",
+            "Andrew R. J. Nelson",
+            "Eric Jones",
+            "Robert Kern",
+            "Eric Larson",
+            "C J Carey",
+            "\u0130lhan Polat",
+            "Yu Feng",
+            "Eric W. Moore",
+            "Jake VanderPlas",
+            "Denis Laxalde",
+            "Josef Perktold",
+            "Robert Cimrman",
+            "Ian Henriksen",
+            "E. A. Quintero",
+            "Charles R. Harris",
+            "Anne M. Archibald",
+            "Ant\u00f4nio H. Ribeiro",
+            "Fabian Pedregosa",
+            "Paul van Mulbregt",
+            "SciPy 1.0 Contributors",
+            "Aditya Vijaykumar",
+            "Alessandro Pietro Bardelli",
+            "Alex Rothberg",
+            "Andreas Hilboll",
+            "Andreas Kloeckner",
+            "Anthony Scopatz",
+            "Antony Lee",
+            "Ariel Rokem",
+            "C. Nathan Woods",
+            "Chad Fulton",
+            "Charles Masson",
+            "Christian H\u00e4ggstr\u00f6m",
+            "Clark Fitzgerald",
+            "David A. Nicholson",
+            "David R. Hagen",
+            "Dmitrii V. Pasechnik",
+            "Emanuele Olivetti",
+            "Eric Martin",
+            "Eric Wieser",
+            "Fabrice Silva",
+            "Felix Lenders",
+            "Florian Wilhelm",
+            "G. Young",
+            "Gavin A. Price",
+            "Gert-Ludwig Ingold",
+            "Gregory E. Allen",
+            "Gregory R. Lee",
+            "Herv\u00e9 Audren",
+            "Irvin Probst",
+            "J\u00f6rg P. Dietrich",
+            "Jacob Silterra",
+            "James T Webber",
+            "Janko Slavi\u010d",
+            "Joel Nothman",
+            "Johannes Buchner",
+            "Johannes Kulick",
+            "Johannes L. Sch\u00f6nberger",
+            "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+            "Joscha Reimer",
+            "Joseph Harrington",
+            "Juan Luis Cano Rodr\u00edguez",
+            "Juan Nunez-Iglesias",
+            "Justin Kuczynski",
+            "Kevin Tritz",
+            "Martin Thoma",
+            "Matthew Newville",
+            "Matthias K\u00fcmmerer",
+            "Maximilian Bolingbroke",
+            "Michael Tartre",
+            "Mikhail Pak",
+            "Nathaniel J. Smith",
+            "Nikolai Nowaczyk",
+            "Nikolay Shebanov",
+            "Oleksandr Pavlyk",
+            "Per A. Brodtkorb",
+            "Perry Lee",
+            "Robert T. McGibbon",
+            "Roman Feldbauer",
+            "Sam Lewis",
+            "Sam Tygier",
+            "Scott Sievert",
+            "Sebastiano Vigna",
+            "Stefan Peterson",
+            "Surhud More",
+            "Tadeusz Pudlik",
+            "Takuya Oshima",
+            "Thomas J. Pingel",
+            "Thomas P. Robitaille",
+            "Thomas Spura",
+            "Thouis R. Jones",
+            "Tim Cera",
+            "Tim Leslie",
+            "Tiziano Zito",
+            "Tom Krauss",
+            "Utkarsh Upadhyay",
+            "Yaroslav O. Halchenko",
+            "Yoshiki V\u00e1zquez-Baeza"
+          ],
+          "doi": "10.1038/s41592-019-0686-2",
+          "id": "doi:10.1038/s41592-019-0686-2",
+          "issue": "3",
+          "journal": "Nature Methods",
+          "pages": "261-272",
+          "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+          "type": "article",
+          "url": "https://doi.org/10.1038/s41592-019-0686-2",
+          "volume": "17",
+          "year": 2020
+        },
+        {
+          "id": "topomt:reference:scipy:1.18.1",
+          "title": "scipy",
+          "type": "software",
+          "url": "https://scipy.org/",
+          "version": "1.18.1"
+        }
+      ],
+      "name": "__main__.replay",
+      "schema": "ackredit.attribution@1",
+      "usage_tree": {
+        "__main__.replay": {
+          "children": [
+            "topomt.scipy"
+          ],
+          "items": [
+            "topomt:software:0.5.0+590.g8567b85.dirty"
+          ]
+        },
+        "topomt.scipy": {
+          "children": [],
+          "items": [
+            "doi:10.1038/s41592-019-0686-2",
+            "topomt:reference:scipy:1.18.1",
+            "topomt:software:0.5.0+590.g8567b85.dirty"
+          ]
+        }
+      },
+      "uses": [
+        {
+          "context": {
+            "identity": {},
+            "method": "scipy",
+            "producer": {
+              "name": "TopoMT",
+              "version": "0.5.0+590.g8567b85.dirty"
+            },
+            "route": "original",
+            "software": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+          "roles": [
+            "executed_software"
+          ],
+          "used_by": "topomt.scipy"
+        },
+        {
+          "context": {
+            "identity": {},
+            "method": "scipy",
+            "producer": {
+              "name": "TopoMT",
+              "version": "0.5.0+590.g8567b85.dirty"
+            },
+            "route": "original",
+            "software": "scipy",
+            "version": "1.18.1"
+          },
+          "item_id": "doi:10.1038/s41592-019-0686-2",
+          "roles": [
+            "software_description"
+          ],
+          "used_by": "topomt.scipy"
+        },
+        {
+          "context": {
+            "identity": {},
+            "method": "scipy",
+            "producer": {
+              "name": "TopoMT",
+              "version": "0.5.0+590.g8567b85.dirty"
+            },
+            "route": "original",
+            "software": "scipy",
+            "version": "1.18.1"
+          },
+          "item_id": "topomt:reference:scipy:1.18.1",
+          "roles": [
+            "executed_software"
+          ],
+          "used_by": "topomt.scipy"
+        },
+        {
+          "context": {
+            "identity": {},
+            "method": "component_analysis",
+            "producer": {
+              "name": "TopoMT",
+              "version": "0.5.0+590.g8567b85.dirty"
+            },
+            "route": "benchlab",
+            "software": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "item_id": "topomt:software:0.5.0+590.g8567b85.dirty",
+          "roles": [
+            "executed_software"
+          ],
+          "used_by": "__main__.replay"
+        }
+      ]
+    },
+    "producer": {
+      "name": "TopoMT",
+      "version": "0.5.0+590.g8567b85.dirty"
+    },
+    "references": [
+      {
+        "context": {
+          "identity": {},
+          "method": "scipy",
+          "producer": {
+            "name": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "route": "original",
+          "software": "TopoMT",
+          "version": "0.5.0+590.g8567b85.dirty"
+        },
+        "item": {
+          "authors": [
+            "Diego Prada-Gracia",
+            "Liliana M. Moreno-Vargas"
+          ],
+          "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+          "title": "TopoMT",
+          "type": "software",
+          "url": "https://github.com/uibcdf/topomt",
+          "version": "0.5.0+590.g8567b85.dirty"
+        },
+        "roles": [
+          "executed_software"
+        ],
+        "target": "topomt.scipy"
+      },
+      {
+        "context": {
+          "identity": {},
+          "method": "scipy",
+          "producer": {
+            "name": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "route": "original",
+          "software": "scipy",
+          "version": "1.18.1"
+        },
+        "item": {
+          "authors": [
+            "Pauli Virtanen",
+            "Ralf Gommers",
+            "Travis E. Oliphant",
+            "Matt Haberland",
+            "Tyler Reddy",
+            "David Cournapeau",
+            "Evgeni Burovski",
+            "Pearu Peterson",
+            "Warren Weckesser",
+            "Jonathan Bright",
+            "St\u00e9fan J. van der Walt",
+            "Matthew Brett",
+            "Joshua Wilson",
+            "K. Jarrod Millman",
+            "Nikolay Mayorov",
+            "Andrew R. J. Nelson",
+            "Eric Jones",
+            "Robert Kern",
+            "Eric Larson",
+            "C J Carey",
+            "\u0130lhan Polat",
+            "Yu Feng",
+            "Eric W. Moore",
+            "Jake VanderPlas",
+            "Denis Laxalde",
+            "Josef Perktold",
+            "Robert Cimrman",
+            "Ian Henriksen",
+            "E. A. Quintero",
+            "Charles R. Harris",
+            "Anne M. Archibald",
+            "Ant\u00f4nio H. Ribeiro",
+            "Fabian Pedregosa",
+            "Paul van Mulbregt",
+            "SciPy 1.0 Contributors",
+            "Aditya Vijaykumar",
+            "Alessandro Pietro Bardelli",
+            "Alex Rothberg",
+            "Andreas Hilboll",
+            "Andreas Kloeckner",
+            "Anthony Scopatz",
+            "Antony Lee",
+            "Ariel Rokem",
+            "C. Nathan Woods",
+            "Chad Fulton",
+            "Charles Masson",
+            "Christian H\u00e4ggstr\u00f6m",
+            "Clark Fitzgerald",
+            "David A. Nicholson",
+            "David R. Hagen",
+            "Dmitrii V. Pasechnik",
+            "Emanuele Olivetti",
+            "Eric Martin",
+            "Eric Wieser",
+            "Fabrice Silva",
+            "Felix Lenders",
+            "Florian Wilhelm",
+            "G. Young",
+            "Gavin A. Price",
+            "Gert-Ludwig Ingold",
+            "Gregory E. Allen",
+            "Gregory R. Lee",
+            "Herv\u00e9 Audren",
+            "Irvin Probst",
+            "J\u00f6rg P. Dietrich",
+            "Jacob Silterra",
+            "James T Webber",
+            "Janko Slavi\u010d",
+            "Joel Nothman",
+            "Johannes Buchner",
+            "Johannes Kulick",
+            "Johannes L. Sch\u00f6nberger",
+            "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+            "Joscha Reimer",
+            "Joseph Harrington",
+            "Juan Luis Cano Rodr\u00edguez",
+            "Juan Nunez-Iglesias",
+            "Justin Kuczynski",
+            "Kevin Tritz",
+            "Martin Thoma",
+            "Matthew Newville",
+            "Matthias K\u00fcmmerer",
+            "Maximilian Bolingbroke",
+            "Michael Tartre",
+            "Mikhail Pak",
+            "Nathaniel J. Smith",
+            "Nikolai Nowaczyk",
+            "Nikolay Shebanov",
+            "Oleksandr Pavlyk",
+            "Per A. Brodtkorb",
+            "Perry Lee",
+            "Robert T. McGibbon",
+            "Roman Feldbauer",
+            "Sam Lewis",
+            "Sam Tygier",
+            "Scott Sievert",
+            "Sebastiano Vigna",
+            "Stefan Peterson",
+            "Surhud More",
+            "Tadeusz Pudlik",
+            "Takuya Oshima",
+            "Thomas J. Pingel",
+            "Thomas P. Robitaille",
+            "Thomas Spura",
+            "Thouis R. Jones",
+            "Tim Cera",
+            "Tim Leslie",
+            "Tiziano Zito",
+            "Tom Krauss",
+            "Utkarsh Upadhyay",
+            "Yaroslav O. Halchenko",
+            "Yoshiki V\u00e1zquez-Baeza"
+          ],
+          "doi": "10.1038/s41592-019-0686-2",
+          "id": "doi:10.1038/s41592-019-0686-2",
+          "issue": "3",
+          "journal": "Nature Methods",
+          "pages": "261-272",
+          "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+          "type": "article",
+          "url": "https://doi.org/10.1038/s41592-019-0686-2",
+          "volume": "17",
+          "year": 2020
+        },
+        "roles": [
+          "software_description"
+        ],
+        "target": "topomt.scipy"
+      },
+      {
+        "context": {
+          "identity": {},
+          "method": "scipy",
+          "producer": {
+            "name": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "route": "original",
+          "software": "scipy",
+          "version": "1.18.1"
+        },
+        "item": {
+          "id": "topomt:reference:scipy:1.18.1",
+          "title": "scipy",
+          "type": "software",
+          "url": "https://scipy.org/",
+          "version": "1.18.1"
+        },
+        "roles": [
+          "executed_software"
+        ],
+        "target": "topomt.scipy"
+      },
+      {
+        "context": {
+          "identity": {},
+          "method": "component_analysis",
+          "producer": {
+            "name": "TopoMT",
+            "version": "0.5.0+590.g8567b85.dirty"
+          },
+          "route": "benchlab",
+          "software": "TopoMT",
+          "version": "0.5.0+590.g8567b85.dirty"
+        },
+        "item": {
+          "authors": [
+            "Diego Prada-Gracia",
+            "Liliana M. Moreno-Vargas"
+          ],
+          "id": "topomt:software:0.5.0+590.g8567b85.dirty",
+          "title": "TopoMT",
+          "type": "software",
+          "url": "https://github.com/uibcdf/topomt",
+          "version": "0.5.0+590.g8567b85.dirty"
+        },
+        "roles": [
+          "executed_software"
+        ],
+        "target": "__main__.replay"
+      }
+    ],
+    "schema": "topomt.scientific_attribution@1",
+    "status": "recorded"
+  }
+}

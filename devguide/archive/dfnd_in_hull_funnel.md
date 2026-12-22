@@ -87,3 +87,6 @@ On Ixtlilton in `MolI_dev@3.14`, elapsed times were 22.44 and
 Each replay used one worker and one numerical thread. The 15 focused
 tests passed in 15.61 s, verifying the new fixture, analytic strip,
 attribution, previous wall and walk controls and report indexes.
+The strict Sphinx build of `bd01929c` verified 555 HTML pages and
+246,138 local links with notebook execution disabled. The generated
+download matches the checked archive.
