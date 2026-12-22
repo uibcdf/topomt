@@ -116,6 +116,12 @@ def _run(path, provider, trx):
         for k in ('triangulation', 'local_partitions', 'wet_graph_assembly')
     ):
         raise ArithmeticError('A timed phase is missing or overlaps another')
+    active_table_work = {
+        k for k in ('validate_returned_tables', 'rebuild_tables') if exclusive[k] > 0
+    }
+    expected = 'validate_returned_tables' if provider == 'trux' else 'rebuild_tables'
+    if active_table_work != {expected}:
+        raise ArithmeticError('The replay did not exercise the expected receiver route')
     return exclusive | counts, _signature(network, raw, topo)
 
 
@@ -144,13 +150,14 @@ def _pairs(path, repetitions, trx):
     )
 
 
-def replay(case: str, repetitions: int):
+def replay(case: str, repetitions: int) -> dict:
     """Compare one prepared frame without modifying the loaded providers."""
     import trux as trx
 
     clipper = _load_installed_extension()
-    if clipper is None:
+    if clipper is None or clipper.__file__ is None:
         raise RuntimeError('The replay needs the current Rust clipping companion')
+    clipping_binary = Path(clipper.__file__)
     with TemporaryDirectory(prefix='frame-') as directory:
         if case == '2pk4':
             with ZipFile(SOURCE) as archive:
@@ -172,7 +179,7 @@ def replay(case: str, repetitions: int):
         trux=provenance(trx),
         scipy=scipy.__version__,
         python=platform.python_version(),
-        clipper_sha256=sha256(Path(clipper.__file__).read_bytes()).hexdigest(),
+        clipper_sha256=sha256(clipping_binary.read_bytes()).hexdigest(),
         sources={p: sha256((ROOT / p).read_bytes()).hexdigest() for p in SOURCES},
         query=QUERY.to_dict(),
         cpu_affinity=sorted(os.sched_getaffinity(0)),

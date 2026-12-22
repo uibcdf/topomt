@@ -57,6 +57,9 @@ The current standalone Rust clipper SHA-256 is
 The [2PK4 receipt](../evidence/trux_current_clipper_2pk4_2026_12_22.json)
 and [5CNA receipt](../evidence/trux_current_clipper_5cna_2026_12_22.json)
 retain individual timings, source hashes and normalized fingerprints.
+The measured driver is preserved at `9868ed3b`. The follow-up adds
+checks that the expected table phase ran and that the clipper is
+a file-backed extension.
 The [2PK4 profile on the earlier clipper](trux_opt_in_2pk4_2026_12_21.md)
 and the [prototype on 5CNA](trux_receiving_contract.md#local-replay) are
 historical comparators.
