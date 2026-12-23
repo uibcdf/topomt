@@ -65,6 +65,10 @@ edge reach. It falls short of the existing 95% sample-span
 criterion. The strict DFN and its registered `Pocket` and `Mouth`
 remain supported by the frozen controls.
 
+The [deep route follow-up](../wet_morphology_controls/index.md)
+recovers the bend at 1.4 Å on a shallow section and certifies the
+whole ribbon swept by translating that route to the deep interior.
+
 ## One oblique mouth and one mouth across a corner
 
 The [corner cavity](../edge_cavity/index.md) gives a separate

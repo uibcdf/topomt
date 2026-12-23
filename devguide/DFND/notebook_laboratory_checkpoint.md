@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Select and qualify the support of a local wet shape.** The
+[wet morphology controls](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) recover and
+certify the deep bend at 1.4 Å across the full ribbon from 0.7 to 14 Å
+below the mouth. Five new controls bound depth and width on
+construction-defined strips at 1.4 and 1.6 Å. The stepped floor has
+both a groove-like and a cleft-like strip within the same open
+`Pocket`. The compact and transitional controls exercise abstention.
+Matched well replays track the original support through open,
+enclosed and excluded outcomes. The deep-route readback preserves
+source atom indices, and the buried axial tube preserves two
+previously admissible children and their relations. The geometry
+panel took 37.1 s and 278 MiB RSS. The route, lineage and readback
+took 13.0 s and 269 MiB RSS, each with one worker.
+The directed suite passed 46 tests with two skips for the unavailable
+strict Rust companion. Ruff, scoped mypy and both offline indexes
+passed. The new BenchLab page renders in isolation with both
+downloads. The full documentation build and complete test suite
+remain to be exercised.
+
+Next qualify automatic local support selection and its coverage on
+curved and folded openings. Enclosure needs independent tests
+across more radii and supports before setting any catalogue rule.
+The recorded candidates are scoped to their strips. Review any
+change to public promotion with the maintainer.
+
 **Construct local frames on an oblique or folded mouth.** The
 [corner study](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md)
 qualifies exact chart coordinates and Cartesian distances on one
@@ -85,16 +111,16 @@ in the deep bend the original interior trace covers 99.1% of the
 diagonal leg within one probe radius. The longest free shortcuts
 reduce this to 24.8%. Limiting trace displacement to half a probe
 radius retains 99.0% with nine vertices instead of fifteen. The
-shallow traces already deviate before shortcuts. The deep cut at
-1.4 Å remains unresolved at 92.0% projected witness span.
+shallow traces already deviate before shortcuts. The original
+auxiliary graph for the deep cut at 1.4 Å reached 92.0% projected
+witness span. The later ribbon uses a course from an interior section.
 
 The aperture route covers the matched bends at both radii on the
 two-radius tolerance. The corner cavity retains one public pocket
-and mouth at its two cuts. The rectangular-plane observer abstains
-on the oblique single-face and the three-face openings. Qualify a
-frame with local physical boundary support before applying the
-course observer to those geometries. Retain the separate unresolved
-witness-coverage and geometric-representation outcomes. The serial
+and mouth at its two cuts. The rectangular-plane observer abstained
+on the oblique single-face and the three-face openings. The later
+corner study qualifies local charts, which still need a course
+selector across folded supports. The serial
 replay took 39 s and 253 MiB peak RSS and reproduced the archive
 byte for byte. The directed suite passed 28 tests. Ruff, scoped mypy,
 the offline indexes and the isolated MyST render passed.

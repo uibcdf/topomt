@@ -412,8 +412,8 @@ retains the full interior witness trace and checks each leg against
 the independent construction. A bounded shortcut displacement
 preserves the well-recovered deep trace at 1.6 Å. The shallow cuts
 need better initial interior witnesses for a representative course.
-The deep cut at 1.4 Å remains unresolved in the observer while the
-strict result retains its registered component and opening. Both
+The original observer left the deep cut at 1.4 Å unresolved while
+the strict result retained its registered component and opening. Both
 corner openings also retain their public identities. Their geometry
 lies beyond the rectangular-plane frame. Keep these controls for the
 next frame and witness qualification.
@@ -432,3 +432,25 @@ inward for both tested radii. The deeper paths and their varying
 coverage remain in the record. Transfer of section selection to
 curved and folded openings calls for evidence beyond this
 parallel-plane test.
+
+## Local wet morphology controls
+
+The [held-out geometry panel and route replay](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) infer the
+deep route at 1.4 Å on a shallow interior section. Exact clearance
+holds throughout the ribbon swept by translating that route to a
+depth of 14 Å. In the independent panel, changing bank separation
+at fixed depth distinguishes a groove candidate from a cleft
+candidate on the declared strips. Insufficient longitudinal reach
+and overlapping bounds both produce abstention. A stepped floor
+contains one support of each shape in the same open parent.
+
+The matched wells distinguish a sizeable enclosed descendant from
+continued access at the same probe radius. A tiny remnant in the
+deep bend establishes why a positive enclosed volume alone gives
+insufficient evidence for a whole-feature interpretation. Use
+coverage of the selected support, retained fraction at each radius
+and persistence bounds as separate inputs. Before promotion,
+qualify a general support selector and review the criteria with
+the maintainer. The current strict catalogue and existing axial
+child admission rules remain in use.

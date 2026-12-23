@@ -85,9 +85,14 @@ for the sampled low positions. The [inferred frame](../docs/content/benchlab/syn
 recovers the same contrast on the exposed aperture and distinguishes
 a verified straight span from a bent or compact opening in the
 tested controls. Its straight and deep profiles also overlap in
-depth relative to width. Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178),
-test how much of a covered groove can be described from its mouth
-before relating the measurements to a catalogue refinement.
+depth relative to width. The
+[wet morphology controls](../docs/content/benchlab/synthetic/wet_morphology_controls/index.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) now certify
+an interior ribbon in the deep bend and separate depth, width and
+longitudinal support on five held-out geometries. Two local shapes
+can coexist under one public `Pocket`. Automatic support selection
+and independent checks of enclosure extent through the radius sweep
+remain gates for applying these observations to catalogue refinement.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
