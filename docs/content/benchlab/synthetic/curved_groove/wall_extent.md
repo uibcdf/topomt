@@ -49,8 +49,9 @@ shorter reach gives overlapping area bounds. The model geometry is
 fixed in each radius sweep. Increasing the probe thickens the excluded
 atomic balls and changes the ray reach, which is set in probe
 diameters. The comparison uses a known course and covers the declared
-band heights. It leaves automatic recovery under a roof and the
-selection of a transferable scale open.
+band heights. The [matched roof study](../partly_covered_groove/interior_course.md)
+recovers the missing stretch from interior DFN witnesses. A transferable
+scale still requires controls at other widths and shapes.
 
 ## Enclosure as a share of the initial depression
 

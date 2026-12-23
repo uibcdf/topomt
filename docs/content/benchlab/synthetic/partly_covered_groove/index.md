@@ -79,6 +79,10 @@ depression between opposing walls in addition to graph buriedness.
 The [matched bends](../curved_groove/local_sections.md) vary physical
 depth while holding the opening and the plan fixed.
 
+The [interior-course study](interior_course.md) recovers the hidden
+stretch from DFN witnesses and verifies wall contacts along it and
+a route to the original mouth.
+
 ## Replay
 
 The [protocol](protocol.md) fixes the added atoms, probes, proof
@@ -97,4 +101,5 @@ clipping backends. {download}`Download the observations <observations_v1.json.gz
 :hidden:
 
 protocol
+interior_course
 ```

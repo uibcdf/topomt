@@ -52,6 +52,24 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Recover the hidden course from interior witnesses.** The
+[partial-roof follow-up](../../docs/content/benchlab/synthetic/partly_covered_groove/interior_course.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) builds a
+visibility graph from strict interior region and patch witnesses.
+At 1.2 and 1.4 Å the inferred covered path reaches $x=-11$ Å,
+and the mouth frame reaches $x=-0.5$ Å. The path joins the known
+covered station, retains 7.50 Å of continuous paired-wall support
+in the closed roof band and connects to the original public mouth.
+A two-probe-radius witness reach fragments the auxiliary graph.
+Three radii cover the sampled projected span at both probes.
+The compact well supplies an abstention control. The one-worker
+replay took 16 s and 213 MiB peak RSS and reproduced the frozen
+observations byte for byte. The directed suite passed 31 tests.
+Ruff, scoped mypy, the offline indexes and isolated MyST rendering passed.
+Keep this observer scoped to a single planar mouth. Qualifying a
+course on more general openings and assessing scale on held-out
+wide and narrow shapes remain under #178.
+
 **Bound continuous wall pairing and the volume that survives closure.** The
 [follow-up](../../docs/content/benchlab/synthetic/curved_groove/wall_extent.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) measures paired
@@ -67,10 +85,9 @@ volume bounds corroborate enclosure of the remaining 1.25658 Å³. It is
 0.02362% of the open volume at 1.4 Å. The independent fraction is bounded
 by 0.0150% and 0.0363%. The replay used one worker, took 54 s and peaked
 at 279 MiB RSS. The directed suite passed 35 tests. Ruff, scoped mypy, the
-offline indexes and isolated MyST rendering passed. Extend the morphology
-study to a course recovered from
-the interior of the partial-roof control, and use held-out shapes to
-choose a transverse reach and scientifically relevant radius range.
+offline indexes and isolated MyST rendering passed. The follow-up above
+extends the study to a recovered interior course. Use held-out shapes
+to choose a transferable reach and a scientifically relevant radius range.
 
 **Measure facing walls and check escape.** The
 [paired BenchLab study](../../docs/content/benchlab/synthetic/curved_groove/opposing_walls.md)

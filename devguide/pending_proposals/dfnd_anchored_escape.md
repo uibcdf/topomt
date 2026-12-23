@@ -391,3 +391,16 @@ query are separate from the anchor that stays open at that radius.
 The nine cuts support a local enclosure interpretation. Use radius
 interval and original-support fraction jointly when evaluating
 refinements on further controls.
+
+## Interior evidence beneath a partial roof
+
+The [covered-groove replay](../../docs/content/benchlab/synthetic/partly_covered_groove/interior_course.md)
+adds a route proposed by the interior region and patch witnesses at
+both tested probes. It extends 10.5 Å farther in the covered direction
+than the aperture course and has 7.50 Å of continuously certified
+paired-wall support within the closed roof band. A separate
+collision-checked detour terminates on the original public opening.
+The comparison supports measuring the walls and access even when the
+whole course cannot be observed through its aperture. Qualification
+beyond the planar-mouth controls, including scale selection, remains
+open.
