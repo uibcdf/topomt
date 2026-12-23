@@ -14,7 +14,8 @@ atom in the carved layers.
 
 {download}`Frozen PDB <input.pdb>` · [Compare both depressions](local_sections.md) ·
 [Infer the sections from DFND](inferred_frame.md) ·
-[Measure the facing walls](opposing_walls.md)
+[Measure the facing walls](opposing_walls.md) ·
+[Follow wall pairs and enclosed volume](wall_extent.md)
 
 ```{toctree}
 :hidden:
@@ -22,4 +23,5 @@ atom in the carved layers.
 local_sections
 inferred_frame
 opposing_walls
+wall_extent
 ```

@@ -372,3 +372,22 @@ the probe fits. Before considering a catalogue rule, measure the
 extent and persistence of wall pairs and enclosure over the parent
 support, and challenge the same measurements on independently designed
 controls. Morphological promotion still requires maintainer review.
+
+## Continuous wall support and a small trapped remainder
+
+The [extent and volume follow-up](../../docs/content/benchlab/synthetic/curved_groove/wall_extent.md)
+certifies wall pairs in vertical bands along the known bent course. A
+translation that staggers two opposing spheres removes their common
+paired length. In the matched cuts, the wider transverse reach separates
+the shallow and deep support intervals. The short reach gives overlapping
+bounds. Test a recovered interior course on the partial-roof control
+before qualifying the whole feature.
+
+At 5.851 Å the deep-cut centre hull is blocked and the whole remaining
+fit volume is enclosed. The volume is 0.02362% of the initial open
+volume at 1.4 Å. Independent lattice bounds certify the scale of this
+fraction. The already enclosed portions seen at 5.85 Å in the public
+query are separate from the anchor that stays open at that radius.
+The nine cuts support a local enclosure interpretation. Use radius
+interval and original-support fraction jointly when evaluating
+refinements on further controls.

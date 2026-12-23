@@ -121,6 +121,9 @@ routes to an interior region that still fits the probe. Report the
 affected support across radii. A cleft can contain such a region locally.
 The measured values apply to synthetic controls. Catalogue promotion
 still requires a held-out panel and coverage of the feature support.
+The [follow-up](wall_extent.md) bounds wall pairing along the
+construction course and measures the fraction of the original
+open volume that becomes enclosed.
 
 ## Replay
 

@@ -52,6 +52,26 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Bound continuous wall pairing and the volume that survives closure.** The
+[follow-up](../../docs/content/benchlab/synthetic/curved_groove/wall_extent.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) measures paired
+wall contacts over full height bands along the bent construction course.
+At 1.4 Å and a transverse reach of 4.2 Å, the projected paired support
+is 14.36–23.38 Å² in the shallow cut and 50.44–76.01 Å² in the deep cut.
+A two-sphere control loses its paired length when one sphere is shifted
+longitudinally. The shorter reach gives overlapping bounds on the bends.
+
+The deep cut has one open and three enclosed components at 5.85 Å in
+the public calculation. At 5.851 Å, independent hull closure and box
+volume bounds corroborate enclosure of the remaining 1.25658 Å³. It is
+0.02362% of the open volume at 1.4 Å. The independent fraction is bounded
+by 0.0150% and 0.0363%. The replay used one worker, took 54 s and peaked
+at 279 MiB RSS. The directed suite passed 35 tests. Ruff, scoped mypy, the
+offline indexes and isolated MyST rendering passed. Extend the morphology
+study to a course recovered from
+the interior of the partial-roof control, and use held-out shapes to
+choose a transverse reach and scientifically relevant radius range.
+
 **Measure facing walls and check escape.** The
 [paired BenchLab study](../../docs/content/benchlab/synthetic/curved_groove/opposing_walls.md)
 separates a compact well from a lengthened trench with the same central
@@ -68,11 +88,9 @@ suite passed 64 tests. Ruff, scoped mypy and the offline indexes passed.
 The study page rendered in isolation with MyST. The full site build in
 `MolI_dev@3.14` stopped at the missing `sphinxcontrib-bibtex` extension.
 
-Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178), extend the wall
-assessment between stations, with held-out opposing and staggered walls
-and a covered extension. On these controls the public strict result still
-reports its topological family. Qualify the morphology over a specified
-length and radius range before proposing promotion.
+The follow-up above extends the wall assessment between stations on the
+supplied course. The covered extension retains its own course-recovery
+and support checks.
 
 **Infer local directions from the opening.** The [automatic frame study](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
 recovers the same course and local directions on the two matched bent
