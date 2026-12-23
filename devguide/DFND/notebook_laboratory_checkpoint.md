@@ -52,6 +52,35 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Curved groove and deep depression with opposing walls.** The
+[matched bent cuts](../../docs/content/benchlab/synthetic/curved_groove/local_sections.md)
+keep the roof, hull and three-segment plan fixed. The direct chord
+is blocked. The entire verified band along the bend has vertical
+access, including from the lower support in the deep variant.
+Three local normals hit opposing walls and give the same widths
+in both models at each probe. Deepening the cut adds 11.25 Å of
+vertical depth. The measured depth-to-width ratios span 0.50–0.69
+and 1.67–2.40 for the shallow and deep models respectively.
+Their matched upper openings measure 314.932 Å² at 1.4 Å and
+292.932 Å² at 1.6 Å. Both strict backends match the reference
+stations and aperture bands. They preserve one `Pocket` with
+one `Mouth` in each capture.
+
+The local-capacity compatibility label is `Groove` in the shallow
+model and `Pocket` in the deep one. The latter has an interior-to-gate
+ratio around 1.038. Fit and escape limits coincide at the three
+low sample positions in the deep model by exact upward paths.
+Carry the physical distinction into [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The supplied normals establish a shape contrast. A general
+refinement still needs frame inference and independent held-out
+controls for depth and wall support.
+The replay took 57.46 s and 393,556 KiB peak RSS on one worker
+with SciPy/Qhull and the same standalone Rust library as the
+previous BenchLab controls.
+The directed Python 3.14 suite passed 33 tests. Ruff, scoped
+mypy and both offline indexes passed. Full CI remains for the
+next validation checkpoint.
+
 **A covered stretch of the same groove.** The
 [matched comparison](../../docs/content/benchlab/synthetic/partly_covered_groove/index.md)
 adds 12 atoms on the original upper hull and retains the original

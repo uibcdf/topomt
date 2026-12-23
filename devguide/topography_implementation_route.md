@@ -76,6 +76,14 @@ as the buriedness increases from 6 to 13 graph steps. Preserve
 physical depth, lateral shape, coverage and trapping as separate
 observations before revisiting the public refinement.
 
+The [matched bent depressions](../docs/content/benchlab/synthetic/curved_groove/local_sections.md)
+compare identical upper openings and equal widths along three
+changing normals. The deeper cut raises the physical depth-to-width
+ratio while preserving distributed upper exits. Its local-capacity
+`Pocket` label is available alongside exact fit and escape evidence
+for the sampled low positions. The next geometry gate is to
+qualify a local frame chosen from the measured support.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

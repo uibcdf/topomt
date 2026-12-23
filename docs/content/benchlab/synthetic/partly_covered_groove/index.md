@@ -76,6 +76,9 @@ whether a future `Cleft` refinement needs evidence of a deep
 depression between opposing walls in addition to graph buriedness.
 [Current classification rules](../../../dfnd/classification.md#morphological-refinement).
 
+The [matched bends](../curved_groove/local_sections.md) vary physical
+depth while holding the opening and the plan fixed.
+
 ## Replay
 
 The [protocol](protocol.md) fixes the added atoms, probes, proof

@@ -96,6 +96,8 @@ surface_bowl_shallow_d2/index
 surface_bowl_deep_d6/index
 surface_groove/index
 partly_covered_groove/index
+curved_groove/index
+deep_bent_depression/index
 pathological_thin_tube_r20/index
 pathological_thin_tube_r25/index
 pathological_thin_tube_r30/index
@@ -179,6 +181,8 @@ Volume definitions and precision <volume_measurements>
 | [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | Every fitting center within a 16 × 4 Å footprint between the middle and upper layers can escape vertically throughout the 1.4–2.2 Å probe interval. [Compare the tube and both lattices](local_exits_and_walls.md). |
 | [Partly covered groove](partly_covered_groove/index.md) | Does a roof that blocks upward access trap the probe underneath? | From the checked station the probe must travel along the trench to exit. The verified detour is available whenever a probe fits at that station. |
+| [Curved groove](curved_groove/index.md) | Do local widths follow a bend whose straight endpoint chord is blocked? | Three changing normals measure opposing walls along the course. Its entire checked band has an upward exit. |
+| [Deep bent depression](deep_bent_depression/index.md) | Can a deeper cut retain the same mouth and local width? | The upper opening and three transverse spans match the shallow groove. The sampled vertical depths increase by 11.25 Å. |
 | [Shallow surface bowl](surface_bowl_shallow_d2/index.md) | Can a mouth survive when the axis and adjacent sampled lines are blocked? | An off-axis witness confirms the remaining mouth at 2.2 Å. |
 | [Deep surface bowl](surface_bowl_deep_d6/index.md) | How do depth and sideways room change with the probe radius? | A central path reaches 4.004 Å at 1.4 Å and 3.189 Å at 2.2 Å. The x and y spans remain similar. |
 | [Thin tube with a 2.0 Å nominal radius](pathological_thin_tube_r20/index.md) | What access remains when atoms already obstruct the axis? | At 0.05 Å three regions reach 21 openings. The upper terminal faces are covered. |

@@ -330,3 +330,15 @@ physical opening at both radii and follow it by spatial inclusion.
 The local-capacity query changes its principal shape label when the
 roof increases the graph-step depth. Retain this control alongside
 the collared well, where a route really is lost before fit.
+
+## Matched bent cuts at different depths
+
+The [two bent controls](../../docs/content/benchlab/synthetic/curved_groove/local_sections.md)
+keep the upper opening fixed and test local normals at three
+stations with opposing walls. Their vertical entry depths differ by
+11.25 Å with the same measured widths. The deep compatibility result
+has an occlusion ratio above one. The minimum clearance along each
+tested low station's vertical exit equals the clearance at that
+station. Keep this exact result scoped to the supplied positions
+and distinguish the covered interval of upward access from a global
+trapping verdict.

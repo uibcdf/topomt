@@ -103,6 +103,16 @@ available whenever the probe fits. Use that case to test which
 observations warrant a refinement and where a local covered stretch
 belongs in the parent characterization.
 
+The [matched curved cuts](../../docs/content/benchlab/synthetic/curved_groove/local_sections.md)
+hold the upper opening and horizontal course fixed while changing
+physical depth. The local width uses opposing wall hits along
+normals derived from each supplied segment. The deep variant
+retains the same distributed upper access despite a larger
+depth-to-width ratio. Its compatibility `Pocket` label uses
+occlusion above one, and the exact fit and escape limits coincide
+at its three tested lower stations. Keep the measured support with
+each descriptor when reviewing a more specific public name.
+
 #### Evidence for the catalogue review
 
 The [paired lattices](paired_lattice_route_coverage_results.md) both have
