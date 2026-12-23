@@ -1,0 +1,217 @@
+--- a/topomt/dfnd/graph.py
++++ b/topomt/dfnd/graph.py
+@@ -1,5 +1,6 @@
+ import warnings
+ from dataclasses import dataclass
++from time import perf_counter
+ from typing import Any, Literal
+ 
+ import molsysmt as msm
+@@ -221,6 +222,9 @@
+         radii,
+         atom_indices=None,
+         epsilon=1e-6,
++        *,
++        _verified_topology=None,
++        _table_timings=None,
+     ):
+         """Build a network directly from explicit coordinates and radii.
+ 
+@@ -259,6 +263,8 @@
+             coordinates,
+             radii,
+             np.asarray(atom_indices, dtype=int),
++            _verified_topology=_verified_topology,
++            _table_timings=_table_timings,
+         )
+         instance._input_context = InputContext(
+             coordinates=puw.quantity(instance.atom_coords, 'nm'),
+@@ -293,7 +299,15 @@
+         )
+ 
+     @attributed('geometry', route='native')
+-    def _initialize_geometry(self, atom_coords, atom_radii, atom_indices_map):
++    def _initialize_geometry(
++        self,
++        atom_coords,
++        atom_radii,
++        atom_indices_map,
++        *,
++        _verified_topology=None,
++        _table_timings=None,
++    ):
+         self.atom_coords = immutable_array(np.asarray(atom_coords, dtype=float))
+         self.atom_radii = immutable_array(np.asarray(atom_radii, dtype=float))
+         self.atom_indices_map = immutable_array(np.asarray(atom_indices_map, dtype=int))
+@@ -369,16 +383,40 @@
+         # Per-(tet, face) sorted atom triples. The local face indices match the
+         # mesh/SciPy neighbor convention (oriented simplex order); the gate is
+         # order-invariant, so sorting the triple is safe.
+-        face_local_indices = np.array(((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2)))
+-        face_atom_indices = self.mesh.oriented_simplices[:, face_local_indices]
+-        self.face_atom_keys_per_tet_face = np.sort(
+-            face_atom_indices, axis=2
+-        )  # (T, 4, 3)
+-        flat_keys = self.face_atom_keys_per_tet_face.reshape(-1, 3)  # (4T, 3)
+-        unique_faces, first_index, inverse = np.unique(
+-            flat_keys, axis=0, return_index=True, return_inverse=True
+-        )
+-        inverse = np.ravel(inverse)
++        start = perf_counter()
++        if _verified_topology is None:
++            face_local_indices = np.array(((1, 2, 3), (0, 2, 3), (0, 1, 3), (0, 1, 2)))
++            face_atom_indices = self.mesh.oriented_simplices[:, face_local_indices]
++            self.face_atom_keys_per_tet_face = np.sort(face_atom_indices, axis=2)
++            flat_keys = self.face_atom_keys_per_tet_face.reshape(-1, 3)
++            unique_faces, first_index, inverse = np.unique(
++                flat_keys, axis=0, return_index=True, return_inverse=True
++            )
++            inverse = np.ravel(inverse)
++            appearance_order = np.argsort(first_index, kind='stable')
++            appearance_rank = np.empty(unique_faces.shape[0], dtype=int)
++            appearance_rank[appearance_order] = np.arange(unique_faces.shape[0])
++            self.face_ids_per_tet_face = (appearance_rank[inverse] + 1).reshape(
++                self.n_tetrahedra, 4
++            )
++        else:
++            if not (
++                np.array_equal(self.mesh.oriented_simplices, _verified_topology.simplices)
++                and np.array_equal(self.simplex_neighbors, _verified_topology.neighbors)
++            ):
++                raise ValueError('Verified topology is for a different mesh')
++            faces = _verified_topology.faces
++            self.face_ids_per_tet_face = np.array(faces.ids, dtype=int)
++            ids = self.face_ids_per_tet_face - 1
++            self.face_atom_keys_per_tet_face = faces.vertices[ids].astype(int)
++            order = np.lexsort(faces.vertices.T[::-1])
++            # Preserve the face order of the gate and intrusion batches.
++            unique_faces = faces.vertices[order].astype(int)
++            rank = np.empty(len(order), dtype=int)
++            rank[order] = np.arange(len(order))
++            inverse = rank[ids].ravel()
++        if _table_timings is not None:
++            _table_timings['face_tables_s'] = perf_counter() - start
+ 
+         # Gate once per UNIQUE face (each internal face is shared by two
+         # tetrahedra), then scatter back to (tet, face). This also makes the two
+@@ -390,15 +428,6 @@
+             self.n_tetrahedra, 4
+         )
+ 
+-        # Reproduce the mesh's global face id: 1-based, in first-appearance order
+-        # over the (simplex, face) iteration (row index == tetrahedron * 4 + face).
+-        appearance_order = np.argsort(first_index, kind='stable')
+-        appearance_rank = np.empty(unique_faces.shape[0], dtype=int)
+-        appearance_rank[appearance_order] = np.arange(unique_faces.shape[0])
+-        self.face_ids_per_tet_face = (appearance_rank[inverse] + 1).reshape(
+-            self.n_tetrahedra, 4
+-        )
+-
+         # Gate per unique face (vestigial map kept for compatibility).
+         self.unique_face_r_gates_map = {
+             tuple(int(a) for a in unique_faces[i]): float(unique_gates[i])
+@@ -409,25 +438,34 @@
+         # first-appearance order. Edges are probe-independent geometry, used for
+         # selection and for labelling the wireframe (an edge has no gate; it is
+         # identified by its id and its two atoms).
+-        edge_local_indices = np.array(((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)))
+-        edge_atom_pairs = np.sort(
+-            self.tetra_atoms[:, edge_local_indices], axis=2
+-        )  # (T, 6, 2) local atom indices
+-        flat_edges = edge_atom_pairs.reshape(-1, 2)  # (6T, 2)
+-        unique_edges, edge_first_index, edge_inverse = np.unique(
+-            flat_edges, axis=0, return_index=True, return_inverse=True
+-        )
+-        edge_inverse = np.ravel(edge_inverse)
+-        edge_appearance_order = np.argsort(edge_first_index, kind='stable')
+-        edge_appearance_rank = np.empty(unique_edges.shape[0], dtype=int)
+-        edge_appearance_rank[edge_appearance_order] = np.arange(unique_edges.shape[0])
+-        self.edge_ids_per_tet_edge = (edge_appearance_rank[edge_inverse] + 1).reshape(
+-            self.n_tetrahedra, 6
+-        )
+-        # np.unique sorts pairs lexicographically. Align the lookup with
+-        # the first-appearance IDs used by incidence and edge records.
+-        self.unique_edge_atoms_local = unique_edges[edge_appearance_order]
+-        self.n_edges = int(unique_edges.shape[0])
++        start = perf_counter()
++        if _verified_topology is None:
++            edge_local_indices = np.array(((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)))
++            edge_atom_pairs = np.sort(
++                self.tetra_atoms[:, edge_local_indices], axis=2
++            )  # (T, 6, 2) local atom indices
++            flat_edges = edge_atom_pairs.reshape(-1, 2)  # (6T, 2)
++            unique_edges, edge_first_index, edge_inverse = np.unique(
++                flat_edges, axis=0, return_index=True, return_inverse=True
++            )
++            edge_inverse = np.ravel(edge_inverse)
++            edge_appearance_order = np.argsort(edge_first_index, kind='stable')
++            edge_appearance_rank = np.empty(unique_edges.shape[0], dtype=int)
++            edge_appearance_rank[edge_appearance_order] = np.arange(unique_edges.shape[0])
++            self.edge_ids_per_tet_edge = (edge_appearance_rank[edge_inverse] + 1).reshape(
++                self.n_tetrahedra, 6
++            )
++            # np.unique sorts pairs lexicographically. Align the lookup with
++            # the first-appearance IDs used by incidence and edge records.
++            self.unique_edge_atoms_local = unique_edges[edge_appearance_order]
++            self.n_edges = int(unique_edges.shape[0])
++        else:
++            edges = _verified_topology.edges
++            self.edge_ids_per_tet_edge = np.array(edges.ids, dtype=int)
++            self.unique_edge_atoms_local = np.array(edges.vertices, dtype=int)
++            self.n_edges = len(self.unique_edge_atoms_local)
++        if _table_timings is not None:
++            _table_timings['edge_tables_s'] = perf_counter() - start
+ 
+         # Wet/dry edge graph: one undirected edge per internal face (ti < neighbor).
+         neighbors = self.simplex_neighbors
+@@ -438,13 +476,19 @@
+         self.targets = neighbors[rows, cols].astype(int)
+         self.edge_weights = self.face_r_gates_per_tet_face[rows, cols].astype(float)
+         self.edge_source_faces = cols.astype(int)
+-        self.edge_target_faces = np.array(
+-            [
+-                int(np.where(self.simplex_neighbors[target] == source)[0][0])
+-                for source, target in zip(self.sources.tolist(), self.targets.tolist())
+-            ],
+-            dtype=int,
+-        )
++        start = perf_counter()
++        if _verified_topology is None:
++            self.edge_target_faces = np.array(
++                [
++                    int(np.where(self.simplex_neighbors[target] == source)[0][0])
++                    for source, target in zip(self.sources.tolist(), self.targets.tolist())
++                ],
++                dtype=int,
++            )
++        else:
++            self.edge_target_faces = _verified_topology.neighbor_slots[rows, cols].astype(int)
++        if _table_timings is not None:
++            _table_timings['reciprocal_slots_s'] = perf_counter() - start
+         self.edge_faces = [
+             (
+                 int(r),
+--- a/devtools/benchlab/trux_receiving.py
++++ b/devtools/benchlab/trux_receiving.py
+@@ -149,7 +149,7 @@
+             raise ValueError('Inconsistent unique table or first-appearance order')
+ 
+ 
+-def build_substrate(xyz, radii, ids, mesh):
++def build_substrate(xyz, radii, ids, mesh, *, direct_tables=False):
+     """Replace only the Qhull output and time the current DFND constructor."""
+     times: dict[str, float] = {}
+ 
+@@ -185,7 +185,11 @@
+             )
+         start = perf_counter()
+         network = dfnd_module.DelaunayFlowNetwork.from_coordinates_and_radii(
+-            puw.quantity(xyz, 'nm'), puw.quantity(radii, 'nm'), atom_indices=ids
++            puw.quantity(xyz, 'nm'),
++            puw.quantity(radii, 'nm'),
++            atom_indices=ids,
++            _verified_topology=mesh if direct_tables else None,
++            _table_timings=times,
+         )
+         times['receiver_total'] = perf_counter() - start
+     return network, times

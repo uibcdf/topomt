@@ -1,0 +1,568 @@
+{
+  "cases": {
+    "3ptb": {
+      "case": "3ptb",
+      "clipping_sha256": "98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2",
+      "pdb_sha256": "c079cac40dc56c2e6d62497ae5db47e2510ea9c91aaa539ee68bf0c93aa41dbb",
+      "prepared_sha256": "5956cd60bf6c200eed6f718717b998fcfd77f181c0371b933dcb536d78fc6c46",
+      "queries": {
+        "handoff": [
+          {
+            "exact_result": "e803deef79e269d15518fd8448641c2b8487765adc845655d69b294f0a69eadc",
+            "features": {
+              "channel": 1,
+              "mouth": 26,
+              "pocket": 24,
+              "void": 14
+            },
+            "probe_nm": 0.14,
+            "projection_s": 0.18593383603729308,
+            "strict_s": 8.207293637096882
+          }
+        ],
+        "rebuild": [
+          {
+            "exact_result": "e803deef79e269d15518fd8448641c2b8487765adc845655d69b294f0a69eadc",
+            "features": {
+              "channel": 1,
+              "mouth": 26,
+              "pocket": 24,
+              "void": 14
+            },
+            "probe_nm": 0.14,
+            "projection_s": 0.17800190695561469,
+            "strict_s": 7.978989257942885
+          }
+        ]
+      },
+      "rss_kib": 476912,
+      "sample": {
+        "handoff": [
+          {
+            "DelaunayMesh": 0.08876719092950225,
+            "_face_intrusion_flags": 0.13913522998336703,
+            "check_s": 0.06155355495866388,
+            "edge_tables_s": 0.00012323702685534954,
+            "face_gate_radius_batch": 0.18674787797499448,
+            "face_tables_s": 0.004960641032084823,
+            "mesh_s": 0.006992695038206875,
+            "receiver_total": 1.2470896349987015,
+            "reciprocal_slots_s": 0.00017994397785514593,
+            "tetrahedron_residence_radius_batch": 0.571495103999041,
+            "tetrahedron_solvent_volume_estimate_batch": 0.14228749403264374,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.3156358849955723
+          },
+          {
+            "DelaunayMesh": 0.09146023006178439,
+            "_face_intrusion_flags": 0.16329657495953143,
+            "check_s": 0.06258850998710841,
+            "edge_tables_s": 0.00016691198106855154,
+            "face_gate_radius_batch": 0.22286337497644126,
+            "face_tables_s": 0.005610371008515358,
+            "mesh_s": 0.007043500081636012,
+            "receiver_total": 1.4161217419896275,
+            "reciprocal_slots_s": 0.00023192190565168858,
+            "tetrahedron_residence_radius_batch": 0.655847163987346,
+            "tetrahedron_solvent_volume_estimate_batch": 0.1513560249004513,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.485753752058372
+          },
+          {
+            "DelaunayMesh": 0.1052159380633384,
+            "_face_intrusion_flags": 0.15158130996860564,
+            "check_s": 0.07117980695329607,
+            "edge_tables_s": 0.00018073897808790207,
+            "face_gate_radius_batch": 0.20181146101094782,
+            "face_tables_s": 0.005205242079682648,
+            "mesh_s": 0.008833030937239528,
+            "receiver_total": 1.3912078270222992,
+            "reciprocal_slots_s": 0.00022193603217601776,
+            "tetrahedron_residence_radius_batch": 0.6600618259981275,
+            "tetrahedron_solvent_volume_estimate_batch": 0.14475021592807025,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.4712206649128348
+          }
+        ],
+        "rebuild": [
+          {
+            "DelaunayMesh": 0.09536011097952724,
+            "_face_intrusion_flags": 0.14406402793247253,
+            "check_s": 0.0,
+            "edge_tables_s": 0.07626502402126789,
+            "face_gate_radius_batch": 0.1845895249862224,
+            "face_tables_s": 0.05221846199128777,
+            "mesh_s": 0.005804260028526187,
+            "receiver_total": 1.5125632389681414,
+            "reciprocal_slots_s": 0.06622945796698332,
+            "tetrahedron_residence_radius_batch": 0.6007355959154665,
+            "tetrahedron_solvent_volume_estimate_batch": 0.1362364609958604,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.5183674989966676
+          },
+          {
+            "DelaunayMesh": 0.09923157095909119,
+            "_face_intrusion_flags": 0.15038666303735226,
+            "check_s": 0.0,
+            "edge_tables_s": 0.08430294098798186,
+            "face_gate_radius_batch": 0.20134375907946378,
+            "face_tables_s": 0.05696564796380699,
+            "mesh_s": 0.006650283932685852,
+            "receiver_total": 1.5981424060883,
+            "reciprocal_slots_s": 0.07170345901977271,
+            "tetrahedron_residence_radius_batch": 0.663179649040103,
+            "tetrahedron_solvent_volume_estimate_batch": 0.14837814902421087,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.604792690020986
+          },
+          {
+            "DelaunayMesh": 0.09673815499991179,
+            "_face_intrusion_flags": 0.15408800297882408,
+            "check_s": 0.0,
+            "edge_tables_s": 0.08217845705803484,
+            "face_gate_radius_batch": 0.1972315269522369,
+            "face_tables_s": 0.055669405963271856,
+            "mesh_s": 0.006359918043017387,
+            "receiver_total": 1.580149956047535,
+            "reciprocal_slots_s": 0.07090255292132497,
+            "tetrahedron_residence_radius_batch": 0.6579535950440913,
+            "tetrahedron_solvent_volume_estimate_batch": 0.14545220299623907,
+            "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+            "usable_s": 1.5865098740905523
+          }
+        ]
+      },
+      "sites": 1701,
+      "snapshots": {
+        "edge_faces": "462250ad720dd68d3901e3b8e889349696be7eed0dd8d15a609cb8747296bd15",
+        "edge_ids_per_tet_edge": "25b311d50337150db02a27c25ecc13ce2e4331d07fa06c89c95930115a92269d",
+        "edge_source_faces": "0cb865ad5a146a6a7009c8511afaac801c4313812e675d12e54f8605486a5d15",
+        "edge_target_faces": "8419e305eb765c6fa950f8168b7777fe5a3c5e7aaf4341eacd8fb4fc0547835f",
+        "edge_weights": "bdb17fa1491ab8eaaec104807f920cec8e830073afc70ceb865de25d6ef00f91",
+        "face_atom_keys_per_tet_face": "9b775f390a3a8e636e78bd46f9d29082eb3e9d62a79a6d6c93536b4b6e091701",
+        "face_ids_per_tet_face": "58ab5212f8cf7c8ce6ea918fc9b25aa1fb2555b31d1261e2088e065187e84449",
+        "face_intrusion_suspect_per_tet_face": "7254a6ad6c2f0a428fdaeece63cf3dca95f300b8cd677a503148744894c1536d",
+        "face_r_gates_per_tet_face": "59e4f5de8d4b6316a26a0de579f22f7efd3149e5e43267cae219d1c53f6a5558",
+        "sources": "a622afe2e4bbac6315dc2453c62275cb08da3ee5fd1f90baea7c80b8ba52ea1e",
+        "targets": "e5ee85a2df73bb415fdce2c522312c058cec8b93d83c20e6138b4879f4ffcf4d",
+        "unique_edge_atoms_local": "70fb7857bf90bfb4680383d5861d380d1de7f284a0aed8fc21363f7b2dc847a0",
+        "unique_gates": "f98c935d74ea9420281fcb1eaefc265db3d3db2d206eb4499da256842017d048"
+      },
+      "summary": {
+        "handoff": {
+          "check_s": 0.06258850998710841,
+          "edge_tables_s": 0.00016691198106855154,
+          "face_tables_s": 0.005205242079682648,
+          "mesh_s": 0.007043500081636012,
+          "receiver_total": 1.3912078270222992,
+          "reciprocal_slots_s": 0.00022193603217601776,
+          "usable_s": 1.4712206649128348
+        },
+        "rebuild": {
+          "check_s": 0.0,
+          "edge_tables_s": 0.08217845705803484,
+          "face_tables_s": 0.055669405963271856,
+          "mesh_s": 0.006359918043017387,
+          "receiver_total": 1.580149956047535,
+          "reciprocal_slots_s": 0.07090255292132497,
+          "usable_s": 1.5865098740905523
+        }
+      },
+      "topology_sha256": "99c1f060d91755baf2c17765a8301e52a177a31b626cc77e2b8dd44f4786c5c0",
+      "trux_native_sha256": "02c008f3a533f92a7ce7da21633b28b7aea1d70f9278de97802b12227cf4db36"
+    },
+    "5cna": {
+      "case": "5cna",
+      "clipping_sha256": "98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2",
+      "pdb_sha256": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "prepared_sha256": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+      "queries": {
+        "handoff": [
+          {
+            "exact_result": "95c04748fb237f7c8be1dc7a9a44b076a6cb1a0ca779a0c3e01d0e199731c9ae",
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "probe_nm": 0.14,
+            "projection_s": 0.924198989989236,
+            "strict_s": 47.18662182695698
+          }
+        ],
+        "rebuild": [
+          {
+            "exact_result": "95c04748fb237f7c8be1dc7a9a44b076a6cb1a0ca779a0c3e01d0e199731c9ae",
+            "features": {
+              "mouth": 30,
+              "pocket": 30,
+              "void": 93
+            },
+            "probe_nm": 0.14,
+            "projection_s": 1.6295898640528321,
+            "strict_s": 47.61942139593884
+          }
+        ]
+      },
+      "rss_kib": 1226116,
+      "sample": {
+        "handoff": [
+          {
+            "DelaunayMesh": 0.41573853592853993,
+            "_face_intrusion_flags": 0.6155625829705968,
+            "check_s": 0.305549117969349,
+            "edge_tables_s": 0.0004765009507536888,
+            "face_gate_radius_batch": 0.8725657580653206,
+            "face_tables_s": 0.02588955801911652,
+            "mesh_s": 0.036190552986226976,
+            "receiver_total": 5.756438303971663,
+            "reciprocal_slots_s": 0.0008776530157774687,
+            "tetrahedron_residence_radius_batch": 2.661788053927012,
+            "tetrahedron_solvent_volume_estimate_batch": 0.6462091010762379,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 6.098177974927239
+          },
+          {
+            "DelaunayMesh": 0.469481825013645,
+            "_face_intrusion_flags": 0.6697399659315124,
+            "check_s": 0.3392055690055713,
+            "edge_tables_s": 0.000669364002533257,
+            "face_gate_radius_batch": 0.9770245619583875,
+            "face_tables_s": 0.028317118994891644,
+            "mesh_s": 0.03906134108547121,
+            "receiver_total": 6.3258770919637755,
+            "reciprocal_slots_s": 0.001077170018106699,
+            "tetrahedron_residence_radius_batch": 2.898156311013736,
+            "tetrahedron_solvent_volume_estimate_batch": 0.6870640190318227,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 6.704144002054818
+          },
+          {
+            "DelaunayMesh": 0.4323324329452589,
+            "_face_intrusion_flags": 0.6494182019960135,
+            "check_s": 0.33686659194063395,
+            "edge_tables_s": 0.000670372974127531,
+            "face_gate_radius_batch": 0.9094723559683189,
+            "face_tables_s": 0.02622519200667739,
+            "mesh_s": 0.039829240064136684,
+            "receiver_total": 6.006639751023613,
+            "reciprocal_slots_s": 0.0011480659013614058,
+            "tetrahedron_residence_radius_batch": 2.7750590689247474,
+            "tetrahedron_solvent_volume_estimate_batch": 0.658688304014504,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 6.3833355830283836
+          }
+        ],
+        "rebuild": [
+          {
+            "DelaunayMesh": 0.44080880004912615,
+            "_face_intrusion_flags": 0.6433343500830233,
+            "check_s": 0.0,
+            "edge_tables_s": 0.4083666909718886,
+            "face_gate_radius_batch": 0.9094175780192018,
+            "face_tables_s": 0.2914508539251983,
+            "mesh_s": 0.029924039961770177,
+            "receiver_total": 7.175827524974011,
+            "reciprocal_slots_s": 0.32632662798278034,
+            "tetrahedron_residence_radius_batch": 2.875778585905209,
+            "tetrahedron_solvent_volume_estimate_batch": 0.6635025900322944,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 7.205751564935781
+          },
+          {
+            "DelaunayMesh": 0.4521720999618992,
+            "_face_intrusion_flags": 0.6935334650333971,
+            "check_s": 0.0,
+            "edge_tables_s": 0.4397330150241032,
+            "face_gate_radius_batch": 0.9647864979924634,
+            "face_tables_s": 0.2924012050498277,
+            "mesh_s": 0.030585083994083107,
+            "receiver_total": 7.3765687140403315,
+            "reciprocal_slots_s": 0.34830501896794885,
+            "tetrahedron_residence_radius_batch": 2.8860319079831243,
+            "tetrahedron_solvent_volume_estimate_batch": 0.6919254290405661,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 7.407153798034415
+          },
+          {
+            "DelaunayMesh": 0.4630718840053305,
+            "_face_intrusion_flags": 0.6658613029867411,
+            "check_s": 0.0,
+            "edge_tables_s": 0.4288769339909777,
+            "face_gate_radius_batch": 0.9609502330422401,
+            "face_tables_s": 0.29788644798099995,
+            "mesh_s": 0.03024927293881774,
+            "receiver_total": 7.366508057923056,
+            "reciprocal_slots_s": 0.3363700018962845,
+            "tetrahedron_residence_radius_batch": 2.9568874899996445,
+            "tetrahedron_solvent_volume_estimate_batch": 0.6917990610236302,
+            "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+            "usable_s": 7.396757330861874
+          }
+        ]
+      },
+      "sites": 7830,
+      "snapshots": {
+        "edge_faces": "6bfb2c8639827311a2839f24ceb89d0a935d26abb3fe84582341ed4621a3468b",
+        "edge_ids_per_tet_edge": "bc654ce168c6e85079666f95c4efcd74a3f7fcce318cb81c674456fbb692de2c",
+        "edge_source_faces": "d2a9766785df5ff214aa6bb6b213696ef8c373bf000656f196ff5afe373eb39c",
+        "edge_target_faces": "88827a4257b25a3daff970fd4a77db564558b439057796f37bedecdeb02a989b",
+        "edge_weights": "1e0a73f95d4b4fbaa390bdbd2c406ede73443884ce9c71487692ecf35995bb21",
+        "face_atom_keys_per_tet_face": "6920ea5f65a19d5bedb612ea4f13da56955c410ceb609a61e1e11a708e18d151",
+        "face_ids_per_tet_face": "376b1a098d19dac0e8dd259dd56b4e3c798c39780520f302de87346a3a351668",
+        "face_intrusion_suspect_per_tet_face": "e90e35e8a55f417f16a9b708ffcb4d3c9692ea945b6e6ee3f9d96d02b2e27691",
+        "face_r_gates_per_tet_face": "3c97b8ef1e788a739c6e101137de370863e899cda85f18e6f344efd579f94d9d",
+        "sources": "2bdacaa5913c05cfbd294237ad2baeda58fb630df795f7162477ac0df8a3167d",
+        "targets": "e01e1c1f800089d3228efd0991836f22de235ab6257b08af88696d1b9f68d15d",
+        "unique_edge_atoms_local": "43a75210d138764a4366d75ed0c586ac6b0db242a694aec0b3d3b285be3085e1",
+        "unique_gates": "15cee9a62facf3822b4ca022d45145c8ae3a37b216d8cab15d930b404c38d843"
+      },
+      "summary": {
+        "handoff": {
+          "check_s": 0.33686659194063395,
+          "edge_tables_s": 0.000669364002533257,
+          "face_tables_s": 0.02622519200667739,
+          "mesh_s": 0.03906134108547121,
+          "receiver_total": 6.006639751023613,
+          "reciprocal_slots_s": 0.001077170018106699,
+          "usable_s": 6.3833355830283836
+        },
+        "rebuild": {
+          "check_s": 0.0,
+          "edge_tables_s": 0.4288769339909777,
+          "face_tables_s": 0.2924012050498277,
+          "mesh_s": 0.03024927293881774,
+          "receiver_total": 7.366508057923056,
+          "reciprocal_slots_s": 0.3363700018962845,
+          "usable_s": 7.396757330861874
+        }
+      },
+      "topology_sha256": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+      "trux_native_sha256": "02c008f3a533f92a7ce7da21633b28b7aea1d70f9278de97802b12227cf4db36"
+    },
+    "separated_gates": {
+      "case": "separated_gates",
+      "clipping_sha256": "98845a5d6b683b3c969d9353f1141c8fb5bcce01e2d10bc9d90d6704264db3c2",
+      "pdb_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+      "prepared_sha256": "7d5c2973a25c2f1298acc16a5933185fe7b6242d6706d11bd28b8b49473c92e9",
+      "queries": {
+        "handoff": [
+          {
+            "exact_result": "decdf51f16ac89017554f952bf2cbbde153fd487aa786ce77d3e5544cb6715e6",
+            "features": {
+              "percolating": 1
+            },
+            "passage": "connected",
+            "probe_nm": 0.1,
+            "projection_s": 0.0004957199562340975,
+            "strict_s": 0.011213994934223592
+          },
+          {
+            "exact_result": "8d31aaecae6c06da945517e2b57fe4e39534becc3ace37081e036b31c736fdff",
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "passage": "separate",
+            "probe_nm": 0.14,
+            "projection_s": 0.0007814730051904917,
+            "strict_s": 0.012628596043214202
+          },
+          {
+            "exact_result": "38e8e2d6e838bffbaf98d49298c954fb16ef6124be6d8319f68ae157b8716a33",
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "passage": "separate",
+            "probe_nm": 0.16,
+            "projection_s": 0.0008780909702181816,
+            "strict_s": 0.012173851020634174
+          }
+        ],
+        "rebuild": [
+          {
+            "exact_result": "decdf51f16ac89017554f952bf2cbbde153fd487aa786ce77d3e5544cb6715e6",
+            "features": {
+              "percolating": 1
+            },
+            "passage": "connected",
+            "probe_nm": 0.1,
+            "projection_s": 0.0008195179980248213,
+            "strict_s": 0.013399641960859299
+          },
+          {
+            "exact_result": "8d31aaecae6c06da945517e2b57fe4e39534becc3ace37081e036b31c736fdff",
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "passage": "separate",
+            "probe_nm": 0.14,
+            "projection_s": 0.0008705219952389598,
+            "strict_s": 0.01197573693934828
+          },
+          {
+            "exact_result": "38e8e2d6e838bffbaf98d49298c954fb16ef6124be6d8319f68ae157b8716a33",
+            "features": {
+              "mouth": 2,
+              "pocket": 2
+            },
+            "passage": "separate",
+            "probe_nm": 0.16,
+            "projection_s": 0.0007700459100306034,
+            "strict_s": 0.01211850403342396
+          }
+        ]
+      },
+      "rss_kib": 272884,
+      "sample": {
+        "handoff": [
+          {
+            "DelaunayMesh": 0.001923158997669816,
+            "_face_intrusion_flags": 0.0002862249966710806,
+            "check_s": 0.0006624410161748528,
+            "edge_tables_s": 2.5587971322238445e-05,
+            "face_gate_radius_batch": 0.001978821004740894,
+            "face_tables_s": 6.1947968788445e-05,
+            "mesh_s": 0.00012248195707798004,
+            "receiver_total": 0.021459802985191345,
+            "reciprocal_slots_s": 6.069079972803593e-06,
+            "tetrahedron_residence_radius_batch": 0.013635398005135357,
+            "tetrahedron_solvent_volume_estimate_batch": 0.0002352820010855794,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.022244725958444178
+          },
+          {
+            "DelaunayMesh": 0.0019015880534425378,
+            "_face_intrusion_flags": 0.0002231169492006302,
+            "check_s": 0.0006018519634380937,
+            "edge_tables_s": 1.2003001756966114e-05,
+            "face_gate_radius_batch": 0.0018577560549601912,
+            "face_tables_s": 6.398092955350876e-05,
+            "mesh_s": 0.00011524499859660864,
+            "receiver_total": 0.02186508395243436,
+            "reciprocal_slots_s": 5.6229764595627785e-06,
+            "tetrahedron_residence_radius_batch": 0.014765407890081406,
+            "tetrahedron_solvent_volume_estimate_batch": 0.00023909995798021555,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.022582180914469063
+          },
+          {
+            "DelaunayMesh": 0.0019676019437611103,
+            "_face_intrusion_flags": 0.00026692706160247326,
+            "check_s": 0.000706249033100903,
+            "edge_tables_s": 3.001699224114418e-05,
+            "face_gate_radius_batch": 0.0019753669621422887,
+            "face_tables_s": 5.471101030707359e-05,
+            "mesh_s": 0.00011094799265265465,
+            "receiver_total": 0.02242814004421234,
+            "reciprocal_slots_s": 4.700035788118839e-06,
+            "tetrahedron_residence_radius_batch": 0.014645242015831172,
+            "tetrahedron_solvent_volume_estimate_batch": 0.0002245869254693389,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.0232453370699659
+          }
+        ],
+        "rebuild": [
+          {
+            "DelaunayMesh": 0.005916884983889759,
+            "_face_intrusion_flags": 0.0002557620173320174,
+            "check_s": 0.0,
+            "edge_tables_s": 0.00018055096734315157,
+            "face_gate_radius_batch": 0.001923374948091805,
+            "face_tables_s": 0.0002291100099682808,
+            "mesh_s": 0.005905912024900317,
+            "receiver_total": 0.06518941407557577,
+            "reciprocal_slots_s": 3.279000520706177e-05,
+            "tetrahedron_residence_radius_batch": 0.013970772037282586,
+            "tetrahedron_solvent_volume_estimate_batch": 0.0004301839508116245,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.07109532610047609
+          },
+          {
+            "DelaunayMesh": 0.0019849810050800443,
+            "_face_intrusion_flags": 0.00025117199402302504,
+            "check_s": 0.0,
+            "edge_tables_s": 0.00019966508261859417,
+            "face_gate_radius_batch": 0.002090677968226373,
+            "face_tables_s": 0.00022448692470788956,
+            "mesh_s": 9.88199608400464e-05,
+            "receiver_total": 0.022294762078672647,
+            "reciprocal_slots_s": 3.10470350086689e-05,
+            "tetrahedron_residence_radius_batch": 0.014201037003658712,
+            "tetrahedron_solvent_volume_estimate_batch": 0.0002433320041745901,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.022393582039512694
+          },
+          {
+            "DelaunayMesh": 0.0021948019275441766,
+            "_face_intrusion_flags": 0.00021916895639151335,
+            "check_s": 0.0,
+            "edge_tables_s": 0.0001666290918365121,
+            "face_gate_radius_batch": 0.0019243620336055756,
+            "face_tables_s": 0.00018838292453438044,
+            "mesh_s": 0.00010025990195572376,
+            "receiver_total": 0.021978318924084306,
+            "reciprocal_slots_s": 2.6621040888130665e-05,
+            "tetrahedron_residence_radius_batch": 0.013712046900764108,
+            "tetrahedron_solvent_volume_estimate_batch": 0.00022881501354277134,
+            "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+            "usable_s": 0.02207857882604003
+          }
+        ]
+      },
+      "sites": 6,
+      "snapshots": {
+        "edge_faces": "937c43f2154fbc98044777bdd91ca6c5934ea701447416fc01749b1cc3e9775f",
+        "edge_ids_per_tet_edge": "1cb6588a0e802c60314bc02e1d4e97253d5eac7d8a28527a7e5ef639adffb6b7",
+        "edge_source_faces": "7251d3cb6558973e735b72bef627c395202abaebac6a717a4473469353f5bc4c",
+        "edge_target_faces": "9a4842cba990765495fb48dea4ac0ca277829c2885fc771e807c117799cbd5f3",
+        "edge_weights": "66014602c17877e9ab55e6bd2601121c3e73367e606e3c28ee99982082f9e81b",
+        "face_atom_keys_per_tet_face": "23958269b068744b0f0ec303f00f6587c99a4e48ed93e48d5fd3b749a79c6121",
+        "face_ids_per_tet_face": "a5cc75af429321b3a05acf9d1e03111a89175825c4f1e70d025df96ee67f318a",
+        "face_intrusion_suspect_per_tet_face": "4fc401b2a262718b7c8cff53c553530dba39b757ffaca1825290b9d60790f3d5",
+        "face_r_gates_per_tet_face": "285762694e1cf3931a989dc5066ad656fab37d490ea1cb838c2571bd88fd4000",
+        "sources": "73c8cf6c6ffc1a13d00981385c16f26501fa83e9af5cee7b3b80d6f0e99a34b7",
+        "targets": "12a5c0c0d3a2e24d0134edee6c0c01047f780a83b43f32c8e09a76f7ce0f1c05",
+        "unique_edge_atoms_local": "751cc92172f042422f385949ce04ae15b8627f20845fe3d8684812fe2576d69b",
+        "unique_gates": "396be4cb546ce981edde925c863df41be4deae97af9fd5db60fc15e7a5203acd"
+      },
+      "summary": {
+        "handoff": {
+          "check_s": 0.0006624410161748528,
+          "edge_tables_s": 2.5587971322238445e-05,
+          "face_tables_s": 6.1947968788445e-05,
+          "mesh_s": 0.00011524499859660864,
+          "receiver_total": 0.02186508395243436,
+          "reciprocal_slots_s": 5.6229764595627785e-06,
+          "usable_s": 0.022582180914469063
+        },
+        "rebuild": {
+          "check_s": 0.0,
+          "edge_tables_s": 0.00018055096734315157,
+          "face_tables_s": 0.00022448692470788956,
+          "mesh_s": 0.00010025990195572376,
+          "receiver_total": 0.022294762078672647,
+          "reciprocal_slots_s": 3.10470350086689e-05,
+          "usable_s": 0.022393582039512694
+        }
+      },
+      "topology_sha256": "42a1d9ea0d05e635b8a0f772c296adf4aae846781d05e323a8f8196656f9d673",
+      "trux_native_sha256": "02c008f3a533f92a7ce7da21633b28b7aea1d70f9278de97802b12227cf4db36"
+    }
+  },
+  "invalid_tables_rejected": 3,
+  "remapped_matching_full_queries": 3,
+  "remapped_source_ids": [
+    19,
+    26,
+    33,
+    40,
+    47,
+    54
+  ],
+  "schema": "topomt.trux-table-handoff/1",
+  "topomt_source": "54deba838227e34c972b3865a69e6c953c5cf95b",
+  "trux_base": "83ab2d24f6f2c5e3ba347b5b525761e442fe573f"
+}
