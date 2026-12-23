@@ -52,6 +52,36 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Compare shapes on certified continuations of the same support.**
+The [stability study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_stability.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) tests
+probe radii of 1.3, 1.4 and 1.5 Å at a fixed observation depth.
+It separately varies the section from 0.7 to 2.8 Å at a fixed
+radius. A surviving shape label can move on the measured
+support, as the stepped and shallow bent cuts show. Their
+earlier routes can both be transferred into the deepest section
+with strict clearance over the entire swept ribbon. The deep
+bent control also passes the transfer and public clearance query.
+
+The new voids in the bent cuts at 1.3 Å have independently
+checked lattice-cell certificates. These components coexist
+with the one open depression whose shape the study follows.
+The radius and section panel used 221 s in three serial
+batches and peaked at 284 MiB RSS. The transfer controls
+used 33 s and peaked at 255 MiB. All three batches used one
+worker. The directed suite passed 54 tests with two skips
+for the unavailable strict Rust companion. Ruff, scoped
+mypy, the offline indexes and an isolated render with both
+downloads passed. The complete test suite and site build
+remain deferred.
+
+Use the same source support, radius and section when comparing
+descriptors. In the next tests, extend certified route
+continuation to oblique, folded and partly covered cases and
+retain unresolved support wherever the continuation cannot
+be shown. Review mixed and unresolved representation before
+promoting the trial into the public catalogue.
+
 **Keep shape runs and changes in accessibility as separate evidence.**
 The [local shape and closure study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_shape_and_closure.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) reuses
@@ -78,12 +108,8 @@ Ruff, scoped mypy, the offline indexes and the isolated BenchLab
 render passed. The full test suite and documentation build
 remain deferred.
 
-Before promoting local shape interpretation into the public
-catalogue, review how to represent mixed runs and abstention,
-test the stability of run boundaries at nearby probe radii
-and comparable observation depths, and check whether the
-measured runs still describe relevant parts of oblique,
-folded and partly covered features.
+The follow-up above tests stability across nearby radii and
+section depths before public catalogue review.
 
 **Use depth, width and support together when proposing a local shape.**
 The [automatic support follow-up](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_support_selection.md)

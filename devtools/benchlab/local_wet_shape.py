@@ -165,18 +165,26 @@ def _aligned_and_transverse(model: Model, span: dict) -> dict:
     }
 
 
-def _profile(record: dict, model: Model) -> dict:
-    if record['model_sha256'] != model.digest or not isinstance(model.domain, Box):
-        raise ValueError('Expected the original planar control capture')
-    layer = record['layers'][0]
-    path = [point(list(map(F, p))) for p in layer['path_nm']]
+def _measure_spans(model: Model, path: list[Point], max_span: F) -> list[dict]:
+    if not isinstance(model.domain, Box) or max_span <= 0:
+        raise ValueError('Expected a planar control and positive measurement scale')
+    top = model.domain.upper[2]
     spans: list[dict] = []
     for a, b in pairwise(path):
         edge = point(sub(b, a))
         size = _sqrt(dot(edge, edge), 64).upper
-        count = ceil(size / model.probe)
+        count = ceil(size / max_span)
         pairs = pairwise(point(along(a, edge, F(i, count))) for i in range(count + 1))
-        spans.extend(_span(model, lo, hi, model.domain.upper[2]) for lo, hi in pairs)
+        spans.extend(_span(model, lo, hi, top) for lo, hi in pairs)
+    return spans
+
+
+def _profile(record: dict, model: Model) -> dict:
+    if record['model_sha256'] != model.digest:
+        raise ValueError('Expected the original planar control capture')
+    layer = record['layers'][0]
+    path = [point(list(map(F, p))) for p in layer['path_nm']]
+    spans = _measure_spans(model, path, model.probe)
     accepted = _supported_runs(spans)
     labels = {run['shape'] for run in accepted}
     out = dict(

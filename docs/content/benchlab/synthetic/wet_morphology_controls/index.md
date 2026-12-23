@@ -111,12 +111,16 @@ enclosed volumes in the matched wells.
 
 local_support_selection
 local_shape_and_closure
+shape_stability
 ```
 
 The [local shape and closure study](local_shape_and_closure.md)
 measures depth and width on the inferred courses and checks a
 two-lobe feature whose left lobe becomes enclosed while its
 right lobe stays open.
+
+The [stability study](shape_stability.md) compares the admitted
+shape locations across probe radii and interior sections.
 
 ## Reproduce the study
 

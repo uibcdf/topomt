@@ -492,3 +492,17 @@ probe radii throughout which the separation is valid. This
 supports a local description of trapping. Decisions about
 public shape types, mixed forms and catalogue promotion remain
 subject to maintainer review.
+
+## Stability on nearby radii and sections
+
+The [shape stability follow-up](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_stability.md)
+compares the location of each admitted run within one fixed
+geometric tolerance at three radii and three interior section
+depths. In the stepped floor, both shape names survive at all
+settings and only the cleft-like run has a common footprint
+across the independently selected sections. The shallower
+course can still reach the deeper plane without any part of
+its swept ribbon touching an expanded atom. Compare a certified
+continuation before interpreting a change in shape location
+from independently selected courses. Keep changes in lineage
+and genuinely new interstitial voids separate from this comparison.
