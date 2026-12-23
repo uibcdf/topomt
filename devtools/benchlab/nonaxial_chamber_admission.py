@@ -121,7 +121,7 @@ def _inputs(case: str) -> tuple[Model, dict, dict, Box]:
     return new, paths, necks, box
 
 
-def _predictions(source, paths, necks, backend):
+def _predictions(source, paths, necks, backend, *, fractions=FRACTIONS):
     topo, raw, parents, _ = capture._capture(source, backend)
     state, inventory = capture._state(topo, raw), topo.to_records()
     data = topo.dfnd
@@ -136,7 +136,7 @@ def _predictions(source, paths, necks, backend):
         raise ArithmeticError('The four paths do not end at distinct physical mouths')
     fixed = {n: necks[n] for n in ('west', 'north', 'south')}
     rows = []
-    for fraction in FRACTIONS:
+    for fraction in fractions:
         position = point(
             [p + fraction * (q - p) for p, q in zip(core, bend, strict=True)]
         )

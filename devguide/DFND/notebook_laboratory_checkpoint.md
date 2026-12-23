@@ -47,6 +47,30 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**A chamber window and a competing distal neck, 22 December 2026.**
+The [reserved bent arm](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_window_selection.md)
+has a smaller section at 5 Å, downstream of the independently
+checked window at 2.5 Å. Both cuts preserve all four original
+mouths and both native backends reproduce the checked volumes.
+Choosing the distal cut admits 1.21702 Å³ of arm, or 7.35% of the
+reference chamber volume. The frozen two-scale rule retains both
+extents. The short local models coincide between the calibration
+window and a uniform tube. A diagnostic at one probe diameter
+gives opposite inward–outward volume contrasts at the two
+held-out cuts. Register that scale prospectively on a geometry
+with a moved window and competing neck before using the sign as
+an admission criterion. [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
+and [#179](https://git.uibcdf.org/MolI/topomt/issues/179) retain their
+separate relation and localization scopes.
+
+The prediction ran in 17.32 s at 164,872 KiB peak RSS. Verification
+with both backends took 48.82 s at 188,996 KiB. Both used one pinned
+CPU and one numerical thread. Forty-seven focused tests passed
+with the standalone Rust library available in isolated scratch.
+Ruff, focused mypy and both offline indexes passed. The strict
+Sphinx HTML build verified the two downloads with notebook
+execution disabled.
+
 **Nonaxial chamber alternatives, 22 December 2026.** The
 [admission controls](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
 verify that several east cuts independently delimit a connected center with

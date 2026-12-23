@@ -52,6 +52,10 @@ both select 2.500 Å here. In the [lateral-offset series](../chamber_with_latera
 each matched the reference in only two of six controls with competing necks.
 The measured window alternatives remain available for interpretation.
 
+The [competing-neck control](nonaxial_window_selection.md) tests a
+two-scale criterion on a bent arm with a deliberately narrower distal
+section. It measures how much of the arm a cut at that neck adds.
+
 ## Reproduce the comparison
 
 Run the [registered protocol](nonaxial_admission_protocol.md) with the two strict
@@ -76,4 +80,5 @@ python -m devtools.benchlab.nonaxial_window_profile window_profile.json.gz
 nonaxial_admission_protocol
 nonaxial_wall_control_protocol
 nonaxial_profile_protocol
+nonaxial_window_selection
 ```
