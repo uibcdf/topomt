@@ -42,6 +42,8 @@ a unique choice on the supplied straight leg of the bent arm.
 Automatic registration of a general nonaxial chamber still
 requires transfer to different layouts and checks on ambiguous
 multi-window parents.
+The [paired-aperture control](paired_apertures.md) tests that scope
+with two cuts on the same arm.
 
 ## Reproduce the study
 
@@ -64,4 +66,5 @@ python -m devtools.benchlab.ranked_window checks.json.gz --verify predictions.js
 :hidden:
 
 ranked_window_protocol
+paired_apertures
 ```

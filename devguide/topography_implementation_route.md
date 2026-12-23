@@ -24,6 +24,12 @@ features. Track the evidence by family and capability in the
 | 4 | Dry relief and mixed interfaces | Qualify positive-area dry adjacency and the localization of outward surface relief on a reserved protrusion and a buried dry control. Verify local extent before registering a convexity. For a mixed interface, recover the supported patch and identified participants, using a control where geometric banks and molecular participants differ. The habitat of the probe center, structural contact and probe-body reach keep their own supports throughout. | [Dry validation](DFND/validation_plan.md) · [Native catalogue](DFND/feature_catalog.md) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
 | 5 | Chemical and molecular use | Read the wall polarity with the contributing atoms, weights and method declared. Check a separate pose's contacts and occupancy against independent references. After the synthetic phase, test whether verified accessibility adds information about observed fragment occupation beyond volume and a detector score. | [#151](https://git.uibcdf.org/MolI/topomt/issues/151) · [#39](https://git.uibcdf.org/MolI/topomt/issues/39) · [#191](https://git.uibcdf.org/MolI/topomt/issues/191) |
 
+The [paired-aperture study](../docs/content/benchlab/synthetic/chamber_with_four_windows/paired_apertures.md)
+adds an ambiguity control and a failed positive control for delivery 1.
+The ranking abstains even when the areas of the two designated
+windows separate. Keep the competing physical extents available from
+the parent and review the selector before any wider admission.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

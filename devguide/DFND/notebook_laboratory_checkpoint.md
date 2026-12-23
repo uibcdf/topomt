@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Paired apertures in one bent arm.** The [matched
+study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/paired_apertures.md)
+fixes the ranked-window rule before repeating the local geometry
+at 7.5 and 17.5 Å. The repeated windows have identical shoulders,
+area bounds and volume certificates. The selector abstains.
+After widening the remote window it still abstains. The smaller
+10 Å neck has a contrast interval that overlaps zero in both
+variants. The 20 Å neck retains its cross-section while its
+contrast changes sign from −0.13582 to +0.02303 Å³. The predicted
+unique admission therefore fails in the matched control.
+The prediction took 50.10 s at 166,648 KiB peak RSS on one worker.
+Both strict backends and the independent checker agree on the
+two cuts in each variant. The public evaluation on the parent
+Channel returns two extents in both variants and a common volume
+of 41.15334 Å³. The disputed volume increases from 11.54077 Å³
+to 12.26981 Å³ after the remote edit. Verification took
+118.38 s at 209,236 KiB for the repeated aperture and 126.75 s
+at 210,760 KiB for the remote edit, with one worker per run.
+The targeted Python 3.14 run passed 53 tests with the standalone
+Rust library. Ruff, focused mypy and the offline indexes also
+passed. Full CI remains for the next validation checkpoint.
+Review the single-diameter rule and its use across serial necks
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) before
+expanding Chamber registration under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+
 **Area ranking on a reserved extended arm.** The [new bent-arm
 replay](../../docs/content/benchlab/synthetic/chamber_with_four_windows/ranked_window.md)
 freezes the rule suggested by the moved-window panel. It chooses
