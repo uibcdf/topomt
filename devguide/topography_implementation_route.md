@@ -61,6 +61,12 @@ the physical boundary patches through the split in the shallow well.
 Use these cases as controls on any proposed catalogue refinement that
 interprets fragmentation or loss of open volume as evidence of trapping.
 
+The [bowl and groove comparison](../docs/content/benchlab/synthetic/open_depression_depth.md)
+adds entry depth and lateral spans measured on a fixed physical frame.
+Its shallow countercontrol has a registered aperture at 2.2 Å even
+though all 13 fixed lines miss it. Any candidate morphology based on
+directional accessibility must preserve this distinction.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

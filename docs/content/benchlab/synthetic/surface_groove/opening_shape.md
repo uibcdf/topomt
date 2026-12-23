@@ -89,6 +89,10 @@ tube. A general rule for `Groove` still needs independent controls,
 including depressions with varying depth, curvature and partial cover.
 The current labels stay as reported by the method.
 
+The [two bowls and groove study](../open_depression_depth.md) adds
+physical entry depths and spans below the upper openings. It also
+shows a small off-axis opening missed by all 13 fixed lines.
+
 The measurements use the steric models received by the public queries.
 For the tube the molecular reader gives an argon radius one binary64 step
 above that of the stored reference. The original path passes on both

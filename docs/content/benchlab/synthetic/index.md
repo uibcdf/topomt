@@ -92,6 +92,8 @@ two_openings_pinhole/index
 void_with_island/index
 surface_depressions_with_interior_bypass/index
 surface_shelf_to_core/index
+surface_bowl_shallow_d2/index
+surface_bowl_deep_d6/index
 surface_groove/index
 pathological_thin_tube_r20/index
 pathological_thin_tube_r25/index
@@ -175,6 +177,8 @@ Volume definitions and precision <volume_measurements>
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | Every fitting center within a 16 × 4 Å footprint between the middle and upper layers can escape vertically throughout the 1.4–2.2 Å probe interval. [Compare the tube and both lattices](local_exits_and_walls.md). |
+| [Shallow surface bowl](surface_bowl_shallow_d2/index.md) | Can a mouth survive when the axis and adjacent sampled lines are blocked? | An off-axis witness confirms the remaining mouth at 2.2 Å. |
+| [Deep surface bowl](surface_bowl_deep_d6/index.md) | How do depth and sideways room change with the probe radius? | A central path reaches 4.004 Å at 1.4 Å and 3.189 Å at 2.2 Å. The x and y spans remain similar. |
 | [Thin tube with a 2.0 Å nominal radius](pathological_thin_tube_r20/index.md) | What access remains when atoms already obstruct the axis? | At 0.05 Å three regions reach 21 openings. The upper terminal faces are covered. |
 | [Very narrow tube](pathological_thin_tube_r25/index.md) | Can the probe still traverse the tube when its axis is blocked? | An end-to-end route survives at 0.5 Å. At 0.7 Å the five remaining regions are enclosed. |
 | [Thin tube with a 3.0 Å nominal radius](pathological_thin_tube_r30/index.md) | When does axial passage give way to enclosed regions? | A two-ended channel at 0.4 and 0.7 Å gives way to three voids at 1.4 Å. |

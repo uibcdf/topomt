@@ -52,6 +52,30 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Vertical entry depth and sampled openings.** BenchLab now includes
+the original shallow and deep bowls. The [three-system comparison](../../docs/content/benchlab/synthetic/open_depression_depth.md)
+uses exact rays at 13 construction positions for 1.4 and 2.2 Å.
+At 1.4 Å the central depth is 0.855 Å for the shallow bowl,
+4.004 Å for the deep bowl and 3.041 Å for the groove. The two bowls
+give comparable lateral spans in x and y, while the groove spans
+21.498 Å along x and 3.498 Å along y. At 2.2 Å the shallow bowl
+excludes every fixed roof sample. An independently checked
+off-axis mouth representative still has a 0.09457 Å vertical
+path, and both strict backends give the same public parent and
+mouth there. The six captures agree on wet and dry signatures.
+Keep a missing sampled exit separate from closure in the
+[#178](https://git.uibcdf.org/MolI/topomt/issues/178) studies.
+The entry depth and spans depend on the sampling frame. A general
+morphology refinement still needs a curved or partially covered
+control and a method for selecting spatial directions.
+
+One-CPU runs took 6.87 s for the shallow bowl, 13.03 s for the deep
+bowl and 9.57 s for the groove. Peak RSS was 306,508, 361,964 and
+340,112 KiB respectively. The comparison used the same SciPy/Qhull
+configuration and standalone Rust library as the open-volume study
+below. The directed suite passed 35 tests in Python 3.14. Full CI
+remains for the next validation checkpoint.
+
 **Open volume and physical mouth ancestry.** The
 [groove and shallow well study](../../docs/content/benchlab/synthetic/surface_groove/open_volume_ancestry.md)
 adds a 1.8 Å cut to the original 1.4 and 2.2 Å models. Both

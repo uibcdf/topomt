@@ -304,3 +304,17 @@ each opening in both adjacent cuts, so the two surviving outlets
 can be linked to their original common outlet by geometry.
 An open component split remains separate evidence from closure,
 and escape data alone leave the morphological refinement open.
+
+## Entry depth on the two bowls and the groove
+
+The [independent ray comparison](../../docs/content/benchlab/synthetic/open_depression_depth.md)
+adds two catalogue bowls to the morphology controls. The deeper
+bowl has a greater axial entry depth and comparable x and y spans
+at its central measurement position. The groove has an
+intermediate depth and a distinctly elongated lateral span.
+At 2.2 Å the shallow bowl retains a free off-axis vertical path
+despite all 13 fixed roof attempts being excluded. The public
+mouth guides the selection of the exact witness. The all-atom
+ray and hull checks establish the free segment independently.
+For any directional or sparse study, retain the witness coverage,
+the geometry of the sampling frame and its unresolved extent.
