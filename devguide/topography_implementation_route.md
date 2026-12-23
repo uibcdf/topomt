@@ -67,6 +67,15 @@ Its shallow countercontrol has a registered aperture at 2.2 Å even
 though all 13 fixed lines miss it. Any candidate morphology based on
 directional accessibility must preserve this distinction.
 
+The [matched covered groove](../docs/content/benchlab/synthetic/partly_covered_groove/index.md)
+holds the original floor and side walls fixed. The added roof
+requires a detour and shifts the opening area, while the limiting
+fit and escape radii coincide at the selected station. The
+compatibility query changes from `Groove` to `Cleft` at 1.2 Å
+as the buriedness increases from 6 to 13 graph steps. Preserve
+physical depth, lateral shape, coverage and trapping as separate
+observations before revisiting the public refinement.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

@@ -52,6 +52,35 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**A covered stretch of the same groove.** The
+[matched comparison](../../docs/content/benchlab/synthetic/partly_covered_groove/index.md)
+adds 12 atoms on the original upper hull and retains the original
+floor and walls. Any exit from the covered station must advance
+more than 4.5 Å in x. A verified two-segment exit remains available
+whenever the probe fits there, up to the common limit of 1.47410 Å.
+From a positive-volume prism the roof replaces upward access with
+a detour throughout the received 1.2–1.4 Å interval. Both strict
+backends agree on the wet and dry signatures. Each capture has one
+`Pocket` with one original mouth, followed across the two probes.
+The two planar integrations agree on the original hull bands and
+show a decrease in mouth area of 42.63% and 43.41%.
+
+The compatibility catalogue's principal `Groove` becomes
+`Cleft` as buriedness changes from 6 to 13 with the same floor.
+This isolates a sensitivity of graph-step depth to a roof and
+provides a check on the historical
+[one-mouth refinement](taxonomy_architecture_decision.md#one-mouth-morphology).
+Compare a curved furrow and a deep depression with opposing walls
+before proposing a general geometric refinement under
+[#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The one-worker replay took 65.05 s at 370,180 KiB peak RSS
+including both strict backends and the local-capacity diagnostic.
+It used the original SciPy/Qhull path and the standalone Rust
+library recorded for the open-volume replay below.
+The directed Python 3.14 suite passed 44 tests. Ruff, scoped
+mypy and both offline indexes passed. Full CI remains for the
+next validation checkpoint.
+
 **Vertical entry depth and sampled openings.** BenchLab now includes
 the original shallow and deep bowls. The [three-system comparison](../../docs/content/benchlab/synthetic/open_depression_depth.md)
 uses exact rays at 13 construction positions for 1.4 and 2.2 Å.

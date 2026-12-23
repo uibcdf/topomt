@@ -318,3 +318,15 @@ mouth guides the selection of the exact witness. The all-atom
 ray and hull checks establish the free segment independently.
 For any directional or sparse study, retain the witness coverage,
 the geometry of the sampling frame and its unresolved extent.
+
+## Covering one end of the same groove
+
+The [matched groove comparison](../../docs/content/benchlab/synthetic/partly_covered_groove/index.md)
+covers the complete upper boundary through x = −3.5 Å and
+checks a positive-volume open prism below it. The verified detour
+has a minimum clearance equal to the fit clearance at the covered
+station. Both strict backends recover one connected parent with one
+physical opening at both radii and follow it by spatial inclusion.
+The local-capacity query changes its principal shape label when the
+roof increases the graph-step depth. Retain this control alongside
+the collared well, where a route really is lost before fit.

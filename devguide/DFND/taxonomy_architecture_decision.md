@@ -83,6 +83,26 @@ complement the escape result. Fractions, projections, angular maps and probe-siz
 inform interpretation. None supplies a universal promotion threshold.
 Routine DFND incurs no new work.
 
+#### One-mouth morphology
+
+Retain three questions for [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+A trapping interval at a point requires a probe that still fits
+there after all continuous routes to the hull are lost. A groove
+candidate is an elongated furrow with opening exposure distributed
+along its course. A cleft candidate has appreciable physical depth
+and opposing walls. Those walls can belong to the same dry body.
+A shallow basin can remain under the generic open-concavity
+description. Local-capacity names use the current ratios and graph-step
+thresholds described in the [method chapter](../../docs/content/dfnd/classification.md#morphological-refinement).
+Those metrics remain inspectable alongside the physical measurements.
+
+The [matched roof control](../../docs/content/benchlab/synthetic/partly_covered_groove/index.md)
+keeps one physical opening, adds a mandatory detour and raises the
+native buriedness. At the checked station the detour remains
+available whenever the probe fits. Use that case to test which
+observations warrant a refinement and where a local covered stretch
+belongs in the parent characterization.
+
 #### Evidence for the catalogue review
 
 The [paired lattices](paired_lattice_route_coverage_results.md) both have

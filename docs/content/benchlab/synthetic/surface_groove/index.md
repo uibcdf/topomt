@@ -86,6 +86,10 @@ The [open-volume study](open_volume_ancestry.md) follows the original
 Pocket through three probe sizes and compares its surviving volume and
 physical opening ancestry with the shallow well.
 
+The [partly covered version](../partly_covered_groove/index.md)
+adds a roof without moving the original atoms. It follows the
+detour from below the roof to the surviving mouth.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 
