@@ -72,6 +72,10 @@ signs. This is an exploratory observation made after the frozen
 comparison. A new geometry with a relocated window and a
 competing neck can test whether it predicts a boundary.
 
+The [matched moved-window study](relocated_window.md) fixes that
+length in advance and compares the former window, the relocated
+window and the competing distal neck.
+
 ## Reproduce the comparison
 
 Freeze predictions before running the score and independent
@@ -93,4 +97,5 @@ python -m devtools.benchlab.nonaxial_window_selection checks.json.gz --verify pr
 :hidden:
 
 nonaxial_window_selection_protocol
+relocated_window
 ```

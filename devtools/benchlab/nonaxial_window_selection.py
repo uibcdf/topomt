@@ -190,6 +190,51 @@ def _positive_difference(a: Interval, b: Interval) -> list[str]:
     return list(map(str, (max(F(0), a[0] - b[1]), max(F(0), a[1] - b[0]))))
 
 
+def check_cuts(
+    source: Model,
+    box: Box,
+    paths: dict,
+    necks: dict,
+    positions: set[F],
+    backends: tuple[str, ...],
+) -> dict:
+    """Verify nested east cuts and score their volumes against the reference box."""
+    core, bend = paths['turned'][:2]
+    fractions = tuple(sorted((x - core[0]) / (bend[0] - core[0]) for x in positions))
+    topo, capture, rows = admission._predictions(
+        source, paths, necks, backends[0], fractions=fractions
+    )
+    for backend in backends[1:]:
+        _, other_capture, other_rows = admission._predictions(
+            source, paths, necks, backend, fractions=fractions
+        )
+        if capture != other_capture or [
+            admission.joint._pack(row[2]) for row in rows
+        ] != [admission.joint._pack(row[2]) for row in other_rows]:
+            raise ArithmeticError('Native chamber partitions differ across backends')
+    result = admission._evaluate(source, box, topo, rows, core)
+    checked = result['candidates']
+    target = necks['east'][0]
+    (reference,) = [row for row in checked if F(row['east_plane_nm']) == target]
+    if 'reference_volume_nm3' not in reference:
+        raise ArithmeticError('The registered chamber cut lacks verified support')
+    target_volume = _interval(reference['reference_volume_nm3'])
+    for row in checked:
+        x = F(row['east_plane_nm'])
+        if 'reference_volume_nm3' not in row:
+            continue
+        volume = _interval(row['reference_volume_nm3'])
+        row.update(
+            missed_nm3=_positive_difference(target_volume, volume)
+            if x < target
+            else ['0', '0'],
+            excess_nm3=_positive_difference(volume, target_volume)
+            if x > target
+            else ['0', '0'],
+        )
+    return dict(original_mouths=capture['mouths'], **result)
+
+
 def _diameter_contrast(source: Model, stations: list[str], cache: dict) -> list[dict]:
     """Describe a larger post hoc neighborhood around the compatible stations."""
     length = 2 * source.probe
@@ -231,7 +276,7 @@ def evaluate(predictions: Path, backends: tuple[str, ...]) -> dict:
     if guess['source_sha256'] != source.digest:
         raise ValueError('The frozen prediction used a different held-out geometry')
     box, paths, necks = landmarks('far_elbow')
-    core, bend = paths['turned'][:2]
+    core = paths['turned'][0]
     path_checks = paths_are_free(source, paths)
     chord_free = segment_is_free(source, core, paths['turned'][-1])
     unchanged = changed_balls_clear_box(base, source, box)
@@ -243,36 +288,8 @@ def evaluate(predictions: Path, backends: tuple[str, ...]) -> dict:
     positions = {target, DISTAL}
     if guess['selected_nm'] is not None:
         positions.add(F(guess['selected_nm']))
-    fractions = tuple(sorted((x - core[0]) / (bend[0] - core[0]) for x in positions))
     start = perf_counter()
-    topo, capture, rows = admission._predictions(
-        source, paths, necks, backends[0], fractions=fractions
-    )
-    for backend in backends[1:]:
-        _, other_capture, other_rows = admission._predictions(
-            source, paths, necks, backend, fractions=fractions
-        )
-        if capture != other_capture or [
-            admission.joint._pack(row[2]) for row in rows
-        ] != [admission.joint._pack(row[2]) for row in other_rows]:
-            raise ArithmeticError('Native chamber partitions differ across backends')
-    result = admission._evaluate(source, box, topo, rows, core)
-    checked = result['candidates']
-    (reference,) = [row for row in checked if F(row['east_plane_nm']) == target]
-    target_volume = _interval(reference['reference_volume_nm3'])
-    for row in checked:
-        x = F(row['east_plane_nm'])
-        if 'reference_volume_nm3' not in row:
-            continue
-        volume = _interval(row['reference_volume_nm3'])
-        row.update(
-            missed_nm3=_positive_difference(target_volume, volume)
-            if x < target
-            else ['0', '0'],
-            excess_nm3=_positive_difference(volume, target_volume)
-            if x > target
-            else ['0', '0'],
-        )
+    result = check_cuts(source, box, paths, necks, positions, backends)
     _, _, calibration_necks = landmarks('near_elbow')
     calibration = cases['near_elbow']['selected_nm']
     held_out = guess['selected_nm']
@@ -295,7 +312,6 @@ def evaluate(predictions: Path, backends: tuple[str, ...]) -> dict:
         prediction_sha256=sha256(payload).hexdigest(),
         model_sha256=source.digest,
         backends=list(backends),
-        original_mouths=capture['mouths'],
         paths_free=path_checks,
         chord_free=chord_free,
         same_reference_box=unchanged,

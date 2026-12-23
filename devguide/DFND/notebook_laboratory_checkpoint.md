@@ -47,6 +47,28 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**A moved window and a separate neck, 22 December 2026.**
+The [matched bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/relocated_window.md)
+freeze the one-probe-diameter rule before moving the reference
+window to 5 Å and changing only the distal neck at 7.5 Å. The
+rule excludes the distal cut in both variants and retains the
+old and moved windows. The uniform tube also gives no selection.
+The independent checker verifies the same four original mouths
+and five surviving pieces on each of the six cuts. Both native
+backends agree with the checked results. The old cut loses
+6.72682 Å³ of the 32.62512 Å³ reference chamber in both variants.
+The distal cut adds 2.28980 Å³ with the original neck and
+1.21702 Å³ with the narrower neck. The prediction took 21.06 s
+at 164,748 KiB peak RSS. Verification took 160.98 s at
+210,192 KiB. Each phase used one pinned CPU and one numerical
+thread. The targeted Python 3.14 run passed 44 tests with the
+standalone Rust library. Ruff, focused mypy, the offline
+indexes and the strict HTML build with notebook execution disabled
+also passed. The full suite and CI remain for the next validation
+checkpoint. Report the alternatives through [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+and keep automatic nonaxial chamber registration under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+
 **A chamber window and a competing distal neck, 22 December 2026.**
 The [reserved bent arm](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_window_selection.md)
 has a smaller section at 5 Å, downstream of the independently
@@ -57,9 +79,8 @@ reference chamber volume. The frozen two-scale rule retains both
 extents. The short local models coincide between the calibration
 window and a uniform tube. A diagnostic at one probe diameter
 gives opposite inward–outward volume contrasts at the two
-held-out cuts. Register that scale prospectively on a geometry
-with a moved window and competing neck before using the sign as
-an admission criterion. [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
+held-out cuts. The moved-window experiment above tests that
+scale prospectively. [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
 and [#179](https://git.uibcdf.org/MolI/topomt/issues/179) retain their
 separate relation and localization scopes.
 
