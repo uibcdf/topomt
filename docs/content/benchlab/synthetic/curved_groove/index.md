@@ -15,7 +15,8 @@ atom in the carved layers.
 {download}`Frozen PDB <input.pdb>` · [Compare both depressions](local_sections.md) ·
 [Infer the sections from DFND](inferred_frame.md) ·
 [Measure the facing walls](opposing_walls.md) ·
-[Follow wall pairs and enclosed volume](wall_extent.md)
+[Follow wall pairs and enclosed volume](wall_extent.md) ·
+[Compare the inferred paths around the bend](recovered_bends.md)
 
 ```{toctree}
 :hidden:
@@ -24,4 +25,5 @@ local_sections
 inferred_frame
 opposing_walls
 wall_extent
+recovered_bends
 ```

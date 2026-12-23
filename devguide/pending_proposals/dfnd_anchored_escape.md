@@ -404,3 +404,16 @@ The comparison supports measuring the walls and access even when the
 whole course cannot be observed through its aperture. Qualification
 beyond the planar-mouth controls, including scale selection, remains
 open.
+
+## A collision-free route can cut across a bend
+
+The [matched course comparison](../../docs/content/benchlab/synthetic/curved_groove/recovered_bends.md)
+retains the full interior witness trace and checks each leg against
+the independent construction. A bounded shortcut displacement
+preserves the well-recovered deep trace at 1.6 Å. The shallow cuts
+need better initial interior witnesses for a representative course.
+The deep cut at 1.4 Å remains unresolved in the observer while the
+strict result retains its registered component and opening. Both
+corner openings also retain their public identities. Their geometry
+lies beyond the rectangular-plane frame. Keep these controls for the
+next frame and witness qualification.

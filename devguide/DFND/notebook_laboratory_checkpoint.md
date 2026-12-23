@@ -52,6 +52,28 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Check whether an inferred route preserves the bend.** The
+[course comparison](../../docs/content/benchlab/synthetic/curved_groove/recovered_bends.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) measures
+complete projected coverage on each construction leg. At 1.6 Å
+in the deep bend the original interior trace covers 99.1% of the
+diagonal leg within one probe radius. The longest free shortcuts
+reduce this to 24.8%. Limiting trace displacement to half a probe
+radius retains 99.0% with nine vertices instead of fifteen. The
+shallow traces already deviate before shortcuts. The deep cut at
+1.4 Å remains unresolved at 92.0% projected witness span.
+
+The aperture route covers the matched bends at both radii on the
+two-radius tolerance. The corner cavity retains one public pocket
+and mouth at its two cuts. The rectangular-plane observer abstains
+on the oblique single-face and the three-face openings. Qualify a
+frame with local physical boundary support before applying the
+course observer to those geometries. Retain the separate unresolved
+witness-coverage and geometric-representation outcomes. The serial
+replay took 39 s and 253 MiB peak RSS and reproduced the archive
+byte for byte. The directed suite passed 28 tests. Ruff, scoped mypy,
+the offline indexes and the isolated MyST render passed.
+
 **Recover the hidden course from interior witnesses.** The
 [partial-roof follow-up](../../docs/content/benchlab/synthetic/partly_covered_groove/interior_course.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) builds a

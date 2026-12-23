@@ -123,13 +123,22 @@ def _visibility(
     return selected, trials
 
 
-def _simplify(path: list[Point], geometry) -> list[Point]:
+def _simplify(
+    path: list[Point], geometry, *, max_displacement: F | None = None
+) -> list[Point]:
     kept = [path[0]]
     i = 0
     while i < len(path) - 1:
+        # Distance to a closed chord is convex. A bound at every vertex
+        # also bounds the displacement from every intervening trace edge.
         i = next(
             j
             for j in range(len(path) - 1, i, -1)
+            if max_displacement is None
+            or all(
+                squared(p, _closest(p, path[i], path[j])) <= max_displacement**2
+                for p in path[i + 1 : j]
+            )
             if geometry.path_is_clear([kept[-1], path[j]])
         )
         kept.append(path[i])
@@ -137,7 +146,7 @@ def _simplify(path: list[Point], geometry) -> list[Point]:
 
 
 def infer_course(
-    model: Model, geometry, graph: dict, component: dict
+    model: Model, geometry, graph: dict, component: dict, *, retain_trace: bool = False
 ) -> tuple[list[Point], Point | None, dict]:
     """Propose a longitudinal route using only strict interior DFN witnesses."""
     (opening_id,) = component['opening_ids']
@@ -182,7 +191,11 @@ def infer_course(
                 status='unresolved_witness_graph', vertices=len(points), trials=trials
             ),
         )
-    route = _simplify([points[i] for i in selected], geometry)
+    trace = [points[i] for i in selected]
+    route = _simplify(trace, geometry)
+    intermediate = (
+        {'witness_trace_nm': [list(map(str, p)) for p in trace]} if retain_trace else {}
+    )
     return (
         route,
         inward,
@@ -193,6 +206,7 @@ def infer_course(
             trials=trials,
             witness_path_nodes=len(selected),
             **measure(model, route),
+            **intermediate,
         ),
     )
 
