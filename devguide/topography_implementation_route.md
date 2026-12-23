@@ -47,6 +47,12 @@ At still larger radii both contain a checked enclosed interlayer
 region while the lower center is excluded. Use the independently
 checked volumes and opening areas in the interpretation before
 assigning a trapping verdict to a whole feature.
+The [well volume partition](../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
+now follows the original Pocket and a separately selected void
+across radii. Its public balance identifies open, enclosed and
+lost-fit fractions on the same starting support. Whole-feature
+classification can use that evidence together with the spatial
+distribution of exits.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

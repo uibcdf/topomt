@@ -882,6 +882,11 @@ shows all three situations as the probe grows.
 The [volume balance](../dfnd/measurements.md#center-volume-and-exterior-access)
 integrates every region of a captured `shared_faces` result on demand.
 For a large selection this can take longer than finding the features.
+The [matched-well sweep](../benchlab/synthetic/matched_well_collar/volume_partition.md)
+uses the balance at several radii. To follow a particular starting
+feature, it sums only its verified descendants. The fraction of the
+starting volume that loses fit differs from the fraction that still
+fits but loses its exit.
 
 ## Can I place the probe at the centroid?
 

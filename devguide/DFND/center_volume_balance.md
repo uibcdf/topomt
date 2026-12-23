@@ -91,6 +91,13 @@ and [tests](../../tests/test_center_volume_balance.py) cover the cutoff,
 two owners of a single carrier, a mixed open and enclosed system and
 the four unregistered exits of the regular tetrahedron.
 
+The [well volume partition](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
+combines these one-radius public readouts with the checked radius
+tree. Each result retains a fixed starting feature and uses the
+volumes of its descendants. An unrelated void that remains at a
+larger radius contributes nothing to a selected void that has lost
+fit.
+
 ## Shell results
 
 All eleven ball profiles passed the [replay tests](../../tests/test_shell_volume_balance.py).

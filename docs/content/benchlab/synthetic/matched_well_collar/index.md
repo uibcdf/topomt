@@ -51,6 +51,9 @@ The uniform well illustrates why the absence of trapping at one
 position is insufficient evidence for naming the whole feature.
 Compare independently verified positions, openings and volumes
 at the probe scales relevant to the intended interpretation.
+The [volume partition](volume_partition.md) follows the extent of
+the original Pocket and distinguishes closure from loss of fit
+through the later split into voids.
 
 ## Replay the matched wells
 
@@ -73,4 +76,5 @@ python -m devtools.benchlab.well_collar collar collar.json.gz --rust-library "$d
 :hidden:
 
 protocol
+volume_partition
 ```

@@ -52,6 +52,28 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Volume of the selected well as the probe grows.** The
+[new volume partition](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
+joins public center-volume balances and independently checked
+inclusions across five radii. Its denominator is the original
+Pocket. At 1.171875 Å the uniform well keeps 20.8437% open.
+The collared well keeps 18.7177% enclosed. At 1.328125 Å both
+have two enclosed descendants, with 3.5564% and 2.7264% of the
+starting volumes respectively. Selecting the upper void at that
+radius gives a separate scope. It loses all fit at 1.484375 Å
+in the collared well while its sibling remains. Both display
+`VOI-1` at their respective captures, making this a useful control
+for proof-based ancestry. Python and Rust agree with the
+independent all-atom bounds and the volume witnesses. The
+uniform and collared runs took 99.17 and 99.15 s at 204,340
+and 208,000 KiB peak RSS, with one worker per model. Use this
+support-scoped evidence in the wet family study under
+[#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The Python 3.14 panel passed 35 directed tests with the standalone
+Rust library. Ruff, scoped mypy, the offline indexes and strict
+Sphinx HTML with notebook execution disabled passed. Full CI
+remains for the next validation checkpoint.
+
 **One-mouth wells with matched centers.** The [new collar
 control](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
 advances [wet family interpretation](../topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)

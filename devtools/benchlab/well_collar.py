@@ -162,12 +162,17 @@ def _observe_anchors(parent, source: Model, case: str, backend: str) -> dict:
     return profiles
 
 
-def _observe_captures(source: Model, case: str, checks: dict, backend: str) -> dict:
-    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+def build_network(source: Model) -> DelaunayFlowNetwork:
+    """Build the common substrate from the exact benchmark coordinates and radii."""
+    return DelaunayFlowNetwork.from_coordinates_and_radii(
         puw.quantity([[float(x) for x in a.center] for a in source.atoms], 'nm'),
         puw.quantity([float(a.radius) for a in source.atoms], 'nm'),
         atom_indices=[a.source_id for a in source.atoms],
     )
+
+
+def _observe_captures(source: Model, case: str, checks: dict, backend: str) -> dict:
+    network = build_network(source)
     captures = []
     profiles = {}
     for probe in (*CHECKED_PROBES, FULL):

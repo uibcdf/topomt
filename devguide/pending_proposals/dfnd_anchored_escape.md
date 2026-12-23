@@ -284,3 +284,11 @@ excluded at the exact closure threshold while an interlayer
 anchor remains enclosed. The measured public volumes and opening
 assignments agree with the independent all-atom reference.
 A whole-feature interpretation needs evidence over its support.
+
+The [volume partition](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
+measures that support for the starting Pocket. At 1.171875 Å
+the uniform well retains 20.84% of its initial volume with
+ocean access. The collared well retains 18.72% as enclosed
+volume. Its upper void later loses all fit while the lower
+sibling persists. Fixed denominators and verified inclusion
+witnesses separate these observations from fixed-anchor access.
