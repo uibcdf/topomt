@@ -52,6 +52,29 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**One-mouth wells with matched centers.** The [new collar
+control](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+advances [wet family interpretation](../topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The exact fixed-center escape thresholds are 1.25 Å for the uniform
+well and 1.09375 Å with the collar. The lower fit limit is still
+1.25 Å in both. At 1.171875 Å the registered uniform `Pocket`
+has one mouth and a volume of 0.98466 Å³. The collared `Void`
+has no mouth and a volume of 0.73933 Å³. At 1.328125 Å both
+lower centers overlap atoms and both interlayer anchors remain
+in one of two independently verified voids. Each variant is fully
+dry at 1.5625 Å. The public sample at exact uniform closure
+keeps the lower contact and interlayer enclosure distinct.
+Python and Rust agreed on the two six-radius profiles, checked
+incidences, dry signatures and measurements. The uniform and
+collared runs took 59.42 and 58.76 s at 208,384 and 199,472 KiB
+peak RSS, with one worker per model. Use this control before
+inferring a whole-feature trapping verdict from a single anchor.
+The targeted Python 3.14 run passed 72 tests with the standalone
+Rust library. Ruff, scoped mypy, offline indexes and strict
+Sphinx HTML with notebook execution disabled passed. Full CI
+remains for the next validation checkpoint.
+
 **Multiscale window transfer and saved Chamber readback.** The
 [multiscale study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_scales.md)
 requires positive connected-volume contrast at one and two probe

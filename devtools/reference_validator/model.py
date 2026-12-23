@@ -103,7 +103,7 @@ def decode_point(value: object) -> tuple[Fraction, Fraction, Fraction]:
     return point([decode_scalar(v) for v in value])
 
 
-def record_digest(record: dict[str, Any]) -> str:
+def record_digest(record: dict[str, Any] | list[Any]) -> str:
     """Hash canonical JSON content, including all scientific context fields."""
     payload = json.dumps(
         record,

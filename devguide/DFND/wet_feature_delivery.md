@@ -662,6 +662,11 @@ Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) and
 separates trapping, loss of fit and unresolved evidence at the selected
 positions in the opened shell, well, groove and flask controls.
 The thin tube links midpoint enclosure to one of four surviving voids.
+The [matched collar study](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+separates a change in mouth closure from a change in fit. It returns
+opening areas and checked enclosed volumes by public feature ID and
+shows that an excluded anchor can coexist with a nearby trapped
+region on reprobe.
 
 The [boundary passage study](boundary_passage.md) connects public
 parents to chosen ends in the thin tube, complete lattice and separated

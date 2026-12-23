@@ -274,3 +274,13 @@ The [cover tests](../../tests/test_escape_cover.py) retain a known trap
 and exercise incomplete budgets. Keep #178 open for support and
 interpretation alongside the wall comparison in #180. The uniform
 radius proof cannot be applied unchanged to heterogeneous atoms.
+
+## Matched closure and fit loss
+
+Both [matched wells](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+start with one open parent. At the same larger probe one closes
+and one stays open. In the uniform well, the lower anchor is
+excluded at the exact closure threshold while an interlayer
+anchor remains enclosed. The measured public volumes and opening
+assignments agree with the independent all-atom reference.
+A whole-feature interpretation needs evidence over its support.

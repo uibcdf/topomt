@@ -448,6 +448,10 @@ means the probe touches or overlaps an atom at the starting position.
 That alone tells us nothing about closure of the exits. The
 [probe scale guide](../dfnd/scale_and_dynamics.md#escape-from-one-fixed-position)
 explains how to read the two limits and the IDs in each sample.
+The [matched wells](../benchlab/synthetic/matched_well_collar/index.md)
+follow two positions in the same one-mouth feature. One position
+can become excluded while the other stays in a measurable enclosed
+region. Read each profile as evidence about its own position.
 
 ## How deep is a pocket, and what if there is no exit?
 

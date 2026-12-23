@@ -39,6 +39,15 @@ localization criterion. For delivery 3, the
 checks reloading the parent and replaying its competing extents with
 the original identities and volume bounds under a different unit policy.
 
+For delivery 2, the [matched-well study](../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+separates mouth closure from fit loss at a pair of anchors.
+Both geometries start as one-mouth `Pocket` features. At the
+same larger probe, one stays open and one becomes a `Void`.
+At still larger radii both contain a checked enclosed interlayer
+region while the lower center is excluded. Use the independently
+checked volumes and opening areas in the interpretation before
+assigning a trapping verdict to a whole feature.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

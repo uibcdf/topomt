@@ -99,6 +99,7 @@ pathological_thin_tube_r30/index
 thin_tube_r35/index
 pathological_two_balls/index
 blind_well_d6_r6/index
+matched_well_collar/index
 pathological_patchy_sphere/index
 nested_spheres/index
 solid_ball_control/index
@@ -180,6 +181,7 @@ Volume definitions and precision <volume_measurements>
 | [Thin tube with a 3.5 Å nominal radius](thin_tube_r35/index.md) | Does widening the tube preserve the through-path at 1.4 Å? | A two-ended channel at 1.4 Å gives way to four voids at 1.7 Å. |
 | [Gap between two solid balls](pathological_two_balls/index.md) | How does the free space between two bodies meet their joint hull? | Four side contacts belong to one connected opening across 17 hull planes. |
 | [Shallow blind well](blind_well_d6_r6/index.md) | How does a shallow pocket lose connected access as the probe grows? | One `Pocket` at 1.4 Å gives way to two at 2.2 Å. |
+| [Well with a narrowed mouth](matched_well_collar/index.md) | Can a probe lose fit at one point while an enclosed region remains nearby? | Matched atomic centers, exact closure and fit limits, independent topology and public feature readback. |
 | [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | How do openings in a sparse hemisphere change with probe radius? | Four openings close and one splits. The shell interior stays connected. |
 | [Concentric shells](nested_spheres/index.md) | How does a growing probe affect the core and the gap between shells? | The core stays enclosed as the former intershell region divides into 69 separate voids. |
 | [Solid ball control](solid_ball_control/index.md) | At what tested radius does the sampled solid exclude the probe throughout its hull? | A total of 27 free regions at 1.0 Å gives way to full exclusion at 1.4 Å. |
