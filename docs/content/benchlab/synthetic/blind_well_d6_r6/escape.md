@@ -44,6 +44,11 @@ Both new parents have a maximum depth of four interior crossings.
 The groove has the same maximum. Depth, a single direct exit and the
 number of registered mouths leave the shape of the depression open.
 
+The [volume and opening study](../surface_groove/open_volume_ancestry.md)
+follows the original well Pocket through an additional 1.8 Å cut.
+It verifies the two openings at 2.2 Å against their common physical
+ancestor on the hull.
+
 ## What about radii between the observations?
 
 For the well and the groove we can answer a stronger question. **At every

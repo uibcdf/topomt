@@ -124,11 +124,12 @@ def _check_reference(source: Model) -> dict:
 
 
 def _capture_balances(
-    source: Model, checks: dict, backend: Literal['python', 'rust']
+    source: Model, checks: dict, backend: Literal['python', 'rust'], *, anchors: dict
 ) -> tuple[dict, dict]:
     network = wells.build_network(source)
+    radii = sorted(checks)
     captures = {}
-    for radius in PROBES:
+    for radius in radii:
         query = DFNDQuery(
             probe_radius=float(radius),
             connectivity_policy='shared_faces',
@@ -139,7 +140,7 @@ def _capture_balances(
         )
         topo = _topography_from_dfnd_result(None, network, raw)
         data = getattr(topo, 'dfnd')
-        if radius == wells.BASE:
+        if radius == radii[0]:
             base = data
         ref, checked = checks[radius]
         assignment: dict = {}
@@ -189,8 +190,8 @@ def _capture_balances(
         )
     tree = probe_radius_tree(
         base,
-        puw.quantity(list(PROBES), 'nm'),
-        anchors={name: puw.quantity(list(p), 'nm') for name, p in ANCHORS.items()},
+        puw.quantity(radii, 'nm'),
+        anchors={name: puw.quantity(list(p), 'nm') for name, p in anchors.items()},
         backend=backend,
     )
     return captures, tree
@@ -288,7 +289,7 @@ def study(case: str, backends: tuple[Literal['python', 'rust'], ...]) -> dict:
     start = perf_counter()
     observations = []
     for backend in backends:
-        captures, tree = _capture_balances(source, checks, backend)
+        captures, tree = _capture_balances(source, checks, backend, anchors=ANCHORS)
         selections = {
             name: _partition(tree, captures, checks, radius, anchor)
             for name, radius, anchor in SELECTIONS

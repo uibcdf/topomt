@@ -668,6 +668,12 @@ opening areas and checked enclosed volumes by public feature ID and
 shows that an excluded anchor can coexist with a nearby trapped
 region on reprobe.
 
+The [open-depression volume study](../../docs/content/benchlab/synthetic/surface_groove/open_volume_ancestry.md)
+follows the whole original feature in the groove and the shallow well.
+It traces the later openings by boundary witness under a common
+denominator for the center volumes. Retain those controls when
+combining escape evidence with the spatial shape of a depression.
+
 The [boundary passage study](boundary_passage.md) connects public
 parents to chosen ends in the thin tube, complete lattice and separated
 gates. Passage and local confinement coexist in the thin tube even

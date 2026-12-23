@@ -54,6 +54,13 @@ lost-fit fractions on the same starting support. Whole-feature
 classification can use that evidence together with the spatial
 distribution of exits.
 
+The [open-volume and mouth ancestry study](../docs/content/benchlab/synthetic/surface_groove/open_volume_ancestry.md)
+adds the original groove and shallow well at three radii. It checks
+loss of fit against a continuous absence-of-trapping proof and follows
+the physical boundary patches through the split in the shallow well.
+Use these cases as controls on any proposed catalogue refinement that
+interprets fragmentation or loss of open volume as evidence of trapping.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results

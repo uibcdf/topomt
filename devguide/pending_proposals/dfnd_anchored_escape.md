@@ -292,3 +292,15 @@ ocean access. The collared well retains 18.72% as enclosed
 volume. Its upper void later loses all fit while the lower
 sibling persists. Fixed denominators and verified inclusion
 witnesses separate these observations from fixed-anchor access.
+
+## Open volume and mouth ancestry
+
+The [new groove and shallow-well comparison](../../docs/content/benchlab/synthetic/surface_groove/open_volume_ancestry.md)
+reuses that balance on two uniform-radius models whose continuous
+escape proofs exclude trapping. Both lose fitting center volume as
+the probe grows. The shallow well also separates into two open
+descendants. The reference checks the boundary representative for
+each opening in both adjacent cuts, so the two surviving outlets
+can be linked to their original common outlet by geometry.
+An open component split remains separate evidence from closure,
+and escape data alone leave the morphological refinement open.

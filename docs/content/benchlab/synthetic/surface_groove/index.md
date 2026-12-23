@@ -82,6 +82,10 @@ The [whole-hull study](../blind_well_d6_r6/escape.md) extends escape to
 every fitting center from 1.4 Å upwards, allowing paths in any direction.
 The midpoint loses fit at about 2.942 Å.
 
+The [open-volume study](open_volume_ancestry.md) follows the original
+Pocket through three probe sizes and compares its surviving volume and
+physical opening ancestry with the shallow well.
+
 The [system notebook](system.ipynb) shows the independent geometry. The [DFND notebook](dfnd.ipynb) checks the native graph and public features.
 {download}`Reference summary <reference_v1.json>`.
 
@@ -91,5 +95,6 @@ The [system notebook](system.ipynb) shows the independent geometry. The [DFND no
 system
 dfnd
 opening_shape
+open_volume_ancestry
 passage_banks
 ```
