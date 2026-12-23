@@ -86,6 +86,10 @@ different aspects of the geometry. Transfer to a general local
 shape criterion still needs width, depth and independently checked
 coverage of the available support.
 
+The [local shape follow-up](local_shape_and_closure.md) measures
+depth and width on the saved routes and independently certifies
+local closure in a feature with an open neighbor.
+
 ## Certify enclosed volume over a continuous radius interval
 
 The [matched wells](../matched_well_collar/index.md) have an

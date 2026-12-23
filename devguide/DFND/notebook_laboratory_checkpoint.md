@@ -52,6 +52,39 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Keep shape runs and changes in accessibility as separate evidence.**
+The [local shape and closure study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_shape_and_closure.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) reuses
+the automatically selected courses. It bounds depth and width
+over complete spans on seven controls. This recovers distinct
+local shapes in the stepped floor and distinguishes the shallow
+and deep bent cuts. The compact and transitional controls
+leave the trial unresolved. The two-direction check in the
+narrow cut separates the true transverse width from the
+longitudinal span between terminal walls.
+
+A new two-shaft lattice independently certifies closure of one
+lobe over a radius interval while its neighbor keeps an open
+path to the exterior. Public access samples agree with the
+geometric proofs. The original `Channel` has an enclosed
+`Void` descendant and an open `Pocket` descendant at the
+tested larger radii. Retain the radius, source support,
+representative course and certainty of each finding.
+The one-worker shape and closure replays took 26.5 and 4.4 s,
+with 162 and 202 MiB peak RSS, respectively. Both reproduced
+their frozen receipts byte for byte. The directed suite passed
+50 tests with two skips for the unavailable strict Rust companion.
+Ruff, scoped mypy, the offline indexes and the isolated BenchLab
+render passed. The full test suite and documentation build
+remain deferred.
+
+Before promoting local shape interpretation into the public
+catalogue, review how to represent mixed runs and abstention,
+test the stability of run boundaries at nearby probe radii
+and comparable observation depths, and check whether the
+measured runs still describe relevant parts of oblique,
+folded and partly covered features.
+
 **Use depth, width and support together when proposing a local shape.**
 The [automatic support follow-up](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_support_selection.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) selects
@@ -78,12 +111,8 @@ two checks that need the strict Rust companion. Ruff, scoped mypy,
 both offline indexes and the isolated BenchLab render passed.
 The full suite and documentation build remain deferred.
 
-Next qualify automatic depth and width measurements over the same
-inferred support. Use an independent competing-direction control
-with an elongated course that approaches the terminal walls and
-misses the true banks. Test interval certificates on an open feature
-whose other local volume stays open while one lobe is trapped.
-The current global refinement remains under maintainer review.
+The follow-up above adds automatic depth and width on the same
+inferred support and a local enclosure proof with an open neighbor.
 
 **Select and qualify the support of a local wet shape.** The
 [wet morphology controls](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md)

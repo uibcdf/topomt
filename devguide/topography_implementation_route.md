@@ -96,7 +96,11 @@ recovers tested planar and corner routes, distinguishes continuous
 paired-wall runs from their total length, and certifies persistent
 enclosed boxes over full radius intervals. Automatic depth and
 width on the same support and local trapping while another part
-stays open remain gates for catalogue refinement.
+stays open are qualified on the
+[local shape and closure controls](../docs/content/benchlab/synthetic/wet_morphology_controls/local_shape_and_closure.md).
+Before catalogue refinement, confirm run-scale stability and
+review the representation of mixed forms and unresolved spans
+in the public result under #178.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

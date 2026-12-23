@@ -110,7 +110,13 @@ enclosed volumes in the matched wells.
 :hidden:
 
 local_support_selection
+local_shape_and_closure
 ```
+
+The [local shape and closure study](local_shape_and_closure.md)
+measures depth and width on the inferred courses and checks a
+two-lobe feature whose left lobe becomes enclosed while its
+right lobe stays open.
 
 ## Reproduce the study
 

@@ -473,3 +473,22 @@ argument can use a local closed separator once its coverage and
 the initial support of the trapped region are independently
 established. That case is the next control before applying the
 enclosure measurement to whole-feature refinement.
+
+## Local support with different forms and different access
+
+The [local shape and closure follow-up](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_shape_and_closure.md)
+automatically bounds depth and width along the measured courses.
+The mixed stepped cut has a qualifying groove-like and cleft-like
+run under the same `Pocket`. The transitional cut contains
+shorter runs with both aspect orders and remains unresolved.
+The shape trial includes a separate check of distances across
+the banks and between the terminal walls.
+
+In the two-shaft control, exact segment and separator checks
+establish an original common open volume, followed by local
+enclosure in one lobe while the other stays open. Record both
+the positive-volume clearance witness and the interval of
+probe radii throughout which the separation is valid. This
+supports a local description of trapping. Decisions about
+public shape types, mixed forms and catalogue promotion remain
+subject to maintainer review.
