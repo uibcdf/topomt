@@ -81,8 +81,13 @@ compare identical upper openings and equal widths along three
 changing normals. The deeper cut raises the physical depth-to-width
 ratio while preserving distributed upper exits. Its local-capacity
 `Pocket` label is available alongside exact fit and escape evidence
-for the sampled low positions. The next geometry gate is to
-qualify a local frame chosen from the measured support.
+for the sampled low positions. The [inferred frame](../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
+recovers the same contrast on the exposed aperture and distinguishes
+a verified straight span from a bent or compact opening in the
+tested controls. Its straight and deep profiles also overlap in
+depth relative to width. Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178),
+test how much of a covered groove can be described from its mouth
+before relating the measurements to a catalogue refinement.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

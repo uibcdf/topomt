@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Infer local directions from the opening.** The [automatic frame study](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
+recovers the same course and local directions on the two matched bent
+cuts at 1.4 and 1.6 Å without receiving the construction course.
+The three stations are at most 0.23 Å from the supplied course
+and their normals differ by at most 13.62°. The blocked chord
+remains blocked. On the straight groove, the global aspect screen
+of 1.5 gives a false negative. The initial local secants are 27.77°
+off at its two outer stations. A clear sub-chord through all three
+stations recovers the straight direction. The compact well gives
+no longitudinal path. Both strict backends reproduce the six
+captures and preserve their wet and dry signatures and public
+parent and mouth. The one-worker replay took 38.14 s with a peak
+RSS of 266,204 KiB using SciPy/Qhull and the same standalone Rust
+library recorded for the open-volume study below.
+The directed Python 3.14 suite passed 43 tests. Ruff, scoped mypy
+and both offline indexes passed. Full CI remains for the next
+validation checkpoint.
+
+This result qualifies a frame on the tested rectangular opening
+planes. Take the measured depth and width alongside the entry
+coverage into [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+The straight groove's local depth-to-width ratios overlap those
+of the deep bent cut. Before a promotion rule, measure the frame
+on the held-out covered groove and test how much of its support
+can be described by the exposed mouth alone.
+
 **Curved groove and deep depression with opposing walls.** The
 [matched bent cuts](../../docs/content/benchlab/synthetic/curved_groove/local_sections.md)
 keep the roof, hull and three-segment plan fixed. The direct chord
@@ -71,9 +97,9 @@ model and `Pocket` in the deep one. The latter has an interior-to-gate
 ratio around 1.038. Fit and escape limits coincide at the three
 low sample positions in the deep model by exact upward paths.
 Carry the physical distinction into [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
-The supplied normals establish a shape contrast. A general
-refinement still needs frame inference and independent held-out
-controls for depth and wall support.
+The supplied normals establish a shape contrast and provide
+reference directions for the automatic frame above. A general
+refinement still needs held-out controls for depth and wall support.
 The replay took 57.46 s and 393,556 KiB peak RSS on one worker
 with SciPy/Qhull and the same standalone Rust library as the
 previous BenchLab controls.

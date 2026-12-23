@@ -12,10 +12,12 @@ the hull from the sampled layer. This holds at both probes, 1.4 Å
 and 1.6 Å, and follows from the minimum distance to each retained
 atom in the carved layers.
 
-{download}`Frozen PDB <input.pdb>` · [Compare both depressions](local_sections.md).
+{download}`Frozen PDB <input.pdb>` · [Compare both depressions](local_sections.md) ·
+[Infer the sections from DFND](inferred_frame.md)
 
 ```{toctree}
 :hidden:
 
 local_sections
+inferred_frame
 ```

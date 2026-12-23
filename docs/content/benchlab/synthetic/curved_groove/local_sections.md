@@ -78,6 +78,9 @@ all six sections. Their upper exit stays distributed along
 the bend in both variants. Keep those observations available
 for the physical morphology review. [Current catalogue rules](../../../dfnd/classification.md#morphological-refinement)
 
+See the [follow-up with inferred directions](inferred_frame.md) for
+measurements made without supplying the construction course.
+
 ## Replay
 
 The [protocol](protocol.md) fixes both lattices, the radius sweep,

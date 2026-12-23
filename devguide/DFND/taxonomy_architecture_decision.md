@@ -113,6 +113,13 @@ occlusion above one, and the exact fit and escape limits coincide
 at its three tested lower stations. Keep the measured support with
 each descriptor when reviewing a more specific public name.
 
+The [aperture-derived frame](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
+reproduces the depth contrast without a supplied course. The
+straight groove and the deep bent cut show overlapping ratios.
+Preserve transverse wall shape, physical entry depth and coverage
+of accessible exits as separate measurements in the review under
+[#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+
 #### Evidence for the catalogue review
 
 The [paired lattices](paired_lattice_route_coverage_results.md) both have

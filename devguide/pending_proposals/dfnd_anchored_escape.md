@@ -342,3 +342,14 @@ tested low station's vertical exit equals the clearance at that
 station. Keep this exact result scoped to the supplied positions
 and distinguish the covered interval of upward access from a global
 trapping verdict.
+
+The [automatic frame test](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
+recovers three transverse directions for the matched bent cuts
+within 13.62° of the reference. A clear straight sub-chord
+corrects the end bias on the straight control. The compact well
+retains its mouth without presenting a longitudinal path. Depth
+relative to width separates the matched pair and overlaps between
+the deep cut and the straight groove. Keep path geometry, exit
+coverage and multiscale trapping evidence available together.
+Test how the inferred frame represents the already captured
+covered groove before using it for a public shape refinement.
