@@ -35,21 +35,19 @@ REMOTE = F(7, 4)
 CASES = ('repeated', 'widened_remote')
 
 
-def geometry() -> tuple[dict[str, Model], dict[str, list[Point]]]:
-    """Construct identical axial neighborhoods, then widen the remote ring."""
-    if sha256(PROTOCOL_PATH.read_bytes()).hexdigest() != PROTOCOL:
-        raise ValueError('Changed paired aperture protocol')
+def _bent_lattice(bend: int, protocol: str) -> tuple[Model, dict[str, list[Point]]]:
+    """Build the four-arm lattice with a configurable first leg."""
     origin = (0, 0, 0)
     legs = {
         'west': [origin, (-2, 0, 0)],
         'north': [origin, (0, 2, 0)],
         'south': [origin, (0, -2, 0)],
-        'turned': [origin, (9, 0, 0), (9, 2, 0)],
+        'turned': [origin, (bend, 0, 0), (bend, 2, 0)],
     }
     holes = vacant_sites(
         [segment for route in legs.values() for segment in pairwise(route)]
     )
-    sites = product(range(-2, 11), range(-2, 3), range(-1, 2))
+    sites = product(range(-2, bend + 2), range(-2, 3), range(-1, 2))
     atoms = tuple(
         Atom(
             i,
@@ -60,24 +58,33 @@ def geometry() -> tuple[dict[str, Model], dict[str, list[Point]]]:
         if site not in holes
     )
     hull = Box(
-        point((F(-1, 2), F(-1, 2), F(-1, 4))), point((F(5, 2), F(1, 2), F(1, 4)))
+        point((F(-1, 2), F(-1, 2), F(-1, 4))),
+        point((F(bend + 1, 4), F(1, 2), F(1, 4))),
     )
     if not set(hull.vertices) <= {atom.center for atom in atoms}:
         raise ValueError(
             'The registered lattice does not support its atomic-center hull'
         )
-    source = Model(atoms, PROBE, hull, PROTOCOL, interpretation='received_binary64_nm')
+    source = Model(atoms, PROBE, hull, protocol, interpretation='received_binary64_nm')
     source = _resize_ring(source, F(1, 4), F(1, 16))
+    paths = {
+        name: [point([F(value, 4) for value in node]) for node in route]
+        for name, route in legs.items()
+    }
+    return source, paths
+
+
+def geometry() -> tuple[dict[str, Model], dict[str, list[Point]]]:
+    """Construct identical axial neighborhoods, then widen the remote ring."""
+    if sha256(PROTOCOL_PATH.read_bytes()).hexdigest() != PROTOCOL:
+        raise ValueError('Changed paired aperture protocol')
+    source, paths = _bent_lattice(9, PROTOCOL)
     for aperture in (NEAR, REMOTE):
         source = _resize_ring(source, aperture - F(1, 4), F(3, 32))
         source = _resize_ring(source, aperture + F(1, 4), F(19, 128))
     models = {
         'repeated': source,
         'widened_remote': _resize_ring(source, REMOTE, F(15, 128)),
-    }
-    paths = {
-        name: [point([F(value, 4) for value in node]) for node in route]
-        for name, route in legs.items()
     }
     return models, paths
 

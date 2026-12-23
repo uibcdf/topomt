@@ -340,8 +340,9 @@ windows = {
     name: [*fixed, (puw.quantity([x, 0, 0], 'nm'), (1, 0, 0))]
     for name, x in [('inner', 0.1875), ('middle', 0.25), ('outer', 0.3125)]
 }
+center = puw.quantity([0, 0, 0], 'nm')
 chamber_evaluation = topo.evaluate_feature_chamber(
-    feature_id, puw.quantity([0, 0, 0], 'nm'), windows, include_volumes=True
+    feature_id, center, windows, include_volumes=True
 )
 print(chamber_evaluation['extent_status'])
 print(chamber_evaluation['volume_intervals'])
@@ -353,6 +354,43 @@ union, and the disputed part belongs to some of them. In this case the disputed
 volume is about **0.62733 Å³**. Read `alternatives` for the individual portal
 and opening assignments or the reason a window set was rejected. These extents
 are evaluations on the original Channel at its captured probe radius.
+
+### Save the chamber evaluation with its capture
+
+For a trusted local Python snapshot, save the captured `Topography`
+with the evaluation and its arguments. Store the arguments as numbers
+in nanometers and the volume bounds in cubic nanometers. On loading,
+build query quantities with the active unit registry. Use the same
+TopoMT and Python environment for this pickle workflow.
+
+```{code-block} python
+import pickle
+
+center_nm = list(puw.get_value(center, to_unit='nm'))
+windows_nm = {
+    name: [(list(puw.get_value(pos, to_unit='nm')), tuple(normal)) for pos, normal in cuts]
+    for name, cuts in windows.items()
+}
+bounds_nm3 = {
+    name: tuple(float(puw.get_value(q, to_unit='nm**3')) for q in bounds)
+    for name, bounds in chamber_evaluation['volume_intervals'].items()
+}
+with open('chamber-evaluation.pkl', 'wb') as stream:
+    pickle.dump((topo, feature_id, center_nm, windows_nm, chamber_evaluation, bounds_nm3), stream)
+
+with open('chamber-evaluation.pkl', 'rb') as stream:
+    restored, channel_id, center_nm, windows_nm, saved_evaluation, saved_bounds_nm3 = pickle.load(stream)
+
+saved_center = puw.quantity(center_nm, 'nm')
+saved_windows = {
+    name: [(puw.quantity(pos, 'nm'), normal) for pos, normal in cuts]
+    for name, cuts in windows_nm.items()
+}
+```
+
+Read `saved_bounds_nm3` for the saved volume bounds. Use the restored
+`channel_id`, `saved_center` and `saved_windows` with
+`evaluate_feature_chamber` to repeat the measurement.
 
 ## Can the probe go around a blockage?
 

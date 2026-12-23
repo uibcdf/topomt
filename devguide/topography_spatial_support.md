@@ -50,6 +50,16 @@ remain historical. Both copy modes preserve the captured record with independent
 registries. Existing Python pickle restores the records when present. Older
 pickles without support records declare `not_captured`.
 
+The [chamber snapshot example](../docs/content/user/reading_topography.md#save-the-chamber-evaluation-with-its-capture)
+checks same-environment readback of an ambiguous evaluation from a
+captured Channel. The saved source, mesh, result and registry IDs still
+address the same spatial support. Save the query coordinates in nm and
+the common, possible and disputed bounds in nm³. Reconstruct query
+quantities using the active unit registry on readback. Pickled quantity
+objects may carry a different registry, even in the same process.
+The replay under a pm unit policy recovers the same alternatives,
+mouths, support membership and independent volume enclosures.
+
 The established Mapping, native DFND data and provider output types remain
 available. Feature convenience attributes still allow editing. Such edits
 cannot rewrite the support record. The new types are an additive Python read

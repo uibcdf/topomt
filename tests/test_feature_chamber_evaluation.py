@@ -1,12 +1,17 @@
 """Check physical chamber alternatives against independently verified extents."""
 
+import gzip
+import json
 from fractions import Fraction as F
+from pathlib import Path
 
 import pytest
 
 from devtools.benchlab import nonaxial_chamber_admission as study
+from devtools.benchlab import paired_apertures as paired
 from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.motif_qualification import _capture, _state
+from devtools.benchlab.shape_study import locate
 from devtools.benchlab.tube_core_fields import fixture as tube
 from tests.test_nonaxial_chamber_admission import RECEIPTS
 from topomt import Topography
@@ -153,3 +158,95 @@ def test_two_original_openings_support_a_measured_center_between_two_windows(bac
     replaced = topo.evaluate_feature_chamber(channel.feature_id, center, windows)
     assert replaced['reason'] == 'requires_matching_capture'
     assert replaced['extents'] == []
+
+
+def test_saved_channel_preserves_checked_chamber_alternatives(tmp_path, monkeypatch):
+    models, paths = paired.geometry()
+    topo, raw, parents, _ = _capture(models['repeated'], 'python')
+    core = paths['turned'][0]
+    region = locate(topo.dfnd, core)['region_ids'][0]
+    (channel,) = [feature for feature in parents if region in feature.region_ids]
+    feature_id = channel.feature_id
+    center = puw.quantity(list(core), 'nm')
+    fixed = [(-F(1, 4), 0, 0), (0, F(1, 4), 0), (0, -F(1, 4), 0)]
+    windows = {
+        name: [
+            (puw.quantity(list(p), 'nm'), tuple((x > 0) - (x < 0) for x in p))
+            for p in (*fixed, (x, 0, 0))
+        ]
+        for name, x in (('near', paired.NEAR), ('remote', paired.REMOTE))
+    }
+    original = topo.evaluate_feature_chamber(
+        feature_id, center, windows, include_volumes=True
+    )
+    guide = (
+        Path(__file__).resolve().parents[1] / 'docs/content/user/reading_topography.md'
+    )
+    section = guide.read_text().split(
+        '### Save the chamber evaluation with its capture', 1
+    )[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(
+        topo=topo,
+        feature_id=feature_id,
+        center=center,
+        windows=windows,
+        chamber_evaluation=original,
+        puw=puw,
+    )
+    monkeypatch.chdir(tmp_path)
+    exec(compile(block, str(guide), 'exec'), namespace)
+    restored = namespace['restored']
+    saved = namespace['saved_evaluation']
+    assert namespace['channel_id'] == feature_id
+    assert restored.get_feature_spatial_support(
+        feature_id
+    ) == topo.get_feature_spatial_support(feature_id)
+    assert restored.to_records() == topo.to_records()
+    assert _state(restored, raw) == _state(topo, raw)
+    assert [
+        (bank.component_id, bank.node_indices, bank.boundary_face_ids)
+        for bank in restored.dfnd.dfn.components.dry
+    ] == [
+        (bank.component_id, bank.node_indices, bank.boundary_face_ids)
+        for bank in topo.dfnd.dfn.components.dry
+    ]
+    assert saved['extent_status'] == 'multiple_extents'
+    with puw.context(standard_units=['pm', 'fs', 'radians']):
+        result = restored.evaluate_feature_chamber(
+            namespace['channel_id'],
+            namespace['saved_center'],
+            namespace['saved_windows'],
+            include_volumes=True,
+        )
+    for key in (
+        'feature_id',
+        'component_key',
+        'source_id',
+        'mesh_key',
+        'result_key',
+        'openings',
+        'alternatives',
+        'extent_status',
+        'common_part_ids',
+        'common_extent_groups',
+        'possible_part_ids',
+        'disputed_part_ids',
+    ):
+        assert result[key] == saved[key] == original[key]
+
+    receipt = paired.CASE / 'paired_apertures_repeated_v1.json.gz'
+    checked = json.loads(gzip.decompress(receipt.read_bytes()))
+    assert [e['alternatives'] for e in result['extents']] == [
+        e['alternatives'] for e in saved['extents']
+    ]
+    for field, reference in (
+        ('common', 'common'),
+        ('possible', 'possible'),
+        ('disputed', 'variable'),
+    ):
+        expected = checked['envelope'][f'{reference}_volume_nm3']
+        lo, hi = map(F, namespace['saved_bounds_nm3'][field])
+        ref_lo, ref_hi = map(F, expected)
+        assert max(lo, ref_lo) <= min(hi, ref_hi) and hi - lo <= F(1, 10**9)
+        _assert_overlap(result['volume_intervals'][field], expected)

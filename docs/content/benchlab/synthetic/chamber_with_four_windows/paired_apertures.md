@@ -29,6 +29,8 @@ the distal neck at 20 Å, whose own cross-section stays the same.
 The expected unique selection in the widened control therefore
 fails. The observations are specific to this rule and its one
 probe-diameter measurement.
+The [multiscale study](window_scales.md) repeats the comparison at
+three lengths and transfers the rule to two reserved geometries.
 
 ## What Topography can report
 
@@ -73,4 +75,5 @@ python -m devtools.benchlab.paired_apertures widened.json.gz --verify prediction
 :hidden:
 
 paired_apertures_protocol
+window_scales
 ```

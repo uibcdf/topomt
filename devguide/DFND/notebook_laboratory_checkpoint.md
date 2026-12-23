@@ -52,6 +52,40 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Multiscale window transfer and saved Chamber readback.** The
+[multiscale study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_scales.md)
+requires positive connected-volume contrast at one and two probe
+diameters, with a half-diameter diagnostic. Matching canonical
+models on both sides exclude symmetric sections. This excludes
+the 12.5 Å neck in both reserved fixtures. It still leaves the
+5 Å interior cut tied with the 10 Å construction window, even
+in the single-window fixture. The repeated window control keeps
+the expected ambiguity. Python and Rust agree with the independent
+checker on all six measured cuts and their four mouth assignments.
+The supplemental 5 Å cut misses 9.10673 Å³ of the 41.73186 Å³
+reference chamber. Prediction took 55.39 s at 167,476 KiB peak RSS.
+Verification took 121.42 s at 210,212 KiB for the single-window
+fixture and 134.66 s at 210,784 KiB for the repeated one.
+Each run used one worker.
+
+The [saved-evaluation guard](../../tests/test_feature_chamber_evaluation.py)
+exercises the [public snapshot example](../../docs/content/user/reading_topography.md#save-the-chamber-evaluation-with-its-capture)
+on the paired-aperture control. The Channel ID, source and support
+keys, dry banks, original mouths and both extents survive load.
+The recorded volume bounds and the query replay under pm agree
+with the independent reference. Coordinates and volume bounds
+in the snapshot recipe use explicit nm and nm³ numeric values.
+This advances support and readback under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Review
+the localization under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+before general Chamber admission.
+
+The focused Python 3.14 run passed 60 tests with the standalone
+Rust library. Ruff, focused mypy, the offline indexes and the
+strict Sphinx HTML build with notebook execution disabled passed.
+Full CI remains for the next validation checkpoint.
+
 **Paired apertures in one bent arm.** The [matched
 study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/paired_apertures.md)
 fixes the ranked-window rule before repeating the local geometry

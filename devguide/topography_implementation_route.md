@@ -30,6 +30,15 @@ The ranking abstains even when the areas of the two designated
 windows separate. Keep the competing physical extents available from
 the parent and review the selector before any wider admission.
 
+The [multiscale transfer](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_scales.md)
+tests persistence of the volume contrast on two further geometries.
+It excludes symmetric necks but retains an equal-area interior cut
+in the single-window fixture. Delivery 1 still needs a unique
+localization criterion. For delivery 3, the
+[snapshot guard](../tests/test_feature_chamber_evaluation.py) now
+checks reloading the parent and replaying its competing extents with
+the original identities and volume bounds under a different unit policy.
+
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional
 motifs, relations and saved readback. Compare the wet and dry results
