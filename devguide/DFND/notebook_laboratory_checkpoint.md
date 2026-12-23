@@ -52,6 +52,50 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 23 December 2026 resumption checks
+
+Resume [#178](https://git.uibcdf.org/MolI/topomt/issues/178) from the
+[shape stability](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_stability.md)
+and [local closure](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_shape_and_closure.md)
+studies. Their downloads identify the original query, checked paths,
+admitted shape spans and exact geometry. The stepped floor and both bent
+cuts have a certified transfer from 0.7 to 2.8 Å below the mouth. The
+1.3 Å captures have a one-to-one certificate for the 411 shallow and 255
+deep interstitial voids. The local closure control also preserves an
+exterior path on the open side throughout the certified enclosure of
+its neighboring lobe.
+
+Run the focused checks from the repository root in `MolI_dev@3.14`.
+
+```bash
+python -B -m pytest --noconftest --receptor=llm -p no:cacheprovider \
+  tests/test_wet_shape_stability.py tests/test_local_wet_shape.py
+```
+
+At the pause, those tests and the DFND documentation and reporting checks
+passed 16 cases. The earlier scientific delivery passed 54 directed tests
+with two strict Rust skips. Its timings and documentation render are
+recorded below.
+
+Use the independent geometric controls to qualify the next transfer.
+
+1. Start with the [corner cavity](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md).
+   Reuse the proven charts at 1.1 and 1.4 Å. Check the retained course
+   and all transitions over the same support. Preserve the original
+   result, parent and opening identities.
+2. Repeat in the [partly covered groove](../../docs/content/benchlab/synthetic/partly_covered_groove/interior_course.md).
+   Use interior witnesses where the roof blocks a direct inset and
+   keep the known exit detour in the comparison.
+3. Record the continuous portion of each certified transfer, any missing
+   coverage and the corresponding depth and width bounds. Check the
+   support at nearby radii. Leave a location unresolved if the available
+   paths do not establish the same support.
+
+The wet-shape interpretation remains a BenchLab trial. Decide how to
+represent mixed and unresolved spans before catalogue promotion.
+SciPy/Qhull is the baseline for the next study. The wider validation
+backlog is tracked under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 **Compare shapes on certified continuations of the same support.**
 The [stability study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_stability.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) tests

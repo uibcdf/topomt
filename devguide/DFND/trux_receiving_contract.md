@@ -220,6 +220,15 @@ molecular timings. Peak process RSS was 468852 KiB for 3PTB and
 [raw timings and graph counts](../evidence/trux_receiving_scipy_2026_12_20.json)
 give the original values. They make no provider-to-provider speed claim.
 
+## December 2026 replay records
+
+The [checked-table pilot](trux_receiving_tables_2026_12_20.md) preserves
+the pre-integration comparison, frozen JSON and isolated reproduction
+patch on TopoMT `54deba83`. The patch applies to that historical source.
+The pause check verified patch applicability and equality of the archived
+raw query fingerprints for all three cases.
+For current work use the integrated opt-in receiver below.
+
 The [operational opt-in receiver and archived 2PK4 comparison](trux_opt_in_2pk4_2026_12_21.md)
 record the shared editable and compare preparation, strict clipping and
 public registration through the production receiver under [TopoMT #198](https://git.uibcdf.org/MolI/topomt/issues/198).
@@ -230,3 +239,11 @@ The [2PK4 and 5CNA replay with the current strict clipper](trux_current_clipper_
 separates triangulation, table handling, local partitions, assembly and
 public projection. Both providers reproduce the wet, dry and public
 fingerprints on the pinned inputs.
+
+At the 23 December pause, `trx.provider_info()` in `MolI_dev@3.14`
+reported the same native SHA-256 as the current strict replay,
+`ea659759ac95fde32b956ce48c384f601c42a87a848edbda86aaeca711cb5774`.
+The adjacent checkout had local edits at
+`5c0923603fb5a65ac52ec286c014c2513eebf5ec`. Treat the
+loaded native artifact and the source checkout identity as separate
+evidence when resuming [#198](https://git.uibcdf.org/MolI/topomt/issues/198).

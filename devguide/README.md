@@ -1,9 +1,26 @@
 # TopoMT development documentation
 
-To resume DFND development, start with the [current BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation).
-It identifies the last verified result, the command to check it and the next proposed experiment.
+## Resume after the 23 December 2026 checkpoint
+
+Start from `origin/main` in the TopoMT Forgejo checkout and activate
+`MolI_dev@3.14`. The last scientific delivery before the pause is
+`404799b9780e783f18e8f06ee82d898a97f850eb`. The
+[BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#23-december-2026-resumption-checks)
+gives the local smoke check, frozen evidence and acceptance criteria for
+the next DFND experiment. This synthetic work uses versioned inputs and
+receipts from the checkout. The
+[DFND-to-Topography route](topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)
+tracks the wider implementation.
+
+For triangulation, resume with SciPy/Qhull as the operational reference.
+The [T-Rux replay and receiving notes](DFND/trux_receiving_contract.md#december-2026-replay-records)
+identify the opt-in path, its dated pilot and the latest measured strict
+replay. Check the loaded native provider before collecting new timings.
+
 The [Topography contract](topography_conceptual_contract.md) describes public findings.
 Superseded proposals are indexed in the [design archive](design_archive/README.md).
+
+## Checkout and working records
 
 Use the [Forgejo receiving checkpoint](forgejo_receiving_2026_11_20.md)
 for the current checkout, recovered local work, private development assets and
