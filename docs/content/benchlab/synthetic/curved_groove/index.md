@@ -13,11 +13,13 @@ and 1.6 Å, and follows from the minimum distance to each retained
 atom in the carved layers.
 
 {download}`Frozen PDB <input.pdb>` · [Compare both depressions](local_sections.md) ·
-[Infer the sections from DFND](inferred_frame.md)
+[Infer the sections from DFND](inferred_frame.md) ·
+[Measure the facing walls](opposing_walls.md)
 
 ```{toctree}
 :hidden:
 
 local_sections
 inferred_frame
+opposing_walls
 ```

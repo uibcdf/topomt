@@ -353,3 +353,22 @@ the deep cut and the straight groove. Keep path geometry, exit
 coverage and multiscale trapping evidence available together.
 Test how the inferred frame represents the already captured
 covered groove before using it for a public shape refinement.
+
+## Facing walls and local closure within the deep cut
+
+The [matched wall study](../../docs/content/benchlab/synthetic/curved_groove/opposing_walls.md)
+adds a compact well and an elongated trench with identical central
+lattice cuts. Their orientation differs despite matching depth and width.
+A direct certificate covers 136.8 Å² of projected free chords in the
+trench. The local frame recovers transverse orientation on both bent
+depressions and misses the covered part of the partial roof control.
+
+At the new deep-cut anchor in the upper interlayer, the exact clearance
+limits are 5.850823 Å for any exterior path and 6.074951 Å for fit,
+rounded here. The public strict profile reproduces open, enclosed and
+excluded samples in that order. This single anchor confirms local
+trapping on the deep geometry. Three lower points retain escape whenever
+the probe fits. Before considering a catalogue rule, measure the
+extent and persistence of wall pairs and enclosure over the parent
+support, and challenge the same measurements on independently designed
+controls. Morphological promotion still requires maintainer review.

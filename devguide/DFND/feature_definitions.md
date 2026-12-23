@@ -219,27 +219,23 @@ Interpretation: a one-mouth resident concavity. The component may or may not con
 
 #### 5.2.1. Pocket morphology (topology → morphology)
 
-`pocket` is a **topological** family (one mouth + residence); it deliberately
-does *not* distinguish an open **groove**/dent from an **occluded** pocket that
-narrows at the mouth and widens inside. That refinement is the **morphology**
-layer the public feature carries, and DFND supplies its discriminators on each
-wet component as `morphometrics` (`_attach_morphometrics` in `components.py`), all
-assembled from probe-independent quantities (no new primitive):
+`pocket` is a **topological** family (one mouth and residence).
+The strict `shared_faces` result reports this family. The compatibility
+`local_capacity` query also supplies `morphometrics` and a provisional
+morphological refinement.
 
-- `mouth_radius` — widest aperture (max external-link `R_gate_max`); the **seal
-  radius** above which the mouth closes.
-- `interior_radius` — widest interior clearance (max `R_residence`); the
-  **residence-death radius**.
-- `occlusion = interior_radius / mouth_radius` — the primary discriminator.
-  `≤ 1` is an open **groove** (mouth is the widest point; it loses mouth and
-  residence together and never becomes a void); `> 1` is an **occluded** pocket
-  (the interior holds the probe after the mouth seals).
-- `occlusion_gap = interior_radius − mouth_radius` — the probe-radius width of the
-  window in which the cavity exists as an enclosed **void**. This is the probe
-  sweep's pocket → void interval *compressed*: because `R_residence`/`R_gate` are
-  probe-independent, the endpoints are read directly — running a probe sweep on a
-  fixed structure returns the same verdict at higher cost (and can undersample).
-- `enclosable = occlusion_gap > 0` — becomes a void as the probe grows.
+- `mouth_radius` is the maximum native gate capacity of the exterior links.
+- `interior_radius` is the maximum native residence capacity.
+- `occlusion = interior_radius / mouth_radius` above one keeps the name
+  `Pocket` in the compatibility catalogue. At or below one, the catalogue
+  uses graph depth and elongation to refine the open-concavity group.
+- `occlusion_gap = interior_radius − mouth_radius` compares these two
+  maxima. `enclosable` records whether this difference is positive.
+  A narrow internal throat can isolate a subregion even when the outer
+  mouth remains open. Certify physical enclosure with a retained point or
+  region that still fits the probe after losing every route to the hull.
+  The [anchored escape study](../pending_proposals/dfnd_anchored_escape.md)
+  records the applicable support and radius interval.
 - `buriedness` — deepest residence depth from the mouth (max `topological_depth`).
 - `deepest_chamber` — the compound case (a deep narrow sub-pocket behind a wide
   mouth that the global ratio misses) read off the merge-tree hierarchy: the

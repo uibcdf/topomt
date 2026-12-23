@@ -52,6 +52,28 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Measure facing walls and check escape.** The
+[paired BenchLab study](../../docs/content/benchlab/synthetic/curved_groove/opposing_walls.md)
+separates a compact well from a lengthened trench with the same central
+lattice cut, depth and mid-depth width. The trench has a transverse-to-longitudinal
+wall projection ratio of 2.56 and a certified 136.8 Å² of projected free chords between
+walls. Local signed projections characterize both bent depressions.
+Depth relative to the width at half depth separates the sampled shallow
+and deep cuts. The frame from the partly covered groove omits its known
+covered station. In the deep bent cut, an independent exact hull check
+and the public point profile establish trapping at a separate interlayer
+position, between limiting radii of 5.850823 and 6.074951 Å. The replay
+took 44 s and 391 MiB peak RSS on one worker. The directed Python 3.14
+suite passed 64 tests. Ruff, scoped mypy and the offline indexes passed.
+The study page rendered in isolation with MyST. The full site build in
+`MolI_dev@3.14` stopped at the missing `sphinxcontrib-bibtex` extension.
+
+Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178), extend the wall
+assessment between stations, with held-out opposing and staggered walls
+and a covered extension. On these controls the public strict result still
+reports its topological family. Qualify the morphology over a specified
+length and radius range before proposing promotion.
+
 **Infer local directions from the opening.** The [automatic frame study](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
 recovers the same course and local directions on the two matched bent
 cuts at 1.4 and 1.6 Å without receiving the construction course.
@@ -70,13 +92,11 @@ The directed Python 3.14 suite passed 43 tests. Ruff, scoped mypy
 and both offline indexes passed. Full CI remains for the next
 validation checkpoint.
 
-This result qualifies a frame on the tested rectangular opening
-planes. Take the measured depth and width alongside the entry
-coverage into [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
-The straight groove's local depth-to-width ratios overlap those
-of the deep bent cut. Before a promotion rule, measure the frame
-on the held-out covered groove and test how much of its support
-can be described by the exposed mouth alone.
+This result qualifies a frame on the tested rectangular opening planes.
+With a section set one probe diameter below the opening, the straight
+groove's depth-to-width ratios overlapped those of the deep bent cut.
+The paired study above measures the effect of section height and the
+coverage of the frame on the held-out covered groove.
 
 **Curved groove and deep depression with opposing walls.** The
 [matched bent cuts](../../docs/content/benchlab/synthetic/curved_groove/local_sections.md)

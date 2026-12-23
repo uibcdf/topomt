@@ -115,9 +115,13 @@ each descriptor when reviewing a more specific public name.
 
 The [aperture-derived frame](../../docs/content/benchlab/synthetic/curved_groove/inferred_frame.md)
 reproduces the depth contrast without a supplied course. The
-straight groove and the deep bent cut show overlapping ratios.
-Preserve transverse wall shape, physical entry depth and coverage
-of accessible exits as separate measurements in the review under
+[follow-up](../../docs/content/benchlab/synthetic/curved_groove/opposing_walls.md)
+uses width at half depth, local signed wall projections and a continuous
+chord certificate on a matched trench. The deep bent cut has a trapping
+interval at a separate interlayer position. This coexists with distributed
+upper access at the starting radius and equal fit and escape at the
+three lower stations. Preserve wall shape, depth, coverage and the extent
+of trapping as separate measurements in the review under
 [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
 
 #### Evidence for the catalogue review
