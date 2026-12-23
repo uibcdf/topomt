@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Construct local frames on an oblique or folded mouth.** The
+[corner study](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md)
+qualifies exact chart coordinates and Cartesian distances on one
+oblique face at 1.4 Å and on three faces at 1.1 Å. The two small
+planes at 1.1 Å contribute about 0.049% of mouth area. They join
+the large central patch through two certified free edge intervals
+with positive clear area on both sides. The public route check
+confirms the original mouth for both interior chords and the path
+across all three supports. The charts provide coordinates for local
+measurements on a compact cavity.
+
+The [shallow-section follow-up](../../docs/content/benchlab/synthetic/curved_groove/recovered_bends.md#add-interior-sections-in-the-shallow-cut)
+checks five exact planes inside the opening. At 0.5 probe radii
+inward, the route covers 97.4–100% of each construction leg at
+1.4 Å and all three complete legs at 1.6 Å, within one probe radius.
+All ten paths stay in the public pocket. Deeper paths diverge in
+projection, so preserve depth alongside the section and avoid a
+whole-feature interpretation from one path. The two studies
+remain tracked under [#178](https://git.uibcdf.org/MolI/topomt/issues/178).
+Both replays reproduced their frozen bytes on one worker. The
+corner run took 12 s and peaked at 211 MiB RSS. The shallow scan
+took 27 s and 257 MiB. The directed suite passed 31 tests, and
+Ruff, scoped mypy, the offline indexes and both isolated MyST
+renders passed.
+
 **Check whether an inferred route preserves the bend.** The
 [course comparison](../../docs/content/benchlab/synthetic/curved_groove/recovered_bends.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) measures

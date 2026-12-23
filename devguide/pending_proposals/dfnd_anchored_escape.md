@@ -417,3 +417,18 @@ strict result retains its registered component and opening. Both
 corner openings also retain their public identities. Their geometry
 lies beyond the rectangular-plane frame. Keep these controls for the
 next frame and witness qualification.
+
+## Oblique face frames and inset sections
+
+The [corner follow-up](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md)
+recovers an exact frame for each carrier plane and certifies both
+folds at 1.1 Å. The public owner follows the boundary and interior
+paths. The local frames preserve distances within a plane and the
+free edge intervals preserve adjacency between planes.
+
+The [shallow cut](../../docs/content/benchlab/synthetic/curved_groove/recovered_bends.md#add-interior-sections-in-the-shallow-cut)
+recovers a representative planar course at half a probe radius
+inward for both tested radii. The deeper paths and their varying
+coverage remain in the record. Transfer of section selection to
+curved and folded openings calls for evidence beyond this
+parallel-plane test.

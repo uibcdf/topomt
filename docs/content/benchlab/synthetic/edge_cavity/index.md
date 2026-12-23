@@ -21,6 +21,8 @@ case checks how mouth identity follows connectivity on the hull boundary.
 The [course recovery comparison](../curved_groove/recovered_bends.md#one-oblique-mouth-and-one-mouth-across-a-corner)
 uses both cuts to check the limits of an observer that requires a
 rectangular Cartesian opening plane.
+The [local frame and fold study](folded_frames.md) measures free
+areas on the oblique planes and verifies routes between the patches.
 
 The [system notebook](system.ipynb) shows the supporting triangles and the
 checked path. The [DFND notebook](dfnd.ipynb) verifies both cases in Python
@@ -31,4 +33,5 @@ and Rust. {download}`Reference summary <reference_v1.json>`.
 
 system
 dfnd
+folded_frames
 ```

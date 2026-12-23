@@ -67,3 +67,17 @@ def test_archived_routes_preserve_abstention_and_measure_shortcuts():
     assert [row['opening_hull_planes'] for row in panel['corner']] == [3, 1]
     assert {row['status'] for row in panel['corner']} == {'unsupported_opening_plane'}
     assert all(row['families'] == {'pocket': 1, 'mouth': 1} for row in panel['corner'])
+
+
+def test_inset_sections_recover_the_shallow_turn_and_expose_depth_dependence():
+    with gzip.open(CASE / 'shallow_section_routes_v1.json.gz', 'rt') as stream:
+        panel = json.load(stream)
+    for cut in panel['profiles']:
+        levels = {F(row['depth_in_probe_radii']): row for row in cut['sections']}
+        assert all(row['route_status'] == 'measured' for row in levels.values())
+        assert min(F(lo) for lo, _ in levels[F(1, 2)]['legs_by_probe_radii']['1']) > F(
+            97, 100
+        )
+        assert max(F(hi) for _, hi in levels[F(2)]['legs_by_probe_radii']['1']) < F(
+            1, 5
+        )

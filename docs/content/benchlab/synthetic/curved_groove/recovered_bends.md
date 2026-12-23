@@ -82,6 +82,38 @@ paths. Assigning a representative course in a cavity with
 an oblique or folded opening still requires a separate geometric
 construction and controls.
 
+The [corner follow-up](../edge_cavity/folded_frames.md) now constructs
+exact local frames on the oblique supports and checks the two
+physical transitions. Its measurements describe the aperture
+and the paths across it.
+
+## Add interior sections in the shallow cut
+
+Translate the original mouth plane inward by one half to two
+and a half probe radii, in steps of half a radius. Reconstruct the
+planar free space from the expanded atom balls on each section.
+Find a route on its free power-cell edges and check reassembled
+segments against all atoms and the original public pocket. The
+construction legs enter only when scoring the projection.
+
+Each triple is the percentage of the three construction legs
+within one probe radius of the projected interior route.
+
+| Depth in probe radii | Probe 1.4 Å | Probe 1.6 Å |
+| ---: | ---: | ---: |
+| 0.5 | 97.4 / 97.4 / 100 | 100 / 100 / 100 |
+| 1.0 | 83.3 / 78.1 / 100 | 83.3 / 75.0 / 100 |
+| 1.5 | 15.6 / 40.6 / 23.4 | 15.4 / 39.2 / 23.2 |
+| 2.0 | 9.4 / 15.7 / 14.1 | 8.3 / 10.5 / 12.5 |
+| 2.5 | 3.2 / 29.1 / 4.7 | 1.2 / 74.8 / 1.8 |
+
+The near-mouth section recovers the bend in both cuts. Every
+deeper section also admits a checked interior route, with strong
+variation in projected coverage. Preserve the chosen height with
+each course. This scan measures one shallow, exposed depression
+with a single Cartesian mouth plane. A path here gives evidence
+about the selected slice and its parent feature.
+
 ## Replay
 
 The {download}`versioned observations <bent_course_recovery_v1.json.gz>`
@@ -91,4 +123,11 @@ strict Python backend with one worker.
 
 ```bash
 python -m devtools.benchlab.bent_course_recovery /tmp/bent_course_recovery_v1.json.gz
+```
+
+The {download}`section observations <shallow_section_routes_v1.json.gz>`
+retain the exact paths and coverage at one and two probe radii.
+
+```bash
+python -m devtools.benchlab.shallow_section_routes /tmp/shallow_section_routes_v1.json.gz
 ```
