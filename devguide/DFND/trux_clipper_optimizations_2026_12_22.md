@@ -177,14 +177,14 @@ defines closed queries, callback order, exact wide cases and handling
 of zero denominators. The installed editable used for triangulation
 and this source dependency have separate identities.
 
-Fetch the exact Forgejo commit to disposable scratch and detach at
-that SHA. Copy the standalone TopoMT receiver into a sibling directory.
-Apply `receiver.patch` from the lattice trial and `receiver-provider.patch`
-from the normalization trial. Point the trial's Cargo dependency
-`t-rux` at the checked-out source. Build the trial offline with the
-same Rust features and an isolated target directory. The published
-provider source already exports both primitives. The production
-companion's manifest remains independent of this trial.
+Use the [experimental build command](../../devtools/benchlab/rust_clipping/README.md#experimental-t-rux-clipper)
+with a local T-Rux repository that contains this commit. The command
+exports the Git object into scratch. It applies the archived receiver
+adaptations to a copy of the standalone sources and builds offline
+with a separate, locked dependency set. The experimental library and
+`build.json` go into a fresh output directory. The receipt records the
+T-Rux source SHA, input files, toolchain and resulting binary. The
+standard crate and its lockfile support the regular standalone build.
 
 Compare each new receipt with the corresponding `projective` arm
 from the original run. Compare the complete normalized and exact
@@ -251,3 +251,47 @@ The [production verification receipt](../evidence/dfnd_dry_face_slots_2026_12_22
 retains all timings, matched fingerprints and input identities.
 Its SHA-256 is
 `04bea001eae55163f9ad9a510c2131e65e1d55720610e3ba86c6697ed224c5d7`.
+
+## Locked experimental build with a fixed triangulator
+
+The developer command publishes the library and receipt in the chosen
+directory after the offline build succeeds. Its tests cover an output
+inside a Git checkout, changes in
+the provider worktree, a missing source pin, a failed build, and the
+registry package versions shared with the standalone Cargo lock.
+
+The timing comparison fixes the current SciPy/Qhull receiver, prepared
+inputs and strict DFND query. It varies only the native clipping library.
+For each molecular frame the first pair runs the standalone library and
+then the experimental one. The second pair reverses the order. The
+three probe radii of the tied fixture also run on both libraries with
+SciPy/Qhull. Separate T-Rux triangulation runs check the experimental
+library on the same molecular frames and tie fixture. All runs use one
+pinned CPU and one worker in `MolI_dev@3.14`.
+
+| Input | Clipping build | Mesh preparation (s) | Local partitions (s) | Strict query (s) | Public projection (s) | Total (s) | Peak through projection (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2PK4 | Standalone | 1.599 | 1.827 | 2.929 | 0.444 | 4.972 | 361.76 |
+| 2PK4 | Experimental | 1.680 | 1.536 | 2.649 | 0.441 | 4.771 | 361.87 |
+| 5CNA | Standalone | 9.527 | 33.339 | 47.079 | 3.487 | 60.093 | 1168.92 |
+| 5CNA | Experimental | 9.517 | 25.723 | 39.130 | 3.416 | 52.063 | 1169.36 |
+
+The two 5CNA pairs save 7.97 and 8.09 s in the complete query. The
+median is 13.4% lower, with a difference of 0.44 MiB in peak RSS
+through projection. The same measurement on 2PK4 saves 0.20 s by
+the median. Local partitions account for most of the difference.
+
+The independent native controls on the built artifact passed 144
+rational cuts, 315 lower-power searches and 12 exact support
+constructions, including the wide-coordinate and squared-radius
+fallbacks. Fourteen focused Python tests, scoped mypy, Ruff and both
+offline indexes passed.
+
+All 19 runs reproduced the archived exact and normalized results
+for their triangulator, including wet and dry graphs, ordered dry
+rows, openings and public atom memberships. In the tied geometry,
+both triangulators recovered passage at 1.0 Å and separation at
+1.4 and 1.6 Å. The [build and replay receipt](../evidence/trux_exact_build_replay_2026_12_22.json)
+retains the two binary identities, the phase timings and the matched
+fields. Its SHA-256 is
+`863605f43a250c8872cbba7fddedc273b776e69ed89bacb16806910283e08091`.

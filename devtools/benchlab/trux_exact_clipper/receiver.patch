@@ -1,0 +1,183 @@
+diff --git a/src/atlas.rs b/src/atlas.rs
+--- a/src/atlas.rs
++++ b/src/atlas.rs
+@@ -6,6 +6,7 @@
+ use num_traits::{One, Signed, ToPrimitive};
+ use pyo3::{exceptions::PyValueError, prelude::*};
+ use std::cmp::Ordering;
++use t_rux::LatticeBoxIndex;
+
+ type OwnerGeometry = (Vec<usize>, support::FreeSkeleton);
+
+@@ -16,6 +17,7 @@
+     constants: Vec<BigInt>,
+     largest_weight: BigInt,
+     axes: [Vec<usize>; 3],
++    index: Option<LatticeBoxIndex>,
+     rank: Vec<usize>,
+ }
+
+@@ -69,7 +71,7 @@
+             .iter()
+             .map(|a| &a[0] * &a[0] + &a[1] * &a[1] + &a[2] * &a[2] - &a[3])
+             .collect();
+-        let machine_atoms = atoms
++        let machine_atoms: Option<Vec<[i128; 4]>> = atoms
+             .iter()
+             .map(|a| {
+                 Some([
+@@ -80,12 +82,19 @@
+                 ])
+             })
+             .collect();
++        let index = machine_atoms.as_ref().map(|machine| {
++            LatticeBoxIndex::new(sites.iter().map(|&i| {
++                let [x, y, z, _] = machine[i];
++                (i, [x, y, z])
++            }))
++        });
+         Ok(Self {
+             atoms,
+             machine_atoms,
+             constants,
+             largest_weight,
+             axes,
++            index,
+             rank,
+         })
+     }
+@@ -119,7 +128,7 @@
+ }
+
+ impl AtomFrame {
+-    fn box_sites<'a>(
++    fn wide_box_sites<'a>(
+         &'a self,
+         bounds: &'a [(BigInt, BigInt); 3],
+     ) -> impl Iterator<Item = usize> + 'a {
+@@ -142,6 +151,23 @@
+                 .enumerate()
+                 .all(|(d, (lo, hi))| lo <= &self.atoms[i][d] && &self.atoms[i][d] <= hi)
+         })
++    }
++
++    fn box_sites(&self, bounds: &[(BigInt, BigInt); 3]) -> Vec<usize> {
++        let narrow = || {
++            let [(lx, hx), (ly, hy), (lz, hz)] = bounds;
++            Some((
++                [lx.to_i128()?, ly.to_i128()?, lz.to_i128()?],
++                [hx.to_i128()?, hy.to_i128()?, hz.to_i128()?],
++            ))
++        };
++        if let (Some(index), Some((low, high))) = (&self.index, narrow()) {
++            let mut hits = Vec::new();
++            index.for_each_in_box(low, high, |i| hits.push(i));
++            hits
++        } else {
++            self.wide_box_sites(bounds).collect()
++        }
+     }
+
+     fn lower_sites(&self, q: &Point, vertex: usize) -> PyResult<Vec<usize>> {
+@@ -176,6 +202,7 @@
+         let threshold = score(vertex);
+         let mut hits: Vec<_> = self
+             .box_sites(&bounds)
++            .into_iter()
+             .filter(|&i| score(i) > threshold)
+             .collect();
+         hits.sort_unstable_by_key(|&i| self.rank[i]);
+@@ -189,18 +216,32 @@
+         if radius2.is_negative() {
+             return Vec::new();
+         }
+-        let radius = radius2.sqrt();
+-        let bounds = std::array::from_fn(|d| {
+-            (
+-                ids.iter().map(|&i| &self.atoms[i][d]).min().unwrap() - &radius,
+-                ids.iter().map(|&i| &self.atoms[i][d]).max().unwrap() + &radius,
+-            )
+-        });
+-        if let Some(owners) = self.machine_owners(ids, upper, &bounds) {
++        let hits = match (&self.index, &self.machine_atoms, radius2.to_u128()) {
++            (Some(index), Some(atoms), Some(radius_squared)) => {
++                let mut centers = [[0; 3]; 4];
++                for (&i, center) in ids.iter().zip(&mut centers) {
++                    let [x, y, z, _] = atoms[i];
++                    *center = [x, y, z];
++                }
++                let mut hits = Vec::new();
++                index.for_each_in_balls(&centers[..ids.len()], radius_squared, |i| hits.push(i));
++                hits
++            }
++            _ => {
++                let radius = radius2.sqrt();
++                let bounds = std::array::from_fn(|d| {
++                    (
++                        ids.iter().map(|&i| &self.atoms[i][d]).min().unwrap() - &radius,
++                        ids.iter().map(|&i| &self.atoms[i][d]).max().unwrap() + &radius,
++                    )
++                });
++                self.box_sites(&bounds)
++            }
++        };
++        if let Some(owners) = self.machine_owners(ids, upper, &hits) {
+             return owners;
+         }
+-        let candidates = self
+-            .box_sites(&bounds)
++        let candidates = hits.into_iter()
+             .filter_map(|i| {
+                 let powers: Vec<_> = ids
+                     .iter()
+@@ -220,12 +261,12 @@
+         &self,
+         ids: &[usize],
+         upper: &BigInt,
+-        bounds: &[(BigInt, BigInt); 3],
++        hits: &[usize],
+     ) -> Option<Vec<Candidate<BigInt>>> {
+         let atoms = self.machine_atoms.as_deref()?;
+         let limit = upper.to_i128()?;
+         let mut candidates = Vec::new();
+-        for i in self.box_sites(bounds) {
++        for &i in hits {
+             let Some(powers) = checked_powers(atoms, ids, i) else {
+                 // An overflowing candidate can still be rejected by the exact
+                 // cutoff. Use the wide owner search if it must participate.
+diff --git a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,8 +1,7 @@
+ //! Exact clipped power cells for the DFND development benchmark.
+
+ use num_bigint::{BigInt, Sign};
+-use num_integer::Integer;
+-use num_traits::{One, Signed, Zero};
++use num_traits::{Signed, Zero};
+ use pyo3::exceptions::PyValueError;
+ use pyo3::prelude::*;
+ use std::cmp::Ordering;
+@@ -27,20 +26,8 @@
+     primitive(std::array::from_fn(|i| u * &b[i] - v * &a[i]))
+ }
+
+-fn primitive(mut p: Point) -> Point {
+-    if p[3].is_one() {
+-        return p;
+-    }
+-    let mut divisor = p.iter().fold(BigInt::zero(), |g, n| g.gcd(n));
+-    if p[3].is_negative() {
+-        divisor = -divisor;
+-    }
+-    if !divisor.is_one() {
+-        for x in &mut p {
+-            *x /= &divisor;
+-        }
+-    }
+-    p
++fn primitive(p: Point) -> Point {
++    t_rux::normalize_homogeneous(p).expect("clipped vertices have a nonzero denominator")
+ }
+
+ fn coord_cmp(a: &Point, b: &Point, i: usize) -> Ordering {
