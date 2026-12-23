@@ -1,10 +1,42 @@
 # Topography conceptual-contract implementation route
 
-Date: 2026-09-30. Status: **planned; runtime gates remain open**.
+Original decision: 2026-09-30. Status: **static delivery in progress**.
 Normative decision: [topography_conceptual_contract.md](topography_conceptual_contract.md),
 recorded by [#59](https://github.com/uibcdf/topomt/issues/59).
 This broad route lives outside the report queues; its bounded work has owning
 issues. Closing the conceptual decision does not complete these runtime gates.
+
+## Complete the static DFND-to-Topography flow
+
+The [geometric closeout](DFND/stage_6_closeout.md) qualifies the
+declared static panel. The [wet delivery plan](DFND/wet_feature_delivery.md)
+owns the existing acceptance criteria for individual measurements. This
+sequence takes those results through family interpretation, registration
+and public readback, and extends the coverage to solid-side and mixed
+features. Track the evidence by family and capability in the
+[coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix).
+
+| Order | Delivery | Acceptance from the user's point of view | Owning work |
+| --- | --- | --- | --- |
+| 1 | Nested wet features and local motifs | Recover a chamber or subpocket by its own feature ID when an independent check supports a unique connected extent, its openings or portals and its `part_of` relation. Retrieve junctions, throats and competing extents from the parent. Check both a held-out unique case and an ambiguous case with the same mouth incidence but different volumes. Start with the [ranked-window replay](../docs/content/benchlab/synthetic/chamber_with_four_windows/ranked_window.md). | [#179](https://git.uibcdf.org/MolI/topomt/issues/179) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
+| 2 | Wet family interpretation | Recover an enclosed volume through closure and fit loss. Distinguish a supported pocket from an open depression where trapping evidence permits it. Read where a route is confined, exposed or unresolved at a stated probe and length scale. Preserve physical apertures across relabeling and filtering. Qualify any refinement on independent cases before changing a catalogue rule. | [#178](https://git.uibcdf.org/MolI/topomt/issues/178) · [#180](https://git.uibcdf.org/MolI/topomt/issues/180) |
+| 3 | Spatial support, boundary atoms and relations | Follow a feature ID to its original frame, spatial extent and source atom IDs, including after a reordered selection and a saved readback. Apply the support, wall and contactable atom roles to delimited subregions. Decide and test any public lining convention. Verify parent and child lifecycle, uncertainty, units and unavailable results. | [#37](https://git.uibcdf.org/MolI/topomt/issues/37) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
+| 4 | Dry relief and mixed interfaces | Qualify positive-area dry adjacency and the localization of outward surface relief on a reserved protrusion and a buried dry control. Verify local extent before registering a convexity. For a mixed interface, recover the supported patch and identified participants, using a control where geometric banks and molecular participants differ. The habitat of the probe center, structural contact and probe-body reach keep their own supports throughout. | [Dry validation](DFND/validation_plan.md) · [Native catalogue](DFND/feature_catalog.md) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
+| 5 | Chemical and molecular use | Read the wall polarity with the contributing atoms, weights and method declared. Check a separate pose's contacts and occupancy against independent references. After the synthetic phase, test whether verified accessibility adds information about observed fragment occupation beyond volume and a detector score. | [#151](https://git.uibcdf.org/MolI/topomt/issues/151) · [#39](https://git.uibcdf.org/MolI/topomt/issues/39) · [#191](https://git.uibcdf.org/MolI/topomt/issues/191) |
+
+For each delivered family, run the public entry point on the frozen
+input and follow the finding by feature ID through measurement, optional
+motifs, relations and saved readback. Compare the wet and dry results
+against the independent reference at the claimed scope. Qualify the
+packaged API and executable example with explicit numerical tolerances
+and resource measurements. Keep optional volume, sweep and stochastic
+analyses out of routine detection. Record open or inconclusive controls
+in the [laboratory checkpoint](DFND/notebook_laboratory_checkpoint.md).
+The [fixed-DFN probe studies](DFND/probe_thermodynamics_and_kinetics.md)
+and [time-dependent tracking](DFND/dynamic_topology.md) have their own
+acceptance criteria.
+
+## Development history
 
 Scheduling update (2026-10-01): the user has selected joint DFND/Topography
 work, starting with [the audit and roadmap](DFND/audit_topography_2026_10_01.md).

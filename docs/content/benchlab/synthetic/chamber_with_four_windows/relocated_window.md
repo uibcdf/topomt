@@ -32,7 +32,8 @@ On the tighter variant, the smallest section alone chooses
 7.5 Å, whereas the largest volume difference would choose
 2.5 Å. Among the two compatible cuts, the 5 Å section is the
 smaller one. That comparison is an observation from this pair.
-It can be tested as a separate selection rule on a reserved case.
+The [extended bent arm](ranked_window.md) tests it as a separate
+selection rule on a reserved case.
 
 ## What changes when we choose a different cut?
 
@@ -76,4 +77,5 @@ python -m devtools.benchlab.relocated_window checks.json.gz --verify predictions
 :hidden:
 
 relocated_window_protocol
+ranked_window
 ```

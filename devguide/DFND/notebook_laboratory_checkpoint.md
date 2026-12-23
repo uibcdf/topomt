@@ -20,6 +20,11 @@ orders wider geometry experiments and identifies the measurements the
 five probe studies can reuse. These follow-ups have their own acceptance
 criteria.
 
+The [complete static DFND-to-Topography route](../topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)
+tracks the wider delivery through registration and readback. It starts with
+nested wet features and continues through wet classification, support and
+relations, dry and mixed features, and chemical and molecular use.
+
 The immediate priority is static geometry. The second plan also uses fixed
 atomic coordinates while the probe moves. Changes of molecular conformation
 across trajectory frames, conformational MSMs and adaptive sampling have a
@@ -46,6 +51,28 @@ A separately registered child requires a supported relation under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## Where to resume implementation
+
+**Area ranking on a reserved extended arm.** The [new bent-arm
+replay](../../docs/content/benchlab/synthetic/chamber_with_four_windows/ranked_window.md)
+freezes the rule suggested by the moved-window panel. It chooses
+the smallest supported section only when its upper area bound is
+below all compatible alternatives. It selects the independently
+verified 7.5 Å window and abstains on the uniform tube.
+The 10 Å absolute area minimum is excluded by the volume contrast.
+All four cuts preserve the original mouth assignments. The selected
+cut recovers 41.15334 Å³. The 2.5 Å and 5 Å cuts miss 15.25504 Å³
+and 4.55337 Å³. The 10 Å cut adds 1.21702 Å³. Prediction took
+32.05 s at 165,420 KiB peak RSS. Verification against the independent
+checker in Python and Rust took 142.52 s at 207,588 KiB. Both
+used one worker. The scoped Python 3.14 runs cover 49 distinct checks,
+including the frozen archive and the public chamber and junction queries
+with the standalone Rust library. Ruff, focused mypy and the offline
+indexes pass. Full CI remains for the next validation checkpoint.
+This is one reserved input with a supplied straight
+leg. Transfer to different layouts and ambiguous multi-window parents
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+remains the next step before expanding registration under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 **A moved window and a separate neck, 22 December 2026.**
 The [matched bent arms](../../docs/content/benchlab/synthetic/chamber_with_four_windows/relocated_window.md)

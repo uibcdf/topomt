@@ -50,6 +50,9 @@ measure the underlying stages and the separate probe studies. Further
 public scope needs evidence by family. The [spatial itinerary](spatial_characterization_itinerary.md)
 supplies individual experiments. The [registry contract](../topography_conceptual_contract.md)
 governs identity, measurements and relations.
+The [complete static delivery route](../topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)
+orders the remaining wet work, dry and mixed features, and chemical
+and molecular readback.
 
 ## How this helps drug design
 
