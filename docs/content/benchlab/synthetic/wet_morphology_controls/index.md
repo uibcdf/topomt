@@ -102,6 +102,16 @@ qualify automatic choice of local supports on folded and curved
 openings and measure the extent and persistence of enclosed
 regions on further independent geometries.
 
+The [support-selection follow-up](local_support_selection.md)
+checks inferred courses and wall spans and certifies fixed
+enclosed volumes in the matched wells.
+
+```{toctree}
+:hidden:
+
+local_support_selection
+```
+
 ## Reproduce the study
 
 Run in the TopoMT development environment from the repository root.

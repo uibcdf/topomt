@@ -90,9 +90,13 @@ depth relative to width. The
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) now certify
 an interior ribbon in the deep bend and separate depth, width and
 longitudinal support on five held-out geometries. Two local shapes
-can coexist under one public `Pocket`. Automatic support selection
-and independent checks of enclosure extent through the radius sweep
-remain gates for applying these observations to catalogue refinement.
+can coexist under one public `Pocket`. The
+[automatic support follow-up](../docs/content/benchlab/synthetic/wet_morphology_controls/local_support_selection.md)
+recovers tested planar and corner routes, distinguishes continuous
+paired-wall runs from their total length, and certifies persistent
+enclosed boxes over full radius intervals. Automatic depth and
+width on the same support and local trapping while another part
+stays open remain gates for catalogue refinement.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

@@ -454,3 +454,22 @@ and persistence bounds as separate inputs. Before promotion,
 qualify a general support selector and review the criteria with
 the maintainer. The current strict catalogue and existing axial
 child admission rules remain in use.
+
+## Automatic course and continuous enclosure witnesses
+
+The [automatic support study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_support_selection.md)
+records checked courses from DFND openings, including an exact
+inset across the corner folds. At a reach of four probe radii the
+narrow and transitional controls have the same longest continuous
+paired span despite different depth and width evidence. Preserve
+the reach, chart and longitudinal coverage with the measured span.
+Use the corner replay to distinguish a positive clearance transfer
+from whole-feature geometric coverage.
+
+The new enclosure certificates hold one fixed box free at the
+upper radius and prove hull closure at the lower radius. Their
+guarantees apply across the full intervals by nesting. The same
+argument can use a local closed separator once its coverage and
+the initial support of the trapped region are independently
+established. That case is the next control before applying the
+enclosure measurement to whole-feature refinement.

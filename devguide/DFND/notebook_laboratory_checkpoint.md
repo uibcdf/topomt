@@ -52,6 +52,39 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+**Use depth, width and support together when proposing a local shape.**
+The [automatic support follow-up](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_support_selection.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) selects
+interior section courses in seven planar tests and transfers two
+courses into the single-plane and folded corner openings. A clear
+route can cover very little of the intended bend at an unsuitable
+depth. Pairing over the full course gives a continuous run of
+29.4 Å in the narrow and transitional cuts at the longer reach.
+The transitional control still lacks a separated depth and width
+interval. Use wall extent as evidence of where to study a shape.
+The paired runs alone leave the local shape unresolved.
+
+The matched-well replay now certifies a fixed positive-volume box
+for a continuous closed interval of probe radii using the hull
+closure at the left endpoint and all-atom clearance of the entire
+box at the right endpoint. It gives two scopes per well. Public
+anchor samples agree with the independent reference including
+closure and loss of fit. The folded and oblique course evidence
+survives saved readback by result, parent, mouth and atom identity.
+The replay took 85.1 s and peaked at 271 MiB RSS with one worker.
+Planar paths, paired length bounds and well results reproduced in
+the two runs. The directed suite passed 47 tests and skipped the
+two checks that need the strict Rust companion. Ruff, scoped mypy,
+both offline indexes and the isolated BenchLab render passed.
+The full suite and documentation build remain deferred.
+
+Next qualify automatic depth and width measurements over the same
+inferred support. Use an independent competing-direction control
+with an elongated course that approaches the terminal walls and
+misses the true banks. Test interval certificates on an open feature
+whose other local volume stays open while one lobe is trapped.
+The current global refinement remains under maintainer review.
+
 **Select and qualify the support of a local wet shape.** The
 [wet morphology controls](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md)
 under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) recover and
@@ -72,11 +105,8 @@ passed. The new BenchLab page renders in isolation with both
 downloads. The full documentation build and complete test suite
 remain to be exercised.
 
-Next qualify automatic local support selection and its coverage on
-curved and folded openings. Enclosure needs independent tests
-across more radii and supports before setting any catalogue rule.
-The recorded candidates are scoped to their strips. Review any
-change to public promotion with the maintainer.
+These candidates are scoped to their strips. The follow-up above
+extends course selection and enclosure evidence beyond those tests.
 
 **Construct local frames on an oblique or folded mouth.** The
 [corner study](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md)
