@@ -19,7 +19,12 @@ adds an inclusive Cartesian pair criterion. Its source-indexed pairs
 agree with MolSysMT distances and an exact cutoff calculation on
 fully dry frames and the fused-bank pocket. Keep the finite
 pair localization, wall support and registered interface separate.
-The general association and interface contracts remain under
+The [planar patch trial](../../docs/content/benchlab/synthetic/planar_interface_patch/index.md)
+verifies a projected participant-facing realization with exact areas,
+degenerate cases and an orthogonal gap threshold. It retains a
+declared association and its endpoints with a negative geometric
+assessment. Bind the two kinds of evidence independently. Public
+association and realization contracts remain under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 Design note recorded on 2026-05-22. It defines what an *interface* is in DFND,

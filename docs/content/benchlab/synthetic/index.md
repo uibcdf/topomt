@@ -35,6 +35,7 @@ separated_gates/index
 dry_cap_and_buried_core/index
 fused_bank_participants/index
 contact_only_interface/index
+planar_interface_patch/index
 parallel_passages/index
 twin_hexagonal_pores/index
 sliver_sheet/index
@@ -143,6 +144,7 @@ Volume definitions and precision <volume_measurements>
 | [Dry cap and buried core](dry_cap_and_buried_core/index.md) | Can dry contact and a reference plane distinguish a protruding cap from a buried cell in the same bank? | Exact coverage, dry face links, clipped relief volume and a buried-cell control. |
 | [Two molecular participants in one dry bank](fused_bank_participants/index.md) | Which chains contribute to a localized pocket wall when there is one dry bank? | Captured MolSysMT selections, independently checked wall support and source-bound replay. |
 | [Contact-only interface](contact_only_interface/index.md) | Can two participants meet a contact criterion with no wet feature? | Three captured frames at and around a distance threshold, exact pair evidence and complete dry-hull coverage. |
+| [Participant-facing planar patch](planar_interface_patch/index.md) | When does an area criterion differ from an atom-pair criterion? | Exact rectangular overlap, DFND dry slices, line and point controls, and a declared association with a negative assessment. |
 | [Parallel passages](parallel_passages/index.md) | Can two separate passages traverse the same tetrahedra through three repeats? | A 16-carbon PDB, two verified end-to-end paths and a comparison with the finite DFND graph. |
 | [Twin hexagonal pores](twin_hexagonal_pores/index.md) | Does enclosing those passages in six-sided walls preserve the DFND connection? | The two physical pores each have two mouths. Their midpoints belong to distinct DFND channels. |
 | [Near-planar argon sheet](sliver_sheet/index.md) | Does a thin sheet have separate passages at a small probe and no openings at a larger probe? | Exact region and opening references, public mouth ownership and dry-graph preservation. |

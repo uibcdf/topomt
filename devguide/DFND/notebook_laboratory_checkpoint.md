@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 competing dry extents and analytic interface patch
+
+| Check | Verified scope |
+| --- | --- |
+| Measure competing relief | The [competing dry supports](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/competing_relief.md) reproduce two individual $1/6$ nm³ extents and an overlap of $1/54$ nm³ on the same $5/6$ nm³ dry cap. The individual hypothesis volumes survive reversal. |
+| Test a unique assignment | Adding a coplanar site preserves the joint extent and eliminates positive-volume overlap between the two tested hypotheses. Their uncovered remainder remains $2/3$ nm³, so the trial still withholds a unique individual assignment. |
+| Measure the facing patch | The [planar patch panel](../../docs/content/benchlab/synthetic/planar_interface_patch/index.md) recovers the independent $1/4$ and $1/8$ nm² projected areas from disjoint slices of the actual DFND dry carriers. |
+| Preserve the alternative criteria | The area and molecular pair criteria disagree in both directions on the offset faces. Edge, point, empty projection and a gap beyond the threshold have distinct support records. |
+| Check declaration and capture scope | A declaration with two resolved chains survives a negative measurement and saved readback. Foreign frames and source occurrences, and altered participant endpoints, are rejected. |
+
+Both receipts reproduced byte for byte. Single-worker replays on
+Ixtlilton took about 3.5 s at 166 MiB peak RSS for competing relief
+and 4 s at 282 MiB for the planar patch. The directed suite passed
+90 tests. Ruff, scoped mypy, both indexes and the isolated Sphinx
+build with the downloads passed. Full-suite and full-site
+validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+These checks qualify bounded evidence under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Resume with
+[admission records](../topography_implementation_route.md) for a
+connected dry relief or explicit unresolved hypotheses, and a
+typed participant association whose optional realization has its
+own acceptance and scope.
+
 ### 24 December 2026 grouped dry relief and contact-only evidence
 
 | Check | Verified scope |
@@ -70,13 +95,9 @@ mypy, both indexes and the isolated Sphinx build with the downloads
 passed. Full-suite and full-site validation remain under
 [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-The controls cover scoped evidence under
-[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Continue with
-competing dry candidates and rules for when local relief has a
-unique extent. For mixed features, test a participant-facing patch
-with analytic area and a separate declared association control
-before deciding a typed registry.
+The next delivery above covers competing dry hypotheses, a
+participant-facing patch with analytic area and a declaration
+with its own captured endpoint check.
 
 ### 24 December 2026 folded relief and fused-bank participants
 

@@ -139,7 +139,12 @@ by reversing source order. The
 adds a connected cap with a coplanar interior site. The whole cap
 has volume $5/6$ nm³ with or without that site. Keep the grouped
 extent because the individual removal effects measure a different
-quantity.
+quantity. The [competing dry extents](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/competing_relief.md)
+measure the overlap and remainder of two tip hypotheses on the
+same cap. An individual assignment must cover the parent extent
+and have disjoint interiors. Keep the common and unassigned support
+when either condition fails. The two samplings show why the
+absence of overlap alone does not qualify a split.
 
 The [fused-bank study](../docs/content/benchlab/synthetic/fused_bank_participants/index.md)
 now resolves two participant selections through the saved MolSysMT
@@ -153,8 +158,22 @@ uses one explicit pair criterion on three dry frames and on the
 fused-bank pocket. Pairs and their midpoints persist at and below
 the distance threshold on a fully dry hull. Atom-only evidence
 survives a reprobe of the same frame. Pocket wall evidence uses
-the captured wet result. The associated public geometry and typed
-relations remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+the captured wet result. The
+[planar patch trial](../docs/content/benchlab/synthetic/planar_interface_patch/index.md)
+recovers two exact facing areas from captured selections and
+DFND dry slices. Pair distance and projected area produce distinct
+outcomes, and the declaration survives a negative assessment.
+
+Next, draft and qualify admission records for the two bounded
+results. For dry relief, carry one connected group and its resolved
+extent or explicit alternate hypotheses with their overlap and
+remainder. For mixed features, bind declared endpoints to their
+captured atom selections and keep geometry assessment as separate
+evidence. An accepted 2D realization needs a declared geometric
+criterion, positive area and a captured support. Use geometry
+without an accepted area, contact-only evidence, and a declaration
+with a negative assessment as distinct public controls. Registry
+identity and relation lifecycle remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

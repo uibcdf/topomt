@@ -377,8 +377,12 @@ ridge and an off-ridge site. The
 [multisite trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/multisite_relief.md)
 recovers one connected cap including a coplanar site with zero
 individual removal volume. Exact clipped supports and an
-independent integral agree. Selecting the direction, admitting
-competing groups and registering a feature have separate gates.
+independent integral agree. The
+[competing extent trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/competing_relief.md)
+recovers two tip hypotheses on the same connected cap. Compare
+their overlap and their coverage of the grouped extent before
+admitting individual features. Automatic direction selection and
+the relation lifecycle remain separate gates.
 
 Canonical now:
 

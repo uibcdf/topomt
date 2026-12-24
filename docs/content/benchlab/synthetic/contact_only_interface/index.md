@@ -53,6 +53,10 @@ These controls establish the outcome of one named distance criterion.
 The typed interface registry and a separately localized mixed
 `Interface` retain their own acceptance checks.
 
+The [planar patch follow-up](../planar_interface_patch/index.md)
+compares pair locations with an independent area criterion and
+retains a declaration when the measured criteria fail.
+
 ## Reproduce the study
 
 Use the {download}`three-frame synthetic PDB <input.pdb>` and run
