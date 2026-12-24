@@ -366,6 +366,12 @@ The first dry-network implementation should preserve these invariants:
 
 ## 14. Implementation Status
 
+The [dry cap and buried core control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/index.md)
+qualifies a supplied relief plane on a fully excluded center hull.
+It matches every dry edge to a shared positive-area face and measures
+the exposed and buried parts inside one bank. Automatic selection
+of a local reference surface and feature registration remain open.
+
 Canonical now:
 
 - `dry_node`;

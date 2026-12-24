@@ -32,6 +32,7 @@ necessary variants. Protein studies follow completion of that synthetic phase.
 
 regular_tetrahedron/index
 separated_gates/index
+dry_cap_and_buried_core/index
 parallel_passages/index
 twin_hexagonal_pores/index
 sliver_sheet/index
@@ -137,6 +138,7 @@ Volume definitions and precision <volume_measurements>
 | --- | --- | --- |
 | [Regular tetrahedron](regular_tetrahedron/index.md) | How do residence and face transit differ as the probe grows? | Separate executed system, DFND and original-comparison notebooks; atomic-model audit and distinct failure states. |
 | [Separated gates](separated_gates/index.md) | Can a probe travel between two permeable faces of one tetrahedron? | Six carbons, an analytic passage threshold, exact gate-to-gate checks and local provider results. |
+| [Dry cap and buried core](dry_cap_and_buried_core/index.md) | Can dry contact and a reference plane distinguish a protruding cap from a buried cell in the same bank? | Exact coverage, dry face links, clipped relief volume and a buried-cell control. |
 | [Parallel passages](parallel_passages/index.md) | Can two separate passages traverse the same tetrahedra through three repeats? | A 16-carbon PDB, two verified end-to-end paths and a comparison with the finite DFND graph. |
 | [Twin hexagonal pores](twin_hexagonal_pores/index.md) | Does enclosing those passages in six-sided walls preserve the DFND connection? | The two physical pores each have two mouths. Their midpoints belong to distinct DFND channels. |
 | [Near-planar argon sheet](sliver_sheet/index.md) | Does a thin sheet have separate passages at a small probe and no openings at a larger probe? | Exact region and opening references, public mouth ownership and dry-graph preservation. |

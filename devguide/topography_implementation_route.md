@@ -109,16 +109,31 @@ with the mixed stepped case in the
 [parent shape reader trial](../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md).
 It follows mixed and unresolved observations by captured
 support under #178 and verifies saved readback and renaming.
-Delivery 3 now has [localized atom-role evidence](../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
+Delivery 3 has [localized atom-role evidence](../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
 for a box on the admitted stepped-floor span and one at the covered
 station. Source-indexed physical contacts survive reversed selection
 and saved readback. Carrier membership follows the actual mesh in
-each capture. Opening carriers and route clearance continue to refer
-to their own supports. Before proposing a public reader for local
-roles, qualify membership on a bounded cut that intersects two wet
-parents and test a lower-dimensional contact there. That gate must
-exclude contributions from the other parent without losing a tied
-atom accessible from the selected one.
+each capture. The [localized ownership study](../docs/content/benchlab/synthetic/separated_gates/local_atom_ownership.md)
+extends this evidence to two wet parents with shared carriers. Narrower
+boxes delimit the contribution of each wall atom, and independent
+point and curve controls identify limiting contact without wall area.
+The original parent, mouth and measurement box support a repeat query
+after local save, rename and unit changes. Reuse on another parent or
+occurrence is rejected. A public contract for measuring arbitrary
+registered supports remains under [#37](https://git.uibcdf.org/MolI/topomt/issues/37).
+
+The [dry cap and buried core](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/index.md)
+starts delivery 4 with an independently known relief plane. The same
+dry bank contains an exposed cap and a buried tetrahedron. Whole-graph
+face incidence, cap height, clipped volume and projected footprint
+agree with the geometric reference. The separate local wet study
+uses supplied participant labels on the exact atomic wall. In that
+fixture two participants can contribute to one pocket in the absence
+of dry banks. Overlapping selections retain both contributions.
+Continue with a nontrivial base under the protrusion and a matched
+control with actual molecular selections and one fused dry bank. Test
+spatial localization and relation endpoints under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

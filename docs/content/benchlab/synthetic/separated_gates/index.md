@@ -72,6 +72,10 @@ The [worked query](../../../user/reading_topography.md#which-atoms-can-the-probe
 returns zero-based indices and a possible point of contact on each
 reachable atom.
 
+The [local ownership study](local_atom_ownership.md) follows these
+roles through narrower boxes, saved readback and supplied participant
+labels. It also checks isolated and curved contacts.
+
 ## Explore the case
 
 1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.
@@ -86,6 +90,7 @@ dfnd
 comparisons
 region_transfer
 local_moments
+local_atom_ownership
 ```
 
 ## Shared coordinates

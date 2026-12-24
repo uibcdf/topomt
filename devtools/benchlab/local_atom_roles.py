@@ -1,6 +1,7 @@
 """Check atom roles in two bounded sections of captured wet components."""
 
 import argparse
+from collections import defaultdict
 from dataclasses import asdict, replace
 from fractions import Fraction as F
 from hashlib import sha256
@@ -142,11 +143,11 @@ def _check_witness(model, box, atom, owner, record):
         raise ArithmeticError('A contact chord fails the all-atom geometry check')
 
 
-def _measure_contacts(model, atlas, box, cells, candidates):
+def _contacts_by_owner(model, atlas, box, cells, candidates, owner_at):
     parts = []
-    walls = {}
+    walls: dict[int, dict] = defaultdict(dict)
     for i, raw, vertices, facets in cells:
-        labels = {p: 0 for p in vertices if atlas.power(p, i) > 0}
+        labels = {p: owner_at(p, i) for p in vertices if atlas.power(p, i) > 0}
         if not labels:
             continue
         atom = model.atoms[i]
@@ -157,27 +158,39 @@ def _measure_contacts(model, atlas, box, cells, candidates):
             atom.center,
             (atom.radius + model.probe) ** 2,
         )
-        if section['kind'] == 'patch':
-            walls[i] = None
+        for region in set(labels.values()):
+            if section['kind'] == 'patch':
+                walls[region][i] = None
+            else:
+                walls.setdefault(region, {})
         parts.append((i, vertices, facets, labels, raw))
-    hits = _partition_contacts(atlas, parts, {0: walls}, {0}, candidates)[0]
-    contacts = {}
 
     def coordinates(p):
         return [str(F(x, atlas.scale)) for x in p]
 
-    for i, (dimension, owner, approach, start, stop) in hits.items():
-        atom = model.atoms[i]
-        record = {'dimension': dimension}
-        if stop is None:
-            record['limit_nm'] = coordinates(start)
-        else:
-            record['chord_nm'] = [coordinates(start), coordinates(stop)]
-        record['approach_nm'] = coordinates(approach)
-        record['power_owner_atom_index'] = model.atoms[owner].source_id
-        _check_witness(model, box, atom, model.atoms[owner], record)
-        contacts[atom.source_id] = record
+    contacts = {}
+    for region, hits in _partition_contacts(
+        atlas, parts, walls, walls, candidates
+    ).items():
+        contacts[region] = records = {}
+        for i, (dimension, owner, approach, start, stop) in hits.items():
+            atom = model.atoms[i]
+            record = {'dimension': dimension}
+            if stop is None:
+                record['limit_nm'] = coordinates(start)
+            else:
+                record['chord_nm'] = [coordinates(start), coordinates(stop)]
+            record['approach_nm'] = coordinates(approach)
+            record['power_owner_atom_index'] = model.atoms[owner].source_id
+            _check_witness(model, box, atom, model.atoms[owner], record)
+            records[atom.source_id] = record
     return contacts
+
+
+def _measure_contacts(model, atlas, box, cells, candidates):
+    return _contacts_by_owner(model, atlas, box, cells, candidates, lambda p, i: 0).get(
+        0, {}
+    )
 
 
 def measure_contacts(model: Model, box: Box) -> dict[int, dict]:

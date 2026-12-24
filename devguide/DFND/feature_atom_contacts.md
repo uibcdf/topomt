@@ -75,6 +75,14 @@ cases. The study retains an occurrence-bound companion record. Contact
 queries restricted to arbitrary registered supports still need an
 admission and readback contract.
 
+The [two-parent replay](../../docs/content/benchlab/synthetic/separated_gates/local_atom_ownership.md)
+adds a recut across shared carriers, an empty box, and point and
+curve controls. An independent all-atom certificate checks the
+free components of the box and the contact dimensions. On this
+tested scope, the parent-specific records survive save and readback.
+Supported contacts, empty supports and rejected context bindings
+remain distinct outcomes.
+
 ## Recovering a representative tangency
 
 The [reader](../../topomt/dfnd/atom_contacts.py) uses the same

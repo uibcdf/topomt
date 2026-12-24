@@ -52,6 +52,35 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 bounded ownership and dry relief
+
+Five checks extend the [static route](../topography_implementation_route.md).
+
+| Check | Verified scope |
+| --- | --- |
+| Wet ownership | The [six-atom boxes](../../docs/content/benchlab/synthetic/separated_gates/local_atom_ownership.md) recover two pieces on shared carriers, then remove terminal wall contributions on the narrower box. The smallest box is completely excluded. |
+| Contact dimension | Exact power-cell checks retain the opposite tip as an isolated point and the middle belt atom as a curve at equality. Their two neighboring constructions give patch and exclusion. |
+| Source and readback | The original pocket and mouth survive save, rename and a fresh measurement in pm. Wrong-parent and equal-result independent captures reject the evidence. A reversed input preserves the source-indexed walls. |
+| Dry relief | The [raised cube and its unraised control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/index.md) match exact positive-area dry adjacency and a $2/3$ nm³ exposed cap above the supplied reference plane. The interior tetrahedron has no hull faces. |
+| Mixed support | Explicit labels yield one or two participant contributions on individual boxes while the dry bank count is zero. The shared atom in overlapping selections remains attributed to both. The wall union is counted once. |
+
+The wet and dry receipts reproduced byte for byte on Ixtlilton.
+With one idle-priority CPU and one worker, the wet replay took about
+6 s at 277 MiB RSS and the dry replay about 3 s at 166 MiB. The prior
+stepped-floor and covered-roof receipts also replayed byte for byte.
+The directed suite passed 79 tests. Scoped typing, the repository Ruff
+checks, both offline indexes and the isolated Sphinx render passed.
+The full suite and full documentation build remain under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+These results cover specific synthetic supports under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The next checks
+are automatic relief localization on a nonflat base and a molecular
+selection control with one fused dry bank. Retain localization and
+typed relation admission as separate gates, and keep the public
+lining convention under review before exposing a general reader.
+
 ### 24 December 2026 local atom roles
 
 The [local atom roles study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
@@ -76,14 +105,8 @@ downloads passed. The isolated render used the existing
 `topomt-dev` environment for the MyST extension. Full-suite and
 full-site validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-Resume with the localized ownership test in
-[delivery 3](../topography_implementation_route.md). A bounded
-cut across the two parents of the six-atom control is a candidate
-for checking that the same carrier gives different roles on
-different sides. Use the opposite-tip or belt geometry to test
-point or curve contact on a restricted support. Keep the ordinary
-public classification and whole-feature atom reader on their
-established contracts during that study.
+The following delivery adds the bounded two-parent and limiting
+contact checks described above.
 
 ### 24 December 2026 local shape readback
 
