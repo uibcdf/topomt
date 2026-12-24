@@ -164,16 +164,16 @@ recovers two exact facing areas from captured selections and
 DFND dry slices. Pair distance and projected area produce distinct
 outcomes, and the declaration survives a negative assessment.
 
-Next, draft and qualify admission records for the two bounded
-results. For dry relief, carry one connected group and its resolved
-extent or explicit alternate hypotheses with their overlap and
-remainder. For mixed features, bind declared endpoints to their
-captured atom selections and keep geometry assessment as separate
-evidence. An accepted 2D realization needs a declared geometric
-criterion, positive area and a captured support. Use geometry
-without an accepted area, contact-only evidence, and a declaration
-with a negative assessment as distinct public controls. Registry
-identity and relation lifecycle remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+The [admission delivery](DFND/relief_and_interface_admission.md)
+adds a captured dry group record with unresolved alternatives and
+an explicit public path to a bounded projected interface. Two
+disjoint molecular selections on the retained frame supply the
+declaration. Compute the area separately and register a feature
+only with qualified positive-area dry support. Removal of the
+feature preserves the declaration. A general dry feature support,
+broader realizations and typed relation lifecycle remain under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

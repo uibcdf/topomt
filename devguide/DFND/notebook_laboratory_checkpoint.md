@@ -52,6 +52,29 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 bounded projected interface admission
+
+| Check | Verified scope |
+| --- | --- |
+| Keep the dry alternatives | The [admission replay](relief_and_interface_admission.md) binds the $5/6$ nm³ group and its unresolved individual hypotheses to one captured mesh and query. Save and readback preserve the overlap and unassigned volumes. |
+| Declare molecular endpoints | `declare_interface` resolves two disjoint selections from the captured MolSysMT frame and keeps an immutable declaration independent of the feature registry. |
+| Evaluate the patch | `evaluate_projected_interface` checks a two-rectangle dry capture and separates a positive projection from edge, empty and excessive-gap outcomes. The $1/8$ nm² result survives axis permutations. |
+| Register the qualified realization | `register_projected_interface` gives the positive-area projection an `Interface` ID and a two-dimensional captured spatial support. The [public example](../../docs/content/user/reading_topography.md#register-a-projected-interface) measures the original dry pieces. |
+| Verify capture and lifecycle | Negative assessment preserves the declaration. Rename, copy, replacement, removal and trusted restore preserve the intended ownership of evidence. A different capture receives an independent association. Completed measurements carry optional attribution. |
+
+The directed suite passed 102 tests and two reader checks. A final
+13-test admission replay also passed, including an older pickle
+without the interface registry fields. The earlier dry competition
+receipt reproduced byte for byte. Ruff, scoped mypy, both offline
+indexes and the isolated Sphinx render passed. Full-suite and
+full-site verification remain under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue with a reusable dry-group support definition and validate
+whether to expose whole-group relief by feature ID. Broaden interface
+review to a supplied oblique patch only after proving its support and
+recording its relation to dry carriers and participant selections.
+
 ### 24 December 2026 competing dry extents and analytic interface patch
 
 | Check | Verified scope |
@@ -69,13 +92,8 @@ and 4 s at 282 MiB for the planar patch. The directed suite passed
 build with the downloads passed. Full-suite and full-site
 validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-These checks qualify bounded evidence under
-[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Resume with
-[admission records](../topography_implementation_route.md) for a
-connected dry relief or explicit unresolved hypotheses, and a
-typed participant association whose optional realization has its
-own acceptance and scope.
+These controls supply the independent evidence for the bounded
+admission delivery above.
 
 ### 24 December 2026 grouped dry relief and contact-only evidence
 

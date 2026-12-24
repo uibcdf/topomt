@@ -10,6 +10,7 @@ from topomt import pyunitwizard as puw
 from topomt._private.arg_digestion.boundary_passage import _passage_arguments
 from topomt._private.arg_digestion.capacity_motifs import _capacity_arguments
 from topomt._private.arg_digestion.depth_motifs import _depth_arguments
+from topomt._private.arg_digestion.dfnd_arguments import digest_dfnd_length
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
 from topomt._private.arg_digestion.layer_passage import _layer_passage_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
@@ -20,9 +21,19 @@ from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt._private.arg_digestion.surface_passes import _surface_arguments
-from topomt.features import _FEATURE_PREFIXES, _FEATURE_TYPE_REGISTRY, Chamber
+from topomt.features import (
+    _FEATURE_PREFIXES,
+    _FEATURE_TYPE_REGISTRY,
+    Chamber,
+    Interface,
+)
 from topomt.provider_output import ProviderRun
 from topomt.topography.input_context import InputContext
+from topomt.topography.interface_support import (
+    InterfaceAssociation,
+    InterfaceParticipant,
+    ProjectedInterfaceAssessment,
+)
 from topomt.topography.relations import PartOf
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
@@ -1272,6 +1283,8 @@ class Topography(Mapping[str, BaseFeature]):
         self._parents_of: dict[FeatureID, set[FeatureID]] = {}
         # Each certified chamber has one directed containment relation.
         self._part_of: dict[FeatureID, PartOf] = {}
+        self._interface_associations: dict[str, InterfaceAssociation] = {}
+        self._interface_patches: dict[FeatureID, ProjectedInterfaceAssessment] = {}
 
         # molecular system references
         self._molecular_system: Any | None = None
@@ -1382,6 +1395,8 @@ class Topography(Mapping[str, BaseFeature]):
         self.__dict__.update(state)
         self.__dict__.setdefault('_spatial_supports', {})
         self.__dict__.setdefault('_part_of', {})
+        self.__dict__.setdefault('_interface_associations', {})
+        self.__dict__.setdefault('_interface_patches', {})
 
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # internal helpers
@@ -1496,6 +1511,8 @@ class Topography(Mapping[str, BaseFeature]):
         """Atomically add a feature and update all derived indexes."""
         if isinstance(feature, BaseFeature) and feature.feature_type == 'chamber':
             raise ValueError('Register chambers through their certified channel.')
+        if isinstance(feature, Interface):
+            raise ValueError('Register a projected interface through its association.')
         return self._add_feature(feature, None)
 
     def _add_feature(
@@ -1563,6 +1580,8 @@ class Topography(Mapping[str, BaseFeature]):
             )
         if feature.feature_type == 'chamber':
             raise ValueError('Register chambers through their certified channel.')
+        if isinstance(feature, Interface):
+            raise ValueError('Register a projected interface through its association.')
         for child_id in self._children_of[feature_id]:
             _validate_child_parent_compat(self._features[child_id], feature)
         for parent_id in self._parents_of[feature_id]:
@@ -1570,6 +1589,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._remove_from_indexes(previous)
         self._features[feature_id] = feature
         self._spatial_supports.pop(feature_id, None)
+        self._interface_patches.pop(feature_id, None)
         feature._topography = self
         self._add_to_indexes(feature)
         previous._topography = None
@@ -1593,6 +1613,10 @@ class Topography(Mapping[str, BaseFeature]):
         }
         if feature_id in self._spatial_supports:
             self._spatial_supports[new_feature_id] = self._spatial_supports.pop(
+                feature_id
+            )
+        if feature_id in self._interface_patches:
+            self._interface_patches[new_feature_id] = self._interface_patches.pop(
                 feature_id
             )
         self._part_of = {
@@ -1632,6 +1656,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._part_of.pop(feature_id, None)
         feature = self._features.pop(feature_id)
         self._spatial_supports.pop(feature_id, None)
+        self._interface_patches.pop(feature_id, None)
         self._remove_from_indexes(feature)
         self._children_of.pop(feature_id, None)
         self._parents_of.pop(feature_id, None)
@@ -1704,6 +1729,8 @@ class Topography(Mapping[str, BaseFeature]):
             raise ValueError(f'Unknown feature_type {feature_type!r}')
         if feature_class is Chamber:
             raise ValueError('Register chambers through their certified channel.')
+        if feature_class is Interface:
+            raise ValueError('Register a projected interface through its association.')
 
         new_feature_id = False
         if feature_id is None:
@@ -2029,6 +2056,225 @@ class Topography(Mapping[str, BaseFeature]):
             if feature_id in (r.child_id, r.parent_id, r.mouth_id)
         )
         return tuple(sorted(relations, key=lambda r: (r.parent_id, r.side, r.child_id)))
+
+    def declare_interface(self, selection_a: str, selection_b: str) -> str:
+        """Declare an association between two captured molecular selections.
+
+        Parameters
+        ----------
+        selection_a, selection_b : str
+            MolSysMT expressions evaluated on the retained selected frame.
+            Both selections must be nonempty and disjoint.
+
+        Returns
+        -------
+        str
+            Association ID. Repeating the same resolved endpoints reuses it.
+
+        Raises
+        ------
+        ValueError
+            The input has no captured molecular frame or invalid endpoints.
+
+        Examples
+        --------
+        >>> association = topo.declare_interface('chain_id == "A"', 'chain_id == "B"')  # doctest: +SKIP
+        """
+        from topomt.dfnd.identity import _digest
+
+        context = self.input_context
+        if context is None or context.structure_index is None:
+            raise ValueError(
+                'An interface declaration requires a captured molecular frame.'
+            )
+        selections = (selection_a, selection_b)
+        if not all(isinstance(s, str) and s.strip() for s in selections):
+            raise ValueError(
+                'Participant selections must be nonempty MolSysMT expressions.'
+            )
+        system = context.recover_molecular_system()
+        a, b = sorted(
+            (
+                InterfaceParticipant(
+                    selection,
+                    tuple(
+                        sorted(
+                            int(context.atom_indices[i])
+                            for i in msm.select(system, selection=selection)
+                        )
+                    ),
+                )
+                for selection in selections
+            ),
+            key=lambda p: p.atom_indices,
+        )
+        if (
+            not a.atom_indices
+            or not b.atom_indices
+            or set(a.atom_indices) & set(b.atom_indices)
+        ):
+            raise ValueError('Interface participants must be nonempty and disjoint.')
+        key = _digest(
+            'interface-association',
+            (
+                context.source_id,
+                context.structure_index,
+                a.atom_indices,
+                b.atom_indices,
+            ),
+        )
+        self._interface_associations.setdefault(
+            key,
+            InterfaceAssociation(
+                key, context.source_id, context.structure_index, (a, b)
+            ),
+        )
+        return key
+
+    def get_interface_association(self, association_id: str) -> InterfaceAssociation:
+        """Return the immutable declaration for an association ID.
+
+        Raises
+        ------
+        KeyError
+            The association is absent from this registry.
+        """
+        return self._interface_associations[association_id]
+
+    def remove_interface_association(self, association_id: str) -> InterfaceAssociation:
+        """Remove an association after all its registered patches are removed.
+
+        Raises
+        ------
+        KeyError
+            The association is absent from this registry.
+        ValueError
+            One or more registered patches depend on the association.
+        """
+        association = self.get_interface_association(association_id)
+        if any(
+            p.association_id == association_id for p in self._interface_patches.values()
+        ):
+            raise ValueError(
+                'Remove the registered interface patches before removing their association.'
+            )
+        del self._interface_associations[association_id]
+        return association
+
+    def evaluate_projected_interface(
+        self, association_id: str, *, axis: Literal['x', 'y', 'z'], maximum_gap: Any
+    ) -> ProjectedInterfaceAssessment:
+        """Evaluate the projected overlap of two rectangular dry footprints.
+
+        Parameters
+        ----------
+        association_id : str
+            Declared association of the two rectangular participants.
+        axis : {'x', 'y', 'z'}
+            Normal to both participant planes, in the captured Cartesian frame.
+        maximum_gap : length quantity
+            Inclusive limit on the perpendicular separation of the planes.
+
+        Returns
+        -------
+        ProjectedInterfaceAssessment
+            Projected polygon, exact area in nm², and original dry supports.
+            Only an accepted positive area includes a spatial support.
+            The bounded geometry uses all eight captured atoms on two
+            rectangles and a single dry bank from positive-area shared faces.
+
+        Raises
+        ------
+        KeyError
+            The association is absent from this registry.
+        ValueError
+            The capture or argument does not meet the operation's contract.
+        ArithmeticError
+            The original dry sections do not recover the projected support.
+
+        Examples
+        --------
+        >>> patch = topo.evaluate_projected_interface(association, axis='x', maximum_gap=gap)  # doctest: +SKIP
+        """
+        from topomt.dfnd.projected_interface import _projected_interface
+
+        association = self.get_interface_association(association_id)
+        if axis not in ('x', 'y', 'z'):
+            raise ValueError("The projection axis must be 'x', 'y' or 'z'.")
+        if not puw.is_quantity(maximum_gap):
+            raise ValueError('The maximum gap requires a length quantity.')
+        gap = digest_dfnd_length(maximum_gap, 'maximum_gap')
+        data = getattr(self, 'dfnd', None)
+        if data is None:
+            raise ValueError(
+                'Projected interface evaluation requires a captured DFND result.'
+            )
+        return _projected_interface(
+            data, association, axis, Fraction(float(puw.get_value(gap, to_unit='nm')))
+        )
+
+    def register_projected_interface(
+        self, association_id: str, *, axis: Literal['x', 'y', 'z'], maximum_gap: Any
+    ) -> FeatureID:
+        """Register a positive-area projected interface for a declaration.
+
+        Parameters
+        ----------
+        association_id : str
+            Declared association, evaluated in the current captured DFND result.
+        axis : {'x', 'y', 'z'}
+            Normal to both participant planes.
+        maximum_gap : length quantity
+            Inclusive limit on their perpendicular separation.
+
+        Returns
+        -------
+        str
+            Interface feature ID. A registration on the same support is reused.
+
+        Raises
+        ------
+        ValueError
+            The current assessment has no admitted projected support.
+
+        Examples
+        --------
+        >>> feature_id = topo.register_projected_interface(association, axis='x', maximum_gap=gap)  # doctest: +SKIP
+        """
+        patch = self.evaluate_projected_interface(
+            association_id, axis=axis, maximum_gap=maximum_gap
+        )
+        if patch.support is None:
+            raise ValueError(
+                f'Cannot register the projected interface ({patch.status}).'
+            )
+        for feature_id, current in self._interface_patches.items():
+            if current.support == patch.support:
+                return feature_id
+        association = self.get_interface_association(association_id)
+        feature_id = self._make_next_feature_id('interface')
+        interface = Interface(
+            feature_id=feature_id,
+            source_id=patch.support.key,
+            atom_indices=sorted(
+                i for p in association.participants for i in p.atom_indices
+            ),
+        )
+        self._add_feature(interface, patch.support)
+        self._interface_patches[feature_id] = patch
+        return feature_id
+
+    def get_feature_interface_patch(
+        self, feature_id: FeatureID
+    ) -> ProjectedInterfaceAssessment:
+        """Read the saved projected patch by the current interface feature ID.
+
+        Raises
+        ------
+        KeyError
+            The registry has no projected patch for this ID.
+        """
+        return self._interface_patches[feature_id]
 
     @_passage_arguments
     def get_boundary_passage(

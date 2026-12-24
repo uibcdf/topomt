@@ -64,8 +64,9 @@ def _competing(topo, model, tips):
     return totals, shared, overlap_cells, inventory['result_key']
 
 
-def _read(model):
-    topo = _capture(model)
+def _read(model, topo=None):
+    if topo is None:
+        topo = _capture(model)
     group = _observe(topo, model)
     tips = [min(group['members']), max(group['members'])]
     candidates, overlap, cells, result_key = _competing(topo, model, tips)

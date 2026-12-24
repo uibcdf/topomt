@@ -8,6 +8,9 @@ For selections of measured cells, patches, segments or sites, see
 
 Use the :doc:`worked tube example </content/user/reading_topography>` for a complete query and the :doc:`feature map </content/user/feature_hierarchy_doc>` for the catalogue.
 
+For an explicit interface declaration and positive-area registration,
+see :ref:`register a projected interface <register-a-projected-interface>`.
+
 .. list-table::
    :header-rows: 1
    :widths: 45 55
@@ -98,6 +101,12 @@ Use the :doc:`worked tube example </content/user/reading_topography>` for a comp
      - Block several free planar patches together. Returns connected pieces, preserved openings and their separating portal fragments. Request bounded per-region volume contributions with ``include_volumes=True``.
    * - ``topography.dfnd.get_face_contacts()``
      - Full strict DFND subdivision with original faces, solid cells, dry contacts, blocked support, physical openings and passages for every owner.
+   * - ``topography.declare_interface(selection_a, selection_b)``
+     - Declare two disjoint captured molecular participants. Inspect the immutable endpoints with ``get_interface_association(association_id)``. Remove a declaration with ``remove_interface_association(association_id)`` after removing its registered patches.
+   * - ``topography.evaluate_projected_interface(association_id, axis=..., maximum_gap=...)``
+     - Evaluate the overlap of two aligned rectangular participants in a strict dry DFND capture and retain the physical outcome.
+   * - ``topography.register_projected_interface(association_id, axis=..., maximum_gap=...)``
+     - Explicitly register an admitted projected patch as an Interface. Read the saved measurement with ``get_feature_interface_patch(feature_id)``.
    * - ``topography.get_channel_mouth_profile(channel_id)``
      - Interior hops and first-exit probability from every region to each registered mouth of a DFND channel found using ``shared_faces``. Evaluated on demand.
    * - ``tpm.io.load_CASTp(dir_path=...)``

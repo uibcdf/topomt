@@ -94,6 +94,7 @@ A wet component lined by multiple dry banks can acquire an interface descriptor.
 | Component | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
 | wet, `n_dry_contacts ≥ 2` | **`interface`** *(generic_mixed)* | patch / joint / saddle / trench | 🔶 detected (n_dry_contacts) / ⏳ promotion |
+| declared participants with a qualified positive projected area | **`interface`** | bounded planar projection | Explicit [registration](relief_and_interface_admission.md) on a captured dry result |
 
 ## Boundary (1D, children of a feature)
 

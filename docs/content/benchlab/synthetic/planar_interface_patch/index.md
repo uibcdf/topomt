@@ -52,8 +52,9 @@ Trusted saved readback recovers the positive measured patch and
 the negative declaration under a picometre unit policy. A different
 frame, an independent capture with the same numerical result key,
 and substituted participant atoms fail the corresponding bindings.
-This study exercises a proposed evidence record for a scoped
-association. Public relation registration remains a separate gate.
+The [public reader](../../../user/reading_topography.md#register-a-projected-interface)
+explicitly admits the positive patch from frame 1 and reads it by
+feature ID.
 
 ## Reproduce the study
 

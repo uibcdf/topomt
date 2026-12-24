@@ -15,6 +15,7 @@ live in `topomt.topography.spatial_support`.
 | --- | --- | --- |
 | `SpatialContext` | Input `source_id`, original `structure_index`, `geometry_key`, `result_key`, `probe_radius_nm` | A captured input occurrence, actual subdivision and probe query. Read the captured atom order, selection, transform and units through `Topography.input_context`. Keys are opaque and source-scoped. |
 | `SpatialSupport` | Method, context, kind, support key | A recovered support definition with `status='available'`. A probe-center region has dimension 3. A free opening patch has dimension 2. The legacy feature dimensions serve separate catalogue purposes. |
+| `projected_interface_patch` | Two-dimensional support of an explicitly admitted projected interface | The association, projection axis and exact polygon identify the support. The result context binds the dry section data. |
 | `UnavailableSpatialSupport` | Reason and, where supplied, provider method, run and original record ID | `status='unavailable'`. `not_captured` covers unadopted or unbound entries. `region_not_recoverable` describes the original Pocketeer output. The original sphere records and reported voxel-estimated volume remain usable under their provider definitions. |
 
 Available identifies a captured mathematical support. Computing its measure,
@@ -66,6 +67,13 @@ cannot rewrite the support record. The new types are an additive Python read
 contract. Opaque keys are scoped to the method's support definition. This is
 not a versioned portable interchange format, a cross-version pickle promise or
 a cross-source correspondence mechanism.
+
+## Interface associations
+
+The [projected interface admission](DFND/relief_and_interface_admission.md)
+adds a participant-association namespace. A declaration binds
+captured selections. The registered feature references a
+positive-area realization through its own spatial support.
 
 ## Containment
 

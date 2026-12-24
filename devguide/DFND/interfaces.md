@@ -23,9 +23,10 @@ The [planar patch trial](../../docs/content/benchlab/synthetic/planar_interface_
 verifies a projected participant-facing realization with exact areas,
 degenerate cases and an orthogonal gap threshold. It retains a
 declared association and its endpoints with a negative geometric
-assessment. Bind the two kinds of evidence independently. Public
-association and realization contracts remain under
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+assessment. The [bounded public admission](relief_and_interface_admission.md)
+stores the declaration and can register the qualified projected
+realization from this panel. The general association and interface
+contracts remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 Design note recorded on 2026-05-22. It defines what an *interface* is in DFND,
 how it relates to the wet concavity families and the dry network, and how to

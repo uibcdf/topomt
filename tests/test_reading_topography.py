@@ -30,6 +30,23 @@ def run_reader_page(name, *, before_heading=None):
     return namespace
 
 
+def test_reader_registers_an_interface_on_the_retained_planar_capture(
+    tmp_path, monkeypatch
+):
+    from devtools.benchlab.planar_interface_patch import INPUT
+
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('## Register a projected interface', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    (tmp_path / 'input.pdb').write_bytes(INPUT.read_bytes())
+    monkeypatch.chdir(tmp_path)
+    namespace: dict[str, Any] = {}
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert namespace['interface'].feature_type == 'interface'
+    assert namespace['support'].kind == 'projected_interface_patch'
+    assert str(namespace['patch'].area_nm2) == '1/8'
+
+
 def test_reader_recovers_channel_and_opening_spatial_supports():
     example = run_reader_page(
         'reading_topography.md',

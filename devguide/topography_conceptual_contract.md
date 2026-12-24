@@ -518,6 +518,11 @@ Neither two facing banks nor a tight molecular contact guarantees a bounded
 wet region. Buried interfaces need no mouth; bare interfaces need no promoted
 cavity. Do not invent region volume for a contact-only realization.
 
+The [projected interface admission](DFND/relief_and_interface_admission.md)
+applies this contract to explicit declarations and two rectangular
+participants in a strict dry result. Its positive-area realization
+has a registered feature ID and independent spatial support.
+
 Wet/dry wall contacts, molecular A–B contacts, and wet/wet constrictions are
 different relations. Preserve DFND's shore/beach distinction and solid septum
 versus empty-space constriction. The native interface thresholds and molecular

@@ -1429,6 +1429,55 @@ and bank areas on their own intervals, where the sampled surfaces can
 overlap.
 [Compare the four route controls in BenchLab](../benchlab/synthetic/local_exits_and_walls.md#compare-windows-along-one-route).
 
+(register-a-projected-interface)=
+## Register a projected interface
+
+Declare the two molecular participants on the captured frame. Then
+evaluate their projected support with a supplied Cartesian normal
+and an inclusive limit on perpendicular separation. The operation
+covers a strict dry DFND capture of two four-site rectangles.
+
+Download the [planar interface fixture](../benchlab/synthetic/planar_interface_patch/index.md)
+as `input.pdb`. On frame 1 the two projected rectangles overlap.
+
+```{code-block} python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+topo = tpm.get_topography(
+    'input.pdb',
+    method='dfnd',
+    selection='chain_id != "X"',
+    structure_indices=1,
+    probe_radius=puw.quantity(15, 'angstroms'),
+    connectivity_policy='shared_faces',
+    dry_adjacency='positive_area',
+    backend='python',
+    workers=1,
+    min_size=0,
+)
+association = topo.declare_interface('chain_id == "A"', 'chain_id == "B"')
+maximum_gap = puw.quantity(3.75, 'angstroms')
+assessment = topo.evaluate_projected_interface(
+    association, axis='x', maximum_gap=maximum_gap
+)
+if assessment.status == 'measured':
+    interface_id = topo.register_projected_interface(
+        association, axis='x', maximum_gap=maximum_gap
+    )
+    interface = topo[interface_id]
+    support = topo.get_feature_spatial_support(interface_id)
+    patch = topo.get_feature_interface_patch(interface_id)
+    print(patch.area_nm2)
+```
+
+The example prints the exact projected area `1/8` nm². The patch
+keeps its participant declaration, polygon and dry carrier pieces.
+An edge or point has zero area. Empty overlap, an excessive gap or
+unsupported geometry has its own status. You can still read the
+declaration with `get_interface_association(association)`. Remove
+the registered patch before removing its association.
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

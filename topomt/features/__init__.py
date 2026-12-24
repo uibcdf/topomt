@@ -25,6 +25,7 @@ from .Feature0D import Feature0D
 from .Feature1D import Feature1D
 from .Feature2D import Feature2D
 from .Groove import Groove
+from .Interface import Interface
 from .Mouth import Mouth
 from .OpenConcavity import OpenConcavity
 from .Percolating import Percolating
@@ -39,6 +40,7 @@ _FEATURE_TYPE_REGISTRY = {
     'pocket': Pocket,
     'open_concavity': OpenConcavity,
     'groove': Groove,
+    'interface': Interface,
     'cleft': Cleft,
     'void': Void,
     'mouth': Mouth,

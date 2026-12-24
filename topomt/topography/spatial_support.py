@@ -30,7 +30,9 @@ class SpatialSupport:
 
     method: str
     context: SpatialContext
-    kind: Literal['probe_center_region', 'probe_center_opening']
+    kind: Literal[
+        'probe_center_region', 'probe_center_opening', 'projected_interface_patch'
+    ]
     key: str
 
     @property
