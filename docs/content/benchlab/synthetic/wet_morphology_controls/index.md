@@ -112,6 +112,7 @@ enclosed volumes in the matched wells.
 local_support_selection
 local_shape_and_closure
 shape_stability
+folded_and_covered_transfer
 ```
 
 The [local shape and closure study](local_shape_and_closure.md)
@@ -121,6 +122,9 @@ right lobe stays open.
 
 The [stability study](shape_stability.md) compares the admitted
 shape locations across probe radii and interior sections.
+The [folded and covered transfer](folded_and_covered_transfer.md)
+applies the same support comparison to oblique, folded and
+partly covered openings.
 
 ## Reproduce the study
 

@@ -1,14 +1,15 @@
 # TopoMT development documentation
 
-## Resume after the 23 December 2026 checkpoint
+## Resume DFND development
 
 Start from `origin/main` in the TopoMT Forgejo checkout and activate
-`MolI_dev@3.14`. The last scientific delivery before the pause is
-`404799b9780e783f18e8f06ee82d898a97f850eb`. The
-[BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#23-december-2026-resumption-checks)
-gives the local smoke check, frozen evidence and acceptance criteria for
-the next DFND experiment. This synthetic work uses versioned inputs and
-receipts from the checkout. The
+`MolI_dev@3.14`. The
+[current BenchLab handoff](DFND/notebook_laboratory_checkpoint.md#where-to-resume-implementation)
+gives the local checks, frozen evidence and acceptance criteria for
+the next DFND experiment. The
+[23 December checkpoint](DFND/notebook_laboratory_checkpoint.md#23-december-2026-resumption-checks)
+records the last pause and its original validation commands. This
+synthetic work uses versioned inputs and receipts from the checkout. The
 [DFND-to-Topography route](topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow)
 tracks the wider implementation.
 

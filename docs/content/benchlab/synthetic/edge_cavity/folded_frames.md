@@ -64,6 +64,10 @@ endpoints of this path to the original mouth. This is one
 certified path through the fold. Inferring a longitudinal axis
 would require separate evidence from the shape of the cavity.
 
+The [transfer study](../wet_morphology_controls/folded_and_covered_transfer.md)
+checks how much of this course can follow the same support at larger
+insets and measures where the fold chords first encounter atoms.
+
 ## Replay
 
 The {download}`frozen results <folded_mouth_frames_v1.json.gz>`

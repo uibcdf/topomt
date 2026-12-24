@@ -52,6 +52,44 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 fold and roof continuation
+
+The [folded and covered transfer study](../../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) checks
+every swept subspan against the probe-expanded atoms. The 1.1 Å
+corner retains a near-surface course crossing both original
+folds and loses both fold chords at the first larger tested inset.
+At a depth of about 0.312 Å on the main carrier, 2.860 Å of the
+folded course and 2.069 Å of the 1.4 Å oblique course are still
+qualified on their original public parents. The pure normal
+control retains 1.979 Å at the same depth in the oblique case.
+The corner trial leaves two-wall width unresolved.
+
+The covered groove retains its full 21.25 Å course for both
+directions of a 0.04375 Å vertical displacement at 1.4 Å. Larger
+tested displacements lose the reference station. Removing the
+roof restores the upward 0.0875 Å transfer and direct escape;
+the corresponding downward transfer still meets the floor.
+The covered station keeps a checked detour to the original
+`Mouth` wherever its transfer is certified. At the smaller
+upward shift, the measured widths at the same location are
+0.158 Å under the roof and 0.555 Å without it.
+
+The one-worker replay took 43.4 s and peaked at 221 MiB RSS.
+The frozen receipt replayed byte for byte. The directed suite
+passed 60 tests with two skips for the unavailable strict Rust
+companion. Ruff, scoped mypy, the offline indexes and the isolated
+BenchLab render passed. The full suite and site build remain in
+the wider [validation backlog](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+The next catalogue review should exercise a local shape record
+with an identified parent and source support, probe radius,
+measured bounds and coverage. Use the mixed stepped floor as
+the positive case, the corner as a measured route with unresolved
+shape, and the roof control for an open component with a local
+restriction on direct escape. Review how these records appear
+in `Topography` before promoting any shape tag.
+
 ### 23 December 2026 resumption checks
 
 Resume [#178](https://git.uibcdf.org/MolI/topomt/issues/178) from the
@@ -77,7 +115,7 @@ passed 16 cases. The earlier scientific delivery passed 54 directed tests
 with two strict Rust skips. Its timings and documentation render are
 recorded below.
 
-Use the independent geometric controls to qualify the next transfer.
+The original resumption plan used these controls to qualify transfers.
 
 1. Start with the [corner cavity](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md).
    Reuse the proven charts at 1.1 and 1.4 Å. Check the retained course

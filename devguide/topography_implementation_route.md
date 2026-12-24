@@ -101,9 +101,12 @@ stays open are qualified on the
 The [stability panel](../docs/content/benchlab/synthetic/wet_morphology_controls/shape_stability.md)
 tests both probe radius and section depth. Certified
 continuation can preserve the original support when a
-fresh section route moves sideways. Extend this comparison
-to oblique, folded and covered openings and review the
-representation of mixed forms and unresolved spans under #178.
+fresh section route moves sideways. The
+[fold and roof transfer](../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md)
+measures where that continuation ends and follows the retained
+covered station to its original mouth. Use those partial supports
+with the mixed stepped case to review how the public result can
+carry shape observations and unresolved spans under #178.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

@@ -506,3 +506,42 @@ its swept ribbon touching an expanded atom. Compare a certified
 continuation before interpreting a change in shape location
 from independently selected courses. Keep changes in lineage
 and genuinely new interstitial voids separate from this comparison.
+
+## Keep clearance, shape and escape observations scoped to their supports
+
+The [fold and roof comparison](../../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md)
+uses exact swept-support checks to identify continuous retained
+portions of the original course. Its corner control shows a
+certified interior route with unresolved transverse width and
+interrupted continuation across the folds. The covered groove
+retains a complete course through smaller shifts and a detour
+to the original mouth. At its reference station, reinstating
+the roof both reduces the width on the same section and removes
+direct upward escape. Keep those findings alongside the measured
+support before reviewing a local `Groove` or `Cleft` record.
+
+### Proposed parent-level shape observations
+
+Expose a collection of local shape observations on the captured
+parent. Each observation carries its query scope, source support,
+the chart or section used, bounded depth and transverse width
+when available, and its certified continuous extent. The initial
+admission rule can reuse the tested depth-versus-width intervals
+and minimum continuous extent of the BenchLab trial. Keep the
+state of the support explicit if the first-wall bounds, opposed
+walls or continuity evidence are incomplete. Capture exterior
+access and measured detours separately so the reader can combine
+them with the shape.
+
+| Control | Result the proposed reader should preserve |
+| --- | --- |
+| Stepped floor | Two admitted local shapes on one `Pocket` with a boundary in the observed support. |
+| Transitional cut | Measured intervals with an unresolved shape. |
+| Folded corner | A certified route near the mouth, partial deeper continuation and unresolved transverse width. |
+| Partly covered groove | A measured local constriction and a detour to the original mouth. |
+
+A summary may describe several admitted shapes as mixed while
+keeping the support and unresolved intervals accessible. Verify
+round trips by parent identifier and source support on the four
+controls before considering catalogue promotion. The proposal
+needs maintainer review before it becomes a public API contract.

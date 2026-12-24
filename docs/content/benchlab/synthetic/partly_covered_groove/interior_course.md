@@ -81,6 +81,10 @@ concern a selected course and one planar-opening family. Coverage of
 more complex openings and candidate routes on other geometries need
 separate controls.
 
+The [transfer study](../wet_morphology_controls/folded_and_covered_transfer.md)
+compares shifted points from the same interior course with and without
+roof atoms and checks the detour from each retained station.
+
 ## Replay
 
 The {download}`frozen observations <interior_course_v1.json.gz>`
