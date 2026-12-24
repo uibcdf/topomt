@@ -543,5 +543,16 @@ them with the shape.
 A summary may describe several admitted shapes as mixed while
 keeping the support and unresolved intervals accessible. Verify
 round trips by parent identifier and source support on the four
-controls before considering catalogue promotion. The proposal
-needs maintainer review before it becomes a public API contract.
+controls before considering catalogue promotion.
+
+The [parent shape reader trial](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+passes those four local save and readback controls. The
+reader checks both spatial references from the original
+capture and rebuilds query quantities at readback. It
+retains the qualified shape spans and their explicit gaps,
+distinguishes a station measurement from a continuous run,
+and follows the roof detour to its original registered mouth.
+The trial has separate rejection controls for an independent
+capture with the same result key and a reprobe of the same
+source. A decision about the public API and any catalogue
+promotion still needs maintainer review.

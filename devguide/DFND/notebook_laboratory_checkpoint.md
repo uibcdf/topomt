@@ -52,6 +52,42 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 local shape readback
+
+The [parent shape reader](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+under [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
+binds the four reserved controls to a captured parent and mouth.
+The stepped floor retains two admitted runs and a 0.86 Å
+unresolved interval between them. The transitional and corner
+controls retain measured support with different reasons for
+abstention. The covered station preserves its local dimensions
+and the detour to its original opening as separate results.
+
+The experimental reader checks original occurrence, mesh,
+probe result and spatial support. Saved companion evidence
+replays with the pm unit policy and after renaming the
+parent and mouth. An independent occurrence with the same
+result key and a different probe on the same source both
+fail to bind the original evidence. All of these bindings use
+the existing public spatial-support and route-clearance readers.
+
+The one-worker study took 51.5 s and peaked at 354 MiB RSS.
+The receipt reproduced byte for byte. The directed suite passed
+64 tests with two strict Rust skips. Scoped mypy, Ruff, the
+offline indexes and the isolated BenchLab render passed. A wider
+reader selection reached the local execution limit and remains
+part of the [validation backlog](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+The next delivery can review this representation for an
+optional parent-level shape reader and begin the localized
+atom-role checks under [#37](https://git.uibcdf.org/MolI/topomt/issues/37).
+Start with an admitted stepped-floor span and a tracked roof
+station. Keep tetrahedral support, physical wall contributors
+and atoms contactable by the probe on their respective supports.
+Use a reordered source selection and saved readback to check
+the atom mapping. The current receipt separately records
+opening carriers and route-clearance witnesses.
+
 ### 24 December 2026 fold and roof continuation
 
 The [folded and covered transfer study](../../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md)
@@ -82,13 +118,9 @@ companion. Ruff, scoped mypy, the offline indexes and the isolated
 BenchLab render passed. The full suite and site build remain in
 the wider [validation backlog](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-The next catalogue review should exercise a local shape record
-with an identified parent and source support, probe radius,
-measured bounds and coverage. Use the mixed stepped floor as
-the positive case, the corner as a measured route with unresolved
-shape, and the roof control for an open component with a local
-restriction on direct escape. Review how these records appear
-in `Topography` before promoting any shape tag.
+The parent shape readback above exercises these measurements
+through captured source support and the original parent and
+mouth. Public catalogue promotion has its own review.
 
 ### 23 December 2026 resumption checks
 

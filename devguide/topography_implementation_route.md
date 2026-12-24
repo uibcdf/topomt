@@ -105,8 +105,13 @@ fresh section route moves sideways. The
 [fold and roof transfer](../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md)
 measures where that continuation ends and follows the retained
 covered station to its original mouth. Use those partial supports
-with the mixed stepped case to review how the public result can
-carry shape observations and unresolved spans under #178.
+with the mixed stepped case in the
+[parent shape reader trial](../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md).
+It follows mixed and unresolved observations by captured
+support under #178 and verifies saved readback and renaming.
+For delivery 3, extend this binding to localized atom roles,
+keeping the opening carriers and route-clearance witnesses
+available under their own names.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

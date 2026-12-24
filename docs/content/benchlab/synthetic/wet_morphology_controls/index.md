@@ -113,6 +113,7 @@ local_support_selection
 local_shape_and_closure
 shape_stability
 folded_and_covered_transfer
+parent_shape_observations
 ```
 
 The [local shape and closure study](local_shape_and_closure.md)
@@ -125,6 +126,9 @@ shape locations across probe radii and interior sections.
 The [folded and covered transfer](folded_and_covered_transfer.md)
 applies the same support comparison to oblique, folded and
 partly covered openings.
+The [parent shape reader](parent_shape_observations.md) checks
+how those observations follow their captured feature and mouth
+through a local save and readback.
 
 ## Reproduce the study
 
