@@ -42,12 +42,14 @@ is defined inside the atomic-center hull.
 
 The [folded reference follow-up](folded_reference.md) recovers the
 two reference facets from the same raised capture and checks its
-localized dry extent.
+localized dry extent. The [multisite control](multisite_relief.md)
+follows a connected group that includes a coplanar atom.
 
 ```{toctree}
 :hidden:
 
 folded_reference
+multisite_relief
 ```
 
 ## Reproduce the study

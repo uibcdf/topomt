@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 grouped dry relief and contact-only evidence
+
+| Check | Verified scope |
+| --- | --- |
+| Recover grouped relief | The [multisite study](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/multisite_relief.md) recovers a connected group on a folded base. A coplanar site remains part of the group even though removing that site alone preserves the hull. The unraised control yields no relief. |
+| Verify local extent | Independent hull volumes and the analytic fold integral agree with exactly clipped dry carriers at $5/6$ nm³. The source roles and physical extent survive reversal and readback. |
+| Establish a contact-only reference | Three [contact-only frames](../../docs/content/benchlab/synthetic/contact_only_interface/index.md) have one dry bank and no free component or opening. The nearest-corner bound independently certifies complete exclusion. |
+| Compare association evidence | The named inclusive threshold yields four pairs below it, four at equality and zero above. It also yields two pairs in the fused-bank pocket. The restricted participant has no qualifying pairs and no local wall evidence. |
+| Verify capture boundaries | Pair evidence survives save and pm readback, rejects foreign captures and frames, and survives a probe change on the same occurrence. The wet wall evidence has its own result support. |
+
+The new receipts and the prior one-site folded receipt replayed
+byte for byte. The single-worker checks on Ixtlilton took 3.1 s
+and 167 MiB peak RSS for grouped relief and 4.1 s and 282 MiB for
+contact evidence. The directed suite passed 87 tests. Ruff, scoped
+mypy, both indexes and the isolated Sphinx build with the downloads
+passed. Full-suite and full-site validation remain under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+The controls cover scoped evidence under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Continue with
+competing dry candidates and rules for when local relief has a
+unique extent. For mixed features, test a participant-facing patch
+with analytic area and a separate declared association control
+before deciding a typed registry.
+
 ### 24 December 2026 folded relief and fused-bank participants
 
 | Check | Verified scope |
@@ -69,14 +95,8 @@ Ixtlilton took 3.2 s and 167 MiB peak RSS for relief and 6.1 s and
 Sphinx build with the downloads passed. Full-suite and full-site
 validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-These are targeted measurements and evidence checks under
-[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Continue the
-[implementation route](../topography_implementation_route.md) with
-a multi-site relief candidate and an independently justified
-association criterion. Include a contact-only case with no wet
-parent and keep the typed registry decision separate from the
-observable wall contributions.
+The following delivery extends these measured supports to grouped
+relief and a separate contact-only criterion.
 
 ### 24 December 2026 bounded ownership and dry relief
 

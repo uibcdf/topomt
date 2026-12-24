@@ -373,8 +373,12 @@ the exposed and buried parts inside one bank. The
 [folded base trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/folded_reference.md)
 recovers a reference from the remaining exposed sites in a supplied
 direction. It verifies both base planes and exact cap extent on a
-ridge and an off-ridge site. Selecting the direction, handling
-multi-site relief and registering a feature have separate gates.
+ridge and an off-ridge site. The
+[multisite trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/multisite_relief.md)
+recovers one connected cap including a coplanar site with zero
+individual removal volume. Exact clipped supports and an
+independent integral agree. Selecting the direction, admitting
+competing groups and registering a feature have separate gates.
 
 Canonical now:
 

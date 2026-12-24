@@ -1,0 +1,45 @@
+REMARK   Matched contact-only frames with a decoy omitted from the analysis.
+REMARK   Chain A--B separations are 2.50, 3.75, and 5.00 angstrom.
+MODEL        1
+ATOM      1  CA  GLY A   1      -1.250  -2.500  -2.500  1.00  0.00           C
+ATOM      2  CA  GLY A   2      -1.250  -2.500   2.500  1.00  0.00           C
+ATOM      3  CA  GLY A   3      -1.250   2.500  -2.500  1.00  0.00           C
+ATOM      4  CA  GLY A   4      -1.250   2.500   2.500  1.00  0.00           C
+TER
+ATOM      5  CA  GLY X   1      20.000  20.000  20.000  1.00  0.00           C
+TER
+ATOM      6  CA  GLY B   1       1.250  -2.500  -2.500  1.00  0.00           C
+ATOM      7  CA  GLY B   2       1.250  -2.500   2.500  1.00  0.00           C
+ATOM      8  CA  GLY B   3       1.250   2.500  -2.500  1.00  0.00           C
+ATOM      9  CA  GLY B   4       1.250   2.500   2.500  1.00  0.00           C
+TER
+ENDMDL
+MODEL        2
+ATOM      1  CA  GLY A   1      -1.250  -2.500  -2.500  1.00  0.00           C
+ATOM      2  CA  GLY A   2      -1.250  -2.500   2.500  1.00  0.00           C
+ATOM      3  CA  GLY A   3      -1.250   2.500  -2.500  1.00  0.00           C
+ATOM      4  CA  GLY A   4      -1.250   2.500   2.500  1.00  0.00           C
+TER
+ATOM      5  CA  GLY X   1      20.000  20.000  20.000  1.00  0.00           C
+TER
+ATOM      6  CA  GLY B   1       2.500  -2.500  -2.500  1.00  0.00           C
+ATOM      7  CA  GLY B   2       2.500  -2.500   2.500  1.00  0.00           C
+ATOM      8  CA  GLY B   3       2.500   2.500  -2.500  1.00  0.00           C
+ATOM      9  CA  GLY B   4       2.500   2.500   2.500  1.00  0.00           C
+TER
+ENDMDL
+MODEL        3
+ATOM      1  CA  GLY A   1      -1.250  -2.500  -2.500  1.00  0.00           C
+ATOM      2  CA  GLY A   2      -1.250  -2.500   2.500  1.00  0.00           C
+ATOM      3  CA  GLY A   3      -1.250   2.500  -2.500  1.00  0.00           C
+ATOM      4  CA  GLY A   4      -1.250   2.500   2.500  1.00  0.00           C
+TER
+ATOM      5  CA  GLY X   1      20.000  20.000  20.000  1.00  0.00           C
+TER
+ATOM      6  CA  GLY B   1       3.750  -2.500  -2.500  1.00  0.00           C
+ATOM      7  CA  GLY B   2       3.750  -2.500   2.500  1.00  0.00           C
+ATOM      8  CA  GLY B   3       3.750   2.500  -2.500  1.00  0.00           C
+ATOM      9  CA  GLY B   4       3.750   2.500   2.500  1.00  0.00           C
+TER
+ENDMDL
+END

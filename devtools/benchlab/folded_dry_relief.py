@@ -86,7 +86,7 @@ def _outside_support(data, atlas, dry_cells, planes):
     return carriers, total
 
 
-def _observe(topo, model):
+def _dry_inventory(topo, model):
     full = model.with_center_hull()
     if not isinstance(full.domain, HullDomain):
         raise ArithmeticError('The complete center hull lacks its checked volume')
@@ -104,6 +104,12 @@ def _observe(topo, model):
         row['state'] != 'dry' for row in inventory['cells'].values()
     ):
         raise ArithmeticError('The certified dry hull lost a dry carrier')
+    return full, inventory
+
+
+def _observe(topo, model):
+    full, inventory = _dry_inventory(topo, model)
+    data = topo.dfnd
     hull_faces = [
         row for row in inventory['pieces'].values() if row['kind'] == 'dry_hull'
     ]

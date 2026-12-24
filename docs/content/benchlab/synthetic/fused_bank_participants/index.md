@@ -45,6 +45,10 @@ participants. An inferred interface association or a registered
 `Interface` requires its own criterion, spatial support and typed
 relations.
 
+The [contact-only follow-up](../contact_only_interface/index.md)
+compares these wall roles with one distance criterion on the same
+participating atoms and on a fully dry control.
+
 ## Reproduce the study
 
 Use the {download}`synthetic PDB <input.pdb>` and run from the

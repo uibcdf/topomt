@@ -134,18 +134,27 @@ The [folded reference follow-up](../docs/content/benchlab/synthetic/dry_cap_and_
 recovers two base planes in a supplied direction on one-site
 relief controls. The clipped cap has positive volume on eight
 dry carriers, and the measurements survive a mesh change caused
-by reversing source order.
+by reversing source order. The
+[multisite control](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/multisite_relief.md)
+adds a connected cap with a coplanar interior site. The whole cap
+has volume $5/6$ nm³ with or without that site. Keep the grouped
+extent because the individual removal effects measure a different
+quantity.
 
 The [fused-bank study](../docs/content/benchlab/synthetic/fused_bank_participants/index.md)
 now resolves two participant selections through the saved MolSysMT
 input context. The same dry bank contains source atoms of both
 participants. An exact box cut distinguishes their local and
 whole-pocket wall evidence. A wrong support kind, a changed
-probe and an independent source occurrence fail the trial endpoint
-checks. Continue with a multi-site relief control and an association
-criterion spanning the fused-bank and contact-only controls.
-Public spatial localization and relation registration remain under
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+probe and an independent source occurrence fail the trial wall
+endpoint checks. The
+[contact-only study](../docs/content/benchlab/synthetic/contact_only_interface/index.md)
+uses one explicit pair criterion on three dry frames and on the
+fused-bank pocket. Pairs and their midpoints persist at and below
+the distance threshold on a fully dry hull. Atom-only evidence
+survives a reprobe of the same frame. Pocket wall evidence uses
+the captured wet result. The associated public geometry and typed
+relations remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

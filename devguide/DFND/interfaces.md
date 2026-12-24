@@ -13,10 +13,14 @@ now resolves chain selections through the captured MolSysMT frame
 and compares their exact whole-pocket and local wall contributions.
 Both chains contribute in a box on the same `Pocket`. A restricted
 chain selection contributes to the whole pocket and has no local
-wall in that box. This qualifies scoped evidence under
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38). A molecular
-association criterion and a separately registered interface still
-need their own acceptance evidence.
+wall in that box. The
+[contact-only trial](../../docs/content/benchlab/synthetic/contact_only_interface/index.md)
+adds an inclusive Cartesian pair criterion. Its source-indexed pairs
+agree with MolSysMT distances and an exact cutoff calculation on
+fully dry frames and the fused-bank pocket. Keep the finite
+pair localization, wall support and registered interface separate.
+The general association and interface contracts remain under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 Design note recorded on 2026-05-22. It defines what an *interface* is in DFND,
 how it relates to the wet concavity families and the dry network, and how to
