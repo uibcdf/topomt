@@ -130,9 +130,21 @@ agree with the geometric reference. The separate local wet study
 uses supplied participant labels on the exact atomic wall. In that
 fixture two participants can contribute to one pocket in the absence
 of dry banks. Overlapping selections retain both contributions.
-Continue with a nontrivial base under the protrusion and a matched
-control with actual molecular selections and one fused dry bank. Test
-spatial localization and relation endpoints under
+The [folded reference follow-up](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/folded_reference.md)
+recovers two base planes in a supplied direction on one-site
+relief controls. The clipped cap has positive volume on eight
+dry carriers, and the measurements survive a mesh change caused
+by reversing source order.
+
+The [fused-bank study](../docs/content/benchlab/synthetic/fused_bank_participants/index.md)
+now resolves two participant selections through the saved MolSysMT
+input context. The same dry bank contains source atoms of both
+participants. An exact box cut distinguishes their local and
+whole-pocket wall evidence. A wrong support kind, a changed
+probe and an independent source occurrence fail the trial endpoint
+checks. Continue with a multi-site relief control and an association
+criterion spanning the fused-bank and contact-only controls.
+Public spatial localization and relation registration remain under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each delivered family, run the public entry point on the frozen

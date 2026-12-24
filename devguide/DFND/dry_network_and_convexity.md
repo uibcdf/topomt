@@ -369,8 +369,12 @@ The first dry-network implementation should preserve these invariants:
 The [dry cap and buried core control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/index.md)
 qualifies a supplied relief plane on a fully excluded center hull.
 It matches every dry edge to a shared positive-area face and measures
-the exposed and buried parts inside one bank. Automatic selection
-of a local reference surface and feature registration remain open.
+the exposed and buried parts inside one bank. The
+[folded base trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/folded_reference.md)
+recovers a reference from the remaining exposed sites in a supplied
+direction. It verifies both base planes and exact cap extent on a
+ridge and an off-ridge site. Selecting the direction, handling
+multi-site relief and registering a feature have separate gates.
 
 Canonical now:
 

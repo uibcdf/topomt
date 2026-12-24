@@ -8,6 +8,16 @@ realization, and interface status from mixed-feature promotion. Neither a wet
 region nor multiple dry banks is a universal requirement for a molecular
 interface. Runtime adoption remains under its own gates.
 
+The [fused-bank BenchLab control](../../docs/content/benchlab/synthetic/fused_bank_participants/index.md)
+now resolves chain selections through the captured MolSysMT frame
+and compares their exact whole-pocket and local wall contributions.
+Both chains contribute in a box on the same `Pocket`. A restricted
+chain selection contributes to the whole pocket and has no local
+wall in that box. This qualifies scoped evidence under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). A molecular
+association criterion and a separately registered interface still
+need their own acceptance evidence.
+
 Design note recorded on 2026-05-22. It defines what an *interface* is in DFND,
 how it relates to the wet concavity families and the dry network, and how to
 extract it from what `get_topography` already returns. It is grounded in the

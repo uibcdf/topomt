@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 folded relief and fused-bank participants
+
+| Check | Verified scope |
+| --- | --- |
+| Infer a nonflat reference | The [folded cap trial](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/folded_reference.md) recovers both supporting planes in the supplied direction. The plain folded reference gives no protrusion candidate. |
+| Delimit the dry extent | Eight dry carriers support the cap in each raised control. Both tips are 0.5 nm high. Exact carrier clipping and independent hull volumes agree on $2/3$ and $1/2$ nm³. The off-ridge result preserves its physical extent under reversal and readback. |
+| Resolve molecular participants | The [fused-bank control](../../docs/content/benchlab/synthetic/fused_bank_participants/index.md) uses a PDB with two participant chains and excludes a decoy before DFND. Both chains contribute physical wall to the same pocket and have atoms in its single dry bank. |
+| Localize the wall contributions | Chain B's upper atom contributes to the whole pocket and falls outside the chosen box. Selecting only that atom as the second participant yields insufficient local wall evidence. |
+| Qualify captured endpoints | Recompute after save and rename in the pm policy. A mouth, another occurrence and another probe each fail the scoped endpoint check. The captured pocket and mouth retain their original references. |
+
+Both receipts reproduced byte for byte. Single-worker replays on
+Ixtlilton took 3.2 s and 167 MiB peak RSS for relief and 6.1 s and
+278 MiB for the participant control. The directed suite passed
+84 tests. Ruff, scoped mypy, both offline indexes and the isolated
+Sphinx build with the downloads passed. Full-suite and full-site
+validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+These are targeted measurements and evidence checks under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). Continue the
+[implementation route](../topography_implementation_route.md) with
+a multi-site relief candidate and an independently justified
+association criterion. Include a contact-only case with no wet
+parent and keep the typed registry decision separate from the
+observable wall contributions.
+
 ### 24 December 2026 bounded ownership and dry relief
 
 Five checks extend the [static route](../topography_implementation_route.md).
@@ -75,11 +101,8 @@ The full suite and full documentation build remain under
 
 These results cover specific synthetic supports under
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The next checks
-are automatic relief localization on a nonflat base and a molecular
-selection control with one fused dry bank. Retain localization and
-typed relation admission as separate gates, and keep the public
-lining convention under review before exposing a general reader.
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The follow-up
+adds the nonflat relief and captured molecular controls above.
 
 ### 24 December 2026 local atom roles
 

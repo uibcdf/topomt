@@ -40,6 +40,16 @@ reference plane. Automatic selection of the plane and registration
 of a `Convexity` have their own acceptance checks. The volume here
 is defined inside the atomic-center hull.
 
+The [folded reference follow-up](folded_reference.md) recovers the
+two reference facets from the same raised capture and checks its
+localized dry extent.
+
+```{toctree}
+:hidden:
+
+folded_reference
+```
+
 ## Reproduce the study
 
 Run in the TopoMT development environment with SciPy/Qhull and one
