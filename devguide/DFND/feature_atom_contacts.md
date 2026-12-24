@@ -64,6 +64,17 @@ before grouping by residue. A contact in a supplied ligand pose
 requires separate coordinates and criteria. Keep *lining atoms*
 under review as shorthand for a specified selection.
 
+The [local atom roles study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
+under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
+qualifies two explicit boxes inside single-parent controls. For a
+local scope, measure strictly free volume in each intersected carrier
+and evaluate physical contact within the same bounds on the center
+position. Reversing the source selection preserves the source IDs
+and dimensions of contacts while changing the carrier union in both
+cases. The study retains an occurrence-bound companion record. Contact
+queries restricted to arbitrary registered supports still need an
+admission and readback contract.
+
 ## Recovering a representative tangency
 
 The [reader](../../topomt/dfnd/atom_contacts.py) uses the same

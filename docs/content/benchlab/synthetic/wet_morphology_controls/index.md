@@ -114,6 +114,7 @@ local_shape_and_closure
 shape_stability
 folded_and_covered_transfer
 parent_shape_observations
+local_atom_roles
 ```
 
 The [local shape and closure study](local_shape_and_closure.md)
@@ -129,6 +130,8 @@ partly covered openings.
 The [parent shape reader](parent_shape_observations.md) checks
 how those observations follow their captured feature and mouth
 through a local save and readback.
+The [local atom roles study](local_atom_roles.md) follows source
+atoms on the deep stepped span and below the covered roof.
 
 ## Reproduce the study
 

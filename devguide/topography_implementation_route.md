@@ -109,9 +109,16 @@ with the mixed stepped case in the
 [parent shape reader trial](../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md).
 It follows mixed and unresolved observations by captured
 support under #178 and verifies saved readback and renaming.
-For delivery 3, extend this binding to localized atom roles,
-keeping the opening carriers and route-clearance witnesses
-available under their own names.
+Delivery 3 now has [localized atom-role evidence](../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
+for a box on the admitted stepped-floor span and one at the covered
+station. Source-indexed physical contacts survive reversed selection
+and saved readback. Carrier membership follows the actual mesh in
+each capture. Opening carriers and route clearance continue to refer
+to their own supports. Before proposing a public reader for local
+roles, qualify membership on a bounded cut that intersects two wet
+parents and test a lower-dimensional contact there. That gate must
+exclude contributions from the other parent without losing a tied
+atom accessible from the selected one.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

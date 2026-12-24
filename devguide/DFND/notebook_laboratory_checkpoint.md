@@ -52,6 +52,39 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 local atom roles
+
+The [local atom roles study](../../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
+binds two explicit probe-center boxes to the previous shape receipt
+at 1.4 Å under [#37](https://git.uibcdf.org/MolI/topomt/issues/37).
+Exact power partitions and mesh intersections cover both boxes.
+The stepped span retains 33 physical wall contributors and the
+covered station retains six, including two added roof atoms. Each
+has the same contact IDs and dimensions after reversing source
+order and supports trusted local readback in pm. The two meshes
+change their carrier unions across orders. An analytic tangent
+control exercises a contact of zero wall area. These scopes have
+one finite wet component and require an explicit box and confirmed
+anchor or route on the original parent.
+
+Each receipt reproduced byte for byte. On Ixtlilton with one
+idle-priority CPU and one worker, the two-order stepped replay
+took 23.7 s and peaked at 315 MiB RSS. The roof replay took 8.1 s
+and 217 MiB. The directed suite passed 54 tests. Ruff, scoped mypy,
+the offline indexes and the isolated Sphinx render with both
+downloads passed. The isolated render used the existing
+`topomt-dev` environment for the MyST extension. Full-suite and
+full-site validation remain under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Resume with the localized ownership test in
+[delivery 3](../topography_implementation_route.md). A bounded
+cut across the two parents of the six-atom control is a candidate
+for checking that the same carrier gives different roles on
+different sides. Use the opposite-tip or belt geometry to test
+point or curve contact on a restricted support. Keep the ordinary
+public classification and whole-feature atom reader on their
+established contracts during that study.
+
 ### 24 December 2026 local shape readback
 
 The [parent shape reader](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
@@ -78,15 +111,9 @@ offline indexes and the isolated BenchLab render passed. A wider
 reader selection reached the local execution limit and remains
 part of the [validation backlog](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-The next delivery can review this representation for an
-optional parent-level shape reader and begin the localized
-atom-role checks under [#37](https://git.uibcdf.org/MolI/topomt/issues/37).
-Start with an admitted stepped-floor span and a tracked roof
-station. Keep tetrahedral support, physical wall contributors
-and atoms contactable by the probe on their respective supports.
-Use a reordered source selection and saved readback to check
-the atom mapping. The current receipt separately records
-opening carriers and route-clearance witnesses.
+The receipt records opening carriers and route-clearance witnesses
+on their own supports. The following delivery uses the stepped
+span and covered station for the localized atom-role scope above.
 
 ### 24 December 2026 fold and roof continuation
 
