@@ -15,10 +15,43 @@ It preserves group source atoms, each candidate's volume, their
 overlap and the unassigned volume. The group has volume $5/6$ nm³,
 and the individual outcome is unresolved. Saving and reading under
 a different unit policy preserves the record. A foreign capture with
-the same numerical result key cannot reuse it. This is a typed
-developer record for qualifying admission. A public dry feature
-still needs a support definition for the admitted group and a
-separate registration gate.
+the same numerical result key cannot reuse it. The frozen replay
+remains the independent evidence for the public group assessment.
+
+`evaluate_dry_relief` receives distinct original source indices and a
+supplied positive Cartesian direction. Let $H$ be the captured center
+hull and $R$ the center hull after removing the supplied group.
+SciPy/Qhull proposes the supporting planes of $R$. Each plane must
+contain the retained centers on its inner side. Clip $H$ by all the
+proposed halfspaces and require that each extreme vertex of the
+intersection is a retained center. These two inclusions certify $R$.
+The admitted volume is the closure of $H\setminus R$. Its clips on
+original dry tetrahedra have disjoint interiors and must sum to the
+exact hull difference.
+
+The bounded gate requires one fully dry bank with positive-area
+adjacency. The selected centers project strictly within the retained
+footprint and each lies outside an outward-facing reference plane.
+All displaced planes face the supplied direction. The open exterior
+clips must form one connected volume via overlaps with nonempty
+interior. Flat, unsupported and disconnected results expose their
+own statuses. When two strict subset hypotheses are supplied, each
+uses its own retained hull. Their overlapping and uncovered volumes
+remain explicit. `complete_fixed_partition` certifies a disjoint
+cover for the supplied pair.
+
+`register_dry_relief` admits the whole volume as a `Protrusion` with
+`dry_relief_volume` support. The key identifies the group, direction
+and displaced planes within its `SpatialContext`. Registration with
+the same support and hypotheses is idempotent. Changing the saved
+hypotheses requires removing the old registration. Independent
+evaluation supports additional alternatives without editing the
+registered record. Rename, copy and trusted restore retain the
+measurement. Removal and generic replacement drop the live
+measurement. Older pickles initialize an empty relief registry.
+
+The [public relief example](../../docs/content/user/reading_topography.md#register-a-dry-relief)
+reads the admitted group by feature ID.
 
 ## Molecular participants and explicit admission
 

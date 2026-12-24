@@ -45,15 +45,17 @@ def _capture(source, frame):
     )
 
 
-def _clip_polygon(subject, boundary):
-    """Exact closed intersection of polygons in the common yz plane."""
+def _clip_polygon(subject, boundary, plane_normal=_NORMAL):
+    """Exact closed intersection of two polygons in the same plane."""
+    if not subject or not boundary:
+        return ()
     for a, b in pairwise((*boundary, boundary[0])):
-        normal = cross(sub(b, a), _NORMAL)
+        normal = cross(sub(b, a), plane_normal)
         retained = _clip([subject], (normal, dot(normal, a)), False)
         if not retained:
             return ()
         (subject,) = retained
-    return _cap(set(subject), _NORMAL)
+    return _cap(set(subject), plane_normal)
 
 
 def _area(polygon):

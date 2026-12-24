@@ -107,6 +107,10 @@ see :ref:`register a projected interface <register-a-projected-interface>`.
      - Evaluate the overlap of two aligned rectangular participants in a strict dry DFND capture and retain the physical outcome.
    * - ``topography.register_projected_interface(association_id, axis=..., maximum_gap=...)``
      - Explicitly register an admitted projected patch as an Interface. Read the saved measurement with ``get_feature_interface_patch(feature_id)``.
+   * - ``topography.evaluate_dry_relief(atom_indices, axis=..., hypotheses=...)``
+     - Measure a supplied group on a captured dry DFND mesh and optionally compare two subset hypotheses.
+   * - ``topography.register_dry_relief(atom_indices, axis=..., hypotheses=...)``
+     - Register a qualified Protrusion. Read its captured volume, carriers and hypotheses with ``get_feature_dry_relief(feature_id)``.
    * - ``topography.get_channel_mouth_profile(channel_id)``
      - Interior hops and first-exit probability from every region to each registered mouth of a DFND channel found using ``shared_faces``. Evaluated on demand.
    * - ``tpm.io.load_CASTp(dir_path=...)``

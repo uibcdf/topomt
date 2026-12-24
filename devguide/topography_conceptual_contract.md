@@ -467,6 +467,17 @@ molecular-participant counts remain distinct quantities. A fallback from bank
 labels to molecule/chain labels cannot silently change the meaning of a count
 or the criterion attached to `is_interface`.
 
+### Explicit dry relief
+
+A selected group can support a regional `Protrusion` on a fully dry
+DFND capture. The [bounded dry relief assessment](DFND/relief_and_interface_admission.md#dry-relief-evidence)
+measures the connected volume outside the retained center hull in a
+supplied direction and stores the clipped dry tetrahedra. A 2D
+catalogue feature can thus have a 3D spatial support. Competing
+subset hypotheses live on the whole-group record. Their overlap
+and uncovered remainder govern whether they qualify as a fixed
+partition. The dry bank remains the structural graph component.
+
 ## 6. Relations and spatial interfaces
 
 Relations carry a kind, typed endpoints, analysis/characterization context,

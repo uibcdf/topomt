@@ -66,3 +66,12 @@ python -m devtools.benchlab.planar_interface_patch /tmp/planar_patch.json.gz
 ```
 
 Download the {download}`projected patch receipt <observations_v1.json.gz>`.
+
+The [oblique follow-up](oblique_support.md) measures the transformed
+offset patch on the original dry-section carriers of the transformed capture.
+
+```{toctree}
+:hidden:
+
+oblique_support
+```

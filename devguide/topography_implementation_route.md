@@ -170,8 +170,13 @@ an explicit public path to a bounded projected interface. Two
 disjoint molecular selections on the retained frame supply the
 declaration. Compute the area separately and register a feature
 only with qualified positive-area dry support. Removal of the
-feature preserves the declaration. A general dry feature support,
-broader realizations and typed relation lifecycle remain under
+feature preserves the declaration. Explicit whole-group
+`Protrusion` registration now stores the certified hull difference
+by feature ID together with its dry carriers and optional hypotheses.
+The [oblique patch control](../docs/content/benchlab/synthetic/planar_interface_patch/oblique_support.md)
+recovers a supplied direction using disjoint sections of six dry
+tetrahedra. Public admission of oblique patches, dry relief with
+local wet neighbors, and general mixed relations remain under
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 

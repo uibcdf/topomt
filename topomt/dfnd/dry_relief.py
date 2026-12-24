@@ -1,0 +1,264 @@
+"""Qualify exact whole-group relief on a captured dry center hull."""
+
+import json
+from collections import defaultdict
+from dataclasses import replace
+from fractions import Fraction as F
+from itertools import combinations, pairwise
+from typing import Literal
+
+from scipy.spatial import ConvexHull, QhullError  # type: ignore[import-untyped]
+
+from topomt._ackredit import _payload, operation, scientific_call
+from topomt.topography.dry_relief_support import (
+    DryReliefAssessment,
+    DryReliefCarrier,
+    DryReliefPartition,
+    DryReliefPiece,
+)
+from topomt.topography.spatial_support import SpatialContext, SpatialSupport
+
+from .core._homogeneous import cartesian, homogeneous
+from .core.probe_regions import Partition, ProbeAtlas, _cap, cross, dot, height, sub
+from .core.section_partition import _hull, integer_plane, opposite, solid_clip
+from .data import DFNDData
+from .face_contacts import _checked_graph
+from .identity import _digest
+
+
+def _clipped(shell, planes):
+    for plane in planes:
+        shell = solid_clip(shell, plane)
+        if not shell:
+            break
+    return shell
+
+
+def _convex_piece(shell):
+    """Recover extreme face polygons and exact volume in atlas units."""
+    vertices = {cartesian(p) for face in shell for p in face}
+    if len(vertices) < 4:
+        return (), F(0)
+    center = tuple(
+        F(sum(coord), len(vertices)) for coord in zip(*vertices, strict=True)
+    )
+    by_plane: dict[tuple, set] = defaultdict(set)
+    for face in shell:
+        a, *others = [cartesian(p) for p in face]
+        for b, c in pairwise(others):
+            normal = cross(sub(b, a), sub(c, a))
+            if any(normal):
+                plane = integer_plane(normal, dot(normal, a))
+                if height(plane, center) > 0:
+                    plane = opposite(plane)
+                by_plane[plane].update((a, *others))
+                break
+    polygons = tuple(_cap(by_plane[p], p[0]) for p in sorted(by_plane))
+    # Each boundary triangle spans a nonoverlapping pyramid to the interior
+    # mean. Absolute determinants avoid assumptions about cyclic winding.
+    volume = F(0)
+    for a, *others in polygons:
+        for b, c in pairwise(others):
+            volume += (
+                abs(dot(sub(a, center), cross(sub(b, center), sub(c, center)))) / 6
+            )
+    return polygons, volume
+
+
+def _reference(full_hull, network, atlas, removed):
+    """Propose reference faces with Qhull and verify their exact intersection."""
+    retained = [
+        i
+        for i, source in enumerate(network.atom_indices_map)
+        if int(source) not in removed
+    ]
+    if len(retained) < 4:
+        raise ValueError(
+            'A full-dimensional reference needs at least four retained centers.'
+        )
+    try:
+        candidate = scientific_call('qhull', ConvexHull, network.atom_coords[retained])
+    except QhullError as exc:
+        raise ValueError(
+            'Unable to construct a full-dimensional reference hull.'
+        ) from exc
+    points = [atlas.xyz[i] for i in retained]
+    planes = set()
+    for ia, ib, ic in candidate.simplices:
+        a, b, c = points[ia], points[ib], points[ic]
+        normal = cross(sub(b, a), sub(c, a))
+        if not any(normal):
+            raise ValueError('Reference hull has a degenerate supporting face.')
+        plane = integer_plane(normal, dot(normal, a))
+        signs = [height(plane, p) for p in points]
+        if min(signs) >= 0:
+            plane, signs = opposite(plane), [-x for x in signs]
+        if max(signs) > 0 or min(signs) >= 0:
+            raise ValueError(
+                'A proposed reference face is not supported by its retained centers.'
+            )
+        planes.add(plane)
+    ordered = tuple(sorted(planes))
+    polygons, volume = _convex_piece(_clipped(full_hull, ordered))
+    # Both inclusions are exact: all retained centers pass the supporting
+    # inequalities, and all extreme vertices of the intersection are centers.
+    if not volume or not set().union(*polygons) <= set(points):
+        raise ValueError('Unable to certify equality to the retained center hull.')
+    return ordered, volume
+
+
+def _covers_projection(full, projected, axis):
+    along = [i for i in range(3) if i != axis]
+    # The canonical hull winds counterclockwise in the two retained axes.
+    normal = tuple(int(i == axis) for i in range(3))
+    hull = _cap(
+        {tuple(F(0) if k == axis else p[k] for k in range(3)) for p in full}, normal
+    )
+    return len(hull) >= 3 and all(
+        (b[along[0]] - a[along[0]]) * (p[along[1]] - a[along[1]])
+        > (b[along[1]] - a[along[1]]) * (p[along[0]] - a[along[0]])
+        for p in projected
+        for a, b in pairwise((*hull, hull[0]))
+    )
+
+
+def _connected(shell, displaced):
+    cuts = [solid_clip(shell, opposite(p)) for p in displaced]
+    groups = Partition(range(len(cuts)))
+    for i, j in combinations(range(len(cuts)), 2):
+        if solid_clip(cuts[i], opposite(displaced[j])):
+            groups.join(i, j)
+    return len(groups.groups()) == 1
+
+
+def _carriers(data, atlas, inventory, cuts):
+    carriers = []
+    for tid, cell in inventory['cells'].items():
+        corners = [homogeneous(atlas.xyz[i]) for i in data.network.tetra_atoms[tid]]
+        remaining = tuple(combinations(corners, 3))
+        pieces = []
+        for plane in cuts:
+            faces, volume = _convex_piece(solid_clip(remaining, opposite(plane)))
+            if volume:
+                physical_faces = tuple(
+                    tuple(tuple(F(x, atlas.scale) for x in p) for p in polygon)
+                    for polygon in faces
+                )
+                pieces.append(DryReliefPiece(physical_faces, volume / atlas.scale**3))
+            remaining = solid_clip(remaining, plane)
+        if pieces:
+            carriers.append(
+                DryReliefCarrier(tid, tuple(cell['atom_indices']), tuple(pieces))
+            )
+    return tuple(carriers)
+
+
+def _partition(shell, network, atlas, hypotheses, whole, residual):
+    a, b = [_reference(shell, network, atlas, set(ids)) for ids in hypotheses]
+    common_inside = _convex_piece(_clipped(shell, (*a[0], *b[0])))[1]
+    overlap = whole - a[1] - b[1] + common_inside
+    outside_a, outside_b = whole - a[1], whole - b[1]
+    unassigned = common_inside - residual
+    if (
+        not 0 <= overlap <= min(outside_a, outside_b)
+        or unassigned < 0
+        or outside_a + outside_b - overlap + unassigned != whole - residual
+    ):
+        raise ArithmeticError(
+            'The exact alternative volumes do not conserve their group extent.'
+        )
+    scale = atlas.scale**3
+    return DryReliefPartition(
+        hypotheses,
+        (outside_a / scale, outside_b / scale),
+        overlap / scale,
+        unassigned / scale,
+        'complete_fixed_partition' if overlap == unassigned == 0 else 'unresolved',
+    )
+
+
+def _evaluate(data, ids, axis, hypotheses):
+    graph, key = _checked_graph(data)
+    network = data.network
+    query = data.dfn.query
+    source = data.input_context
+    mesh = _digest('mesh', (network.substrate_key, network.tetra_atoms))
+    context = SpatialContext(
+        source.source_id, source.structure_index, mesh, key, query.probe_radius
+    )
+    report = DryReliefAssessment(context, ids, axis, 'unsupported_geometry')
+    if (
+        graph['components']
+        or query.dry_adjacency != 'positive_area'
+        or len(data.dfn.components.dry) != 1
+    ):
+        return report
+
+    atlas = ProbeAtlas(network.atom_coords, network.atom_radii, query.probe_radius)
+    shell = _hull(network, atlas)[1]
+    removed = set(ids)
+    planes, residual = _reference(shell, network, atlas, removed)
+    whole = _convex_piece(shell)[1]
+    cap = whole - residual
+    if cap < 0:
+        raise ArithmeticError(
+            'The reference hull has more volume than the captured hull.'
+        )
+    if not cap:
+        return replace(report, status='no_relief', volume_nm3=F(0))
+    raised, retained = [], []
+    for i, p in zip(network.atom_indices_map, atlas.xyz, strict=True):
+        (raised if int(i) in removed else retained).append(p)
+    axis_index = 'xyz'.index(axis)
+    displaced = tuple(p for p in planes if any(height(p, v) > 0 for v in raised))
+    if (
+        any(p[0][axis_index] <= 0 for p in displaced)
+        or not all(any(height(p, v) > 0 for p in displaced) for v in raised)
+        or not _covers_projection(retained, raised, axis_index)
+    ):
+        return report
+    if not _connected(shell, displaced):
+        return replace(report, status='disconnected')
+    inventory = data.get_face_contacts()
+    if any(row['state'] != 'dry' for row in inventory['cells'].values()):
+        return report
+    carriers = _carriers(data, atlas, inventory, displaced)
+    volume = cap / atlas.scale**3
+    if sum(piece.volume_nm3 for piece in carriers) != volume:
+        raise ArithmeticError(
+            'The dry carrier measure differs from the exact hull difference.'
+        )
+    # The union of the exterior pieces needs every displaced halfspace.
+    reference_planes = tuple((n, F(b, atlas.scale)) for n, b in displaced)
+    support_key = _digest(
+        'dry-relief', (ids, axis, [(n, str(b)) for n, b in reference_planes])
+    )
+    support = SpatialSupport('dfnd', context, 'dry_relief_volume', support_key)
+    partition = (
+        None
+        if hypotheses is None
+        else _partition(shell, network, atlas, hypotheses, whole, residual)
+    )
+    return replace(
+        report,
+        status='measured',
+        reference_planes=reference_planes,
+        volume_nm3=volume,
+        carriers=carriers,
+        partition=partition,
+        support=support,
+    )
+
+
+def _dry_relief(
+    data: DFNDData,
+    ids: tuple[int, ...],
+    axis: Literal['x', 'y', 'z'],
+    hypotheses: tuple[tuple[int, ...], tuple[int, ...]] | None,
+) -> DryReliefAssessment:
+    with operation(
+        'component_analysis', target='topomt.Topography.evaluate_dry_relief'
+    ) as state:
+        report = _evaluate(data, ids, axis, hypotheses)
+        state['result'] = report
+    return replace(report, attribution_json=json.dumps(_payload(state), sort_keys=True))

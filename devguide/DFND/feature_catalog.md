@@ -85,6 +85,7 @@ surface **convexity** (relief bulging out) and an internal **buried core** (soli
 | Component | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
 | dry bank, surface relief | **`generic_convexity`** | protrusion / dome / spine / knob / bulge / ridge_cap / buttress / pinnacle | ⏳ future (no promotion yet) |
+| declared raised group over a verified retained center hull | **`protrusion`** | connected dry relief volume with optional subset assessments | Explicit [registration](relief_and_interface_admission.md#dry-relief-evidence) on a captured dry result |
 | dry bank, fully internal | **`buried_core`** | (packing core / hydrophobic core) | ⏳ future |
 
 ## Mixed (two-body lining) 🔶

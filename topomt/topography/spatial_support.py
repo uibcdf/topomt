@@ -31,7 +31,10 @@ class SpatialSupport:
     method: str
     context: SpatialContext
     kind: Literal[
-        'probe_center_region', 'probe_center_opening', 'projected_interface_patch'
+        'probe_center_region',
+        'probe_center_opening',
+        'projected_interface_patch',
+        'dry_relief_volume',
     ]
     key: str
 
@@ -43,7 +46,7 @@ class SpatialSupport:
     @property
     def dimension(self) -> Literal[2, 3]:
         """Return the geometric dimension of the referenced support."""
-        return 3 if self.kind == 'probe_center_region' else 2
+        return 3 if self.kind in ('probe_center_region', 'dry_relief_volume') else 2
 
 
 @dataclass(frozen=True, slots=True)

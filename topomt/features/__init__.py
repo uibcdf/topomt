@@ -30,6 +30,7 @@ from .Mouth import Mouth
 from .OpenConcavity import OpenConcavity
 from .Percolating import Percolating
 from .Pocket import Pocket
+from .Protrusion import Protrusion
 from .Void import Void
 
 _FEATURE_TYPE_REGISTRY = {
@@ -38,6 +39,7 @@ _FEATURE_TYPE_REGISTRY = {
     'feature_1d': Feature1D,
     'feature_2d': Feature2D,
     'pocket': Pocket,
+    'protrusion': Protrusion,
     'open_concavity': OpenConcavity,
     'groove': Groove,
     'interface': Interface,

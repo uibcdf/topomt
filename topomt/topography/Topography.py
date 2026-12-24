@@ -1,6 +1,7 @@
 import copy
 from collections.abc import Iterable, Iterator, Mapping
 from fractions import Fraction
+from numbers import Integral
 from types import MappingProxyType
 from typing import Any, Literal, NotRequired, Optional, TypedDict, cast, overload
 
@@ -26,8 +27,10 @@ from topomt.features import (
     _FEATURE_TYPE_REGISTRY,
     Chamber,
     Interface,
+    Protrusion,
 )
 from topomt.provider_output import ProviderRun
+from topomt.topography.dry_relief_support import DryReliefAssessment
 from topomt.topography.input_context import InputContext
 from topomt.topography.interface_support import (
     InterfaceAssociation,
@@ -1285,6 +1288,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._part_of: dict[FeatureID, PartOf] = {}
         self._interface_associations: dict[str, InterfaceAssociation] = {}
         self._interface_patches: dict[FeatureID, ProjectedInterfaceAssessment] = {}
+        self._dry_reliefs: dict[FeatureID, DryReliefAssessment] = {}
 
         # molecular system references
         self._molecular_system: Any | None = None
@@ -1397,6 +1401,7 @@ class Topography(Mapping[str, BaseFeature]):
         self.__dict__.setdefault('_part_of', {})
         self.__dict__.setdefault('_interface_associations', {})
         self.__dict__.setdefault('_interface_patches', {})
+        self.__dict__.setdefault('_dry_reliefs', {})
 
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # internal helpers
@@ -1513,6 +1518,8 @@ class Topography(Mapping[str, BaseFeature]):
             raise ValueError('Register chambers through their certified channel.')
         if isinstance(feature, Interface):
             raise ValueError('Register a projected interface through its association.')
+        if isinstance(feature, Protrusion):
+            raise ValueError('Register a protrusion through its captured dry relief.')
         return self._add_feature(feature, None)
 
     def _add_feature(
@@ -1582,6 +1589,8 @@ class Topography(Mapping[str, BaseFeature]):
             raise ValueError('Register chambers through their certified channel.')
         if isinstance(feature, Interface):
             raise ValueError('Register a projected interface through its association.')
+        if isinstance(feature, Protrusion):
+            raise ValueError('Register a protrusion through its captured dry relief.')
         for child_id in self._children_of[feature_id]:
             _validate_child_parent_compat(self._features[child_id], feature)
         for parent_id in self._parents_of[feature_id]:
@@ -1590,6 +1599,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._features[feature_id] = feature
         self._spatial_supports.pop(feature_id, None)
         self._interface_patches.pop(feature_id, None)
+        self._dry_reliefs.pop(feature_id, None)
         feature._topography = self
         self._add_to_indexes(feature)
         previous._topography = None
@@ -1619,6 +1629,8 @@ class Topography(Mapping[str, BaseFeature]):
             self._interface_patches[new_feature_id] = self._interface_patches.pop(
                 feature_id
             )
+        if feature_id in self._dry_reliefs:
+            self._dry_reliefs[new_feature_id] = self._dry_reliefs.pop(feature_id)
         self._part_of = {
             (new_feature_id if key == feature_id else key): relation._renamed(
                 feature_id, new_feature_id
@@ -1657,6 +1669,7 @@ class Topography(Mapping[str, BaseFeature]):
         feature = self._features.pop(feature_id)
         self._spatial_supports.pop(feature_id, None)
         self._interface_patches.pop(feature_id, None)
+        self._dry_reliefs.pop(feature_id, None)
         self._remove_from_indexes(feature)
         self._children_of.pop(feature_id, None)
         self._parents_of.pop(feature_id, None)
@@ -1731,6 +1744,8 @@ class Topography(Mapping[str, BaseFeature]):
             raise ValueError('Register chambers through their certified channel.')
         if feature_class is Interface:
             raise ValueError('Register a projected interface through its association.')
+        if feature_class is Protrusion:
+            raise ValueError('Register a protrusion through its captured dry relief.')
 
         new_feature_id = False
         if feature_id is None:
@@ -2275,6 +2290,154 @@ class Topography(Mapping[str, BaseFeature]):
             The registry has no projected patch for this ID.
         """
         return self._interface_patches[feature_id]
+
+    def evaluate_dry_relief(
+        self,
+        atom_indices: Iterable[int],
+        *,
+        axis: Literal['x', 'y', 'z'],
+        hypotheses: tuple[Iterable[int], Iterable[int]] | None = None,
+    ) -> DryReliefAssessment:
+        """Measure the dry center-hull relief of a supplied group.
+
+        Parameters
+        ----------
+        atom_indices : iterable of int
+            Distinct original indices of the selected raised atoms.
+        axis : {'x', 'y', 'z'}
+            Positive direction in the captured Cartesian frame.
+        hypotheses : pair of iterables of int, optional
+            Two distinct strict subsets to evaluate independently. Their
+            supports may overlap or leave part of the group unassigned.
+
+        Returns
+        -------
+        DryReliefAssessment
+            Exact extent in nm³ and clipped carriers on the dry mesh, when
+            admitted. The operation requires a fully dry center hull in a
+            single positive-area dry bank.
+
+        Raises
+        ------
+        ValueError
+            The capture, indices, or proposed reference hull are invalid.
+        ArithmeticError
+            The clipping result fails a volume conservation check.
+
+        Examples
+        --------
+        >>> report = topo.evaluate_dry_relief([14, 15], axis='z')  # doctest: +SKIP
+        """
+        from topomt.dfnd.dry_relief import _dry_relief
+
+        if axis not in ('x', 'y', 'z'):
+            raise ValueError("The relief axis must be 'x', 'y' or 'z'.")
+        data = getattr(self, 'dfnd', None)
+        context = self.input_context
+        if data is None or context is None:
+            raise ValueError('Dry relief evaluation requires a captured DFND result.')
+
+        def checked(indices: Iterable[int]) -> tuple[int, ...]:
+            requested = tuple(indices)
+            if any(
+                isinstance(i, bool) or not isinstance(i, Integral) for i in requested
+            ):
+                raise ValueError('Dry relief requires integer source atom indices.')
+            canonical = tuple(sorted(map(int, requested)))
+            if not canonical or len(set(canonical)) != len(canonical):
+                raise ValueError('Dry relief requires distinct source atom indices.')
+            context.local_atom_indices(list(canonical), source_id=context.source_id)
+            return canonical
+
+        group = checked(atom_indices)
+        alternatives = None
+        if hypotheses is not None:
+            if len(hypotheses) != 2:
+                raise ValueError('Supply exactly two relief hypotheses.')
+            first, second = sorted(checked(ids) for ids in hypotheses)
+            if first == second or not all(
+                set(ids) < set(group) for ids in (first, second)
+            ):
+                raise ValueError(
+                    'Relief hypotheses must be distinct strict subsets of the group.'
+                )
+            alternatives = (first, second)
+        return _dry_relief(data, group, axis, alternatives)
+
+    def register_dry_relief(
+        self,
+        atom_indices: Iterable[int],
+        *,
+        axis: Literal['x', 'y', 'z'],
+        hypotheses: tuple[Iterable[int], Iterable[int]] | None = None,
+    ) -> FeatureID:
+        """Register a certified whole-group dry relief as a protrusion.
+
+        Parameters
+        ----------
+        atom_indices : iterable of int
+            Original indices of the selected raised atoms.
+        axis : {'x', 'y', 'z'}
+            Positive direction in the captured Cartesian frame.
+        hypotheses : pair of iterables of int, optional
+            Independent subset hypotheses to store with the common support.
+
+        Returns
+        -------
+        str
+            Feature ID. Repeating the same registration returns the existing ID.
+
+        Raises
+        ------
+        ValueError
+            The group lacks admitted support or that support was registered
+            with different hypotheses.
+
+        Examples
+        --------
+        >>> feature_id = topo.register_dry_relief([14, 15], axis='z')  # doctest: +SKIP
+        """
+        report = self.evaluate_dry_relief(
+            atom_indices, axis=axis, hypotheses=hypotheses
+        )
+        if report.support is None:
+            raise ValueError(f'Cannot register the dry relief ({report.status}).')
+        for feature_id, current in self._dry_reliefs.items():
+            if current.support == report.support:
+                if current.partition != report.partition:
+                    raise ValueError(
+                        'This dry relief is already registered with different hypotheses.'
+                    )
+                return feature_id
+        feature_id = self._make_next_feature_id('protrusion')
+        feature = Protrusion(
+            feature_id=feature_id,
+            source_id=report.support.key,
+            atom_indices=list(report.atom_indices),
+        )
+        self._add_feature(feature, report.support)
+        self._dry_reliefs[feature_id] = report
+        return feature_id
+
+    def get_feature_dry_relief(self, feature_id: FeatureID) -> DryReliefAssessment:
+        """Read the saved dry relief and subset hypotheses by feature ID.
+
+        Parameters
+        ----------
+        feature_id : str
+            Current ID of the registered protrusion.
+
+        Returns
+        -------
+        DryReliefAssessment
+            Captured measurement, dry carriers, and optional hypotheses.
+
+        Raises
+        ------
+        KeyError
+            The registry has no dry relief record for the ID.
+        """
+        return self._dry_reliefs[feature_id]
 
     @_passage_arguments
     def get_boundary_passage(

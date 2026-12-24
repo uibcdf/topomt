@@ -1,0 +1,56 @@
+"""Exact dry relief geometry and competing subset hypotheses."""
+
+from dataclasses import dataclass, field
+from fractions import Fraction as F
+from typing import Literal
+
+from .spatial_support import SpatialContext, SpatialSupport
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefPiece:
+    """One full-dimensional convex piece, stored as closed local faces in nm."""
+
+    faces_nm: tuple[tuple[tuple[F, ...], ...], ...]
+    volume_nm3: F
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefCarrier:
+    """The clipped pieces on an original tetrahedron of the dry graph."""
+
+    tetrahedron_id: int
+    atom_indices: tuple[int, ...]
+    pieces: tuple[DryReliefPiece, ...]
+
+    @property
+    def volume_nm3(self) -> F:
+        """Return the exact sum over pieces with disjoint interiors."""
+        return sum((p.volume_nm3 for p in self.pieces), F(0))
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefPartition:
+    """Overlap and remainder of two declared hypotheses on the whole group."""
+
+    hypotheses: tuple[tuple[int, ...], tuple[int, ...]]
+    volumes_nm3: tuple[F, F]
+    overlap_nm3: F
+    unassigned_nm3: F
+    status: Literal['unresolved', 'complete_fixed_partition']
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefAssessment:
+    """Captured center-hull relief and its exact dry support, when admitted."""
+
+    context: SpatialContext
+    atom_indices: tuple[int, ...]
+    axis: Literal['x', 'y', 'z']
+    status: Literal['measured', 'no_relief', 'unsupported_geometry', 'disconnected']
+    reference_planes: tuple[tuple[tuple[int, ...], F], ...] = ()
+    volume_nm3: F | None = None
+    carriers: tuple[DryReliefCarrier, ...] = ()
+    partition: DryReliefPartition | None = None
+    support: SpatialSupport | None = None
+    attribution_json: str | None = field(default=None, compare=False, repr=False)

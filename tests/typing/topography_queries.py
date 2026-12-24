@@ -1,9 +1,11 @@
 """Positive public-call examples checked by the bounded mypy configuration."""
 
 from collections.abc import Iterator, Mapping
+from fractions import Fraction
 from typing import Any, assert_type
 
 from topomt.features.BaseFeature import BaseFeature, ShapeType
+from topomt.topography.dry_relief_support import DryReliefAssessment
 from topomt.topography.Topography import Topography
 
 
@@ -13,7 +15,7 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(topo['POC-1'], BaseFeature)
     assert_type(iter(topo), Iterator[str])
     assert_type(topo.copy(), Topography)
-    assert_type(topo.features, dict[str, BaseFeature])
+    assert_type(topo.features, Mapping[str, BaseFeature])
 
     assert_type(topo.get_features(), set[BaseFeature])
     assert_type(topo.get_features(by='id', value=['POC-1']), set[BaseFeature])
@@ -119,3 +121,10 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(depth['openings'][1]['mouth_id'], str | None)
     assert_type(depth['regions'][0]['depth_hops'], int | None)
     assert_type(depth['deepest_region_ids'], list[int])
+
+    relief = topo.evaluate_dry_relief((14, 15), axis='z', hypotheses=((14,), (15,)))
+    assert_type(relief, DryReliefAssessment)
+    assert_type(relief.volume_nm3, Fraction | None)
+    relief_id = topo.register_dry_relief((14, 15), axis='z')
+    assert_type(relief_id, str)
+    assert_type(topo.get_feature_dry_relief(relief_id), DryReliefAssessment)

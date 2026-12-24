@@ -1478,6 +1478,37 @@ unsupported geometry has its own status. You can still read the
 declaration with `get_interface_association(association)`. Remove
 the registered patch before removing its association.
 
+(register-a-dry-relief)=
+## Register a dry relief
+
+In the [folded-roof control](../benchlab/synthetic/dry_cap_and_buried_core/competing_relief.md),
+two selected atoms rise above the center hull of the remaining atoms.
+On the strict dry capture `topo` of that control, the positive
+`z` direction identifies the exposed side. Register their common
+relief and keep the two individual hypotheses with it.
+
+```{code-block} python
+feature_id = topo.register_dry_relief(
+    [14, 15], axis='z', hypotheses=([14], [15])
+)
+relief = topo.get_feature_dry_relief(feature_id)
+support = topo.get_feature_spatial_support(feature_id)
+print(relief.volume_nm3, relief.partition.status)  # 5/6 unresolved
+```
+
+The returned `Protrusion` has an exact three-dimensional support.
+Its volume is the difference between the two atom-center hulls.
+Each clipped piece retains its original dry tetrahedron and source
+atoms. The volume measures relief on the atom-center envelope.
+The hypotheses
+overlap by `1/54` nm³ and leave `14/27` nm³ unassigned. They stay
+with the group assessment as alternative measurements.
+
+Use `evaluate_dry_relief` to inspect a supplied group before adding
+it to the registry. The current scope is a single fully dry bank
+with positive-area dry adjacency and a connected exposed volume.
+Flat and unsupported groups return their own assessment states.
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

@@ -52,6 +52,30 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 24 December 2026 registered dry relief and oblique support trial
+
+| Check | Verified scope |
+| --- | --- |
+| Certify the whole dry relief | The [assessment](relief_and_interface_admission.md#dry-relief-evidence) certifies the retained center hull, then accounts for the connected $5/6$ nm³ relief in the original dry carriers. A flat group has zero relief. |
+| Keep competing subset hypotheses | The pair leaves $1/54$ nm³ of overlap and $14/27$ nm³ unassigned. The coplanar control has zero overlap and leaves $2/3$ nm³ unassigned. Both assessments retain the whole group and withhold a unique assignment. |
+| Store the measured feature | The [public reader](../../docs/content/user/reading_topography.md#register-a-dry-relief) registers a `Protrusion` and reads its three-dimensional support and measurement by ID. |
+| Verify the captured evidence | Source reordering preserves extent, and trusted legacy restore, rename and copy preserve the intended registry behavior. The saved assessment carries SciPy/Qhull and native component-analysis credit. |
+| Qualify a supplied oblique realization | The [independent area](../../docs/content/benchlab/synthetic/planar_interface_patch/oblique_support.md) is $\sqrt{2}/8$ nm². Six disjoint dry sections cover it. Saved readback under a picometre policy preserves the result and the foreign frame is rejected. |
+
+On Ixtlilton, 51 directed tests passed in 24.5 s wall time with about
+427 MiB peak RSS. Sixteen reader tests passed in 16.0 s. The long
+tube reader reached the 120 CPU-second cap in the complete reader
+run and was deselected for the bounded rerun. Ruff, scoped mypy,
+both offline indexes, the isolated Sphinx render and byte-for-byte
+oblique receipt replay passed. Full-suite and full-site qualification
+stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Next, qualify the public oblique contract with a normal and gap,
+including zero-area and unsupported cases. Extend dry relief to a
+local dry scope bounded independently of neighboring wet regions
+before proposing automatic discovery. Keep the unresolved split
+and broader typed relations under #37 and #38.
+
 ### 24 December 2026 bounded projected interface admission
 
 | Check | Verified scope |
