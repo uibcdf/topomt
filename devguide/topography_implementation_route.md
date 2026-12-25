@@ -192,7 +192,10 @@ The [directional candidate control](../docs/content/benchlab/synthetic/dry_cap_a
 proposes groups before registration and keeps the exact intersection
 and uncovered extent of competing hypotheses. The
 [footprint gap control](../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md)
-measures the extra area introduced by convex interpolation.
+qualifies an explicit union that retains gaps and counts shared
+area once. The dry-relief sensitivity controls distinguish a change
+of viewing direction, remeshing of the same boundary and displacement
+of the boundary at the same volume.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

@@ -103,9 +103,9 @@ see :ref:`register a projected interface <register-a-projected-interface>`.
      - Full strict DFND subdivision with original faces, solid cells, dry contacts, blocked support, physical openings and passages for every owner.
    * - ``topography.declare_interface(selection_a, selection_b)``
      - Declare two disjoint captured molecular participants. Inspect the immutable endpoints with ``get_interface_association(association_id)``. Remove a declaration with ``remove_interface_association(association_id)`` after removing its registered patches.
-   * - ``topography.evaluate_projected_interface(association_id, normal=..., maximum_gap=...)``
-     - Evaluate the overlap of two parallel convex participant footprints in a strict DFND capture. Supply an explicit normal or Cartesian axis. The report includes exact squared measurements and local dry qualification.
-   * - ``topography.register_projected_interface(association_id, normal=..., maximum_gap=...)``
+   * - ``topography.evaluate_projected_interface(association_id, normal=..., maximum_gap=..., subfootprints=...)``
+     - Evaluate two parallel participant footprints in a strict DFND capture. Supply an explicit normal or Cartesian axis. Optional subfootprint selections define a union of convex parts for each participant.
+   * - ``topography.register_projected_interface(association_id, normal=..., maximum_gap=..., subfootprints=...)``
      - Explicitly register an admitted projected patch as an Interface. Read the saved measurement with ``get_feature_interface_patch(feature_id)``.
    * - ``topography.get_interface_realization(feature_id)`` or ``topography.get_interface_realizations(association_id)``
      - Read typed relations from registered Interfaces to their captured participant associations, with the admitted patch evidence.

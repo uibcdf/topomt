@@ -1,14 +1,18 @@
 """Reproduce directional dry relief candidates on analytically known roofs."""
 
 import argparse
+from dataclasses import replace
 from fractions import Fraction as F
 from pathlib import Path
 
 from devtools.benchlab.bounded_feature_ownership import _capture
+from devtools.benchlab.dry_relief_control import _model as _cube_model
 from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.multisite_dry_relief import _model
-from devtools.reference_validator.model import Box, Model
+from devtools.reference_validator.model import Atom, Box, Model
 from devtools.reference_validator.verify.geometry import _squared
+from topomt.dfnd.core._homogeneous import homogeneous
+from topomt.dfnd.core.section_partition import face_polygon, solid_clip
 
 
 def separated_roof() -> Model:
@@ -116,10 +120,88 @@ def study_directional_relief() -> dict:
     )
 
 
+def _horizontal_bounds(candidate):
+    section = ((0, 0, 4), 5)
+    vertices = set()
+    for carrier in candidate.carriers:
+        for piece in carrier.pieces:
+            faces = tuple(
+                tuple(homogeneous(p) for p in ring) for ring in piece.faces_nm
+            )
+            vertices.update(face_polygon(solid_clip(faces, section), section))
+    return tuple(
+        (min(p[k] for p in vertices), max(p[k] for p in vertices)) for k in (0, 1)
+    )
+
+
+def study_directional_sensitivity() -> dict:
+    """Compare directions, coplanar resampling and dyadic tip displacements."""
+    base = _cube_model(True)
+    tip = base.atoms[-1]
+    sample = Atom(tip.source_id + 1, (F(1, 2), 0, F(5, 4)), tip.radius)
+    model_by_case = {
+        'original': base,
+        'resampled': replace(base, atoms=(*base.atoms, sample)),
+        'laterally_shifted': replace(
+            base, atoms=(*base.atoms[:-1], replace(tip, center=(F(1, 16), 0, F(3, 2))))
+        ),
+        'raised': replace(
+            base, atoms=(*base.atoms[:-1], replace(tip, center=(0, 0, F(25, 16))))
+        ),
+    }
+    expected = {
+        'original': (F(2, 3), (F(-1, 2), F(1, 2)), (F(-1, 2), F(1, 2))),
+        'resampled': (F(2, 3), (F(-1, 2), F(1, 2)), (F(-1, 2), F(1, 2))),
+        'laterally_shifted': (F(2, 3), (F(-15, 32), F(17, 32)), (F(-1, 2), F(1, 2))),
+        'raised': (F(3, 4), (F(-5, 9), F(5, 9)), (F(-5, 9), F(5, 9))),
+    }
+    rows = {}
+    for name, model in model_by_case.items():
+        blocker = model.atoms[8]
+        if any(
+            _squared(blocker.center, atom.center) >= (blocker.radius + model.probe) ** 2
+            for atom in model.atoms
+        ):
+            raise ArithmeticError(
+                'Expected an exact dry certificate on the perturbed hull'
+            )
+        topo = _capture(model)
+        report = topo.discover_dry_reliefs(axis='z')
+        (candidate,) = report.candidates
+        bounds = _horizontal_bounds(candidate)
+        if (candidate.volume_nm3, *bounds) != expected[name]:
+            raise ArithmeticError(
+                'The candidate differs from the analytic square pyramid'
+            )
+        rows[name] = dict(
+            **_row(model, report),
+            covering_source_atom=blocker.source_id,
+            section_bounds_xy_nm=[list(map(str, interval)) for interval in bounds],
+        )
+        if name == 'original':
+            side = topo.discover_dry_reliefs(axis='x')
+            if side.context != report.context or side.status != 'no_candidates':
+                raise ArithmeticError(
+                    'The side view should have no strictly interior exposed seeds'
+                )
+            rows['side_view'] = _row(model, side)
+    return dict(
+        schema='topomt.benchlab.directional-relief-sensitivity/1',
+        axial_direction='z',
+        side_direction='x',
+        section_z_nm='5/4',
+        cases=rows,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--sensitivity', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
-    _write(args.output, study_directional_relief())
+    study = (
+        study_directional_sensitivity if args.sensitivity else study_directional_relief
+    )
+    _write(args.output, study())

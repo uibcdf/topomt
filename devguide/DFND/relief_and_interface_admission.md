@@ -84,7 +84,10 @@ evidence without assigning it to either group.
 The search is opt-in and leaves the feature registry unchanged.
 The [directional controls](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md)
 distinguish a flat envelope, two cases of competing subsets, and
-two disjoint caps with exact independent volumes.
+two disjoint caps with exact independent volumes. The same study
+[checks direction and local resampling](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#change-the-viewing-direction-and-nearby-samples)
+against analytic sections. Equal volumes can have different boundaries.
+Matching boundaries can have different source atoms and tetrahedra.
 
 ## Molecular participants and explicit admission
 
@@ -102,6 +105,15 @@ selected atom centers on its plane. It needs positive area.
 Convex hulls fill gaps between sampled centers.
 The [footprint gap control](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md)
 measures this difference against two supplied disjoint rectangles.
+Optional `subfootprints` selections partition all declared atoms
+into groups belonging to one participant each. The groups on one
+side must share a plane perpendicular to the supplied normal.
+Each group contributes its convex footprint. Intersect each
+projected footprint of one participant with each footprint of the
+other. The union of these pair intersections gives the support.
+An exact polygon difference along each clipping edge removes
+already covered interior before adding the next polygon. Retain
+the resulting convex parts with disjoint interiors.
 Use a Cartesian axis name or a vector. The vector reduces to a
 primitive unoriented integer direction in the captured coordinate frame.
 The overlap is an exact polygon intersection at the perpendicular
@@ -131,6 +143,13 @@ squares are rational even when their square roots are irrational.
 | `unsupported_geometry` | Input is outside the qualified geometric scope | Absent patch area |
 | `wet_carrier` | A cell with a wet region meets the overlap in positive area | The polygon and wet carrier IDs remain available. The admitted area and support are absent. |
 
+The exact squared area is the squared magnitude of the sum of the
+oriented area vectors of the projected parts. The dry-section cover
+can record several pieces from the same carrier. A multipart
+projection keeps its geometry in `polygons_nm`. The original
+`polygon_nm` still addresses a single polygon and earlier saved
+records expose it through both read paths.
+
 `register_projected_interface` evaluates that bounded request and
 admits only its positive-area support. It creates a mixed
 `Interface` and exposes the saved assessment by the current
@@ -139,6 +158,9 @@ The area describes the geometric projection. Solvent-accessible area
 and cavity volume use separate measurements. The support key uses the
 association, canonical normal and exact polygon. Cartesian directions
 retain the original axis-based keys.
+The union uses a separate key including the canonical source atom
+grouping and its exact projection parts. Changing the input order of
+the same selections preserves that grouping and key.
 The source occurrence, mesh, probe and result remain in
 `SpatialContext`. The operation leaves native interface flags and
 other feature families unchanged. The

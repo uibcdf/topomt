@@ -89,6 +89,22 @@ def test_reader_registers_the_folded_roof_relief():
     assert namespace['relief'].partition.status == 'unresolved'
 
 
+def test_reader_registers_the_explicit_footprint_union(tmp_path, monkeypatch):
+    from devtools.benchlab.local_polygonal_interface import FOOTPRINT_GAP
+
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Register an explicit union of footprints', 1)[
+        1
+    ]
+    code = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    (tmp_path / FOOTPRINT_GAP.name).write_bytes(FOOTPRINT_GAP.read_bytes())
+    monkeypatch.chdir(tmp_path)
+    namespace: dict[str, Any] = {}
+    exec(compile(code, str(page), 'exec'), namespace)
+    patch = namespace['patch']
+    assert len(patch.polygons_nm) == 2 and str(patch.area_nm2) == '1/4'
+
+
 def test_reader_discovers_the_folded_roof_relief():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.multisite_dry_relief import _model

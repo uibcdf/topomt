@@ -31,7 +31,7 @@ Whole-component multi-participant lining can be informative without defining a
 crisp interface patch. A buried interface needs no mouth; a contact-only interface
 needs no fabricated cavity volume.
 
-For two parallel convex participant footprints on a strict DFND capture,
+For two parallel participant footprints on a strict DFND capture,
 [explicit registration](../user/reading_topography.md#register-a-projected-interface)
 can localize their projected overlap. A supplied normal defines the
 plane and an inclusive gap limits the separation. The squared
@@ -39,6 +39,8 @@ physical area and gap are exact on the captured geometry. The
 registered feature retains the original dry-section carriers. Other
 carriers may be wet. The typed realization connects the registered
 feature to its participant association and keeps the measured patch.
+Supply convex parts of a footprint separately when the geometry must
+[retain a known gap](../user/reading_topography.md#register-an-explicit-union-of-footprints).
 
 ## Existing descriptors and their scope
 

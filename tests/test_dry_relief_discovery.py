@@ -10,12 +10,35 @@ from devtools.benchlab.bounded_feature_ownership import _capture
 from devtools.benchlab.directional_dry_relief import (
     separated_roof,
     study_directional_relief,
+    study_directional_sensitivity,
 )
 from devtools.benchlab.local_dry_relief import _fixture as wet_neighbor_fixture
 from devtools.benchlab.multisite_dry_relief import _model
 from devtools.benchlab.wet_route_and_lineage import _restore
 from devtools.reference_validator.model import Box, Model
 from topomt import pyunitwizard as puw
+
+
+def test_directional_controls_distinguish_remeshing_from_boundary_motion():
+    cases = study_directional_sensitivity()['cases']
+    assert cases['side_view']['status'] == 'no_candidates'
+    assert cases['side_view']['mesh_key'] == cases['original']['mesh_key']
+    assert (
+        cases['original']['section_bounds_xy_nm']
+        == cases['resampled']['section_bounds_xy_nm']
+    )
+    assert cases['original']['mesh_key'] != cases['resampled']['mesh_key']
+    assert cases['original']['candidates'][0]['atom_indices'] == [12]
+    assert cases['resampled']['candidates'][0]['atom_indices'] == [12, 13]
+    assert (
+        cases['original']['candidates'][0]['volume_nm3']
+        == cases['laterally_shifted']['candidates'][0]['volume_nm3']
+    )
+    assert (
+        cases['original']['section_bounds_xy_nm']
+        != cases['laterally_shifted']['section_bounds_xy_nm']
+    )
+    assert cases['raised']['candidates'][0]['volume_nm3'] == '3/4'
 
 
 def test_connected_tips_preserve_the_unresolved_split_without_registering():

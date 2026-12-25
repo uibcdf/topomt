@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 relief sensitivity and explicit interface unions
+
+| Check | Verified scope |
+| --- | --- |
+| Change the viewing direction | The [square-pyramid control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#change-the-viewing-direction-and-nearby-samples) recovers a $2/3$ nm³ cap from positive $z$. Positive $x$ places the apex on the projected outline and finds no candidate in the same mesh and query. |
+| Compare nearby samples | Adding a coplanar atom changes the source group and increases the carrier count from six to nine while preserving volume and section. Moving the tip laterally shifts the exact section by $1/32$ nm at the same volume. Raising the tip by $1/16$ nm gives $3/4$ nm³. |
+| Preserve a supplied footprint gap | The [explicit union](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md#register-the-union-of-the-supplied-subfootprints) registers $1/4$ nm² over two disjoint parts. The convex realization still measures $1/2$ nm² under the same association. |
+| Qualify shared area and rejection states | The overlapping pair contributes $1/8$ nm² of shared area once, recovering a union of $1/2$ nm². Exact squared area survives an oblique projection. Gap and wet-carrier controls retain their geometry without admitting support. |
+| Recover the typed realization | Reordered subfootprint selections keep the same interface ID. Membership stays scoped to the captured participants, and saved readback, rename and removal preserve each realization's geometry. Both BenchLab receipts are reproducible. |
+
+On Ixtlilton, 83 directed tests passed in 29.9 s wall time with
+about 428 MiB peak RSS. Twenty reader tests passed in 15.6 s.
+The previously deferred long tube reader was outside this run.
+Ruff, scoped mypy, both offline indexes, the isolated MyST build
+and byte-for-byte replays of the new sensitivity and union
+receipts passed. Full-suite and full-site checks stay under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with direction
+comparisons of the same relief and a quantitative boundary comparison
+across resampled meshes. For interfaces, study the connectivity and
+holes of supplied projected unions before assigning topology to the
+polygon decomposition. Local wet-wall relations retain their own
+evidence and qualification.
+
 ### 25 December 2026 directional dry candidates and a footprint gap control
 
 | Check | Verified scope |

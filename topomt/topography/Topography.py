@@ -36,6 +36,7 @@ from topomt.topography.interface_support import (
     InterfaceAssociation,
     InterfaceParticipant,
     ProjectedInterfaceAssessment,
+    SubfootprintGroups,
 )
 from topomt.topography.relations import InterfaceRealization, PartOf
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
@@ -2176,6 +2177,42 @@ class Topography(Mapping[str, BaseFeature]):
         del self._interface_associations[association_id]
         return association
 
+    def _interface_subfootprints(
+        self, association: InterfaceAssociation, selections: Iterable[str] | None
+    ) -> SubfootprintGroups:
+        if selections is None:
+            return ()
+        if isinstance(selections, str):
+            raise ValueError(
+                'Supply subfootprints as a collection of MolSysMT selections.'
+            )
+        context = self.input_context
+        if context is None:
+            raise ValueError('Subfootprints require a captured molecular frame.')
+        system = context.recover_molecular_system()
+        endpoints = [set(p.atom_indices) for p in association.participants]
+        groups: list[list[tuple[int, ...]]] = [[], []]
+        used: set[int] = set()
+        for selection in selections:
+            if not isinstance(selection, str) or not selection.strip():
+                raise ValueError('Subfootprints must be nonempty MolSysMT selections.')
+            group = {
+                int(context.atom_indices[i])
+                for i in msm.select(system, selection=selection)
+            }
+            owners = [i for i, atoms in enumerate(endpoints) if group <= atoms]
+            if not group or len(owners) != 1 or used.intersection(group):
+                raise ValueError(
+                    'Subfootprint atom selections must be disjoint within their declared participants.'
+                )
+            groups[owners[0]].append(tuple(sorted(group)))
+            used.update(group)
+        if used != set().union(*endpoints):
+            raise ValueError(
+                'Subfootprint selections must cover both declared participants.'
+            )
+        return tuple(tuple(sorted(group)) for group in groups)
+
     def evaluate_projected_interface(
         self,
         association_id: str,
@@ -2183,8 +2220,9 @@ class Topography(Mapping[str, BaseFeature]):
         maximum_gap: Any,
         axis: Literal['x', 'y', 'z'] | None = None,
         normal: Iterable[float | Fraction] | None = None,
+        subfootprints: Iterable[str] | None = None,
     ) -> ProjectedInterfaceAssessment:
-        """Evaluate the projected overlap of two convex planar footprints.
+        """Evaluate the projected overlap of two planar participant footprints.
 
         Parameters
         ----------
@@ -2199,11 +2237,15 @@ class Topography(Mapping[str, BaseFeature]):
             the projection.
         maximum_gap : length quantity
             Inclusive limit on the perpendicular separation of the planes.
+        subfootprints : iterable of str, optional
+            MolSysMT selections that partition the declared participant atoms.
+            Each participant then uses the union of its convex subfootprints.
+            Omit to use one convex envelope per participant.
 
         Returns
         -------
         ProjectedInterfaceAssessment
-            Projected polygon, exact squared gap and area, and original dry
+            Projected parts, exact squared gap and area, and original dry
             supports. Irrational lengths and areas have approximate values in nm
             and nm² alongside the exact squared measures.
             Only an accepted positive area includes a spatial support.
@@ -2242,6 +2284,7 @@ class Topography(Mapping[str, BaseFeature]):
             axis,
             normal,
             Fraction(float(puw.get_value(gap, to_unit='nm'))),
+            self._interface_subfootprints(association, subfootprints),
         )
 
     def register_projected_interface(
@@ -2251,6 +2294,7 @@ class Topography(Mapping[str, BaseFeature]):
         maximum_gap: Any,
         axis: Literal['x', 'y', 'z'] | None = None,
         normal: Iterable[float | Fraction] | None = None,
+        subfootprints: Iterable[str] | None = None,
     ) -> FeatureID:
         """Register a positive-area projected interface for a declaration.
 
@@ -2264,6 +2308,8 @@ class Topography(Mapping[str, BaseFeature]):
             Normal vector in the captured frame, as an alternative to axis.
         maximum_gap : length quantity
             Inclusive limit on their perpendicular separation.
+        subfootprints : iterable of str, optional
+            MolSysMT selections defining the convex parts of each participant.
 
         Returns
         -------
@@ -2280,7 +2326,11 @@ class Topography(Mapping[str, BaseFeature]):
         >>> feature_id = topo.register_projected_interface(association, axis='x', maximum_gap=gap)  # doctest: +SKIP
         """
         patch = self.evaluate_projected_interface(
-            association_id, axis=axis, normal=normal, maximum_gap=maximum_gap
+            association_id,
+            axis=axis,
+            normal=normal,
+            maximum_gap=maximum_gap,
+            subfootprints=subfootprints,
         )
         if patch.support is None:
             raise ValueError(

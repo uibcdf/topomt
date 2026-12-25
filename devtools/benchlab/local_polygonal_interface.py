@@ -15,7 +15,9 @@ from topomt import pyunitwizard as puw
 INPUT = STUDIES / 'local_polygonal_interface' / 'input.pdb'
 SEAM = INPUT.with_name('seam.pdb')
 FOOTPRINT_GAP = INPUT.with_name('footprint_gap.pdb')
+FOOTPRINT_OVERLAP = INPUT.with_name('footprint_overlap.pdb')
 _GAP_SHA256 = 'fa1151ae937172809a1ebd1153e7d3931eec0ee1bc36e0e78bd45d70bf76cb43'
+_OVERLAP_SHA256 = '22a8bc9ff29ac69b49b12f5ab5189be6d28105f2596d5201f505d223b6c767cd'
 A = 'chain_id == "A"'
 B = 'chain_id == "B"'
 _INPUTS = {
@@ -213,12 +215,74 @@ def study_footprint_gap() -> dict:
     )
 
 
+def study_footprint_union() -> dict:
+    """Check exact union coverage for disjoint and overlapping subfootprints."""
+    rows = {}
+    c = 'chain_id == "C"'
+    for name, path, digest, part_area, union_area in (
+        ('gap', FOOTPRINT_GAP, _GAP_SHA256, F(1, 8), F(1, 4)),
+        ('overlap', FOOTPRINT_OVERLAP, _OVERLAP_SHA256, F(5, 16), F(1, 2)),
+    ):
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError('A frozen footprint union fixture has changed')
+        topo = capture(path, probe=1.5)
+        model = _received_model(topo.dfnd, digest)
+        blocker = model.atoms[0]
+        if any(
+            _squared(blocker.center, a.center) >= (blocker.radius + model.probe) ** 2
+            for a in model.atoms
+        ):
+            raise ArithmeticError('The union control needs an independently dry hull')
+        aid = topo.declare_interface('chain_id != "B"', B)
+        fid = topo.register_projected_interface(
+            aid, axis='x', maximum_gap=_GAP, subfootprints=(A, B, c)
+        )
+        patch = topo.get_feature_interface_patch(fid)
+        separate = [
+            topo.evaluate_projected_interface(
+                topo.declare_interface(s, B), axis='x', maximum_gap=_GAP
+            )
+            for s in (A, c)
+        ]
+        if (
+            patch.area_nm2 != union_area
+            or any(p.area_nm2 != part_area for p in separate)
+            or sum(p.area_nm2 for p in patch.carriers) != union_area
+        ):
+            raise ArithmeticError(
+                'Projected union coverage differs from the independent rectangle areas'
+            )
+        rows[name] = dict(
+            input_sha256=digest,
+            mesh_key=patch.context.geometry_key,
+            result_key=patch.context.result_key,
+            supplied_areas_nm2=[str(part_area)] * 2,
+            admitted_area_nm2=str(patch.area_nm2),
+            admitted_area_squared_nm4=str(patch.area_squared_nm4),
+            shared_area_nm2=str(2 * part_area - union_area),
+            polygon_parts_nm=[
+                [list(map(str, p)) for p in polygon] for polygon in patch.polygons_nm
+            ],
+            carrier_areas_nm2=[
+                [piece.tetrahedron_id, str(piece.area_nm2)] for piece in patch.carriers
+            ],
+            subfootprint_atom_indices=patch.subfootprint_atom_indices,
+        )
+    return dict(schema='topomt.benchlab.footprint-union/1', **rows)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--footprint-gap', action='store_true')
+    option = parser.add_mutually_exclusive_group()
+    option.add_argument('--footprint-gap', action='store_true')
+    option.add_argument('--footprint-union', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
-    study = study_footprint_gap if args.footprint_gap else study_local_interface
+    study = study_local_interface
+    if args.footprint_gap:
+        study = study_footprint_gap
+    if args.footprint_union:
+        study = study_footprint_union
     _write(args.output, study())

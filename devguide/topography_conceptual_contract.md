@@ -539,6 +539,10 @@ footprints. Its positive-area realization has a registered feature ID
 and local dry support in the plane perpendicular to the supplied normal.
 An `InterfaceRealization` directs the registered feature to its
 participant association with the admitted patch as evidence.
+The participant footprint can be a convex envelope or the union of
+explicitly supplied convex subfootprints. The association is shared
+by its qualified realizations. A union retains its footprint parts
+and the dry-section coverage of those parts.
 Mesh-support atoms outside the declarations retain their geometric
 roles.
 

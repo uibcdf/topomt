@@ -1541,6 +1541,49 @@ If any tetrahedron meets the patch in positive area and has a wet
 region, evaluation returns `wet_carrier` and retains the projected
 polygon and the offending carrier IDs.
 
+(register-an-explicit-union-of-footprints)=
+### Register an explicit union of footprints
+
+Supply subfootprint selections when one participant has several
+known parts. Each subfootprint is the convex hull of its own
+coplanar centers. The selections partition the declared atoms of
+both participants. Read the union through `polygons_nm`, which
+retains each positive-area piece.
+
+Download `footprint_gap.pdb` from the
+[gap control](../benchlab/synthetic/local_polygonal_interface/footprint_gap.md).
+
+```{code-block} python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+topo = tpm.get_topography(
+    'footprint_gap.pdb',
+    method='dfnd',
+    probe_radius=puw.quantity(1.5, 'nm'),
+    connectivity_policy='shared_faces',
+    dry_adjacency='positive_area',
+    backend='python',
+    workers=1,
+)
+association = topo.declare_interface('chain_id != "B"', 'chain_id == "B"')
+feature_id = topo.register_projected_interface(
+    association,
+    axis='x',
+    maximum_gap=puw.quantity(0.25, 'nm'),
+    subfootprints=('chain_id == "A"', 'chain_id == "C"', 'chain_id == "B"'),
+)
+patch = topo.get_interface_realization(feature_id).patch
+print(len(patch.polygons_nm), patch.area_nm2)  # 2 1/4
+```
+
+The projected union omits the middle gap. Parts with overlapping interiors
+contribute their common area once. The returned polygons are a
+decomposition of the measured union. Touching polygons can belong
+to the same connected extent. If a union has several pieces,
+`polygon_nm` is empty and `polygons_nm` carries the geometry.
+All its positive-area carriers must qualify together in one dry bank.
+
 (register-a-dry-relief)=
 ## Register a dry relief
 

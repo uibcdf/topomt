@@ -7,9 +7,16 @@ from typing import Literal
 
 from .spatial_support import SpatialContext, SpatialSupport
 
+PolygonNM = tuple[tuple[Fraction, ...], ...]
+SubfootprintGroups = tuple[tuple[tuple[int, ...], ...], ...]
 
-def _polygon_area_squared(polygon: tuple[tuple[Fraction, ...], ...]) -> Fraction:
-    sides = tuple(pairwise(polygon + polygon[:1]))
+
+def _polygons_area_squared(polygons: tuple[PolygonNM, ...]) -> Fraction:
+    # The stored polygons share a plane and winding. Their oriented area
+    # vectors add, including when the physical linear areas are irrational.
+    sides = tuple(
+        side for polygon in polygons for side in pairwise(polygon + polygon[:1])
+    )
     twice_area = (
         sum(a[j] * b[k] - a[k] * b[j] for a, b in sides)
         for j, k in ((1, 2), (2, 0), (0, 1))
@@ -46,13 +53,13 @@ class InterfaceSectionPiece:
 
     tetrahedron_id: int
     atom_indices: tuple[int, ...]
-    polygon_nm: tuple[tuple[Fraction, ...], ...]
+    polygon_nm: PolygonNM
     area_nm2: Fraction | float
 
     @property
     def area_squared_nm4(self) -> Fraction:
         """Return the exact squared physical area of this section."""
-        return _polygon_area_squared(self.polygon_nm)
+        return _polygons_area_squared((self.polygon_nm,))
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,7 +86,7 @@ class ProjectedInterfaceAssessment:
     gap_nm: Fraction | float | None = None
     projection_dimension: Literal[0, 1, 2] | None = None
     projected_area_nm2: Fraction | float | None = None
-    polygon_nm: tuple[tuple[Fraction, ...], ...] = ()
+    polygon_nm: PolygonNM = ()
     area_nm2: Fraction | float | None = None
     carriers: tuple[InterfaceSectionPiece, ...] = ()
     support: SpatialSupport | None = None
@@ -88,6 +95,8 @@ class ProjectedInterfaceAssessment:
     _gap_squared_nm2: Fraction | None = field(default=None, repr=False)
     opposite_face_contacts: tuple[InterfaceSectionPiece, ...] = ()
     wet_carrier_ids: tuple[int, ...] = ()
+    subfootprint_atom_indices: SubfootprintGroups = ()
+    _polygon_parts_nm: tuple[PolygonNM, ...] = field(default=(), repr=False)
 
     def __setstate__(self, state: list) -> None:
         # Older records can omit trailing exact geometry or carrier evidence.
@@ -117,8 +126,13 @@ class ProjectedInterfaceAssessment:
         return (
             None
             if self.projected_area_nm2 is None
-            else _polygon_area_squared(self.polygon_nm)
+            else _polygons_area_squared(self.polygons_nm)
         )
+
+    @property
+    def polygons_nm(self) -> tuple[PolygonNM, ...]:
+        """Return projected parts in nm, with disjoint positive-area interiors."""
+        return self._polygon_parts_nm or ((self.polygon_nm,) if self.polygon_nm else ())
 
     @property
     def area_squared_nm4(self) -> Fraction | None:
