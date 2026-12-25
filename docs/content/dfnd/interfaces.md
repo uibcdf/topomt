@@ -44,6 +44,8 @@ Supply convex parts of a footprint separately when the geometry must
 The [topology report](../user/reading_topography.md#read-the-topology-of-a-projected-footprint)
 measures how those projected parts join and whether their union
 encloses a bounded planar hole.
+The [boundary report](../user/reading_topography.md#locate-individual-holes-in-a-footprint)
+locates each hole and its islands, with exact squared area.
 
 ## Existing descriptors and their scope
 

@@ -104,6 +104,18 @@ check two directions of the same relief, a resampled extent with
 zero volume difference, a displacement at equal volume and a
 nested larger support.
 
+`DryReliefDiscovery.compare_candidates` takes two views of the
+same captured query. First skip pairs with disjoint carrier IDs in
+that common mesh. Then compare the captured polyhedral extents and
+retain every positive intersection in a graph with a side for each
+view. A connected group may contain several candidates on either
+side. The report preserves measured candidates without a link and
+unqualified candidates separately. A view with an unsupported
+reference cannot qualify a comparison. The
+[two-cap controls](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#follow-several-relief-candidates-across-views)
+recover either two equivalent pairs or one pair with a measured
+unmatched cap, depending on the visibility of the steeper face.
+
 ## Molecular participants and explicit admission
 
 Call `declare_interface` with two nonempty disjoint MolSysMT
@@ -177,6 +189,19 @@ even if the gap or wet-carrier gate withheld physical support.
 The [four planar controls](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md)
 distinguish separated components, shared segments, point contact
 and a genuine bounded hole.
+
+`get_footprint_boundaries` uses the same split edges. Discard edges
+shared across filled parts and direct each remaining edge with
+the filled area on its left in the retained planar axes. At each
+vertex use the next counterclockwise ray from the reversed incoming
+edge to continue around the complement. This exact angular order
+retains repeated vertices at point contacts. Clockwise walks
+identify bounded complement regions. A counterclockwise walk
+strictly inside a bounded region is assigned to the innermost
+containing hole, using a segment midpoint and exact winding.
+Compute each area vector from its boundary and island walks.
+The boundary routine checks the number of recovered holes against
+the Euler count. Hole geometry belongs to the projected plane.
 
 `register_projected_interface` evaluates that bounded request and
 admits only its positive-area support. It creates a mixed

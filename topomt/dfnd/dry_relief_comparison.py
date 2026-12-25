@@ -8,10 +8,15 @@ from itertools import product
 from topomt._ackredit import _payload, operation
 from topomt.topography.dry_relief_support import (
     DryReliefAssessment,
+    DryReliefCandidateGroup,
+    DryReliefCandidateLink,
     DryReliefComparison,
+    DryReliefDirectionComparison,
+    DryReliefDiscovery,
 )
 
 from .core._homogeneous import homogeneous
+from .core.probe_regions import Partition
 from .dry_relief import _clipped, _convex_piece, _oriented_face_vertices, _vertex_mean
 
 
@@ -73,6 +78,64 @@ def _compare_dry_extents(
             raise ArithmeticError('The exact intersection exceeds a captured extent.')
         report = DryReliefComparison(
             first_support, second_support, first_volume, second_volume, common
+        )
+        state['result'] = report
+    return replace(report, attribution_json=json.dumps(_payload(state), sort_keys=True))
+
+
+def _measured_candidates(discovery):
+    measured = {}
+    for i, candidate in enumerate(discovery.candidates):
+        if candidate.context != discovery.context or candidate.axis != discovery.axis:
+            raise ValueError('A candidate must belong to its captured discovery.')
+        if candidate.status == 'measured':
+            _qualified(candidate)
+            measured[i] = {c.tetrahedron_id for c in candidate.carriers}
+    return measured
+
+
+def _compare_directional_candidates(
+    first: DryReliefDiscovery, second: DryReliefDiscovery
+) -> DryReliefDirectionComparison:
+    if first.context != second.context:
+        raise ValueError('Directional comparison requires the same captured query.')
+    if 'unsupported_geometry' in (first.status, second.status):
+        raise ValueError(
+            'Both directions need a qualified reference for candidate comparison.'
+        )
+
+    with operation(
+        'component_analysis', target='topomt.DryReliefDiscovery.compare_candidates'
+    ) as state:
+        a, b = _measured_candidates(first), _measured_candidates(second)
+        partition = Partition([(0, i) for i in a] + [(1, j) for j in b])
+        links = []
+        for i, j in product(a, b):
+            if a[i].isdisjoint(b[j]):
+                continue
+            extents = _compare_dry_extents(first.candidates[i], second.candidates[j])
+            if extents.intersection_nm3:
+                links.append(DryReliefCandidateLink(i, j, extents))
+                partition.join((0, i), (1, j))
+        groups = []
+        for component in partition.groups():
+            if len(component) > 1:
+                groups.append(
+                    DryReliefCandidateGroup(
+                        tuple(i for side, i in component if side == 0),
+                        tuple(i for side, i in component if side == 1),
+                    )
+                )
+        report = DryReliefDirectionComparison(
+            first.context,
+            first.axis,
+            second.axis,
+            tuple(links),
+            tuple(groups),
+            tuple(sorted(a.keys() - {link.first_index for link in links})),
+            tuple(sorted(b.keys() - {link.second_index for link in links})),
+            tuple(sorted(set(range(len(first.candidates))) - a.keys())),
+            tuple(sorted(set(range(len(second.candidates))) - b.keys())),
         )
         state['result'] = report
     return replace(report, attribution_json=json.dumps(_payload(state), sort_keys=True))

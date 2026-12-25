@@ -1603,6 +1603,24 @@ Area components require a shared segment of positive length.
 The hole count measures the bounded complement in the projected
 plane. Probe accessibility has its own DFND geometry and result.
 
+(locate-individual-holes-in-a-footprint)=
+### Locate individual holes in a footprint
+
+On the [two-hole BenchLab control](../benchlab/synthetic/local_polygonal_interface/footprint_topology.md#recover-individual-boundaries-and-islands),
+`two_hole_patch` is the assessment with a strip across the ring
+and an island in the left opening.
+
+```{code-block} python
+boundaries = two_hole_patch.get_footprint_boundaries()
+holes = sorted(boundaries.holes, key=lambda hole: hole.area_nm2)
+print([str(hole.area_nm2) for hole in holes])  # ['11/128', '3/32']
+print([len(hole.islands_nm) for hole in holes])  # [1, 0]
+```
+
+Each hole records its boundary walk and any island walks.
+The exact squared area accounts for the islands. Walks close
+implicitly, and a point contact can repeat a vertex.
+
 (register-a-dry-relief)=
 ## Register a dry relief
 
@@ -1678,6 +1696,30 @@ For two independent captures, use results in the intended common
 coordinate frame before comparing. The operation measures the
 shared and nonshared volumes directly. An alignment or a correspondence
 between atoms and tetrahedra is a separate operation.
+
+(follow-relief-candidates-across-directions)=
+### Follow relief candidates across directions
+
+Use two discovery reports from the same captured query.
+The [asymmetric roof control](../benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#follow-several-relief-candidates-across-views)
+supplies `along_z` and `along_x`. It yields two measured caps
+in the first view and one in the second.
+
+```{code-block} python
+comparison = along_z.compare_candidates(along_x)
+for link in comparison.links:
+    print(link.first_index, link.second_index, link.extents.intersection_nm3)
+print(comparison.first_without_overlap)
+# 1 0 1/12
+# (0,)
+```
+
+The indices address the candidates of the two supplied reports.
+The groups retain every measured positive-volume connection, including
+cases in which one candidate intersects several alternatives.
+A candidate without qualified support has its own index list. Use
+`compare_extent` for a pair of qualified extents from aligned
+but independently captured inputs.
 
 ## What makes this observation reproducible?
 

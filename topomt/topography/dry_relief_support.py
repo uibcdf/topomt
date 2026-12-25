@@ -130,3 +130,65 @@ class DryReliefDiscovery:
     candidates: tuple[DryReliefAssessment, ...] = ()
     overlaps: tuple[DryReliefOverlap, ...] = ()
     attribution_json: str | None = field(default=None, compare=False, repr=False)
+
+    def compare_candidates(
+        self, other: 'DryReliefDiscovery'
+    ) -> 'DryReliefDirectionComparison':
+        """Compare measured candidate supports on the same captured query.
+
+        Parameters
+        ----------
+        other : DryReliefDiscovery
+            Discovery on the same input occurrence, mesh and probe query.
+
+        Returns
+        -------
+        DryReliefDirectionComparison
+            Exact positive intersections, connected groups of candidates
+            and indices of unqualified or unmatched candidates.
+
+        Raises
+        ------
+        ValueError
+            The captures differ or one direction has no qualified reference.
+
+        Examples
+        --------
+        >>> report = along_z.compare_candidates(along_x)  # doctest: +SKIP
+        """
+        from topomt.dfnd.dry_relief_comparison import _compare_directional_candidates
+
+        return _compare_directional_candidates(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefCandidateLink:
+    """Positive intersection between two entries of the discovery reports."""
+
+    first_index: int
+    second_index: int
+    extents: DryReliefComparison
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefCandidateGroup:
+    """A connected group in the two-sided graph of positive intersections."""
+
+    first_indices: tuple[int, ...]
+    second_indices: tuple[int, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefDirectionComparison:
+    """Candidate intersections without a unique-assignment rule."""
+
+    context: SpatialContext
+    first_axis: Literal['x', 'y', 'z']
+    second_axis: Literal['x', 'y', 'z']
+    links: tuple[DryReliefCandidateLink, ...]
+    groups: tuple[DryReliefCandidateGroup, ...]
+    first_without_overlap: tuple[int, ...]
+    second_without_overlap: tuple[int, ...]
+    first_unqualified: tuple[int, ...]
+    second_unqualified: tuple[int, ...]
+    attribution_json: str | None = field(default=None, compare=False, repr=False)

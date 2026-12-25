@@ -98,3 +98,31 @@ python -m devtools.benchlab.directional_dry_relief --comparison /tmp/relief_exte
 ```
 
 Download the {download}`exact extent comparison receipt <extent_comparison_v1.json.gz>`.
+
+## Follow several relief candidates across views
+
+Start with the square roof and two tips separated by its ridge.
+The two roof faces before tilting have equation
+$z=2-|x|/4$. The tips at $x=\pm1/2$ sit $1/16$ nm above
+their respective faces. Each lifted pyramid has projected base
+area 2 nm². Applying the determinant-2 transform gives a volume
+of $1/12$ nm³ per cap. Both positive $z$ and positive $x$ views
+recover both caps. The two matching intersections are $1/12$
+nm³ and the crossed intersections have zero volume.
+
+Make the left face steeper by using $z=2+x$ for $x<0$.
+Raise the left tip to $1/4$ nm above that face and retain the
+right half of the previous geometry. The tilted left cap has
+volume $1/3$ nm³. Its tip lies on the projected outline in the
+$x$ view and only the $z$ view proposes it. The right cap
+retains the $1/12$ nm³ match in both views.
+
+Each link is a measured intersection. Several links involving
+one candidate can coexist when geometry permits competing
+supports.
+
+```bash
+python -m devtools.benchlab.directional_dry_relief --matches /tmp/relief_direction_matches.json.gz
+```
+
+Download the {download}`directional match receipt <directional_matches_v1.json.gz>`.

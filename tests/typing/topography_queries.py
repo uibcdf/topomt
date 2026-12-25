@@ -8,9 +8,13 @@ from topomt.features.BaseFeature import BaseFeature, ShapeType
 from topomt.topography.dry_relief_support import (
     DryReliefAssessment,
     DryReliefComparison,
+    DryReliefDirectionComparison,
     DryReliefDiscovery,
 )
-from topomt.topography.interface_support import ProjectedFootprintTopology
+from topomt.topography.interface_support import (
+    ProjectedFootprintBoundaries,
+    ProjectedFootprintTopology,
+)
 from topomt.topography.relations import InterfaceRealization
 from topomt.topography.Topography import Topography
 
@@ -128,7 +132,12 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(depth['regions'][0]['depth_hops'], int | None)
     assert_type(depth['deepest_region_ids'], list[int])
 
-    assert_type(topo.discover_dry_reliefs(axis='z'), DryReliefDiscovery)
+    discovery = topo.discover_dry_reliefs(axis='z')
+    assert_type(discovery, DryReliefDiscovery)
+    assert_type(
+        discovery.compare_candidates(topo.discover_dry_reliefs(axis='x')),
+        DryReliefDirectionComparison,
+    )
     relief = topo.evaluate_dry_relief((14, 15), axis='z', hypotheses=((14,), (15,)))
     assert_type(relief, DryReliefAssessment)
     assert_type(relief.volume_nm3, Fraction | None)
@@ -140,6 +149,10 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(
         topo.get_feature_interface_patch('INT-1').get_footprint_topology(),
         ProjectedFootprintTopology | None,
+    )
+    assert_type(
+        topo.get_feature_interface_patch('INT-1').get_footprint_boundaries(),
+        ProjectedFootprintBoundaries | None,
     )
     assert_type(
         topo.get_interface_realizations('declared'), tuple[InterfaceRealization, ...]

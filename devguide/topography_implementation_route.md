@@ -202,6 +202,10 @@ and lateral shift provide independent geometric checks. The
 [projected topology controls](../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md)
 separate closed connectivity, shared segment connectivity and
 bounded holes without attaching these descriptors to the wet graph.
+Same-capture directional comparison links multiple dry features by
+positive volume intersection while retaining candidates without a
+match. Projected boundaries now locate each bounded planar hole
+and its islands.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

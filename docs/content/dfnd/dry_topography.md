@@ -217,6 +217,8 @@ automatic registration remain separate work.
 The [extent comparison](../user/reading_topography.md#compare-qualified-relief-extents)
 measures how much of two qualified volumes agrees across views or
 aligned captures.
+For a common capture, the [directional candidate comparison](../user/reading_topography.md#follow-relief-candidates-across-directions)
+links measured groups that overlap in volume.
 
 ## Interpreting wall evidence
 

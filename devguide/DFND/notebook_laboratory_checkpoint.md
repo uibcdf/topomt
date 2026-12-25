@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 directional candidate links and individual projected holes
+
+| Check | Verified scope |
+| --- | --- |
+| Follow several measured caps | The [paired-roof study](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#follow-several-relief-candidates-across-views) matches both $1/12$ nm³ caps across positive `z` and `x`. Steepening the left face leaves one match and a $1/3$ nm³ cap measured only in the `z` view. |
+| Preserve competing links and unavailable support | `compare_candidates` keeps positive intersections and their connected groups on one captured query. The supplied subset control retains both links to a common group. The wet-carrier control distinguishes unqualified candidates from measured candidates without a link. |
+| Recover oriented projected boundaries | `get_footprint_boundaries` traces exact exposed segments with the filled area on the left. The point-contact fixture revisits its contact vertex and still has zero holes. |
+| Locate holes and islands | The [two-hole fixture](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md#recover-individual-boundaries-and-islands) recovers holes of $11/128$ and $3/32$ nm². Its island lies in the first hole. An oblique control verifies exact squared hole area. |
+| Preserve public readback and scope | The public examples exercise the candidate report and boundary geometry. Their records preserve optional scientific attribution. The topology and boundary receipts describe the projected plane independently of probe access and wet-wall relations. |
+
+On Ixtlilton, 102 directed tests passed in 32.6 s wall time with
+about 428 MiB peak RSS. Twenty-four reader tests passed in 16.1 s.
+The previously deferred long tube reader was outside this run.
+Ruff, scoped mypy, both offline indexes and the isolated MyST
+build passed. The two new receipts and the earlier footprint
+topology receipt reproduced byte for byte. Full-suite and
+full-site checks stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with a controlled
+local wet-wall relation. Establish its participating wet support,
+wall patch and dry incidence on independent synthetic geometry
+before exposing a registration. Add any cross-direction aggregation
+of reliefs only after qualifying a rule for competing links.
+
 ### 25 December 2026 relief extent comparison and projected topology
 
 | Check | Verified scope |

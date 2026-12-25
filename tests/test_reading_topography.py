@@ -127,6 +127,49 @@ def test_reader_counts_the_projected_ring_hole():
     assert namespace['topology'].hole_count == 1
 
 
+def test_reader_locates_the_two_projected_holes():
+    from devtools.benchlab.local_polygonal_interface import (
+        FOOTPRINT_TWO_HOLES,
+        B,
+        capture,
+    )
+    from topomt import pyunitwizard as puw
+
+    topo = capture(FOOTPRINT_TWO_HOLES, probe=1.5)
+    aid = topo.declare_interface('chain_id != "B"', B)
+    patch = topo.evaluate_projected_interface(
+        aid,
+        axis='x',
+        maximum_gap=puw.quantity(0.25, 'nm'),
+        subfootprints=[f'chain_id == "{c}"' for c in 'ACDEFGB'],
+    )
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Locate individual holes in a footprint', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(two_hole_patch=patch)
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert [str(hole.area_nm2) for hole in namespace['holes']] == ['11/128', '3/32']
+
+
+def test_reader_tracks_relief_between_directions():
+    from devtools.benchlab.bounded_feature_ownership import _capture
+    from devtools.benchlab.directional_dry_relief import _paired_roof
+
+    topo = _capture(_paired_roof(True))
+    namespace = {
+        f'along_{axis}': topo.discover_dry_reliefs(axis=axis) for axis in ('x', 'z')
+    }
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split(
+        '### Follow relief candidates across directions', 1
+    )[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    report = namespace['comparison']
+    assert report.first_without_overlap == (0,)
+    assert str(report.links[0].extents.intersection_nm3) == '1/12'
+
+
 def test_reader_compares_the_resampled_roof():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.directional_dry_relief import _nearby_roofs

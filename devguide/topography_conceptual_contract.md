@@ -484,6 +484,10 @@ measured overlaps. Registration gives a selected group its feature ID.
 The extent comparison measures overlap in stored coordinates across
 axes or already aligned captures. It preserves the two captured
 support identities and quantitative volume differences.
+For two directional searches on one capture, positive volume
+intersections connect candidate groups across the views.
+An unqualified candidate retains its assessment and a measured
+candidate without a link retains its measured support.
 
 ## 6. Relations and spatial interfaces
 
@@ -549,6 +553,8 @@ and the dry-section coverage of those parts.
 Planar topology derives from the union of the projected parts.
 Closed and segment-connected components use their own incidence
 criteria. Bounded holes describe the projected complement.
+The individual holes keep the oriented walks that enclose them,
+the islands they contain and their exact squared areas.
 Mesh-support atoms outside the declarations retain their geometric
 roles.
 

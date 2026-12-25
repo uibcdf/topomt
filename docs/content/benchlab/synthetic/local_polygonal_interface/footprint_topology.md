@@ -34,3 +34,26 @@ python -m devtools.benchlab.local_polygonal_interface --footprint-topology /tmp/
 Download the {download}`point-contact PDB <footprint_point_contact.pdb>`,
 the {download}`ring PDB <footprint_ring.pdb>` and the
 {download}`exact receipt <footprint_topology_v1.json.gz>`.
+
+## Recover individual boundaries and islands
+
+Add a narrow vertical strip across the ring. Its $y$ range is
+$[-1/16,1/16]$ nm and its $z$ range is $[-3/8,3/8]$ nm.
+The strip connects the sides above and below the central square,
+leaving two holes of widths $3/16$ nm and heights $1/2$ nm.
+Place a separate island in the left hole with $y$ range
+$[-3/16,-1/8]$ nm and $z$ range $[-1/16,1/16]$ nm. It occupies
+$1/128$ nm². The two bounded parts of the complement therefore
+have areas $11/128$ and $3/32$ nm².
+
+The report recovers four oriented walks for the outer boundary,
+the two bounded holes and the island. The island belongs to the
+left hole. In the earlier point-contact control, the outer walk
+visits the contact vertex twice and encloses no hole.
+
+```bash
+python -m devtools.benchlab.local_polygonal_interface --footprint-boundaries /tmp/footprint_boundaries.json.gz
+```
+
+Download the {download}`two-hole PDB <footprint_two_holes.pdb>` and the
+{download}`boundary receipt <footprint_boundaries_v1.json.gz>`.

@@ -273,12 +273,79 @@ def study_extent_comparison() -> dict:
     )
 
 
+def _paired_roof(steeper_left):
+    left = F(1) if steeper_left else F(1, 4)
+    bottom = [(x, y, -1) for x in (-1, 1) for y in (-1, 1)]
+    rim = [
+        (x, y, 2 - abs(x) * (left if x < 0 else F(1, 4)))
+        for x in (-1, 0, 1)
+        for y in (-1, 1)
+    ]
+    left_height = 2 - left / 2 + (F(1, 4) if steeper_left else F(1, 16))
+    tips = [(-F(1, 2), 0, left_height), (F(1, 2), 0, F(31, 16))]
+    sites = [(x + z, y, z - x) for x, y, z in (*bottom, *rim, *tips)]
+    return Model.from_spheres(
+        sites, [6] * len(sites), F(1, 8), domain=Box((-3, -1, -3), (3, 1, 3))
+    )
+
+
+def study_directional_matches() -> dict:
+    """Compare two separated caps with symmetric and asymmetric visibility."""
+    rows = {}
+    for label, steeper, expected, absent in (
+        ('both_views', False, [(0, 0, F(1, 12)), (1, 1, F(1, 12))], ()),
+        ('steeper_left', True, [(1, 0, F(1, 12))], (0,)),
+    ):
+        model = _paired_roof(steeper)
+        blocker = model.atoms[0]
+        if any(
+            _squared(blocker.center, atom.center) >= (blocker.radius + model.probe) ** 2
+            for atom in model.atoms
+        ):
+            raise ArithmeticError(
+                'Both transformed caps need an independent dry certificate'
+            )
+        topo = _capture(model)
+        z = topo.discover_dry_reliefs(axis='z')
+        x = topo.discover_dry_reliefs(axis='x')
+        relation = z.compare_candidates(x)
+        links = [
+            (link.first_index, link.second_index, link.extents.intersection_nm3)
+            for link in relation.links
+        ]
+        first_volumes = (F(1, 3), F(1, 12)) if steeper else (F(1, 12), F(1, 12))
+        if (
+            links != expected
+            or tuple(c.volume_nm3 for c in z.candidates) != first_volumes
+            or relation.first_without_overlap != absent
+            or relation.second_without_overlap
+            or len(relation.groups) != len(expected)
+            or any(link.extents.symmetric_difference_nm3 for link in relation.links)
+        ):
+            raise ArithmeticError(
+                'Directional matching differs from the two analytic caps'
+            )
+        rows[label] = dict(
+            model_sha256=model.digest,
+            mesh_key=relation.context.geometry_key,
+            result_key=relation.context.result_key,
+            z_source_groups=[list(c.atom_indices) for c in z.candidates],
+            x_source_groups=[list(c.atom_indices) for c in x.candidates],
+            z_volumes_nm3=[str(c.volume_nm3) for c in z.candidates],
+            x_volumes_nm3=[str(c.volume_nm3) for c in x.candidates],
+            positive_overlaps=[[i, j, str(v)] for i, j, v in links],
+            only_in_z=list(relation.first_without_overlap),
+        )
+    return dict(schema='topomt.benchlab.directional-relief-matches/1', **rows)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--sensitivity', action='store_true')
     selection.add_argument('--comparison', action='store_true')
+    selection.add_argument('--matches', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
@@ -287,4 +354,6 @@ if __name__ == '__main__':
         study = study_directional_sensitivity
     if args.comparison:
         study = study_extent_comparison
+    if args.matches:
+        study = study_directional_matches
     _write(args.output, study())

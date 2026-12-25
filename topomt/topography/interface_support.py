@@ -78,6 +78,35 @@ class ProjectedFootprintTopology:
 
 
 @dataclass(frozen=True, slots=True)
+class ProjectedFootprintHole:
+    """One bounded region of the planar complement, with internal islands."""
+
+    boundary_nm: PolygonNM
+    islands_nm: tuple[PolygonNM, ...] = ()
+
+    @property
+    def area_squared_nm4(self) -> Fraction:
+        """Return the exact squared area, after excluding islands."""
+        return _polygons_area_squared((self.boundary_nm, *self.islands_nm))
+
+    @property
+    def area_nm2(self) -> Fraction | float:
+        """Return physical area in nm², with a float for an irrational root."""
+        from topomt.dfnd.projected_interface import _root
+
+        return _root(self.area_squared_nm4)
+
+
+@dataclass(frozen=True, slots=True)
+class ProjectedFootprintBoundaries:
+    """Oriented boundary walks and individual holes of a projected union."""
+
+    walks_nm: tuple[PolygonNM, ...]
+    holes: tuple[ProjectedFootprintHole, ...]
+    attribution_json: str | None = field(default=None, compare=False, repr=False)
+
+
+@dataclass(frozen=True, slots=True)
 class ProjectedInterfaceAssessment:
     """Exact projected geometry and its admission outcome at a captured query.
 
@@ -174,3 +203,23 @@ class ProjectedInterfaceAssessment:
         if self.projection_dimension != 2:
             return None
         return _footprint_topology(self.polygons_nm)
+
+    def get_footprint_boundaries(self) -> ProjectedFootprintBoundaries | None:
+        """Locate the boundary walks and individual holes of the projection.
+
+        Returns
+        -------
+        ProjectedFootprintBoundaries or None
+            Oriented walks in nm, bounded holes, and their island walks.
+            Walks are implicitly closed and can repeat vertices at point
+            contacts. A projection of lower dimension has no report.
+
+        Examples
+        --------
+        >>> boundaries = patch.get_footprint_boundaries()  # doctest: +SKIP
+        """
+        from topomt.dfnd.projected_topology import _footprint_boundaries
+
+        if self.projection_dimension != 2:
+            return None
+        return _footprint_boundaries(self.polygons_nm, self.normal)
