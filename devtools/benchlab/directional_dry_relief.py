@@ -134,12 +134,11 @@ def _horizontal_bounds(candidate):
     )
 
 
-def study_directional_sensitivity() -> dict:
-    """Compare directions, coplanar resampling and dyadic tip displacements."""
+def _nearby_roofs():
     base = _cube_model(True)
     tip = base.atoms[-1]
     sample = Atom(tip.source_id + 1, (F(1, 2), 0, F(5, 4)), tip.radius)
-    model_by_case = {
+    return {
         'original': base,
         'resampled': replace(base, atoms=(*base.atoms, sample)),
         'laterally_shifted': replace(
@@ -149,6 +148,11 @@ def study_directional_sensitivity() -> dict:
             base, atoms=(*base.atoms[:-1], replace(tip, center=(0, 0, F(25, 16))))
         ),
     }
+
+
+def study_directional_sensitivity() -> dict:
+    """Compare directions, coplanar resampling and dyadic tip displacements."""
+    model_by_case = _nearby_roofs()
     expected = {
         'original': (F(2, 3), (F(-1, 2), F(1, 2)), (F(-1, 2), F(1, 2))),
         'resampled': (F(2, 3), (F(-1, 2), F(1, 2)), (F(-1, 2), F(1, 2))),
@@ -194,14 +198,93 @@ def study_directional_sensitivity() -> dict:
     )
 
 
+def _diagonal_roof():
+    base = _cube_model(True)
+    sites = [(x + z, y, z - x) for x, y, z in (a.center for a in base.atoms)]
+    return Model.from_spheres(
+        sites, [4] * len(sites), base.probe, domain=Box((-2, -1, -2), (2, 1, 2))
+    )
+
+
+def study_extent_comparison() -> dict:
+    """Compare the same cap across views and displaced caps across meshes."""
+    diagonal = _diagonal_roof()
+    blocker = diagonal.atoms[8]
+    if any(
+        _squared(blocker.center, atom.center) >= (blocker.radius + diagonal.probe) ** 2
+        for atom in diagonal.atoms
+    ):
+        raise ArithmeticError(
+            'Expected an independent dry certificate for the tilted cap'
+        )
+    topo = _capture(diagonal)
+    (along_x,) = topo.discover_dry_reliefs(axis='x').candidates
+    (along_z,) = topo.discover_dry_reliefs(axis='z').candidates
+    same_cap = along_x.compare_extent(along_z)
+    # The transform (x, y, z) -> (x+z, y, z-x) has determinant 2.
+    if same_cap.intersection_nm3 != F(4, 3) or same_cap.symmetric_difference_nm3:
+        raise ArithmeticError(
+            'The two qualified views differ from the same analytic cap'
+        )
+
+    models = _nearby_roofs()
+    caps = {
+        name: _capture(model).discover_dry_reliefs(axis='z').candidates[0]
+        for name, model in models.items()
+    }
+    original = caps['original']
+    rows = {}
+    for name, intersection, change in (
+        ('resampled', F(2, 3), F(0)),
+        ('laterally_shifted', F(2144, 3267), F(68, 3267)),
+        ('raised', F(2, 3), F(1, 12)),
+    ):
+        extent = original.compare_extent(caps[name])
+        if (extent.intersection_nm3, extent.symmetric_difference_nm3) != (
+            intersection,
+            change,
+        ):
+            raise ArithmeticError(
+                'The comparison differs from the analytic pyramid overlap'
+            )
+        rows[name] = dict(
+            model_sha256=models[name].digest,
+            mesh_key=extent.second_support.context.geometry_key,
+            result_key=extent.second_support.context.result_key,
+            intersection_nm3=str(extent.intersection_nm3),
+            symmetric_difference_nm3=str(extent.symmetric_difference_nm3),
+            first_only_nm3=str(extent.first_only_nm3),
+            second_only_nm3=str(extent.second_only_nm3),
+        )
+    return dict(
+        schema='topomt.benchlab.relief-extent-comparison/1',
+        two_directions=dict(
+            model_sha256=diagonal.digest,
+            context_mesh_key=along_x.context.geometry_key,
+            context_result_key=along_x.context.result_key,
+            directions=[along_x.axis, along_z.axis],
+            source_atom_indices=list(along_x.atom_indices),
+            intersection_nm3=str(same_cap.intersection_nm3),
+            symmetric_difference_nm3=str(same_cap.symmetric_difference_nm3),
+        ),
+        reference_mesh_key=original.context.geometry_key,
+        reference_result_key=original.context.result_key,
+        cross_mesh_comparisons=rows,
+    )
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--sensitivity', action='store_true')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--sensitivity', action='store_true')
+    selection.add_argument('--comparison', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
-    study = (
-        study_directional_sensitivity if args.sensitivity else study_directional_relief
-    )
+    study = study_directional_relief
+    if args.sensitivity:
+        study = study_directional_sensitivity
+    if args.comparison:
+        study = study_extent_comparison
     _write(args.output, study())

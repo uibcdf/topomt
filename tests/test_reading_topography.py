@@ -105,6 +105,45 @@ def test_reader_registers_the_explicit_footprint_union(tmp_path, monkeypatch):
     assert len(patch.polygons_nm) == 2 and str(patch.area_nm2) == '1/4'
 
 
+def test_reader_counts_the_projected_ring_hole():
+    from devtools.benchlab.local_polygonal_interface import FOOTPRINT_RING, B, capture
+    from topomt import pyunitwizard as puw
+
+    topo = capture(FOOTPRINT_RING, probe=1.5)
+    aid = topo.declare_interface('chain_id != "B"', B)
+    ring = topo.evaluate_projected_interface(
+        aid,
+        axis='x',
+        maximum_gap=puw.quantity(0.25, 'nm'),
+        subfootprints=[f'chain_id == "{c}"' for c in 'ACDEB'],
+    )
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split(
+        '### Read the topology of a projected footprint', 1
+    )[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(ring_patch=ring)
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert namespace['topology'].hole_count == 1
+
+
+def test_reader_compares_the_resampled_roof():
+    from devtools.benchlab.bounded_feature_ownership import _capture
+    from devtools.benchlab.directional_dry_relief import _nearby_roofs
+
+    cases = _nearby_roofs()
+    namespace = {
+        name: _capture(cases[name]).discover_dry_reliefs(axis='z').candidates[0]
+        for name in ('original', 'resampled')
+    }
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Compare qualified relief extents', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert str(namespace['comparison'].intersection_nm3) == '2/3'
+    assert namespace['comparison'].symmetric_difference_nm3 == 0
+
+
 def test_reader_discovers_the_folded_roof_relief():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.multisite_dry_relief import _model

@@ -14,7 +14,7 @@ volume, surface, path or site set. [Comparing feature extents](feature_extent.md
 | --- | --- | --- | --- |
 | 2D region | `concavity` | The surface recedes around empty space. | `Void`, `Pocket`, `Channel`, `OpenConcavity`, `Groove`, `Cleft` and `BranchedChannel` are registered. A certified `Chamber` can be registered within a supported DFND channel. |
 | 2D region | `convexity` | The surface projects outward. | [Discover directional relief candidates](reading_topography.md#discover-dry-reliefs) or register a `Protrusion` explicitly for a qualified dry relief. |
-| 2D region | `mixed` | A localized region combines shape characters. | Register an `Interface` for a [qualified local patch or explicit footprint union](reading_topography.md#register-an-explicit-union-of-footprints) with a typed relation to its declared participants. |
+| 2D region | `mixed` | A localized region combines shape characters. | Register an `Interface` with a typed participant relation and read the [topology of its projected footprint](reading_topography.md#read-the-topology-of-a-projected-footprint). |
 | 2D region | `neutral` | The method gives the region a positive classification outside the three shape descriptions above. | DFND reports `Percolating` for a resident region with zero native wall faces. Its physical openings can be inspected separately. |
 | 1D boundary or line | `boundary` | An opening, rim or line can delimit or trace a regional feature. | `Mouth` is available. A `ridge` names the line of a crest. Its vocabulary entry does not provide a ridge detector. |
 | 0D point | `point` | A distinguished location on a feature. | Pit, apex and saddle point are vocabulary for landmarks. The native method has no general public detector for these landmarks. |

@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 relief extent comparison and projected topology
+
+| Check | Verified scope |
+| --- | --- |
+| Compare two views of the same relief | The [tilted cap](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#compare-qualified-extents-in-three-dimensions) is qualified along positive `x` and `z`. Both views recover the same tip and share the analytic $4/3$ nm³ cap. |
+| Quantify agreement across meshes | `compare_extent` intersects the exact saved pieces in their stored coordinates and retains both captured supports, the common volume and the one-sided differences. |
+| Separate remeshing from movement | The resampled roof shares $2/3$ nm³ with zero difference. The lateral displacement preserves both original volumes and leaves $68/3267$ nm³ of symmetric difference. The raised cap contains the original and adds $1/12$ nm³. |
+| Measure planar connectivity | The [topology controls](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md) distinguish two disjoint strips, a segment connection and a single point contact. The point-contact union has one closed component and two segment-connected components. |
+| Measure holes and preserve readback | The ring has area $3/4$ nm² and one bounded hole. The projected topology survives saved readback and gap rejection. Both scientific reports retain optional attribution and public reader examples. |
+
+On Ixtlilton, 93 directed tests passed in 29.5 s wall time with
+about 428 MiB peak RSS. Twenty-two reader tests passed in 19.7 s.
+The previously deferred long tube reader was outside this run.
+Ruff, scoped mypy, both offline indexes, the isolated MyST build,
+and byte-for-byte replay of both new receipts and the previous
+directional sensitivity receipt passed. Full-suite and full-site
+checks stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with comparisons
+that track several competing reliefs across directions, and a
+study of projected boundaries that identifies individual holes.
+Keep these planar descriptors and any local wet-wall relations
+on their respective measured supports.
+
 ### 25 December 2026 relief sensitivity and explicit interface unions
 
 | Check | Verified scope |

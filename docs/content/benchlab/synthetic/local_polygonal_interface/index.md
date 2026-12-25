@@ -53,9 +53,12 @@ Download the {download}`exact observation receipt <observations_v1.json.gz>`.
 
 The [footprint gap control](footprint_gap.md) quantifies the area
 added by the convex envelope between two supplied subfootprints.
+The [footprint topology controls](footprint_topology.md) separate
+gaps, segment connections, point contacts and bounded holes.
 
 ```{toctree}
 :hidden:
 
 footprint_gap
+footprint_topology
 ```

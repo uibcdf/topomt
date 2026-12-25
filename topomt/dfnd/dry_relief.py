@@ -40,14 +40,11 @@ def _clipped(shell, planes):
     return shell
 
 
-def _convex_piece(shell):
-    """Recover extreme face polygons and exact volume in atlas units."""
-    vertices = {cartesian(p) for face in shell for p in face}
-    if len(vertices) < 4:
-        return (), F(0)
-    center = tuple(
-        F(sum(coord), len(vertices)) for coord in zip(*vertices, strict=True)
-    )
+def _vertex_mean(vertices):
+    return tuple(F(sum(coord), len(vertices)) for coord in zip(*vertices, strict=True))
+
+
+def _oriented_face_vertices(shell, center):
     by_plane: dict[tuple, set] = defaultdict(set)
     for face in shell:
         a, *others = [cartesian(p) for p in face]
@@ -59,6 +56,16 @@ def _convex_piece(shell):
                     plane = opposite(plane)
                 by_plane[plane].update((a, *others))
                 break
+    return by_plane
+
+
+def _convex_piece(shell):
+    """Recover extreme face polygons and exact volume in the clipping frame."""
+    vertices = {cartesian(p) for face in shell for p in face}
+    if len(vertices) < 4:
+        return (), F(0)
+    center = _vertex_mean(vertices)
+    by_plane = _oriented_face_vertices(shell, center)
     polygons = tuple(_cap(by_plane[p], p[0]) for p in sorted(by_plane))
     # Each boundary triangle spans a nonoverlapping pyramid to the interior
     # mean. Absolute determinants avoid assumptions about cyclic winding.

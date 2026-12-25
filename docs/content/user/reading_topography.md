@@ -1584,6 +1584,25 @@ to the same connected extent. If a union has several pieces,
 `polygon_nm` is empty and `polygons_nm` carries the geometry.
 All its positive-area carriers must qualify together in one dry bank.
 
+(read-the-topology-of-a-projected-footprint)=
+### Read the topology of a projected footprint
+
+On the [ring control](../benchlab/synthetic/local_polygonal_interface/footprint_topology.md),
+the footprint formed by the four supplied strips has one bounded
+hole. Here `ring_patch` is the assessment of that projected union.
+
+```{code-block} python
+topology = ring_patch.get_footprint_topology()
+print(len(topology.closed_components), len(topology.area_components), topology.hole_count)
+# 1 1 1
+```
+
+The component members are indices in `ring_patch.polygons_nm`.
+Closed components include a connection at a single point.
+Area components require a shared segment of positive length.
+The hole count measures the bounded complement in the projected
+plane. Probe accessibility has its own DFND geometry and result.
+
 (register-a-dry-relief)=
 ## Register a dry relief
 
@@ -1639,6 +1658,26 @@ its assessment status. Positive-volume intersections between
 measured groups appear in `discovery.overlaps`. Use the
 [registration step](#register-a-dry-relief) for the candidate
 and hypotheses you want to retain.
+
+(compare-qualified-relief-extents)=
+### Compare qualified relief extents
+
+Compare two measured candidate or registered assessments in
+their saved coordinates. The [resampled roof](../benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#compare-qualified-extents-in-three-dimensions)
+has a different mesh and the same qualified volume. Here
+`original` and `resampled` are the measured assessments from
+those two captures.
+
+```{code-block} python
+comparison = original.compare_extent(resampled)
+print(comparison.intersection_nm3, comparison.symmetric_difference_nm3)
+# 2/3 0
+```
+
+For two independent captures, use results in the intended common
+coordinate frame before comparing. The operation measures the
+shared and nonshared volumes directly. An alignment or a correspondence
+between atoms and tetrahedra is a separate operation.
 
 ## What makes this observation reproducible?
 

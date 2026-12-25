@@ -214,6 +214,9 @@ uses upward hull faces and a retained rim to propose raised groups for
 the same qualification. A candidate describes relief in a supplied
 direction. A direction-independent surface segmentation and
 automatic registration remain separate work.
+The [extent comparison](../user/reading_topography.md#compare-qualified-relief-extents)
+measures how much of two qualified volumes agrees across views or
+aligned captures.
 
 ## Interpreting wall evidence
 

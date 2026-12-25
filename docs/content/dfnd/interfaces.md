@@ -41,6 +41,9 @@ carriers may be wet. The typed realization connects the registered
 feature to its participant association and keeps the measured patch.
 Supply convex parts of a footprint separately when the geometry must
 [retain a known gap](../user/reading_topography.md#register-an-explicit-union-of-footprints).
+The [topology report](../user/reading_topography.md#read-the-topology-of-a-projected-footprint)
+measures how those projected parts join and whether their union
+encloses a bounded planar hole.
 
 ## Existing descriptors and their scope
 

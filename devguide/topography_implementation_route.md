@@ -196,6 +196,12 @@ qualifies an explicit union that retains gaps and counts shared
 area once. The dry-relief sensitivity controls distinguish a change
 of viewing direction, remeshing of the same boundary and displacement
 of the boundary at the same volume.
+Exact extent comparison now measures the common volume and both
+differences across the captured meshes. The two-axis tilted cap
+and lateral shift provide independent geometric checks. The
+[projected topology controls](../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md)
+separate closed connectivity, shared segment connectivity and
+bounded holes without attaching these descriptors to the wet graph.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

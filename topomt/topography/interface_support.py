@@ -63,6 +63,21 @@ class InterfaceSectionPiece:
 
 
 @dataclass(frozen=True, slots=True)
+class ProjectedFootprintTopology:
+    """Connectivity and bounded complement of a positive-area projection.
+
+    Each component lists indices in the assessment's polygons_nm.
+    Closed components join at a shared point or segment. Area components
+    require a shared segment of positive length.
+    """
+
+    closed_components: tuple[tuple[int, ...], ...]
+    area_components: tuple[tuple[int, ...], ...]
+    hole_count: int
+    attribution_json: str | None = field(default=None, compare=False, repr=False)
+
+
+@dataclass(frozen=True, slots=True)
 class ProjectedInterfaceAssessment:
     """Exact projected geometry and its admission outcome at a captured query.
 
@@ -138,3 +153,24 @@ class ProjectedInterfaceAssessment:
     def area_squared_nm4(self) -> Fraction | None:
         """Return exact squared area for an admitted patch, line or point."""
         return None if self.area_nm2 is None else self.projected_area_squared_nm4
+
+    def get_footprint_topology(self) -> ProjectedFootprintTopology | None:
+        """Compute connectivity and holes of the captured projected geometry.
+
+        Returns
+        -------
+        ProjectedFootprintTopology or None
+            Exact component memberships and hole count for a projection of
+            positive area. The projected geometry is used even when the gap
+            or wet-carrier gate prevented registration. Empty projections,
+            lines and points have no positive-area topology result.
+
+        Examples
+        --------
+        >>> topology = patch.get_footprint_topology()  # doctest: +SKIP
+        """
+        from topomt.dfnd.projected_topology import _footprint_topology
+
+        if self.projection_dimension != 2:
+            return None
+        return _footprint_topology(self.polygons_nm)

@@ -65,3 +65,36 @@ python -m devtools.benchlab.directional_dry_relief --sensitivity /tmp/relief_sen
 ```
 
 Download the {download}`directional sensitivity receipt <directional_sensitivity_v1.json.gz>`.
+
+## Compare qualified extents in three dimensions
+
+Apply $(x,y,z)\mapsto(x+z,y,z-x)$ to the raised cube. The base
+plane of the cap becomes $x+z=2$ nm. The apex projects strictly
+inside the footprint in both the positive $x$ and positive $z$
+views. The transform has determinant 2, so the exact volume
+of the cap is $4/3$ nm³. Both searches recover the same source
+tip and common volume in one capture.
+
+Cross-mesh comparisons use the stored nm coordinates. Intersect
+the convex pieces of the two qualified dry extents, including
+pieces from different tetrahedra. The intersection and both
+one-sided differences quantify agreement in volume over the
+entire support.
+
+| Compared with the original raised cube | Shared volume in nm³ | Symmetric difference in nm³ |
+| --- | ---: | ---: |
+| Coplanar sample added | $2/3$ | $0$ |
+| Tip shifted laterally by $1/16$ nm | $2144/3267$ | $68/3267$ |
+| Tip raised by $1/16$ nm | $2/3$ | $1/12$ |
+
+For the lateral shift, the horizontal sections have side
+$2(1-t)$ nm and relative displacement $t/16$ nm, with
+$t=2(z-1)$. Integrate their common rectangle from $t=0$ to
+$t=32/33$ with $dz=dt/2$. The raised cap contains the original
+cap. The extra volume lies entirely in the raised support.
+
+```bash
+python -m devtools.benchlab.directional_dry_relief --comparison /tmp/relief_extent_comparison.json.gz
+```
+
+Download the {download}`exact extent comparison receipt <extent_comparison_v1.json.gz>`.

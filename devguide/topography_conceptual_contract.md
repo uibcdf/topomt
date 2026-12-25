@@ -481,6 +481,9 @@ share shores with wet neighbors outside the relief carriers.
 The directional search proposes and assesses groups on this capture.
 The report carries source indices, per-group qualifications and
 measured overlaps. Registration gives a selected group its feature ID.
+The extent comparison measures overlap in stored coordinates across
+axes or already aligned captures. It preserves the two captured
+support identities and quantitative volume differences.
 
 ## 6. Relations and spatial interfaces
 
@@ -543,6 +546,9 @@ The participant footprint can be a convex envelope or the union of
 explicitly supplied convex subfootprints. The association is shared
 by its qualified realizations. A union retains its footprint parts
 and the dry-section coverage of those parts.
+Planar topology derives from the union of the projected parts.
+Closed and segment-connected components use their own incidence
+criteria. Bounded holes describe the projected complement.
 Mesh-support atoms outside the declarations retain their geometric
 roles.
 

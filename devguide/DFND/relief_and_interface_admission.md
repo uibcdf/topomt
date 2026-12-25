@@ -89,6 +89,21 @@ two disjoint caps with exact independent volumes. The same study
 against analytic sections. Equal volumes can have different boundaries.
 Matching boundaries can have different source atoms and tetrahedra.
 
+`DryReliefAssessment.compare_extent` compares two admitted volumes
+in their stored nm coordinates. Each saved carrier piece is convex.
+Filter piece pairs by their exact axis bounds, then clip each
+surviving first piece by the supporting planes of the second.
+In each captured extent the original pieces have disjoint
+interiors, so the sum over all piece pairs gives the exact
+intersection across meshes. The report preserves each context and
+the common, one-sided and symmetric-difference volumes. Use already
+aligned captures when the input occurrences differ.
+
+The [tilted cap and cross-mesh controls](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md#compare-qualified-extents-in-three-dimensions)
+check two directions of the same relief, a resampled extent with
+zero volume difference, a displacement at equal volume and a
+nested larger support.
+
 ## Molecular participants and explicit admission
 
 Call `declare_interface` with two nonempty disjoint MolSysMT
@@ -149,6 +164,19 @@ can record several pieces from the same carrier. A multipart
 projection keeps its geometry in `polygons_nm`. The original
 `polygon_nm` still addresses a single polygon and earlier saved
 records expose it through both read paths.
+
+`ProjectedInterfaceAssessment.get_footprint_topology` works on a
+positive-area projection. Split each polygon side at incident vertices
+of the other parts before building the planar subdivision. Closed
+components join through vertices or segments. Area components use
+shared segments of positive length. With `V` vertices, `E` split
+edges and `F` filled parts, the hole count is the number of closed
+components minus `V - E + F`. This also applies when two disjoint
+interiors meet at a point. Read the result for the projected geometry
+even if the gap or wet-carrier gate withheld physical support.
+The [four planar controls](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_topology.md)
+distinguish separated components, shared segments, point contact
+and a genuine bounded hole.
 
 `register_projected_interface` evaluates that bounded request and
 admits only its positive-area support. It creates a mixed

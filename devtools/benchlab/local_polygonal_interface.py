@@ -16,8 +16,12 @@ INPUT = STUDIES / 'local_polygonal_interface' / 'input.pdb'
 SEAM = INPUT.with_name('seam.pdb')
 FOOTPRINT_GAP = INPUT.with_name('footprint_gap.pdb')
 FOOTPRINT_OVERLAP = INPUT.with_name('footprint_overlap.pdb')
+FOOTPRINT_RING = INPUT.with_name('footprint_ring.pdb')
+FOOTPRINT_POINT_CONTACT = INPUT.with_name('footprint_point_contact.pdb')
 _GAP_SHA256 = 'fa1151ae937172809a1ebd1153e7d3931eec0ee1bc36e0e78bd45d70bf76cb43'
 _OVERLAP_SHA256 = '22a8bc9ff29ac69b49b12f5ab5189be6d28105f2596d5201f505d223b6c767cd'
+_RING_SHA256 = 'b3978bf2f0e7283df3be8b59c79995509591391465aa23042a9e903c55304863'
+_POINT_SHA256 = '34516488342c9a06e508dae05f2c046d63cca742274a4c36a57378dbd69de6ea'
 A = 'chain_id == "A"'
 B = 'chain_id == "B"'
 _INPUTS = {
@@ -271,12 +275,79 @@ def study_footprint_union() -> dict:
     return dict(schema='topomt.benchlab.footprint-union/1', **rows)
 
 
+def study_footprint_topology() -> dict:
+    """Check open gaps, edge contacts, point contacts and a bounded hole."""
+    rows = {}
+    for name, path, digest, chains, area, expected in (
+        ('gap', FOOTPRINT_GAP, _GAP_SHA256, 'AC', F(1, 4), (2, 2, 0)),
+        ('edge_contact', FOOTPRINT_OVERLAP, _OVERLAP_SHA256, 'AC', F(1, 2), (1, 1, 0)),
+        (
+            'point_contact',
+            FOOTPRINT_POINT_CONTACT,
+            _POINT_SHA256,
+            'AC',
+            F(5, 8),
+            (1, 2, 0),
+        ),
+        ('ring', FOOTPRINT_RING, _RING_SHA256, 'ACDE', F(3, 4), (1, 1, 1)),
+    ):
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError('A frozen footprint topology fixture has changed')
+        topo = capture(path, probe=1.5)
+        model = _received_model(topo.dfnd, digest)
+        owner = model.atoms[0]
+        if any(
+            _squared(a.center, owner.center) >= (owner.radius + model.probe) ** 2
+            for a in model.atoms
+        ):
+            raise ArithmeticError(
+                'The footprint control needs an independently dry hull'
+            )
+        aid = topo.declare_interface('chain_id != "B"', B)
+        fid = topo.register_projected_interface(
+            aid,
+            axis='x',
+            maximum_gap=_GAP,
+            subfootprints=tuple(f'chain_id == "{c}"' for c in (*chains, 'B')),
+        )
+        patch = topo.get_feature_interface_patch(fid)
+        shape = patch.get_footprint_topology()
+        if (
+            patch.area_nm2 != area
+            or shape is None
+            or (
+                len(shape.closed_components),
+                len(shape.area_components),
+                shape.hole_count,
+            )
+            != expected
+        ):
+            raise ArithmeticError(
+                'The projected topology differs from the independent control'
+            )
+        rows[name] = dict(
+            input_sha256=digest,
+            mesh_key=patch.context.geometry_key,
+            result_key=patch.context.result_key,
+            area_nm2=str(patch.area_nm2),
+            covering_source_atom=owner.source_id,
+            polygons_nm=[
+                [list(map(str, p)) for p in polygon] for polygon in patch.polygons_nm
+            ],
+            closed_components=shape.closed_components,
+            area_components=shape.area_components,
+            hole_count=shape.hole_count,
+        )
+    return dict(schema='topomt.benchlab.footprint-topology/1', **rows)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     option = parser.add_mutually_exclusive_group()
     option.add_argument('--footprint-gap', action='store_true')
     option.add_argument('--footprint-union', action='store_true')
+    option.add_argument('--footprint-topology', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
@@ -285,4 +356,6 @@ if __name__ == '__main__':
         study = study_footprint_gap
     if args.footprint_union:
         study = study_footprint_union
+    if args.footprint_topology:
+        study = study_footprint_topology
     _write(args.output, study())

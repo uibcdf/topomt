@@ -82,6 +82,8 @@ def test_oblique_negative_assessments(
     assert result.status == status and result.projection_dimension == dimension
     assert result.projected_area_squared_nm4 == square
     assert result.area_squared_nm4 == (F(0) if status == 'zero_area' else None)
+    if dimension != 2:
+        assert result.get_footprint_topology() is None
     with pytest.raises(ValueError, match=status):
         topo.register_projected_interface(aid, **params)
     assert len(topo) == 0

@@ -5,7 +5,12 @@ from fractions import Fraction
 from typing import Any, assert_type
 
 from topomt.features.BaseFeature import BaseFeature, ShapeType
-from topomt.topography.dry_relief_support import DryReliefAssessment, DryReliefDiscovery
+from topomt.topography.dry_relief_support import (
+    DryReliefAssessment,
+    DryReliefComparison,
+    DryReliefDiscovery,
+)
+from topomt.topography.interface_support import ProjectedFootprintTopology
 from topomt.topography.relations import InterfaceRealization
 from topomt.topography.Topography import Topography
 
@@ -127,10 +132,15 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     relief = topo.evaluate_dry_relief((14, 15), axis='z', hypotheses=((14,), (15,)))
     assert_type(relief, DryReliefAssessment)
     assert_type(relief.volume_nm3, Fraction | None)
+    assert_type(relief.compare_extent(relief), DryReliefComparison)
     relief_id = topo.register_dry_relief((14, 15), axis='z')
     assert_type(relief_id, str)
     assert_type(topo.get_feature_dry_relief(relief_id), DryReliefAssessment)
     assert_type(topo.get_interface_realization('INT-1'), InterfaceRealization)
+    assert_type(
+        topo.get_feature_interface_patch('INT-1').get_footprint_topology(),
+        ProjectedFootprintTopology | None,
+    )
     assert_type(
         topo.get_interface_realizations('declared'), tuple[InterfaceRealization, ...]
     )

@@ -57,6 +57,60 @@ class DryReliefAssessment:
     support: SpatialSupport | None = None
     attribution_json: str | None = field(default=None, compare=False, repr=False)
 
+    def compare_extent(self, other: 'DryReliefAssessment') -> 'DryReliefComparison':
+        """Compare two qualified volumes in their stored coordinates.
+
+        Parameters
+        ----------
+        other : DryReliefAssessment
+            Second qualified dry extent. For independent captures, supply
+            results already expressed in the intended common frame.
+
+        Returns
+        -------
+        DryReliefComparison
+            Exact intersection and differences in nm³ with captured provenance.
+
+        Raises
+        ------
+        ValueError
+            Either result lacks a qualified dry volume.
+
+        Examples
+        --------
+        >>> comparison = original.compare_extent(resampled)  # doctest: +SKIP
+        """
+        from topomt.dfnd.dry_relief_comparison import _compare_dry_extents
+
+        return _compare_dry_extents(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefComparison:
+    """Exact volume overlap between two dry relief supports in stored coordinates."""
+
+    first_support: SpatialSupport
+    second_support: SpatialSupport
+    first_volume_nm3: F
+    second_volume_nm3: F
+    intersection_nm3: F
+    attribution_json: str | None = field(default=None, compare=False, repr=False)
+
+    @property
+    def first_only_nm3(self) -> F:
+        """Return the portion of the first volume outside the second."""
+        return self.first_volume_nm3 - self.intersection_nm3
+
+    @property
+    def second_only_nm3(self) -> F:
+        """Return the portion of the second volume outside the first."""
+        return self.second_volume_nm3 - self.intersection_nm3
+
+    @property
+    def symmetric_difference_nm3(self) -> F:
+        """Return the sum of the two nonshared volumes."""
+        return self.first_only_nm3 + self.second_only_nm3
+
 
 @dataclass(frozen=True, slots=True)
 class DryReliefOverlap:

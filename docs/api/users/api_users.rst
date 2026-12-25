@@ -109,10 +109,14 @@ see :ref:`register a projected interface <register-a-projected-interface>`.
      - Explicitly register an admitted projected patch as an Interface. Read the saved measurement with ``get_feature_interface_patch(feature_id)``.
    * - ``topography.get_interface_realization(feature_id)`` or ``topography.get_interface_realizations(association_id)``
      - Read typed relations from registered Interfaces to their captured participant associations, with the admitted patch evidence.
+   * - ``patch.get_footprint_topology()``
+     - Read the exact closed and segment-connected components and hole count of a positive-area projected union.
    * - ``topography.evaluate_dry_relief(atom_indices, axis=..., hypotheses=...)``
      - Measure a supplied group on captured dry DFND carriers and optionally compare two subset hypotheses. Other parts of the mesh can be wet.
    * - ``topography.discover_dry_reliefs(axis=...)``
      - Read candidate raised groups and their local dry support along a positive Cartesian axis. The report retains competing subsets and any intersections between measured groups.
+   * - ``assessment.compare_extent(other_assessment)``
+     - Measure the exact intersection and symmetric difference of two qualified dry volumes in their stored coordinates.
    * - ``topography.register_dry_relief(atom_indices, axis=..., hypotheses=...)``
      - Register a qualified Protrusion. Read its captured volume, carriers and hypotheses with ``get_feature_dry_relief(feature_id)``.
    * - ``topography.get_channel_mouth_profile(channel_id)``
