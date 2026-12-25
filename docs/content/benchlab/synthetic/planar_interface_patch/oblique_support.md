@@ -16,9 +16,12 @@ exactly. The receipt records participant source indices, each carrier
 and its polygon. The same support is recovered from the saved capture
 under a picometre unit policy. Reading it on another frame is rejected.
 
-This experiment validates a supplied oblique construction. The
-[public rectangular registration](../../../user/reading_topography.md#register-a-projected-interface)
-qualifies its own Cartesian-axis and gap contract.
+The [public registration](../../../user/reading_topography.md#supply-an-oblique-normal)
+uses the same normal and verifies the same six dry carriers.
+The gap squared is $9/32$ nm². A gap limit of $9/16$ nm admits
+the patch and a limit of $1/2$ nm excludes it while preserving the
+projected polygon. With the same transform on the other frames,
+line, point and empty intersections keep distinct outcomes.
 
 ```bash
 python -m devtools.benchlab.oblique_interface_patch /tmp/oblique_support.json.gz

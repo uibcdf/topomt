@@ -1,10 +1,20 @@
 """Immutable, captured evidence for declared participants and a projected patch."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from fractions import Fraction
+from itertools import pairwise
 from typing import Literal
 
 from .spatial_support import SpatialContext, SpatialSupport
+
+
+def _polygon_area_squared(polygon: tuple[tuple[Fraction, ...], ...]) -> Fraction:
+    sides = tuple(pairwise(polygon + polygon[:1]))
+    twice_area = (
+        sum(a[j] * b[k] - a[k] * b[j] for a, b in sides)
+        for j, k in ((1, 2), (2, 0), (0, 1))
+    )
+    return Fraction(sum(x * x for x in twice_area), 4)
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,30 +47,73 @@ class InterfaceSectionPiece:
     tetrahedron_id: int
     atom_indices: tuple[int, ...]
     polygon_nm: tuple[tuple[Fraction, ...], ...]
-    area_nm2: Fraction
+    area_nm2: Fraction | float
+
+    @property
+    def area_squared_nm4(self) -> Fraction:
+        """Return the exact squared physical area of this section."""
+        return _polygon_area_squared(self.polygon_nm)
 
 
 @dataclass(frozen=True, slots=True)
 class ProjectedInterfaceAssessment:
     """Exact projected geometry and its admission outcome at one dry query.
 
-    Area and coordinates are rational numbers in fixed nm units. Zero area
-    is a measured line or point. None indicates absent area for this outcome.
-    An available support describes the admitted planar projection.
+    Coordinates and squared measurements are rational in fixed nm units.
+    An irrational area or gap is presented as a float. Zero area represents
+    a line or point. None indicates absent area for the assessment outcome.
     """
 
     association_id: str
     context: SpatialContext
-    axis: Literal['x', 'y', 'z']
+    axis: Literal['x', 'y', 'z'] | None
     maximum_gap_nm: Fraction
     status: Literal[
         'measured', 'zero_area', 'empty', 'gap_excluded', 'unsupported_geometry'
     ]
-    gap_nm: Fraction | None = None
+    gap_nm: Fraction | float | None = None
     projection_dimension: Literal[0, 1, 2] | None = None
-    projected_area_nm2: Fraction | None = None
+    projected_area_nm2: Fraction | float | None = None
     polygon_nm: tuple[tuple[Fraction, ...], ...] = ()
-    area_nm2: Fraction | None = None
+    area_nm2: Fraction | float | None = None
     carriers: tuple[InterfaceSectionPiece, ...] = ()
     support: SpatialSupport | None = None
     attribution_json: str | None = field(default=None, compare=False, repr=False)
+    _normal: tuple[int, int, int] | None = field(default=None, repr=False)
+    _gap_squared_nm2: Fraction | None = field(default=None, repr=False)
+
+    def __setstate__(self, state: list) -> None:
+        # Earlier Cartesian records omit the two trailing exact-geometry fields.
+        for index, item in enumerate(fields(self)):
+            object.__setattr__(
+                self, item.name, state[index] if index < len(state) else item.default
+            )
+
+    @property
+    def normal(self) -> tuple[int, int, int]:
+        """Return the primitive unoriented normal, with first nonzero entry positive."""
+        if self._normal is not None:
+            return self._normal
+        assert self.axis is not None
+        return {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}[self.axis]
+
+    @property
+    def gap_squared_nm2(self) -> Fraction | None:
+        """Return the exact squared perpendicular gap, when determined."""
+        if self._gap_squared_nm2 is not None:
+            return self._gap_squared_nm2
+        return None if self.gap_nm is None else Fraction(self.gap_nm) ** 2
+
+    @property
+    def projected_area_squared_nm4(self) -> Fraction | None:
+        """Return exact squared overlap area before the gap test."""
+        return (
+            None
+            if self.projected_area_nm2 is None
+            else _polygon_area_squared(self.polygon_nm)
+        )
+
+    @property
+    def area_squared_nm4(self) -> Fraction | None:
+        """Return exact squared area for an admitted patch, line or point."""
+        return None if self.area_nm2 is None else self.projected_area_squared_nm4

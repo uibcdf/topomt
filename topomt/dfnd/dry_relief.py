@@ -1,4 +1,4 @@
-"""Qualify exact whole-group relief on a captured dry center hull."""
+"""Qualify exact whole-group relief on dry carriers of a captured center hull."""
 
 import json
 from collections import defaultdict
@@ -134,8 +134,10 @@ def _connected(shell, displaced):
 def _carriers(data, atlas, inventory, cuts):
     carriers = []
     for tid, cell in inventory['cells'].items():
-        corners = [homogeneous(atlas.xyz[i]) for i in data.network.tetra_atoms[tid]]
-        remaining = tuple(combinations(corners, 3))
+        corners = [atlas.xyz[i] for i in data.network.tetra_atoms[tid]]
+        if not any(height(plane, p) > 0 for plane in cuts for p in corners):
+            continue
+        remaining = tuple(combinations(map(homogeneous, corners), 3))
         pieces = []
         for plane in cuts:
             faces, volume = _convex_piece(solid_clip(remaining, opposite(plane)))
@@ -146,6 +148,8 @@ def _carriers(data, atlas, inventory, cuts):
                 )
                 pieces.append(DryReliefPiece(physical_faces, volume / atlas.scale**3))
             remaining = solid_clip(remaining, plane)
+            if not remaining:
+                break
         if pieces:
             carriers.append(
                 DryReliefCarrier(tid, tuple(cell['atom_indices']), tuple(pieces))
@@ -178,7 +182,7 @@ def _partition(shell, network, atlas, hypotheses, whole, residual):
 
 
 def _evaluate(data, ids, axis, hypotheses):
-    graph, key = _checked_graph(data)
+    _, key = _checked_graph(data)
     network = data.network
     query = data.dfn.query
     source = data.input_context
@@ -187,11 +191,7 @@ def _evaluate(data, ids, axis, hypotheses):
         source.source_id, source.structure_index, mesh, key, query.probe_radius
     )
     report = DryReliefAssessment(context, ids, axis, 'unsupported_geometry')
-    if (
-        graph['components']
-        or query.dry_adjacency != 'positive_area'
-        or len(data.dfn.components.dry) != 1
-    ):
+    if query.dry_adjacency != 'positive_area':
         return report
 
     atlas = ProbeAtlas(network.atom_coords, network.atom_radii, query.probe_radius)
@@ -220,14 +220,19 @@ def _evaluate(data, ids, axis, hypotheses):
     if not _connected(shell, displaced):
         return replace(report, status='disconnected')
     inventory = data.get_face_contacts()
-    if any(row['state'] != 'dry' for row in inventory['cells'].values()):
-        return report
     carriers = _carriers(data, atlas, inventory, displaced)
     volume = cap / atlas.scale**3
     if sum(piece.volume_nm3 for piece in carriers) != volume:
         raise ArithmeticError(
-            'The dry carrier measure differs from the exact hull difference.'
+            'The carrier measure differs from the exact hull difference.'
         )
+    carrier_ids = {c.tetrahedron_id for c in carriers}
+    if any(inventory['cells'][tid]['state'] != 'dry' for tid in carrier_ids):
+        return replace(report, status='wet_carrier')
+    if not any(
+        carrier_ids.issubset(bank.node_indices) for bank in data.dfn.components.dry
+    ):
+        return report
     # The union of the exterior pieces needs every displaced halfspace.
     reference_planes = tuple((n, F(b, atlas.scale)) for n, b in displaced)
     support_key = _digest(

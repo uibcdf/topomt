@@ -7,6 +7,7 @@ import pytest
 
 import topomt as tpm
 from devtools.benchlab.bounded_feature_ownership import _capture
+from devtools.benchlab.local_dry_relief import study_local_relief
 from devtools.benchlab.multisite_dry_relief import _model
 from devtools.benchlab.oblique_interface_patch import study_oblique
 from devtools.benchlab.wet_route_and_lineage import _restore
@@ -115,3 +116,14 @@ def test_oblique_patch_area_and_frame_are_certified_in_the_dry_mesh():
     assert result['carrier_count'] > 1
     assert result['saved_readback']
     assert result['foreign_frame_rejected']
+
+
+def test_local_dry_cap_with_wet_neighbors_and_negative_control():
+    evidence = study_local_relief()
+    dry, wet = evidence['dry_cap'], evidence['wet_cap']
+    assert dry['volume_nm3'] == '2/3'
+    assert dry['feature_type'] == 'protrusion'
+    assert dry['carrier_count'] == dry['shore_count'] == 6
+    assert dry['existing_features_preserved'] and dry['saved_readback']
+    assert wet['status'] == 'wet_carrier' and wet['registration_rejected']
+    assert wet['existing_features_preserved']

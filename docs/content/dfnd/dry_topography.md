@@ -203,11 +203,13 @@ A reproducible relief operator needs more than a bank label:
 | Buried core | A stated depth/material criterion; an interior region is not outward convexity. |
 | Solid septum | A localized bank separating specified regions, with both side roles. |
 
-For a supplied raised group on a fully dry capture, measure the connected
+For a supplied raised group, measure the connected
 difference between the full center hull and the hull of the remaining sites.
 The [dry relief registration](../user/reading_topography.md#register-a-dry-relief)
 qualifies this volume on the original dry tetrahedra before exposing it as
-a `Protrusion`. The group and outward direction are inputs. Automatic
+a `Protrusion`. Each contributing tetrahedron must belong to the
+same dry bank. Surrounding wet tetrahedra can share shores with
+those carriers. The group and outward direction are inputs. Automatic
 segmentation of dry relief remains under study.
 
 ## Interpreting wall evidence

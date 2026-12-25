@@ -46,6 +46,8 @@ localized dry extent. The [multisite control](multisite_relief.md)
 follows a connected group that includes a coplanar atom. The
 [competing extents](competing_relief.md) check which parts of that
 cap the individual tip hypotheses share or leave unassigned.
+The [local dry cap](local_dry_relief.md) tests a relief whose carriers
+share faces with wet cells and repeats the measurement with an accessible cap.
 
 ```{toctree}
 :hidden:
@@ -53,6 +55,7 @@ cap the individual tip hypotheses share or leave unassigned.
 folded_reference
 multisite_relief
 competing_relief
+local_dry_relief
 ```
 
 ## Reproduce the study

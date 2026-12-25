@@ -85,7 +85,7 @@ surface **convexity** (relief bulging out) and an internal **buried core** (soli
 | Component | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
 | dry bank, surface relief | **`generic_convexity`** | protrusion / dome / spine / knob / bulge / ridge_cap / buttress / pinnacle | ⏳ future (no promotion yet) |
-| declared raised group over a verified retained center hull | **`protrusion`** | connected dry relief volume with optional subset assessments | Explicit [registration](relief_and_interface_admission.md#dry-relief-evidence) on a captured dry result |
+| declared raised group over a verified retained center hull | **`protrusion`** | connected relief volume on dry carriers with optional subset assessments | Explicit [registration](relief_and_interface_admission.md#dry-relief-evidence) on a strict capture |
 | dry bank, fully internal | **`buried_core`** | (packing core / hydrophobic core) | ⏳ future |
 
 ## Mixed (two-body lining) 🔶
@@ -95,7 +95,7 @@ A wet component lined by multiple dry banks can acquire an interface descriptor.
 | Component | Generic | Refined leaves | Status |
 | --- | --- | --- | --- |
 | wet, `n_dry_contacts ≥ 2` | **`interface`** *(generic_mixed)* | patch / joint / saddle / trench | 🔶 detected (n_dry_contacts) / ⏳ promotion |
-| declared participants with a qualified positive projected area | **`interface`** | bounded planar projection | Explicit [registration](relief_and_interface_admission.md) on a captured dry result |
+| declared participants with a qualified positive projected area | **`interface`** | bounded planar projection on a supplied normal | Explicit [registration](relief_and_interface_admission.md) on a captured dry result |
 
 ## Boundary (1D, children of a feature)
 

@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 registered oblique interfaces and local dry relief
+
+| Check | Verified scope |
+| --- | --- |
+| Admit a supplied normal | The public interface evaluator and registry accept parallel rectangles along a Cartesian axis or an explicit normal. The [oblique control](../../docs/content/benchlab/synthetic/planar_interface_patch/oblique_support.md) recovers an area of $\sqrt{2}/8$ nm² on the same six original dry carriers. |
+| Close the gap and boundary controls | The exact squared gap separates positive, gap-excluded, line, point, empty and unsupported assessments. The $(3,4,0)$ control checks the inclusive limit and the immediately smaller representable limit. |
+| Preserve capture and registry semantics | Sign and scale changes reuse the patch ID. Trusted readback preserves the exact squared measures and restores the earlier Cartesian record layout. |
+| Localize the dry relief | In the [local dry control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/local_dry_relief.md), six original carriers recover a $2/3$ nm³ cap in one dry bank beside wet cells. A smaller radius opens an independently certified point inside the cap and yields `wet_carrier`. The wet features remain present. |
+| Deliver public and synthetic evidence | The [reader examples](../../docs/content/user/reading_topography.md#register-a-projected-interface) exercise registration and saved records. BenchLab retains the analytic controls and their original mesh and query keys. |
+
+On Ixtlilton, 60 directed tests passed in 31.5 s wall time with
+about 427 MiB peak RSS. Seventeen reader tests passed. The long
+tube reader was excluded from this bounded replay after reaching
+the CPU limit in the previous delivery. Ruff, scoped mypy,
+both offline indexes, the isolated MyST build and byte-for-byte
+replays of both BenchLab receipts passed. Full-suite and full-site
+qualification stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with controlled
+nonrectangular participant footprints and typed relations. Qualify a
+local patch with additional spectator atoms before broadening the public
+interface scope. Automatic relief discovery still needs a candidate
+definition and independent controls for competing supports.
+
 ### 24 December 2026 registered dry relief and oblique support trial
 
 | Check | Verified scope |

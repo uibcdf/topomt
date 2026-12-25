@@ -47,6 +47,19 @@ def test_reader_registers_an_interface_on_the_retained_planar_capture(
     assert str(namespace['patch'].area_nm2) == '1/8'
 
 
+def test_reader_registers_an_oblique_interface():
+    from devtools.benchlab.oblique_interface_patch import oblique_source
+    from devtools.benchlab.planar_interface_patch import _capture
+
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Supply an oblique normal', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(oblique_topo=_capture(oblique_source(), 1))
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert str(namespace['patch'].area_squared_nm4) == '1/32'
+    assert str(namespace['patch'].gap_squared_nm2) == '9/32'
+
+
 def test_reader_registers_the_folded_roof_relief():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.multisite_dry_relief import _model

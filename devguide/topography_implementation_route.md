@@ -175,8 +175,12 @@ feature preserves the declaration. Explicit whole-group
 by feature ID together with its dry carriers and optional hypotheses.
 The [oblique patch control](../docs/content/benchlab/synthetic/planar_interface_patch/oblique_support.md)
 recovers a supplied direction using disjoint sections of six dry
-tetrahedra. Public admission of oblique patches, dry relief with
-local wet neighbors, and general mixed relations remain under
+tetrahedra. The same support is available from public registration
+with a supplied normal and an exact squared gap comparison. The
+[local dry control](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/local_dry_relief.md)
+qualifies a cap beside wet carriers and withholds registration when
+a cap carrier is wet. Broader participant realizations, automated
+relief discovery and general mixed relations remain under
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 

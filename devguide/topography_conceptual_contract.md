@@ -469,14 +469,15 @@ or the criterion attached to `is_interface`.
 
 ### Explicit dry relief
 
-A selected group can support a regional `Protrusion` on a fully dry
-DFND capture. The [bounded dry relief assessment](DFND/relief_and_interface_admission.md#dry-relief-evidence)
+A selected group can support a regional `Protrusion` on dry carriers
+within a strict DFND capture. The [bounded dry relief assessment](DFND/relief_and_interface_admission.md#dry-relief-evidence)
 measures the connected volume outside the retained center hull in a
 supplied direction and stores the clipped dry tetrahedra. A 2D
 catalogue feature can thus have a 3D spatial support. Competing
 subset hypotheses live on the whole-group record. Their overlap
 and uncovered remainder govern whether they qualify as a fixed
-partition. The dry bank remains the structural graph component.
+partition. The bank remains the structural graph component and can
+share shores with wet neighbors outside the relief carriers.
 
 ## 6. Relations and spatial interfaces
 
@@ -532,7 +533,8 @@ cavity. Do not invent region volume for a contact-only realization.
 The [projected interface admission](DFND/relief_and_interface_admission.md)
 applies this contract to explicit declarations and two rectangular
 participants in a strict dry result. Its positive-area realization
-has a registered feature ID and independent spatial support.
+has a registered feature ID and independent spatial support in the
+plane perpendicular to the supplied normal.
 
 Wet/dry wall contacts, molecular A–B contacts, and wet/wet constrictions are
 different relations. Preserve DFND's shore/beach distinction and solid septum

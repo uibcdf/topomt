@@ -47,7 +47,9 @@ class DryReliefAssessment:
     context: SpatialContext
     atom_indices: tuple[int, ...]
     axis: Literal['x', 'y', 'z']
-    status: Literal['measured', 'no_relief', 'unsupported_geometry', 'disconnected']
+    status: Literal[
+        'measured', 'no_relief', 'unsupported_geometry', 'disconnected', 'wet_carrier'
+    ]
     reference_planes: tuple[tuple[tuple[int, ...], F], ...] = ()
     volume_nm3: F | None = None
     carriers: tuple[DryReliefCarrier, ...] = ()

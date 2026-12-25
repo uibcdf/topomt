@@ -136,8 +136,8 @@ def _assess(topo, occurrence):
     )
 
 
-def study_oblique() -> dict:
-    """Replay exact oblique coverage and source identity across saved readback."""
+def oblique_source():
+    """Load and transform the frozen planar control in fixed nm coordinates."""
     if sha256(INPUT.read_bytes()).hexdigest() != INPUT_SHA256:
         raise ValueError('The original planar fixture has changed')
     source = msm.convert(str(INPUT), to_form='molsysmt.MolSys')
@@ -146,6 +146,12 @@ def study_oblique() -> dict:
     source.structures.coordinates = puw.quantity(
         np.stack((x - y, x + y, z), axis=-1), 'nm'
     )
+    return source
+
+
+def study_oblique() -> dict:
+    """Replay exact oblique coverage and source identity across saved readback."""
+    source = oblique_source()
     topo = _capture(source, 1)
     scope = _scope(topo.input_context)
     result = _assess(topo, scope)

@@ -31,6 +31,13 @@ Whole-component multi-participant lining can be informative without defining a
 crisp interface patch. A buried interface needs no mouth; a contact-only interface
 needs no fabricated cavity volume.
 
+For a strict dry capture of two parallel rectangular participants,
+[explicit registration](../user/reading_topography.md#register-a-projected-interface)
+can localize their projected overlap. A supplied normal defines the
+plane and an inclusive gap limits the separation. The squared
+physical area and gap are exact on the captured geometry. The
+registered feature retains the original dry-section carriers.
+
 ## Existing descriptors and their scope
 
 Typed native wet components and promoted features carry bank-derived interface

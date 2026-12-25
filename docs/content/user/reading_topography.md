@@ -1433,7 +1433,7 @@ overlap.
 ## Register a projected interface
 
 Declare the two molecular participants on the captured frame. Then
-evaluate their projected support with a supplied Cartesian normal
+evaluate their projected support with a supplied normal
 and an inclusive limit on perpendicular separation. The operation
 covers a strict dry DFND capture of two four-site rectangles.
 
@@ -1478,6 +1478,29 @@ unsupported geometry has its own status. You can still read the
 declaration with `get_interface_association(association)`. Remove
 the registered patch before removing its association.
 
+### Supply an oblique normal
+
+Use `normal` to supply the direction as a vector in the captured
+coordinate frame. On the [oblique BenchLab capture](../benchlab/synthetic/planar_interface_patch/oblique_support.md),
+`oblique_topo` contains the transformed participants in frame 1.
+
+```{code-block} python
+from topomt import pyunitwizard as puw
+
+association = oblique_topo.declare_interface('chain_id == "A"', 'chain_id == "B"')
+feature_id = oblique_topo.register_projected_interface(
+    association, normal=(1, 1, 0), maximum_gap=puw.quantity(0.5625, 'nm')
+)
+patch = oblique_topo.get_feature_interface_patch(feature_id)
+print(patch.area_squared_nm4, patch.gap_squared_nm2)  # 1/32 9/32
+```
+
+The area is $\sqrt{2}/8$ nm². The squared measurements are exact
+fractions. When a length or area is irrational, its ordinary field
+contains a floating-point approximation. Changing the sign or scale of
+the supplied normal preserves the registration. The captured planes
+must both be perpendicular to that normal.
+
 (register-a-dry-relief)=
 ## Register a dry relief
 
@@ -1505,9 +1528,12 @@ overlap by `1/54` nm³ and leave `14/27` nm³ unassigned. They stay
 with the group assessment as alternative measurements.
 
 Use `evaluate_dry_relief` to inspect a supplied group before adding
-it to the registry. The current scope is a single fully dry bank
-with positive-area dry adjacency and a connected exposed volume.
-Flat and unsupported groups return their own assessment states.
+it to the registry. Every tetrahedron contributing positive volume
+must belong to the same dry bank under positive-area adjacency.
+Other parts of the capture can contain wet regions. The
+[dry cap beside wet cells](../benchlab/synthetic/dry_cap_and_buried_core/local_dry_relief.md)
+also shows the `wet_carrier` outcome when one of the contributing
+tetrahedra has a wet region.
 
 ## What makes this observation reproducible?
 

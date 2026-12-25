@@ -2177,7 +2177,12 @@ class Topography(Mapping[str, BaseFeature]):
         return association
 
     def evaluate_projected_interface(
-        self, association_id: str, *, axis: Literal['x', 'y', 'z'], maximum_gap: Any
+        self,
+        association_id: str,
+        *,
+        maximum_gap: Any,
+        axis: Literal['x', 'y', 'z'] | None = None,
+        normal: Iterable[float | Fraction] | None = None,
     ) -> ProjectedInterfaceAssessment:
         """Evaluate the projected overlap of two rectangular dry footprints.
 
@@ -2185,15 +2190,21 @@ class Topography(Mapping[str, BaseFeature]):
         ----------
         association_id : str
             Declared association of the two rectangular participants.
-        axis : {'x', 'y', 'z'}
-            Normal to both participant planes, in the captured Cartesian frame.
+        axis : {'x', 'y', 'z'}, optional
+            Cartesian normal to both participant planes.
+        normal : iterable of real, optional
+            Three finite components in the captured frame. Supply either
+            this vector or the named axis. Sign and scale do not affect
+            the projection.
         maximum_gap : length quantity
             Inclusive limit on the perpendicular separation of the planes.
 
         Returns
         -------
         ProjectedInterfaceAssessment
-            Projected polygon, exact area in nm², and original dry supports.
+            Projected polygon, exact squared gap and area, and original dry
+            supports. Irrational lengths and areas have approximate values in nm
+            and nm² alongside the exact squared measures.
             Only an accepted positive area includes a spatial support.
             The bounded geometry uses all eight captured atoms on two
             rectangles and a single dry bank from positive-area shared faces.
@@ -2214,8 +2225,6 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.projected_interface import _projected_interface
 
         association = self.get_interface_association(association_id)
-        if axis not in ('x', 'y', 'z'):
-            raise ValueError("The projection axis must be 'x', 'y' or 'z'.")
         if not puw.is_quantity(maximum_gap):
             raise ValueError('The maximum gap requires a length quantity.')
         gap = digest_dfnd_length(maximum_gap, 'maximum_gap')
@@ -2225,11 +2234,20 @@ class Topography(Mapping[str, BaseFeature]):
                 'Projected interface evaluation requires a captured DFND result.'
             )
         return _projected_interface(
-            data, association, axis, Fraction(float(puw.get_value(gap, to_unit='nm')))
+            data,
+            association,
+            axis,
+            normal,
+            Fraction(float(puw.get_value(gap, to_unit='nm'))),
         )
 
     def register_projected_interface(
-        self, association_id: str, *, axis: Literal['x', 'y', 'z'], maximum_gap: Any
+        self,
+        association_id: str,
+        *,
+        maximum_gap: Any,
+        axis: Literal['x', 'y', 'z'] | None = None,
+        normal: Iterable[float | Fraction] | None = None,
     ) -> FeatureID:
         """Register a positive-area projected interface for a declaration.
 
@@ -2237,8 +2255,10 @@ class Topography(Mapping[str, BaseFeature]):
         ----------
         association_id : str
             Declared association, evaluated in the current captured DFND result.
-        axis : {'x', 'y', 'z'}
-            Normal to both participant planes.
+        axis : {'x', 'y', 'z'}, optional
+            Cartesian normal to both participant planes.
+        normal : iterable of real, optional
+            Normal vector in the captured frame, as an alternative to axis.
         maximum_gap : length quantity
             Inclusive limit on their perpendicular separation.
 
@@ -2257,7 +2277,7 @@ class Topography(Mapping[str, BaseFeature]):
         >>> feature_id = topo.register_projected_interface(association, axis='x', maximum_gap=gap)  # doctest: +SKIP
         """
         patch = self.evaluate_projected_interface(
-            association_id, axis=axis, maximum_gap=maximum_gap
+            association_id, axis=axis, normal=normal, maximum_gap=maximum_gap
         )
         if patch.support is None:
             raise ValueError(
@@ -2314,8 +2334,9 @@ class Topography(Mapping[str, BaseFeature]):
         -------
         DryReliefAssessment
             Exact extent in nm³ and clipped carriers on the dry mesh, when
-            admitted. The operation requires a fully dry center hull in a
-            single positive-area dry bank.
+            admitted. All positive-volume carriers of the relief must lie
+            in one dry bank under positive-area adjacency. A carrier with
+            wet regions gives ``wet_carrier`` and no admitted support.
 
         Raises
         ------

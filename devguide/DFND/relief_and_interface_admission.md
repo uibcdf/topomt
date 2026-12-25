@@ -26,16 +26,20 @@ contain the retained centers on its inner side. Clip $H$ by all the
 proposed halfspaces and require that each extreme vertex of the
 intersection is a retained center. These two inclusions certify $R$.
 The admitted volume is the closure of $H\setminus R$. Its clips on
-original dry tetrahedra have disjoint interiors and must sum to the
-exact hull difference.
+original tetrahedra have disjoint interiors and must sum to the exact
+hull difference before any dry qualification.
 
-The bounded gate requires one fully dry bank with positive-area
-adjacency. The selected centers project strictly within the retained
+The selected centers project strictly within the retained
 footprint and each lies outside an outward-facing reference plane.
 All displaced planes face the supplied direction. The open exterior
 clips must form one connected volume via overlaps with nonempty
-interior. Flat, unsupported and disconnected results expose their
-own statuses. When two strict subset hypotheses are supplied, each
+interior. Every positive-volume carrier must belong to one dry
+bank under positive-area adjacency. Other carriers can be wet,
+including neighbors that share a shore with the cap. A positive-volume
+carrier with any wet region yields `wet_carrier`. Tests of partial
+occupation inside a wet carrier would require a finer qualification.
+Flat, unsupported and disconnected results expose their own statuses.
+When two strict subset hypotheses are supplied, each
 uses its own retained hull. Their overlapping and uncovered volumes
 remain explicit. `complete_fixed_partition` certifies a disjoint
 cover for the supplied pair.
@@ -51,7 +55,10 @@ measurement. Removal and generic replacement drop the live
 measurement. Older pickles initialize an empty relief registry.
 
 The [public relief example](../../docs/content/user/reading_topography.md#register-a-dry-relief)
-reads the admitted group by feature ID.
+reads the admitted group by feature ID. The
+[local dry control](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/local_dry_relief.md)
+certifies all six cap carriers independently and compares a second
+query with an analytically free point strictly inside the cap.
 
 ## Molecular participants and explicit admission
 
@@ -63,17 +70,21 @@ endpoints and a frame. Swapping the selection order keeps the ID.
 Its origin is `declared` and it is independent of the DFND bank flag.
 
 `evaluate_projected_interface` qualifies the projected overlap of
-two rectangles on distinct planes of a supplied Cartesian axis.
+two rectangles on distinct planes perpendicular to a supplied normal.
+Use a Cartesian axis name or a vector. The vector reduces to a
+primitive unoriented integer direction in the captured coordinate frame.
 Each participant supplies four corners. Together they cover all
 eight captured atoms. The result must have one dry bank under
 strict shared faces and positive-area dry adjacency. The area
-comes from exact rectangular intersection. Disjoint clipped dry
-sections verify the physical support on the captured mesh. The
-inclusive gap is an explicit length quantity.
+comes from exact polygon intersection at the perpendicular midpoint
+plane. Verify the disjoint clipped dry sections in the same plane.
+For the inclusive limit, compare the exact squared gap to the square
+of the supplied length after unit conversion. The area and gap
+squares are rational even when their square roots are irrational.
 
 | Assessment | Projected geometry | Admitted area and support |
 | --- | --- | --- |
-| `measured` | Positive overlap within the gap limit | Exact positive area in nm² and immutable two-dimensional support |
+| `measured` | Positive overlap within the gap limit | Exact squared area in nm⁴ and immutable two-dimensional support |
 | `zero_area` | Edge or point within the gap limit | Zero area and no registered support |
 | `empty` | Empty overlap within the gap limit | Absent patch area |
 | `gap_excluded` | Separation exceeds the limit, with projection retained | Absent patch area |
@@ -83,9 +94,10 @@ inclusive gap is an explicit length quantity.
 admits only its positive-area support. It creates a mixed
 `Interface` and exposes the saved assessment by the current
 feature ID. The associated atoms describe participant footprints.
-The result is a geometric projection on a supplied axis with
-no solvent-accessible area or cavity-volume assignment.
-The support key uses the association, axis and exact polygon.
+The area describes the geometric projection. Solvent-accessible area
+and cavity volume use separate measurements. The support key uses the
+association, canonical normal and exact polygon. Cartesian directions
+retain the original axis-based keys.
 The source occurrence, mesh, probe and result remain in
 `SpatialContext`. The operation leaves native interface flags and
 other feature families unchanged.
@@ -103,15 +115,17 @@ cannot attach this support by copying an ID or a feature object.
 
 Both copy modes own independent dictionaries for declarations and
 patches. The records they share are immutable. Trusted pickle
-readback preserves exact nm coordinates, rational areas and
-source identities. Existing pickles have empty interface registries
-on restore. A different source occurrence creates its own
+readback preserves exact nm coordinates, squared areas and source
+identities. Captures saved before interface registration initialize
+empty registries. Earlier Cartesian records retain their axis, exact
+gap and area and recover the corresponding squares. A different source
+occurrence creates its own
 association ID even if the calculations agree.
 
 The [reader example](../../docs/content/user/reading_topography.md#register-a-projected-interface)
 executes the full explicit route on the captured planar fixture.
-Tests cover a positive patch, line and gap controls, unit
-readback, two other projection axes, independent capture, replacement
-and removal. The projected analysis records the completed TopoMT
+Tests cover positive patches in both coordinate and oblique planes,
+line, point, empty and gap controls, a wrong normal, unit readback,
+independent capture, replacement and removal. The projected analysis records the completed TopoMT
 component analysis through optional Ackredit, including saved
 readback of those references. A getter reads the stored result.

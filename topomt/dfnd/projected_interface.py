@@ -1,9 +1,11 @@
 """Exact projected supports on the qualified two-rectangle dry geometry."""
 
 import json
+from collections.abc import Iterable
 from dataclasses import replace
 from fractions import Fraction as F
-from itertools import combinations, pairwise, product
+from itertools import combinations, pairwise
+from math import isqrt, sqrt
 from typing import Literal
 
 from topomt._ackredit import _payload, operation
@@ -19,40 +21,70 @@ from .core.probe_regions import ProbeAtlas, _cap, _clip, cross, dot, sub
 from .core.section_partition import face_polygon, integer_plane, solid_clip
 from .data import DFNDData
 from .face_contacts import _checked_graph
+from .feature_section_partition import _normal
 from .identity import _digest
 
 
-def _rectangle(points, axis):
-    tangent = [k for k in range(3) if k != axis]
-    heights = {p[axis] for p in points}
-    footprint = {(p[tangent[0]], p[tangent[1]]) for p in points}
-    a, b = (sorted(set(values)) for values in zip(*footprint, strict=True))
-    if len(heights) != 1 or len(a) != 2 or len(b) != 2 or len(footprint) != 4:
+def _direction(axis, normal):
+    axes = ('x', 'y', 'z')
+    if (axis is None) == (normal is None):
+        raise ValueError('Supply exactly one projection axis or normal.')
+    if axis is not None:
+        if axis not in axes:
+            raise ValueError("The projection axis must be 'x', 'y' or 'z'.")
+        return axis, tuple(int(a == axis) for a in axes)
+    try:
+        direction, _ = integer_plane(_normal(normal), F(0))
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            'Expected a nonzero, finite normal with three components.'
+        ) from exc
+    if next(v for v in direction if v) < 0:
+        direction = tuple(-v for v in direction)
+    # A Cartesian vector and its named axis describe the same patch identity.
+    matching = [name for name, value in zip(axes, direction, strict=True) if value]
+    return (matching[0] if len(matching) == 1 else None), direction
+
+
+def _root(square):
+    n, d = isqrt(square.numerator), isqrt(square.denominator)
+    if n * n == square.numerator and d * d == square.denominator:
+        return F(n, d)
+    return sqrt(square)
+
+
+def _rectangle(points, normal):
+    heights = {dot(normal, p) for p in points}
+    if len(heights) != 1:
         return None
-    return heights.pop(), (a, b)
+    footprint = _cap(set(points), normal)
+    if len(footprint) != 4:
+        return None
+    a, b, c, d = footprint
+    ab, ad = sub(b, a), sub(d, a)
+    if dot(ab, ad) or sub(c, d) != ab:
+        return None
+    return heights.pop(), footprint
 
 
-def _projection(first, second, axis, normal):
-    height_a, bounds_a = first
-    height_b, bounds_b = second
-    gap = abs(height_a - height_b)
+def _projection(first, second, normal):
+    height_a, footprint_a = first
+    height_b, footprint_b = second
+    norm_squared = dot(normal, normal)
+    gap_squared = (height_a - height_b) ** 2 / norm_squared
     middle = (height_a + height_b) / 2
-    tangent = [k for k in range(3) if k != axis]
-    limits = [
-        (max(a[0], b[0]), min(a[1], b[1]))
-        for a, b in zip(bounds_a, bounds_b, strict=True)
-    ]
-    widths = [hi - lo for lo, hi in limits]
-    if min(widths) < 0:
-        return gap, middle, None, (), F(0)
-    points = set()
-    for u, v in product(*limits):
-        xyz = [middle] * 3
-        xyz[tangent[0]], xyz[tangent[1]] = u, v
-        points.add(tuple(xyz))
-    polygon = _cap(points, normal)
-    dimension = sum(w > 0 for w in widths)
-    return gap, middle, dimension, polygon, widths[0] * widths[1]
+
+    def translated(footprint, height):
+        shift = (middle - height) / norm_squared
+        return tuple(
+            tuple(x + shift * n for x, n in zip(p, normal, strict=True))
+            for p in footprint
+        )
+
+    polygon = _intersect(
+        translated(footprint_a, height_a), translated(footprint_b, height_b), normal
+    )
+    return gap_squared, middle, polygon
 
 
 def _intersect(subject, boundary, normal):
@@ -62,7 +94,7 @@ def _intersect(subject, boundary, normal):
         if not clipped:
             return ()
         (subject,) = clipped
-    return subject
+    return _cap(set(subject), normal)
 
 
 def _area(polygon, axis):
@@ -76,8 +108,10 @@ def _dry_section(data, inventory, middle, polygon, normal, axis, area):
     atlas = ProbeAtlas(
         network.atom_coords, network.atom_radii, data.dfn.query.probe_radius
     )
-    section = integer_plane(normal, normal[axis] * middle * atlas.scale)
+    section = integer_plane(normal, middle * atlas.scale)
+    area_factor_squared = F(dot(normal, normal), normal[axis] ** 2)
     pieces = []
+    covered = F(0)
     for tid, cell in inventory['cells'].items():
         corners = [homogeneous(atlas.xyz[i]) for i in network.tetra_atoms[tid]]
         shell = tuple(combinations(corners, 3))
@@ -88,12 +122,16 @@ def _dry_section(data, inventory, middle, polygon, normal, axis, area):
         inside = _intersect(physical, polygon, normal)
         area_inside = _area(inside, axis)
         if area_inside:
+            covered += area_inside
             pieces.append(
                 InterfaceSectionPiece(
-                    tid, tuple(cell['atom_indices']), inside, area_inside
+                    tid,
+                    tuple(cell['atom_indices']),
+                    inside,
+                    _root(area_inside**2 * area_factor_squared),
                 )
             )
-    if sum(p.area_nm2 for p in pieces) != area or any(
+    if covered != area or any(
         _area(_intersect(a.polygon_nm, b.polygon_nm, normal), axis)
         for a, b in combinations(pieces, 2)
     ):
@@ -106,7 +144,8 @@ def _dry_section(data, inventory, middle, polygon, normal, axis, area):
 def _evaluate(
     data: DFNDData,
     association: InterfaceAssociation,
-    axis: Literal['x', 'y', 'z'],
+    axis: Literal['x', 'y', 'z'] | None,
+    normal: tuple[int, int, int],
     maximum_gap_nm: F,
 ) -> ProjectedInterfaceAssessment:
     graph, result = _checked_graph(data)
@@ -131,6 +170,7 @@ def _evaluate(
         axis,
         maximum_gap_nm,
         'unsupported_geometry',
+        _normal=normal if axis is None else None,
     )
     participants = [p.atom_indices for p in association.participants]
     if (
@@ -141,11 +181,12 @@ def _evaluate(
         or len(data.dfn.components.dry) != 1
     ):
         return report
-    axis_index = 'xyz'.index(axis)
-    # _cap orders the two remaining axes in increasing index order, so
-    # the oriented normal is negative for an xz polygon.
-    normal = tuple(
-        (-1 if axis_index == 1 else 1) if i == axis_index else 0 for i in range(3)
+    axis_index = max(range(3), key=lambda i: abs(normal[i]))
+    # The planar hull winds counterclockwise in the retained ordered axes.
+    oriented = (
+        normal
+        if normal[axis_index] * (-1) ** axis_index > 0
+        else tuple(-v for v in normal)
     )
     xyz = {
         int(i): tuple(map(F, p))
@@ -153,18 +194,24 @@ def _evaluate(
             data.network.atom_indices_map, data.network.atom_coords, strict=True
         )
     }
-    a, b = (_rectangle([xyz[i] for i in ids], axis_index) for ids in participants)
+    a, b = (_rectangle([xyz[i] for i in ids], oriented) for ids in participants)
     if a is None or b is None or a[0] == b[0]:
         return report
-    gap, middle, dimension, polygon, area = _projection(a, b, axis_index, normal)
+    gap_squared, middle, polygon = _projection(a, b, oriented)
+    dimension: Literal[0, 1, 2] | None = None
+    if polygon:
+        dimension = 2 if len(polygon) > 2 else (1 if len(polygon) == 2 else 0)
+    component_area = _area(polygon, axis_index)
+    area = _root(component_area**2 * F(dot(normal, normal), normal[axis_index] ** 2))
     report = replace(
         report,
-        gap_nm=gap,
+        gap_nm=_root(gap_squared),
+        _gap_squared_nm2=gap_squared if axis is None else None,
         projection_dimension=dimension,
         polygon_nm=polygon,
         projected_area_nm2=area,
     )
-    if gap > maximum_gap_nm:
+    if gap_squared > maximum_gap_nm**2:
         return replace(report, status='gap_excluded')
     if dimension is None:
         return replace(report, status='empty')
@@ -173,10 +220,16 @@ def _evaluate(
     inventory = data.get_face_contacts()
     if any(row['state'] != 'dry' for row in inventory['cells'].values()):
         return report
-    pieces = _dry_section(data, inventory, middle, polygon, normal, axis_index, area)
+    pieces = _dry_section(
+        data, inventory, middle, polygon, oriented, axis_index, component_area
+    )
     key = _digest(
         'interface-patch',
-        (association.association_id, axis, [[str(x) for x in p] for p in polygon]),
+        (
+            association.association_id,
+            axis or normal,
+            [[str(x) for x in p] for p in polygon],
+        ),
     )
     support = SpatialSupport('dfnd', context, 'projected_interface_patch', key)
     return replace(
@@ -187,13 +240,15 @@ def _evaluate(
 def _projected_interface(
     data: DFNDData,
     association: InterfaceAssociation,
-    axis: Literal['x', 'y', 'z'],
+    axis: Literal['x', 'y', 'z'] | None,
+    normal: Iterable[float | F] | None,
     maximum_gap_nm: F,
 ) -> ProjectedInterfaceAssessment:
+    named_axis, direction = _direction(axis, normal)
     with operation(
         'component_analysis', target='topomt.Topography.evaluate_projected_interface'
     ) as state:
-        assessment = _evaluate(data, association, axis, maximum_gap_nm)
+        assessment = _evaluate(data, association, named_axis, direction, maximum_gap_nm)
         state['result'] = assessment
     return replace(
         assessment, attribution_json=json.dumps(_payload(state), sort_keys=True)

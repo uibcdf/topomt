@@ -1,12 +1,15 @@
 """Public projected interface admission and a bounded dry alternative record."""
 
 from fractions import Fraction as F
+from math import sqrt
 
 import molsysmt as msm
+import numpy as np
 import pytest
 
 import topomt as tpm
 from devtools.benchlab.dry_relief_admission import study_admission
+from devtools.benchlab.oblique_interface_patch import oblique_source, study_oblique
 from devtools.benchlab.planar_interface_patch import INPUT, _capture
 from devtools.benchlab.wet_route_and_lineage import _restore
 from topomt import pyunitwizard as puw
@@ -19,6 +22,115 @@ _B = 'chain_id == "B"'
 @pytest.fixture(scope='module')
 def source():
     return msm.convert(str(INPUT), to_form='molsysmt.MolSys')
+
+
+@pytest.fixture(scope='module')
+def oblique():
+    return oblique_source()
+
+
+def test_oblique_patch_exact_measures_carriers_and_registry(oblique):
+    topo = _capture(oblique, 1)
+    aid = topo.declare_interface(_A, _B)
+    gap = puw.quantity(0.5625, 'nm')
+    patch = topo.evaluate_projected_interface(aid, normal=(1, 1, 0), maximum_gap=gap)
+    assert patch.status == 'measured'
+    assert patch.normal == (1, 1, 0) and patch.axis is None
+    assert patch.gap_squared_nm2 == F(9, 32)
+    assert patch.area_squared_nm4 == F(1, 32)
+    assert patch.area_nm2 == pytest.approx(sqrt(2) / 8)
+    assert patch.projected_area_squared_nm4 == patch.area_squared_nm4
+    assert len(patch.carriers) == 6
+    assert all(piece.area_squared_nm4 > 0 for piece in patch.carriers)
+    independent = study_oblique()
+    assert {p.tetrahedron_id: str(p.area_squared_nm4) for p in patch.carriers} == {
+        row['tetrahedron_id']: row['area_squared_nm4']
+        for row in independent['dry_sections']
+    }
+    assert sum(piece.area_nm2 for piece in patch.carriers) == pytest.approx(
+        patch.area_nm2
+    )
+    assert {x + y for x, y, _ in patch.polygon_nm} == {F(1, 8)}
+    fid = topo.register_projected_interface(aid, normal=(-2, -2, 0), maximum_gap=gap)
+    assert topo.get_feature_interface_patch(fid) == patch
+    assert (
+        topo.register_projected_interface(aid, normal=(1, 1, 0), maximum_gap=gap) == fid
+    )
+    restored = _restore(topo)
+    with puw.context(standard_units=['pm', 'fs', 'radians']):
+        assert restored.get_feature_interface_patch(fid) == patch
+        assert restored.get_feature_spatial_support(fid) == patch.support
+
+
+@pytest.mark.parametrize(
+    'frame,normal,limit,status,dimension,square',
+    [
+        (1, (1, 1, 0), F(1, 2), 'gap_excluded', 2, F(1, 32)),
+        (2, (1, 1, 0), F(1, 2), 'zero_area', 1, F(0)),
+        (3, (1, 1, 0), F(1, 2), 'zero_area', 0, F(0)),
+        (5, (1, 1, 0), F(1, 2), 'empty', None, F(0)),
+        (1, (1, -1, 0), F(1, 2), 'unsupported_geometry', None, None),
+    ],
+)
+def test_oblique_negative_assessments(
+    oblique, frame, normal, limit, status, dimension, square
+):
+    topo = _capture(oblique, frame)
+    aid = topo.declare_interface(_A, _B)
+    params = dict(normal=normal, maximum_gap=puw.quantity(float(limit), 'nm'))
+    result = topo.evaluate_projected_interface(aid, **params)
+    assert result.status == status and result.projection_dimension == dimension
+    assert result.projected_area_squared_nm4 == square
+    assert result.area_squared_nm4 == (F(0) if status == 'zero_area' else None)
+    with pytest.raises(ValueError, match=status):
+        topo.register_projected_interface(aid, **params)
+    assert len(topo) == 0
+    assert topo.get_interface_association(aid)
+
+
+def test_axis_and_equal_normal_reuse_the_cartesian_patch(source):
+    topo = _capture(source, 0)
+    aid = topo.declare_interface(_A, _B)
+    gap = puw.quantity(0.25, 'nm')
+    fid = topo.register_projected_interface(aid, axis='x', maximum_gap=gap)
+    assert (
+        topo.register_projected_interface(aid, normal=(-3, 0, 0), maximum_gap=gap)
+        == fid
+    )
+    report = topo.get_feature_interface_patch(fid)
+    assert report.gap_squared_nm2 == F(1, 16)
+    assert report.area_squared_nm4 == F(1, 16)
+    for args in ({}, {'axis': 'x', 'normal': (1, 0, 0)}, {'normal': (0, 0, 0)}):
+        with pytest.raises(ValueError, match='normal'):
+            topo.evaluate_projected_interface(aid, maximum_gap=gap, **args)
+    legacy = type(report).__new__(type(report))
+    legacy.__setstate__(report.__getstate__()[:-2])
+    assert legacy == report
+    assert legacy.normal == (1, 0, 0)
+    assert legacy.gap_squared_nm2 == report.gap_squared_nm2
+
+
+def test_oblique_gap_on_exact_inclusive_limit(source):
+    rotated = msm.copy(source)
+    coords = puw.get_value(rotated.structures.coordinates, to_unit='nm')
+    x, y, z = np.moveaxis(coords, -1, 0)
+    rotated.structures.coordinates = puw.quantity(
+        np.stack((0.75 * x - y, x + 0.75 * y, z), axis=-1), 'nm'
+    )
+    topo = _capture(rotated, 1)
+    aid = topo.declare_interface(_A, _B)
+    threshold = 15 / 32
+    result = topo.evaluate_projected_interface(
+        aid, normal=(3, 4, 0), maximum_gap=puw.quantity(threshold, 'nm')
+    )
+    before = topo.evaluate_projected_interface(
+        aid,
+        normal=(3, 4, 0),
+        maximum_gap=puw.quantity(np.nextafter(threshold, 0), 'nm'),
+    )
+    assert result.status == 'measured' and result.gap_nm == F(15, 32)
+    assert result.area_nm2 == F(5, 32)
+    assert before.status == 'gap_excluded'
 
 
 def test_positive_area_admits_a_projected_interface_and_no_cavity(source):
