@@ -37,7 +37,7 @@ from topomt.topography.interface_support import (
     InterfaceParticipant,
     ProjectedInterfaceAssessment,
 )
-from topomt.topography.relations import PartOf
+from topomt.topography.relations import InterfaceRealization, PartOf
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
 from ..features.BaseFeature import (
@@ -2184,12 +2184,13 @@ class Topography(Mapping[str, BaseFeature]):
         axis: Literal['x', 'y', 'z'] | None = None,
         normal: Iterable[float | Fraction] | None = None,
     ) -> ProjectedInterfaceAssessment:
-        """Evaluate the projected overlap of two rectangular dry footprints.
+        """Evaluate the projected overlap of two convex planar footprints.
 
         Parameters
         ----------
         association_id : str
-            Declared association of the two rectangular participants.
+            Declared association. Each participant supplies coplanar centers
+            with a two-dimensional convex hull.
         axis : {'x', 'y', 'z'}, optional
             Cartesian normal to both participant planes.
         normal : iterable of real, optional
@@ -2206,8 +2207,10 @@ class Topography(Mapping[str, BaseFeature]):
             supports. Irrational lengths and areas have approximate values in nm
             and nm² alongside the exact squared measures.
             Only an accepted positive area includes a spatial support.
-            The bounded geometry uses all eight captured atoms on two
-            rectangles and a single dry bank from positive-area shared faces.
+            The patch must be supported by carriers in one dry bank from
+            positive-area shared faces. Atoms outside the two footprints
+            can contribute to the mesh. Positive-area wet carriers yield
+            ``wet_carrier`` and no admitted support.
 
         Raises
         ------
@@ -2310,6 +2313,57 @@ class Topography(Mapping[str, BaseFeature]):
             The registry has no projected patch for this ID.
         """
         return self._interface_patches[feature_id]
+
+    def get_interface_realization(self, feature_id: FeatureID) -> InterfaceRealization:
+        """Read the typed relation from a registered interface to its association.
+
+        Parameters
+        ----------
+        feature_id : str
+            Current feature ID of an explicitly registered interface.
+
+        Returns
+        -------
+        InterfaceRealization
+            The feature, participant association and admitted patch evidence.
+
+        Raises
+        ------
+        KeyError
+            The feature has no admitted projected patch.
+        """
+        patch = self.get_feature_interface_patch(feature_id)
+        return InterfaceRealization(
+            feature_id, self.get_interface_association(patch.association_id), patch
+        )
+
+    def get_interface_realizations(
+        self, association_id: str
+    ) -> tuple[InterfaceRealization, ...]:
+        """Read the realized features of a declared association.
+
+        Parameters
+        ----------
+        association_id : str
+            Declaration in this captured registry.
+
+        Returns
+        -------
+        tuple of InterfaceRealization
+            Relations in feature registration order, or an empty tuple for
+            a declaration that has no admitted patch.
+
+        Raises
+        ------
+        KeyError
+            The association is absent from this registry.
+        """
+        self.get_interface_association(association_id)
+        return tuple(
+            self.get_interface_realization(feature_id)
+            for feature_id, patch in self._interface_patches.items()
+            if patch.association_id == association_id
+        )
 
     def evaluate_dry_relief(
         self,

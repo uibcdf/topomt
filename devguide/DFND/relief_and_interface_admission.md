@@ -70,14 +70,26 @@ endpoints and a frame. Swapping the selection order keeps the ID.
 Its origin is `declared` and it is independent of the DFND bank flag.
 
 `evaluate_projected_interface` qualifies the projected overlap of
-two rectangles on distinct planes perpendicular to a supplied normal.
+two convex participant footprints on distinct planes perpendicular
+to a supplied normal. Each footprint is the convex hull of the
+selected atom centers on its plane. It needs positive area.
+Convex hulls fill gaps between sampled centers.
 Use a Cartesian axis name or a vector. The vector reduces to a
 primitive unoriented integer direction in the captured coordinate frame.
-Each participant supplies four corners. Together they cover all
-eight captured atoms. The result must have one dry bank under
-strict shared faces and positive-area dry adjacency. The area
-comes from exact polygon intersection at the perpendicular midpoint
-plane. Verify the disjoint clipped dry sections in the same plane.
+The overlap is an exact polygon intersection at the perpendicular
+midplane. Its clipped sections must cover it with disjoint interiors.
+Qualify the original tetrahedra with positive-area sections as dry
+and require them to belong to a single bank under positive-area
+adjacency. The full capture can include wet regions and atoms outside
+the participant selections. A spectator that supports a tetrahedron
+retains only its support role unless selected as a participant.
+
+When a shared face lies on the midplane, its negative-side cell
+supplies the counted section. The plane orientation is the one
+induced by the counterclockwise polygon in the retained ordered
+coordinate axes. The positive-side cell can qualify as
+an `opposite_face_contacts` record. It still has to pass dry admission.
+The separate record preserves both incidences with a single area.
 For the inclusive limit, compare the exact squared gap to the square
 of the supplied length after unit conversion. The area and gap
 squares are rational even when their square roots are irrational.
@@ -88,7 +100,8 @@ squares are rational even when their square roots are irrational.
 | `zero_area` | Edge or point within the gap limit | Zero area and no registered support |
 | `empty` | Empty overlap within the gap limit | Absent patch area |
 | `gap_excluded` | Separation exceeds the limit, with projection retained | Absent patch area |
-| `unsupported_geometry` | Input is outside the qualified planar dry scope | Absent patch area |
+| `unsupported_geometry` | Input is outside the qualified geometric scope | Absent patch area |
+| `wet_carrier` | A cell with a wet region meets the overlap in positive area | The polygon and wet carrier IDs remain available. The admitted area and support are absent. |
 
 `register_projected_interface` evaluates that bounded request and
 admits only its positive-area support. It creates a mixed
@@ -100,7 +113,10 @@ association, canonical normal and exact polygon. Cartesian directions
 retain the original axis-based keys.
 The source occurrence, mesh, probe and result remain in
 `SpatialContext`. The operation leaves native interface flags and
-other feature families unchanged.
+other feature families unchanged. The
+[local control](../../docs/content/benchlab/synthetic/local_polygonal_interface/index.md)
+checks triangular footprints, spectator support and both sides of
+a coincident face against exact witnesses.
 
 ## Registry lifecycle
 
@@ -113,14 +129,21 @@ while preserving the declaration. Removing a declaration requires
 removing its registered patches first. Ordinary feature addition
 cannot attach this support by copying an ID or a feature object.
 
+`InterfaceRealization` is the typed `realizes` relation from a
+registered feature ID to its `InterfaceAssociation`. The relation
+retains the same immutable patch and spatial support as the registry.
+It checks the association ID, source occurrence, frame, query
+context and admitted support kind. The getters by feature ID and
+association ID derive relations from the existing patch entries.
+An association without a realized patch returns an empty tuple.
+
 Both copy modes own independent dictionaries for declarations and
 patches. The records they share are immutable. Trusted pickle
 readback preserves exact nm coordinates, squared areas and source
 identities. Captures saved before interface registration initialize
 empty registries. Earlier Cartesian records retain their axis, exact
 gap and area and recover the corresponding squares. A different source
-occurrence creates its own
-association ID even if the calculations agree.
+occurrence creates its own association ID even if the calculations agree.
 
 The [reader example](../../docs/content/user/reading_topography.md#register-a-projected-interface)
 executes the full explicit route on the captured planar fixture.

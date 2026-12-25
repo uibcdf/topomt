@@ -179,8 +179,12 @@ tetrahedra. The same support is available from public registration
 with a supplied normal and an exact squared gap comparison. The
 [local dry control](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/local_dry_relief.md)
 qualifies a cap beside wet carriers and withholds registration when
-a cap carrier is wet. Broader participant realizations, automated
-relief discovery and general mixed relations remain under
+a cap carrier is wet. The
+[polygonal realization](../docs/content/benchlab/synthetic/local_polygonal_interface/index.md)
+extends admission to two convex footprints with local dry carriers.
+The typed `realizes` relation ties the registered feature to the
+participant declaration and exact support. Broader participant
+realizations, automated relief discovery and general mixed relations remain under
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 

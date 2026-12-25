@@ -104,7 +104,7 @@ def test_axis_and_equal_normal_reuse_the_cartesian_patch(source):
         with pytest.raises(ValueError, match='normal'):
             topo.evaluate_projected_interface(aid, maximum_gap=gap, **args)
     legacy = type(report).__new__(type(report))
-    legacy.__setstate__(report.__getstate__()[:-2])
+    legacy.__setstate__(report.__getstate__()[:-4])
     assert legacy == report
     assert legacy.normal == (1, 0, 0)
     assert legacy.gap_squared_nm2 == report.gap_squared_nm2

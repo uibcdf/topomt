@@ -6,6 +6,7 @@ from typing import Any, assert_type
 
 from topomt.features.BaseFeature import BaseFeature, ShapeType
 from topomt.topography.dry_relief_support import DryReliefAssessment
+from topomt.topography.relations import InterfaceRealization
 from topomt.topography.Topography import Topography
 
 
@@ -128,3 +129,7 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     relief_id = topo.register_dry_relief((14, 15), axis='z')
     assert_type(relief_id, str)
     assert_type(topo.get_feature_dry_relief(relief_id), DryReliefAssessment)
+    assert_type(topo.get_interface_realization('INT-1'), InterfaceRealization)
+    assert_type(
+        topo.get_interface_realizations('declared'), tuple[InterfaceRealization, ...]
+    )

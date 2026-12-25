@@ -60,6 +60,21 @@ def test_reader_registers_an_oblique_interface():
     assert str(namespace['patch'].gap_squared_nm2) == '9/32'
 
 
+def test_reader_recovers_a_local_interface_realization(tmp_path, monkeypatch):
+    from devtools.benchlab.local_polygonal_interface import INPUT
+
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Register a local polygonal interface', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    (tmp_path / 'input.pdb').write_bytes(INPUT.read_bytes())
+    monkeypatch.chdir(tmp_path)
+    namespace: dict[str, Any] = {}
+    exec(compile(block, str(page), 'exec'), namespace)
+    relation = namespace['realization']
+    assert relation.kind == 'realizes'
+    assert str(relation.patch.area_nm2) == '9/128'
+
+
 def test_reader_registers_the_folded_roof_relief():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.multisite_dry_relief import _model

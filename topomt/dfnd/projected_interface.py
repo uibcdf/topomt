@@ -1,4 +1,4 @@
-"""Exact projected supports on the qualified two-rectangle dry geometry."""
+"""Exact projected supports of captured convex planar participant footprints."""
 
 import json
 from collections.abc import Iterable
@@ -18,7 +18,7 @@ from topomt.topography.spatial_support import SpatialContext, SpatialSupport
 
 from .core._homogeneous import homogeneous
 from .core.probe_regions import ProbeAtlas, _cap, _clip, cross, dot, sub
-from .core.section_partition import face_polygon, integer_plane, solid_clip
+from .core.section_partition import face_polygon, integer_plane, plane_value, solid_clip
 from .data import DFNDData
 from .face_contacts import _checked_graph
 from .feature_section_partition import _normal
@@ -53,16 +53,12 @@ def _root(square):
     return sqrt(square)
 
 
-def _rectangle(points, normal):
+def _footprint(points, normal):
     heights = {dot(normal, p) for p in points}
     if len(heights) != 1:
         return None
     footprint = _cap(set(points), normal)
-    if len(footprint) != 4:
-        return None
-    a, b, c, d = footprint
-    ab, ad = sub(b, a), sub(d, a)
-    if dot(ab, ad) or sub(c, d) != ab:
+    if len(footprint) < 3:
         return None
     return heights.pop(), footprint
 
@@ -103,7 +99,7 @@ def _area(polygon, axis):
     return abs(sum(cross(a, b)[axis] for a, b in pairwise((*polygon, polygon[0])))) / 2
 
 
-def _dry_section(data, inventory, middle, polygon, normal, axis, area):
+def _section_cover(data, inventory, middle, polygon, normal, axis, area):
     network = data.network
     atlas = ProbeAtlas(
         network.atom_coords, network.atom_radii, data.dfn.query.probe_radius
@@ -111,34 +107,47 @@ def _dry_section(data, inventory, middle, polygon, normal, axis, area):
     section = integer_plane(normal, middle * atlas.scale)
     area_factor_squared = F(dot(normal, normal), normal[axis] ** 2)
     pieces = []
+    opposite_contacts = []
+    wet_carriers = []
     covered = F(0)
     for tid, cell in inventory['cells'].items():
         corners = [homogeneous(atlas.xyz[i]) for i in network.tetra_atoms[tid]]
+        signed = [plane_value(section, p) for p in corners]
+        low, high = min(signed), max(signed)
+        if low > 0 or high < 0:
+            continue
         shell = tuple(combinations(corners, 3))
-        face = face_polygon(solid_clip(shell, section), section)
+        # For an entire face on the plane, only the negative side owns
+        # area. The positive side still contributes to dry qualification.
+        face = face_polygon(solid_clip(shell, section) if low < 0 else shell, section)
         physical = tuple(tuple(F(x, atlas.scale) for x in p) for p in face)
         if not _area(physical, axis):
             continue
         inside = _intersect(physical, polygon, normal)
         area_inside = _area(inside, axis)
-        if area_inside:
+        if not area_inside:
+            continue
+        if cell['state'] == 'wet':
+            wet_carriers.append(tid)
+        piece = InterfaceSectionPiece(
+            tid,
+            tuple(cell['atom_indices']),
+            inside,
+            _root(area_inside**2 * area_factor_squared),
+        )
+        if low < 0:
             covered += area_inside
-            pieces.append(
-                InterfaceSectionPiece(
-                    tid,
-                    tuple(cell['atom_indices']),
-                    inside,
-                    _root(area_inside**2 * area_factor_squared),
-                )
-            )
+            pieces.append(piece)
+        else:
+            opposite_contacts.append(piece)
     if covered != area or any(
         _area(_intersect(a.polygon_nm, b.polygon_nm, normal), axis)
         for a, b in combinations(pieces, 2)
     ):
         raise ArithmeticError(
-            'The captured dry section does not cover the projected patch once.'
+            'The captured section does not cover the projected patch once.'
         )
-    return tuple(pieces)
+    return tuple(pieces), tuple(opposite_contacts), tuple(wet_carriers)
 
 
 def _evaluate(
@@ -148,7 +157,7 @@ def _evaluate(
     normal: tuple[int, int, int],
     maximum_gap_nm: F,
 ) -> ProjectedInterfaceAssessment:
-    graph, result = _checked_graph(data)
+    _, result = _checked_graph(data)
     source = data.input_context
     if (
         source is None
@@ -174,11 +183,9 @@ def _evaluate(
     )
     participants = [p.atom_indices for p in association.participants]
     if (
-        any(len(ids) != 4 for ids in participants)
-        or set().union(*participants) != set(map(int, source.atom_indices))
-        or graph['components']
+        any(len(ids) < 3 for ids in participants)
+        or not set().union(*participants).issubset(map(int, source.atom_indices))
         or data.dfn.query.dry_adjacency != 'positive_area'
-        or len(data.dfn.components.dry) != 1
     ):
         return report
     axis_index = max(range(3), key=lambda i: abs(normal[i]))
@@ -194,7 +201,7 @@ def _evaluate(
             data.network.atom_indices_map, data.network.atom_coords, strict=True
         )
     }
-    a, b = (_rectangle([xyz[i] for i in ids], oriented) for ids in participants)
+    a, b = (_footprint([xyz[i] for i in ids], oriented) for ids in participants)
     if a is None or b is None or a[0] == b[0]:
         return report
     gap_squared, middle, polygon = _projection(a, b, oriented)
@@ -218,11 +225,16 @@ def _evaluate(
     if dimension < 2:
         return replace(report, status='zero_area', area_nm2=F(0))
     inventory = data.get_face_contacts()
-    if any(row['state'] != 'dry' for row in inventory['cells'].values()):
-        return report
-    pieces = _dry_section(
+    pieces, contacts, wet_carriers = _section_cover(
         data, inventory, middle, polygon, oriented, axis_index, component_area
     )
+    if wet_carriers:
+        return replace(report, status='wet_carrier', wet_carrier_ids=wet_carriers)
+    incident = {piece.tetrahedron_id for piece in (*pieces, *contacts)}
+    if not any(
+        incident.issubset(bank.node_indices) for bank in data.dfn.components.dry
+    ):
+        return report
     key = _digest(
         'interface-patch',
         (
@@ -233,7 +245,12 @@ def _evaluate(
     )
     support = SpatialSupport('dfnd', context, 'projected_interface_patch', key)
     return replace(
-        report, status='measured', area_nm2=area, carriers=pieces, support=support
+        report,
+        status='measured',
+        area_nm2=area,
+        carriers=pieces,
+        opposite_face_contacts=contacts,
+        support=support,
     )
 
 

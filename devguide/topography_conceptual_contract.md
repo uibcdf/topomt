@@ -531,10 +531,13 @@ wet region. Buried interfaces need no mouth; bare interfaces need no promoted
 cavity. Do not invent region volume for a contact-only realization.
 
 The [projected interface admission](DFND/relief_and_interface_admission.md)
-applies this contract to explicit declarations and two rectangular
-participants in a strict dry result. Its positive-area realization
-has a registered feature ID and independent spatial support in the
-plane perpendicular to the supplied normal.
+applies this contract to explicit declarations and two convex planar
+footprints. Its positive-area realization has a registered feature ID
+and local dry support in the plane perpendicular to the supplied normal.
+An `InterfaceRealization` directs the registered feature to its
+participant association with the admitted patch as evidence.
+Mesh-support atoms outside the declarations retain their geometric
+roles.
 
 Wet/dry wall contacts, molecular A–B contacts, and wet/wet constrictions are
 different relations. Preserve DFND's shore/beach distinction and solid septum

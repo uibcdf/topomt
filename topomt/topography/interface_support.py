@@ -57,7 +57,7 @@ class InterfaceSectionPiece:
 
 @dataclass(frozen=True, slots=True)
 class ProjectedInterfaceAssessment:
-    """Exact projected geometry and its admission outcome at one dry query.
+    """Exact projected geometry and its admission outcome at a captured query.
 
     Coordinates and squared measurements are rational in fixed nm units.
     An irrational area or gap is presented as a float. Zero area represents
@@ -69,7 +69,12 @@ class ProjectedInterfaceAssessment:
     axis: Literal['x', 'y', 'z'] | None
     maximum_gap_nm: Fraction
     status: Literal[
-        'measured', 'zero_area', 'empty', 'gap_excluded', 'unsupported_geometry'
+        'measured',
+        'zero_area',
+        'empty',
+        'gap_excluded',
+        'unsupported_geometry',
+        'wet_carrier',
     ]
     gap_nm: Fraction | float | None = None
     projection_dimension: Literal[0, 1, 2] | None = None
@@ -81,9 +86,11 @@ class ProjectedInterfaceAssessment:
     attribution_json: str | None = field(default=None, compare=False, repr=False)
     _normal: tuple[int, int, int] | None = field(default=None, repr=False)
     _gap_squared_nm2: Fraction | None = field(default=None, repr=False)
+    opposite_face_contacts: tuple[InterfaceSectionPiece, ...] = ()
+    wet_carrier_ids: tuple[int, ...] = ()
 
     def __setstate__(self, state: list) -> None:
-        # Earlier Cartesian records omit the two trailing exact-geometry fields.
+        # Older records can omit trailing exact geometry or carrier evidence.
         for index, item in enumerate(fields(self)):
             object.__setattr__(
                 self, item.name, state[index] if index < len(state) else item.default

@@ -52,6 +52,31 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 local polygonal interfaces and typed realizations
+
+| Check | Verified scope |
+| --- | --- |
+| Measure convex planar footprints | The [two-triangle reference](../../docs/content/benchlab/synthetic/local_polygonal_interface/index.md) yields an exact overlap of $9/128$ nm². A center on an existing hull edge preserves the footprint. Nonplanar and lower-dimensional participant selections abstain. |
+| Qualify dry support locally | Five independently covered carriers support the patch on a capture with a wet region elsewhere. A spectator participates in some carriers while the registered feature retains only the two declared molecular participants. The smaller probe yields a certified free witness and `wet_carrier`. |
+| Recover both incidences at a shared face | The intermediate-face control supplies one area owner and one opposite dry contact. With the smaller probe, both carrier IDs appear in the rejection evidence. |
+| Expose a typed realization | The `realizes` relation links the registered feature to its captured declaration and shares the admitted patch. Reads by feature or association follow rename, copy, replacement, removal and trusted restore. |
+| Deliver a reproducible study | BenchLab records exact source hashes, covering atoms, free witnesses and carrier IDs. The [public example](../../docs/content/user/reading_topography.md#register-a-local-polygonal-interface) executes the local registration and relation readback. |
+
+On Ixtlilton, 64 directed tests passed in 35.8 s wall time, with
+about 427 MiB peak RSS. Eighteen reader tests passed in 19.5 s.
+The previously deferred long tube reader was outside this run.
+Ruff, scoped mypy, both offline indexes, the isolated MyST build
+and byte-for-byte reproduction of the polygonal receipt passed.
+Full-suite and full-site qualification stay under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with a bounded
+candidate rule for dry-relief discovery and independent controls
+for competing supports. For broader interface realizations, add
+controls for footprint gaps before assigning a nonconvex
+support, and keep wet-wall and projected-interface relations distinct.
+
 ### 25 December 2026 registered oblique interfaces and local dry relief
 
 | Check | Verified scope |

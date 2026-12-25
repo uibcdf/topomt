@@ -1435,7 +1435,8 @@ overlap.
 Declare the two molecular participants on the captured frame. Then
 evaluate their projected support with a supplied normal
 and an inclusive limit on perpendicular separation. The operation
-covers a strict dry DFND capture of two four-site rectangles.
+works with two parallel convex footprints on a strict DFND capture.
+The first example uses two four-site rectangles.
 
 Download the [planar interface fixture](../benchlab/synthetic/planar_interface_patch/index.md)
 as `input.pdb`. On frame 1 the two projected rectangles overlap.
@@ -1500,6 +1501,45 @@ fractions. When a length or area is irrational, its ordinary field
 contains a floating-point approximation. Changing the sign or scale of
 the supplied normal preserves the registration. The captured planes
 must both be perpendicular to that normal.
+
+(register-a-local-polygonal-interface)=
+### Register a local polygonal interface
+
+Each participant footprint is the convex hull of its coplanar atom
+centers. The registered overlap must lie on dry carriers even if the
+capture contains wet regions elsewhere. In the
+[local BenchLab fixture](../benchlab/synthetic/local_polygonal_interface/index.md),
+two triangular participants form a patch of `9/128` nm². Download
+its `input.pdb` and retain all three chains in the query.
+
+```{code-block} python
+import topomt as tpm
+from topomt import pyunitwizard as puw
+
+topo = tpm.get_topography(
+    'input.pdb',
+    method='dfnd',
+    probe_radius=puw.quantity(0.5, 'nm'),
+    connectivity_policy='shared_faces',
+    dry_adjacency='positive_area',
+    backend='python',
+    workers=1,
+)
+association = topo.declare_interface('chain_id == "A"', 'chain_id == "B"')
+feature_id = topo.register_projected_interface(
+    association, axis='x', maximum_gap=puw.quantity(0.25, 'nm')
+)
+realization = topo.get_interface_realization(feature_id)
+print(realization.kind, realization.patch.area_nm2)  # realizes 9/128
+```
+
+The relation is directed from the registered interface to its captured
+participant association. Read all the realizations of an association
+with `get_interface_realizations(association)`. Tetrahedra supporting
+the patch may contain atoms outside the declared participants.
+If any tetrahedron meets the patch in positive area and has a wet
+region, evaluation returns `wet_carrier` and retains the projected
+polygon and the offending carrier IDs.
 
 (register-a-dry-relief)=
 ## Register a dry relief

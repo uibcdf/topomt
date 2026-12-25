@@ -1,8 +1,9 @@
-"""Evidence for a certified chamber's containment in its parent channel."""
+"""Typed relations backed by captured topographic evidence."""
 
 from dataclasses import dataclass, replace
 from typing import Literal
 
+from .interface_support import InterfaceAssociation, ProjectedInterfaceAssessment
 from .spatial_support import SpatialSupport
 
 
@@ -49,3 +50,37 @@ class PartOf:
         if old_id == self.mouth_id:
             return replace(self, mouth_id=new_id)
         return self
+
+
+@dataclass(frozen=True, slots=True)
+class InterfaceRealization:
+    """Directed relation from a registered Interface to its association."""
+
+    feature_id: str
+    association: InterfaceAssociation
+    patch: ProjectedInterfaceAssessment
+
+    def __post_init__(self) -> None:
+        if (
+            self.patch.status != 'measured'
+            or self.patch.support is None
+            or self.patch.support.kind != 'projected_interface_patch'
+            or self.patch.support.context != self.patch.context
+            or self.patch.association_id != self.association.association_id
+            or self.patch.context.source_id != self.association.source_id
+            or self.patch.context.structure_index != self.association.structure_index
+        ):
+            raise ValueError(
+                'A realization requires the admitted patch of its association.'
+            )
+
+    @property
+    def kind(self) -> Literal['realizes']:
+        """Return the directed relation kind."""
+        return 'realizes'
+
+    @property
+    def support(self) -> SpatialSupport:
+        """Return the captured geometry of the realization."""
+        assert self.patch.support is not None
+        return self.patch.support

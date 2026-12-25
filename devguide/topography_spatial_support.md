@@ -15,7 +15,7 @@ live in `topomt.topography.spatial_support`.
 | --- | --- | --- |
 | `SpatialContext` | Input `source_id`, original `structure_index`, `geometry_key`, `result_key`, `probe_radius_nm` | A captured input occurrence, actual subdivision and probe query. Read the captured atom order, selection, transform and units through `Topography.input_context`. Keys are opaque and source-scoped. |
 | `SpatialSupport` | Method, context, kind, support key | A recovered support definition with `status='available'`. A probe-center region has dimension 3. A free opening patch has dimension 2. The legacy feature dimensions serve separate catalogue purposes. |
-| `projected_interface_patch` | Two-dimensional support of an explicitly admitted projected interface | The association, canonical projection normal and exact polygon identify the support. The result context binds the dry section data. |
+| `projected_interface_patch` | Two-dimensional support of an explicitly admitted projected interface | The association, canonical projection normal and exact polygon identify the support. The result context binds the local dry section and its coincident-face evidence. |
 | `dry_relief_volume` | Three-dimensional support of a qualified whole-group Protrusion | The original source indices, supplied direction and displaced reference planes identify the support. The captured context binds the dry carriers. |
 | `UnavailableSpatialSupport` | Reason and, where supplied, provider method, run and original record ID | `status='unavailable'`. `not_captured` covers unadopted or unbound entries. `region_not_recoverable` describes the original Pocketeer output. The original sphere records and reported voxel-estimated volume remain usable under their provider definitions. |
 
