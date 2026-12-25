@@ -56,3 +56,23 @@ class DryReliefAssessment:
     partition: DryReliefPartition | None = None
     support: SpatialSupport | None = None
     attribution_json: str | None = field(default=None, compare=False, repr=False)
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefOverlap:
+    """Positive-volume intersection between two discovered dry candidates."""
+
+    atom_groups: tuple[tuple[int, ...], tuple[int, ...]]
+    volume_nm3: F
+
+
+@dataclass(frozen=True, slots=True)
+class DryReliefDiscovery:
+    """Directional candidates and their qualifications on one captured query."""
+
+    context: SpatialContext
+    axis: Literal['x', 'y', 'z']
+    status: Literal['assessed', 'no_candidates', 'unsupported_geometry']
+    candidates: tuple[DryReliefAssessment, ...] = ()
+    overlaps: tuple[DryReliefOverlap, ...] = ()
+    attribution_json: str | None = field(default=None, compare=False, repr=False)

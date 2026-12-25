@@ -89,6 +89,20 @@ def test_reader_registers_the_folded_roof_relief():
     assert namespace['relief'].partition.status == 'unresolved'
 
 
+def test_reader_discovers_the_folded_roof_relief():
+    from devtools.benchlab.bounded_feature_ownership import _capture
+    from devtools.benchlab.multisite_dry_relief import _model
+
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Discover dry relief candidates', 1)[1]
+    block = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(topo=_capture(_model('pair')))
+    exec(compile(block, str(page), 'exec'), namespace)
+    (candidate,) = namespace['discovery'].candidates
+    assert str(candidate.volume_nm3) == '5/6'
+    assert candidate.partition.status == 'unresolved'
+
+
 def test_reader_recovers_channel_and_opening_spatial_supports():
     example = run_reader_page(
         'reading_topography.md',

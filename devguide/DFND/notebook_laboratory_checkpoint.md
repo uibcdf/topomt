@@ -52,6 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 directional dry candidates and a footprint gap control
+
+| Check | Verified scope |
+| --- | --- |
+| Define directional dry-relief candidates | `discover_dry_reliefs` identifies upward hull seeds against a certified retained rim and groups them by exposed mesh triangles. The flat control has no candidates and a planar retained reference yields an unsupported assessment. |
+| Recover separated relief | The [separated roof](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md) yields two disjoint $1/6$ nm³ caps. Asking for both as one group yields `disconnected`. |
+| Preserve competing supports | The folded pair recovers the common $5/6$ nm³ support, $1/54$ nm³ overlap of the extremal hypotheses and $14/27$ nm³ unassigned. The coplanar middle site preserves the group while the two extremes leave $2/3$ nm³ unassigned. |
+| Expose qualified and unresolved groups | The [public search](../../docs/content/user/reading_topography.md#discover-dry-reliefs) preserves source IDs, capture and probe context. A wet cap remains visible as a candidate. Registration stays explicit, and measured group intersections can be reported without assigning the contested volume. |
+| Qualify the convex footprint limit | The [interface gap control](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md) measures $1/2$ nm² for one convex envelope and $1/4$ nm² for the union of the two supplied disjoint footprints. The middle gap accounts for the difference. |
+
+On Ixtlilton, 18 directed tests passed in 8.9 s wall time with
+about 295 MiB peak RSS, and four reader tests passed. Ruff, scoped
+mypy, both offline indexes, the isolated MyST build and replay of
+both new receipts byte for byte passed. Shared CPU pressure
+limited this delivery to the focused checks on one low-priority
+worker. Expanded suite and full-site checks stay under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with controls for
+how the relief boundary changes with the viewing direction and
+nearby samples. Qualify an explicit union of participant subfootprints
+against the measured gap before offering a nonconvex realization.
+Keep automatic registration and local wet-wall relations tied to
+their own evidence.
+
 ### 25 December 2026 local polygonal interfaces and typed realizations
 
 | Check | Verified scope |

@@ -4,12 +4,26 @@ from fractions import Fraction as F
 
 import pytest
 
-from devtools.benchlab.local_polygonal_interface import INPUT, SEAM, A, B, capture
+from devtools.benchlab.local_polygonal_interface import (
+    INPUT,
+    SEAM,
+    A,
+    B,
+    capture,
+    study_footprint_gap,
+)
 from devtools.benchlab.wet_route_and_lineage import _restore
 from topomt import pyunitwizard as puw
 from topomt.features import Feature2D
 
 GAP = puw.quantity(0.25, 'nm')
+
+
+def test_convex_interface_includes_the_known_gap_between_supplied_footprints():
+    control = study_footprint_gap()
+    assert control['convex_area_nm2'] == '1/2'
+    assert control['supplied_disjoint_areas_nm2'] == ['1/8', '1/8']
+    assert control['gap_filled_by_convex_envelope_nm2'] == '1/4'
 
 
 def test_triangle_overlap_in_a_wet_capture_keeps_spectator_roles_separate():

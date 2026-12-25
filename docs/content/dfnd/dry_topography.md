@@ -209,8 +209,11 @@ The [dry relief registration](../user/reading_topography.md#register-a-dry-relie
 qualifies this volume on the original dry tetrahedra before exposing it as
 a `Protrusion`. Each contributing tetrahedron must belong to the
 same dry bank. Surrounding wet tetrahedra can share shores with
-those carriers. The group and outward direction are inputs. Automatic
-segmentation of dry relief remains under study.
+those carriers. The [directional candidate search](../user/reading_topography.md#discover-dry-reliefs)
+uses upward hull faces and a retained rim to propose raised groups for
+the same qualification. A candidate describes relief in a supplied
+direction. A direction-independent surface segmentation and
+automatic registration remain separate work.
 
 ## Interpreting wall evidence
 

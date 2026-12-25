@@ -48,6 +48,8 @@ follows a connected group that includes a coplanar atom. The
 cap the individual tip hypotheses share or leave unassigned.
 The [local dry cap](local_dry_relief.md) tests a relief whose carriers
 share faces with wet cells and repeats the measurement with an accessible cap.
+The [directional search](directional_relief.md) compares the flat
+and competing roofs with two salients separated by a ridge.
 
 ```{toctree}
 :hidden:
@@ -56,6 +58,7 @@ folded_reference
 multisite_relief
 competing_relief
 local_dry_relief
+directional_relief
 ```
 
 ## Reproduce the study

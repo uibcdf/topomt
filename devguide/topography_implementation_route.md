@@ -184,9 +184,15 @@ a cap carrier is wet. The
 extends admission to two convex footprints with local dry carriers.
 The typed `realizes` relation ties the registered feature to the
 participant declaration and exact support. Broader participant
-realizations, automated relief discovery and general mixed relations remain under
+realizations, general mixed relations and direction-independent
+relief discovery remain under
 [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+The [directional candidate control](../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md)
+proposes groups before registration and keeps the exact intersection
+and uncovered extent of competing hypotheses. The
+[footprint gap control](../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md)
+measures the extra area introduced by convex interpolation.
 
 For each delivered family, run the public entry point on the frozen
 input and follow the finding by feature ID through measurement, optional

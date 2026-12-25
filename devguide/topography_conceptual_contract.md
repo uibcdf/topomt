@@ -478,6 +478,9 @@ subset hypotheses live on the whole-group record. Their overlap
 and uncovered remainder govern whether they qualify as a fixed
 partition. The bank remains the structural graph component and can
 share shores with wet neighbors outside the relief carriers.
+The directional search proposes and assesses groups on this capture.
+The report carries source indices, per-group qualifications and
+measured overlaps. Registration gives a selected group its feature ID.
 
 ## 6. Relations and spatial interfaces
 

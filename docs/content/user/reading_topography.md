@@ -1575,6 +1575,28 @@ Other parts of the capture can contain wet regions. The
 also shows the `wet_carrier` outcome when one of the contributing
 tetrahedra has a wet region.
 
+(discover-dry-reliefs)=
+### Discover dry relief candidates
+
+Use `discover_dry_reliefs` to propose raised groups in a direction.
+On the [folded-roof BenchLab capture](../benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md),
+the positive `z` search finds the two tips as one candidate.
+
+```{code-block} python
+discovery = topo.discover_dry_reliefs(axis='z')
+for candidate in discovery.candidates:
+    print(candidate.atom_indices, candidate.status, candidate.volume_nm3)
+```
+
+The candidate `(14, 15)` has a measured volume of `5/6` nm³.
+Its partition record retains both individual tip hypotheses and
+their common and unassigned volumes. A flat roof produces no
+candidates. A candidate with a wet carrier still appears with
+its assessment status. Positive-volume intersections between
+measured groups appear in `discovery.overlaps`. Use the
+[registration step](#register-a-dry-relief) for the candidate
+and hypotheses you want to retain.
+
 ## What makes this observation reproducible?
 
 The tube example uses the frozen [42-atom PDB](../benchlab/synthetic/thin_tube_r35/index.md), all atoms in frame 0, with MolSysMT van der Waals radii and a 1.4 Å probe. The shared-face query follows connected probe-center space across adjacent cells. At 1.7 Å this tube has four enclosed regions and the end-to-end passage has closed. A feature ID refers to one result. Comparing two probes requires relating findings through their support.

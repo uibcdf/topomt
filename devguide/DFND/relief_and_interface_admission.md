@@ -60,6 +60,32 @@ reads the admitted group by feature ID. The
 certifies all six cap carriers independently and compares a second
 query with an analytically free point strictly inside the cap.
 
+### Directional candidate discovery
+
+`discover_dry_reliefs` takes a positive Cartesian axis. Starting
+from the exposed center hull, identify sites on outward planes with a
+positive axial component whose projections lie strictly inside the
+hull footprint. Remove these sites together to certify a retained
+rim. An interior roof site is a seed when it lies outside an
+upward plane of that rim. Connected seeds share upward hull triangles.
+An omitted coplanar site can participate when exact incidence places
+it on such a triangle. The retained reference must be full-dimensional.
+
+Each group is then independently evaluated against the hull rebuilt
+by removing that group, using the same dry qualification as explicit
+registration. Results retain `wet_carrier` or `disconnected` when
+encountered. For a collinear projected group with two distinct
+extrema, assess the two extremal singleton hypotheses. Their overlap
+and uncovered volumes remain on the group. For two measured groups
+sharing a carrier, measure their intersection by inclusion and
+exclusion of their retained hulls. Keep a positive intersection as
+evidence without assigning it to either group.
+
+The search is opt-in and leaves the feature registry unchanged.
+The [directional controls](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md)
+distinguish a flat envelope, two cases of competing subsets, and
+two disjoint caps with exact independent volumes.
+
 ## Molecular participants and explicit admission
 
 Call `declare_interface` with two nonempty disjoint MolSysMT
@@ -74,6 +100,8 @@ two convex participant footprints on distinct planes perpendicular
 to a supplied normal. Each footprint is the convex hull of the
 selected atom centers on its plane. It needs positive area.
 Convex hulls fill gaps between sampled centers.
+The [footprint gap control](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md)
+measures this difference against two supplied disjoint rectangles.
 Use a Cartesian axis name or a vector. The vector reduces to a
 primitive unoriented integer direction in the captured coordinate frame.
 The overlap is an exact polygon intersection at the perpendicular

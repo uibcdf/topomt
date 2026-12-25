@@ -50,3 +50,12 @@ python -m devtools.benchlab.local_polygonal_interface /tmp/local_polygonal_inter
 ```
 
 Download the {download}`exact observation receipt <observations_v1.json.gz>`.
+
+The [footprint gap control](footprint_gap.md) quantifies the area
+added by the convex envelope between two supplied subfootprints.
+
+```{toctree}
+:hidden:
+
+footprint_gap
+```

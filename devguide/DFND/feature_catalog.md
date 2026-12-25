@@ -86,6 +86,7 @@ surface **convexity** (relief bulging out) and an internal **buried core** (soli
 | --- | --- | --- | --- |
 | dry bank, surface relief | **`generic_convexity`** | protrusion / dome / spine / knob / bulge / ridge_cap / buttress / pinnacle | ⏳ future (no promotion yet) |
 | declared raised group over a verified retained center hull | **`protrusion`** | connected relief volume on dry carriers with optional subset assessments | Explicit [registration](relief_and_interface_admission.md#dry-relief-evidence) on a strict capture |
+| directional raised candidate | candidate for **`protrusion`** | upward hull incidence, verified rim and candidate assessment | Opt-in [discovery](relief_and_interface_admission.md#directional-candidate-discovery) before registration |
 | dry bank, fully internal | **`buried_core`** | (packing core / hydrophobic core) | ⏳ future |
 
 ## Mixed (two-body lining) 🔶

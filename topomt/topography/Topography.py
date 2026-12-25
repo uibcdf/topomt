@@ -30,7 +30,7 @@ from topomt.features import (
     Protrusion,
 )
 from topomt.provider_output import ProviderRun
-from topomt.topography.dry_relief_support import DryReliefAssessment
+from topomt.topography.dry_relief_support import DryReliefAssessment, DryReliefDiscovery
 from topomt.topography.input_context import InputContext
 from topomt.topography.interface_support import (
     InterfaceAssociation,
@@ -2364,6 +2364,41 @@ class Topography(Mapping[str, BaseFeature]):
             for feature_id, patch in self._interface_patches.items()
             if patch.association_id == association_id
         )
+
+    def discover_dry_reliefs(
+        self, *, axis: Literal['x', 'y', 'z']
+    ) -> DryReliefDiscovery:
+        """Find and qualify candidates on one oriented side of the center hull.
+
+        Parameters
+        ----------
+        axis : {'x', 'y', 'z'}
+            Positive viewing direction in the captured Cartesian frame.
+
+        Returns
+        -------
+        DryReliefDiscovery
+            Proposed source atom groups, their exact captured assessments,
+            and any positive-volume overlaps between measured candidates.
+            Registration is available separately for a selected group.
+
+        Raises
+        ------
+        ValueError
+            The captured query, direction, or retained reference hull is invalid.
+
+        Examples
+        --------
+        >>> discovery = topo.discover_dry_reliefs(axis='z')  # doctest: +SKIP
+        """
+        from topomt.dfnd.dry_relief import _discover_dry_reliefs
+
+        if axis not in ('x', 'y', 'z'):
+            raise ValueError("The relief axis must be 'x', 'y' or 'z'.")
+        data = getattr(self, 'dfnd', None)
+        if data is None or self.input_context is None:
+            raise ValueError('Dry relief discovery requires a captured DFND result.')
+        return _discover_dry_reliefs(data, axis)
 
     def evaluate_dry_relief(
         self,
