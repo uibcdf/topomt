@@ -52,6 +52,30 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 25 December 2026 local wet-wall relation
+
+| Check | Verified scope |
+| --- | --- |
+| Establish local reach independently | The [five-site control](../../docs/content/benchlab/synthetic/local_exits_and_walls.md#register-a-local-wet-wall-contact) has a triangular shore of $1/8$ nm². The independent power-cell bounds agree on reached, threshold and gap cases. |
+| Certify a positive-area patch | An exact disk fits inside both the convex shore polygon and one probe placement. The result retains the past-beach witness in the neighboring dry carrier. |
+| Keep wet and dry incidence separate | Two wet parents can use the same polygon and dry bank while retaining separate local regions. A six-site control establishes whole-feature reach from a distant carrier and excludes a local registration on the same polygon. |
+| Register and read through a feature ID | `reaches_shore` retains original atom IDs, geometry, probe and dry component key. Copy, rename, replacement and saved readback preserve the registered scope. |
+| Publish the checks | The reader example and the four-case BenchLab receipt reproduce the selected evidence. The JSON receipt identifies the numerical model and query independently of its transient occurrence ID. |
+
+On Ixtlilton, 75 directed tests passed in 84.8 s wall time with
+about 343 MiB peak RSS on one CPU. The larger selection hit the 85
+CPU-second budget. Twenty-five reader tests passed in 35.5 s with the
+long tube reader deferred. Ruff, scoped mypy, the offline indexes, a scoped
+MyST build and byte-for-byte receipt replay passed. Full-suite and full-site
+checks stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with a delimited wet
+subregion and an independently checked atomic wall. Track carrier atoms,
+atoms on the curved wall and attainable contacts with the same source IDs.
+Review the lining convention on both a verified contribution and a
+supporting atom with no contact before applying it to larger systems.
+
 ### 25 December 2026 directional candidate links and individual projected holes
 
 | Check | Verified scope |

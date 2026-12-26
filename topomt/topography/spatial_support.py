@@ -35,6 +35,7 @@ class SpatialSupport:
         'probe_center_opening',
         'projected_interface_patch',
         'dry_relief_volume',
+        'reachable_shore_disk',
     ]
     key: str
 

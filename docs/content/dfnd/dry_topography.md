@@ -229,6 +229,12 @@ surrounding accessible regions, alternative paths and actual wall extent.
 Some compatibility field names retain older terminology; use their support and
 definition when interpreting a record.
 
+On a wet–dry shore, a strictly reached interior point of the polygon admits
+a disk of positive area inside the probe body. The [local contact relation](../user/reading_topography.md#save-a-local-wet-wall-contact)
+saves this disk, the incident wet region and its dry bank. The probe center
+stays in the wet region throughout the placement. This is planar reach on a
+mesh contact. The curved wall of the center space is measured separately.
+
 The distinction also matters for interfaces: a bank is a geometric object, while
 a molecular participant is supplied by molecular identity/selection. Their
 relationship is developed in the [next chapter](interfaces.md).

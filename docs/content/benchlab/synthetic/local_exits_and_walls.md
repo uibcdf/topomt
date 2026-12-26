@@ -292,6 +292,33 @@ the total volume at the chosen refinement budget.
 {download}`Complete dry-sweep intervals and witnesses <artifacts/local_exits_v1/slab_past_beach_v1.json.gz>`
 contains the bounds for every original dry cell and the support identities.
 
+## Register a local wet-wall contact
+
+These controls start with two tetrahedra that share a triangle in the
+$z=0$ plane. Its vertices are $(3,4,0)/16$, $(3,-4,0)/16$ and
+$(-5,0,0)/16$ nm. The wet and dry tips are $(0,0,12)/16$ and
+$(0,0,-3)/16$ nm. The common triangle has area $1/8$ nm².
+In the fourth control, a second wet tetrahedron connects to the first
+and can reach a different shore from farther away.
+
+| Control | Probe radius (nm) | Incident region | Saved contact |
+| --- | ---: | --- | --- |
+| Five sites, atom radii $1/8$ nm | $5/16$ | Reached | `VOI-1` reaches piece `0` from region `0`, with dry carrier `1`. The certified disk has area about $7.14\times10^{-11}$ nm². |
+| Five sites, atom radii $5/32$ nm | $15/64$ | Threshold | None. The limiting placement gives no strict local disk. |
+| Five sites, atom radii $5/32$ nm | $31/128$ | Gap | None. The independent bound exceeds the probe radius. |
+| Six sites, asymmetric pair | $1/2$ | Gap | None. An explicit free path reaches a placement in the other wet tetrahedron, and whole-feature reach is positive. |
+
+The disk certifies positive reach for one placement. Its size is governed by
+the clearance of the selected witness and provides a lower bound on local
+coverage. The independent check uses the triangle's three support lines and
+tests containment in the ball with rational arithmetic. The dry bank records
+structural incidence. Its carrier vertices alone assign no contact to an atom.
+
+{download}`Exact input and registration records <artifacts/local_exits_v1/wet_wall_contacts_v1.json.gz>`
+include the centers, radii, probe, source keys and rational placement. To replay
+the four checks, run `python -m devtools.benchlab.local_wet_wall_contact observations.json.gz`
+from a source checkout, using a disposable output location.
+
 ## Inspect or reproduce a measurement
 
 The [dry components and escape study](surface_groove/passage_banks.md)

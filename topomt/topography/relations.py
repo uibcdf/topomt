@@ -1,6 +1,7 @@
 """Typed relations backed by captured topographic evidence."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
+from fractions import Fraction
 from typing import Literal
 
 from .interface_support import InterfaceAssociation, ProjectedInterfaceAssessment
@@ -84,3 +85,41 @@ class InterfaceRealization:
         """Return the captured geometry of the realization."""
         assert self.patch.support is not None
         return self.patch.support
+
+
+@dataclass(frozen=True, slots=True)
+class WetWallContact:
+    """A wet feature reaches a certified disk on an incident dry shore.
+
+    Piece and region IDs belong to the captured query. The carrier atom IDs
+    refer to the original input. The disk is centered at ``shore_point_nm``
+    and lies in ``shore_polygon_nm``. Its exact area is pi times
+    ``radius_squared_nm2``. The placement also reaches ``past_beach_nm``
+    inside the dry carrier. Each point is recorded in rational nm.
+    """
+
+    feature_id: str
+    feature_support: SpatialSupport
+    support: SpatialSupport
+    piece_id: int
+    region_id: int
+    wet_tetrahedron_id: int
+    dry_tetrahedron_id: int
+    dry_component_key: str
+    wet_atom_indices: tuple[int, ...]
+    dry_atom_indices: tuple[int, ...]
+    shore_polygon_nm: tuple[tuple[Fraction, ...], ...]
+    probe_center_nm: tuple[Fraction, ...]
+    shore_point_nm: tuple[Fraction, ...]
+    past_beach_nm: tuple[Fraction, ...]
+    radius_squared_nm2: Fraction
+    source_attribution_json: str = field(compare=False, repr=False)
+    attribution_json: str = field(compare=False, repr=False)
+
+    @property
+    def kind(self) -> Literal['reaches_shore']:
+        """Return the directed relation kind."""
+        return 'reaches_shore'
+
+    def _renamed(self, feature_id: str) -> 'WetWallContact':
+        return replace(self, feature_id=feature_id)

@@ -75,6 +75,23 @@ def test_reader_recovers_a_local_interface_realization(tmp_path, monkeypatch):
     assert str(relation.patch.area_nm2) == '9/128'
 
 
+def test_reader_saves_a_local_wet_wall_contact():
+    from fractions import Fraction
+
+    from devtools.benchlab.local_wet_wall_contact import _five_site_model, _selection
+
+    groove, groove_id, ids, _ = _selection(
+        _five_site_model(Fraction(2), Fraction(5)), [0, 1, 2]
+    )
+    reached_pairs = [(ids['piece_id'], ids['region_id'])]
+    page = GUIDE / 'reading_topography.md'
+    section = page.read_text().split('### Save a local wet-wall contact', 1)[1]
+    block = section.split('```python\n', 1)[1].split('```', 1)[0]
+    namespace = dict(groove=groove, groove_id=groove_id, reached_pairs=reached_pairs)
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert namespace['contact'].radius_squared_nm2 > 0
+
+
 def test_reader_registers_the_folded_roof_relief():
     from devtools.benchlab.bounded_feature_ownership import _capture
     from devtools.benchlab.multisite_dry_relief import _model

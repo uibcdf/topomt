@@ -38,7 +38,7 @@ from topomt.topography.interface_support import (
     ProjectedInterfaceAssessment,
     SubfootprintGroups,
 )
-from topomt.topography.relations import InterfaceRealization, PartOf
+from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
 from ..features.BaseFeature import (
@@ -1290,6 +1290,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._interface_associations: dict[str, InterfaceAssociation] = {}
         self._interface_patches: dict[FeatureID, ProjectedInterfaceAssessment] = {}
         self._dry_reliefs: dict[FeatureID, DryReliefAssessment] = {}
+        self._wet_wall_contacts: dict[FeatureID, tuple[WetWallContact, ...]] = {}
 
         # molecular system references
         self._molecular_system: Any | None = None
@@ -1403,6 +1404,7 @@ class Topography(Mapping[str, BaseFeature]):
         self.__dict__.setdefault('_interface_associations', {})
         self.__dict__.setdefault('_interface_patches', {})
         self.__dict__.setdefault('_dry_reliefs', {})
+        self.__dict__.setdefault('_wet_wall_contacts', {})
 
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     # internal helpers
@@ -1601,6 +1603,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._spatial_supports.pop(feature_id, None)
         self._interface_patches.pop(feature_id, None)
         self._dry_reliefs.pop(feature_id, None)
+        self._wet_wall_contacts.pop(feature_id, None)
         feature._topography = self
         self._add_to_indexes(feature)
         previous._topography = None
@@ -1632,6 +1635,11 @@ class Topography(Mapping[str, BaseFeature]):
             )
         if feature_id in self._dry_reliefs:
             self._dry_reliefs[new_feature_id] = self._dry_reliefs.pop(feature_id)
+        if feature_id in self._wet_wall_contacts:
+            self._wet_wall_contacts[new_feature_id] = tuple(
+                relation._renamed(new_feature_id)
+                for relation in self._wet_wall_contacts.pop(feature_id)
+            )
         self._part_of = {
             (new_feature_id if key == feature_id else key): relation._renamed(
                 feature_id, new_feature_id
@@ -1671,6 +1679,7 @@ class Topography(Mapping[str, BaseFeature]):
         self._spatial_supports.pop(feature_id, None)
         self._interface_patches.pop(feature_id, None)
         self._dry_reliefs.pop(feature_id, None)
+        self._wet_wall_contacts.pop(feature_id, None)
         self._remove_from_indexes(feature)
         self._children_of.pop(feature_id, None)
         self._parents_of.pop(feature_id, None)
@@ -3500,6 +3509,103 @@ class Topography(Mapping[str, BaseFeature]):
             region_id=region_id,
             max_cuts=max_cuts,
         )
+
+    def register_wet_wall_contact(
+        self,
+        feature_id: FeatureID,
+        *,
+        piece_id: int,
+        region_id: int,
+        max_cuts: int = 8,
+    ) -> WetWallContact:
+        """Register the reach of a selected incident wet region onto a shore.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered parent from a strict DFND query with positive-area
+            dry adjacency.
+        piece_id : int
+            Wet–dry piece from ``get_feature_face_contacts``.
+        region_id : int
+            Incident region of this feature on the selected piece.
+        max_cuts : int, default 8
+            Additional support planes per power cell, from 0 through 16.
+
+        Returns
+        -------
+        WetWallContact
+            The captured wet support, disk inside the reached portion of
+            the shore and incidence on a dry bank. An existing registration
+            of the same piece and region is returned directly.
+
+        Raises
+        ------
+        KeyError
+            The feature is absent from this registry.
+        ValueError
+            The capture or selection is invalid, or local reach is not certified.
+        ArithmeticError
+            The power cells fail to partition the wet carrier.
+
+        Examples
+        --------
+        >>> contact = topo.register_wet_wall_contact(  # doctest: +SKIP
+        ...     'POC-1', piece_id=piece, region_id=region)
+        """
+        if type(piece_id) is not int or type(region_id) is not int:
+            raise ValueError('Expected integer shore piece and region IDs')
+        if type(max_cuts) is not int or not 0 <= max_cuts <= 16:
+            raise ValueError('Expected an integer max_cuts from 0 through 16')
+        feature_support = self.get_feature_spatial_support(feature_id)
+        data = getattr(self, 'dfnd', None)
+        if (
+            not isinstance(feature_support, SpatialSupport)
+            or feature_support.kind != 'probe_center_region'
+            or data is None
+        ):
+            raise ValueError('Expected a captured DFND wet parent')
+        if data.dfn.query.dry_adjacency != 'positive_area':
+            raise ValueError(
+                'Wet-wall registration requires positive_area dry adjacency'
+            )
+        contacts = self._wet_wall_contacts.get(feature_id, ())
+        for contact in contacts:
+            if (contact.piece_id, contact.region_id) == (piece_id, region_id):
+                return contact
+
+        from topomt.dfnd.wet_wall_contacts import _wet_wall_contact
+
+        report = self.get_feature_local_beaches(
+            feature_id, piece_id=piece_id, region_id=region_id, max_cuts=max_cuts
+        )
+        contact = _wet_wall_contact(data, feature_support, report, piece_id, region_id)
+        self._wet_wall_contacts[feature_id] = (*contacts, contact)
+        return contact
+
+    def get_wet_wall_contacts(
+        self, feature_id: FeatureID
+    ) -> tuple[WetWallContact, ...]:
+        """Read saved wet-wall relations for a registered feature.
+
+        Parameters
+        ----------
+        feature_id : str
+            Current feature ID in this registry.
+
+        Returns
+        -------
+        tuple of WetWallContact
+            The relations in registration order, or an empty tuple.
+
+        Raises
+        ------
+        KeyError
+            The feature is absent from this registry.
+        """
+        if feature_id not in self._features:
+            raise KeyError(feature_id)
+        return self._wet_wall_contacts.get(feature_id, ())
 
     def get_feature_shore_reach(
         self, feature_id: FeatureID, *, piece_id: int | None = None, max_cuts: int = 8

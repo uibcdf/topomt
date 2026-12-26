@@ -1067,6 +1067,31 @@ display only. A [local decision](../dfnd/measurements.md#when-the-body-crosses-a
 leaves open how much area is covered and whether the probe can reach
 the same polygon from another tetrahedron.
 
+### Save a local wet-wall contact
+
+Choose one reached pair from a strict query with positive-area dry adjacency.
+Record the wet support, its incident dry bank and a disk on the shore that the
+probe occupies in the same placement.
+
+```python
+piece_id, region_id = reached_pairs[0]
+contact = groove.register_wet_wall_contact(
+    groove_id, piece_id=piece_id, region_id=region_id
+)
+(saved_contact,) = groove.get_wet_wall_contacts(groove_id)
+assert saved_contact == contact
+assert contact.support.context == contact.feature_support.context
+```
+
+The disk's area is π times `contact.radius_squared_nm2`. It proves positive
+reach at this location. For coverage over the entire polygon, use
+[`get_feature_shore_areas`](#how-much-surface-does-the-probe-cover). The two
+lists of atom IDs identify the supporting tetrahedra. Use the separate
+[wall atom measurement](#which-atoms-form-each-pocket-wall) for the curved
+surface that bounds the probe center. The [BenchLab controls](../benchlab/synthetic/local_exits_and_walls.md#register-a-local-wet-wall-contact)
+include tangency and a polygon that the same feature reaches from a more
+distant tetrahedron.
+
 ## What changes if the center moves through the whole pocket?
 
 Keep the same groove, probe and 74 polygons. Let the center move to

@@ -43,6 +43,10 @@ see :ref:`register a projected interface <register-a-projected-interface>`.
      - Common polygons incident on a strict DFND parent's carriers, the parent's passages and any associated mouth IDs.
    * - ``topography.get_feature_local_beaches(feature_id)``
      - Probe-body reach on wet–dry polygons by incident region of a strict DFND parent. Select a polygon or region with ``piece_id`` or ``region_id``. Includes strict placements, certified exclusions and unresolved cases.
+   * - ``topography.register_wet_wall_contact(feature_id, piece_id=..., region_id=...)``
+     - Save a certified positive-area disk on the shore, with the incident wet region and dry bank.
+   * - ``topography.get_wet_wall_contacts(feature_id)``
+     - Read the saved wet-wall relations of a feature.
    * - ``topography.get_feature_shore_reach(feature_id)``
      - Reach from the entire strict DFND parent. Retains local results, checks other tetrahedra for additional placements and tests for a common patch. Use ``piece_id`` for one shore.
    * - ``topography.get_feature_shore_areas(feature_id, piece_id=pid)``

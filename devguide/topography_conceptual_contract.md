@@ -164,6 +164,11 @@ checks the other carriers of the same finite parent and keeps the
 source of each reported placement. A shared patch needs its own
 witness. Both evaluations leave the feature registry, relations,
 atomic roles and center connectivity unchanged.
+An explicit [wet-wall registration](DFND/relief_and_interface_admission.md#local-wet-wall-contact)
+records a `reaches_shore` relation from a captured wet feature. The selected
+incident region certifies a disk on the common wet–dry polygon. The relation
+retains the dry bank and the original carrier atoms, separate from atomic
+wall and limiting-contact measurements. It adds no feature ID.
 The [coverage intervals](DFND/feature_shore_areas.md) refer to one
 polygon on that parent's mesh. The union counts shared patches once.
 The [whole-feature measurement](DFND/feature_shore_coverage.md) combines

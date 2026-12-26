@@ -221,6 +221,35 @@ other feature families unchanged. The
 checks triangular footprints, spectator support and both sides of
 a coincident face against exact witnesses.
 
+## Local wet-wall contact
+
+Use captured `shared_faces` connectivity and `positive_area` dry adjacency.
+Choose one wet feature, one structural shore piece and one incident local
+region. Reuse the strict local beach calculation. Its `reached` result
+certifies an interior point of the shore and a point inside the neighboring
+dry tetrahedron at a single admissible center placement. Separate the
+other decision states and reach from a different carrier of the feature.
+
+For probe center $x$, shore point $q$ and probe radius $r$, use the
+positive clearance bound $(r^2-\|x-q\|^2)/(2r)$. The certified disk radius
+is the minimum of that bound and half the distance to the closest polygon
+side line. Both bounds are applied in squared rational units. The exact
+disk area is π times the stored squared radius. This is a conservative
+subset of the covered shore for this placement. The curved wall, total
+beach area and molecular participant surface have separate measurements.
+
+`register_wet_wall_contact` returns a typed `reaches_shore` relation only
+after finding the dry carrier in one captured dry bank. The wet support and
+shore disk share the original source, frame, mesh and radius. The stored
+carrier atom IDs describe structural support. `get_wet_wall_contacts`
+reads the saved relations without re-evaluating the geometry. A rename
+updates the feature endpoint and a replacement or removal drops its
+registrations. Repeated registration of the same pair reuses the record.
+
+See the [independent controls](../../docs/content/benchlab/synthetic/local_exits_and_walls.md#register-a-local-wet-wall-contact)
+for reached, threshold, gap and remote-only cases. The shared-carrier test
+checks two different wet parents facing the same structural polygon.
+
 ## Registry lifecycle
 
 Reusing a captured patch returns its existing feature ID. Its
