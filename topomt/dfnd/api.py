@@ -181,6 +181,7 @@ def _run_dfnd(
     *,
     backend: Literal['auto', 'python', 'rust'] = 'auto',
     workers: int = 1,
+    wall_chemistry: Literal['hydrophobic_sites'] | None = None,
 ) -> tuple[DelaunayFlowNetwork, dict[str, Any]]:
     """Build the network and run the decomposition. Shared by the public entry points."""
     mesh_values: dict[str, Any] = {
@@ -229,8 +230,11 @@ def _run_dfnd(
             'query', query_values, query_defaults, query.to_dict()
         )
 
+    if wall_chemistry is not None and query.connectivity_policy != 'shared_faces':
+        raise ValueError('Wall chemistry requires shared_faces connectivity')
     network = DelaunayFlowNetwork(
         molecular_system,
+        wall_chemistry=wall_chemistry,
         **mesh_config.to_dict(),
     )
     result = network.get_topography(
@@ -263,6 +267,7 @@ def dfnd_to_topography(
     *,
     backend: Literal['auto', 'python', 'rust'] = 'auto',
     workers: int = 1,
+    wall_chemistry: Literal['hydrophobic_sites'] | None = None,
 ) -> Topography:
     """Run DFND and promote compatibility components into a ``Topography`` object.
 
@@ -270,6 +275,8 @@ def dfnd_to_topography(
     ``topography.dfnd`` object (see ``devguide/DFND/object_model.md``); the public
     top level holds only the promoted features. Direct calls to ``dfnd`` still
     return the raw-first dictionary used for method development and validation.
+    Optional wall chemistry preserves one full-graph assignment independently
+    of probe size. It has no effect on the DFND geometry or classification.
     """
     _warn_bare_length_args(
         probe_radius=probe_radius,
@@ -296,6 +303,7 @@ def dfnd_to_topography(
         connectivity_policy,
         backend=backend,
         workers=workers,
+        wall_chemistry=wall_chemistry,
     )
     return _topography_from_dfnd_result(molecular_system, network, result)
 

@@ -5,6 +5,7 @@ from fractions import Fraction as F
 
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
+from topomt.topography._face_contacts import _SurfacePair
 
 from .core.beach import _mean
 from .core.probe_regions import ProbeAtlas, along, dot, height, sub
@@ -20,7 +21,7 @@ from .identity import _digest
 from .opening_areas import _measurement
 
 
-def _areas(rows):
+def _areas(rows) -> _SurfacePair:
     """Sum both surfaces independently before outward binary64 conversion."""
     wall_lo = wall_hi = contact_lo = contact_hi = F(0)
     for (lo, hi), (inner, outer) in rows:
@@ -59,8 +60,8 @@ def _clipped_witnesses(atlas, cells):
     return witnesses
 
 
-def _measure(data, feature, *, include_contacts=False, topo=None):
-    """Stream wall areas, retaining one carrier at a time for optional contacts."""
+def _wall_support(data, feature, topo):
+    """Resolve the registered wet parent and any certified chamber half-space."""
     _, key = _checked_graph(data)
     network = data.network
     probe = data.dfn.query.probe_radius
@@ -78,6 +79,16 @@ def _measure(data, feature, *, include_contacts=False, topo=None):
         )
     if any(r <= 0 for r in atlas.radii):
         raise ValueError('Wall ownership requires positive expanded radii')
+    return key, mesh_key, atlas, link, clip, graph, comp, source
+
+
+def _measure(data, feature, *, include_contacts=False, topo=None):
+    """Stream wall areas, retaining one carrier at a time for optional contacts."""
+    key, mesh_key, atlas, link, clip, graph, comp, source = _wall_support(
+        data, feature, topo
+    )
+    network = data.network
+    probe = data.dfn.query.probe_radius
     if include_contacts and (probe <= 0 or any(r <= 0 for r in network.atom_radii)):
         raise ValueError('Physical contacts require positive atom and probe radii')
     selected = set(comp['region_ids'])

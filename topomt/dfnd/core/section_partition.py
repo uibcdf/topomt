@@ -116,8 +116,9 @@ def _hull(network, atlas):
     return tuple(coplanar), facets
 
 
-def _cells(atlas, hull):
-    for i in atlas.sites:
+def _cells(atlas, hull, *, sites=None):
+    """Build only requested cells, always clipping against every obstacle."""
+    for i in atlas.sites if sites is None else sites:
         center = atlas.xyz[i]
         adjacent = sorted(
             (j for j in atlas.sites if j != i),

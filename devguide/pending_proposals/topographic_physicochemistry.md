@@ -149,9 +149,11 @@ The [mapped issue](https://git.uibcdf.org/MolI/topomt/issues/151)
 remains open. The [wall profile](../DFND/feature_wall_areas.md#composition-on-the-measured-wall)
 and [installed checks](../DFND/notebook_laboratory_checkpoint.md#26-december-2026-wall-composition-on-registered-features)
 deliver a first public label reduction on registered wet parents and
-chambers. The synthetic control retains the original MolSysMT chemical
-result separately. General state-bound annotation, spatial patch
-connectivity, interfaces and viewer consumption remain open.
+chambers. The [next controls](../DFND/feature_wall_areas.md#reference-state-chemistry)
+bind the optional MolSysMT hydrophobic assignment to the full reference
+state and selected geometry. They distinguish connected wall patches at
+equal area. Other chemical definitions, polarity, interfaces and viewer
+consumption remain open.
 
 ## Original proposal delivery
 

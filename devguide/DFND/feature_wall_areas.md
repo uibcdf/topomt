@@ -26,7 +26,7 @@ separate the three populations and give the bounds under incomplete annotation.
 It keeps the capture ID, selected original index namespace, supporting
 region IDs, chamber relation where present and both per-atom area intervals.
 It drops the per-region geometric tables. No work or cache is added to
-detection. A detached profile continues to describe its original frame
+default detection. A detached profile continues to describe its original frame
 and feature ID across a rename or reload. Reacquire it for a current
 feature, changed geometry, radii or probe.
 
@@ -65,17 +65,17 @@ assignments to a point estimate.
   On the other, known coverage is zero, the conditional fraction is
   undefined and the possible fraction spans zero to one.
 
-### First chemical input
+### Reference-state chemistry
 
 The [executable control](../../docs/content/dfnd/examples/wall_sites.py)
 calls MolSysMT on complete propane and ethanol graphs in the reference
-state before selecting four carbon centers for DFND. The test uses
+state and maps matches to the four carbon centers selected for DFND. The test uses
 the MolSysMT checkout `942c8483cfcd`, its runtime version
 `0.23.0+1045.gbe9aadc06` and RDKit `2026.09.2`. The owner reports
 `smarts_hydrophobic_atoms`, chemical state 0 and two matched source
 indices, 1 and 7. The four centers present equal areas. The original
-chemical record and the independent TopoMT assignment both survive as
-outputs. The [example guard](../../tests/test_dfnd_documentation.py)
+chemical record and the TopoMT reduction both survive as outputs.
+The [example guard](../../tests/test_dfnd_documentation.py)
 checks the same half-wall under nm and pm defaults. The optional example
 introduces no runtime RDKit requirement for TopoMT.
 
@@ -86,9 +86,57 @@ and uses zero for several unknown scale entries. None supplies an
 atom-level polarity assignment on a clipped wall. MolSysMT's
 `physchem.get_polarity` is a group scale. Its hydrophobic site rule is
 an atomic match, whose complement includes a range of environments.
-Use a separately supported definition for polarity. Before general
-molecular use, test changes of state, missing chemistry, full-graph and
-selection identity, and whether the new state changes geometric inputs.
+Use a separately supported definition for polarity.
+
+With `wall_chemistry='hydrophobic_sites'`, the [receiver](../../topomt/topography/wall_chemistry.py)
+uses the same full, single-frame MolSysMT conversion as the mesh.
+Require the owner's full-source scope and complete graph evidence.
+Bind the reference state index and ID, element and isotope axis, typed
+attributes including null masks, bonds and completeness to an ordered
+chemical key. Bind selected IDs, coordinates and radii to a separate
+geometry key. A verified read reconstructs both keys using the original
+frame, selection and radius policy. A historical read uses the captured
+assignment. Neither runs site recognition again.
+
+The [chemical controls](../../tests/test_wall_chemistry.py) exchange the
+outer groups. This moves the matches from (1, 7) to (4, 10) while preserving
+the mesh, result and total fractions. They also change one bond, the
+reference state, the coordinates or the radius provider independently.
+An incomplete graph fails the requested recognition. A certified empty
+match has full coverage. The two matched sites of the original case give
+two separate patches. Other state selection policies remain open.
+
+## Connected wall patches
+
+The [patch reader](../../topomt/dfnd/wall_patches.py) intersects each
+requested site's power cell with the hull and any certified chamber
+half-space. Every other site still supplies a clipping plane. Each
+positive-area spherical piece has a strictly free side and a strictly
+blocked side inside that convex cell. Choose an interior blocked point.
+Rays from it cross the sphere once on their way to any free point.
+Projecting a path of free points onto the sphere stays in the cell.
+Conversely a path in its interior spherical patch can be moved a little
+outward along those rays. This pairs the open patches with strict free
+components, using the existing edge skeleton and wall integrals. Locate
+each free witness in the captured graph to select the requested owner.
+
+On a common facet the two powers coincide. A negative minimum and
+a positive vertex certify a separating arc of positive length in the
+facet interior. Follow the same free vertex on both sides. Convexity
+connects it towards the blocked side, and each free sector has a free
+vertex. Pairing arbitrary sectors of a polygon would connect unrelated
+pieces. Deduplicate pairs before taking connected components. IDs are
+local to one measurement. The contact areas follow the same directions
+on the original atoms and have no implied atomic-surface adjacency.
+
+[Controls](../../tests/test_feature_wall_patches.py) include a single atom
+with two pieces in one component, the two gate pockets, a third sphere
+obscuring a seam, exact tangency and the next representable radius.
+For both chambers the pairs (4, 5) and (4, 7) each present 5.4433 Å²
+and form one and two patches respectively. Check area intervals against
+the independent decomposition by resident tetrahedron. Restricting
+the requested sites saves cell construction. Full-hull clipping and
+large-system costs remain to be profiled before protein use.
 
 ## Acceptance protocol
 

@@ -16,6 +16,7 @@ from .relations import PartOf
 
 if TYPE_CHECKING:
     from .Topography import Topography
+    from .wall_chemistry import _BoundSites
 
 
 class _Share(TypedDict):
@@ -39,9 +40,7 @@ class _WallAtom(_SurfacePair):
     region_ids: tuple[int, ...]
 
 
-class WallComposition(TypedDict):
-    """Composition of the positive-area wall under one categorical assignment."""
-
+class _Composition(TypedDict):
     feature_id: str
     feature_type: str
     part_of: PartOf | None
@@ -51,7 +50,6 @@ class WallComposition(TypedDict):
     result_key: str
     component_key: str
     probe_radius: Any
-    method: Literal['supplied_atom_labels']
     label_source: str
     atoms: dict[int, _WallAtom]
     total: _Population
@@ -62,6 +60,23 @@ class WallComposition(TypedDict):
     source_attribution: dict[str, Any] | None
     wall_attribution: dict[str, Any]
     scientific_attribution: dict[str, Any]
+
+
+class WallComposition(_Composition):
+    """Composition of the positive-area wall under one categorical assignment."""
+
+    method: Literal['supplied_atom_labels']
+
+
+class HydrophobicWallComposition(_Composition):
+    """Area fractions with the original full-graph MolSysMT recognition record."""
+
+    method: Literal['molsysmt_hydrophobic_sites']
+    sites: dict[str, Any]
+    chemical_graph_key: str
+    chemical_state_id: Any
+    selected_atom_indices: tuple[int, ...]
+    source_check: Literal['historical', 'verified']
 
 
 def _share(part, other):
@@ -156,6 +171,12 @@ class FeatureWallProfile:
         view = topography.get_feature_wall_areas(feature_id)
         self._source_id = context.source_id
         self._source_indices = frozenset(map(int, context.atom_indices))
+        self._sites: _BoundSites | None = getattr(data.network, '_wall_sites', None)
+        if self._sites is not None and (
+            self._sites.source_id != context.source_id
+            or self._sites.indices != tuple(context.atom_indices)
+        ):
+            raise ValueError('The site assignment belongs to another input')
         self._identity = dict(
             feature_id=feature_id,
             feature_type=view['feature_type'],
@@ -237,11 +258,67 @@ class FeatureWallProfile:
             raise ValueError('Unknown source atom index in wall annotations')
         return self._composition(atom_labels, label_source)
 
+    def hydrophobic_composition(
+        self, *, current_system: Any = None
+    ) -> HydrophobicWallComposition:
+        """Measure the share of this wall matched by MolSysMT hydrophobic sites.
+
+        Parameters
+        ----------
+        current_system : molecular system, optional
+            Recheck the full reference graph and selected frame geometry
+            against this input. Omit to inspect the historical assignment.
+
+        Returns
+        -------
+        HydrophobicWallComposition
+            Matched and unmatched contributions plus the original assignment
+            with its state, method, versions and attribution. Unmatched atoms
+            have no implied polarity.
+
+        Raises
+        ------
+        ValueError
+            The capture lacks sites or the current input disagrees with it.
+
+        Examples
+        --------
+        >>> wall = topo.get_feature_wall_profile('POC-1')  # doctest: +SKIP
+        >>> row = wall.hydrophobic_composition(current_system=source)  # doctest: +SKIP
+        >>> row['labels']['match']['fraction_of_known']['wall']  # doctest: +SKIP
+        """
+        binding = getattr(self, '_sites', None)
+        if binding is None:
+            raise ValueError("Capture DFND with wall_chemistry='hydrophobic_sites'")
+        if current_system is not None:
+            binding.verify(current_system)
+        matches = set(binding.sites['hydrophobic_atom_indices'])
+        labels = {
+            i: 'match' if i in matches else 'unmatched' for i in self.wall_atom_indices
+        }
+        return self._composition(
+            labels,
+            binding.sites['method_definition'],
+            binding,
+            current_system is not None,
+        )
+
     @attributed('component_analysis')
-    def _composition(self, atom_labels, label_source):
+    def _composition(self, atom_labels, label_source, binding=None, verified=False):
         groups: dict[str, list[int]] = {
             name: [] for name in atom_labels.values() if name is not None
         }
+        assignment: dict[str, Any] = dict(method='supplied_atom_labels')
+        if binding is not None:
+            groups = {'match': [], 'unmatched': []}
+            assignment = dict(
+                method='molsysmt_hydrophobic_sites',
+                sites=deepcopy(binding.sites),
+                chemical_graph_key=binding.chemical_graph_key,
+                chemical_state_id=binding.state_id,
+                selected_atom_indices=binding.indices,
+                source_check='verified' if verified else 'historical',
+            )
         labeled, missing = [], []
         atoms = {}
         for i, row in self._atoms.items():
@@ -263,7 +340,7 @@ class FeatureWallProfile:
             )
         return dict(
             **deepcopy(self._identity),
-            method='supplied_atom_labels',
+            **assignment,
             label_source=label_source,
             atoms=deepcopy(atoms),
             total=deepcopy(self._total),

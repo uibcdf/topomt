@@ -6,11 +6,11 @@ from rdkit import Chem
 import topomt as tpm
 
 
-def measure_sites():
-    """Return the original MolSysMT assignment and the TopoMT composition."""
+def make_source(smiles='CCC.CCO.CCC.CCO'):
+    """Build the full chemical context of the four selected carbon atoms."""
     # Place the middle atoms of propane and ethanol at tetrahedral corners.
     # Coordinates are in angstroms. The other atoms supply chemical context.
-    molecule = Chem.MolFromSmiles('CCC.CCO.CCC.CCO')
+    molecule = Chem.MolFromSmiles(smiles)
     positions = Chem.Conformer(molecule.GetNumAtoms())
     corners = [(4, 4, 4), (4, -4, -4), (-4, 4, -4), (-4, -4, 4)]
     centers = [1, 4, 7, 10]
@@ -19,15 +19,19 @@ def measure_sites():
         positions.SetAtomPosition(i - 1, (x - 1.25, y + 0.88, z))
         positions.SetAtomPosition(i + 1, (x + 1.25, y + 0.88, z))
     molecule.AddConformer(positions)
-    source = msm.convert(molecule, to_form='molsysmt.MolSys')
-    sites = msm.physchem.get_hydrophobic_sites(
-        source, selection=centers, chemical_state='reference'
-    )
+    return msm.convert(molecule, to_form='molsysmt.MolSys')
+
+
+def measure_sites():
+    """Return the original MolSysMT assignment and the TopoMT composition."""
+    source = make_source()
+    centers = [1, 4, 7, 10]
     topo = tpm.get_topography(
         source,
         selection=centers,
         method='dfnd',
         connectivity_policy='shared_faces',
+        wall_chemistry='hydrophobic_sites',
         probe_radius=tpm.pyunitwizard.quantity(1.4, 'angstroms'),
         min_size=0,
         workers=1,
@@ -35,17 +39,8 @@ def measure_sites():
     )
     (feature_id,) = [fid for fid in topo if topo[fid].feature_type != 'mouth']
     profile = topo.get_feature_wall_profile(feature_id)
-    matches = set(sites['hydrophobic_atom_indices'])
-    labels = {
-        i: 'match' if i in matches else 'unmatched'
-        for i in sites['selected_atom_indices']
-    }
-    row = profile.composition(
-        labels,
-        label_source='MolSysMT smarts_hydrophobic_atoms, reference state',
-        source_id=topo.input_context.source_id,
-    )
-    return sites, row
+    row = profile.hydrophobic_composition(current_system=source)
+    return row['sites'], row
 
 
 if __name__ == '__main__':

@@ -42,6 +42,9 @@ def get_topography(
         Skip argument digestion when inputs have already been validated.
     **kwargs
         Method-specific parameters, such as a DFND probe_radius with length units.
+        For shared-face DFND, wall_chemistry='hydrophobic_sites' asks MolSysMT
+        to recognize sites on the full reference graph during capture.
+        Omit it to run geometry alone.
 
     Returns
     -------

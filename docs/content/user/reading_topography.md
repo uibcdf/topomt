@@ -685,6 +685,33 @@ uses only classified contributions. `possible_fraction` bounds the share
 of the entire wall if all or none of the unknown part belongs to the
 chosen label. See [definitions and a chemical example](../dfnd/measurements.md#wall-composition).
 
+For a system with complete chemical connectivity, ask for
+`wall_chemistry='hydrophobic_sites'` when calling `tpm.get_topography`
+with DFND and `connectivity_policy='shared_faces'`. Then use
+`profile.hydrophobic_composition(current_system=source)` to check the
+original graph and geometry before reading the saved matches. The
+[four-carbon example](../dfnd/measurements.md#same-geometry-different-chemical-neighbors)
+shows how neighbors outside the selection affect a match.
+
+### Do the atoms form one patch?
+
+Compare two neighbors in the middle ring with two atoms across the ring.
+Both pairs present 5.44 Å² of the left chamber's wall.
+
+```{code-block} python
+adjacent = topo.get_feature_wall_patches(left, [4, 5], source_id=profile.source_id)
+diagonal = topo.get_feature_wall_patches(left, [4, 7], source_id=profile.source_id)
+for result in (adjacent, diagonal):
+    print([p['atom_indices'] for p in result['patches']])
+```
+
+Atoms 4 and 5 form one continuous patch. Atoms 4 and 7 give two separate
+patches. An [exposed arc](../dfnd/measurements.md#connected-wall-patches)
+on the wall seen by the probe center connects two pieces. A single
+point of contact leaves them separate. To inspect a chemical selection,
+pass the atom indices in `row['labels']['match']['atom_indices']` from
+a hydrophobic composition of the same feature and source.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

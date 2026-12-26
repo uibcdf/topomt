@@ -324,6 +324,38 @@ class _SurfacePair(TypedDict):
     contact: _FreeArea
 
 
+class _WallPiece(_SurfacePair):
+    atom_index: int
+    free_witness_nm: list[str]
+
+
+class _WallPatch(_SurfacePair):
+    atom_indices: tuple[int, ...]
+    piece_ids: tuple[int, ...]
+
+
+class FeatureWallPatches(_SurfacePair):
+    """Connected portions of a measured center wall for selected source atoms."""
+
+    feature_id: FeatureID
+    feature_type: FeatureType
+    component_id: int
+    component_key: str
+    result_key: str
+    mesh_key: str
+    structure_index: int | None
+    source_id: str
+    probe_radius: Any
+    method: Literal['positive_arc_wall_patches']
+    part_of: PartOf | None
+    selected_atom_indices: tuple[int, ...]
+    pieces: dict[int, _WallPiece]
+    joins: tuple[tuple[int, int], ...]
+    patches: list[_WallPatch]
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class _AtomAreas(_SurfacePair):
     region_ids: list[int]
 

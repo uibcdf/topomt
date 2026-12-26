@@ -126,7 +126,14 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
         *,
         triangulation_provider: Literal['scipy', 'trux'] = 'scipy',
         trux_tie_policy: Literal['strict', 'symbolic'] = 'strict',
+        wall_chemistry: Literal['hydrophobic_sites'] | None = None,
     ):
+        if wall_chemistry is not None:
+            from topomt._private.arg_digestion.argument.wall_chemistry import (
+                digest_wall_chemistry,
+            )
+
+            digest_wall_chemistry(wall_chemistry)
         self.molecular_system = molecular_system
         self.mesh_config = DFNDMeshConfig(
             selection=selection,
@@ -159,21 +166,8 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             to_form='molsysmt.MolSys',
             structure_indices=frame_index,
         )
-        atom_indices = self._select_atoms(topo, self.selection, self.hydrogen_policy)
-
-        atom_coords = puw.get_value(
-            msm.get(topo, selection=atom_indices, coordinates=True),
-            to_unit='nm',
-        )[0]
-        atom_radii = puw.get_value(
-            msm.physchem.get_atomic_radius(
-                topo,
-                element='atom',
-                selection=atom_indices,
-                definition=radii_model,
-                syntax='MolSysMT',
-            ),
-            to_unit='nm',
+        atom_indices, atom_coords, atom_radii = self._selected_geometry(
+            topo, self.selection, self.hydrogen_policy, self.radii_model
         )
 
         self._initialize_geometry(atom_coords, atom_radii, atom_indices)
@@ -188,6 +182,10 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             radii_model=self.radii_model,
             molecular_system=msm.extract(topo, selection=atom_indices),
         )
+        if wall_chemistry is not None:
+            from topomt.topography.wall_chemistry import _capture_sites
+
+            self._wall_sites = _capture_sites(topo, self.input_context)
 
     @property
     def input_context(self) -> InputContext:
@@ -199,6 +197,24 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
             Read-only selected input, shared across probe queries.
         """
         return self._input_context
+
+    @staticmethod
+    def _selected_geometry(topo, selection, hydrogen_policy, radii_model):
+        """Use identical atom, frame and radius rules for capture and later checks."""
+        indices = DelaunayFlowNetwork._select_atoms(topo, selection, hydrogen_policy)
+        coords = msm.get(topo, selection=indices, coordinates=True)
+        radii = msm.physchem.get_atomic_radius(
+            topo,
+            element='atom',
+            selection=indices,
+            definition=radii_model,
+            syntax='MolSysMT',
+        )
+        return (
+            indices,
+            puw.get_value(coords, to_unit='nm')[0],
+            puw.get_value(radii, to_unit='nm'),
+        )
 
     @staticmethod
     def _select_atoms(topo, selection, hydrogen_policy):

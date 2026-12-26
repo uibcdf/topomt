@@ -74,6 +74,13 @@ of the whole wall. These are synthetic positional labels. The
 [composition calculation](../../../dfnd/measurements.md#wall-composition)
 also accepts labels obtained separately from molecular chemistry.
 
+## Same area, different connectivity
+
+In either original chamber the pairs (4, 5) and (4, 7) each account for
+5.44 Å² at a probe radius of 2.15 Å. The neighboring pair has one
+connected patch. The diagonal pair has two. The [executable example](../../../user/reading_topography.md#do-the-atoms-form-one-patch)
+checks the selected surface with all the other atoms still present.
+
 ## Independent check and replay
 
 Divide the known box at the middle ring before computing DFND. The

@@ -22,6 +22,7 @@ from topomt._private.arg_digestion.section_exits import _section_exit_arguments
 from topomt._private.arg_digestion.section_partition import _section_arguments
 from topomt._private.arg_digestion.shore_areas import _shore_arguments
 from topomt._private.arg_digestion.surface_passes import _surface_arguments
+from topomt._private.arg_digestion.wall_profile import _composition_arguments
 from topomt.features import (
     _FEATURE_PREFIXES,
     _FEATURE_TYPE_REGISTRY,
@@ -62,6 +63,7 @@ from ._face_contacts import (
     FeatureShoreCoverage,
     FeatureShoreReach,
     FeatureWallAreas,
+    FeatureWallPatches,
     SlabBoundary,
     SweptVolume,
 )
@@ -4080,6 +4082,51 @@ class Topography(Mapping[str, BaseFeature]):
         >>> row['coverage']['wall']['value']  # doctest: +SKIP
         """
         return FeatureWallProfile(self, feature_id)
+
+    @_composition_arguments
+    def get_feature_wall_patches(
+        self,
+        feature_id: FeatureID,
+        wall_atom_indices: Iterable[int] | None = None,
+        *,
+        source_id: str | None = None,
+    ) -> FeatureWallPatches:
+        """Find connected patches on the wall seen by the probe center.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered shared-face DFND wet parent or certified axial chamber.
+        wall_atom_indices : iterable of int, optional
+            Original atom indices to include. Omit to include every atom.
+            Other atoms still obstruct the probe. An empty list selects nothing.
+        source_id : str, optional
+            Check the occurrence recorded with a saved selection.
+
+        Returns
+        -------
+        FeatureWallPatches
+            Connected patches, their atomic pieces, positive-length joins
+            and both areas. A piece ID is local to this measurement.
+            A free witness identifies its wet side, away from the surface.
+
+        Raises
+        ------
+        ValueError
+            The source, atom selection or feature support is incompatible.
+        ArithmeticError
+            An atomic piece has ambiguous geometric ownership.
+
+        Examples
+        --------
+        >>> parts = topo.get_feature_wall_patches('CHM-1', [4, 5])  # doctest: +SKIP
+        >>> [p['atom_indices'] for p in parts['patches']]  # doctest: +SKIP
+        """
+        from topomt.dfnd.wall_patches import _wall_patches
+
+        return _wall_patches(
+            self, self.get_feature_by_id(feature_id), wall_atom_indices, source_id
+        )
 
     @_surface_arguments
     def get_feature_surface_passes(

@@ -312,6 +312,48 @@ attribution alongside the geometric reduction. It demonstrates the use
 of original indices across a selection. The artificial coordinates do
 not represent a stable assembly.
 
+Request `wall_chemistry='hydrophobic_sites'` on a `shared_faces` DFND
+calculation. MolSysMT recognizes sites once on the full reference
+chemical graph and restricts the matches to the captured selection.
+It requires complete connectivity. The profile keeps the method, patterns,
+state, software and attribution in `row['sites']`. A label supplied to
+`composition` remains a separate user assignment.
+
+```{code-block} python
+profile = topo.get_feature_wall_profile(feature_id)
+row = profile.hydrophobic_composition(current_system=source)
+print(row['labels']['match']['atom_indices'])
+```
+
+With `current_system`, TopoMT checks the full ordered chemical reference
+and the captured selection, coordinates and radii at the original frame.
+Swapping the neighboring groups in the example preserves the geometry
+and 50% fraction but moves the matches to 4 and 10. Verification rejects
+the old assignment on that graph. Omit `current_system` to read the
+historical record without running recognition again.
+
+## Connected wall patches
+
+`get_feature_wall_patches` measures the selected atoms on a strict wet
+parent or a registered axial chamber. Omit the selection to inspect all
+atoms. Atoms outside the selection still occlude the wall. Each entry in
+`pieces` represents a connected positive-area portion of one expanded
+atomic sphere, with a free witness in the feature. One atom can own
+several disjoint pieces in the same feature.
+
+On a shared power-cell polygon the two sites have equal power. An exposed
+arc requires both a strictly blocked point and a strictly free point.
+The minimum occurs at the nearest point to the center. A positive maximum
+occurs at a vertex. We join the pieces incident to the same free sector
+and keep a single pair of piece IDs in `joins` even if several arcs
+connect them. Point tangencies leave pieces separate.
+
+The connected groups in `patches` carry their piece and atom indices,
+wall area and corresponding atomic contact area. Connectivity refers to
+the probe-center wall. The projected areas on the original atoms may be
+spatially separate. The [two-chamber tube](../user/reading_topography.md#do-the-atoms-form-one-patch)
+holds area fixed while changing connectivity.
+
 ## Limiting contacts by atom
 
 Suppose the center is in the free region $C$. It has positive clearance
