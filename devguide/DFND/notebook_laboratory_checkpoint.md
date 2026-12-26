@@ -52,6 +52,65 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 chamber occupancy, repeated poses and group polarity
+
+This extends [delivery 5 of the static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+The wider route remains open. SciPy/Qhull stays the reference, with
+the same wet and dry rules, promotion policy and original measurements.
+
+* At `796d6432` the [user example](../../docs/content/user/reading_topography.md#how-does-a-pose-divide-between-chambers)
+  follows a 1 Å sphere through two registered chambers. Both the empty
+  and the occupied volumes add across the cut. The [buried-site control](resident_pose_evaluation.md#what-the-tube-measures)
+  accounts for the 66.50 Å³ difference between fixed-box and resident
+  volumes in the dry cells. Shared carriers in `separated_gates` can be
+  declined while keeping contacts. [Four poses on the same channel](resident_pose_evaluation.md#repeated-poses)
+  took 3.050 s directly and 1.524 s including one preparation.
+* At `e61a95d6` the [group scale study](feature_wall_areas.md#polarity-of-the-groups-facing-a-chamber)
+  shows two changes of order on synthetic ring labels, one from the
+  model and another from the weight. The wall profiles retain the
+  original values on the buried mesh. This is a developer experiment.
+  There is no default polarity or new public chemical classification.
+
+**Next.**
+
+1. Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) test the
+   ordered group map and coverage on a synthetic source with repeated
+   residue names, missing labels and an unchanged wall after a group
+   edit. Carry the explicit scale, weights, state, references and
+   historical versus verified reads through the same feature ID.
+2. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) decide
+   which spatial support should be held fixed for comparisons between
+   meshes. Use the two buried-site half-boxes to require invariance
+   of a separate fixed-domain observable. Keep the resident definition
+   available and retain abstention for competing supports.
+3. Test [route-local annotation](../provider_observations.md#where-does-the-limiting-chemistry-occur)
+   on rejoining and blind arms. Keep the route objective and endpoints
+   fixed and test ownership when resampling a path. Continue the
+   [synthetic family and support review](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+   before new protein measurements and matched comparisons.
+
+**Local verification.** Ixtlilton, `MolI_dev@3.14`, serial low-priority
+CPU, one numerical thread and 3 GiB address-space limit. Temporary
+build, caches and test outputs used private task scratch. No shared
+environment or provider installation changed.
+
+* **244 distinct source passes and one existing skip.** The graph,
+  input, DFND data, API, registry, attribution and developer protocol
+  checks passed 143. `nonresident_passage` still lacks an end-to-end
+  fixture. Center volumes, sections, profiles, chamber contacts and
+  wall areas passed 58. All six archived wall checks and the saved
+  14-provider replay passed separately. The last 46 passes included
+  31 pose and reader checks, five scale controls and ten previously
+  counted profile and chamber checks. Peak observed RSS was 505,040 KiB.
+* **60 installed passes** on `796d6432` covering wall chemistry, patches,
+  direct and prepared pose queries, chamber volume, the capacity reader
+  and DFND documentation. Elapsed 96.30 s, peak RSS 376,140 KiB.
+  The [offline build](documentation_checkpoint.md#chamber-occupancy-and-prepared-poses-2026-12-26)
+  also used this installation. Later changes affect study tools, checks
+  and developer records only. Ruff lint and formatting, project mypy
+  and 12 focused files with `--check-untyped-defs` passed. Full CI,
+  Python matrix and release qualification remain separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 chemistry, connected patches and aligned poses
 
 The [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -68,20 +127,12 @@ reference. No family, promotion, relation or default has changed.
   under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
   The [tube example](../../docs/content/user/reading_topography.md#what-does-a-separate-pose-occupy)
   fills 4.19 Å³ of 372.49 Å³. The channel and left chamber give four
-  pairs, the right chamber none. Only the channel has volume evidence
-  under this definition. Two gate pockets can share resident tetrahedra.
+  pairs, the right chamber none. At this revision only the channel
+  had volume evidence. Two gate pockets can share resident tetrahedra.
 
-**Next.** Use the same tube to define and independently test a local
-empty-space volume on each side of the certified cut. Include a ball
-crossing the cut and check additivity against the whole channel.
-Use `separated_gates` to test abstention where carrier ownership alone
-cannot define disjoint volumes. Keep whole-carrier semantics available.
-Check whether repeated poses can reuse a verified reference wall and
-empty-volume integral without carrying a previous participant's result.
-Under #151 select a separately justified polarity model. The complement
-of a hydrophobic match cannot supply that model. Keep both issues open
-and reconcile the [remaining synthetic work](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-before new protein measurements or matched third-party comparisons.
+The [next study](#26-december-2026-chamber-occupancy-repeated-poses-and-group-polarity)
+tested clipped occupancy, refusal on shared carriers, reference reuse
+and a separate group model for polarity.
 
 **Cost on the original tube.** Use the installed wheel, `MolI_dev@3.14`
 and one low-priority CPU on Ixtlilton. Capture and register as in the
@@ -98,7 +149,7 @@ on every round. Peak RSS for the process was 172,196 KiB.
 | Channel pose with `include_occupancy=False` | 244.03, 238.43, 246.58, 258.66 | 245.31 |
 | Channel pose including occupancy | 804.36, 787.38, 844.72, 827.06 | 815.71 |
 
-Each pose currently measures the reference wall again. These timings
+Each direct call measured the reference wall again. These timings
 cover a 12-atom fixture. They do not estimate protein throughput.
 
 **Verification.** Offline copy of `04efd3e1`. The two-pass `pip wheel`

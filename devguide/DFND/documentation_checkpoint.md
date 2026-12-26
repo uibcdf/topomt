@@ -16,6 +16,31 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Chamber occupancy and prepared poses 2026-12-26
+
+At `796d64328683b20ccd89522e8f8b0c58fb46898c` the
+[worked reader](../../docs/content/user/reading_topography.md#how-does-a-pose-divide-between-chambers)
+places a sphere in the left chamber, on the cut and in the right chamber.
+The [measurements chapter](../../docs/content/dfnd/measurements.md#pose-contacts-and-occupied-volume)
+and [BenchLab](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#how-the-cut-and-the-mesh-affect-occupancy)
+distinguish a carrier split by a plane, a carrier shared by two wet
+components and a denominator changed by dry support.
+
+Used a clean, disposable local copy and a single
+`setuptools.build_meta.build_wheel` call in `topomt-dev`. Installed
+`topomt-0.5.0+1186.g796d6432-py3-none-any.whl`, SHA-256
+`e04dae9b488f523ff454caa34af1ba558a6cafe94e6f06b0b604cd644ddcb18d`,
+with `--no-index --no-deps --no-compile` in an isolated target. The six
+changed runtime files matched their source bytes. Checked every loaded
+path before and after the [installed tests](notebook_laboratory_checkpoint.md#26-december-2026-chamber-occupancy-repeated-poses-and-group-polarity).
+
+Sphinx 9.2.0 loaded the wheel and passed `-b html -j 1 -W -q --keep-going`
+with notebook execution off in 123.94 s, peak RSS 520,924 KiB. The
+offline site verifier checked 611 pages and 299,464 local links. The
+chamber example anchor was present and the downloaded `wall_sites.py`
+matched the source. The installed test ran the new Python reader block.
+Live deployment and full notebook execution remain separate.
+
 ## Wall patches and pose evaluations 2026-12-26
 
 At `04efd3e1` the [reader](../../docs/content/user/reading_topography.md#do-the-atoms-form-one-patch)
