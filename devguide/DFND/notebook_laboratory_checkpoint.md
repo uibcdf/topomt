@@ -52,6 +52,81 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 chemistry, connected patches and aligned poses
+
+The [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+has new synthetic evidence for delivery 5. SciPy/Qhull remains the
+reference. No family, promotion, relation or default has changed.
+
+* `65712ade` binds [hydrophobic matches](feature_wall_areas.md#reference-state-chemistry)
+  to the original full chemical graph and selected geometry under
+  [#151](https://git.uibcdf.org/MolI/topomt/issues/151). An exchange of
+  chemical neighbors changes which two atoms match at the same 50%.
+  The [patch reader](feature_wall_areas.md#connected-wall-patches)
+  distinguishes one continuous surface from two at the same 5.44 Å².
+* `04efd3e1` adds [contacts and resident occupancy](resident_pose_evaluation.md)
+  under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+  The [tube example](../../docs/content/user/reading_topography.md#what-does-a-separate-pose-occupy)
+  fills 4.19 Å³ of 372.49 Å³. The channel and left chamber give four
+  pairs, the right chamber none. Only the channel has volume evidence
+  under this definition. Two gate pockets can share resident tetrahedra.
+
+**Next.** Use the same tube to define and independently test a local
+empty-space volume on each side of the certified cut. Include a ball
+crossing the cut and check additivity against the whole channel.
+Use `separated_gates` to test abstention where carrier ownership alone
+cannot define disjoint volumes. Keep whole-carrier semantics available.
+Check whether repeated poses can reuse a verified reference wall and
+empty-volume integral without carrying a previous participant's result.
+Under #151 select a separately justified polarity model. The complement
+of a hydrophobic match cannot supply that model. Keep both issues open
+and reconcile the [remaining synthetic work](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+before new protein measurements or matched third-party comparisons.
+
+**Cost on the original tube.** Use the installed wheel, `MolI_dev@3.14`
+and one low-priority CPU on Ixtlilton. Capture and register as in the
+[wall profile replay](#26-december-2026-wall-composition-on-registered-features).
+Prepare the example pose quantities once. Run the following operations
+in row order for four rounds, timing public calls with `perf_counter`
+after registration. Check the atom and pair identities and the fraction
+on every round. Peak RSS for the process was 172,196 KiB.
+
+| Operation | Four elapsed times in ms | Median in ms |
+| --- | --- | ---: |
+| Left chamber patches, atoms 4 and 5 | 20.73, 14.83, 15.84, 16.03 | 15.94 |
+| Left chamber patches, all sites | 51.74, 49.64, 50.62, 55.70 | 51.18 |
+| Channel pose with `include_occupancy=False` | 244.03, 238.43, 246.58, 258.66 | 245.31 |
+| Channel pose including occupancy | 804.36, 787.38, 844.72, 827.06 | 815.71 |
+
+Each pose currently measures the reference wall again. These timings
+cover a 12-atom fixture. They do not estimate protein throughput.
+
+**Verification.** Offline copy of `04efd3e1`. The two-pass `pip wheel`
+command rejected inconsistent version strings after versioningit rewrote
+the [tracked version file](../packaging_and_environments.md). Recreated
+that file from HEAD in scratch and called `setuptools.build_meta.build_wheel`
+once with the build interpreter in `topomt-dev`. Installed
+`0.5.0+1184.g04efd3e1` into a disposable target without dependency changes.
+Wheel SHA-256 `30f820373ca6c33f6d2c3dce739ae4e63a78602fe99c7753e3f3db2f4340f1f9`.
+All 16 changed runtime files matched their source bytes and loaded from
+the target. The [documentation checks](documentation_checkpoint.md#wall-patches-and-pose-evaluations-2026-12-26)
+used this installation.
+
+* **47 installed passes** across `test_wall_chemistry`,
+  `test_feature_wall_patches`, `test_feature_pose`, `test_dfnd_documentation`
+  and the chamber capacity reader. Wall time 25.03 s, peak 374,488 KiB.
+* **207 source regression passes, one skip.** An initial combined run
+  reached its 95 CPU-second cap. Three separate serial runs completed.
+  The first covered DFND graph and data, Topography input, registry
+  queries, API, attribution, reporting and comparison checks (143).
+  The existing `nonresident_passage` end-to-end example still lacks a
+  fixture. The second covered center volumes, section partitions, wall
+  profiles, chamber contacts and wall areas (58). The six archived wall
+  comparisons ran separately (6). No partial-run counts are included.
+* Ruff lint and formatting, the project mypy profile and nine focused
+  modules with `--check-untyped-defs` passed. Full CI, the Python matrix
+  and release packaging remain separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 wall composition on registered features
 
 `fbaea611` delivers a [reusable wall profile](feature_wall_areas.md#composition-on-the-measured-wall)
@@ -63,14 +138,9 @@ The [four-carbon control](../../docs/content/dfnd/measurements.md#same-geometry-
 checks the first separate MolSysMT assignment. TopoMT accepts supplied
 categorical labels. It does not infer general chemical character.
 
-**Next.** Keep [#151](../pending_proposals/topographic_physicochemistry.md)
-open. Bind a recorded assignment to its full chemical graph, method,
-state and selection. Test the same indices with changed chemistry,
-missing evidence and a change that affects the geometry. Test spatial
-connectivity of actual wall patches separately from atom adjacency.
-Use [#39](https://git.uibcdf.org/MolI/topomt/issues/39) for an independent
-pose's contacts and occupancy on analytic fixtures. Follow the
-[static delivery checks and transition to proteins](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+The [following implementation](#26-december-2026-chemistry-connected-patches-and-aligned-poses)
+adds the first state-bound assignment, connected surface control and
+independent pose measurements.
 
 **Cost of reuse.** On Ixtlilton with one low-priority CPU and
 `MolI_dev@3.14`, capture the original tube at 0.215 nm with

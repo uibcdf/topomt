@@ -16,6 +16,22 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Wall patches and pose evaluations 2026-12-26
+
+At `04efd3e1` the [reader](../../docs/content/user/reading_topography.md#do-the-atoms-form-one-patch)
+and [measurement chapter](../../docs/content/dfnd/measurements.md#connected-wall-patches)
+follow the same [tube](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#same-area-different-connectivity).
+The [wheel checks](notebook_laboratory_checkpoint.md#26-december-2026-chemistry-connected-patches-and-aligned-poses)
+execute both reader blocks. The full-graph chemical example runs with
+both nm and pm defaults and includes selection, source verification and
+the completed reduction. The downloadable Python file matched the tested bytes.
+
+Sphinx 9.2.0 loaded the wheel in a disposable local checkout using
+`topomt-dev`, `-b html -j 1 -W -q --keep-going` and notebook execution
+off. It passed in 93.82 s with 520,452 KiB peak RSS. The offline site
+verifier checked 611 pages and 299,455 local links. Confirmed the four
+new reader and method headings in the rendered HTML. No deployment.
+
 ## Wall composition 2026-12-26
 
 The [measurement chapter](../../docs/content/dfnd/measurements.md#wall-composition)
