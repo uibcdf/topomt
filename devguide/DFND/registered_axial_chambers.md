@@ -34,6 +34,57 @@ Copies and pickle preserve the records. Removal of a Chamber discards its
 edge. Removal or replacement of a channel or original Mouth with dependent
 chambers is rejected until those dependants have been removed.
 
+## Atom roles on both sides of the throat
+
+**26 December 2026 · [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) and
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180).** A registered
+chamber can be passed to `get_feature_wall_areas` or
+`get_feature_atom_contacts` at its original probe. The returned
+`part_of` relation identifies the child, channel, cut and incident Mouth.
+The channel keeps its component key and original local region IDs.
+An unregistered alternative remains an evaluation on its parent.
+
+Check the occurrence, mesh, probe, result key and registered supports before
+using the half-space. Recompute its reduced key in nm and convert the offset
+to lattice units. Intersect each solid power cell of a wet carrier with that
+closed half-space, dropping intersections of zero volume. A strictly free
+corner implies nearby free interior points. Conversely convex power attains
+its maximum at a vertex, so a cell without a free corner supplies no free
+volume. Label each free corner by the original wet region and select the
+channel's labels. Registration already certified one connected part on
+that side. A new cut or an unregistered chamber would need its own check.
+
+For the interior witness, let $q>0$ be the corner power and $s$ its
+directional derivative towards the clipped cell's vertex mean. A fraction
+$q/(2(q+|s|))$ of this segment stays strictly inside the cell and has
+power at least $q/2$ by convexity. This also works when a free vertex
+lies on the cut. The [wall integral](feature_wall_areas.md) and
+[limiting contacts](feature_atom_contacts.md) use the clipped facets,
+including the plane in the flux calculation. Only the exposed spherical
+patches count toward wall area. A row aggregates contributions from
+the same original region on that side. It makes no new connectivity
+claim about the intersection of that individual region with the cut.
+
+Use *atoms lining this chamber* for `wall_atom_indices` in this study.
+Every such atom has a positive-area patch. Point and curve contacts
+belong in `contactable_atom_indices` even with zero area. An atom
+supporting a carrier may be strictly buried. Leave `Chamber.atom_indices`
+unset and keep the original channel inventory. No change to other
+providers' lining definitions follows.
+
+The [six-chamber replay](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md)
+checks both sides on the original mesh, after adding four buried atoms
+and after moving only the central ring. The independent domains come
+from the ring coordinates. The checker reconstructs one connected
+region in each box, tests limiting contacts and sums oriented triangle
+fluxes per site. It uses the same exclusion model with a separate
+partition and integral. Check overlap within $10^{-12}$ nm² width
+for the center and atom areas. Symmetry gives an additional check on
+the original geometry. The terminal expanded spheres stop short of
+the middle plane and each middle atom contributes half on either side.
+The shifted control breaks that symmetry.
+
 ## Static acceptance panel
 
 | Control | Accepted interpretation |

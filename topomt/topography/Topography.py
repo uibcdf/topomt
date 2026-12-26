@@ -4014,8 +4014,8 @@ class Topography(Mapping[str, BaseFeature]):
         Parameters
         ----------
         feature_id : str
-            Registered wet parent from a captured DFND calculation with
-            ``connectivity_policy='shared_faces'``.
+            Registered wet parent or certified axial Chamber from a captured
+            DFND calculation with ``connectivity_policy='shared_faces'``.
 
         Returns
         -------
@@ -4027,6 +4027,8 @@ class Topography(Mapping[str, BaseFeature]):
             An unresolved area has no estimate. Empty areas are exact zeros.
             Atom entries require a two-dimensional wall patch. A missing
             atom could still have a point or curve contact.
+            For a Chamber, ``part_of`` identifies its cut and parent. Each
+            original region ID contributes only on the chamber side.
 
         Raises
         ------
@@ -4044,7 +4046,7 @@ class Topography(Mapping[str, BaseFeature]):
         feature = self.get_feature_by_id(feature_id)
         from topomt.dfnd.wall_areas import _feature_wall_areas
 
-        return _feature_wall_areas(getattr(self, 'dfnd', None), feature)
+        return _feature_wall_areas(self, feature)
 
     @_surface_arguments
     def get_feature_surface_passes(
@@ -4323,7 +4325,8 @@ class Topography(Mapping[str, BaseFeature]):
         Parameters
         ----------
         feature_id : str
-            Registered DFND wet parent with ``connectivity_policy='shared_faces'``.
+            Registered DFND wet parent or certified axial Chamber with
+            ``connectivity_policy='shared_faces'``.
 
         Returns
         -------
@@ -4337,6 +4340,9 @@ class Topography(Mapping[str, BaseFeature]):
             their defining rational point or chord in nm. The two areas
             follow :meth:`get_feature_wall_areas`. The calculation assumes
             a probe already in the feature, including an enclosed void.
+            For a Chamber, read ``part_of`` for its parent and cut. Support
+            requires free volume in that chamber. A shared region ID can
+            contribute different contacts on the two sides.
 
         Raises
         ------
@@ -4355,7 +4361,7 @@ class Topography(Mapping[str, BaseFeature]):
         feature = self.get_feature_by_id(feature_id)
         from topomt.dfnd.atom_contacts import _feature_atom_contacts
 
-        return _feature_atom_contacts(getattr(self, 'dfnd', None), feature)
+        return _feature_atom_contacts(self, feature)
 
     def get_feature_depth_profile(self, feature_id: FeatureID) -> FeatureDepthProfile:
         """Measure depth to the nearest exterior opening of a strict DFND feature.

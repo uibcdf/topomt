@@ -6,6 +6,10 @@
 The [public example](../../docs/content/user/reading_topography.md#which-atoms-can-the-probe-touch)
 uses the same inputs as the [limiting contact study](limiting_contacts.md).
 
+The [registered chamber extension](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat)
+applies these roles after clipping to the child's side of a certified throat.
+The protocol below establishes the parent control.
+
 ## Acceptance protocol
 
 Fix one registered wet parent of a captured `shared_faces` calculation.

@@ -193,15 +193,18 @@ mouth. The evaluation leaves `Mouth.area` and the parent relations intact.
 
 The [wall measurement](DFND/feature_wall_areas.md) separates the
 probe-center wall from the corresponding area on the original atoms.
-Both belong to one parent at one probe radius. Use the source indices
+Both belong to the selected wet support at one probe radius. Use the source indices
 in its `atoms` table for sites with a surface patch. Preserve the
 original carrier `atom_indices`. The [atom contact measurement](DFND/feature_atom_contacts.md)
 adds points and curves with zero area. Read `support_atom_indices`
 for carrier vertices, `wall_atom_indices` for positive-area patches
 and `contactable_atom_indices` for all possible limiting contacts.
 These on-demand selections leave the original feature, its candidate
-lists and the default calculation unchanged. Keep the convention for
-the unqualified term *lining atoms* under review.
+lists and the default calculation unchanged. For a [registered axial chamber](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat),
+its `part_of` relation identifies the oriented cut. Count each carrier
+with free volume on that side. Use *atoms lining this chamber* for
+positive-area wall atoms on that support. Define the term separately
+when reading a different method.
 
 A [center volume](DFND/feature_center_volume.md) belongs to the
 registered wet parent at its probe radius. Sum disjoint local regions

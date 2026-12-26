@@ -62,9 +62,9 @@ see :ref:`register a projected interface <register-a-projected-interface>`.
    * - ``topography.get_feature_opening_areas(feature_id)``
      - Free probe-center area on the hull for a strict DFND parent, each physical opening and its connected face patches. Includes openings without a registered mouth.
    * - ``topography.get_feature_wall_areas(feature_id)``
-     - Curved probe-center wall and corresponding atomic contact area of a strict DFND parent. Includes bounds, contributions by source atom and local region, and the original carrier indices.
+     - Curved probe-center wall and corresponding atomic contact area of a strict DFND parent or registered axial chamber. Includes bounds, contributions by source atom and local region, and the original carrier indices.
    * - ``topography.get_feature_atom_contacts(feature_id)``
-     - Source indices for support, wall patches and limiting contacts of one strict DFND parent. Includes points and curves of zero area, plus one representative probe center and point on the atom per contact region.
+     - Source indices for support, wall patches and limiting contacts of a strict DFND parent or registered axial chamber. Includes points and curves of zero area, plus one representative probe center and point on the atom per contact region.
    * - ``topography.get_boundary_passage(side_a, side_b, by='atom')``
      - Passage inside the finite hull between two groups of source atoms or free patches. Returns common owners and the openings of all components touching either side.
    * - ``topography.get_point_passage(start, end)``

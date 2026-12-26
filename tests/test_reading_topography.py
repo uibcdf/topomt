@@ -268,6 +268,11 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     relations = topo.get_part_of_relations(parent.feature_id)
     assert {r.child_id for r in relations} == {namespace['left'], namespace['right']}
     assert all(r.parent_support == support for r in relations)
+    roles = registration.split('### Which atoms line each chamber?', 1)[1]
+    block = roles.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert namespace['common_wall'] == [4, 5, 6, 7]
+    assert namespace['left_roles']['part_of'].parent_id == parent.feature_id
 
 
 def test_chamber_reader_keeps_the_volume_in_dispute():

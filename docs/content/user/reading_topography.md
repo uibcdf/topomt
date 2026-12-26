@@ -628,6 +628,32 @@ matched-ring throat separating two connected regions with one original mouth
 each. Remove dependent chambers before removing or replacing their channel or
 original mouths.
 
+### Which atoms line each chamber?
+
+Use the two chamber IDs from the previous example. Here an atom **lines**
+a chamber if it contributes a patch of positive area to the wall seen by
+the probe center in that chamber. The two chambers can share an atom and
+touch different parts of its surface.
+
+```{code-block} python
+left_roles = topo.get_feature_atom_contacts(left)
+right_roles = topo.get_feature_atom_contacts(right)
+common_wall = sorted(
+    set(left_roles['wall_atom_indices']) & set(right_roles['wall_atom_indices'])
+)
+print(common_wall)
+print(left_roles['part_of'].parent_id, left_roles['contact']['area'])
+```
+
+At 2.15 Å the common wall atoms are the middle ring, indices 4–7. The
+left chamber touches about 7.77 Å² on the original atoms. To reproduce
+the geometry with [four buried atoms](../benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md),
+inspect `support_atom_indices` as well. Those extra atoms appear in
+both support lists and cannot be touched from either chamber.
+`contactable_atom_indices` also includes atoms reachable at a single
+point or along a curve. For [areas alone](../dfnd/measurements.md#curved-walls-and-atomic-contact),
+use `topo.get_feature_wall_areas(left)`.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

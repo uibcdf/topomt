@@ -5,10 +5,57 @@ from fractions import Fraction as F
 from topomt import pyunitwizard as puw
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 
-from .core.probe_regions import dot, sub
+from .core.probe_regions import dot, height, sub
 from .core.section_partition import integer_plane, opposite
 from .feature_section_partition import _feature_section_partition
 from .identity import _digest
+
+
+def _chamber_key(parent_key, half_space):
+    return _digest('axial-chamber-v1', (parent_key, half_space))
+
+
+def _chamber_clip(topo, child, result_key, mesh_key):
+    """Recover only the oriented half-space admitted for this occurrence."""
+    links = topo.get_part_of_relations(child.feature_id)
+    if len(links) != 1 or links[0].child_id != child.feature_id:
+        raise ValueError('A chamber needs one captured containment relation')
+    (link,) = links
+    parent = topo.get_feature_by_id(link.parent_id)
+    context = link.child_support.context
+    data = topo.dfnd
+    if (
+        data.input_context is None
+        or context.source_id != data.input_context.source_id
+        or context.structure_index != data.input_context.structure_index
+        or context.geometry_key != mesh_key
+        or context.result_key != result_key
+        or context.probe_radius_nm != data.dfn.query.probe_radius
+        or child.source_id != link.child_support.key
+        or parent.source_id != link.parent_support.key
+        or parent.feature_type != 'channel'
+        or link.side not in ('negative', 'positive')
+        or any(
+            support.context != context
+            or topo.get_feature_spatial_support(fid) != support
+            for fid, support in (
+                (link.child_id, link.child_support),
+                (link.parent_id, link.parent_support),
+                (link.mouth_id, link.mouth_support),
+            )
+        )
+    ):
+        raise ValueError('The chamber and channel must share the captured support')
+    normal = tuple(map(F, link.normal))
+    plane = integer_plane(normal, dot(normal, tuple(map(F, link.position_nm))))
+    if link.side == 'positive':
+        plane = opposite(plane)
+    if (
+        _chamber_key(link.parent_support.key, plane) != link.child_support.key
+        or height(plane, tuple(map(F, link.core_witness_nm))) >= 0
+    ):
+        raise ValueError('The oriented cut disagrees with the chamber support')
+    return parent, link, plane
 
 
 def _unmeasured_axial_chambers(reason):
@@ -103,9 +150,7 @@ def _axial_chambers(access, axis, capacity, backend):
                 'dfnd',
                 context,
                 'probe_center_region',
-                _digest(
-                    'axial-chamber-v1', (access.parent['component_key'], half_space)
-                ),
+                _chamber_key(access.parent['component_key'], half_space),
             )
             if context is not None
             else UnavailableSpatialSupport(reason='not_captured')

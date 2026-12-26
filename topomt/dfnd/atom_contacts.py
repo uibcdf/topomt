@@ -1,4 +1,4 @@
-"""Read support, patches and limiting probe contacts from one wet parent."""
+"""Read support, patches and limiting contacts on a wet parent or chamber."""
 
 from collections import defaultdict
 from fractions import Fraction as F
@@ -36,9 +36,12 @@ def _witness(atlas, source, radii, i, hit):
 
 
 @attributed('component_analysis')
-def _feature_atom_contacts(data, feature):
-    view, atlas, contacts = _measure(data, feature, include_contacts=True)
-    source = list(map(int, data.network.atom_indices_map))
+def _feature_atom_contacts(topo, feature):
+    view, atlas, contacts = _measure(
+        getattr(topo, 'dfnd', None), feature, include_contacts=True, topo=topo
+    )
+    network = topo.dfnd.network
+    source = list(map(int, network.atom_indices_map))
     support: dict[int, list[int]] = defaultdict(list)
     touched: dict[int, dict[int, int]] = defaultdict(dict)
     for rid, region in view['regions'].items():
@@ -50,9 +53,11 @@ def _feature_atom_contacts(data, feature):
             if idx not in region['atoms']:
                 region['atoms'][idx] = _areas([])
             region['atoms'][idx].update(
-                _witness(atlas, source, data.network.atom_radii, i, hit)
+                _witness(atlas, source, network.atom_radii, i, hit)
             )
-    if feature.atom_indices is None or sorted(support) != sorted(feature.atom_indices):
+    if 'part_of' not in view and (
+        feature.atom_indices is None or sorted(support) != sorted(feature.atom_indices)
+    ):
         raise ValueError('Feature atom support disagrees with its wet carriers')
 
     atoms = {}

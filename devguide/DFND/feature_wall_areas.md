@@ -6,6 +6,10 @@
 `255a498c`. Keep the [three atom roles](wet_feature_delivery.md#which-boundary-atoms-belong-to-this-finding)
 and the [earlier limiting-contact study](limiting_contacts.md) distinct.
 
+The [two-chamber extension](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat)
+measures each side of a certified cut and checks that the two surfaces
+recover the parent totals. The cut itself contributes no atomic area.
+
 ## Acceptance protocol
 
 Use a captured `shared_faces` parent. Fix the original support, exact

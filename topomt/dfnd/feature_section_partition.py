@@ -10,11 +10,11 @@ from topomt._ackredit import attributed
 
 from ._anchor import _coordinates_nm, locate_anchor
 from ._component_graph import _partition
-from .core._homogeneous import cartesian, homogeneous
+from .core._homogeneous import cartesian
 from .core.opening_area import _planar_integrals
 from .core.probe_regions import _cap
-from .core.region_volume import _facets, _partition_integrals, _power_parts
-from .core.section_partition import SectionAtlas, plane_value, solid_clip
+from .core.region_volume import _partition_integrals
+from .core.section_partition import SectionAtlas, _CarrierPartition, plane_value
 from .face_contacts import _checked_graph
 from .feature_depth import _parent
 from .feature_volume import _outward, _wet_carriers
@@ -91,44 +91,14 @@ def _intersection(expected, measured):
 def _with_volumes(geometry, data, graph, component, parts, sectors):
     atlas = geometry.atlas
     selected = set(component['region_ids'])
-    measured = defaultdict(dict)
+    measured: dict[int, dict[int, tuple[F, F]]] = defaultdict(dict)
     for _, ids, _, members in _wet_carriers(data.network, graph, component):
-        support = atlas.support(ids)
-        powers = list(_power_parts(atlas, ids, graph, members, support=support))
-        whole, _ = _partition_integrals(atlas, powers, members)
-        old_owners = {
-            support.locate(
-                tuple(F(v) * atlas.scale for v in graph['nodes'][rid]['witness_nm'])
-            ): rid
-            for rid in members
-        }
+        carrier = _CarrierPartition(atlas, ids, graph, members)
+        whole, _ = _partition_integrals(atlas, carrier.powers, members)
         by_region = defaultdict(list)
         for planes, side, first in sectors:
-            clipped = []
-            labels_seen = set()
-            for site, _, facets, _, _ in powers:
-                faces = [tuple(homogeneous(p) for p in face) for _, face in facets]
-                rings = faces
-                for plane in planes:
-                    rings = solid_clip(rings, plane)
-                    if not rings:
-                        break
-                if not rings:
-                    continue
-                vertices = {cartesian(p) for face in rings for p in face}
-                labels = {
-                    p: (
-                        old_owners[support.locate_free(p)],
-                        side.locate(p, site) + first,
-                    )
-                    for p in vertices
-                    if atlas.power(p, site) > 0
-                }
-                labels_seen.update(labels.values())
-                cut_facets = list(
-                    _facets(vertices, [p for p, _ in facets] + list(planes))
-                )
-                clipped.append((site, vertices, cut_facets, labels, []))
+            clipped = list(carrier.clipped(planes, side=side, first=first))
+            labels_seen = {k for _, _, _, labels, _ in clipped for k in labels.values()}
             bounds, _ = _partition_integrals(atlas, clipped, labels_seen)
             for (rid, part), pair in bounds.items():
                 if rid in selected:
@@ -237,7 +207,7 @@ def _feature_section_partition(
     portals = {}
     selected = None
     selected_witness = section.locate_free(scaled)
-    adjacency = {i: set() for i in parts}
+    adjacency: dict[int, set[int]] = {i: set() for i in parts}
     for i, witness in enumerate(section.pieces):
         a, b = (
             side.locate(witness) + off for side, off in zip(sides, offsets, strict=True)

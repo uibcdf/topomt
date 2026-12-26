@@ -4,6 +4,8 @@ from typing import Any, Literal, NotRequired, TypedDict
 
 from topomt.features.BaseFeature import FeatureID, FeatureType
 
+from .relations import PartOf
+
 
 class _ContactCell(TypedDict):
     atom_indices: list[int]
@@ -345,6 +347,7 @@ class FeatureWallAreas(_SurfacePair):
     structure_index: int | None
     probe_radius: Any
     method: Literal['spherical_power_edge_flux']
+    part_of: NotRequired[PartOf]
     atoms: dict[int, _AtomAreas]
     regions: dict[int, _RegionAreas]
     source_attribution: dict[str, Any] | None
@@ -423,6 +426,7 @@ class FeatureAtomContacts(_SurfacePair):
     structure_index: int | None
     probe_radius: Any
     method: Literal['power_cell_limiting_contacts']
+    part_of: NotRequired[PartOf]
     support_atom_indices: list[int]
     wall_atom_indices: list[int]
     contactable_atom_indices: list[int]

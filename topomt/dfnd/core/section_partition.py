@@ -14,6 +14,7 @@ from ._homogeneous import (
 )
 from .mesh_seams import boundary_faces
 from .probe_regions import Partition, ProbeAtlas, _cap, dot, sub
+from .region_volume import _facets, _power_parts
 
 
 def integer_plane(normal, offset):
@@ -33,6 +34,44 @@ def solid_clip(faces, plane):
     if not faces or all(plane_value(plane, p) >= 0 for face in faces for p in face):
         return ()
     return _cut_faces(faces, plane)
+
+
+class _CarrierPartition:
+    """Clip a checked carrier and recover original wet IDs at new vertices."""
+
+    def __init__(self, atlas, ids, graph, members):
+        self.atlas = atlas
+        self.support = atlas._build(ids)
+        self.powers = list(
+            _power_parts(atlas, ids, graph, members, support=self.support)
+        )
+        self.owners = {
+            self.support.locate(
+                tuple(F(v) * atlas.scale for v in graph['nodes'][rid]['witness_nm'])
+            ): rid
+            for rid in members
+        }
+
+    def clipped(self, planes, *, side=None, first=0):
+        """Optionally refine each original ID by its connected section part."""
+        for site, _, facets, _, _ in self.powers:
+            rings = [tuple(homogeneous(p) for p in face) for _, face in facets]
+            for plane in planes:
+                rings = solid_clip(rings, plane)
+                if not rings:
+                    break
+            if not rings:
+                continue
+            vertices = {cartesian(p) for face in rings for p in face}
+            labels = {}
+            for p in vertices:
+                if self.atlas.power(p, site) > 0:
+                    rid = self.owners[self.support.locate_free(p)]
+                    labels[p] = (
+                        rid if side is None else (rid, side.locate(p, site) + first)
+                    )
+            active = [p for p, _ in facets] + list(planes)
+            yield site, vertices, list(_facets(vertices, active)), labels, []
 
 
 def opposite(plane):
@@ -64,7 +103,7 @@ def _hull(network, atlas):
         for face, plane in atlas.planes(ids).items():
             incidence[face].append(plane)
     hull, _ = boundary_faces(atlas, incidence)
-    coplanar = defaultdict(set)
+    coplanar: dict[tuple, set[tuple]] = defaultdict(set)
     for face in hull:
         n, b = incidence[face][0]
         coplanar[integer_plane(n, b)].update(atlas.xyz[i] for i in face)
@@ -168,7 +207,7 @@ class SectionAtlas:
 
     def arrangement(self, planes):
         """Split only surviving sectors and retain each finite free skeleton."""
-        sectors = {(): (self.facets, self.cells)}
+        sectors: dict[tuple[int, ...], tuple] = {(): (self.facets, self.cells)}
         for plane in planes:
             divided = {}
             for signs, (hull, cells) in sectors.items():

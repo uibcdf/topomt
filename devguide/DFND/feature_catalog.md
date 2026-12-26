@@ -114,8 +114,10 @@ patch with its original atom and incident wet region. A contributing
 atom can lie outside the carrier. Keep these measurements separate
 from carrier membership and point or curve contacts.
 The [atom contact reader](feature_atom_contacts.md) recovers all three
-roles for one parent. It keeps one representative tangency for each
-incident region and atom. No extra feature or relation follows.
+roles for one parent or [registered axial chamber](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat).
+It keeps one representative tangency for each incident region and atom.
+The chamber record returns its existing containment relation. Reading
+the wall adds no feature or relation.
 The [local beach reader](local_beach_existence.md) records probe-body
 reach by incident region and shore. A positive witness gives the parent
 a placement. It creates neither a mouth nor a new child.

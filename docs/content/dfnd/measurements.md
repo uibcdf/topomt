@@ -33,7 +33,7 @@ connectivity and interpretation.
 | `topography.infer_feature_wall_separators(feature_id, normal, layers)` | Separator candidates proposed from positive-area wall atoms. A resolved candidate can expose local wall-pass motifs with geometric and wet-region support. [Example](../user/reading_topography.md#find-the-wall-from-two-basin-tracks). |
 | `topography.get_feature_axial_capacity(feature_id)` | On an axis supported by matching transverse atom rings, locate clearance peaks and certify adjacent throat capacities, with native pass and fail witnesses. [Example](../user/reading_topography.md#locate-a-chamber-peak-and-the-throat-between-chambers). |
 | `topography.get_feature_axial_capacity(feature_id, include_chambers=True)` | Two connected clipped chamber motifs with individual spatial references, volume fractions, original opening support and the free area of their shared interior portal. [Example](../user/reading_topography.md#measure-the-two-chambers-at-the-captured-probe). |
-| `topography.get_feature_atom_contacts(feature_id)` | Support atoms, wall atoms and all atoms the probe can touch from this parent, including contacts of zero area. |
+| `topography.get_feature_atom_contacts(feature_id)` | Support atoms, wall atoms and all atoms the probe can touch from a wet parent or a registered axial chamber, including contacts of zero area. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
 | `topography.get_feature_shore_areas(feature_id, piece_id=pid)` | How much of one wet–dry polygon the probe covers from the same feature, including shared coverage. |
@@ -193,9 +193,9 @@ atoms touched by the probe requires separate geometry.
 
 ## Curved walls and atomic contact
 
-For a registered `shared_faces` parent, call
+For a registered `shared_faces` parent or one of its certified axial chambers, call
 `get_feature_wall_areas(feature_id)` to follow the boundary inside
-the hull. Start with a probe center in one of the parent's free regions.
+the hull. Start with a probe center in the selected feature.
 As the gap to atom $i$ tends to zero, the center approaches a position
 $x$ on the sphere of radius $\rho_i=R_i+p$ around atom center $a_i$.
 The probe touches the atom in the limit at
@@ -261,13 +261,14 @@ atom $i$ form the set
 $$L_i(C)=\{x\in\overline C:\|x-a_i\|=R_i+p\}.$$
 
 Call `get_feature_atom_contacts(feature_id)` on a captured `shared_faces`
-wet parent with distinct atomic centers and positive atom and probe radii.
+wet parent or a registered axial chamber. The calculation requires distinct
+atomic centers and positive atom and probe radii.
 The [pocket example](../user/reading_topography.md#which-atoms-can-the-probe-touch)
 shows three selections of original atom indices.
 
 | Selection | Membership rule |
 | --- | --- |
-| `support_atom_indices` | Vertex of a tetrahedron containing a region of this parent. |
+| `support_atom_indices` | Vertex of a tetrahedron containing positive free volume of this feature. |
 | `wall_atom_indices` | $L_i$ contains a patch of positive area. |
 | `contactable_atom_indices` | $L_i$ contains at least one point. |
 
@@ -278,6 +279,17 @@ records the highest dimension present. The possibilities are `excluded`
 regions from which contact is possible. The two lists may differ.
 Only patches contribute to the two [areas](#curved-walls-and-atomic-contact).
 Every area keeps its own precision status.
+
+For a [registered axial chamber](../user/reading_topography.md#which-atoms-line-each-chamber),
+both area and contact queries return the `part_of` relation. The component
+key identifies the channel. The child support identifies the intersection
+of the channel with the selected side of its throat plane. DFND clips
+each power cell to that side before assigning free vertices and measuring
+the curved surface. A carrier touching the cut only along its boundary
+contributes zero volume on the other side. The flat cut adds no atomic wall.
+The two children can retain the same original region ID. Each row describes
+its own portion and gives a free witness inside that portion. Add the areas
+across the two sides and take the union of the atom IDs when counting atoms.
 
 For each local region DFND examines the power cells of the expanded
 atoms. Inside a cell owned by $j$, clearance to $j$ suffices to check

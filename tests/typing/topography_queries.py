@@ -109,6 +109,10 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(walls['regions'][0]['atom_indices'], list[int])
     assert_type(walls['regions'][0]['witness_nm'], list[str])
     roles = topo.get_feature_atom_contacts('POC-1')
+    if 'part_of' in roles:
+        assert_type(roles['part_of'].child_id, str)
+    if 'part_of' in walls:
+        assert_type(walls['part_of'].parent_id, str)
     assert_type(roles['support_atom_indices'], list[int])
     assert_type(roles['atoms'][1]['dimension'], int | None)
     assert_type(roles['regions'][0]['atoms'][1]['limit_nm'], list[str] | None)

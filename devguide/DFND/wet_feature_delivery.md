@@ -31,7 +31,9 @@ The [center volume](feature_center_volume.md), optional
 [free area of exterior openings](feature_opening_areas.md),
 [wall and atomic contact areas](feature_wall_areas.md) and
 [limiting atom contacts](feature_atom_contacts.md) are available
-by feature ID on captured `shared_faces` parents. The
+by feature ID on captured `shared_faces` parents. The two wall and contact
+queries also accept [registered axial chambers](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat).
+The
 [center-volume balance](center_volume_balance.md) covers the entire
 selection, including hidden components.
 Read the [architecture](#architecture-and-responsibilities) and
@@ -200,8 +202,9 @@ enrichments because a carrier can support more than one component.
 Use the [three observations already planned](strict_contact_contract.md#which-atoms-line-the-component)
 and [tested on small systems](limiting_contacts.md) as the starting point
 for the reader. The [public reader](feature_atom_contacts.md) gives
-explicit selections for each question. The unqualified term *lining*
-and its positive-area convention still need review under #180.
+explicit selections for each question. The [chamber control](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat)
+uses positive-area lining on a declared strict support. Wider use of
+the unqualified term *lining* remains under review in #180.
 
 | Proposed term | Question for one wet component at one probe radius |
 | --- | --- |
@@ -246,7 +249,7 @@ information. Every role needs an availability state.
 | Carrier or boundary support | A source vertex of the parent carriers or of an opening's supporting faces. Preserve the ownership of each opening. | Native and registered `atom_indices` have a declared source role. A mouth triangle vertex alone does not prove contact with the physical rim. |
 | Candidate behind a face | A vertex in adjacent dry support selected by the local beach rule. | Keep `beach_pocket` and the compatibility union `accessible_atom_indices`. These candidates do not exhaust or certify physical contacts. |
 | Limiting contact from this component | A sequence of admissible centers in the chosen support can approach tangency to the atom under all-atom exclusion. A limiting center can touch several atoms. | [Read by feature ID](feature_atom_contacts.md) and [check the reference](limiting_contacts.md). Distinguish `excluded`, `isolated` (point), `curve` and `patch` by the highest dimension present. Preserve untested or unresolved separately. Strictly free placements have a gap. |
-| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | [Both areas and bounds](feature_wall_areas.md) are available by site and region. Scale the wall by $(R_i/(R_i+p))^2$ per atom. Use `wall_atom_indices` for positive area. The lining convention under #180 remains open. |
+| Wall with positive area | A two-dimensional contact patch on this support. The limiting center lies on the expanded sphere. The physical contact lies on the original atom. | [Both areas and bounds](feature_wall_areas.md) are available by site and region. Scale the wall by $(R_i/(R_i+p))^2$ per atom. Use `wall_atom_indices` for positive area on a wet parent or a registered axial chamber. |
 | Molecular participant or actual contact | Recover source indices, groups and selections. A particular ligand pose, contact rule and distance policy define a separate contact evaluation. | Aggregate chemistry over an explicit role with stated area or count weights. A dry bank does not identify a molecule. Probe contact cannot imply ligand binding. |
 
 Three checks prevent a misleading wall selection.
@@ -617,8 +620,11 @@ comparison. Only 1.00 and 1.40 Å belong to the 21 profiles.
 recovers both gate pockets, the opposite dry vertex and the quarter
 circle, including the two threshold crossings. It preserves the wall
 balance, agrees across three bipyramid meshes and recovers 40 wall
-atoms on the groove at 2.2 Å. The current support is one registered
-parent and its local regions. Retain the criteria below for future
+atoms on the groove at 2.2 Å. The original study covered one registered
+parent and its local regions. The [26 December study](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md)
+adds six measured chambers in three tube controls and checks the
+contact ranks and area bounds against each independent box.
+Retain the criteria below for future
 subregions and for the end-to-end review.
 
 Recover support, limiting contact dimension, wall area and physical
