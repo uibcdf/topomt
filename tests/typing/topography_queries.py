@@ -108,6 +108,16 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(walls['atoms'][1]['region_ids'], list[int])
     assert_type(walls['regions'][0]['atom_indices'], list[int])
     assert_type(walls['regions'][0]['witness_nm'], list[str])
+    wall_profile = topo.get_feature_wall_profile('POC-1')
+    assert_type(wall_profile.wall_atom_indices, tuple[int, ...])
+    composition = wall_profile.composition({4: 'A', 5: None}, label_source='test')
+    assert_type(composition['labels']['A']['atom_indices'], tuple[int, ...])
+    assert_type(composition['coverage']['wall']['value'], float | None)
+    assert_type(composition['atoms'][4]['label'], str | None)
+    assert_type(
+        composition['labels']['A']['possible_fraction']['contact'],
+        tuple[float, float] | None,
+    )
     roles = topo.get_feature_atom_contacts('POC-1')
     if 'part_of' in roles:
         assert_type(roles['part_of'].child_id, str)

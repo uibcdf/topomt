@@ -40,6 +40,7 @@ from topomt.topography.interface_support import (
 )
 from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
+from topomt.topography.wall_profile import FeatureWallProfile
 
 from ..features.BaseFeature import (
     BaseFeature,
@@ -4047,6 +4048,38 @@ class Topography(Mapping[str, BaseFeature]):
         from topomt.dfnd.wall_areas import _feature_wall_areas
 
         return _feature_wall_areas(self, feature)
+
+    def get_feature_wall_profile(self, feature_id: FeatureID) -> FeatureWallProfile:
+        """Measure a feature wall once for repeated composition queries.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent or certified axial chamber from DFND with
+            shared-face connectivity.
+
+        Returns
+        -------
+        FeatureWallProfile
+            A detached profile of the captured geometry. Its composition
+            method groups atom counts, center-wall areas and atomic contact
+            areas by supplied labels without repeating the integration.
+
+        Raises
+        ------
+        ValueError
+            The source, feature or measured support is invalid.
+        ArithmeticError
+            The geometric partition or area is inconsistent.
+
+        Examples
+        --------
+        >>> wall = topo.get_feature_wall_profile('CHM-1')  # doctest: +SKIP
+        >>> labels = {i: 'A' if i < 4 else 'B' for i in wall.wall_atom_indices}  # doctest: +SKIP
+        >>> row = wall.composition(labels, label_source='test')  # doctest: +SKIP
+        >>> row['coverage']['wall']['value']  # doctest: +SKIP
+        """
+        return FeatureWallProfile(self, feature_id)
 
     @_surface_arguments
     def get_feature_surface_passes(

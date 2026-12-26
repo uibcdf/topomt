@@ -43,7 +43,7 @@ recover. Replaying these records does not qualify a matched comparison.
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
 | 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
-| 5 | [Synthetic geometry and supplied-label controls](../docs/content/benchlab/synthetic/separated_gates/local_atom_ownership.md) | Test a declared chemical weighting with missing values, then separate pose contacts and occupancy on analytic fixtures. |
+| 5 | [Wall composition](DFND/feature_wall_areas.md#composition-on-the-measured-wall) on two chambers, unequal spheres and two pockets. A separate four-carbon control uses MolSysMT's full-graph hydrophobic assignment. | Test the molecular state and source binding of annotations, an independently named polarity model and spatial patch connectivity. Separate pose contacts and occupancy on analytic fixtures. |
 
 Before handoff, reconcile each synthetic case with the
 [coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). On 26 December

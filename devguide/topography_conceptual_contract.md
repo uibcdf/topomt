@@ -46,6 +46,13 @@ deeper groups. At a chosen cutoff a group can contain several core IDs.
 These are graph motifs on a particular mesh and captured probe radius.
 Surface interpretation needs its own wall support.
 
+For a [measured wall](DFND/feature_wall_areas.md#composition-on-the-measured-wall),
+an atom label is an observation on the positive-area part presented to
+that particular feature. Count lining atoms once and sum each atom's
+contributions across its regions. Retain missing labels, coverage and
+the assignment source. A group of labeled atoms alone cannot establish
+a connected surface patch or a new topographic feature.
+
 The [capacity motif query](../docs/content/user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
 scopes a strict probe-radius sweep to one captured wet parent. It
 retains the sampled lobes, their shape supports and bounds on the

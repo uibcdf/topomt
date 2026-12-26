@@ -273,6 +273,14 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     exec(compile(block, str(page), 'exec'), namespace)
     assert namespace['common_wall'] == [4, 5, 6, 7]
     assert namespace['left_roles']['part_of'].parent_id == parent.feature_id
+    example = roles.split('### What fraction of the wall do these atoms present?', 1)[1]
+    block = example.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
+    exec(compile(block, str(page), 'exec'), namespace)
+    assert namespace['ring']['count'] == 4
+    assert namespace['ring']['fraction_of_known']['wall']['value'] == pytest.approx(
+        0.44356, abs=1e-5
+    )
+    assert namespace['partial']['unknown']['atom_indices'] == (4,)
 
 
 def test_chamber_reader_keeps_the_volume_in_dispute():

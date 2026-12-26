@@ -31,6 +31,30 @@ def example_module(filename='tetrahedron.py'):
     return module
 
 
+@pytest.mark.parametrize('unit', ['nm', 'pm'])
+def test_wall_sites_on_equal_carbon_patches_use_full_molecular_context(unit):
+    import molsysmt as msm
+
+    pytest.importorskip('rdkit.Chem')
+    if not hasattr(msm.physchem, 'get_hydrophobic_sites'):
+        pytest.skip('Example requires the MolSysMT hydrophobic-sites reader')
+    with puw.context(standard_units=[unit, 'ps', 'radians']):
+        sites, row = example_module('wall_sites.py').measure_sites()
+    assert sites['method'] == 'smarts_hydrophobic_atoms'
+    assert sites['hydrophobic_atom_indices'].tolist() == [1, 7]
+    assert sites['selected_atom_indices'].tolist() == [1, 4, 7, 10]
+    assert 'rdkit' in sites['software'] and sites['attribution']['items']
+    assert row['structure_index'] == 0
+    assert row['labels']['match']['atom_indices'] == (1, 7)
+    assert row['labels']['unmatched']['atom_indices'] == (4, 10)
+    assert row['unknown']['count'] == 0
+    for key in ('count', 'wall', 'contact'):
+        assert row['coverage'][key]['value'] == 1
+        lo, hi = row['labels']['match']['fraction_of_known'][key]['interval']
+        assert lo <= 0.5 <= hi
+        assert hi - lo < 1e-12
+
+
 @pytest.mark.parametrize('length_unit', ['nm', 'pm'])
 def test_worked_tetrahedron_matches_independent_reference_and_public_result(
     length_unit,

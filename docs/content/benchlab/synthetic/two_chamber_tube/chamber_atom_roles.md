@@ -52,6 +52,28 @@ $(R_i/(R_i+p))^2$. The throat plane counts toward neither surface.
 These measurements describe a spherical probe. A ligand pose requires
 a separate contact analysis.
 
+## Which chamber presents more of the middle ring?
+
+Mark atoms 4–7 as the ring and every other atom as an end or a buried
+site. Use the [same labels on each chamber](../../../user/reading_topography.md#what-fraction-of-the-wall-do-these-atoms-present).
+Each chamber has four ring atoms among eight lining atoms. Their shares
+depend on the surface being measured.
+
+| Chamber | Ring area on the center wall | Share of center wall | Share of atomic contact area |
+| --- | ---: | ---: | ---: |
+| Original, either side | 10.89 Å² | 44.36% | 49.18% |
+| With buried sites, either side | 10.89 Å² | 44.36% | 49.18% |
+| Shifted ring, left | 12.48 Å² | 43.95% | 48.77% |
+| Shifted ring, right | 9.55 Å² | 45.09% | 49.92% |
+
+The shifted ring presents more area on the left. It accounts for a
+larger fraction of the smaller wall on the right. Now withhold atom 4's
+label on the left. Known labels cover 89.01% of the wall. The ring makes
+up 37.03% of the known area and could cover between 32.96% and 43.95%
+of the whole wall. These are synthetic positional labels. The
+[composition calculation](../../../dfnd/measurements.md#wall-composition)
+also accepts labels obtained separately from molecular chemistry.
+
 ## Independent check and replay
 
 Divide the known box at the middle ring before computing DFND. The

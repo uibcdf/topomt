@@ -28,6 +28,7 @@ connectivity and interpretation.
 | `topography.get_center_volume_balance()` | The entire selection at one radius, separating centers with a path to the exterior from centers in sealed space. |
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
+| `topography.get_feature_wall_profile(feature_id)` | [Wall composition](#wall-composition) by original atom labels, with separate counts, areas, coverage and bounds. |
 | `topography.get_feature_layer_passage(feature_id, normal, layers)` | Connected groups of probe-center anchors on parallel planes, with optional capped volumes and every free gap on supplied separators. [Example](../user/reading_topography.md#can-the-probe-pass-through-a-cut-in-a-noncoplanar-wall). |
 | `topography.get_feature_wall_events(feature_id, normal, layers, separators=planes)` | Critical heights, Cartesian position bounds and limiting atoms on each supplied wall separator. Nearby samples carry sectional basin and gap incidence. [Example](../user/reading_topography.md#where-does-a-gap-open-or-close-on-a-wall). |
 | `topography.infer_feature_wall_separators(feature_id, normal, layers)` | Separator candidates proposed from positive-area wall atoms. A resolved candidate can expose local wall-pass motifs with geometric and wet-region support. [Example](../user/reading_topography.md#find-the-wall-from-two-basin-tracks). |
@@ -250,6 +251,66 @@ An opening can close while much of the volume still fits the probe.
 Using only the exterior-accessible volume would count that change
 of access as a loss of space. The [tetrahedron](worked_tetrahedron.md)
 illustrates the difference.
+
+## Wall composition
+
+Which atoms present most of the surface to the probe? On a registered
+wet parent or certified axial chamber, call `get_feature_wall_profile`
+once. The returned profile keeps the positive-area atoms and their two
+measured surfaces. Reuse `profile.composition` to compare assignments
+without repeating the wall integral. Start a new profile for a different
+frame, selection, probe or geometry. The saved profile always describes
+its original capture.
+
+Assign one label per original atom index. A label can be supplied for
+any atom of the captured selection. Only atoms in
+`profile.wall_atom_indices` enter the sums. A buried atom or an isolated
+contact contributes neither an atom count nor area. Omit an index or
+pass `None` for an unknown label. Use a separate assignment for a
+property that can overlap another, such as donor and acceptor roles.
+
+For each label, choose a weight $w_i$ of 1 per lining atom (`count`),
+$W_i$ (`wall`) or $A_i$ (`contact`). Let $P$ be the sum for the label,
+$Q$ the sum for all other known labels and $U$ the unclassified sum.
+
+| Field | Meaning |
+| --- | --- |
+| `coverage` | $(P+Q)/(P+Q+U)$ for each weight |
+| `fraction_of_known` | $P/(P+Q)$ for this label |
+| `possible_fraction` | Bounds from $P/(P+Q+U)$ through $(P+U)/(P+Q+U)$ on the whole surface |
+
+Compute a ratio from the part and its disjoint complement. For example,
+the lower bound on the known fraction uses the lower bound on $P$ and
+the upper bound on $Q$. This accounts for the shared numerator and
+denominator. The example in [Reading Topography](../user/reading_topography.md#what-fraction-of-the-wall-do-these-atoms-present)
+illustrates how to inspect the individual atoms.
+
+Each coverage or known fraction carries a dimensionless interval and a
+value when resolved. Exact zero in the denominator gives `undefined`.
+A denominator that could vanish gives `unresolved`. Neither has an
+interval or value. A fraction wider than $10^{-12}$ or with uncertain
+zero or full coverage retains its interval without a value. The possible
+fraction is an interval only, or `None` when a positive total is unproven.
+These are bounds on missing assignments and numerical integration.
+They give no probability for any assignment.
+
+### Same geometry, different chemical neighbors
+
+The {download}`four-carbon example <examples/wall_sites.py>` uses
+MolSysMT with `physchem.get_hydrophobic_sites` and the optional RDKit
+dependency. It builds a synthetic assembly of two propane and two
+ethanol molecules. Only their middle carbon atoms define the geometric
+selection. They form a regular tetrahedron and present equal areas.
+The full chemical graphs still include the neighboring atoms.
+
+At the reference state the `smarts_hydrophobic_atoms` definition matches
+the two propane centers, indices 1 and 7. The carbons at 4 and 10 are
+bonded to oxygen and remain unmatched. All four assignments are known
+and the matching fraction is one half on each basis. An unmatched atom
+has no implied polarity. The example keeps the chemical result and its
+attribution alongside the geometric reduction. It demonstrates the use
+of original indices across a selection. The artificial coordinates do
+not represent a stable assembly.
 
 ## Limiting contacts by atom
 

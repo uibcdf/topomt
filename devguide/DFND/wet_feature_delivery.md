@@ -1011,8 +1011,10 @@ issues before closing the work.
 ## After static wet geometry
 
 Use the verified wall support for [chemical characterization](../pending_proposals/topographic_physicochemistry.md)
-under [#151](https://git.uibcdf.org/MolI/topomt/issues/151). Start with
-polarity and report which atoms and weights contributed. A molecular
+under [#151](https://git.uibcdf.org/MolI/topomt/issues/151). The
+[composition reader](feature_wall_areas.md#composition-on-the-measured-wall)
+reports the contributing atoms and weights. Keep supplied categories,
+hydrophobic site matches and polarity under distinct definitions. A molecular
 interface additionally requires identified participants. After the
 synthetic phase, compare the geometry with [observed pose contacts](https://git.uibcdf.org/MolI/topomt/issues/39)
 and test the [fragment question](#how-this-helps-drug-design).

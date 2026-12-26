@@ -10,6 +10,86 @@ The [two-chamber extension](registered_axial_chambers.md#atom-roles-on-both-side
 measures each side of a certified cut and checks that the two surfaces
 recover the parent totals. The cut itself contributes no atomic area.
 
+## Composition on the measured wall
+
+**26 December 2026.** First reduction under
+[#151](https://git.uibcdf.org/MolI/topomt/issues/151), following the
+[provider review](../provider_observations.md#which-surface-is-polar).
+Use [the public profile](../../docs/content/user/reading_topography.md#what-fraction-of-the-wall-do-these-atoms-present)
+when assigning categories to the same measured geometry more than once.
+The [contract and formulas](../../docs/content/dfnd/measurements.md#wall-composition)
+separate the three populations and give the bounds under incomplete annotation.
+
+### Scope and identity
+
+`Topography.get_feature_wall_profile` calls the existing wall query once.
+It keeps the capture ID, selected original index namespace, supporting
+region IDs, chamber relation where present and both per-atom area intervals.
+It drops the per-region geometric tables. No work or cache is added to
+detection. A detached profile continues to describe its original frame
+and feature ID across a rename or reload. Reacquire it for a current
+feature, changed geometry, radii or probe.
+
+Pass the original index map to `composition`. Names in `label_source`
+describe the assignment. Use `source_id` from the annotation's original
+capture to reject a different occurrence, even with the same identifiers
+and mesh. Omitting it checks index membership only. This route cannot
+authenticate the provenance of caller-supplied labels. Keep their original
+evidence. A name present only on non-wall atoms receives zero measured
+area. An omitted atom on the wall remains unknown.
+
+The [implementation](../../topomt/topography/wall_profile.py) sums the
+outward binary64 area endpoints as rationals. Its sum may be wider than
+the total rounded directly from the original integral. For each label
+remove its own endpoint sums from the corresponding known sums to recover
+the disjoint remainder. Propagate the shared numerator once. Round the
+final fraction outwards. Do not collapse the interval of possible
+assignments to a point estimate.
+
+### Independent checks
+
+* On the [unequal tetrahedron](../../tests/test_wall_profile.py) the four
+  disjoint expanded balls have the same solid angle. Label source atoms
+  25 and 4. They contribute 2/4 by count, 13/54 by expanded area and
+  5/30 by contact area. Withhold atom 4 and check the two extreme
+  assignments independently for all three measures.
+* Reverse the input order on all three [chamber controls](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md).
+  Sum the archived triangle-flux reference directly per group with the
+  original squared-radius conversion per atom. The six chamber results
+  overlap these intervals. A buried site contributes zero. The shared
+  ring contributes unequal areas to the two offset chambers. Equal
+  totals for an adjacent pair and a diagonal pair retain different atom
+  sets. Neither test establishes patch connectivity.
+* In `separated_gates` at 1.4 Å, mark atom 2 alone. Both pockets have
+  the same supporting vertices. Only one includes atom 2 in its wall.
+  On the other, known coverage is zero, the conditional fraction is
+  undefined and the possible fraction spans zero to one.
+
+### First chemical input
+
+The [executable control](../../docs/content/dfnd/examples/wall_sites.py)
+calls MolSysMT on complete propane and ethanol graphs in the reference
+state before selecting four carbon centers for DFND. The test uses
+the MolSysMT checkout `942c8483cfcd`, its runtime version
+`0.23.0+1045.gbe9aadc06` and RDKit `2026.09.2`. The owner reports
+`smarts_hydrophobic_atoms`, chemical state 0 and two matched source
+indices, 1 and 7. The four centers present equal areas. The original
+chemical record and the independent TopoMT assignment both survive as
+outputs. The [example guard](../../tests/test_dfnd_documentation.py)
+checks the same half-wall under nm and pm defaults. The optional example
+introduces no runtime RDKit requirement for TopoMT.
+
+The older [pocket helpers](../../topomt/tools/features/pockets/physicochemistry.py)
+use different denominators. A supplied mask counts atoms. The O/N/S
+rule uses whole-atom SASA. The residue lookup summarizes unique residues
+and uses zero for several unknown scale entries. None supplies an
+atom-level polarity assignment on a clipped wall. MolSysMT's
+`physchem.get_polarity` is a group scale. Its hydrophobic site rule is
+an atomic match, whose complement includes a range of environments.
+Use a separately supported definition for polarity. Before general
+molecular use, test changes of state, missing chemistry, full-graph and
+selection identity, and whether the new state changes geometric inputs.
+
 ## Acceptance protocol
 
 Use a captured `shared_faces` parent. Fix the original support, exact

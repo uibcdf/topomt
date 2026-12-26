@@ -14,6 +14,11 @@ components before filtering. Use physical openings to classify exterior
 access even when no mouth is registered. The balance never promotes a
 suppressed component.
 
+The [wall profile](feature_wall_areas.md#composition-on-the-measured-wall)
+groups atom contributions to a wet parent or its registered axial chamber.
+Composition describes a measured surface. Assigning or changing a label
+leaves the feature family, support and relations unchanged.
+
 The [probe access profile](probe_access_profile.md) follows a fixed
 center through multiple queries. A point inside a pocket or channel
 can become enclosed in a void or cease to fit. Report the observed

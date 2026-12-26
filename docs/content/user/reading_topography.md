@@ -654,6 +654,37 @@ both support lists and cannot be touched from either chamber.
 point or along a curve. For [areas alone](../dfnd/measurements.md#curved-walls-and-atomic-contact),
 use `topo.get_feature_wall_areas(left)`.
 
+### What fraction of the wall do these atoms present?
+
+Use a profile when you want to compare several assignments on the same
+wall. Measure once, then give each atom a label using its original index.
+Here we mark the middle ring of the two-chamber tube.
+
+```{code-block} python
+profile = topo.get_feature_wall_profile(left)
+labels = {i: 'ring' if i in common_wall else 'end' for i in profile.wall_atom_indices}
+composition = profile.composition(labels, label_source='ring positions')
+ring = composition['labels']['ring']
+print(ring['atom_indices'], ring['wall']['area'])
+for basis in ('count', 'wall', 'contact'):
+    print(basis, ring['fraction_of_known'][basis]['value'])
+
+labels[4] = None
+partial = profile.composition(labels, label_source='ring positions, atom 4 unknown')
+print(partial['unknown']['atom_indices'], partial['coverage']['wall']['value'])
+print(partial['labels']['ring']['possible_fraction']['wall'])
+```
+
+Four of eight lining atoms belong to the middle ring. They present
+44.36% of the wall seen by the probe center and 49.18% of the contact
+area on the atoms. The [shifted throat](../benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md)
+shows why a larger area can correspond to a smaller fraction.
+
+The second assignment leaves one atom unclassified. `fraction_of_known`
+uses only classified contributions. `possible_fraction` bounds the share
+of the entire wall if all or none of the unknown part belongs to the
+chosen label. See [definitions and a chemical example](../dfnd/measurements.md#wall-composition).
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of
