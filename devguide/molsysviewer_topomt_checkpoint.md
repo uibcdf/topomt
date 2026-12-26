@@ -5,6 +5,45 @@ references are in [provider_output_viewer_checkpoint.md](provider_output_viewer_
 #66. Earlier priority, packaging and feature-copy notes below describe the
 scaffold stage; they are not the current operational checkpoint.
 
+## December 25 source reception
+
+[TopoMT #202](https://git.uibcdf.org/MolI/topomt/issues/202) tracks the
+coordinated migration. The receiving branch starts from TopoMT
+`34236644b69992bb9c166de9f6aeab451960cc51` and uses the published development
+sources [MolSysViewer 0e11a178](https://git.uibcdf.org/MolI/molsysviewer/commit/0e11a17830e34197dc1d732bc2f348c7ee020f81)
+and [MolSysMT 4c120436](https://git.uibcdf.org/MolI/molsysmt/commit/4c120436103b1086668e751b2431c5b71cadd73a).
+The Python class and MolSysMT form are both exposed as `molsysviewer.View`.
+The four BenchLab setup cells now use the public `molsysviewer.new_view()`
+factory, available with both class names.
+
+The Ixtlilton source check used `MolI_dev@3.14` (Python 3.14.10), one CPU,
+and temporary snapshots first on `PYTHONPATH` with generated Git version stamps.
+The original lifecycle test failed with the removed class name on this pair.
+
+The focused check passed 25 tests, with five skips for the optional original
+fpocket executable and Pocketeer, AlphaSpace2 and pyCASTA libraries. It ran
+`tests/test_provider_output_viewer.py` and the following nodes in
+`tests/test_molsysviewer_topomt_addon.py` with `pytest --receptor=llm`:
+
+- `test_lifecycle_records_runtime_on_view`
+- `test_addon_registers_with_molsysviewer_host_registry`
+- `test_attach_topography_enables_addon_and_renders`
+- `test_view_reuse_and_standalone_export_keep_topography_overlay`
+- `test_show_dfnd_tetrahedra_faces_are_pickable_with_metadata`
+- `test_build_topography_standalone0_selected_features_emit_real_render_operations`
+- `test_wp18_feature_geometry_carries_stable_feature_identity_and_nm_units`
+
+The standalone test exports actual HTML and checks the overlay tag. The picking
+test verifies the emitted pickable payload and face identifiers. The broader
+two-file run reached its 85 CPU-second limit. Its full result and browser
+interaction remain outside this source receipt. Notebook diffs were checked
+against their original cells and outputs.
+
+Set the optional `viewer` minimum to the first published compatible
+MolSysViewer version once the released pair passes installed-distribution checks.
+The source reception uses the revisions above while release validation keeps
+its recorded inputs.
+
 ## Why this became the current priority
 
 We are pausing the previous engine-focused line of work in order to start a

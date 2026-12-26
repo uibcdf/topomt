@@ -62,7 +62,7 @@ def show_provider_pockets(
 
     Parameters
     ----------
-    view : MolSysView
+    view : molsysviewer.View
         Viewer whose molecular coordinates match the source frame, if loaded.
     output : ProviderOutput, optional
         Original result, or the active output attached to this view.
@@ -209,7 +209,7 @@ def clear_provider_pockets(
 
     Parameters
     ----------
-    view : MolSysView
+    view : molsysviewer.View
         View containing the owned layers.
     output : ProviderOutput, optional
         Original result, or the active attached result.
@@ -254,7 +254,7 @@ def attach_provider_output(
 
     Parameters
     ----------
-    view : MolSysView
+    view : molsysviewer.View
         View with source-frame molecular coordinates, if loaded.
     output : ProviderOutput
         Detached original provider result retained by identity in addon state.

@@ -67,7 +67,7 @@ def test_addon_spec_matches_current_molsysviewer_contract():
 
 
 def test_lifecycle_records_runtime_on_view():
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     lifecycle.on_enable(view)
     assert view._topomt_addon_runtime.enabled is True
@@ -251,13 +251,13 @@ class RenderMessageHistory:
 
 
 def topomt_test_view(*, with_system=False):
-    """Return a real MolSysView with test-owned transport capture.
+    """Return a real View with test-owned transport capture.
 
     The tests historically asserted against ``view.messages``. Keep that alias
     pointing to captured calls while exercising the real
     managers, active selection, index mapper, and optional molecular system.
     """
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
     view.messages = RenderMessageHistory(view)
     view.load_calls = []
 
@@ -625,6 +625,32 @@ def test_attach_pockets_is_a_pocket_named_wrapper():
     assert result['rendered'].counts['n_rendered'] == 1
     assert result['selected_feature_ids'] == ['POC-1']
     assert result['rendered'].details['rendered'][0]['feature_id'] == 'POC-1'
+
+
+def test_view_reuse_and_standalone_export_keep_topography_overlay(tmp_path):
+    import molsysmt as msm
+
+    pdb = Path(tmt.__file__).parent / 'data/systems/synthetic/regular_tetrahedron.pdb'
+    topography = tmt.Topography(molecular_system=str(pdb))
+    topography.add_new_feature(
+        feature_type='pocket', feature_id='POC-1', center=[0.0, 0.0, 0.0]
+    )
+    view = molsysviewer.View()
+    try:
+        assert new_view(topography, view=view) is view
+        assert msm.get_form(view) == 'molsysviewer.View'
+        assert view.topography is topography
+        assert 'topomt' in view.addons.enabled(skip_digestion=True)
+        assert view.shapes.contains('topomt-pocket:POC-1')
+
+        outfile = tmp_path / 'topography.html'
+        result = build_topography_standalone0_html(
+            str(pdb), str(outfile), topography=topography, apply_project_config=False
+        )
+        assert Path(result) == outfile
+        assert 'topomt-pocket:POC-1' in outfile.read_text(encoding='utf-8')
+    finally:
+        view.close()
 
 
 def test_build_topography_standalone0_html_uses_viewer_host_and_registers_addon(

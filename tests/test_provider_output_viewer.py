@@ -24,7 +24,7 @@ OUT = ROOT / 'data/fpocket4/sample/3LKF_out'
 
 @pytest.fixture
 def view(monkeypatch):
-    viewer = molsysviewer.MolSysView()
+    viewer = molsysviewer.View()
     messages = []
     original_send = viewer._send
 
