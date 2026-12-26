@@ -116,6 +116,13 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     patches = topo.get_feature_wall_patches('POC-1', [1, 2])
     assert_type(patches['pieces'][0]['atom_index'], int)
     assert_type(patches['patches'][0]['atom_indices'], tuple[int, ...])
+    evaluation = topo.evaluate_feature_pose(
+        'POC-1', None, None, pose_id='A', cutoff=None
+    )
+    assert_type(evaluation['contacts']['pairs'], tuple[tuple[int, int], ...])
+    occ = evaluation['occupancy']
+    if occ['status'] == 'computed':
+        assert_type(occ['tetrahedron_ids'], tuple[int, ...])
     composition = wall_profile.composition({4: 'A', 5: None}, label_source='test')
     assert_type(composition['labels']['A']['atom_indices'], tuple[int, ...])
     assert_type(composition['coverage']['wall']['value'], float | None)

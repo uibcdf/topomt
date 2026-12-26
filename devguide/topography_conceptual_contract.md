@@ -580,6 +580,12 @@ contact thresholds are named policies, not universally interchangeable rules.
 
 ## 7. Contextual contact and occupancy evaluations
 
+The [current DFND reader](DFND/resident_pose_evaluation.md) measures
+contacts on a strict wet parent or certified axial chamber. Only the
+parent has a whole-carrier occupancy. Its denominator may overlap that
+of another feature. [Wall chemistry and connected pieces](DFND/feature_wall_areas.md#reference-state-chemistry)
+describe the reference wall independently of the supplied pose.
+
 Separate the geometry query from characterization of its result:
 
 ```text

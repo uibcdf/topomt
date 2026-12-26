@@ -205,6 +205,11 @@ def _power_parts(atlas, ids, graph, members, *, seams=None, support=None):
         support = atlas._build(ids)
     owners = _local_owners(atlas, support, planes, graph, members, seams)
     labels = {point: owners[key] for point, key in support.labels.items()}
+    yield from _labeled_parts(atlas, ids, support, planes, labels)
+
+
+def _labeled_parts(atlas, ids, support, planes, labels):
+    """Partition a full carrier with either regional or whole-carrier labels."""
     partition = F(0)
     for i, vertices in support.cells.items():
         if len(vertices) < 4:
@@ -223,6 +228,22 @@ def _power_parts(atlas, ids, graph, members, *, seams=None, support=None):
     determinant = abs(dot(sub(q, p), cross(sub(r, p), sub(s, p))))
     if partition != determinant:
         raise ArithmeticError('Power cells do not partition the original tetrahedron')
+
+
+def _free_carrier_volume(atlas, ids):
+    """Bound all empty space in a single carrier, regardless of connectivity."""
+    planes = list(atlas.planes(ids).values())
+    if not planes:
+        raise ValueError('Resident occupancy needs full-dimensional carriers')
+    support = atlas._build(ids)
+    if not support.pieces:
+        return F(0), F(0)
+    parts = _labeled_parts(
+        atlas, ids, support, planes, dict.fromkeys(support.labels, 0)
+    )
+    bounds, _ = _partition_integrals(atlas, parts, [0])
+    lo, hi = bounds[0]
+    return max(F(0), lo), hi
 
 
 def _cell_integrals(atlas, ids, graph, members, *, first=False):

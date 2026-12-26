@@ -354,6 +354,38 @@ the probe-center wall. The projected areas on the original atoms may be
 spatially separate. The [two-chamber tube](../user/reading_topography.md#do-the-atoms-form-one-patch)
 holds area fixed while changing connectivity.
 
+## Pose contacts and occupied volume
+
+Use `evaluate_feature_pose` for an [independently placed set of balls](../user/reading_topography.md#what-does-a-separate-pose-occupy).
+Supply one prealigned nonperiodic frame, its radii and an inclusive
+center-distance cutoff, all as lengths. Contact pairs use the original
+reference wall index first and the pose atom index second. Named
+participant groups may overlap. Each pair enters the union once.
+Only an explicit `reference_atom_map` from pose to reference with matching
+coordinates and radii excludes a self-pair.
+
+Let $T$ be the union of the strict parent's whole resident tetrahedra,
+$A$ the union of all captured reference balls and $B$ the union of the
+pose balls. Compute
+
+$$U = \mathrm{vol}(T\setminus A),\qquad
+V = \mathrm{vol}(T\setminus (A\cup B)).$$
+
+The occupied volume is $U-V$ and the occupied fraction is $1-V/U$ for
+$U>0$. The probe selects $T$. Both volume integrals use **unexpanded**
+atomic radii, include intruding atoms and count overlaps once. This
+denominator differs from the volume accessible to a probe center.
+Separate wet regions may share tetrahedra. Inspect `tetrahedron_ids`
+and `shared_tetrahedron_ids` before combining results.
+
+Each computed measure retains outward bounds. A positive estimate
+requires a width at most $10^{-12}$ in nm³ or fraction and at most
+$10^{-9}$ times the lower bound. Check `status` for `zero`, `bounded`,
+`unresolved` or an `undefined` fraction at zero reference volume.
+Registered chambers support contacts only. Their occupancy is
+`unsupported` because the cut can split a tetrahedron. Omitting the
+integrals with `include_occupancy=False` gives `not_computed`.
+
 ## Limiting contacts by atom
 
 Suppose the center is in the free region $C$. It has positive clearance

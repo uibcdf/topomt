@@ -18,6 +18,9 @@ The [wall profile](feature_wall_areas.md#composition-on-the-measured-wall)
 groups atom contributions to a wet parent or its registered axial chamber.
 Composition describes a measured surface. Assigning or changing a label
 leaves the feature family, support and relations unchanged.
+The [connected patches](feature_wall_areas.md#connected-wall-patches)
+and [pose evaluations](resident_pose_evaluation.md) are measurements on
+the identified support. They register no new features or relations.
 
 The [probe access profile](probe_access_profile.md) follows a fixed
 center through multiple queries. A point inside a pocket or channel

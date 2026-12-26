@@ -13,6 +13,7 @@ from topomt._private.arg_digestion.capacity_motifs import _capacity_arguments
 from topomt._private.arg_digestion.depth_motifs import _depth_arguments
 from topomt._private.arg_digestion.dfnd_arguments import digest_dfnd_length
 from topomt._private.arg_digestion.dry_sweep import _dry_sweep_arguments
+from topomt._private.arg_digestion.feature_pose import _pose_arguments
 from topomt._private.arg_digestion.layer_passage import _layer_passage_arguments
 from topomt._private.arg_digestion.point_passage import _point_passage_arguments
 from topomt._private.arg_digestion.probe_access import _access_arguments
@@ -39,6 +40,7 @@ from topomt.topography.interface_support import (
     ProjectedInterfaceAssessment,
     SubfootprintGroups,
 )
+from topomt.topography.pose import FeaturePoseEvaluation
 from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 from topomt.topography.wall_profile import FeatureWallProfile
@@ -4126,6 +4128,88 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _wall_patches(
             self, self.get_feature_by_id(feature_id), wall_atom_indices, source_id
+        )
+
+    @_pose_arguments
+    def evaluate_feature_pose(
+        self,
+        feature_id: FeatureID,
+        pose_coordinates: Any,
+        pose_radii: Any,
+        *,
+        pose_id: str,
+        cutoff: Any,
+        pose_atom_indices: Iterable[int] | None = None,
+        pose_structure_index: int | None = None,
+        participants: Mapping[str, Iterable[int]] | None = None,
+        reference_atom_map: Mapping[int, int] | None = None,
+        include_occupancy: bool = True,
+        alignment: Literal['identity'] = 'identity',
+        pbc: Literal[False] = False,
+    ) -> FeaturePoseEvaluation:
+        """Measure contacts and resident-region occupancy of a separate pose.
+
+        Parameters
+        ----------
+        feature_id : str
+            Strict DFND wet parent. An axial chamber supports contacts only.
+        pose_coordinates, pose_radii : quantities
+            One (N, 3) array of aligned centers and N positive unexpanded
+            van der Waals radii. The reference uses its captured atomic radii.
+        pose_id : str
+            User name for the pose. Its numerical identity is recorded separately.
+        cutoff : quantity
+            Inclusive length cutoff from positive-area wall atom centers.
+        pose_atom_indices : iterable of int, optional
+            Original participant indices in row order. Defaults to 0 through N-1.
+        pose_structure_index : int, optional
+            Original participant frame, if known.
+        participants : mapping, optional
+            Named, possibly overlapping groups covering all pose atoms.
+        reference_atom_map : mapping, optional
+            Pose indices identifying the same atoms in the captured reference.
+            Mapped atoms must agree in position and radius. Exclude self-pairs.
+        include_occupancy : bool, default True
+            Request volume occupied by the union of pose balls.
+        alignment, pbc
+            Only an identity alignment and nonperiodic coordinates are supported.
+
+        Returns
+        -------
+        FeaturePoseEvaluation
+            Historical inputs, atom pairs and bounds in nm³ and dimensionless
+            fractions on the union of resident tetrahedra outside reference
+            atomic balls. Shared carriers prevent adding results across features.
+
+        Raises
+        ------
+        ValueError
+            The pose or its atom correspondence disagrees with the support.
+        ArithmeticError
+            Geometry cannot be reconciled with the captured measurement.
+
+        Examples
+        --------
+        >>> result = topo.evaluate_feature_pose(  # doctest: +SKIP
+        ...     'POC-1', coordinates, radii, pose_id='A', cutoff=cutoff)
+        >>> result['contacts']['pairs']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_pose import _evaluate_pose
+
+        return _evaluate_pose(
+            self,
+            self.get_feature_by_id(feature_id),
+            pose_coordinates,
+            pose_radii,
+            pose_id,
+            cutoff,
+            pose_atom_indices,
+            pose_structure_index,
+            participants,
+            reference_atom_map,
+            include_occupancy,
+            alignment,
+            pbc,
         )
 
     @_surface_arguments

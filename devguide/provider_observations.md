@@ -165,6 +165,12 @@ see the difference. Establish adjacency of actual surface patches before
 claiming a connected chemical patch. Proximity of the atom centers alone
 does not settle that question.
 
+**Follow-up.** The [two-chamber control](DFND/feature_wall_areas.md#connected-wall-patches)
+now separates the pairs by arc connectivity. [Pose occupancy](DFND/resident_pose_evaluation.md)
+uses the empty space inside the resident tetrahedra and its own analytic
+controls. These are TopoMT measurements. Keep the original AlphaSpace2
+observables and their definitions when reading a provider result.
+
 ### Where does the limiting chemistry occur?
 
 For a chosen route, put clearance, distance along the route, contributing

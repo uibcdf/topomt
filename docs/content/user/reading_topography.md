@@ -712,6 +712,35 @@ point of contact leaves them separate. To inspect a chemical selection,
 pass the atom indices in `row['labels']['match']['atom_indices']` from
 a hydrophobic composition of the same feature and source.
 
+### What does a separate pose occupy?
+
+Place a ball of radius 1 Å in the left chamber. Measure the fraction
+of the **channel's** empty volume that the ball fills. We also ask
+which lining atom centers lie within 5.8 Å of its center.
+
+```{code-block} python
+from topomt import pyunitwizard as puw
+
+pose = topo.evaluate_feature_pose(
+    feature_id,
+    puw.quantity([[-0.3125, 0, 0]], 'nm'),
+    puw.quantity([0.1], 'nm'),
+    pose_id='sphere',
+    cutoff=puw.quantity(0.58, 'nm'),
+)
+print(pose['contacts']['pairs'])
+print(pose['occupancy']['occupied_fraction'])
+```
+
+Wall atoms 0–3 meet this cutoff for pose atom 0. The ball fills
+4.19 Å³ of 372.49 Å³, about 1.12%. The cutoff controls the pairs only.
+The [volume calculation](../dfnd/measurements.md#pose-contacts-and-occupied-volume)
+uses whole resident tetrahedra and the original atomic radii. Check
+`shared_tetrahedron_ids` before comparing pockets. Shared space can
+be counted twice. Passing `left` or `right` gives chamber-specific pairs
+and marks occupancy `unsupported`. Use `include_occupancy=False` when
+only contacts matter.
+
 ## Does the saddle lie on a continuous wall?
 
 On a captured `shared_faces` feature, supply the source indices of

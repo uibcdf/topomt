@@ -81,6 +81,18 @@ In either original chamber the pairs (4, 5) and (4, 7) each account for
 connected patch. The diagonal pair has two. The [executable example](../../../user/reading_topography.md#do-the-atoms-form-one-patch)
 checks the selected surface with all the other atoms still present.
 
+## A sphere placed in one chamber
+
+Put a sphere of radius 1 Å at $(-3.125,0,0)$ Å in the original tube.
+At a 5.8 Å center cutoff, the left chamber has four contacts (0–3)
+and the right has none. The whole channel's resident tetrahedra fill
+the box. Subtract the eight corner octants and four middle quarter-balls,
+then add back the eight quarter-lenses counted twice. The resulting
+372.49 Å³ of empty space contains the entire 4.19 Å³ sphere. Its
+[occupancy](../../../user/reading_topography.md#what-does-a-separate-pose-occupy)
+is 1.12% of the channel. The chamber cut supports a local contact list
+but has no independent occupancy estimate here.
+
 ## Independent check and replay
 
 Divide the known box at the middle ring before computing DFND. The

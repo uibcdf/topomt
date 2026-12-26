@@ -66,10 +66,12 @@ question to prioritize the information available from a feature ID.
   distinguish local fit from access through a specified opening.
 * **Which atoms face that space?** Tie [chemical characterization](../pending_proposals/topographic_physicochemistry.md)
   to the stated [atom role](#three-questions-per-atom) and spatial support.
-  Show which parts of the wall contribute to a polarity estimate.
+  [Trace matched atoms and connected patches](feature_wall_areas.md#reference-state-chemistry)
+  before interpreting totals. Polarity still needs a separate model.
 * **What does a particular ligand occupy or contact?** Keep the
   [pose evaluation](../topography_conceptual_contract.md#7-contextual-contact-and-occupancy-evaluations)
-  separate from what a spherical probe can reach.
+  separate from what a spherical probe can reach. [Whole-carrier occupation](resident_pose_evaluation.md)
+  has analytic controls. Clipped chamber occupancy remains open.
 
 Synthetic controls establish the meaning of the measurements. After
 that phase, [study #191](../pending_proposals/dfnd_fragment_subpocket_accessibility.md)
