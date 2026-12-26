@@ -1,5 +1,13 @@
 # Engine References
 
+## Source and saved results — 2026-12-26
+
+The [provider review](provider_observations.md#source-notes-and-limits-of-the-replay)
+links the measurements in 14 selected examples to their source references
+and gives an offline replay. Check the producer independently of the local
+checkout. For example, the saved Pocketeer distribution and the current
+source share version labels but their API file digests differ.
+
 ## Selected specialist sources — 2026-11-11
 
 These consultation checkouts are clean at the revisions below. Selection,

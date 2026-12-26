@@ -32,6 +32,11 @@ with original third-party results. Keep the experimental question in delivery
 5 for the molecular phase. Requiring a held-out protein result before
 leaving the synthetic phase would make this sequence circular.
 
+The [review of 14 original result families](provider_observations.md)
+supplies examples for deliveries 3–5. Use the chamber wall fractions,
+route profiles and two-sided interface to specify what a reader needs to
+recover. Replaying these records does not qualify a matched comparison.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | Certified axial children, competing nonaxial supports on their parent | Test uniqueness on a reserved case and abstention for equal incidence with different extents. |

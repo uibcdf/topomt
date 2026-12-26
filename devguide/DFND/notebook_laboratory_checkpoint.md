@@ -103,6 +103,10 @@ suite remains deferred to the [CI checkpoint](https://git.uibcdf.org/MolI/topomt
 chemical weighting under [#151](../pending_proposals/topographic_physicochemistry.md).
 Keep original IDs and the selected surface explicit. Include a missing
 label, a buried support atom and a shared atom with unequal contributions.
+The [provider review](../provider_observations.md#which-surface-is-polar)
+gives reproducible values for the supplied-label control on both chambers
+and separates counts, wall area and contact area. Chemical annotation
+still needs a declared molecular state and source.
 Then test a separate pose's contacts and occupancy on analytic fixtures
 under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
 Follow the [static delivery checks and transition to proteins](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
