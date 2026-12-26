@@ -114,8 +114,9 @@ standalone TopoMT analyses and faithful reuse by BindingMT or other components.
 
 ## Scope and exclusions
 
-The current delivery consolidates the proposal and staged plan; runtime work is
-pending. Preserve the published BindingMT proposal, current DFND synthetic sequence
+The original filing consolidated the proposal and staged plan. The first
+implementation below covers composition on measured walls. Preserve the
+published BindingMT proposal, current DFND synthetic sequence
 and all frozen inputs/results. No new protein phase, provider run, engine/model,
 environment change or package/release is commissioned by this issue filing.
 
@@ -142,7 +143,17 @@ for the source audit or a useful first molecular annotation slice.
   scope and durable addressable guards, link any deferred family to its owner and
   record the disposition in the issue and local lifecycle.
 
-## Proposal delivery
+## First implementation, 26 December 2026
+
+The [mapped issue](https://git.uibcdf.org/MolI/topomt/issues/151)
+remains open. The [wall profile](../DFND/feature_wall_areas.md#composition-on-the-measured-wall)
+and [installed checks](../DFND/notebook_laboratory_checkpoint.md#26-december-2026-wall-composition-on-registered-features)
+deliver a first public label reduction on registered wet parents and
+chambers. The synthetic control retains the original MolSysMT chemical
+result separately. General state-bound annotation, spatial patch
+connectivity, interfaces and viewer consumption remain open.
+
+## Original proposal delivery
 
 Issue #198 is filed with the scientific scope and staged acceptance above. The
 maintained catalogue now has revision 2 clarifying this complementary ownership;
@@ -153,5 +164,5 @@ Documentation checks: lifecycle indexes current, seven changed documents / 167
 local path links valid, balanced code fences, no trailing whitespace and two
 administrative reporting tests passed. The test selection used `--noconftest`,
 one allowed logical CPU and bounded memory/thread settings; no molecular warmup
-or scientific calculation ran. Runtime acceptance and scientific guards remain
-future work and this issue stays open.
+or scientific calculation ran at filing. The first implementation leaves
+the wider acceptance criteria open.

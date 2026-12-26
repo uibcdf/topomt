@@ -52,6 +52,57 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 wall composition on registered features
+
+`fbaea611` delivers a [reusable wall profile](feature_wall_areas.md#composition-on-the-measured-wall)
+under [Forgejo #151](https://git.uibcdf.org/MolI/topomt/issues/151).
+The [reader](../../docs/content/user/reading_topography.md#what-fraction-of-the-wall-do-these-atoms-present)
+starts from a feature ID. The [two chambers](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#which-chamber-presents-more-of-the-middle-ring)
+show how totals and proportions can rank the two walls differently.
+The [four-carbon control](../../docs/content/dfnd/measurements.md#same-geometry-different-chemical-neighbors)
+checks the first separate MolSysMT assignment. TopoMT accepts supplied
+categorical labels. It does not infer general chemical character.
+
+**Next.** Keep [#151](../pending_proposals/topographic_physicochemistry.md)
+open. Bind a recorded assignment to its full chemical graph, method,
+state and selection. Test the same indices with changed chemistry,
+missing evidence and a change that affects the geometry. Test spatial
+connectivity of actual wall patches separately from atom adjacency.
+Use [#39](https://git.uibcdf.org/MolI/topomt/issues/39) for an independent
+pose's contacts and occupancy on analytic fixtures. Follow the
+[static delivery checks and transition to proteins](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+
+**Cost of reuse.** On Ixtlilton with one low-priority CPU and
+`MolI_dev@3.14`, capture the original tube at 0.215 nm with
+`devtools.benchlab.bounded_feature_ownership._capture`, register both
+axial chambers with the Python backend and select the first. Start the
+clock after registration. Four calls to `get_feature_wall_profile`
+took 188.34, 182.89, 181.76 and 186.26 ms. Mark 4–7 as the middle ring
+and the remaining eight source atoms as ends. Alternate complete labels
+and missing atom 4. Twenty calls to `composition` on the fourth profile
+took 3.38–3.94 ms each, median 3.73 ms. Counts, coverage and fraction
+bounds matched the fresh queries. The timing process, including the
+chemical control, peaked at 233,944 KiB RSS. This measures reuse on
+eight lining atoms. Detection time and scaling to proteins remain separate.
+
+**Verification.** Built the wheel in a disposable local checkout with
+versioningit 2.3.0 and installed it into a temporary directory. SHA-256
+`59cae9982708e92d2b1e76d5e0a997a267e6f40af6d6365b172ba4ba70d651eb`.
+All three changed runtime modules matched the source bytes and loaded
+from the isolated installation. With SciPy/Qhull, Python clipping and
+one worker, **82 directed tests passed** in 34.20 s wall time with
+384,716 KiB peak RSS. The panel included the new profile, chamber
+atom contacts, the regular solid angle, the public registry queries,
+input context, the chamber reader, DFND examples, prior chemistry
+helpers, attribution, reporting and comparative checks.
+
+Ruff and the project mypy profile passed. The two new modules also
+passed `--check-untyped-defs`. Applying that extra flag to the entire
+`Topography.py` produced the same four optional-index diagnostics in
+`_add_to_indexes` and `_remove_from_indexes` as baseline `5710bf79`.
+See the [documentation checks](documentation_checkpoint.md#wall-composition-2026-12-26).
+Full CI and the support matrix remain with [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 atomic walls of registered chambers
 
 Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
@@ -99,19 +150,12 @@ notebook execution off. The site verifier checked 611 pages and 299,418
 local links. The rendered download matched the frozen receipt. The full
 suite remains deferred to the [CI checkpoint](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-**Next.** Use the known surfaces on these chambers to test a declared
-chemical weighting under [#151](../pending_proposals/topographic_physicochemistry.md).
-Keep original IDs and the selected surface explicit. Include a missing
-label, a buried support atom and a shared atom with unequal contributions.
+**Follow-up delivered above.** The supplied-label check now covers
+a missing label, a buried support atom and a shared atom with unequal
+contributions.
 The [provider review](../provider_observations.md#which-surface-is-polar)
 gives reproducible values for the supplied-label control on both chambers
-and separates counts, wall area and contact area. Chemical annotation
-still needs a declared molecular state and source.
-Then test a separate pose's contacts and occupancy on analytic fixtures
-under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
-Follow the [static delivery checks and transition to proteins](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-Complete the synthetic collection and static flow before resuming protein
-studies and original-provider comparisons.
+and separates counts, wall area and contact area.
 
 ### 25 December 2026 local wet-wall relation
 

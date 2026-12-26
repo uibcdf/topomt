@@ -16,6 +16,23 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Wall composition 2026-12-26
+
+The [measurement chapter](../../docs/content/dfnd/measurements.md#wall-composition)
+and [reader example](../../docs/content/user/reading_topography.md#what-fraction-of-the-wall-do-these-atoms-present)
+use the [profile](feature_wall_areas.md#composition-on-the-measured-wall)
+at `fbaea611`. The [installed panel](notebook_laboratory_checkpoint.md#26-december-2026-wall-composition-on-registered-features)
+executed the examples, including the optional MolSysMT chemical input.
+
+On Ixtlilton the first partial checkout omitted three historical downloads
+and the build reached its 95 CPU-second limit. Restored the exact tracked
+files from the same commit in scratch. The fresh strict Sphinx 9.2.0
+build used `topomt-dev` for documentation tools, the candidate wheel,
+`-j 1 -W -q --keep-going`, notebook execution off and a 165 CPU-second
+limit. It passed in 122.46 s with 520,060 KiB peak RSS. The downloadable
+`wall_sites.py` matched the tested file byte for byte. The site verifier
+checked 611 pages and 299,434 local links. No deployment.
+
 ## Passage and confinement — 2026-12-16
 
 Source `fd156373992ed6afe1bf4b1bcf226bf838fbb890` under [Forgejo #180](https://git.uibcdf.org/MolI/topomt/issues/180).
