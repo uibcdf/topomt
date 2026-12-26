@@ -24,12 +24,57 @@ features. Track the evidence by family and capability in the
 | 4 | Dry relief and mixed interfaces | Qualify positive-area dry adjacency and the localization of outward surface relief on a reserved protrusion and a buried dry control. Verify local extent before registering a convexity. For a mixed interface, recover the supported patch and identified participants, using a control where geometric banks and molecular participants differ. The habitat of the probe center, structural contact and probe-body reach keep their own supports throughout. | [Dry validation](DFND/validation_plan.md) · [Native catalogue](DFND/feature_catalog.md) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
 | 5 | Chemical and molecular use | Read the wall polarity with the contributing atoms, weights and method declared. Check a separate pose's contacts and occupancy against independent references. After the synthetic phase, test whether verified accessibility adds information about observed fragment occupation beyond volume and a detector score. | [#151](https://git.uibcdf.org/MolI/topomt/issues/151) · [#39](https://git.uibcdf.org/MolI/topomt/issues/39) · [#191](https://git.uibcdf.org/MolI/topomt/issues/191) |
 
+### Delivery evidence and transition to proteins
+
+**26 December 2026.** Finish the static DFND-to-Topography flow and the
+synthetic BenchLab cases before starting new protein studies and comparisons
+with original third-party results. Keep the experimental question in delivery
+5 for the molecular phase. Requiring a held-out protein result before
+leaving the synthetic phase would make this sequence circular.
+
+| Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
+| --- | --- | --- |
+| 1 | Certified axial children, competing nonaxial supports on their parent | Test uniqueness on a reserved case and abstention for equal incidence with different extents. |
+| 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
+| 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
+| 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
+| 5 | [Synthetic geometry and supplied-label controls](../docs/content/benchlab/synthetic/separated_gates/local_atom_ownership.md) | Test a declared chemical weighting with missing values, then separate pose contacts and occupancy on analytic fixtures. |
+
+Before handoff, reconcile each synthetic case with the
+[coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). On 26 December
+the [synthetic collection](../docs/content/benchlab/synthetic/index.md)
+links 90 study units and the [input catalogue](../topomt/data/synthetic/README.md)
+lists 73 entries. The collections overlap. Match coordinates, radii and
+source identities, accounting for aliases, generated controls and variants.
+Track each applicable profile through independent checks, DFND, public
+readback and installed replay. Preserve unresolved cases and their owners.
+Use [#188](pending_proposals/dfnd_comparable_observables.md)
+for definitions and [#189](pending_proposals/dfnd_separated_gates_comparators.md)
+for the matched synthetic comparison. A detector's lack of a route
+output gives no evidence about whether a route exists.
+
+Resume the [molecular collection](../docs/content/benchlab/molecular/index.md)
+with the archived 1CRN spatial registration. Then examine why OpenCASTp
+reports two mouths where DFND finds one hull opening in 2LYZ
+under [#190](pending_proposals/dfnd_2lyz_mouth_comparison.md). Each protein
+gets a study unit with frozen coordinates, preparation and source index map,
+radii, probe, exterior convention and settings. Follow the raw DFND graph
+through the public finding, support, apertures, atom roles and readback.
+Preserve the original provider's version, output and definitions alongside
+the mapped result. Compare location, accessibility and geometric extent
+only where the observables match. Report inconclusive cases and costs.
+Then test the added value of accessibility for occupied subpockets under
+[#191](pending_proposals/dfnd_fragment_subpocket_accessibility.md).
+
+### Results by delivery
+
 For deliveries 3 and 4, the [local wet-wall controls](../docs/content/benchlab/synthetic/local_exits_and_walls.md#register-a-local-wet-wall-contact)
 qualify a saved relation from one incident region to a certified disk and dry
 bank. The register distinguishes two owners of the same polygon and excludes
-tangency and remote-only reach. Connecting these local results to certified
-atomic wall patches and checking them on retained feature subregions remain
-part of the boundary-atom delivery.
+tangency and remote-only reach. The [chamber study](../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md)
+independently checks the atomic surface on each registered subregion.
+Identifying which atomic contacts are reachable through a specific shore
+disk remains a separate question.
 
 The [paired-aperture study](../docs/content/benchlab/synthetic/chamber_with_four_windows/paired_apertures.md)
 adds an ambiguity control and a failed positive control for delivery 1.

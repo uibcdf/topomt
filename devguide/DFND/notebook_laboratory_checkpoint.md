@@ -52,6 +52,63 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 atomic walls of registered chambers
+
+Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37),
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38) and
+[#180](https://git.uibcdf.org/MolI/topomt/issues/180), follow the
+[chamber ID](../../docs/content/user/reading_topography.md#which-atoms-line-each-chamber)
+to its supporting atoms, positive-area wall atoms and limiting contacts.
+The [method and admission checks](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat)
+restrict the new measurements to registered axial chambers.
+
+| Check | Verified scope |
+| --- | --- |
+| Establish each side independently | The [BenchLab replay](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md) checks six chambers at 2.15 Å. The separate box certificates, limiting contact dimensions and triangle-flux bounds agree with both public surfaces per atom and in total. |
+| Separate support from lining | Adding four buried sites changes the supporting atoms and splits a wet region across the cut. Each chamber retains 24.54371 Å² on the probe-center wall and 7.76834 Å² on the atoms. |
+| Reject an equal split | Moving the middle ring by 0.3125 Å gives 28.38733 and 21.17222 Å² on the probe-center wall. The cut adds no wall area. |
+| Preserve identity and uncertainty | [Reader tests](../../tests/test_chamber_atom_contacts.py) cover graph preservation, area balance by region, source reordering, saved readback, units, attribution and rejection of a changed capture, probe or cut. |
+
+On Ixtlilton, the [replay](../../devtools/benchlab/chamber_atom_roles.py)
+reproduced the receipt byte for byte in 12.27 s with 170 MiB peak RSS.
+Its SHA-256 is `cfd7ca9634967dadc059c3d6dba92580501149a4314cfd178075571f0e1b83bf`.
+
+**Verification of `5069f0e8`.** The 130 distinct directed tests below
+passed on Ixtlilton in `MolI_dev@3.14` using one CPU per run. SciPy/Qhull
+supplied the mesh. The chamber and parent panels exercised both Python
+and Rust graph construction. Wall measurements ran in Python.
+
+| Selection | Installation | Passed | Wall time | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| Chamber atom roles, registration, axial capacity, section partition and the corresponding reader example | Wheel | 30 | 62.8 s | 208 MiB |
+| Parent contacts and walls | Wheel | 46 | 75.4 s | 312 MiB |
+| Frozen parent wall controls at six probe settings | Wheel | 6 | 71.0 s | 337 MiB |
+| Remaining reader examples except the long tube, DFND documentation, reporting and comparative finding checks | Source | 47 | 21.7 s | 344 MiB |
+| Previously deferred long tube reader from end to end | Wheel | 1 | 113.1 s | 368 MiB |
+
+The isolated build used `137e65ff` plus the change, with versioningit 2.3.0
+for the build step. The seven changed runtime modules matched the source
+bytes. TopoMT wheel SHA-256
+`c31c462df8eb632ce362a1be7462682ebdb31470ddc80754ceb3b5cbc0e6ce86`.
+Rust clipping wheel SHA-256
+`443ef3fe1ffd859ba64970c89a5cc51db0dd82b94fccf3548070194acf74d265`.
+
+Ruff, scoped mypy and both offline indexes passed. The strict Sphinx build
+used the documentation tools in `topomt-dev` with the candidate wheel and
+notebook execution off. The site verifier checked 611 pages and 299,418
+local links. The rendered download matched the frozen receipt. The full
+suite remains deferred to the [CI checkpoint](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+**Next.** Use the known surfaces on these chambers to test a declared
+chemical weighting under [#151](../pending_proposals/topographic_physicochemistry.md).
+Keep original IDs and the selected surface explicit. Include a missing
+label, a buried support atom and a shared atom with unequal contributions.
+Then test a separate pose's contacts and occupancy on analytic fixtures
+under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+Follow the [static delivery checks and transition to proteins](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+Complete the synthetic collection and static flow before resuming protein
+studies and original-provider comparisons.
+
 ### 25 December 2026 local wet-wall relation
 
 | Check | Verified scope |
@@ -69,12 +126,10 @@ long tube reader deferred. Ruff, scoped mypy, the offline indexes, a scoped
 MyST build and byte-for-byte receipt replay passed. Full-suite and full-site
 checks stay under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
 
-Continue under [#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38) with a delimited wet
-subregion and an independently checked atomic wall. Track carrier atoms,
-atoms on the curved wall and attainable contacts with the same source IDs.
-Review the lining convention on both a verified contribution and a
-supporting atom with no contact before applying it to larger systems.
+The [26 December study](#26-december-2026-atomic-walls-of-registered-chambers)
+follows this step with the independently checked wall of a delimited wet
+subregion. The separate question of contact through a specified shore disk
+remains open.
 
 ### 25 December 2026 directional candidate links and individual projected holes
 
@@ -159,7 +214,7 @@ evidence and qualification.
 | Define directional dry-relief candidates | `discover_dry_reliefs` identifies upward hull seeds against a certified retained rim and groups them by exposed mesh triangles. The flat control has no candidates and a planar retained reference yields an unsupported assessment. |
 | Recover separated relief | The [separated roof](../../docs/content/benchlab/synthetic/dry_cap_and_buried_core/directional_relief.md) yields two disjoint $1/6$ nm³ caps. Asking for both as one group yields `disconnected`. |
 | Preserve competing supports | The folded pair recovers the common $5/6$ nm³ support, $1/54$ nm³ overlap of the extremal hypotheses and $14/27$ nm³ unassigned. The coplanar middle site preserves the group while the two extremes leave $2/3$ nm³ unassigned. |
-| Expose qualified and unresolved groups | The [public search](../../docs/content/user/reading_topography.md#discover-dry-reliefs) preserves source IDs, capture and probe context. A wet cap remains visible as a candidate. Registration stays explicit, and measured group intersections can be reported without assigning the contested volume. |
+| Expose qualified and unresolved groups | The [public search](../../docs/content/user/reading_topography.md#discover-dry-relief-candidates) preserves source IDs, capture and probe context. A wet cap remains visible as a candidate. Registration stays explicit, and measured group intersections can be reported without assigning the contested volume. |
 | Qualify the convex footprint limit | The [interface gap control](../../docs/content/benchlab/synthetic/local_polygonal_interface/footprint_gap.md) measures $1/2$ nm² for one convex envelope and $1/4$ nm² for the union of the two supplied disjoint footprints. The middle gap accounts for the difference. |
 
 On Ixtlilton, 18 directed tests passed in 8.9 s wall time with
