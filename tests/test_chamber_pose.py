@@ -8,6 +8,7 @@ import pytest
 
 import topomt as tpm
 from devtools.benchlab.bounded_feature_ownership import _capture
+from devtools.benchlab.chamber_atom_roles import _tube_model
 from devtools.benchlab.tube_core_fields import fixture
 from devtools.reference_validator.verify._interval import _exact
 from tests.test_feature_pose import _PI, _check, _evaluate
@@ -15,16 +16,7 @@ from topomt import pyunitwizard as puw
 
 
 def _tube(case):
-    model = fixture(0.215, 'buried' if case == 'buried' else 'original')
-    cut = F(1, 32) if case == 'offset' else F(0)
-    if cut:
-        model = replace(
-            model,
-            atoms=tuple(
-                replace(a, center=(cut, *a.center[1:])) if a.center[0] == 0 else a
-                for a in model.atoms
-            ),
-        )
+    model, cut = _tube_model(case)
     topo = _capture(model)
     (fid,) = [k for k in topo if topo[k].feature_type == 'channel']
     left, right = topo.register_axial_chambers(fid, backend='python')
@@ -126,8 +118,9 @@ def test_buried_sites_move_empty_space_to_dry_carriers_without_changing_the_box(
     }
     wet = {c['tetrahedron_id'] for c in cells if c['region_ids']}
     assert len(tets) == 41 and len(wet) == 13
+    assert isinstance(model.domain, Box)
     lo, hi = model.domain.lower, model.domain.upper
-    sides = [Box(lo, (0, *hi[1:])), Box((0, *lo[1:]), hi)]
+    sides = [Box(lo, (F(0), *hi[1:])), Box((F(0), *lo[1:]), hi)]
     measured = []
     for fid, side in zip((left, right), sides, strict=True):
         # Build the zero-probe power diagram in a known half-box first,
@@ -169,6 +162,7 @@ def test_reloaded_chamber_keeps_its_own_denominator():
     saved.rename_feature(left, 'local')
     row = _evaluate(saved, 'local', [(0, 0, 0)], [0.1])
     assert row['part_of'].child_id == 'local'
-    assert tpm.get_attribution(row)['references']
+    credit = tpm.get_attribution(row)
+    assert credit and credit['references']
     _check(row['occupancy']['reference_volume'], _empty_side(F(17, 32)))
     _check(row['occupancy']['occupied_volume'], _cap(F(0.1), F(0.1) + F(1, 32)))

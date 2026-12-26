@@ -13,7 +13,7 @@ from devtools.benchlab.limiting_contacts import _local_contacts
 from devtools.benchlab.probe_access_volumes import _check_model, _sum
 from devtools.benchlab.shore_bounds import _checked_local
 from devtools.benchlab.tube_core_fields import fixture
-from devtools.reference_validator.model import Box, decode_point, record_digest
+from devtools.reference_validator.model import Box, Model, decode_point, record_digest
 from devtools.reference_validator.verify._interval import _exact, _Interval
 from devtools.reference_validator.verify.edge_volume import (
     assigned_faces,
@@ -95,8 +95,7 @@ def _chamber(model, reference, report, sign, cut):
     )
 
 
-def study(case: Literal['original', 'buried', 'offset']) -> dict:
-    """Check both chambers at 0.215 nm on one frozen tube or its offset control."""
+def _tube_model(case: Literal['original', 'buried', 'offset']) -> tuple[Model, F]:
     if case not in ('original', 'buried', 'offset'):
         raise ValueError('Unknown chamber atom control')
     model = fixture(0.215, 'buried' if case == 'buried' else 'original')
@@ -110,6 +109,12 @@ def study(case: Literal['original', 'buried', 'offset']) -> dict:
             ),
             source_sha256=record_digest([model.source_sha256, 'middle_x_nm', str(cut)]),
         )
+    return model, cut
+
+
+def study(case: Literal['original', 'buried', 'offset']) -> dict:
+    """Check both chambers at 0.215 nm on one frozen tube or its offset control."""
+    model, cut = _tube_model(case)
     if not isinstance(model.domain, Box):
         raise ValueError('The chamber reference requires the rectangular tube hull')
     lo, hi = model.domain.lower, model.domain.upper

@@ -66,7 +66,8 @@ def test_evaluator_reuses_parent_and_keeps_only_the_reference(monkeypatch):
         reader.feature_id == channel
         and reader.source_id == topo.input_context.source_id
     )
-    assert tpm.get_attribution(reader)['references']
+    credit = tpm.get_attribution(reader)
+    assert credit and credit['references']
     monkeypatch.setattr(feature_pose, '_measure', _fail)
     monkeypatch.setattr(feature_pose, '_prepare_domain', _fail)
     original = feature_pose._free_carrier_volume

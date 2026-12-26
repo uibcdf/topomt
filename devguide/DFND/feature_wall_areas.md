@@ -106,6 +106,77 @@ An incomplete graph fails the requested recognition. A certified empty
 match has full coverage. The two matched sites of the original case give
 two separate patches. Other state selection policies remain open.
 
+### Polarity of the groups facing a chamber
+
+**26 December 2026, synthetic sensitivity study for [#151](https://git.uibcdf.org/MolI/topomt/issues/151).**
+Can the order of two chambers change when the user chooses a scale or
+weighting? Keep the geometry at 0.215 nm, register both axial chambers
+and reuse their measured walls. Attach one synthetic group to each ring
+of four atoms, from left to right. The group names are deliberate table
+inputs on abstract spheres. There is no peptide, assigned protonation,
+inferred hydrogen-bond role or affinity measurement here.
+
+Run [the study](../../devtools/benchlab/chamber_polarity.py) with
+`python -m devtools.benchlab.chamber_polarity` in `MolI_dev@3.14`.
+MolSysMT checkout `942c8483cfcd63ad5dc864c6caf76323359f27c1`,
+runtime `0.23.0+1045.gbe9aadc06`, supplied the group scores via
+`msm.physchem.get_polarity(element='group', definition=...)`. The
+owner identifies the Grantham (1974) and Zimmerman et al. (1968)
+tables. Treat their entries as separate dimensionless scales. Compare
+the order within a row. Magnitudes across scales have different meanings.
+
+For each group g, take its share of known weight from the captured
+`FeatureWallProfile.composition` and multiply by the tabulated value
+for g. Sum over groups. Weights count positive-area lining atoms, measure
+the probe-center wall or measure contact area on the original atoms.
+The count gives each lining atom one vote, even when several belong to
+the same group. The two area measures give the same atom different
+weights on different chambers. Multiply both ends of each interval by
+the nonnegative decimal score and sum outwards. Compare only disjoint
+intervals under a common definition, weighting and adequate coverage.
+
+| Geometry and ring labels | Scale | Mean by atom count, left / right | Mean by wall area, left / right | Mean by contact area, left / right |
+| --- | --- | --- | --- | --- |
+| Original ASP / ALA / ARG | Grantham | 10.55 / 9.30 | 10.827 / 9.435 | 10.590 / 9.320 |
+| Original ASP / ALA / ARG | Zimmerman | 24.85 / 26.00 | 27.655 / 28.935 | 25.256 / 26.425 |
+| Original HIS / ALA / ARG | Zimmerman | 25.80 / 26.00 | 28.712 / 28.935 | 26.221 / 26.425 |
+| Offset HIS / ALA / ARG | Zimmerman | 25.80 / 26.00 | 28.922 / 28.555 | 26.433 / 26.040 |
+
+Both chambers have complete coverage in this table. **Changing the
+scale reverses the order** in the first two rows. In the last row,
+**changing the weighting reverses the order**. Moving the middle ring
+by 1/32 nm changes the areas presented by the ends while leaving their
+atom counts unchanged. Adding the buried sites instead preserves the
+means of the original tube. Compare the [different response of the
+resident volume](resident_pose_evaluation.md#what-the-tube-measures).
+
+**Missing groups.** Filter `DUM` and `X` before lookup, regardless of
+case. MolSysMT returns a neutral placeholder value of zero for these
+names. ALA and GLY have actual zero entries in the Zimmerman table.
+For GLY / DUM / ARG on the original tube the known means by wall area
+are 0 and 52 with only 55.644% coverage on each side. A chamber with
+no recognized group has an undefined mean. Leave the four hidden atoms
+unassigned. They contribute zero wall area. Other unsupported names
+retain the owner's diagnostic.
+
+**Checks and limits.** The [tests](../../devtools/tests/test_chamber_polarity.py)
+reconstruct the HIS / ALA / ARG averages on all three geometries from
+the independent per-atom triangle flux intervals in
+[the frozen record](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles_v1.json.gz).
+The geometric intervals enclose those references with width below
+10⁻¹² in scale units. These bounds describe numerical error only.
+They cannot establish which scale best describes an interaction.
+
+**Before public use.** Require an explicit model, weighting and
+original group-to-atom mapping, plus coverage, known means and the
+contributing group records. Preserve the method, citation and state
+on saved and verified reads. Test reordering, a changed group at fixed
+coordinates, repeated residue names, partial coverage and a mixed wall.
+Evaluate an atom-level model independently if the question concerns
+specific sites. A residue mean cannot answer which atoms donate or
+accept a hydrogen bond. No default polarity, threshold or family change
+follows from these synthetic labels.
+
 ## Connected wall patches
 
 The [patch reader](../../topomt/dfnd/wall_patches.py) intersects each

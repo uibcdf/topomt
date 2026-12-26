@@ -135,7 +135,8 @@ def test_pose_is_historical_and_does_not_retriangulate_the_reference():
     assert a['result_key'] == b['result_key']
     assert a['pose']['key'] != b['pose']['key']
     historical = pickle.loads(pickle.dumps(a))
-    assert tpm.get_attribution(historical)['references']
+    credit = tpm.get_attribution(historical)
+    assert credit and credit['references']
     assert puw.get_value(historical['pose']['coordinates'], to_unit='nm')[0, 0] == 0
     _check(historical['occupancy']['occupied_volume'], _BALL)
     _check(b['occupancy']['occupied_volume'], _exact(0))
@@ -163,7 +164,8 @@ def test_unrequested_occupancy_and_failed_estimation_remain_distinct(monkeypatch
     monkeypatch.setattr(tpm._ackredit, 'backend', lambda: None)
     row = _evaluate(topo, fid, [(0, 0, 0)], [0.25], include_occupancy=False)
     assert row['occupancy']['status'] == 'not_computed'
-    assert tpm.get_attribution(row)['status'] == 'unavailable'
+    credit = tpm.get_attribution(row)
+    assert credit and credit['status'] == 'unavailable'
     with pytest.raises(ArithmeticError, match='volume failed'):
         _evaluate(topo, fid, [(0, 0, 0)], [0.25])
 

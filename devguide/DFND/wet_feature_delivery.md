@@ -67,7 +67,8 @@ question to prioritize the information available from a feature ID.
 * **Which atoms face that space?** Tie [chemical characterization](../pending_proposals/topographic_physicochemistry.md)
   to the stated [atom role](#three-questions-per-atom) and spatial support.
   [Trace matched atoms and connected patches](feature_wall_areas.md#reference-state-chemistry)
-  before interpreting totals. Polarity still needs a separate model.
+  before interpreting totals. The [synthetic polarity study](feature_wall_areas.md#polarity-of-the-groups-facing-a-chamber)
+  requires explicit model and weighting choices before public use.
 * **What does a particular ligand occupy or contact?** Keep the
   [pose evaluation](../topography_conceptual_contract.md#7-contextual-contact-and-occupancy-evaluations)
   separate from what a spherical probe can reach. [Whole and clipped occupancy](resident_pose_evaluation.md#what-the-tube-measures)

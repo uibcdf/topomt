@@ -10,7 +10,7 @@ import pytest
 
 import topomt as tpm
 from devtools.benchlab.bounded_feature_ownership import _capture
-from devtools.benchlab.tube_core_fields import fixture
+from devtools.benchlab.chamber_atom_roles import _tube_model
 from devtools.benchlab.two_chamber_tube import CASE
 from tests.test_feature_face_contacts import _result
 from tests.test_feature_opening_areas import _bounds, _overlap
@@ -49,7 +49,7 @@ def test_counts_and_areas_preserve_their_own_denominators():
     topo, fid = _tetrahedron()
     profile = topo.get_feature_wall_profile(fid)
     assert profile.wall_atom_indices == (4, 7, 25, 31)
-    labels = {25: 'A', 4: 'A', 31: 'B', 7: 'B'}
+    labels: dict[int, str | None] = {25: 'A', 4: 'A', 31: 'B', 7: 'B'}
     row = profile.composition(
         labels, label_source='synthetic', source_id=profile.source_id
     )
@@ -89,15 +89,7 @@ def test_counts_and_areas_preserve_their_own_denominators():
 
 @pytest.mark.parametrize('case', ['original', 'buried', 'offset'])
 def test_two_chambers_against_the_frozen_independent_flux_per_atom(case):
-    model = fixture(0.215, 'buried' if case == 'buried' else 'original')
-    if case == 'offset':
-        model = replace(
-            model,
-            atoms=tuple(
-                replace(a, center=(F(1, 32), *a.center[1:])) if a.center[0] == 0 else a
-                for a in model.atoms
-            ),
-        )
+    model, _ = _tube_model(case)
     capture = _capture(replace(model, atoms=model.atoms[::-1]))
     (channel,) = [k for k in capture if capture[k].feature_type == 'channel']
     ids = capture.register_axial_chambers(channel, backend='python')
@@ -210,9 +202,11 @@ def test_historical_composition_reuses_geometry_and_keeps_attribution(monkeypatc
         assert row['unknown']['atom_indices'] == profile.wall_atom_indices
         assert row['source_attribution'] == topo.dfnd.attribution
         assert row['wall_attribution'] == tpm.get_attribution(profile)
-        assert {
-            r['context']['method'] for r in tpm.get_attribution(row)['references']
-        } == {'component_analysis'}
+        credit = tpm.get_attribution(row)
+        assert credit
+        assert {r['context']['method'] for r in credit['references']} == {
+            'component_analysis'
+        }
         assert _bounds(row['known']['contact']) == (0, 0)
         row['atoms'].clear()
         row['wall_attribution'].clear()
@@ -221,7 +215,8 @@ def test_historical_composition_reuses_geometry_and_keeps_attribution(monkeypatc
         assert pickle.loads(pickle.dumps(new))['label_source'] == 'partial'
     monkeypatch.setattr(tpm._ackredit, 'backend', lambda: None)
     row = restored.composition({}, label_source='unavailable')
-    assert tpm.get_attribution(row)['status'] == 'unavailable'
+    credit = tpm.get_attribution(row)
+    assert credit and credit['status'] == 'unavailable'
 
 
 def test_invalid_label_or_mapping_never_silently_reassigns_a_source_atom():

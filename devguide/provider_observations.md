@@ -166,9 +166,11 @@ claiming a connected chemical patch. Proximity of the atom centers alone
 does not settle that question.
 
 **Follow-up.** The [two-chamber control](DFND/feature_wall_areas.md#connected-wall-patches)
-now separates the pairs by arc connectivity. [Pose occupancy](DFND/resident_pose_evaluation.md)
-uses the empty space inside the resident tetrahedra and its own analytic
-controls. These are TopoMT measurements. Keep the original AlphaSpace2
+now separates the pairs by arc connectivity. A [group polarity study](DFND/feature_wall_areas.md#polarity-of-the-groups-facing-a-chamber)
+reverses the order of the two chambers by changing the residue scale,
+and in a separate control by changing the weighting. [Pose occupancy](DFND/resident_pose_evaluation.md#what-the-tube-measures)
+uses the empty space inside the resident tetrahedra or the portion on
+one side of a registered axial cut. Keep the original AlphaSpace2
 observables and their definitions when reading a provider result.
 
 ### Where does the limiting chemistry occur?
