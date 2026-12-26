@@ -39,6 +39,10 @@ not a current package index or a justification to invent another minimum.
 Optional extras include `centerline` (`networkx`), `tools` (`scikit-image` and
 `scikit-learn`), and `viewer` (MolSysViewer plus the centerline extra).
 
+The [MolSysViewer source reception](molsysviewer_topomt_checkpoint.md#december-25-source-reception)
+records both working pairs. The optional viewer minimum will be set when the
+first published compatible pair passes installed-distribution checks.
+
 Scientific attribution uses optional Ackredit through its public portable
 contract (`>=0.9.0`). The development tooling group includes it for real-provider
 tests, from the `uibcdf` Conda channel. It is not a required runtime package or

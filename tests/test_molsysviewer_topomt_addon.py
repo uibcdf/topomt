@@ -67,7 +67,7 @@ def test_addon_spec_matches_current_molsysviewer_contract():
 
 
 def test_lifecycle_records_runtime_on_view():
-    view = molsysviewer.View()
+    view = molsysviewer.new_view()
 
     lifecycle.on_enable(view)
     assert view._topomt_addon_runtime.enabled is True
@@ -251,13 +251,13 @@ class RenderMessageHistory:
 
 
 def topomt_test_view(*, with_system=False):
-    """Return a real View with test-owned transport capture.
+    """Return a view with test-owned transport capture.
 
     The tests historically asserted against ``view.messages``. Keep that alias
     pointing to captured calls while exercising the real
     managers, active selection, index mapper, and optional molecular system.
     """
-    view = molsysviewer.View()
+    view = molsysviewer.new_view()
     view.messages = RenderMessageHistory(view)
     view.load_calls = []
 
@@ -635,10 +635,10 @@ def test_view_reuse_and_standalone_export_keep_topography_overlay(tmp_path):
     topography.add_new_feature(
         feature_type='pocket', feature_id='POC-1', center=[0.0, 0.0, 0.0]
     )
-    view = molsysviewer.View()
+    view = molsysviewer.new_view()
     try:
         assert new_view(topography, view=view) is view
-        assert msm.get_form(view) == 'molsysviewer.View'
+        assert msm.get_form(view) == f'molsysviewer.{type(view).__name__}'
         assert view.topography is topography
         assert 'topomt' in view.addons.enabled(skip_digestion=True)
         assert view.shapes.contains('topomt-pocket:POC-1')

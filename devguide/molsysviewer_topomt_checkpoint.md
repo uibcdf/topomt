@@ -1,27 +1,30 @@
 # MolSysViewer TopoMT Addon Checkpoint
 
-Historical scaffold checkpoint. Current original-provider adoption and host API
+The December 25 source reception updates the historical scaffold below.
+Current original-provider adoption and host API
 references are in [provider_output_viewer_checkpoint.md](provider_output_viewer_checkpoint.md),
-#66. Earlier priority, packaging and feature-copy notes below describe the
-scaffold stage; they are not the current operational checkpoint.
+#66. The earlier priority, packaging and feature-copy notes describe the
+scaffold stage.
 
 ## December 25 source reception
 
 [TopoMT #202](https://git.uibcdf.org/MolI/topomt/issues/202) tracks the
-coordinated migration. The receiving branch starts from TopoMT
+coordinated migration. The reception for `main` starts from TopoMT
 `34236644b69992bb9c166de9f6aeab451960cc51` and uses the published development
 sources [MolSysViewer 0e11a178](https://git.uibcdf.org/MolI/molsysviewer/commit/0e11a17830e34197dc1d732bc2f348c7ee020f81)
 and [MolSysMT 4c120436](https://git.uibcdf.org/MolI/molsysmt/commit/4c120436103b1086668e751b2431c5b71cadd73a).
-The Python class and MolSysMT form are both exposed as `molsysviewer.View`.
-The four BenchLab setup cells now use the public `molsysviewer.new_view()`
-factory, available with both class names.
+Both the Python class and the MolSysMT form are exposed as `molsysviewer.View`
+on the coordinated sources. Add-on fixtures and the four BenchLab setup cells
+use the public `molsysviewer.new_view()` factory across both versions.
 
 The Ixtlilton source check used `MolI_dev@3.14` (Python 3.14.10), one CPU,
 and temporary snapshots first on `PYTHONPATH` with generated Git version stamps.
 The original lifecycle test failed with the removed class name on this pair.
 
-The focused check passed 25 tests, with five skips for the optional original
-fpocket executable and Pocketeer, AlphaSpace2 and pyCASTA libraries. It ran
+The focused check passed 25 tests on each pair, with five skips for the
+optional original fpocket executable and Pocketeer, AlphaSpace2 and pyCASTA
+libraries. The other pair was the workspace’s MolSysViewer `6da6684e` and
+MolSysMT `823f6f4a1`, which expose `molsysviewer.MolSysView`. The focused selection ran
 `tests/test_provider_output_viewer.py` and the following nodes in
 `tests/test_molsysviewer_topomt_addon.py` with `pytest --receptor=llm`:
 
@@ -41,8 +44,10 @@ against their original cells and outputs.
 
 Set the optional `viewer` minimum to the first published compatible
 MolSysViewer version once the released pair passes installed-distribution checks.
-The source reception uses the revisions above while release validation keeps
-its recorded inputs.
+Source integration proceeds with both tested pairs. Release validation keeps
+its recorded inputs. The pinned-source import also reported that the installed
+OpenCASTp add-on still imported the old class in this workspace. The
+qualification here covers the TopoMT add-on.
 
 ## Why this became the current priority
 
