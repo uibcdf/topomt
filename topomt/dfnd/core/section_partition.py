@@ -14,7 +14,7 @@ from ._homogeneous import (
 )
 from .mesh_seams import boundary_faces
 from .probe_regions import Partition, ProbeAtlas, _cap, dot, sub
-from .region_volume import _facets, _power_parts
+from .region_volume import _facets, _labeled_parts, _partition_integrals, _power_parts
 
 
 def integer_plane(normal, offset):
@@ -36,6 +36,42 @@ def solid_clip(faces, plane):
     return _cut_faces(faces, plane)
 
 
+def _clipped_solid(facets, planes):
+    """Retain a full-dimensional intersection and its outward facets."""
+    rings = [tuple(homogeneous(p) for p in face) for _, face in facets]
+    for plane in planes:
+        rings = solid_clip(rings, plane)
+        if not rings:
+            return set(), []
+    vertices = {cartesian(p) for face in rings for p in face}
+    active = [p for p, _ in facets] + list(planes)
+    return vertices, list(_facets(vertices, active))
+
+
+def _clipped_free_carrier_volume(atlas, ids, plane):
+    """Bound all empty volume on one side of a straddling tetrahedron."""
+    support = atlas._build(ids)
+    if not support.pieces:
+        return F(0), F(0)
+    planes = list(atlas.planes(ids).values())
+    if not planes:
+        raise ValueError('Clipped occupancy needs a full-dimensional carrier')
+    cells = _labeled_parts(atlas, ids, support, planes, {})
+    parts = []
+    for site, _, facets, _, _ in cells:
+        vertices, faces = _clipped_solid(facets, (plane,))
+        # New corners on the cut can be free even when no original free
+        # corner survives. Include each free sector under one volume label.
+        labels = {p: 0 for p in vertices if atlas.power(p, site) > 0}
+        if labels:
+            parts.append((site, vertices, faces, labels, ()))
+    if not parts:
+        return F(0), F(0)
+    bounds, _ = _partition_integrals(atlas, parts, [0])
+    lo, hi = bounds[0]
+    return max(F(0), lo), hi
+
+
 class _CarrierPartition:
     """Clip a checked carrier and recover original wet IDs at new vertices."""
 
@@ -55,14 +91,9 @@ class _CarrierPartition:
     def clipped(self, planes, *, side=None, first=0):
         """Optionally refine each original ID by its connected section part."""
         for site, _, facets, _, _ in self.powers:
-            rings = [tuple(homogeneous(p) for p in face) for _, face in facets]
-            for plane in planes:
-                rings = solid_clip(rings, plane)
-                if not rings:
-                    break
-            if not rings:
+            vertices, faces = _clipped_solid(facets, planes)
+            if not vertices:
                 continue
-            vertices = {cartesian(p) for face in rings for p in face}
             labels = {}
             for p in vertices:
                 if self.atlas.power(p, site) > 0:
@@ -70,8 +101,7 @@ class _CarrierPartition:
                     labels[p] = (
                         rid if side is None else (rid, side.locate(p, site) + first)
                     )
-            active = [p for p, _ in facets] + list(planes)
-            yield site, vertices, list(_facets(vertices, active)), labels, []
+            yield site, vertices, faces, labels, []
 
 
 def opposite(plane):

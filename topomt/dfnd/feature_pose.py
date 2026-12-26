@@ -1,13 +1,21 @@
 """Independent pose contacts and occupancy on strict resident carriers."""
 
+from copy import deepcopy
+from dataclasses import dataclass
 from fractions import Fraction as F
+from typing import Any
 
 from topomt import pyunitwizard as puw
 from topomt._ackredit import attributed
+from topomt.topography.input_context import InputContext
+from topomt.topography.pose import FeaturePoseEvaluator
+from topomt.topography.relations import PartOf
 
-from .core.probe_regions import ProbeAtlas, dot, sub
+from .core.probe_regions import ProbeAtlas, dot, height, sub
 from .core.region_volume import _free_carrier_volume
 from .core.region_walls import _cuts_ball
+from .core.section_partition import _clipped_free_carrier_volume, _clipped_solid
+from .feature_axial_chambers import _chamber_plane
 from .feature_axial_throat import _steric_atoms
 from .feature_volume import _outward, _wet_carriers
 from .identity import _digest
@@ -56,28 +64,155 @@ def _occupancy_bounds(reference, remaining, *, unchanged=False):
     )
 
 
-def _reaches(atlas, ids, atoms):
+def _reaches(atlas, ids, atoms, clip):
     vertices = tuple(atlas.xyz[i] for i in ids)
     facets = [
         (plane, tuple(atlas.xyz[j] for j in face))
         for face, plane in atlas.planes(ids).items()
     ]
+    if clip is not None:
+        vertices, facets = _clipped_solid(facets, (clip,))
+        if not vertices:
+            raise ArithmeticError('A split carrier has lost its chamber portion')
     return any(_cuts_ball(atlas, i, vertices, facets) for i in atoms)
 
 
-def _occupancy(data, wall, coords, radii):
+@dataclass(frozen=True)
+class _Carrier:
+    tid: int
+    ids: tuple[int, ...]
+    split: bool
+    reference: tuple[F, F]
+
+
+@dataclass(frozen=True)
+class _Domain:
+    carriers: tuple[_Carrier, ...]
+    shared: tuple[int, ...]
+    plane_nm: tuple[tuple[int, ...], int] | None
+
+
+@dataclass(frozen=True)
+class _PoseReference:
+    """Keep immutable support and atom evidence, without a live registry."""
+
+    feature_id: str
+    feature_type: str
+    component_key: str
+    mesh_key: str
+    result_key: str
+    part_of: PartOf | None
+    context: InputContext
+    probe_nm: float
+    wall: tuple[int, ...]
+    atoms: dict[int, tuple[tuple[F, ...], F]]
+    domain: _Domain | dict[str, Any]
+    allow_shared: bool
+    source_attribution: dict[str, Any] | None
+
+
+def _lattice_cut(plane_nm, atlas):
+    if plane_nm is None:
+        return None
+    return plane_nm[0], plane_nm[1] * atlas.scale
+
+
+def _empty(atlas, ids, clip):
+    if clip is None:
+        return _free_carrier_volume(atlas, ids)
+    return _clipped_free_carrier_volume(atlas, ids, clip)
+
+
+def _prepare_domain(data, wall, allow_shared):
     network = data.network
     graph = data.dfn.region_graph
-    component = graph['components'][wall['component_id'] - 1]
+    (component,) = (c for c in graph['components'] if c['id'] == wall['component_id'])
     tids = tuple(component['tetrahedron_ids'])
     wet = data.dfn.components[f'WET-{component["id"]}']
     if sorted(wet.resident_node_indices) != sorted(tids) or len(set(tids)) != len(tids):
         raise ValueError('Resident tetrahedra disagree with the strict capture')
-    reference = ProbeAtlas(network.atom_coords, network.atom_radii, 0)
-    n = len(reference.xyz)
-    combined = ProbeAtlas(
-        [*network.atom_coords, *coords], [*network.atom_radii, *radii], 0
+    selected = set(component['region_ids'])
+    rows = tuple(_wet_carriers(network, graph, component))
+    shared = tuple(
+        tid for tid, _, _, members in rows if not selected.issuperset(members)
     )
+    plane_nm = _chamber_plane(wall['part_of']) if 'part_of' in wall else None
+    if shared and (not allow_shared or plane_nm is not None):
+        return dict(
+            status='unsupported',
+            reason='shared_resident_carriers',
+            shared_tetrahedron_ids=shared,
+        )
+    reference = ProbeAtlas(network.atom_coords, network.atom_radii, 0)
+    plane = _lattice_cut(plane_nm, reference)
+    carriers = []
+    for tid, ids, _, _ in rows:
+        split = False
+        if plane is not None:
+            distances = [height(plane, reference.xyz[i]) for i in ids]
+            if min(distances) >= 0:
+                continue
+            split = max(distances) > 0
+        bounds = _empty(reference, ids, plane if split else None)
+        carriers.append(_Carrier(tid, ids, split, bounds))
+    if not carriers:
+        raise ArithmeticError('Missing resident support on the selected side')
+    return _Domain(tuple(carriers), shared, plane_nm)
+
+
+def _prepare_reference(topo, feature, include, allow_shared) -> _PoseReference:
+    data = getattr(topo, 'dfnd', None)
+    if data is None:
+        raise ValueError('Pose evaluation requires a captured DFND result')
+    context = data.input_context
+    if (
+        context is None
+        or topo.input_context is None
+        or context.source_id != topo.input_context.source_id
+        or context.source_id != data.network.input_context.source_id
+        or tuple(context.atom_indices) != tuple(data.network.atom_indices_map)
+    ):
+        raise ValueError('Pose evaluation requires the captured source occurrence')
+    wall, _, _ = _measure(data, feature, topo=topo)
+    domain = (
+        _prepare_domain(data, wall, allow_shared)
+        if include
+        else dict(status='not_computed', reason='not_requested')
+    )
+    return _PoseReference(
+        feature_id=feature.feature_id,
+        feature_type=feature.feature_type,
+        component_key=wall['component_key'],
+        mesh_key=wall['mesh_key'],
+        result_key=wall['result_key'],
+        part_of=wall.get('part_of'),
+        context=context,
+        probe_nm=data.dfn.query.probe_radius,
+        wall=tuple(sorted(wall['atoms'])),
+        atoms=_steric_atoms(data.network),
+        domain=domain,
+        allow_shared=allow_shared,
+        source_attribution=deepcopy(wall['source_attribution']),
+    )
+
+
+@attributed('component_analysis')
+def _pose_evaluator(topo, feature, include, allow_shared):
+    return FeaturePoseEvaluator(
+        _prepare_reference(topo, feature, include, allow_shared)
+    )
+
+
+def _occupancy(context, domain, coords, radii):
+    if not isinstance(domain, _Domain):
+        return dict(domain)
+    n = len(context.atom_indices)
+    combined = ProbeAtlas(
+        [*puw.get_value(context.coordinates, to_unit='nm'), *coords],
+        [*puw.get_value(context.radii, to_unit='nm'), *radii],
+        0,
+    )
+    plane = _lattice_cut(domain.plane_nm, combined)
     # Coincident centers retain only the largest ball. Fully contained
     # spheres cannot remove any volume either.
     exposed = []
@@ -92,26 +227,26 @@ def _occupancy(data, wall, coords, radii):
                     break
         else:
             exposed.append(j)
-    shared = []
     before_lo = before_hi = after_lo = after_hi = F(0)
     changed = False
-    selected = set(component['region_ids'])
-    for tid, ids, _, members in _wet_carriers(network, graph, component):
-        if not selected.issuperset(members):
-            shared.append(tid)
-        u, v = _free_carrier_volume(reference, ids)
+    for carrier in domain.carriers:
+        u, v = carrier.reference
         before_lo += u
         before_hi += v
-        if exposed and _reaches(combined, ids, exposed):
+        clip = plane if carrier.split else None
+        if v and exposed and _reaches(combined, carrier.ids, exposed, clip):
             changed = True
-            u, v = _free_carrier_volume(combined, ids)
+            u, v = _empty(combined, carrier.ids, clip)
         after_lo += u
         after_hi += v
     return dict(
         status='computed',
-        method='resident_carrier_power_flux_v1',
-        tetrahedron_ids=tids,
-        shared_tetrahedron_ids=tuple(shared),
+        method='resident_carrier_power_flux_v1'
+        if plane is None
+        else 'axial_chamber_power_flux_v1',
+        tetrahedron_ids=tuple(c.tid for c in domain.carriers),
+        clipped_tetrahedron_ids=tuple(c.tid for c in domain.carriers if c.split),
+        shared_tetrahedron_ids=domain.shared,
         **_occupancy_bounds(
             (before_lo, before_hi), (after_lo, after_hi), unchanged=not changed
         ),
@@ -130,7 +265,7 @@ def _contacts(reference, wall, pose, coords, radii, cutoff):
     pairs = []
     limit = F(puw.get_value(cutoff, to_unit='nm')) ** 2
     ordered = sorted(atoms)
-    for j in sorted(wall):
+    for j in wall:
         for i in ordered:
             if correspondence.get(i) == j:
                 continue
@@ -145,25 +280,20 @@ def _contacts(reference, wall, pose, coords, radii, cutoff):
         method='distance_at_most_cutoff',
         atom_role='positive_area_wall',
         cutoff=cutoff,
-        wall_atom_indices=tuple(sorted(wall)),
+        wall_atom_indices=wall,
         pairs=tuple(pairs),
         by_participant=per_group,
     )
 
 
-@attributed('component_analysis')
-def _evaluate_pose(
-    topo,
-    feature,
+def _pose_input(
     coordinates,
     radii,
     pose_id,
-    cutoff,
     indices,
     frame,
     participants,
     correspondence,
-    include,
     alignment,
     pbc,
 ):
@@ -205,41 +335,60 @@ def _evaluate_pose(
             ),
         ),
     )
-    data = getattr(topo, 'dfnd', None)
-    if data is None:
-        raise ValueError('Pose evaluation requires a captured DFND result')
-    context = data.input_context
-    if (
-        context is None
-        or topo.input_context is None
-        or context.source_id != topo.input_context.source_id
-    ):
-        raise ValueError('Pose evaluation requires the captured source occurrence')
-    wall, _, _ = _measure(data, feature, topo=topo)
-    contacts = _contacts(
-        _steric_atoms(data.network), wall['atoms'], pose, coords, sizes, cutoff
-    )
-    if not include:
-        occupancy = dict(status='not_computed', reason='not_requested')
-    elif 'part_of' in wall:
-        occupancy = dict(
-            status='unsupported', reason='requires_whole_resident_carriers'
-        )
-    else:
-        occupancy = _occupancy(data, wall, coords, sizes)
+    return pose, coords, sizes
+
+
+@attributed('component_analysis')
+def _apply_pose(reference, prepared_pose, cutoff, *, reference_attribution=None):
+    pose, coords, sizes = prepared_pose
+    contacts = _contacts(reference.atoms, reference.wall, pose, coords, sizes, cutoff)
+    occupancy = _occupancy(reference.context, reference.domain, coords, sizes)
     return dict(
         method='dfnd_feature_pose_v1',
-        feature_id=feature.feature_id,
-        feature_type=feature.feature_type,
-        component_key=wall['component_key'],
-        mesh_key=wall['mesh_key'],
-        result_key=wall['result_key'],
-        part_of=wall.get('part_of'),
-        source_id=context.source_id,
-        reference_input=context,
-        probe_radius=wall['probe_radius'],
+        feature_id=reference.feature_id,
+        feature_type=reference.feature_type,
+        component_key=reference.component_key,
+        mesh_key=reference.mesh_key,
+        result_key=reference.result_key,
+        part_of=reference.part_of,
+        source_id=reference.context.source_id,
+        reference_input=reference.context,
+        probe_radius=puw.quantity(reference.probe_nm, 'nm'),
         pose=pose,
         contacts=contacts,
+        allow_shared_carriers=reference.allow_shared,
         occupancy=occupancy,
-        source_attribution=wall['source_attribution'],
+        source_attribution=deepcopy(reference.source_attribution),
+        reference_attribution=reference_attribution,
     )
+
+
+def _evaluate_pose(
+    topo,
+    feature,
+    coordinates,
+    radii,
+    pose_id,
+    cutoff,
+    indices,
+    frame,
+    participants,
+    correspondence,
+    include,
+    allow_shared,
+    alignment,
+    pbc,
+):
+    prepared_pose = _pose_input(
+        coordinates,
+        radii,
+        pose_id,
+        indices,
+        frame,
+        participants,
+        correspondence,
+        alignment,
+        pbc,
+    )
+    reference = _prepare_reference(topo, feature, include, allow_shared)
+    return _apply_pose(reference, prepared_pose, cutoff)

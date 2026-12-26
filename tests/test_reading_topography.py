@@ -284,6 +284,7 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     for heading in (
         'Do the atoms form one patch?',
         'What does a separate pose occupy?',
+        'How does a pose divide between chambers?',
     ):
         extract = example.split('### ' + heading, 1)[1]
         code = extract.split(f'{fence}{{code-block}} python\n', 1)[1].split(fence, 1)[0]
@@ -294,6 +295,12 @@ def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
         'value'
     ] == pytest.approx(0.01124525222)
     assert namespace['pose']['contacts']['pairs'] == tuple((i, 0) for i in range(4))
+    assert namespace['reader'].feature_id == namespace['left']
+    local = namespace['local']
+    assert [
+        row['occupancy']['occupied_fraction']['value'] for row in local
+    ] == pytest.approx([0.02249050444, 0.01124525222, 0.0])
+    assert [row['pose']['pose_id'] for row in local] == ['inside', 'throat', 'other']
 
 
 def test_chamber_reader_keeps_the_volume_in_dispute():

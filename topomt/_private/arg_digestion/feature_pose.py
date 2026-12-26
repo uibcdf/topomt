@@ -123,6 +123,7 @@ ARGUMENT_DIGESTERS = {
     'participants': _participants,
     'reference_atom_map': _correspondence,
     'include_occupancy': _option('include_occupancy', (False, True)),
+    'allow_shared_carriers': _option('allow_shared_carriers', (False, True)),
     'pbc': _option('pbc', (False,)),
     'alignment': _option('alignment', ('identity',)),
 }

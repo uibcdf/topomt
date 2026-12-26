@@ -123,6 +123,11 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     occ = evaluation['occupancy']
     if occ['status'] == 'computed':
         assert_type(occ['tetrahedron_ids'], tuple[int, ...])
+        assert_type(occ['clipped_tetrahedron_ids'], tuple[int, ...])
+    poses = topo.get_feature_pose_evaluator('CHM-1', allow_shared_carriers=False)
+    assert_type(poses.source_id, str)
+    pose = poses.evaluate(None, None, pose_id='A', cutoff=None)
+    assert_type(pose['allow_shared_carriers'], bool)
     composition = wall_profile.composition({4: 'A', 5: None}, label_source='test')
     assert_type(composition['labels']['A']['atom_indices'], tuple[int, ...])
     assert_type(composition['coverage']['wall']['value'], float | None)

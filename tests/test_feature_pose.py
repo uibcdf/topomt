@@ -181,11 +181,22 @@ def test_shared_carriers_are_identified_and_never_treated_as_disjoint_pockets():
     assert set(a['occupancy']['shared_tetrahedron_ids']) == (
         set(a['occupancy']['tetrahedron_ids']) & set(b['occupancy']['tetrahedron_ids'])
     )
+    for row in records:
+        guarded = _evaluate(
+            topo, row['feature_id'], [(0, 0, 0)], [0.125], allow_shared_carriers=False
+        )
+        assert guarded['contacts'] == row['contacts']
+        assert guarded['occupancy'] == dict(
+            status='unsupported',
+            reason='shared_resident_carriers',
+            shared_tetrahedron_ids=row['occupancy']['shared_tetrahedron_ids'],
+        )
 
 
 def test_reject_ambiguous_pose_geometry_and_units():
     topo, fid = _box()
     for options in (
+        {'allow_shared_carriers': 1},
         {'pbc': True},
         {'alignment': 'fit'},
         {'cutoff': 0.5},
@@ -271,8 +282,10 @@ def test_two_chamber_tube_pose_matches_the_empty_box_minus_clipped_balls():
         == tuple((i, 0) for i in range(4))
     )
     assert not right_result['contacts']['pairs']
-    assert (
-        left_result['occupancy']['status']
-        == right_result['occupancy']['status']
-        == 'unsupported'
-    )
+    for record, expected in ((left_result, ball), (right_result, _exact(0))):
+        local = record['occupancy']
+        half = empty / _exact(2)
+        assert local['method'] == 'axial_chamber_power_flux_v1'
+        _check(local['reference_volume'], half)
+        _check(local['occupied_volume'], expected)
+        _check(local['occupied_fraction'], expected / half, False)

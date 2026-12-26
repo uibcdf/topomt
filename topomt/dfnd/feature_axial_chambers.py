@@ -15,6 +15,13 @@ def _chamber_key(parent_key, half_space):
     return _digest('axial-chamber-v1', (parent_key, half_space))
 
 
+def _chamber_plane(link):
+    """Recover the oriented half-space in nm before choosing a lattice."""
+    normal = tuple(map(F, link.normal))
+    plane = integer_plane(normal, dot(normal, tuple(map(F, link.position_nm))))
+    return opposite(plane) if link.side == 'positive' else plane
+
+
 def _chamber_clip(topo, child, result_key, mesh_key):
     """Recover only the oriented half-space admitted for this occurrence."""
     links = topo.get_part_of_relations(child.feature_id)
@@ -46,10 +53,7 @@ def _chamber_clip(topo, child, result_key, mesh_key):
         )
     ):
         raise ValueError('The chamber and channel must share the captured support')
-    normal = tuple(map(F, link.normal))
-    plane = integer_plane(normal, dot(normal, tuple(map(F, link.position_nm))))
-    if link.side == 'positive':
-        plane = opposite(plane)
+    plane = _chamber_plane(link)
     if (
         _chamber_key(link.parent_support.key, plane) != link.child_support.key
         or height(plane, tuple(map(F, link.core_witness_nm))) >= 0

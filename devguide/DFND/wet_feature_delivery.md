@@ -70,8 +70,10 @@ question to prioritize the information available from a feature ID.
   before interpreting totals. Polarity still needs a separate model.
 * **What does a particular ligand occupy or contact?** Keep the
   [pose evaluation](../topography_conceptual_contract.md#7-contextual-contact-and-occupancy-evaluations)
-  separate from what a spherical probe can reach. [Whole-carrier occupation](resident_pose_evaluation.md)
-  has analytic controls. Clipped chamber occupancy remains open.
+  separate from what a spherical probe can reach. [Whole and clipped occupancy](resident_pose_evaluation.md#what-the-tube-measures)
+  have analytic controls on one channel and its two axial chambers.
+  Keep the reference fixed when comparing poses. Competing extents
+  and carriers shared by pockets still need spatial ownership.
 
 Synthetic controls establish the meaning of the measurements. After
 that phase, [study #191](../pending_proposals/dfnd_fragment_subpocket_accessibility.md)

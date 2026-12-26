@@ -90,8 +90,33 @@ the box. Subtract the eight corner octants and four middle quarter-balls,
 then add back the eight quarter-lenses counted twice. The resulting
 372.49 Å³ of empty space contains the entire 4.19 Å³ sphere. Its
 [occupancy](../../../user/reading_topography.md#what-does-a-separate-pose-occupy)
-is 1.12% of the channel. The chamber cut supports a local contact list
-but has no independent occupancy estimate here.
+is 1.12% of the channel, 2.25% of the left chamber and zero on the right.
+
+## How the cut and the mesh affect occupancy
+
+Now [center the same sphere on the throat](../../../user/reading_topography.md#how-does-a-pose-divide-between-chambers).
+Each side receives half its volume, 2.0944 Å³. The reference volume
+on each side is the empty space in the channel's resident tetrahedra
+clipped at the cut. The probe radius stays at 2.15 Å.
+
+| Tube | Left empty (Å³) | Right empty (Å³) | Left filled | Right filled |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 186.25 | 186.25 | 1.125% | 1.125% |
+| Ring shifted by 0.3125 Å | 202.61 | 170.64 | 1.034% | 1.227% |
+| With buried sites | 153.00 | 153.00 | 1.369% | 1.369% |
+
+The shift makes the same half-sphere fill a larger share on the right.
+For either unburied tube, each half-box loses half the volume of each
+of the two sizes of atom and regains one lens at the local ring spacing.
+
+The buried sites present a different effect. They leave the physical
+wall and the 372.49 Å³ of empty space in the **box** unchanged. The
+mesh now has 13 resident and 28 dry tetrahedra of positive volume.
+Five resident tetrahedra cross the cut. Integrating all 41 cells in
+the two half-boxes places 66.50 Å³ of empty space in dry tetrahedra
+where the probe center cannot reside. This leaves 305.99 Å³ in the
+resident set. The increased fraction reflects a smaller denominator.
+For a comparison between poses, keep the reference mesh and cut fixed.
 
 ## Independent check and replay
 

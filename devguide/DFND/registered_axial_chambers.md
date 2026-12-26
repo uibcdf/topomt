@@ -163,3 +163,9 @@ the verified nonaxial sections retain their supplied geometry and scope.
 preserve a common chamber and a measurable interval of disputed volume despite
 identical ownership and incidence. The bounded study retains each alternative
 and requires additional spatial evidence before admitting a unique child.
+
+**Pose evaluation.** A saved axial cut also defines the half-space for
+[chamber occupancy](resident_pose_evaluation.md#what-the-tube-measures).
+Check both the chamber relation and the parent before measuring. The
+empty-volume integral uses original atomic radii. Retain the existing
+probe-center volume and its certificate as a separate measurement.

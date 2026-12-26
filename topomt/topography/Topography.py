@@ -40,7 +40,7 @@ from topomt.topography.interface_support import (
     ProjectedInterfaceAssessment,
     SubfootprintGroups,
 )
-from topomt.topography.pose import FeaturePoseEvaluation
+from topomt.topography.pose import FeaturePoseEvaluation, FeaturePoseEvaluator
 from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 from topomt.topography.wall_profile import FeatureWallProfile
@@ -4131,6 +4131,54 @@ class Topography(Mapping[str, BaseFeature]):
         )
 
     @_pose_arguments
+    def get_feature_pose_evaluator(
+        self,
+        feature_id: FeatureID,
+        *,
+        include_occupancy: bool = True,
+        allow_shared_carriers: bool = True,
+    ) -> FeaturePoseEvaluator:
+        """Prepare one historical reference for a series of aligned poses.
+
+        Parameters
+        ----------
+        feature_id : str
+            Strict DFND wet parent or registered axial chamber.
+        include_occupancy : bool, default True
+            Prepare reference volume bounds. Set False for contacts alone.
+        allow_shared_carriers : bool, default True
+            Allow a parent to include tetrahedra shared with another wet
+            component. Chamber occupancy always requires exclusive carriers.
+
+        Returns
+        -------
+        FeaturePoseEvaluator
+            Reuses the captured wall and optional empty volume per tetrahedron.
+            Prepare again for a changed reference, probe or feature.
+
+        Raises
+        ------
+        ValueError
+            The feature or occurrence disagrees with the capture.
+        ArithmeticError
+            Reference geometry cannot be reconciled with the measurement.
+
+        Examples
+        --------
+        >>> reader = topo.get_feature_pose_evaluator('CHM-1')  # doctest: +SKIP
+        >>> result = reader.evaluate(  # doctest: +SKIP
+        ...     coordinates, radii, pose_id='pose-1', cutoff=cutoff)
+        """
+        from topomt.dfnd.feature_pose import _pose_evaluator
+
+        return _pose_evaluator(
+            self,
+            self.get_feature_by_id(feature_id),
+            include_occupancy,
+            allow_shared_carriers,
+        )
+
+    @_pose_arguments
     def evaluate_feature_pose(
         self,
         feature_id: FeatureID,
@@ -4144,6 +4192,7 @@ class Topography(Mapping[str, BaseFeature]):
         participants: Mapping[str, Iterable[int]] | None = None,
         reference_atom_map: Mapping[int, int] | None = None,
         include_occupancy: bool = True,
+        allow_shared_carriers: bool = True,
         alignment: Literal['identity'] = 'identity',
         pbc: Literal[False] = False,
     ) -> FeaturePoseEvaluation:
@@ -4152,7 +4201,7 @@ class Topography(Mapping[str, BaseFeature]):
         Parameters
         ----------
         feature_id : str
-            Strict DFND wet parent. An axial chamber supports contacts only.
+            Strict DFND wet parent or registered axial chamber.
         pose_coordinates, pose_radii : quantities
             One (N, 3) array of aligned centers and N positive unexpanded
             van der Waals radii. The reference uses its captured atomic radii.
@@ -4171,6 +4220,10 @@ class Topography(Mapping[str, BaseFeature]):
             Mapped atoms must agree in position and radius. Exclude self-pairs.
         include_occupancy : bool, default True
             Request volume occupied by the union of pose balls.
+        allow_shared_carriers : bool, default True
+            Permit whole parent tetrahedra shared with another wet component.
+            Set False to decline that volume while keeping the contacts.
+            Chamber volumes always require exclusive parent carriers.
         alignment, pbc
             Only an identity alignment and nonperiodic coordinates are supported.
 
@@ -4178,8 +4231,9 @@ class Topography(Mapping[str, BaseFeature]):
         -------
         FeaturePoseEvaluation
             Historical inputs, atom pairs and bounds in nm³ and dimensionless
-            fractions on the union of resident tetrahedra outside reference
-            atomic balls. Shared carriers prevent adding results across features.
+            fractions on resident tetrahedra outside reference atomic balls.
+            An axial chamber uses only its side of the certified cut. Shared
+            carriers prevent adding results across different wet components.
 
         Raises
         ------
@@ -4208,6 +4262,7 @@ class Topography(Mapping[str, BaseFeature]):
             participants,
             reference_atom_map,
             include_occupancy,
+            allow_shared_carriers,
             alignment,
             pbc,
         )

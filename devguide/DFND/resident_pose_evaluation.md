@@ -4,7 +4,8 @@
 [Forgejo #39](https://git.uibcdf.org/MolI/topomt/issues/39).
 The [evaluation contract](../topography_conceptual_contract.md#7-contextual-contact-and-occupancy-evaluations)
 and [G3 definition](../topography_implementation_route.md#2-bounded-gates-and-dependencies)
-govern this first case. These controls use supplied balls, a single frame,
+govern this first case. See the [chamber results and repeat use](#what-the-tube-measures)
+for the extension to registered axial cuts. These controls use supplied balls, a single frame,
 nonperiodic Cartesian coordinates and an explicit common frame convention.
 
 ## Record and ownership
@@ -97,3 +98,130 @@ occupies locally. Before using this for a subpocket, specify how to clip
 the empty volume, account for shared carriers and validate the answer
 against an independent spatial partition. Retain this whole-carrier
 definition as its own observable.
+
+## Chamber and reuse protocol
+
+**26 December 2026, before implementation, baseline `b459ee7b`.**
+Use the oriented cut already validated by the registered `PartOf`
+relation. For side H of a channel use T intersected with H for **both**
+integrals. Keep every positive-volume piece of the parent's carriers
+on that side, including space inaccessible to the probe center. A
+carrier crossing the plane contributes only its clipped portion.
+Keep the contributing and split tetrahedron IDs. Measure the clipped
+reference volume separately from the existing center-volume certificate.
+Check the original plane in nm in both integer lattices, whose scales
+can differ when a pose is added. The common plane has zero volume.
+
+Preserve whole-carrier G3 results on parents by default. Decline
+exclusive occupancy when a different wet component also uses one of
+the carriers. Apply this guard to all chamber measurements and test
+the explicit parent guard on `separated_gates`. Contacts can still be
+measured. Never assign an unsupported subregion the parent's value.
+
+Use the previous tolerances for every positive measure. Check both
+volume sums independently. Fractions have different denominators.
+
+* At 0.215 nm split the original tube and the offset ring at their
+  known x coordinates (0 and 1/32 nm). Each half-box of length d has
+  cross section 9/16 nm². Subtract half of each original sphere volume
+  and add one complete lens at separation d. These two geometries have
+  no dry carrier of positive volume. Check left, right, tangency, a
+  centered ball and a displaced ball against spherical cap volumes.
+* In the buried-site control five wet tetrahedra cross x = 0. A ball
+  of radius 1/1024 nm displaced by half its radius fits strictly in
+  the center space because 3/2048 nm is less than the clearance margin
+  at the throat. Use the same cap calculation for the numerator. Test
+  the denominator against the whole resident integral, allowing the
+  carrier set to differ from the original tube.
+* Prepare a reusable evaluation on a detached reference, retaining
+  its original support, wall indices and per-carrier empty bounds.
+  Never cache poses. Compare repeated and fresh calls, reordering,
+  reload, changed placement, overlapping balls, invalid mappings,
+  contacts alone, attribution and detached reads after registry edits.
+  Measure preparation separately from the cost of another pose.
+
+## What the tube measures
+
+The [chamber tests](../../tests/test_chamber_pose.py) apply the protocol
+above to the [BenchLab tube](../../docs/content/benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#how-the-cut-and-the-mesh-affect-occupancy).
+The parent keeps `resident_carrier_power_flux_v1`. For
+`axial_chamber_power_flux_v1`, verify the occurrence, parent and child
+support keys, oriented plane and core witness through the existing
+wall reader. A carrier entirely on the other side, or touching the
+plane alone, contributes nothing. Retain the positive-volume portion of
+a straddling carrier. Reconstruct free vertices after clipping each
+power cell, including new vertices on the cut. A pose tangent to a
+clipped carrier removes zero volume there.
+
+At 0.215 nm, center a 0.1 nm sphere on each throat and compare with
+the spherical caps. For a sphere of radius r the cap of height h has
+volume π h²(r − h/3). Moving the center by δ along x gives heights
+r − δ and r + δ while |δ| ≤ r. The two clipped occupied volumes sum
+to the parent within the original interval budget. The two reference
+volumes do too. The measured fractions in [the reader](../../docs/content/user/reading_topography.md#how-does-a-pose-divide-between-chambers)
+use each chamber's own denominator.
+
+| Control | Whole U in Å³ | Left U in Å³ | Right U in Å³ | Split resident tetrahedra |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 372.494109 | 186.247054 | 186.247054 | 0 |
+| Ring at x = 1/32 nm | 373.245872 | 202.605138 | 170.640734 | 0 |
+| Four buried sites | 305.993913 | 152.996956 | 152.996956 | 5 |
+
+In the last control the physical box, wall and union of reference balls
+are unchanged. The mesh has 41 full-dimensional tetrahedra. For each
+half-box, [integrate the zero-probe diagram](../../devtools/benchlab/junction_profiles.py)
+over the whole section, then partition it by all 41 tetrahedra and
+sum independently by wet and dry membership at 0.215 nm. This check
+uses a separate triangle integration and the same captured mesh and
+wet labels. Both sums together recover the analytic box-minus-balls
+value. The 28 dry carriers include 66.500196 Å³ of empty space in total.
+The 13 resident carriers give the reported denominator. In all three
+controls the sphere occupies 4.188790 Å³, half on each side.
+
+**Implication for #39.** Compare pose fractions at fixed reference,
+probe and support. A higher fraction across meshes can reflect a smaller
+carrier set even with identical physical walls. If the scientific
+question requires invariance to inserting buried atoms, define and
+verify a separate common spatial support before comparing. Keep the
+resident observable identifiable. A half-box is a control for this tube.
+It supplies no general rule for assigning dry void space to a pocket.
+
+Use `allow_shared_carriers=False` for a parent requiring exclusive
+carriers. At 1.4 Å both `separated_gates` pockets then report
+`unsupported` with the two shared IDs and retain contacts. A chamber
+always requires exclusive parent carriers, even when a shared carrier
+would lie outside the selected side. `clipped_tetrahedron_ids` records
+an ordinary split at the chamber plane separately. Unsupported occupancy
+and a requested contact-only evaluation have distinct statuses.
+
+## Repeated poses
+
+The [prepared reader](../../tests/test_feature_pose_evaluator.py)
+captures historical IDs, input, relation, wall atoms and optional
+empty-volume bounds by carrier. Reordering poses, changing the unit
+context, renaming or removing a feature after preparation and reloading
+the reader preserve the reference. Preparing a new reader goes through
+the registry again. Each call validates the pose, rebuilds the pairs
+and, when requested, integrates only carriers reached by an exposed
+pose ball. The preparation and each completed evaluation have their
+own attribution.
+
+**26 December 2026, source timing on Ixtlilton.** Use `MolI_dev@3.14`,
+one low-priority CPU, SciPy/Qhull and the Python backend. Call
+`tests.test_chamber_pose._tube('original')` once. Outside the timer
+prepare a 0.1 nm pose ball, ID `ball`, cutoff 0.58 nm. For each row
+time `topo.get_feature_pose_evaluator(parent, include_occupancy=...)`
+once. Move x through −0.3125, 0, 0.3125 and −0.3125 nm with y = z = 0.
+At each x time the direct channel call then `reader.evaluate` with
+`perf_counter`. Check equality of pose keys, contact records, occupancy
+records and intervals after every pair.
+
+| Request | Preparation (ms) | Four direct calls (ms) | Four calls after preparation (ms) | Total direct → prepared (ms) |
+| --- | ---: | --- | --- | ---: |
+| Contacts | 272.688 | 258.741, 266.617, 279.443, 254.188 | 2.675, 2.531, 2.418, 2.719 | 1058.989 → 283.031 |
+| Contacts and volume | 488.621 | 835.869, 648.944, 770.292, 795.274 | 337.607, 130.780, 231.574, 335.488 | 3050.379 → 1524.070 |
+
+The totals include the one preparation on the right. Peak process RSS
+was 182,892 KiB for all three controls and this timing sequence. This
+single ordered sequence on twelve reference atoms measures reuse on
+the synthetic fixture. Protein throughput remains unmeasured here.

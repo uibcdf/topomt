@@ -376,15 +376,34 @@ $U>0$. The probe selects $T$. Both volume integrals use **unexpanded**
 atomic radii, include intruding atoms and count overlaps once. This
 denominator differs from the volume accessible to a probe center.
 Separate wet regions may share tetrahedra. Inspect `tetrahedron_ids`
-and `shared_tetrahedron_ids` before combining results.
+and `shared_tetrahedron_ids` before combining results. With
+`allow_shared_carriers=False` a shared carrier gives occupancy status
+`unsupported` and reason `shared_resident_carriers`. Contacts remain
+available. Parent evaluations include shared carriers by default.
+
+For a [registered axial chamber](../user/reading_topography.md#how-does-a-pose-divide-between-chambers)
+let $H$ be the half-space recorded in its `part_of` relation. Replace
+$T$ by $T\cap H$ in **both** integrals. Clip the power cells at the
+same physical plane even if the integer scale changes with the pose.
+The common cut has zero volume. `tetrahedron_ids` lists carriers with
+positive volume on the selected side. `clipped_tetrahedron_ids` lists
+those split between the two sides. A split is ordinary here. Sharing a
+carrier with another wet component always prevents chamber occupancy.
+The two sides recover the parent by summing $U$ and $U-V$ separately.
+
+The parent method `resident_carrier_power_flux_v1` and the chamber
+method `axial_chamber_power_flux_v1` both depend on the carrier set.
+Even atoms entirely inside other atoms can [change that set](../benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#how-the-cut-and-the-mesh-affect-occupancy).
+For several poses on a fixed reference, `get_feature_pose_evaluator`
+retains the original wall and optional per-carrier bounds for $U$.
+Each `evaluate` call validates the new pose and computes fresh contacts
+and the requested occupied volume.
 
 Each computed measure retains outward bounds. A positive estimate
 requires a width at most $10^{-12}$ in nm³ or fraction and at most
 $10^{-9}$ times the lower bound. Check `status` for `zero`, `bounded`,
 `unresolved` or an `undefined` fraction at zero reference volume.
-Registered chambers support contacts only. Their occupancy is
-`unsupported` because the cut can split a tetrahedron. Omitting the
-integrals with `include_occupancy=False` gives `not_computed`.
+Omitting the integrals with `include_occupancy=False` gives `not_computed`.
 
 ## Limiting contacts by atom
 

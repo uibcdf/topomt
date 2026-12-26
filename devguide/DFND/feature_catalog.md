@@ -21,6 +21,10 @@ leaves the feature family, support and relations unchanged.
 The [connected patches](feature_wall_areas.md#connected-wall-patches)
 and [pose evaluations](resident_pose_evaluation.md) are measurements on
 the identified support. They register no new features or relations.
+For a registered axial chamber, use the oriented `part_of` plane to
+clip both occupancy integrals. The [tube control](resident_pose_evaluation.md#what-the-tube-measures)
+distinguishes splitting a carrier across the cut from sharing it
+between wet components.
 
 The [probe access profile](probe_access_profile.md) follows a fixed
 center through multiple queries. A point inside a pocket or channel

@@ -735,11 +735,41 @@ print(pose['occupancy']['occupied_fraction'])
 Wall atoms 0–3 meet this cutoff for pose atom 0. The ball fills
 4.19 Å³ of 372.49 Å³, about 1.12%. The cutoff controls the pairs only.
 The [volume calculation](../dfnd/measurements.md#pose-contacts-and-occupied-volume)
-uses whole resident tetrahedra and the original atomic radii. Check
-`shared_tetrahedron_ids` before comparing pockets. Shared space can
-be counted twice. Passing `left` or `right` gives chamber-specific pairs
-and marks occupancy `unsupported`. Use `include_occupancy=False` when
-only contacts matter.
+uses whole resident tetrahedra and the original atomic radii. Two pockets
+can share tetrahedra. Pass `allow_shared_carriers=False` to keep the
+contacts and decline occupancy in that case. Use `include_occupancy=False`
+to skip the volume calculation altogether.
+
+### How does a pose divide between chambers?
+
+Move the same sphere through the throat. Prepare the left chamber once
+and reuse its wall and empty volume for three placements.
+
+```{code-block} python
+reader = topo.get_feature_pose_evaluator(left)
+local = [
+    reader.evaluate(
+        puw.quantity([[x, 0, 0]], 'nm'),
+        puw.quantity([0.1], 'nm'),
+        pose_id=name,
+        cutoff=puw.quantity(0.58, 'nm'),
+    )
+    for name, x in [('inside', -0.3125), ('throat', 0), ('other', 0.3125)]
+]
+for row in local:
+    print(row['pose']['pose_id'], row['occupancy']['occupied_fraction'])
+```
+
+The left chamber has 186.25 Å³ of empty space. The sphere fills 2.25%
+of that space at the first position, 1.12% at the throat and 0% in the
+right chamber. The channel as a whole stays at 1.12%. Add the two
+**occupied volumes** to recover the channel value, then divide by the
+channel's empty volume to obtain its fraction.
+
+The evaluator keeps the original feature, frame, probe and mesh. Prepare
+a new one when the reference changes. Even with the same physical walls,
+the [buried-site control](../benchlab/synthetic/two_chamber_tube/chamber_atom_roles.md#how-the-cut-and-the-mesh-affect-occupancy)
+shows how changing the mesh can change the denominator.
 
 ## Does the saddle lie on a continuous wall?
 

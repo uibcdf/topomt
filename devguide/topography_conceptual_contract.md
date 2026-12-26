@@ -581,9 +581,16 @@ contact thresholds are named policies, not universally interchangeable rules.
 ## 7. Contextual contact and occupancy evaluations
 
 The [current DFND reader](DFND/resident_pose_evaluation.md) measures
-contacts on a strict wet parent or certified axial chamber. Only the
-parent has a whole-carrier occupancy. Its denominator may overlap that
-of another feature. [Wall chemistry and connected pieces](DFND/feature_wall_areas.md#reference-state-chemistry)
+contacts on a strict wet parent or certified axial chamber. Parent
+occupancy uses whole carriers. Its denominator may overlap that of
+another wet feature. Pass `allow_shared_carriers=False` to decline
+that calculation. Chamber occupancy clips the two integrals by the
+recorded half-space and always requires unshared parent carriers.
+A prepared evaluator freezes its original occurrence, wall, relation
+and optional reference bounds. Reuse requires the same reference.
+The [buried sites](DFND/resident_pose_evaluation.md#what-the-tube-measures)
+show why wall agreement alone cannot establish equal denominators.
+[Wall chemistry and connected pieces](DFND/feature_wall_areas.md#reference-state-chemistry)
 describe the reference wall independently of the supplied pose.
 
 Separate the geometry query from characterization of its result:
