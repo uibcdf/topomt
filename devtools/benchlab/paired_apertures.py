@@ -123,12 +123,13 @@ def _public_extents(
     ]
     before = capture._state(topo, raw), topo.to_records()
     fixed = [necks[name] for name in ('west', 'north', 'south')]
+    near, remote = sorted(F(row['east_plane_nm']) for row in cuts['candidates'])
     alternatives = {
         name: [
             (puw.quantity(list(p), 'nm'), tuple((x > 0) - (x < 0) for x in p))
             for p in (*fixed, point((station, 0, 0)))
         ]
-        for name, station in (('near', NEAR), ('remote', REMOTE))
+        for name, station in (('near', near), ('remote', remote))
     }
     public = topo.evaluate_feature_chamber(
         parent.feature_id,
