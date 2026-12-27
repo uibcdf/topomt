@@ -52,6 +52,18 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 partial reach of a pose by two pockets
+
+At `03265f8c` the [developer experiment](pose_reach_study.md#results)
+under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) recovers the
+four-ball partition and the independent cap volumes for two partial
+controls. A single spatial cut resolves competing claims on the
+middle ball. The 1 Å sphere next to the tube wall remains fully
+reached in the buried mesh. Use [the reproduction record](pose_reach_study.md#reproduction-and-cost)
+for the 55 directed passes and the per-case costs. Keep this separate
+from the public resident measure. No scientific discrepancy was found
+on this panel. The wider static route remains open.
+
 ### 26 December 2026 fixed space and reach by multiple pockets
 
 The [study](fixed_space_pose_study.md) uses the controls in `98a69b92`
@@ -89,11 +101,12 @@ the same wet and dry rules, promotion policy and original measurements.
    residue names, missing labels and an unchanged wall after a group
    edit. Carry the explicit scale, weights, state, references and
    historical versus verified reads through the same feature ID.
-2. Review the [three questions](fixed_space_pose_study.md#which-question-does-the-user-want-to-answer)
-   under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) before
-   changing public semantics. The half-box comparison is complete.
-   For pose attribution, test the four-ball partition then a partial
-   intersection with a known cap. Keep unresolved volume visible.
+2. For [pose reach](pose_reach_study.md#scope-and-decision) under
+   [#39](https://git.uibcdf.org/MolI/topomt/issues/39), extend the
+   controls to asymmetric partial coverage of overlapping balls, a
+   three-parent geometry and persistent ambiguity. Keep the individual
+   intervals even if attribution remains unresolved. Measure repeated
+   evaluation cost before considering a public reader.
 3. Test [route-local annotation](../provider_observations.md#where-does-the-limiting-chemistry-occur)
    on rejoining and blind arms. Keep the route objective and endpoints
    fixed and test ownership when resampling a path. Continue the

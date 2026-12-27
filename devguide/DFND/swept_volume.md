@@ -137,7 +137,9 @@ The [four-ball control](fixed_space_pose_study.md#does-a-partition-in-space-iden
 compares the two-parent sweep with the spatial placement of a fixed
 pose. Independent inclusions and exclusions give 75% reach at 1.40 Å
 and 50% at 1.60 Å. The public reader above reports the probe sweep
-without any pose input.
+without any pose input. The separate [pose experiment](pose_reach_study.md#results)
+intersects the sweeps with a supplied union of balls and checks the
+shared and exclusive portions against independent lens volumes.
 
 ## Checks and handoff
 

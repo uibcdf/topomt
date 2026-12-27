@@ -215,12 +215,12 @@ not yet integrate a general pose against several sweeps.
    spatial boundary. Sweeping separately from each chamber's centers
    can cover the same points twice.
 
-The third question needs a separate implementation decision under
-[#39](https://git.uibcdf.org/MolI/topomt/issues/39). Start with the
-four-ball control, then test a ball partially crossing a reach boundary
-with an independent cap volume. Require enclosure of each share and
-of the complete balance, with an explicit unresolved outcome at a
-limited budget. Keep automatic ownership and subpocket ranking pending.
+The [pose reach study](pose_reach_study.md#results) now answers the
+third question for the four-ball control and two partial intersections.
+It retains an explicit unresolved outcome at a limited budget. A
+public method needs a separate decision under
+[#39](https://git.uibcdf.org/MolI/topomt/issues/39). Keep automatic
+ownership and subpocket ranking pending.
 Reach of a spherical probe alone establishes neither ligand entry nor
 binding affinity.
 

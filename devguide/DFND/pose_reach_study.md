@@ -6,6 +6,12 @@ Extend the [fixed-window experiment](fixed_space_pose_study.md) at
 components intact. This developer study asks for the share of a given
 pose reached by probe bodies from each selection of parents.
 
+**Finding.** At 1.4 Å the two pockets each reach 90.766% of the
+middle ball. They cover it completely and share 81.532%. At 1.6 Å
+the reached portions are disjoint. One cut chosen from the source
+geometry resolves the ambiguity left by the individual volumes.
+See the [results](#results) and [limits](#scope-and-decision).
+
 ## Controls before integrating the pose
 
 Use the original six-atom `separated_gates` input, its received radii
@@ -86,3 +92,197 @@ Let $V$ be the pose volume.
 Require an honest enclosure before any spatial subdivision and the
 same $10^{-8}$ fraction criterion after one bisection. The algorithm
 must choose its cut without receiving the gate axis or pocket labels.
+
+## What the calculation returns
+
+The [BenchLab estimator](../../devtools/benchlab/pose_reach.py) accepts
+the captured Topography, selected wet parent IDs, the exact received
+reference and an aligned pose. Optional `section` limits the target
+space. Source centers can lie outside that section. The model domain
+must equal the captured center hull. The [fixed-window balance](fixed_space_pose_study.md#freeze-the-spatial-question)
+keeps the original pose, atom IDs, unexpanded radii, frame and planes.
+The estimator verifies the model, frame, graph, registered parents,
+openings and single coverage of the mesh. It retains the result, mesh
+and component keys. Selection changes the meaning of exclusivity.
+
+For pose union $B$, atomic union $A$ and window $D$, assign
+$W=|B\cap(D\setminus A)|$. For each point in this volume the covering
+set consists of the selected parents whose [probe sweep](swept_volume.md#public-measurement)
+contains that point. All volumes below are rational bounds in nm³.
+
+| Read | Meaning |
+| --- | --- |
+| `by_feature[i]` | All of $W$ reached from parent $i$, including shared parts |
+| `volume_for(i)` | Only $i$ reaches this part |
+| `volume_for(i, j)` | Exactly these two parents reach this part, even in a larger selection |
+| `volume_for()` | No selected parent reaches this part of $W$ |
+| `reached`, `shared` | At least one, or at least two, counting each point once |
+| `certified` | Guaranteed minimum volume for each exact covering set, with zero minima omitted |
+| `unresolved_upper` | Single upper bound on the remainder after crediting all minima |
+
+The remainder is uncertainty about assignment. Adding it to every
+class simultaneously would overcount the pose. A missing key alone
+cannot establish absence. `bounded` requires the remainder to fit
+the requested fraction of **the whole pose**, using a positive lower
+bound for $|B|$. `unresolved` retains the proven shares and marginal
+intervals. A tighter request changes the acceptance test alone.
+
+## How bounds are obtained
+
+1. Partition $B$ on its own power cells. Intersect each cell with $D$
+   and the atom's bounding box, then integrate inside its ball. This
+   counts overlapping or duplicate pose atoms once. The sum and the
+   outside portion must agree with the independent whole-pose interval.
+   Every strict probe avoids $A$. Thus any clash inside $D$ belongs to
+   the empty covering set before restricting to $W$. Subtract its upper
+   bound once from that set's minimum, clipping at zero.
+2. Reuse the [source enclosures](../../topomt/dfnd/core/body_sweep.py)
+   from the strict DFND power cells. Test whether one trial center
+   covers the target or all source hulls are separated from it.
+   A dry target can still be reached. For an undecided cell, take the
+   nearest retained trial to the pose atom center, with deterministic
+   coordinate order for ties. Let $w$ denote its rounded location and
+   $h$ the grid spacing in nm. A ball around $w$ of radius
+   $\max(0,p-2h)$ is an inner bound up to zero volume.
+3. For a target $y$ and any possible center $z$,
+   $$|y-w|^2-|y-z|^2\le 2(y-w)\cdot(z-w).$$
+   For pose atom center $q$, radius $t$, maximize
+   $(q-w)\cdot(v-w)+t\|v-w\|_1$ over the remaining rounded source
+   hull vertices $v$. Add $h(\|q-w\|_1+3t)$ for the rounding of the
+   source vertices and cap the result below at zero. Call the bound
+   $M$. Every reached target lies within $\sqrt{p^2+2M}$ of $w$.
+   Round the square root up. Integrate both bounding balls against
+   the pose inside the clipped cell. The larger of the two powers must
+   be nonpositive. Split at their radical plane and use oriented
+   triangle flux on either side. The gate cap formula is reserved
+   for the independent test.
+4. On a piece of volume $T$ with marginal hits $[l_i,u_i]$, the lower
+   bound for exactly the nonempty set $K$ is
+   $$\max(0,\sum_{i\in K}l_i-(|K|-1)T^+-\sum_{i\notin K}u_i).$$
+   This follows by subtracting missed volume for members and hits
+   for outsiders. A positive bound requires every member's lower
+   bound to exceed every outsider's upper bound. Only prefixes sorted
+   by descending lower bound need testing. The empty set receives
+   $\max(0,T^--\sum_i u_i)$. The union covers at least the largest
+   individual minimum. The sum of all upper bounds except the largest
+   bounds the shared volume above, preserving proved zeros.
+5. With multiple partial witnesses, bisect the current polyhedron's
+   projected range along the most separated pair. Integrate both
+   halves, check their sum against the parent volume and tighten the
+   original bounds with the combined evidence. The default study uses
+   one such cut per path and no extra source splits. Source and target
+   depths are independently bounded. There is no guarantee that this
+   direction resolves arbitrary competing shapes.
+
+## Results
+
+The [independent controls](../../devtools/tests/test_pose_reach.py)
+identify left and right by free anchor points inside the captured
+pockets. Here left maps to `POC-2` and right to `POC-1`. The estimator
+uses neither the anchors nor their signs. The table reports percentages
+of the full pose, rounded after checking intervals. All three diagnostic
+poses lie inside the empty hull.
+
+| Pose | Probe (Å) | Left only | Right only | Both | Neither | Reached |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four balls | 1.4 | 25 | 25 | 25 | 25 | 75 |
+| Four balls | 1.6 | 25 | 25 | 0 | 50 | 50 |
+| Offset ball | 1.4 | 0 | 93.16507 | 6.83493 | 0 | 100 |
+| Offset ball | 1.6 | 0 | 77.40264 | 0 | 22.59736 | 77.40264 |
+| Middle ball | 1.4 | 9.23412 | 9.23412 | 81.53176 | 0 | 100 |
+| Middle ball | 1.6 | 2.89116 | 2.89116 | 0 | 94.21769 | 5.78231 |
+
+For the middle ball, both parents individually reach 90.76588% at
+1.4 Å and 2.89116% at 1.6 Å. Without a cut, these marginals already
+pass the analytic checks. They leave up to 18.46824% and 5.78231%
+respectively to assign. A single cut reduces the remainders below
+$2\times10^{-11}$ of the pose. At 1.6 Å the shared **upper** bound
+is zero. Every accepted share encloses its independent value within
+the requested width. The offset test deliberately requests zero
+remainder as well, which returns `unresolved` at both radii.
+
+The 1 Å wall sphere in `two_chamber_tube` is fully reached at
+2.15 Å on both meshes. This includes the [0.664184 Å³ inside dry cells](fixed_space_pose_study.md#tube-results)
+on the buried mesh. The resident observable retains its own value.
+The three-owner accounting test checks 792 distributions of five equal
+volumes across all eight covering sets. It recovers the exact guaranteed
+minima after grouping by identical marginal counts. This tests the
+accounting rule. A geometric three-parent case remains open.
+
+## Scope and decision
+
+Keep this as a developer measurement under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+The partial controls use small test balls to isolate a boundary, and
+the tube tests a larger ball with full coverage. Before considering a
+public reader, test partial reach of overlapping participant balls
+in asymmetric geometry, a genuine three-parent overlap and a case that
+stays uncertain after a cut. Retain both the marginal and exclusive
+views. Measure reuse before applying this to many poses. The present
+implementation reconstructs the source bounds on each call.
+
+The same pose can have fixed spatial occupancy and different probe
+reach. These measurements give no ligand path, energetic preference,
+affinity or evidence of biological binding. The work changes no G3
+definitions, DFND labels, promotion rules or public methods.
+
+## Reproduction and cost
+
+Baseline `e2966776`, first protocol `0a7a6862`, implementation and
+two-lens control `03265f8c`. In `MolI_dev@3.14` on Ixtlilton, use one
+worker, a single CPU and one thread per numerical library. Run from
+the checkout root.
+
+```bash
+python -m pytest --receptor=llm devtools/tests/test_pose_reach.py \
+  devtools/tests/test_fixed_pose_space.py tests/test_swept_volume.py \
+  tests/test_feature_pose.py \
+  tests/test_scientific_attribution.py::test_real_provider_repeated_results_and_enclosing_workflow \
+  tests/test_scientific_attribution.py::test_absent_backend_preserves_empty_science_and_host_bibliography \
+  tests/test_scientific_attribution.py::test_recording_failure_does_not_replace_science_or_exception
+```
+
+All 55 tests passed in 87.36 s. Peak RSS was 311,980 KiB. The exercise
+includes a real Ackredit capture, provider absence, renamed features
+and altered frames. One separate timing pass measured wall time in
+seconds for each call, including model checks and the fixed balance,
+after DFND capture. Peak RSS for the pass was 296,484 KiB. These
+observations characterize this Python reference on these inputs only.
+
+| Probe (Å) | Four balls | Offset | Middle, no cut | Middle, one cut | Tube, original | Tube, buried |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.4 | 0.665 | 0.806 | 2.463 | 4.615 | — | — |
+| 1.6 | 0.670 | 0.848 | 2.462 | 4.816 | — | — |
+| 2.15 | — | — | — | — | 0.364 | 2.248 |
+
+```python
+from fractions import Fraction as F
+from time import perf_counter
+from devtools.tests.test_pose_reach import _case, _four, _tube_model, _capture
+from devtools.benchlab.pose_reach import measure_pose_reach
+from devtools.reference_validator.model import Atom, point
+
+def show(name, topo, ids, model, pose, depth=1):
+    t = perf_counter()
+    r = measure_pose_reach(topo, ids, model, pose, target_depth=depth)
+    seconds = perf_counter() - t
+    size = r.balance.pose_volume.lower
+    shares = {key: round(float(100*v/size), 8) for key, v in r.certified.items()}
+    print(name, ids, depth, r.status, round(seconds,3),
+          float(r.unresolved_upper/size), shares, flush=True)
+
+for large in (False, True):
+    m, topo, left, right = _case(large)
+    ids = (left, right)
+    show('four', topo, ids, m, _four())
+    offset = Atom(0, point((F(1,64), 0, F(11,64))), F(1,128))
+    middle = Atom(0, point((0, 0, F(11,64))), F(1,64))
+    show('offset', topo, ids, m, (offset,))
+    for d in (0, 1):
+        show('middle', topo, ids, m, (middle,), d)
+for case in ('original', 'buried'):
+    m, _ = _tube_model(case)
+    topo = _capture(m)
+    ids = tuple(k for k in topo if topo[k].feature_type == 'channel')
+    wall = Atom(0, point([F(i,64) for i in (-19,17,1)]), F(0.1))
+    show(case, topo, ids, m, (wall,))
+```
