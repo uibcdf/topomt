@@ -315,3 +315,127 @@ def test_disjoint_directions_do_not_need_the_more_expensive_intersections(
         use_intersection_bounds=True,
     )
     assert row.status == 'bounded' and row.shared == ZERO
+
+
+LOW = Atom(1, point((0, 0, Z - STEP)), 3 * T / 4)
+HIGH = Atom(2, point((T / 4, 0, Z + STEP)), 5 * T / 8)
+BENT = (LOW, SINGLE[0], HIGH)
+WINDOW = Box(point((-1, 0, -1)), point((1, 1, 1)))
+
+
+def _bent_reference(original, reference, model, owners):
+    """Project the eight central classes onto the positive-y half of a bent pose."""
+    whole, classes = reference
+    center = SINGLE[0]
+    extra = model.atoms[-1]
+    for b in BENT:
+        assert b.center[1] == 0
+        for *n, offset in domain_planes(model):
+            h = offset - _dot(tuple(map(F, n)), b.center)
+            assert h > 0 and h**2 > b.radius**2 * sum(x * x for x in n)
+        for a in model.atoms:
+            if (a, b) != (extra, LOW):
+                assert _squared(b.center, a.center) > (b.radius + a.radius) ** 2
+    assert _squared(LOW.center, HIGH.center) > (LOW.radius + HIGH.radius) ** 2
+
+    def lens(a, b):
+        return _two_caps(a.radius, b.radius, _exact(_squared(a.center, b.center)))
+
+    clash = lens(LOW, extra)
+    below = _sphere(LOW.radius) - lens(LOW, center)
+    above = _sphere(HIGH.radius) - lens(HIGH, center)
+    assert 0 < clash.lower < clash.upper < below.lower and above.lower > 0
+    probe = model.probe
+    outer = _sqrt(probe**2 + 2 * EPSILON, 160).upper
+    error = 3 * (_sphere(outer) - _sphere(probe)).upper
+    witnesses = []
+    for i in range(3):
+        w = _source_bound(model, center, i)
+        assert w == _source_bound(original[0], center, i)
+        assert _squared(HIGH.center, w) < (probe - HIGH.radius) ** 2
+        low_w = _source_bound(model, LOW, i)
+        assert _squared(LOW.center, low_w) > (outer + LOW.radius) ** 2
+        witnesses.append(w)
+    a, b, c = witnesses
+    assert a[1] == 0 and b[1] > 0 and c == (b[0], -b[1], b[2])
+
+    # On y>=0 a hit by C implies a hit by B for equal-radius witness
+    # balls. Classes unchanged by reflection contribute exactly half.
+    _, positive, negative = original[2]
+    mapping = dict(zip(original[2], owners, strict=True))
+    expected = {}
+    for group, v in classes.items():
+        if (positive in group) == (negative in group):
+            part = v / _exact(2)
+        else:
+            part = v if positive in group else ZERO
+        key = frozenset(mapping[i] for i in group)
+        expected[key] = part + _Interval(-error, error)
+    expected[frozenset()] += (below - clash) / _exact(2)
+    expected[frozenset(owners)] += above / _exact(2)
+    return whole + below + above, clash / _exact(2), expected
+
+
+def test_bent_unequal_pose_half_window_and_clash(prism, single_reference):
+    model, topo, owners, _ = _prism(with_clash=True)
+    whole, clash, classes = _bent_reference(prism, single_reference, model, owners)
+    row = measure_pose_reach(
+        topo,
+        owners,
+        model,
+        BENT,
+        section=WINDOW,
+        target_depth=0,
+        use_intersection_bounds=True,
+    )
+    assert row.status == 'bounded'
+    half = whole / _exact(2)
+    _check(row.balance.pose_volume, whole, whole)
+    _check(row.balance.outside, half, whole)
+    _check(row.balance.clash, clash, whole)
+    _check(row.balance.occupied, half - clash, whole)
+    _check(row.reached, sum((v for k, v in classes.items() if k), ZERO), whole)
+    _check(row.shared, sum((v for k, v in classes.items() if len(k) > 1), ZERO), whole)
+    for i in owners:
+        _check(
+            row.by_feature[i],
+            sum((v for k, v in classes.items() if i in k), ZERO),
+            whole,
+        )
+    for group, expected in classes.items():
+        _check(row.volume_for(*group), expected, whole)
+
+
+def test_four_partial_point_sources_keep_marginals_and_an_unresolved_joint_budget():
+    from devtools.benchlab.pose_reach import _assign, _Refinement
+    from devtools.benchlab.probe_access_volumes import _domain
+    from topomt.dfnd.core.body_sweep import _Cloud
+    from topomt.dfnd.core.shore_reach import _projectable
+
+    ball = Atom(0, point((0, 0, 0)), F(1))
+    box = Box(point((-1,) * 3), point((1,) * 3))
+    cell = _domain(Model.from_spheres([], [], 0, domain=box), 1, None)
+    groups = {}
+    for name, xyz in zip(
+        'abcd', ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)), strict=True
+    ):
+        cloud = _projectable((xyz,))
+        groups[name] = (_Cloud(cloud, cloud),)
+    whole = _sphere(F(1))
+    baseline, requested = (
+        _assign(
+            cell,
+            1,
+            ball,
+            whole,
+            groups,
+            F(1),
+            1,
+            0,
+            _Refinement(0, 0, True, use, F(1, 10**8)),
+        )
+        for use in (False, True)
+    )
+    assert baseline == requested and requested.known == {}
+    for v in requested.hits.values():
+        _check(v, whole * _exact(F(5, 16)), whole)
