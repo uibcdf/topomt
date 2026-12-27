@@ -2073,3 +2073,15 @@ earlier single pass on the shifted row. The detached control retains
 finite communication and certifies wall-layer separation at 0.5 Å.
 The catalogue keeps these as results on the parent. Raised and
 overhanging walls retain their own geometric transfer checks.
+
+## Contraction beyond a fixed chamber, 2026-12-27
+
+The [reserved comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md)
+separates the 5 Å interior rival from the 12.5 Å transition when
+the next constriction narrows. Reopening the passage outside the same
+box removes that signal. The [guard](../../tests/test_window_transition.py)
+checks the identical section geometry, four outlet assignments,
+15.38131 Å³ of disputed space, both public backends and the sampling
+tie at half a step. Retain both extents on the parent and test interval
+localization before reviewing broader admission under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38).

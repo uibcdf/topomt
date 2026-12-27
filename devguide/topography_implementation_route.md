@@ -39,7 +39,7 @@ recover. Replaying these records does not qualify a matched comparison.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
-| 1 | Certified axial children, competing nonaxial supports on their parent | Test uniqueness on a reserved case and abstention for equal incidence with different extents. |
+| 1 | Certified axial children, competing nonaxial supports on their parent and a [matched contraction test](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md) | Check minima between samples. Require independent evidence that a unique contraction delimits a unique chamber before registering a child. |
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
 | 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
@@ -101,8 +101,18 @@ the parent and review the selector before any wider admission.
 The [multiscale transfer](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_scales.md)
 tests persistence of the volume contrast on two further geometries.
 It excludes symmetric necks but retains an equal-area interior cut
-in the single-window fixture. Delivery 1 still needs a unique
-localization criterion. For delivery 3, the
+in the single-window fixture.
+
+The [contraction test](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md)
+resolves that earlier tie on the sampled leg. In a new matched pair
+four atoms outside the construction box determine whether the next
+section narrows or reopens. The two controls preserve identical checked
+volumes and mouth assignments. Both retain the same 32.04% disputed
+fraction on the parent. A half-step sampling offset hides the strict
+minimum between two equal sections. Delivery 1 still needs a criterion
+for a unique connected extent, with the sampling uncertainty accounted for.
+
+For delivery 3, the
 [snapshot guard](../tests/test_feature_chamber_evaluation.py) now
 checks reloading the parent and replaying its competing extents with
 the original identities and volume bounds under a different unit policy.

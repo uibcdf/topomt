@@ -52,6 +52,54 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 nested chamber boundaries
+
+Static delivery 1 under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+and [#38](https://git.uibcdf.org/MolI/topomt/issues/38) remains open.
+The [contraction study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md)
+uses the protocol in `d05c1ce5`, the predictions in `de13451e` and the
+checked partitions in `14158ee6`. Three consecutive sampled constrictions
+of decreasing area recover the 10 Å window in the earlier single arm.
+The repeated windows still tie. On the reserved pair the rule selects
+12.5 Å when the arm narrows and abstains when it reopens. Both cases
+have the same construction chamber. Both cuts connect the same four
+mouths and differ by 15.38131 Å³. Preserve `multiple_extents` on
+`CHA-1`. The public catalogue, DFND and both plan counters are unchanged.
+
+**Next, in order.**
+
+1. Test whether bounds on the entire interval between samples can
+   localize a minimum without fixing the starting position. Start with
+   the [half-step control](../../tests/test_window_transition.py)
+   and `area_bounds_over_slab` in [chamber_boundary_area.py](../../devtools/benchlab/chamber_boundary_area.py).
+   Keep the supplied path, repeat the equal-incidence controls and
+   retain an unresolved interval when the bounds cannot separate it.
+2. Review with the maintainer whether a transition toward a narrower
+   passage is useful as a descriptor on the parent. A unique contraction
+   alone cannot settle which connected volume should become a child.
+   Keep this distinction in the [static delivery criteria](../topography_implementation_route.md#results-by-delivery).
+3. Check the remaining family, atom support and mixed-relation controls
+   against the [handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   Reconcile synthetic inputs and BenchLab units before starting new
+   protein characterization or matched third-party work.
+
+**Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull and one
+idle-priority CPU with a 3 GiB address limit. The Rust companion came
+from `devtools/benchlab/rust_clipping` with `cargo build --release --locked
+--offline -j 1 --features extension-module` and one codegen unit. The
+library SHA-256 was `5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+The two Python and Rust checks took 138.45 and 294.19 s wall time
+with peak RSS 212,116 and 213,232 KiB. CPU time was about 115 s each.
+The second run included deliberate pauses under shared load. Use the
+[BenchLab commands](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md#reproduce-the-experiment)
+to repeat the experiment. The two former paired-aperture public
+results reproduced their archived values with the generalized helper.
+The window, section and partition checks passed 55 tests and the
+public chamber suite passed seven. Ruff formatting and lint, bounded
+Topography mypy and the three-file type check passed. See the
+[local HTML check](documentation_checkpoint.md#chamber-window-transfer-2026-12-27).
+Full suite, installed replay, remote CI and publication remain separate.
+
 ### 27 December 2026 public pose reach
 
 Static delivery 5 under [#39](https://git.uibcdf.org/MolI/topomt/issues/39)
@@ -63,17 +111,8 @@ examples. Existing G3 occupancy, parent classification and the two
 plan counters above are unchanged. This increment does not close the
 wider static or molecular acceptance criteria.
 
-**Next, in order.**
-
-1. Resume static delivery 1 on [nested wet features](../topography_implementation_route.md#results-by-delivery).
-   Review the competing single-window and paired-aperture extents before
-   changing the selector. Reserve a separate control with independently
-   identifiable geometry and keep the equal-incidence ambiguity control.
-   Preserve competing extents on the parent where uniqueness fails.
-2. Check the remaining family, atom support and mixed-relation controls
-   against the [static coverage and handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   Reconcile the synthetic inputs and BenchLab units before new protein
-   characterization or matched third-party work.
+The [nested chamber review](#27-december-2026-nested-chamber-boundaries)
+above resumes delivery 1 after this pose study.
 
 **Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
 idle-priority CPU and one numerical thread per library, 3 GiB address

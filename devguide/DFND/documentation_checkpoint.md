@@ -16,6 +16,17 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Chamber window transfer 2026-12-27
+
+At `14158ee6` the [four-window study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md)
+links the frozen protocol, both profile decisions and the independent
+checks on each arm. A fresh single-worker `make html` with Sphinx 9.2.0
+from `topomt-dev` and `-W --keep-going` passed. The offline site check
+found 613 HTML pages and validated 300,592 local links with notebook
+execution disabled. The study link, protocol link and reported disputed
+fraction rendered. All three HTML downloads matched their source bytes.
+No live deployment or change to the DFND operators was involved.
+
 ## Probe reach on an aligned pose 2026-12-27
 
 At `c3fecd88` the [reader](../../docs/content/user/reading_topography.md#which-pocket-reaches-each-part-of-a-pose)
