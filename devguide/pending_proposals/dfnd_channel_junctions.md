@@ -2082,6 +2082,10 @@ the next constriction narrows. Reopening the passage outside the same
 box removes that signal. The [guard](../../tests/test_window_transition.py)
 checks the identical section geometry, four outlet assignments,
 15.38131 Å³ of disputed space, both public backends and the sampling
-tie at half a step. Retain both extents on the parent and test interval
-localization before reviewing broader admission under
+tie at half a step. The [interval follow-up](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)
+recovers 52 positions at each of three offsets while preserving both
+repeated patterns and the reopening abstention. See the
+[arc and interval controls](../../tests/test_window_localization.py).
+Retain both extents on the parent. Review the role of the contraction
+descriptor and test a staggered wall before broader admission under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38).

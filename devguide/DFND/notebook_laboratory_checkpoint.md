@@ -52,6 +52,55 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 locating sections between samples
+
+The [interval study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)
+resolves the half-step sampling control on all six supplied arms
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+The protocol is in `dd86aebd`, localization and frozen positions in
+`34cf7420`, replay in `0f895170` and the study page in `f4b37578`.
+All 52 positions and area bounds agree at offsets of zero, one half
+and one third of a step. The two shifted grids miss every exact
+position in their initial samples. Each search interval has one
+certified minimum here. The proof does not establish that the
+interval contains only one local constriction on arbitrary inputs.
+
+The [guard](../../tests/test_window_localization.py) checks the
+156 contact witnesses, coverage, analytic controls and replay of the
+two selections and four abstentions. The replay uses the measured
+volume contrast at identical positions on the same inputs. The
+[checked partitions](#27-december-2026-nested-chamber-boundaries)
+and competing public extents remain unchanged.
+
+**Next, in order.**
+
+1. Review the meaning of a contraction with the maintainer before
+   changing DFND or admission under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+   The recommended scope is a descriptor on a supplied Channel arm.
+   Record the direction, probe, section support, positions or remaining
+   intervals and the neighboring area bounds. Keep the descriptor in
+   BenchLab pending that review. The same local minimum can accompany
+   different downstream behavior and two physically admissible cuts.
+2. For a wider transfer, use a new arm with staggered, noncoplanar
+   wall atoms and an independently specified chamber. Require an
+   interval containing the reference or an explicit unresolved result.
+   Compare all supported extents against the parent and the independent
+   volume checker. Keep the repeated and reopening controls.
+3. Continue family, atom support and mixed-relation checks against the
+   [static handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   Reconcile synthetic inputs and BenchLab units before starting new
+   protein characterization or matched third-party work.
+
+**Local evidence.** On Ixtlilton, `MolI_dev@3.14`, one idle-priority
+CPU and a 3 GiB address limit, the location pass took 48.18 s wall
+time with 164,824 KiB peak RSS. A fresh generation reproduced the
+archive byte for byte. All 85 targeted tests passed, including the
+public chamber queries. Ruff, formatting, the bounded Topography
+mypy project and the three-file check passed. See the
+[local HTML check](documentation_checkpoint.md#interval-localization-2026-12-27).
+Static delivery 1 remains open. Both plan counters are unchanged.
+Full-suite, installed, remote CI and publication checks remain separate.
+
 ### 27 December 2026 nested chamber boundaries
 
 Static delivery 1 under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
@@ -66,22 +115,8 @@ have the same construction chamber. Both cuts connect the same four
 mouths and differ by 15.38131 Å³. Preserve `multiple_extents` on
 `CHA-1`. The public catalogue, DFND and both plan counters are unchanged.
 
-**Next, in order.**
-
-1. Test whether bounds on the entire interval between samples can
-   localize a minimum without fixing the starting position. Start with
-   the [half-step control](../../tests/test_window_transition.py)
-   and `area_bounds_over_slab` in [chamber_boundary_area.py](../../devtools/benchlab/chamber_boundary_area.py).
-   Keep the supplied path, repeat the equal-incidence controls and
-   retain an unresolved interval when the bounds cannot separate it.
-2. Review with the maintainer whether a transition toward a narrower
-   passage is useful as a descriptor on the parent. A unique contraction
-   alone cannot settle which connected volume should become a child.
-   Keep this distinction in the [static delivery criteria](../topography_implementation_route.md#results-by-delivery).
-3. Check the remaining family, atom support and mixed-relation controls
-   against the [handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   Reconcile synthetic inputs and BenchLab units before starting new
-   protein characterization or matched third-party work.
+The [interval check](#27-december-2026-locating-sections-between-samples)
+above addresses the sampling offset discovered in this comparison.
 
 **Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull and one
 idle-priority CPU with a 3 GiB address limit. The Rust companion came

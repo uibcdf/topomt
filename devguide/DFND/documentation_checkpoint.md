@@ -16,6 +16,17 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Interval localization 2026-12-27
+
+At `f4b37578` the [interval search](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)
+documents the scope of the proof and the unresolved controls. A clean
+single-worker `make html` from `topomt-dev` using Sphinx 9.2.0 with
+`-W --keep-going` passed. The offline site check counted 615 HTML
+pages and validated 301,697 local links with notebook execution off.
+The section table and links from the study and to the protocol rendered.
+The downloaded locations matched the frozen source byte for byte.
+This is local BenchLab evidence. Public DFND behavior is unchanged.
+
 ## Chamber window transfer 2026-12-27
 
 At `14158ee6` the [four-window study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md)

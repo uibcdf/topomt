@@ -39,7 +39,7 @@ recover. Replaying these records does not qualify a matched comparison.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
-| 1 | Certified axial children, competing nonaxial supports on their parent and a [matched contraction test](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_transition.md) | Check minima between samples. Require independent evidence that a unique contraction delimits a unique chamber before registering a child. |
+| 1 | Certified axial children, competing nonaxial supports on their parent and [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms | Review contractions as arm descriptors. Test staggered wall atoms and require independent evidence for a unique chamber before registering a child. |
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
 | 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
@@ -109,8 +109,16 @@ four atoms outside the construction box determine whether the next
 section narrows or reopens. The two controls preserve identical checked
 volumes and mouth assignments. Both retain the same 32.04% disputed
 fraction on the parent. A half-step sampling offset hides the strict
-minimum between two equal sections. Delivery 1 still needs a criterion
-for a unique connected extent, with the sampling uncertainty accounted for.
+minimum between two equal sections in the original sampled profile.
+
+The [interval search](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)
+recovers the same 52 section minima and area bounds on three grids.
+The archived volume contrasts give the same two selections and four
+abstentions. The geometric proof uses coplanar atom centers and an
+exposed disk arc where available. The analytic two-plane control
+returns an interval containing the true minimum. Delivery 1 still
+requires a separate justification for selecting a connected chamber
+extent among competing valid cuts.
 
 For delivery 3, the
 [snapshot guard](../tests/test_feature_chamber_evaluation.py) now
