@@ -232,6 +232,11 @@ class DelaunayFlowNetwork(_GeometrySnapshot):
                 )
             return atom_indices
         if hydrogen_policy == 'include':
+            # Native MolSys extraction keeps source order. Match it before
+            # querying coordinates and radii, also for cospherical ties.
+            # The mask above already sorts, and mesh_config keeps the request.
+            if np.any(atom_indices[1:] < atom_indices[:-1]):
+                return np.sort(atom_indices)
             return atom_indices
         raise ValueError("hydrogen_policy must be 'exclude' or 'include'")
 

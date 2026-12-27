@@ -101,7 +101,18 @@ invent molecular topology.
 Original molecular-system compatibility references can remain live; use the
 saved context to recover what was actually analyzed. Local mesh indices and
 original molecular atom indices occupy different spaces. The stored map records
-the resolved order, which need not equal a requested selection order.
+the resolved order, which can differ from the order in the request.
+
+For molecular input, DFND keeps atoms in ascending source index order
+after applying the hydrogen policy. If you request `[10, 7, 4, 1]` and
+all four atoms survive, `context.selection` retains `(10, 7, 4, 1)` and
+`context.atom_indices` reads `[1, 4, 7, 10]`. Local row 0 of the mesh
+and of the recovered molecule refers to source atom 1. To inspect a
+per-atom array in a chosen order, use `context.local_atom_indices`
+with that capture's `source_id` and the retained source indices.
+The [worked example](worked_tetrahedron.md#follow-a-public-finding-back-to-its-support)
+shows the mapping. With explicit coordinate and radius arrays, the
+supplied row order already defines the local axis and is preserved.
 
 ## Relations and atom roles
 

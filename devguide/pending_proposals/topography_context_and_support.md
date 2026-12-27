@@ -39,6 +39,12 @@ and native source/local label conversion. Standalone validation lives in
 neutral support, complete method/source provenance and registry write migration
 are not covered by these input guards.
 
+**26 December 2026.** The [atom-order control](../topography_input_context.md#molecular-atom-order)
+under [Forgejo #37](https://git.uibcdf.org/MolI/topomt/issues/37)
+aligns the selected molecular geometry and native extraction with
+hydrogens included. The tie regression checks both policies and keeps
+the requested selection separate from the resolved map.
+
 The later #146 three-case public receiving confirms actual classes, registry
 filters, Mouth relations, input/source mappings, raw-support identity and
 reporting behavior on adopted BenchLab inputs. It does not establish neutral

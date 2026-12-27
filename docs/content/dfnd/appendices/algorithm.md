@@ -10,6 +10,9 @@ Names denote operations rather than promised new callable APIs.
 INPUT: selected single-frame centers, effective radii, source atom map;
        mesh configuration; probe/query policy; reporting settings
 
+for a molecule, apply the hydrogen policy and use ascending source indices
+read coordinates and radii in that order, keeping the requested selection
+for explicit array input, keep the supplied row order and atom map
 validate array shapes, finite coordinates, positive finite radii, atom count
 normalize lengths to nm and retain the input context and radius/hydrogen policy
 build ordinary 3D Delaunay cells, oriented adjacency and unique face identities

@@ -175,7 +175,9 @@ feature = next(iter(topography.get_features(by='type', value='void')))
 component = topography.dfnd.dfn.components[feature.component_id]
 assert feature.source_id == component.component_key
 assert feature.support_key == component.support_key
-source_atom_indices = topography.input_context.atom_indices.tolist()
+context = topography.input_context
+source_atom_indices = context.atom_indices.tolist()
+assert context.local_atom_indices([3, 1], source_id=context.source_id) == [3, 1]
 center = puw.get_value(feature.center, to_unit='angstroms')
 ```
 

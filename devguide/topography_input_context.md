@@ -15,8 +15,8 @@ identity), requested `selection`, `selection_syntax`, original `structure_index`
 resolved local-to-source `atom_indices`, selected `coordinates` and `radii` as
 PyUnitWizard quantities in nm, `coordinate_convention`, `coordinate_transform`, `hydrogen_policy`, and
 `radii_model`. Coordinates, radii and index buffers share the native protected
-storage. Selection sequences become tuples; requested order and MolSysMT's
-resolved selection order are retained separately. The first supported convention is
+storage. Selection sequences become tuples. DFND keeps the requested order
+and the resolved local axis separately. The first supported convention is
 nonperiodic Cartesian coordinates with an identity transform. Box metadata, if
 present, remains recoverable input evidence; no minimum-image analysis is claimed.
 
@@ -40,6 +40,43 @@ attribute replacement is rejected. Recovery cannot mutate retained topology.
 Python copy/pickle are supported; this delivery defines no JSON/wire schema or
 cross-version pickle promise. The Python API is additive and provisional until
 the complete #60 context/support gate is validated.
+
+## Molecular atom order
+
+**26 December 2026, [#37](https://git.uibcdf.org/MolI/topomt/issues/37).**
+Keep the original request in `selection`. For molecular input, order
+the retained indices by ascending source index before reading both
+coordinates and radii. The local mesh, selected MolSys and any later
+verification use this same axis. The exclusion mask already produces a
+sorted set. With hydrogens included, sort a disordered selection without
+deduplicating it. Native extraction requires unique indices. No new
+policy for repeated indices is introduced. The explicit array constructor
+preserves the input row order and supplied source map.
+
+**Why here?** MolSysMT `942c8483c` documents ascending order for
+`extract` on native topology. Attribute reads can retain the requested
+order. Before this change `[10, 7, 4, 1]` with `hydrogen_policy='include'`
+produced a reversed geometry and an ascending snapshot. The context
+guard stopped the analysis. Keep that guard. To inspect values in the
+requested order, map only retained indices through `local_atom_indices`.
+
+An alternative is to extract, then call `msm.permute_atoms` with the
+complete inverse permutation of the selected axis. It recovered the
+requested coordinates in the mixed-element cube test. That route
+requires a second molecular transformation and makes point insertion
+order depend on how the user wrote the selection. Running SciPy/Qhull
+directly on the same cospherical cube in ascending order and in order
+`[7, 2, 0, 4, 1, 3, 6, 5]` produced six tetrahedra each, with zero
+matching source quadruplets on this build. Either triangulation can
+be valid. Sorting removes this particular source of variation for a
+fixed input. It cannot choose a unique triangulation across providers,
+versions or molecular files with different source indexing.
+
+The [regression](../tests/test_dfnd_input_context.py) checks the
+recovered labels and coordinates, element-dependent radii, tetrahedra,
+neighbors, component supports and public feature atom indices under
+both hydrogen policies. The requested selection remains part of
+`mesh_config`. Equal support does not imply equal request keys.
 
 ## Compatibility and mutation boundaries
 

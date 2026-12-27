@@ -88,6 +88,74 @@ def test_recovered_molsys_edits_do_not_change_saved_context(trajectory):
     assert msm.get(again, element='atom', atom_name=True) != ['EDITED'] * 4
 
 
+@pytest.mark.parametrize('policy', ['include', 'exclude'])
+def test_reordered_selection_aligns_snapshot_and_tied_mesh(policy):
+    source = synthetic.argon_cube(jitter=0).to_molsysmt()
+    names = [f'site{i}' for i in range(8)]
+    msm.set(
+        source,
+        element='atom',
+        atom_name=names,
+        atom_type=['C', 'N', 'O', 'S', 'H', 'C', 'N', 'O'],
+    )
+    requested = [7, 2, 0, 4, 1, 3, 6, 5]
+    expected = [i for i in range(8) if policy == 'include' or i != 4]
+    options = dict(
+        hydrogen_policy=policy,
+        probe_radius=puw.quantity(0.14, 'nm'),
+        connectivity_policy='shared_faces',
+        backend='python',
+        workers=1,
+        min_size=0,
+    )
+    first = dfnd_to_topography(source, selection=sorted(requested), **options)
+    other = dfnd_to_topography(source, selection=requested, **options)
+    ctx = other.input_context
+    assert ctx.selection == tuple(requested)
+    assert ctx.atom_indices.tolist() == expected
+    saved = ctx.recover_molecular_system()
+    assert msm.get(saved, element='atom', atom_name=True) == [
+        names[i] for i in expected
+    ]
+    np.testing.assert_array_equal(
+        puw.get_value(ctx.radii, to_unit='nm'),
+        puw.get_value(
+            msm.physchem.get_atomic_radius(source, definition='vdw'), to_unit='nm'
+        )[expected],
+    )
+    np.testing.assert_array_equal(
+        puw.get_value(msm.get(saved, coordinates=True), to_unit='nm'),
+        puw.get_value(msm.get(source, coordinates=True), to_unit='nm')[:, expected],
+    )
+    # Compare both sides of the graph without requiring any particular
+    # Qhull diagonal across versions. Request identity stays distinct.
+    a, b = first.dfnd, other.dfnd
+    np.testing.assert_array_equal(a.network.tetra_atoms, b.network.tetra_atoms)
+    np.testing.assert_array_equal(
+        a.network.simplex_neighbors, b.network.simplex_neighbors
+    )
+    assert a.network.substrate_key != b.network.substrate_key
+    assert [(k, c.support_key) for k, c in a.dfn.components.items()] == [
+        (k, c.support_key) for k, c in b.dfn.components.items()
+    ]
+    assert [(k, f.feature_type, list(f.atom_indices)) for k, f in first.items()] == [
+        (k, f.feature_type, list(f.atom_indices)) for k, f in other.items()
+    ]
+
+
+def test_explicit_array_input_keeps_provided_local_order():
+    coords, radii = synthetic.tetrahedron(edge=5.3)
+    source_ids = np.array([10, 7, 4, 1])
+    positions = puw.quantity(coords, 'angstrom')
+    network = DelaunayFlowNetwork.from_coordinates_and_radii(
+        positions, puw.quantity(radii, 'angstrom'), atom_indices=source_ids
+    )
+    np.testing.assert_array_equal(network.input_context.atom_indices, source_ids)
+    np.testing.assert_array_equal(
+        network.atom_coords, puw.get_value(positions, to_unit='nm')
+    )
+
+
 def test_context_checks_source_namespace_and_selected_membership(trajectory):
     source, indices = trajectory
     first = DelaunayFlowNetwork(source, selection=indices).input_context
