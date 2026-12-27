@@ -61,6 +61,9 @@ measurements describe cuts on the captured Channel. An automatic
 Chamber registration needs additional evidence about which
 supported cut defines its boundary.
 
+The [next experiment](window_transition.md) checks whether the
+passage continues to narrow after each candidate section.
+
 ## Save and repeat a public evaluation
 
 On the [paired-aperture control](paired_apertures.md), the
@@ -94,4 +97,5 @@ python -m devtools.benchlab.window_scales repeated.json.gz --verify predictions.
 :hidden:
 
 window_scales_protocol
+window_transition
 ```

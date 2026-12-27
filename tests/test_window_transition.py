@@ -8,6 +8,8 @@ from hashlib import sha256
 import pytest
 
 from devtools.benchlab import window_transition as trial
+from devtools.benchlab.chamber_boundary_area import area_bounds
+from devtools.benchlab.chamber_boundary_sections import _nearby, _rectangle
 from devtools.benchlab.elbow_evaluation import changed_balls_clear_box
 from devtools.benchlab.window_transition import calibration, transition_rank
 from devtools.reference_validator.model import Box, point
@@ -127,6 +129,21 @@ def test_a_connected_free_prism_survives_in_the_disputed_slice():
         assert segment_is_free(model, paths['turned'][0], point((a, 0, 0)))
 
 
+def test_a_half_step_shift_makes_the_two_nearest_area_samples_tie():
+    # Supplementary control on the sampled area signal alone. The input
+    # molecules and the reference window remain fixed.
+    models, _ = trial.holdouts()
+    x, h, half_step = F(5, 4), F(1, 8), trial.STEP / 2
+    for model in models.values():
+        sides = [_rectangle(0, x + delta, h, h) for delta in (-half_step, half_step)]
+        left, right = [_nearby(model, side, model.probe) for side in sides]
+        assert left == right and left
+        assert all(atom.center[0] == x for atom in left)
+        a, b = [area_bounds(model, side) for side in sides]
+        assert a == b
+        assert area_bounds(model, _rectangle(0, x, h, h))[1] < a[0]
+
+
 def test_frozen_transition_is_conditional_on_the_distal_ring():
     payload = (
         trial.PROTOCOL_PATH.parent / 'window_transition_predictions_v1.json.gz'
@@ -173,3 +190,53 @@ def test_verification_rejects_altered_predictions_before_capturing_a_graph(tmp_p
     path.write_bytes(gzip.compress(json.dumps(frozen).encode()))
     with pytest.raises(ValueError, match='ranking'):
         trial.evaluate(path, name, ('python',))
+
+
+def test_the_checked_cuts_preserve_both_extents_on_the_same_four_arm_channel():
+    receipts = {
+        'contracting': '069205c48cdbbc27f54b1c83d748c4630e06b687f5f71427bd080f6d37132071',
+        'reopening': '1427f81278ea354c8fdd6d1ebdda4bf1b4f38a9458c47b8165ed96c1984847e8',
+    }
+    checked = []
+    for case, digest in receipts.items():
+        archive = trial.PROTOCOL_PATH.parent / f'window_transition_{case}_v1.json.gz'
+        payload = archive.read_bytes()
+        assert sha256(payload).hexdigest() == digest
+        data = json.loads(gzip.decompress(payload))
+        assert data['case'] == case and data['prediction_sha256'] == PREDICTIONS
+        assert data['meets_case_criterion'] and data['same_box']['certified']
+        assert all(data['routes_free'].values()) and not data['chord_free']
+        assert data['backends'] == ['python', 'rust']
+        first, last = data['candidates']
+        assert [first['east_plane_nm'], last['east_plane_nm']] == ['1/2', '5/4']
+        assert first['part_openings'] == last['part_openings']
+        assert sorted(part[0] for part in first['part_openings'] if part) == [
+            1,
+            2,
+            3,
+            4,
+        ]
+        for cut in (first, last):
+            assert cut['checked_topology']['surviving_components'] == 5
+            assert cut['checked_topology']['blocked'] == 4
+            assert cut['volume_certificate_sha256']
+        assert F(first['missed_nm3'][0]) > F(15, 1000)
+        assert last['missed_nm3'] == last['excess_nm3'] == ['0', '0']
+        expected = {
+            'common': first['reference_volume_nm3'],
+            'possible': last['reference_volume_nm3'],
+            'disputed': first['missed_nm3'],
+        }
+        public = data['public_chamber']
+        assert [p['backend'] for p in public] == data['backends']
+        for result in public:
+            assert result['extent_status'] == 'multiple_extents'
+            assert result['feature_id'] == 'CHA-1'
+            for quantity, reference in expected.items():
+                low, high = map(F, result['volume_intervals_nm3'][quantity])
+                a, b = map(F, reference)
+                assert max(low, a) <= min(high, b)
+                assert max(high - low, b - a) <= F(1, 10**9)
+        assert public[0]['volume_intervals_nm3'] == public[1]['volume_intervals_nm3']
+        checked.append((data['original_mouths'], expected, public))
+    assert checked[0] == checked[1]

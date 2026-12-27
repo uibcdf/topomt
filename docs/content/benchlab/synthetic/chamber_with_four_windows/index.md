@@ -126,6 +126,9 @@ central support before and after they close. The [joint partition](joint_partiti
 checks which pieces remain when all four windows are blocked together.
 The [nonaxial admission study](nonaxial_admission.md) shows how different
 sections can keep the same four arms while changing the chamber extent.
+The [contraction and reopening experiment](window_transition.md) asks
+whether the narrowing of the next passage can resolve a tie between
+two identical windows.
 
 ```{toctree}
 :hidden:
