@@ -10,7 +10,6 @@ import pytest
 from devtools.benchlab.bounded_feature_ownership import _capture, _gates
 from devtools.benchlab.chamber_atom_roles import _tube_model
 from devtools.benchlab.pose_reach import (
-    _certified,
     measure_pose_batch,
     measure_pose_reach,
 )
@@ -20,6 +19,7 @@ from devtools.reference_validator.verify._interval import _exact, _Interval, _pi
 from devtools.reference_validator.verify.geometry import _squared, segment_is_free
 from topomt import pyunitwizard as puw
 from topomt.dfnd._anchor import locate_anchor
+from topomt.dfnd.core.pose_ownership import _certified
 
 PI = _pi(80)
 ZERO = _exact(0)

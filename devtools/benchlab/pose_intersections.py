@@ -6,7 +6,7 @@ from itertools import combinations
 from devtools.benchlab.junction_profiles import _integral
 from devtools.benchlab.probe_access_volumes import _clip, _faces_and_volume
 from devtools.reference_validator.model import Atom
-from devtools.reference_validator.verify._interval import _exact, _Interval
+from devtools.reference_validator.verify._interval import _exact
 from devtools.reference_validator.verify.geometry import _squared
 from devtools.reference_validator.verify.polytope import _canonical
 from topomt.dfnd.core.probe_regions import dot, sub
@@ -47,43 +47,3 @@ def _intersection(cell, scale, balls):
     if total != _faces_and_volume(cell, scale)[1]:
         raise ArithmeticError('Maximum power cells do not partition the pose piece')
     return inside
-
-
-def _joint_lower_bounds(cell, scale, ball, total, hits, trials):
-    """Prove disjoint classes from intersections of the inner witness balls."""
-    if not 2 <= len(trials) <= 3:
-        return {}
-    # Each variable owner has a known inner ball and an upper bound on
-    # its true swept volume. Anything added to an inner intersection
-    # must belong to at least one of these marginal remainders.
-    inner = {i: Atom(0, w, lo) for i, (w, lo, _) in trials.items()}
-    joint: dict[frozenset[str], _Interval] = {frozenset(): total}
-    for i in trials:
-        joint[frozenset((i,))] = hits[i]
-    for n in range(2, len(trials) + 1):
-        for members in combinations(trials, n):
-            part = _intersection(cell, scale, (ball, *(inner[i] for i in members)))
-            gap = sum((hits[i].upper - hits[i].lower for i in members), F(0))
-            cap = min(hits[i].upper for i in members)
-            joint[frozenset(members)] = _Interval(part.lower, part.upper + gap).clip(
-                F(0), cap
-            )
-
-    # The remaining owners are either absent or cover the piece within
-    # the stated bounds. Charge every possible miss of a full owner.
-    fixed = {i for i, v in hits.items() if i not in trials and v.upper}
-    lost = sum((total.upper - hits[i].lower for i in fixed), F(0))
-    lower = {}
-    for group in joint:
-        # Inclusion-exclusion gives the volume hit by exactly this group.
-        amount = -lost
-        for superset, interval in joint.items():
-            if group <= superset:
-                amount += (
-                    -interval.upper
-                    if (len(superset) - len(group)) % 2
-                    else interval.lower
-                )
-        if amount > 0:
-            lower[tuple(sorted(group | fixed))] = amount
-    return lower

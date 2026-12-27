@@ -162,7 +162,7 @@ def test_three_partial_sweeps_on_the_same_pose_ball(upper, with_clash):
 
 
 def test_directional_caps_abstain_for_overlaps_ties_and_invalid_monotonicity():
-    from devtools.benchlab.pose_reach import _disjoint_caps
+    from topomt.dfnd.core.pose_ownership import _disjoint_caps
 
     ball = Atom(0, point((0, 0, 0)), F(1))
     x, y = point((3, 0, 0)), point((-3, 0, 0))

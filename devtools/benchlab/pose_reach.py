@@ -1,6 +1,5 @@
 """Attribute an aligned pose to the probe bodies of selected DFND parents."""
 
-from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction as F
@@ -8,19 +7,21 @@ from itertools import combinations
 from math import floor
 from types import MappingProxyType
 
+from devtools.benchlab import pose_intersections
 from devtools.benchlab.fixed_pose_space import FixedPoseBalance, _balances
 from devtools.benchlab.junction_profiles import _clipped_power_cells, _integral
-from devtools.benchlab.pose_intersections import _greater_power, _joint_lower_bounds
+from devtools.benchlab.pose_intersections import _greater_power
 from devtools.benchlab.probe_access_volumes import _check_model, _clip, _domain
 from devtools.reference_validator.model import Atom, Box, Model, point, scalar
 from devtools.reference_validator.power_contracts import _box_planes
-from devtools.reference_validator.verify._interval import _exact, _Interval, _sqrt
+from devtools.reference_validator.verify._interval import _exact, _Interval
 from devtools.reference_validator.verify.geometry import _squared
 from devtools.reference_validator.verify.polytope import _canonical
 from topomt import Topography
 from topomt._ackredit import attributed
 from topomt.dfnd.core._homogeneous import cartesian
 from topomt.dfnd.core.body_sweep import _classify
+from topomt.dfnd.core.pose_ownership import _Piece, _prove, _radii
 from topomt.dfnd.core.probe_regions import ProbeAtlas, dot, sub
 from topomt.dfnd.core.shore_reach import _GRID, _projectable
 from topomt.dfnd.dry_sweep import _dry_cells
@@ -110,57 +111,6 @@ class _Refinement:
     max_unresolved_fraction: F
 
 
-@dataclass
-class _Piece:
-    known: dict[tuple[str, ...], F]
-    hits: dict[str, _Interval]
-    union_lower: F
-    shared_upper: F
-
-    @classmethod
-    def empty(cls, owners):
-        return cls(defaultdict(F), {i: _exact(0) for i in owners}, F(0), F(0))
-
-    def add(self, other):
-        """Add measures on disjoint pieces."""
-        for key, value in other.known.items():
-            self.known[key] += value
-        for owner, hit in other.hits.items():
-            self.hits[owner] += hit
-        self.union_lower += other.union_lower
-        self.shared_upper += other.shared_upper
-
-    def tighten(self, other):
-        """Intersect proofs for the same piece obtained with different cuts."""
-        for key, value in other.known.items():
-            self.known[key] = max(self.known.get(key, F(0)), value)
-        for owner, hit in other.hits.items():
-            self.hits[owner] = self.hits[owner].clip(hit.lower, hit.upper)
-        self.union_lower = max(self.union_lower, other.union_lower)
-        self.shared_upper = min(self.shared_upper, other.shared_upper)
-
-
-def _certified(total, hits):
-    """Lower bounds on disjoint owner sets from marginal volume bounds."""
-    # To guarantee a set K, subtract the largest possible missed volume
-    # for each member and the largest hit for each nonmember. A positive
-    # bound requires every member's lower bound to exceed every outsider's
-    # upper bound. Only prefixes in descending lower-bound order can pass.
-    excluded = sum((v.upper for v in hits.values()), F(0))
-    proved = {(): total.lower - excluded} if total.lower > excluded else {}
-    members = []
-    overlap = total.upper
-    for fid in sorted(hits, key=lambda key: -hits[key].lower):
-        members.append(fid)
-        overlap -= total.upper - hits[fid].lower
-        if overlap <= 0:
-            break
-        excluded -= hits[fid].upper
-        if overlap > excluded:
-            proved[tuple(sorted(members))] = overlap - excluded
-    return proved
-
-
 def _inside(cell, scale, ball):
     size, outside = _integral(cell, scale, ball, F(0))
     return _exact(size) - outside
@@ -183,37 +133,6 @@ def _lens(cell, scale, ball, other, total):
     )
 
 
-def _radii(ball, probe, grid, candidates):
-    """Sandwich a local sweep by concentric balls about one trial point."""
-    q = tuple(v * grid for v in ball.center)
-    t = ball.radius * grid
-    stack = list(candidates)
-    trials = set()
-    hull = set()
-    while stack:
-        cloud = stack.pop()
-        trials.update(cloud.inner)
-        if cloud.children:
-            stack.extend(cloud.children)
-        else:
-            hull.update(cloud.outer)
-    w = min(trials, key=lambda x: (_squared(q, x), x))
-    v = sub(q, w)
-
-    # For y in the pose and source z, |y-w|² - |y-z|² <= 2(y-w)·(z-w).
-    # Maximize the dot product over the pose box and the outer hull,
-    # allowing one lost grid step per coordinate of every source vertex.
-    def support(z):
-        d = sub(z, w)
-        return dot(v, d) + t * sum(map(abs, d))
-
-    error = sum(map(abs, v)) + 3 * t
-    maximum = max(F(0), max(map(support, hull)) + error)
-    upper = _sqrt(probe**2 + 2 * maximum / grid**2, 128).upper
-    lower = max(F(0), probe - F(2, grid))
-    return point([F(x, grid) for x in w]), lower, upper
-
-
 def _hit(cell, scale, ball, total, corners, sources, probe, grid):
     state = _classify(
         corners,
@@ -230,59 +149,6 @@ def _hit(cell, scale, ball, total, corners, sources, probe, grid):
     high = _lens(cell, scale, ball, Atom(0, w, hi), total)
     bounds = _Interval(low.lower, high.upper).clip(F(0), total.upper)
     return bounds, (w, lo, hi) if high.upper and low != total else None
-
-
-def _disjoint_caps(ball, trials, *, misses):
-    """Prove pairwise disjoint hit or miss directions over the entire ball."""
-    t = ball.radius
-    caps = []
-    for w, lo, hi in trials:
-        v = sub(w, ball.center)
-        d2 = dot(v, v)
-        excess = lo**2 - d2 if misses else d2 - hi**2
-        # At radial distance s the necessary projection along v (hits)
-        # or -v (misses) is (excess +/- s²)/(2s). Under this condition
-        # its minimum on (0,t] is at t and is nonnegative.
-        if excess < t * t:
-            return False
-        height = (excess - t * t if misses else excess + t * t) / (2 * t)
-        perpendicular2 = d2 - height**2
-        if perpendicular2 < 0:
-            return False
-        caps.append((v, height, perpendicular2))
-    for (v, h, a), (w, k, b) in combinations(caps, 2):
-        # A common unit direction would imply v·w >= h*k - sqrt(a*b).
-        # Reversing both axes for misses preserves their dot product.
-        gap = h * k - dot(v, w)
-        if gap <= 0 or gap**2 <= a * b:
-            return False
-    return True
-
-
-def _tighten_caps(proof, ball, total, trials):
-    """Report whether disjoint directions determine the classes from marginals."""
-    if len(trials) < 2 or any(
-        v.upper and k not in trials for k, v in proof.hits.items()
-    ):
-        return False
-    if _disjoint_caps(ball, trials.values(), misses=False):
-        proof.union_lower = sum((v.lower for v in proof.hits.values()), F(0))
-        proof.shared_upper = F(0)
-        for i in trials:
-            if proof.hits[i].lower:
-                proof.known[(i,)] = proof.hits[i].lower
-    elif _disjoint_caps(ball, trials.values(), misses=True):
-        # Every point missed by i is reached by all the other owners.
-        # The all-owner lower bound is already supplied by _certified.
-        proof.union_lower = total.lower
-        for i in trials:
-            missed = total.lower - proof.hits[i].upper
-            if missed > 0:
-                group = tuple(sorted(trials.keys() - {i}))
-                proof.known[group] = max(proof.known.get(group, F(0)), missed)
-    else:
-        return False
-    return True
 
 
 def _pose_pieces(balance):
@@ -318,20 +184,20 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth, policy
         )
         if trial is not None:
             trials[fid] = trial
-    # Every shared point occurs in a group other than the largest, even
-    # with three or more parents. Preserve a proved zero through summation.
-    upper = [v.upper for v in hits.values()]
-    proved = _Piece(
-        _certified(total, hits),
+
+    def intersect(members):
+        return pose_intersections._intersection(
+            cell, scale, (ball, *(Atom(0, *trials[i][:2]) for i in members))
+        )
+
+    proved = _prove(
+        ball,
+        total,
         hits,
-        max(v.lower for v in hits.values()),
-        min(total.upper, sum(upper, F(0)) - max(upper)),
+        trials,
+        intersect if policy.use_intersection_bounds else None,
+        use_caps=policy.use_cap_bounds,
     )
-    disjoint = policy.use_cap_bounds and _tighten_caps(proved, ball, total, trials)
-    if policy.use_intersection_bounds and not disjoint:
-        joint = _joint_lower_bounds(cell, scale, ball, total, hits, trials)
-        for key, lower in joint.items():
-            proved.known[key] = max(proved.known.get(key, F(0)), lower)
     centers = {w for w, _, _ in trials.values()}
     if not depth or len(centers) < 2:
         return proved
@@ -344,7 +210,7 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth, policy
     if max(projection) == min(projection):
         return proved
     plane = _canonical((*normal, F(max(projection) + min(projection), 2)))
-    combined = _Piece.empty(groups)
+    combined = _Piece.empty(groups, _exact(0))
     check = _exact(0)
     for sign in (-1, 1):
         half = _clip(cell, [(tuple(sign * v for v in plane[:3]), sign * plane[3])])
@@ -384,7 +250,7 @@ def _account(data, atlas, owners, balances, policy):
         groups[fid] = _candidates(
             atlas, parts, targets, probe * atlas.scale, policy.source_depth
         )
-    results = [_Piece.empty(owners) for _ in balances]
+    results = [_Piece.empty(owners, _exact(0)) for _ in balances]
     inside = [_exact(0) for _ in balances]
     for i, (j, (ball, _, cell, scale, total)) in enumerate(pieces):
         selected = {fid: clouds[i] for fid, clouds in groups.items()}

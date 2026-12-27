@@ -266,21 +266,25 @@ def test_extreme_power_cells_keep_duplicate_nested_and_tangent_bounds():
 
 
 def test_joint_bounds_limit_partial_count_and_preserve_existing_proofs():
-    from devtools.benchlab.pose_intersections import _joint_lower_bounds
+    from topomt.dfnd.core.pose_ownership import _joint_minima
 
     center = SINGLE[0].center
     trials = {i: (center, T, T) for i in 'abcd'}
     hits = {i: _exact(1) for i in trials}
     # More than three simultaneous partial witnesses requires another policy.
-    assert _joint_lower_bounds((), 1, SINGLE[0], _exact(2), hits, trials) == {}
+    assert (
+        _joint_minima(
+            _exact(2), hits, trials, lambda _: pytest.fail('Unexpected intersection')
+        )
+        == {}
+    )
 
 
-def test_uncertain_witness_shells_and_a_fixed_owner(monkeypatch):
-    from devtools.benchlab import pose_intersections
+def test_uncertain_witness_shells_and_a_fixed_owner():
+    from topomt.dfnd.core.pose_ownership import _joint_minima
 
     # Two nested inner sets of size 4 and 5 in a volume of 10.
     # Each can grow by 1, and an additional owner can miss up to 1/4.
-    monkeypatch.setattr(pose_intersections, '_intersection', lambda *args: _exact(4))
     hits = {
         'a': _Interval(F(4), F(5)),
         'b': _Interval(F(5), F(6)),
@@ -288,9 +292,7 @@ def test_uncertain_witness_shells_and_a_fixed_owner(monkeypatch):
         'empty': ZERO,
     }
     trials = {i: (SINGLE[0].center, T, T * 2) for i in 'ab'}
-    known = pose_intersections._joint_lower_bounds(
-        (), 1, SINGLE[0], _exact(10), hits, trials
-    )
+    known = _joint_minima(_exact(10), hits, trials, lambda _: _exact(4))
     assert known == {('a', 'b', 'full'): F(15, 4), ('full',): F(11, 4)}
 
 
