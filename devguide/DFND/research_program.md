@@ -63,8 +63,13 @@ Framed as characterization the user *gains*, not benchmarks to *win*:
   observations can also guide selection of the next replicas in an adaptive
   experiment.
   [Conformational MSM, #192](../pending_proposals/dfnd_conformational_msm.md) · [Adaptive sampling, #193](../pending_proposals/dfnd_adaptive_sampling_feedback.md)
-- **Cryptic pockets.** Transient pockets that open/close, detected over MD +
-  lineage — territory where static tools fail.
+- **Cryptic pockets.** Track openings at fixed probe radius across
+  conformations ([#154](https://git.uibcdf.org/MolI/topomt/issues/154)).
+  Test [blind site recovery](https://git.uibcdf.org/MolI/topomt/issues/203)
+  on synthetic controls first. At molecular case selection,
+  [review CryptoBank](https://git.uibcdf.org/MolI/topomt/issues/205)
+  for mapped apo/holo observations and alternative apo structures.
+  Keep the reference site and bound ligand hidden until scoring.
 - **Ligand ingress/egress + tunnel tracking.** Channel + gate + (future)
   navigability = permeation pathways, tracked with stable identity along a
   trajectory.
