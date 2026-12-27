@@ -3,6 +3,7 @@
 import pickle
 from fractions import Fraction as F
 from itertools import pairwise
+from random import Random
 
 import pytest
 
@@ -11,6 +12,7 @@ from devtools.benchlab.bounded_feature_ownership import _capture
 from devtools.benchlab.chamber_atom_roles import _tube_model
 from devtools.benchlab.route_chemistry import _profile, route_composition
 from devtools.benchlab.side_arm_reference import fixture
+from devtools.reference_validator.verify._interval import _exact, _sqrt
 from devtools.reference_validator.verify.geometry import segment_is_free
 from topomt import pyunitwizard as puw
 
@@ -225,22 +227,136 @@ def test_diagonal_displacement_has_outward_distance_and_fraction_bounds():
     assert b - a < F(1, 10**12)
 
 
-def test_mixed_radii_do_not_use_nearest_center_as_nearest_surface():
-    model, _ = _tube_model('original')
+@pytest.mark.parametrize('case', ['original', 'offset', 'buried'])
+def test_mixed_radii_exchange_ownership_beyond_the_center_bisectors(case):
+    model, shift = _tube_model(case)
     topo = _capture(model)
     (parent,) = topo.get_features(by='type', value='channel')
-    path = _path([(-2, 0, 0), (2, 0, 0)])
-    assert (
-        topo.get_feature_route_clearance(parent.feature_id, path)['status']
-        == 'measured'
-    )
-    with pytest.raises(ValueError, match='equal atom radii'):
-        route_composition(
+    profiles = []
+    for split in (False, True):
+        row = route_composition(
             topo,
             parent.feature_id,
-            path,
+            _path([(-2, 0, 0), (2, 0, 0)], split),
             objective='axial',
             source_id=topo.input_context.source_id,
-            label_source='missing',
-            atom_labels={},
+            label_source='middle ring',
+            atom_labels={i: 'middle' for i in range(4, 8)},
         )
+        assert row['clearance']['status'] == 'measured'
+        (limiting,) = row['clearance']['limiting_positions']
+        assert tuple(map(F, limiting['position_nm'])) == (shift, 0, 0)
+        assert limiting['atom_indices'] == [4, 5, 6, 7]
+        profiles.append(row['profile'])
+    assert profiles[0] == profiles[1]
+    profile = profiles[0]
+    left, middle, right = profile['spans']
+    assert [w['atom_indices'] for w in profile['spans']] == [
+        tuple(range(i, i + 4)) for i in (0, 4, 8)
+    ]
+    assert (left['length_nm'] == right['length_nm']) == (shift == 0)
+    assert middle['length_nm'] == profile['by_label_nm']['middle']
+    # In the plane through the axis and any pair of corresponding atoms,
+    # the switch is on a hyperbola with a=1/32 and y²=9/32.
+    for side, end in ((left, -F(1, 2)), (right, F(1, 2))):
+        c = abs(end - shift) / 2
+        a = F(1, 32)
+        squared = a**2 * (1 + F(9, 32) / (c**2 - a**2))
+        lo, hi = side['length_nm']
+        assert 0 < lo < hi < c
+        assert (c - hi) ** 2 < squared < (c - lo) ** 2
+    for lo, hi in (middle['length_nm'], profile['coverage']):
+        assert lo > F(1, 2) and hi - lo < F(1, 10**12)
+    _, first, neck, last, _ = profile['stations']
+    assert first['atom_indices'] == tuple(range(8))
+    assert last['atom_indices'] == tuple(range(4, 12))
+    assert first['coverage'] == last['coverage'] == F(1, 2)
+    assert first['position_nm'] is last['position_nm'] is None
+    assert first['position_bounds_nm'][0][1] < -F(1, 4)
+    assert last['position_bounds_nm'][0][0] > F(1, 4)
+    assert [p for p in profile['stations'] if p['limiting']] == [neck]
+    assert neck['position_nm'] == (shift, 0, 0)
+    assert neck['atom_indices'] == tuple(range(4, 8))
+
+
+def test_mixed_pair_has_two_switches_one_tangent_or_permanent_tie():
+    path = [(-3, 0, 0), (3, 0, 0)]
+    atoms = {1: ((0, 1, 0), F(1, 2)), 2: ((0, 2, 0), F(1))}
+    result = _profile(path, atoms, {})
+    assert [r['atom_indices'] for r in result['spans']] == [(2,), (1,), (2,)]
+    lo, hi = result['by_atom_nm'][1]
+    assert lo**2 < F(105, 4) < hi**2
+    atoms[2] = ((0, 2, 0), F(3, 2))
+    tangent = _profile(path, atoms, {2: 'known'})
+    assert tangent['by_atom_nm'] == {1: (0, 0), 2: (6, 6)}
+    assert tangent['stations'][1]['atom_indices'] == (1, 2)
+    assert tangent['stations'][1]['limiting']
+    atoms = {1: ((-1, 0, 0), F(1, 4)), 2: ((-2, 0, 0), F(5, 4))}
+    same = _profile([(0, 0, 0), (2, 0, 0)], atoms, {})
+    assert same['by_atom_nm'] == {1: (1, 1), 2: (1, 1)}
+    assert len(same['spans']) == 1
+
+
+def _nearest(atoms, position):
+    distances = {
+        j: _sqrt((x - position) ** 2 + y**2 + z**2, 256) - _exact(r)
+        for j, ((x, y, z), r) in atoms.items()
+    }
+    minimum = min(d.upper for d in distances.values())
+    return {j for j, d in distances.items() if d.lower <= minimum}
+
+
+def test_three_radii_against_direct_distances_and_an_irrelevant_exchange():
+    atoms = {
+        42: ((-2, 2, 0), F(1)),
+        24: ((2, 2, 0), F(1)),
+        8: ((0, 1, 0), F(1, 4)),
+        4: ((1, -1, 0), F(1, 2)),
+        2: ((1, 1, 0), F(1, 2)),
+    }
+    row = _profile([(-3, 0, 0), (3, 0, 0)], atoms, {})
+    assert [w['atom_indices'] for w in row['spans']] == [(42,), (8,), (2, 4), (24,)]
+    assert row['by_atom_nm'][2] == row['by_atom_nm'][4]
+    for i in range(1, 96):
+        s = F(i, 16)
+        observed = {
+            j
+            for w in row['spans']
+            if w['start_nm'][0] <= s <= w['end_nm'][1]
+            for j in w['atom_indices']
+        }
+        assert observed == _nearest(atoms, s - 3)
+
+
+def test_mixed_radius_spans_against_direct_clearance_in_both_directions():
+    rng = Random(151)
+    path = [(-4, 0, 0), (4, 0, 0)]
+    for _ in range(32):
+        atoms = {}
+        for i in range(15):
+            # Keep all spheres strictly clear of the segment.
+            xyz = (rng.randint(-32, 32), rng.randint(10, 26), rng.randint(-8, 8))
+            atoms[i] = (tuple(F(x, 8) for x in xyz), F(rng.randint(1, 6), 8))
+        forward = _profile(path, atoms, {})
+        backward = _profile(path[::-1], atoms, {})
+        assert [p['atom_indices'] for p in forward['stations']] == [
+            p['atom_indices'] for p in reversed(backward['stations'])
+        ]
+        for i, (lo, hi) in forward['by_atom_nm'].items():
+            a, b = backward['by_atom_nm'][i]
+            assert max(a, lo) <= min(b, hi)
+        for span in forward['spans']:
+            start, end = span['start_nm'][1], span['end_nm'][0]
+            for fraction in (F(1, 3), F(2, 3)):
+                x = start + fraction * (end - start) - 4
+                assert set(span['atom_indices']) == _nearest(atoms, x)
+
+
+def test_distinct_unseparated_events_are_never_merged_as_a_tie():
+    atoms = {
+        1: ((-3, 4, 0), F(1)),
+        2: ((3, 4, 0), F(1)),
+        3: ((0, -6, 0), F(2) + F(1, 2**210)),
+    }
+    with pytest.raises(ArithmeticError, match='separating interval'):
+        _profile([(-1, 0, 0), (1, 0, 0)], atoms, {})

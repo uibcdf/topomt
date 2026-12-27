@@ -1,16 +1,19 @@
-"""Measure which annotated atoms limit a prescribed route on equal-radius controls."""
+"""Measure which annotated atoms limit a prescribed route."""
 
 from collections import defaultdict
 from collections.abc import Mapping
 from fractions import Fraction as F
-from itertools import groupby, pairwise
+from itertools import pairwise
 from typing import Any
 
+from devtools.benchlab.route_envelope import _envelope, _rational, _side
+from devtools.benchlab.wall_rays import _compare_entry
 from topomt import Topography
 from topomt._ackredit import attributed
 from topomt._private.arg_digestion.wall_profile import _labels, _text
 from topomt.dfnd.core.probe_regions import along, cross, dot, sub
 from topomt.dfnd.core.region_volume import _root
+from topomt.dfnd.core.separator_events import _interval
 from topomt.dfnd.feature_axial_throat import _segment_sites, _steric_atoms
 from topomt.dfnd.feature_route_access import _length
 from topomt.tools.features.common.extent import _ratio, _total
@@ -29,33 +32,6 @@ def _runs(route):
     return keep
 
 
-def _envelope(length2, sites):
-    """Sweep the lower envelope after cancelling the common quadratic term."""
-    ordered = sorted(sites, key=lambda s: (s.parameter, s.perpendicular2, s.source_id))
-    stack: list[tuple[F, F, F, tuple[int, ...]]] = []
-    for d, group in groupby(ordered, key=lambda s: s.parameter):
-        first, *rest = group
-        ids = (
-            first.source_id,
-            *(s.source_id for s in rest if s.perpendicular2 == first.perpendicular2),
-        )
-        intercept = first.perpendicular2 + length2 * d**2
-        while stack:
-            entry, previous, b, _ = stack[-1]
-            start = (intercept - b) / (2 * length2 * (d - previous))
-            # Equality retains an atom that limits just the crossing point.
-            if start >= entry:
-                break
-            stack.pop()
-        else:
-            start = F(0)
-        if start <= 1:
-            stack.append((start, d, intercept, ids))
-    for i, (start, d, intercept, ids) in enumerate(stack):
-        end = stack[i + 1][0] if i + 1 < len(stack) else F(1)
-        yield start, end, d, intercept, ids
-
-
 def _support(ids, labels):
     grouped = defaultdict(list)
     for i in ids:
@@ -69,59 +45,92 @@ def _support(ids, labels):
     )
 
 
-def _scale(interval, factor):
-    return interval[0] * factor, interval[1] * factor
+def _scale(interval, lower, upper):
+    return interval[0] * lower, interval[1] * upper
+
+
+def _station(a, b, offset, length, length2, site, key):
+    lo, hi = _interval(key)
+    xyz = along(a, b, lo), along(a, b, hi)
+    low = max(lo, min(hi, site.parameter))
+    high = max((lo, hi), key=lambda t: abs(t - site.parameter))
+    near = site.perpendicular2 + length2 * (low - site.parameter) ** 2
+    far = site.perpendicular2 + length2 * (high - site.parameter) ** 2
+    lower = _root(near)[0]
+    upper, next_upper = _root(far)
+    if upper**2 != far:
+        upper = next_upper
+    return dict(
+        position_nm=xyz[0] if lo == hi else None,
+        position_bounds_nm=tuple((min(v), max(v)) for v in zip(*xyz)),
+        arc_nm=_total([offset, _scale(length, lo, hi)]),
+        clearance_nm=(lower - site.radius, upper - site.radius),
+        candidate=(site.radius, near) if lo == hi else None,
+        ids=set(),
+    )
+
+
+def _minimum(lo, hi, projection):
+    if _side(lo, projection) >= 0:
+        return lo
+    if _side(hi, projection) <= 0:
+        return hi
+    return _rational(projection)
 
 
 def _profile(route, atoms, labels):
-    radius = next(iter(atoms.values()))[1]
     offset = (F(0), F(0))
-    stations: dict[F, dict] = {}
+    stations: dict[tuple, dict] = {}
     spans = []
     for segment, (a, b) in enumerate(pairwise(_runs(route))):
         length2, sites = _segment_sites(a, b, atoms)
         length = _length(sub(b, a))
-        for lo, hi, projection, intercept, ids in _envelope(length2, sites):
-            minimum = max(lo, min(hi, projection))
-            for t in {lo, hi, minimum}:
-                parameter = segment + t
+        by_id = {s.source_id: s for s in sites}
+        for lo, hi, ids in _envelope(length2, sites):
+            site = by_id[ids[0]]
+            minimum = _minimum(lo, hi, site.parameter)
+            arcs = []
+            for t in (lo, minimum, hi):
+                parameter = (segment + t[0], *t[1:])
                 if parameter not in stations:
-                    stations[parameter] = dict(
-                        position_nm=along(a, b, t),
-                        arc_nm=_total([offset, _scale(length, t)]),
-                        distance2=intercept + length2 * t * (t - 2 * projection),
-                        ids=set(),
+                    stations[parameter] = _station(
+                        a, b, offset, length, length2, site, t
                     )
                 stations[parameter]['ids'].update(ids)
-            if lo < hi:
+                arcs.append(stations[parameter]['arc_nm'])
+            if lo != hi:
+                x, y = _interval(lo)
+                u, v = _interval(hi)
                 spans.append(
                     dict(
                         **_support(ids, labels),
-                        start_nm=stations[segment + lo]['arc_nm'],
-                        end_nm=stations[segment + hi]['arc_nm'],
-                        length_nm=_scale(length, hi - lo),
-                        closest_nm=stations[segment + minimum]['arc_nm'],
+                        start_nm=arcs[0],
+                        end_nm=arcs[2],
+                        length_nm=_scale(length, u - y, v - x),
+                        closest_nm=arcs[1],
                     )
                 )
         offset = _total([offset, length])
 
-    least = min(p['distance2'] for p in stations.values())
+    # A global minimum of the lower envelope must minimize at least one
+    # individual distance on its whole leg. Its parameter is rational.
+    best = None
+    for p in stations.values():
+        value = p['candidate']
+        if value is not None and (best is None or _compare_entry(value, best) > 0):
+            best = value
     ordered = []
-    for _, p in sorted(stations.items()):
-        squared = p.pop('distance2')
-        lower, upper = _root(squared)
-        if lower**2 == squared:
-            upper = lower
+    for p in stations.values():
+        value = p.pop('candidate')
         ordered.append(
             dict(
                 **_support(tuple(sorted(p.pop('ids'))), labels),
                 **p,
-                clearance_nm=(lower - radius, upper - radius),
-                limiting=squared == least,
+                limiting=value is not None and _compare_entry(value, best) == 0,
             )
         )
     return dict(
-        atom_radius_nm=radius,
+        radii_nm={i: atom[1] for i, atom in atoms.items()},
         length_nm=offset,
         spans=spans,
         stations=ordered,
@@ -134,7 +143,7 @@ def _allocation(stations, spans, labels):
     lengths = defaultdict(list)
     for span in spans:
         ids = span['atom_indices']
-        share = _scale(span['length_nm'], F(1, len(ids)))
+        share = _scale(span['length_nm'], F(1, len(ids)), F(1, len(ids)))
         for i in ids:
             lengths[i].append(share)
     atoms = sorted({i for p in stations for i in p['atom_indices']})
@@ -189,7 +198,9 @@ def route_composition(
     Raises
     ------
     ValueError
-        Incompatible source, route or nonuniform atom radii.
+        Incompatible source or route.
+    ArithmeticError
+        Distinct algebraic switches cannot be separated at the working precision.
 
     Examples
     --------
@@ -211,8 +222,6 @@ def route_composition(
     label_source = _text('label_source')(label_source)
     objective = _text('objective')(objective)
     atoms = _steric_atoms(data.network)
-    if len({r for _, r in atoms.values()}) != 1:
-        raise ValueError('The linear envelope requires equal atom radii')
     clearance = topo.get_feature_route_clearance(feature_id, route)
     profile = None
     if clearance['status'] == 'measured':

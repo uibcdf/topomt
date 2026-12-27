@@ -60,16 +60,17 @@ also minimize $D_i(t)$. Removing the common quadratic term leaves
 lines. Sort by decreasing slope, group coincident lowest lines and
 sweep their intersections with a stack. Retain zero-width ties.
 The cost per segment for $n$ atoms is $O(n\log n)$ comparisons plus
-the returned incidences. The full source competes, even when only a
-few atoms have labels. Unequal radii require a different comparison.
+the returned incidences. Every selected atom competes, even when only a
+few atoms have labels. For unequal radii, repeat this sweep within
+each radius class and [compare their surfaces](#unequal-atom-radii).
 
 * A **span** gives the contributors on an open interval and the
-  arclength of its closest approach. A **station** gives the exact
+  arclength of its closest approach on the closure. A **station** gives the
   position, arclength, clearance, contributors and label coverage at
   a switch, vertex or minimum. Adjacent legs share their common
   station. A later visit to the same position counts separately.
-  All distances are in nm. Rational arithmetic locates switches and
-  minima. Square roots use outward bounds on the DFND 192-bit grid.
+  All distances are in nm. Rational and quadratic arithmetic locates
+  switches. Square roots use outward bounds on the DFND 192-bit grid.
 * The **clearance** is the limiting radius at the position. A smaller
   probe there can still have a gap. A **wall atom** has a measured
   positive-area contribution to the [fixed-probe wall](feature_wall_areas.md).
@@ -115,6 +116,74 @@ Reproduce in `MolI_dev@3.14` with one worker, SciPy/Qhull and Python DFND.
 ```bash
 python -B -m pytest --receptor=llm devtools/tests/test_route_chemistry.py
 ```
+
+## Unequal atom radii
+
+In the [two-chamber tube](../../docs/content/benchlab/synthetic/two_chamber_tube/input_v1.json)
+the two outer rings have radius 0.25 nm per atom and the middle one
+0.3125 nm. Use the probe at 0.215 nm and follow the axis from
+$x=-0.5$ to $x=0.5$ nm. The central ring limits **64.7524%** of that
+length. Choosing nearest atom centers would give 50%. The actual
+minimum clearance is about 0.217830 nm at the middle ring. The
+four simultaneous limiting atoms there have indices 4 through 7.
+
+| Control | First switch (nm from start) | Second switch | Central length (nm) | Minimum at (nm from start) |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.176238 | 0.823762 | 0.647524 | 0.5 |
+| Middle displaced by 1/32 nm | 0.195454 | 0.843516 | 0.648062 | 0.53125 |
+| Added buried atoms | 0.176238 | 0.823762 | 0.647524 | 0.5 |
+
+**Independent prediction.** Consider corresponding atoms in adjacent
+rings and their distances to a point on the axis. Equal clearance
+places the point on the branch of a hyperbola closer to the smaller
+atom. Its foci are the two centers. Let $c$ be half their separation
+and $a=1/32$ nm half the difference in radii. The squared transverse
+distance to the line of centers is $h^2=9/32$ nm². The displacement
+from the perpendicular bisector obeys
+
+$$
+w^2 = a^2 \left(1+\frac{h^2}{c^2-a^2}\right).
+$$
+
+In the symmetric control $w^2=39/7168$ nm². The middle ring gains
+$w$ at each end. The shifted control uses two different values of $c$.
+All three cases check both transitions and the public limiting station.
+
+**Algorithm.** The [envelope sweep](../../devtools/benchlab/route_envelope.py)
+partitions each leg at the switches within each radius class. Each
+remaining open interval has one winning distance law per class, possibly
+shared by several atoms. For a pair with $\delta=R_i-R_j>0$ use
+
+$$
+A(t)=D_i(t)-D_j(t)-\delta^2,\qquad
+Q(t)=A(t)^2-4\delta^2D_j(t).
+$$
+
+$A$ is affine. A negative $A$ gives smaller clearance for atom $i$.
+Otherwise the sign of $Q$ orders the two clearances. Retain roots of
+the quadratic or linear equation only on the correct branch. This
+excludes spurious roots from squaring. Keep coincident curves and
+point tangencies. Order the canonical real quadratic roots with
+disjoint rational bounds. An inseparable pair raises `ArithmeticError`
+and returns no allocation. Evaluate the owners at every cut by exact
+signs and once between consecutive cuts, where no pair can change
+order. Merge adjacent pieces with identical owner sets.
+
+Each station has `position_bounds_nm`. `position_nm` is available for
+rational positions. A global minimum must minimize some individual
+atom's distance on a whole leg, so it occurs at a rational projection
+or endpoint. Compare the corresponding radicals before rounding.
+Use outward bounds for span lengths and their weighted sums.
+
+The pair checks cover two switches, tangent contact, permanent ties
+and deliberately unresolved ordering. A three-radius control adds
+95 direct checks. A seeded panel of 32 sets of 15 spheres adds 308
+interior comparisons against direct 256-bit distance intervals and
+reverses each traversal. These point checks supplement the analytic
+cases. The general sweep compares pairs of active radius classes per
+interval. Cost can grow rapidly with the number of distinct radii.
+Protein throughput, arbitrary precision refinement and public
+exposure remain open.
 
 ## Different atoms of the same group
 
