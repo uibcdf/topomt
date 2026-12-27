@@ -129,11 +129,22 @@ def fixed_pose_balance(
     >>> row.empty.lower == 8 and row.outside.upper == 0
     True
     """
-    pose = tuple(pose)
-    if not pose or any(not isinstance(a, Atom) or a.radius <= 0 for a in pose):
-        raise ValueError('Use at least one positive-radius pose ball')
-    if len({a.source_id for a in pose}) != len(pose):
-        raise ValueError('Duplicate participant atom ID')
+    return _balances(reference, (tuple(pose),), section)[0]
+
+
+def _balances(reference, poses, section):
+    """Integrate the empty reference once for a fixed window and pose batch."""
+    if not isinstance(poses, tuple) or not poses:
+        raise ValueError('Expected a nonempty tuple of poses')
+    for pose in poses:
+        if (
+            not isinstance(pose, tuple)
+            or not pose
+            or any(not isinstance(a, Atom) or a.radius <= 0 for a in pose)
+        ):
+            raise ValueError('Use at least one positive-radius pose ball')
+        if len({a.source_id for a in pose}) != len(pose):
+            raise ValueError('Duplicate participant atom ID')
     planes = set(domain_planes(reference))
     size = volume(reference.domain)
     if section is not None:
@@ -141,6 +152,12 @@ def fixed_pose_balance(
         _, size = _faces_and_volume(_domain(reference, 1, section), 1)
     key = record_digest(dict(unit='nm', planes=sorted(planes)))
     empty = _free(reference, section, reference.atoms, size)
+    return tuple(
+        _balance(reference, pose, section, planes, size, key, empty) for pose in poses
+    )
+
+
+def _balance(reference, pose, section, planes, size, key, empty):
     total = _pose_volume(pose)
     zero = F(0)
     # Exact predicates keep shared terms from widening proven zeros.

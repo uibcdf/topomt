@@ -174,6 +174,41 @@ intervals. A tighter request changes the acceptance test alone.
    depths are independently bounded. There is no guarantee that this
    direction resolves arbitrary competing shapes.
 
+## From two balls to three pockets
+
+**Follow-up specified before intersecting the poses, 26 December 2026.**
+Keep the cap proof, exact rational inputs and $10^{-8}$ fraction test.
+
+* Move the two positive end sites of `separated_gates` to $x=1$ nm,
+  leaving the opposite end at its original coordinate. Recheck both
+  anchor paths. At $z=11/64$ nm and $y=0$ put two balls of radius
+  $t=1/128$ nm at $x=2t,3t$. The intersection of these equal balls is
+  two caps of height $t/2$, or $5V/16$ for single-ball volume $V$.
+  The total is $27V/16$. Check that the second ball is fully reached
+  from the right and absent on the left at both radii. The left hit
+  therefore equals its first-ball lens. The right hit adds $11V/16$
+  to its first-ball lens. The left hit is fully shared.
+* At 1.4 Å on this longer hull, shift the middle ball to
+  $(3/512,0,21/128)$ nm, keeping $t=1/64$ nm. The whole-half proof
+  still applies on either side of $x=0$. Check both partial lenses,
+  their full union and the intersection by inclusion and exclusion.
+  A cut through the shifted center can leave both claims partial in
+  one piece. Require the individual intervals to remain usable even
+  when the joint assignment misses the requested precision.
+* The source inspection found three separate upper pockets on a
+  triangular prism. Use $v=(5/16,0),(-5/32,\pm35/128)$ nm and
+  $c=3/16$ nm. For each vertex put sites at $(v,\pm c)$, $(-v/4,0)$
+  and $(v,0)$, with radii $1/64,17/256,21/256$ nm respectively.
+  At $p=9/64$ nm each vertical rectangle between the prism axis
+  and an edge midpoint $-v/2$ lies strictly inside its expanded
+  midpoint obstacle. Check all four corners by convexity. These
+  three barriers keep the three vertex sectors apart. Verify a
+  strictly free probe at each $(3v/8,95/512)$ nm. Each must contain
+  the whole pose at $(0,0,47/256)$ nm of radius $1/1024$ nm.
+  The selected triple, shared and union volumes should all equal
+  the single pose volume. Every proper covering set should be empty.
+  Recheck after selecting just two of the three pockets.
+
 ## Results
 
 The [independent controls](../../devtools/tests/test_pose_reach.py)
@@ -207,18 +242,106 @@ on the buried mesh. The resident observable retains its own value.
 The three-owner accounting test checks 792 distributions of five equal
 volumes across all eight covering sets. It recovers the exact guaranteed
 minima after grouping by identical marginal counts. This tests the
-accounting rule. A geometric three-parent case remains open.
+accounting rule. The prism below exercises the full geometric route.
+
+### Asymmetric gates and the triangular prism
+
+The overlapping pair has volume $27V/16$ as predicted. At 1.4 Å
+the right pocket covers it completely and the left shares 4.05033%.
+At 1.6 Å only the right pocket reaches any of it, covering 86.60897%.
+The unclaimed 13.39103% is inside the hull and free of steric clash.
+The remainders were below $2.1\times10^{-11}$ of the pose.
+
+For the shifted ball, left and right reach 59.76189% and 98.84590%.
+The two independent lenses and full-half proof imply **100% union**
+and **58.60779% shared**. The depth limit counts successive cuts
+along a path. The following intervals are rounded for display.
+
+| Target depth | Union (%) | Shared (%) | Unassigned upper budget (%) | Decision |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 98.84590–100 | 58.60779–59.76189 | 2.30821 | unresolved |
+| 1 | 99.04711–100 | 58.60779–59.56068 | 1.90579 | unresolved |
+| 2 | 100 | 58.60779 | below 0.000000003 | bounded |
+
+Both individual measurements pass the requested precision even at
+depth zero. The common budget describes uncertainty in assignment.
+Interpreting it as volume outside all sweeps would contradict the
+independent proof. The tests require conservative bounds after one
+cut and check the individual covering sets after two.
+
+The prism input digest is
+`c9f560bde8bc16db4aa3d56cfc799510eef5a56fb86a4f1c75895b176ca2a148`.
+Three independent anchors identified `POC-1`, `POC-3` and `POC-4`.
+Each reaches 100% of the small central ball. The volume assigned to
+all three together, the shared volume and the union agree with one
+ball. No proper subset owns a resolved exclusive share. Selecting
+only the latter two assigns the full volume to that pair. The test
+qualifies triple coverage from these separate pockets. It does not
+exercise three simultaneously partial intersections.
+
+### Four poses on the same source
+
+`measure_pose_batch` checks the capture and integrates the empty reference
+once. For each pocket it builds the candidate search over the combined
+target boxes. Each pose retains its own power diagram, steric overlap,
+individual hits, joint bounds and uncertainty budget. Target indices
+are local to the batch so atom IDs may recur in different poses.
+The [controls](../../devtools/tests/test_pose_reach.py) reverse the
+batch and include an empty target, a clash, a restricted window and
+an unresolved pose alongside bounded ones. All records agree exactly
+with separate calls. A malformed pose fails the whole request.
+
+On Ixtlilton in `MolI_dev@3.14`, one idle-priority CPU, one numerical
+thread, the three pairs measured the following seconds after DFND
+capture. Each pair compares separate calls with one batch.
+
+| Order | CPU separate | CPU batch | Elapsed separate | Elapsed batch |
+| --- | ---: | ---: | ---: | ---: |
+| Separate first | 2.435 | 1.643 | 5.875 | 2.646 |
+| Batch first | 2.409 | 1.642 | 4.053 | 2.779 |
+| Separate first | 2.417 | 1.643 | 3.134 | 2.314 |
+
+Median CPU time fell by 32% on these four small poses. Scheduling
+on the shared host affected elapsed times. Peak RSS for the whole
+process was 292,480 KiB. This does not isolate the batch's memory
+cost. It keeps every clipped target until assignment. Use small
+batches and measure peak memory separately before scaling.
+
+```python
+from fractions import Fraction as F
+from time import perf_counter, process_time
+from resource import getrusage, RUSAGE_SELF
+from devtools.tests.test_pose_reach import _case, _four
+from devtools.reference_validator.model import Atom, point
+from devtools.benchlab.pose_reach import measure_pose_batch, measure_pose_reach
+model, topo, left, right = _case(False, asymmetric=True)
+keys = (left, right)
+t = F(1,128)
+pair = tuple(Atom(i, point(((i+2)*t, 0, F(11,64))),t) for i in range(2))
+poses = (_four()[:1], _four()[1:2], _four(), pair)
+def run(batch):
+    start, cpu = perf_counter(), process_time()
+    if batch:
+        rows = measure_pose_batch(topo, keys, model, poses)
+    else:
+        rows = tuple(measure_pose_reach(topo, keys, model, p) for p in poses)
+    print('batch' if batch else 'direct', round(perf_counter()-start,3),
+          round(process_time()-cpu,3), getrusage(RUSAGE_SELF).ru_maxrss, flush=True)
+    return rows
+direct = run(False)
+for batch in (True,True,False,False,True):
+    assert run(batch) == direct
+```
 
 ## Scope and decision
 
 Keep this as a developer measurement under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
 The partial controls use small test balls to isolate a boundary, and
 the tube tests a larger ball with full coverage. Before considering a
-public reader, test partial reach of overlapping participant balls
-in asymmetric geometry, a genuine three-parent overlap and a case that
-stays uncertain after a cut. Retain both the marginal and exclusive
-views. Measure reuse before applying this to many poses. The present
-implementation reconstructs the source bounds on each call.
+public reader, test three partial owners, a wider range of aligned
+pose sizes and cases with both clash and partial reach. Retain both
+the individual and exclusive views. Keep refinement limits visible
+and verify uncertainty when the requested budget cannot be reached.
 
 The same pose can have fixed spatial occupancy and different probe
 reach. These measurements give no ligand path, energetic preference,

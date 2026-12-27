@@ -8,7 +8,7 @@ from itertools import combinations
 from math import floor
 from types import MappingProxyType
 
-from devtools.benchlab.fixed_pose_space import FixedPoseBalance, fixed_pose_balance
+from devtools.benchlab.fixed_pose_space import FixedPoseBalance, _balances
 from devtools.benchlab.junction_profiles import _clipped_power_cells, _integral
 from devtools.benchlab.probe_access_volumes import _check_model, _clip, _domain
 from devtools.reference_validator.model import Atom, Box, Model, point, scalar
@@ -297,31 +297,43 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth):
     return proved
 
 
-def _account(data, atlas, owners, source_depth, target_depth, balance):
+def _account(data, atlas, owners, source_depth, target_depth, balances):
     # Pose cells use their own coordinate scale. DFND cloud generation
     # receives targets on the reference atlas scale, including dry space.
-    pieces = list(_pose_pieces(balance))
+    # Pose atom IDs may repeat across poses. Only the local position of
+    # each piece in this batch is a unique target for candidate lookup.
+    pieces = [
+        (j, piece)
+        for j, balance in enumerate(balances)
+        for piece in _pose_pieces(balance)
+    ]
     targets = {
         i: tuple(tuple(x * atlas.scale for x in p) for p in box.vertices)
-        for i, (_, box, *_) in enumerate(pieces)
+        for i, (_, (_, box, *_)) in enumerate(pieces)
     }
     graph = data.dfn.region_graph
-    probe = balance.reference.probe
+    probe = balances[0].reference.probe
     groups = {}
     for fid, owner in owners.items():
         parts = _partitions(data.network, graph, atlas, set(owner['region_ids']))
         groups[fid] = _candidates(
             atlas, parts, targets, probe * atlas.scale, source_depth
         )
-    result = _Piece.empty(owners)
-    inside = _exact(0)
-    for i, (ball, _, cell, scale, total) in enumerate(pieces):
+    results = [_Piece.empty(owners) for _ in balances]
+    inside = [_exact(0) for _ in balances]
+    for i, (j, (ball, _, cell, scale, total)) in enumerate(pieces):
         selected = {fid: clouds[i] for fid, clouds in groups.items()}
         proof = _assign(
             cell, scale, ball, total, selected, probe, atlas.scale, target_depth
         )
-        result.add(proof)
-        inside += total
+        results[j].add(proof)
+        inside[j] += total
+    for result, subtotal, balance in zip(results, inside, balances, strict=True):
+        _restrict_to_occupied(result, subtotal, balance)
+    return results
+
+
+def _restrict_to_occupied(result, inside, balance):
     full = inside + balance.outside
     if full.upper < balance.pose_volume.lower or full.lower > balance.pose_volume.upper:
         raise ArithmeticError('Pose pieces do not account for the complete pose')
@@ -332,7 +344,6 @@ def _account(data, atlas, owners, source_depth, target_depth, balance):
         result.known[()] = unclaimed
     for fid, hit in result.hits.items():
         result.hits[fid] = hit.clip(F(0), balance.occupied.upper)
-    return result
 
 
 @attributed('geometry', route='benchlab', retain=False)
@@ -387,6 +398,59 @@ def measure_pose_reach(
     >>> row = measure_pose_reach(topo, ('POC-1','POC-2'), model, pose)  # doctest: +SKIP
     >>> row.volume_for('POC-1','POC-2')  # doctest: +SKIP
     """
+    return measure_pose_batch(
+        topo,
+        feature_ids,
+        reference,
+        (tuple(pose),),
+        section=section,
+        source_depth=source_depth,
+        target_depth=target_depth,
+        max_unresolved_fraction=max_unresolved_fraction,
+    )[0]
+
+
+@attributed('geometry', route='benchlab', retain=False)
+def measure_pose_batch(
+    topo: Topography,
+    feature_ids: tuple[str, ...],
+    reference: Model,
+    poses: tuple[tuple[Atom, ...], ...],
+    *,
+    section: Box | None = None,
+    source_depth: int = 0,
+    target_depth: int = 1,
+    max_unresolved_fraction: F = F(1, 10**8),
+) -> tuple[PoseReach, ...]:
+    """Evaluate several separate poses against one selected set of parents.
+
+    Parameters
+    ----------
+    topo, feature_ids, reference
+        Registered parents and matching frozen input as in measure_pose_reach.
+    poses
+        Nonempty tuple of aligned poses in nm. Keep batches small because
+        all clipped targets are retained until their sources are assigned.
+    section, source_depth, target_depth, max_unresolved_fraction
+        One observation window and refinement policy. Each pose has its
+        own uncertainty budget relative to its full volume.
+
+    Returns
+    -------
+    tuple of PoseReach
+        Individual results in input order. No cache survives this call.
+
+    Raises
+    ------
+    ValueError
+        Any pose, source or requested budget is invalid.
+    ArithmeticError
+        An enclosure or volume check failed.
+
+    Examples
+    --------
+    >>> rows = measure_pose_batch(topo, ids, model, (pose_a, pose_b))  # doctest: +SKIP
+    """
     if (
         not isinstance(feature_ids, tuple)
         or not feature_ids
@@ -421,8 +485,15 @@ def measure_pose_reach(
         data.network.atom_coords, data.network.atom_radii, reference.probe
     )
     _targets(data, atlas, _dry_cells(data, view['result_key']), include_wet=True)
-    balance = fixed_pose_balance(reference, pose, section=section)
-    proof = _account(data, atlas, owners, source_depth, target_depth, balance)
+    balances = _balances(reference, poses, section)
+    proofs = _account(data, atlas, owners, source_depth, target_depth, balances)
+    return tuple(
+        _report(balance, proof, view, owners, source_depth, target_depth, budget)
+        for balance, proof in zip(balances, proofs, strict=True)
+    )
+
+
+def _report(balance, proof, view, owners, source_depth, target_depth, budget):
     rest = balance.occupied.upper - sum(proof.known.values(), F(0))
     if rest < 0:
         raise ArithmeticError('Certified reach exceeds occupied volume')
