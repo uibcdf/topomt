@@ -26,6 +26,12 @@ clip both occupancy integrals. The [tube control](resident_pose_evaluation.md#wh
 distinguishes splitting a carrier across the cut from sharing it
 between wet components.
 
+[Pose reach](pose_reach_mixed.md#public-reach-query) takes one or more
+strict wet parents. Every point of free occupied space has one set of
+covering parents, possibly empty. Changes to that selection can change
+exclusive and shared contributions. Two parents can reach the same space
+without a flow edge or a common child. Reach creates no registry entry.
+
 The [probe access profile](probe_access_profile.md) follows a fixed
 center through multiple queries. A point inside a pocket or channel
 can become enclosed in a void or cease to fit. Report the observed

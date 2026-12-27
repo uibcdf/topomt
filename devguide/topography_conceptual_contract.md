@@ -601,6 +601,16 @@ show why wall agreement alone cannot establish equal denominators.
 [Wall chemistry and connected pieces](DFND/feature_wall_areas.md#reference-state-chemistry)
 describe the reference wall independently of the supplied pose.
 
+The [pose reach query](DFND/pose_reach_mixed.md#public-reach-query)
+attributes a single pose to a selection of wet parents. Its reference
+is the union of unexpanded pose balls in the captured frame. Preserve
+the portions outside the reporting domain and overlapping the reference.
+For the remaining space report the union of hits, misses and a single
+uncertainty budget across exact covering sets. The fraction reached
+can differ from the fraction of a resident feature filled by that pose.
+Overlapping probe bodies imply neither a connection between their
+parent components nor passage of the entire pose.
+
 Separate the geometry query from characterization of its result:
 
 ```text

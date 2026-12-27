@@ -52,6 +52,48 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 public pose reach
+
+Static delivery 5 under [#39](https://git.uibcdf.org/MolI/topomt/issues/39)
+now includes `Topography.evaluate_pose_reach`. See [the acceptance
+record](pose_reach_mixed.md#public-reach-query) and [reader example](../../docs/content/user/reading_topography.md#which-pocket-reaches-each-part-of-a-pose).
+Commit `752bd0ff` shares the assignment proofs with BenchLab. Commit
+`c3fecd88` supplies package geometry, a typed reader and the public
+examples. Existing G3 occupancy, parent classification and the two
+plan counters above are unchanged. This increment does not close the
+wider static or molecular acceptance criteria.
+
+**Next, in order.**
+
+1. Resume static delivery 1 on [nested wet features](../topography_implementation_route.md#results-by-delivery).
+   Review the competing single-window and paired-aperture extents before
+   changing the selector. Reserve a separate control with independently
+   identifiable geometry and keep the equal-incidence ambiguity control.
+   Preserve competing extents on the parent where uniqueness fails.
+2. Check the remaining family, atom support and mixed-relation controls
+   against the [static coverage and handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   Reconcile the synthetic inputs and BenchLab units before new protein
+   characterization or matched third-party work.
+
+**Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
+idle-priority CPU and one numerical thread per library, 3 GiB address
+limit. The three commands below passed in order (80 tests in 280.60 s,
+35 in 253.95 s, 34 in 134.35 s). Peak RSS was 351,712, 312,472 and
+422,284 KiB respectively. Ruff and formatting passed, as did the
+bounded Topography mypy project and the focused 13-file check.
+The [documentation checkpoint](documentation_checkpoint.md#probe-reach-on-an-aligned-pose-2026-12-27)
+records the local HTML build. Full-suite, packaging, remote CI and
+release qualification remain separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+```bash
+python -B -m pytest --receptor=llm tests/test_pose_reach.py tests/test_feature_pose.py \
+  tests/test_feature_pose_evaluator.py tests/test_chamber_pose.py \
+  tests/test_feature_wall_areas.py tests/test_swept_volume.py
+python -B -m pytest --receptor=llm devtools/tests/test_pose_reach.py \
+  devtools/tests/test_pose_prism.py devtools/tests/test_pose_mixed.py
+python -B -m pytest --receptor=llm tests/test_reading_topography.py tests/test_dfnd_documentation.py
+```
+
 ### 26 December 2026 simultaneous partial reach on aligned poses
 
 `b656c5e1` advances static delivery 5 under
@@ -76,16 +118,8 @@ calculation and the stage counts above are unchanged.
   four-source test retains accurate marginals while leaving the joint
   distribution unresolved.
 
-**Next, in order.**
-
-1. Under #39, implement the [optional pose reach query](pose_reach_mixed.md#delivery-decision)
-   in the package. Start with a strict shared-face capture, its selected
-   wet parents and an aligned pose. Preserve the difference between
-   geometric reach and resident occupancy. Compare to the gates and
-   the mixed prism before public use.
-2. Return to the remaining synthetic family, support and assignment
-   checks in the [static plan](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   The molecular and matched third-party work follows those checks.
+The [public delivery decision](pose_reach_mixed.md#delivery-decision)
+was implemented on 27 December. See the current sequence above.
 
 **Checks.** Ixtlilton in `MolI_dev@3.14`, one idle-priority CPU,
 one numerical thread per library and 3 GiB address limit. At the first

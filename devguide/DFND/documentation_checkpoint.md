@@ -16,6 +16,21 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Probe reach on an aligned pose 2026-12-27
+
+At `c3fecd88` the [reader](../../docs/content/user/reading_topography.md#which-pocket-reaches-each-part-of-a-pose)
+executes the two-pocket example. The [method](../../docs/content/dfnd/measurements.md#probe-reach-on-an-aligned-pose)
+distinguishes coverage of the pose, occupancy of a resident region and
+passage of a probe center. The [mixed controls](pose_reach_mixed.md#public-reach-query)
+check the four-part balance and common uncertainty. The original DFND
+construction, carrier classification and worked tetrahedron remain unchanged.
+
+The reader and method tests passed (34 tests). The serial strict build
+from the complete export of `c3fecd88` used Sphinx 9.2.0 in `topomt-dev`.
+The verifier checked 611 HTML pages and 299,486 local links, including
+both new sections. The build and checks took 138.28 s with 523,540 KiB
+peak RSS. Notebook execution was off. No website deployment.
+
 ## Limiting atoms on a supplied path 2026-12-26
 
 At `c0faadc9` the [tube example](../../docs/content/user/reading_topography.md#which-atoms-limit-the-journey)

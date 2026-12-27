@@ -275,10 +275,11 @@ without asserting a four-pocket DFND geometry.
 
 ## Delivery decision
 
-The evidence supports proceeding to a separate optional pose reach
-query on selected strict wet parents under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
-The present implementation lives in BenchLab. Keep the public G3
-resident occupancy definition and registered features unchanged.
+On 26 December the BenchLab evidence supported proceeding to a separate
+optional pose reach query on selected strict wet parents under
+[#39](https://git.uibcdf.org/MolI/topomt/issues/39). The [public
+implementation](#public-reach-query) now meets the three checks below.
+Keep the G3 resident occupancy definition and registered features unchanged.
 Geometric reach alone supplies no ligand entry path, affinity or
 preferred binding pocket.
 
@@ -296,3 +297,65 @@ preferred binding pocket.
    Test the optional calculation with real attribution, changed
    units, rejected source mismatches and an unavailable support.
    Avoid a silent interpretation of unresolved mass as unreached.
+
+## Public reach query
+
+**27 December 2026.** `Topography.evaluate_pose_reach` at `c3fecd88`
+uses one strict shared-face DFND capture and an independently aligned
+pose. Start with the [four-marker example](../../docs/content/user/reading_topography.md#which-pocket-reaches-each-part-of-a-pose)
+and [measurement definition](../../docs/content/dfnd/measurements.md#probe-reach-on-an-aligned-pose).
+The single positive radius belongs to the original detection. The
+reference and pose radii used for clash and occupied space are unexpanded.
+The pose does not enter the triangulation. A window clips targets while
+retaining all sources. The two tube controls include reach into dry space.
+
+### Dependence and checks
+
+* `752bd0ff` puts the [assignment proofs](../../topomt/dfnd/core/pose_ownership.py)
+  in the package. BenchLab and the public query share marginal, directional
+  and joint reasoning and DFND source generation. Agreement between those
+  two estimators alone is insufficient evidence.
+* The [runtime geometry](../../topomt/dfnd/core/pose_geometry.py) clips
+  a bounded cell per pose ball, partitions the intersecting receptor balls
+  by minimum power and evaluates joint hits by maximum power. It checks
+  the subcell volume sum and uses DFND's directed edge flux. The package
+  needs neither the developer validator nor BenchLab. The [complementary
+  reference](#complementary-calculation) uses analytic source bounds,
+  vertex enumeration from plane triples, the validator's triangle flux
+  and the sets of misses. Both integrators use a flux identity.
+* The [public tests](../../tests/test_pose_reach.py) check each interval
+  against its physical reference. For the reflected half-window, intersect
+  the symmetric shell error with the nonnegative volume range. Two
+  classes have zero lower bound there. Do not turn this into an exact
+  absence claim. Additional controls cover repeated and mapped pose
+  atoms, overlapping receptor sites, a disjoint window, source mismatch,
+  a mouth in place of a parent, missing capture, participant IDs, pm
+  display units, saved attribution and a renamed parent.
+
+All percentages below use the whole pose. Shared space already contributes
+to reached. The last column bounds the common remainder relative to the
+whole pose, rounded up. The public calls used `source_depth=0` and a
+budget of `1e-8`. All five met it.
+
+| Synthetic pose | Outside % | Clash % | Reached % | Unreached % | Shared % | Remainder fraction at most |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four markers at 1.4 Å | 0 | 0 | 75 | 25 | 25 | 2.46e-48 |
+| Prism, single | 0 | 0 | 81.31718 | 18.68282 | 52.12289 | 1.90e-10 |
+| Prism, five overlapping | 0 | 0 | 67.57681 | 32.42319 | 52.60794 | 1.74e-10 |
+| Prism, seventeen overlapping | 0 | 0 | 52.00430 | 47.99570 | 50.13586 | 1.22e-11 |
+| Bent, half-window | 50 | 5.51349 | 32.06539 | 12.42112 | 23.18590 | 2.79e-11 |
+
+The [public report](../../topomt/dfnd/pose_reach.py) keeps every exact
+membership class through three selected parents. More parents use sparse
+output to avoid enumerating the power set. Missing keys share the same
+remainder with all other classes. The joint calculation depends on the
+number of **partial** owners of each piece. Four simultaneous partial
+sources retain the four 5/16 marginals and an unresolved distribution
+in the arithmetic control. No joint inference from four marginals was
+admitted. The zero-budget prism keeps all eight certified minima.
+
+Version 1 evaluates one pose with zero target cuts. Source refinement
+is optional. BenchLab retains its batch and bisection experiments.
+The measurements describe coverage by spherical probes in one frozen
+reference frame. Transfer to proteins and prediction of fragment
+occupation remain separate work.
