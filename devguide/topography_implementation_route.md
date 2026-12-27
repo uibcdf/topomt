@@ -41,9 +41,9 @@ recover. Replaying these records does not qualify a matched comparison.
 | --- | --- | --- |
 | 1 | Certified axial children, competing nonaxial supports on their parent | Test uniqueness on a reserved case and abstention for equal incidence with different extents. |
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
-| 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
+| 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
-| 5 | [Reference-state hydrophobic matches and connected wall patches](DFND/feature_wall_areas.md#reference-state-chemistry), [group scale and weighting](DFND/feature_wall_areas.md#polarity-of-the-groups-facing-a-chamber), and [resident occupancy](DFND/resident_pose_evaluation.md#what-the-tube-measures). Developer controls separate [fixed spatial fill](DFND/fixed_space_pose_study.md) from [partial reach by two pockets](DFND/pose_reach_study.md#results). | Qualify explicit polarity models with source mapping and attribution. Check joint reach on asymmetric, overlapping and three-parent inputs before proposing a public measurement. Resolve or decline competing extents before ranking subpockets. |
+| 5 | [Hydrophobic matches and wall patches](DFND/feature_wall_areas.md#reference-state-chemistry), [mapped group scales](DFND/feature_wall_areas.md#ordered-group-annotations) and [resident occupancy](DFND/resident_pose_evaluation.md#what-the-tube-measures). Developer controls separate [fixed spatial fill](DFND/fixed_space_pose_study.md) from [reach by two or three pockets](DFND/pose_reach_study.md#asymmetric-gates-and-the-triangular-prism) and [reuse across poses](DFND/pose_reach_study.md#four-poses-on-the-same-source). | Test route-local chemistry on rejoining and blind arms, heterogeneous exposure within one group and three partially overlapping sweeps. Qualify the public reader separately. Resolve or decline competing extents before ranking subpockets. |
 
 Before handoff, reconcile each synthetic case with the
 [coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). On 26 December
@@ -70,6 +70,17 @@ the mapped result. Compare location, accessibility and geometric extent
 only where the observables match. Report inconclusive cases and costs.
 Then test the added value of accessibility for occupied subpockets under
 [#191](pending_proposals/dfnd_fragment_subpocket_accessibility.md).
+
+For later work on cryptic pockets, distinguish [blind recovery
+#203](https://git.uibcdf.org/MolI/topomt/issues/203) from ranking within
+a known site. First withhold the location and opening schedule of a
+synthetic chamber. Test [partner occlusion #204](https://git.uibcdf.org/MolI/topomt/issues/204)
+by comparing the assembly and the receptor at identical coordinates.
+During molecular case selection, [review CryptoBank #205](https://git.uibcdf.org/MolI/topomt/issues/205)
+for traceable apo/holo candidates, data terms and ambiguous controls.
+Keep site labels and holo ligands out of sampling, detection and ranking
+until predictions are frozen. The [trajectory itinerary](DFND/dynamic_topology.md)
+retains separate tracking and sampling questions.
 
 ### Results by delivery
 

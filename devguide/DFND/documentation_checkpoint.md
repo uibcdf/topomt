@@ -16,6 +16,25 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Molecular input order 2026-12-26
+
+The [mapping section](../../docs/content/dfnd/results_and_provenance.md#snapshot-and-source-mapping)
+and [algorithm](../../docs/content/dfnd/appendices/algorithm.md#input-and-geometry)
+distinguish a requested selection, the resolved molecular axis and
+explicit array order. The [worked tetrahedron](../../docs/content/dfnd/worked_tetrahedron.md#follow-a-public-finding-back-to-its-support)
+executes the inverse mapping on two source indices. No change to
+residence, passage, the role of the probe or the promotion policy.
+
+At `8f72af51` the source examples passed with `MolI_dev@3.14`.
+Built from a disposable export of `docs`, `topomt/data` and
+`devguide/evidence` using this checkout on `PYTHONPATH`. The first
+export of `docs` alone lacked 55 downloads. The complete export
+passed `make html SPHINXOPTS="-j 1 -W -q --keep-going"` with Sphinx
+9.2.0 in `topomt-dev` and notebook execution off. The offline site
+verifier checked 611 pages and 299,465 links. Confirmed the rendered
+source-order text. Combined build and verification peaked at 520,352
+KiB. This is a source build with no deployment.
+
 ## Chamber occupancy and prepared poses 2026-12-26
 
 At `796d64328683b20ccd89522e8f8b0c58fb46898c` the

@@ -52,6 +52,74 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 molecular order, group assignments and joint pose reach
+
+Use the [five-delivery route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+for the static handoff. This work advances deliveries 3 and 5. The
+six-stage geometric panel above has its own denominator. The wider
+route, synthetic review and eventual protein comparison remain open.
+
+* `3059c7ca` · [#37](https://git.uibcdf.org/MolI/topomt/issues/37).
+  [Molecular order](../topography_input_context.md#molecular-atom-order)
+  fixes the mismatch between requested and extracted source atoms
+  with `hydrogen_policy='include'`. A mixed-element cube checks that
+  a permutation of selection indices gives the same mesh and public
+  atom support. Original selection and source-axis order remain
+  separately available. The MolSysMT extraction contract suffices.
+* `c40f7458` · [#151](https://git.uibcdf.org/MolI/topomt/issues/151).
+  [Ordered group annotations](feature_wall_areas.md#ordered-group-annotations)
+  recover 75% known by all three weights, preserve repeated names and
+  distinguish a known zero, a missing label and an undefined mean.
+  The developer reader checks changed group membership, labels,
+  geometry and state, and preserves attribution on historical reads.
+* `8f72af51` · [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+  The [asymmetric controls](pose_reach_study.md#asymmetric-gates-and-the-triangular-prism)
+  recover partial reach of overlapping balls and a single shared
+  volume from three pockets. After one cut, the shifted pose still
+  has a 1.91% joint uncertainty budget. Two cuts meet the target.
+  [Four poses](pose_reach_study.md#four-poses-on-the-same-source)
+  agree exactly with separate calls at 1.643 versus 2.417 s median
+  CPU time. These are synthetic BenchLab measurements.
+
+**Next, in order.**
+
+1. Test [route-local annotations](../provider_observations.md#where-does-the-limiting-chemistry-occur)
+   on rejoining and blind arms. Hold objective and endpoints fixed.
+   Verify ownership across resampling, tied bottlenecks and missing
+   labels. Reuse the source map under #37 and the wall definitions
+   under #151.
+2. Under #151 test a group with chemically different exposed parts.
+   Preserve which atoms actually face the region. Under #39 check
+   three partial owners, partial reach with a clash and peak memory
+   across small batches. Decide what can be offered publicly.
+3. Continue the synthetic family and support review before new
+   protein measurements. The [later molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+   includes matched provider comparisons and the separate CryptoBank
+   review for blind cryptic-pocket work.
+
+**Verification on `8f72af51` source.** Ixtlilton, `MolI_dev@3.14`,
+one idle-priority CPU, one thread per numerical library, 3 GiB address
+limit, SciPy/Qhull. Run `python -B -m pytest --receptor=llm` with
+each selection below. The first two selections ran before committing
+their tested code. No environment or installed package changed.
+
+* **151 passed** in 43.44 s, peak RSS 489,548 KiB. Two existing NumPy
+  deprecations from the shape-mutation test. Use
+  `tests/test_dfnd_input_context.py tests/test_dfnd_input_policy.py tests/test_dfnd_geometry_snapshot.py tests/test_topography_input_binding.py tests/test_topography_input_context.py tests/test_dfnd_documentation.py devtools/tests/test_mapped_wall_polarity.py devtools/tests/test_chamber_polarity.py tests/test_wall_profile.py tests/test_wall_chemistry.py tests/test_scientific_attribution.py`.
+* **58 passed** in 115.86 s, peak RSS 312,528 KiB. Use
+  `devtools/tests/test_pose_reach.py devtools/tests/test_fixed_pose_space.py tests/test_swept_volume.py tests/test_feature_pose.py`.
+* **17 passed** on `tests/test_reporting_protocol.py tests/test_comparative_findings.py`.
+  Report and comparison indexes, Ruff lint and formatting, project
+  mypy and eight focused files passed. The extended
+  `--check-untyped-defs` check on `topomt/dfnd/graph.py` and
+  `tests/test_dfnd_input_context.py` still reports 27 diagnostics.
+  Against `2bf8e0e8` with `--shadow-file` the messages agree exactly
+  after stripping line numbers. These include missing SciPy stubs,
+  inferred container types and optional contexts.
+* The [offline HTML check](documentation_checkpoint.md#molecular-input-order-2026-12-26)
+  passed. Full suite, installed wheel, notebook execution and
+  release validation remain separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 partial reach of a pose by two pockets
 
 At `03265f8c` the [developer experiment](pose_reach_study.md#results)
@@ -94,24 +162,8 @@ the same wet and dry rules, promotion policy and original measurements.
   original values on the buried mesh. This is a developer experiment.
   There is no default polarity or new public chemical classification.
 
-**Next.**
-
-1. Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) test the
-   ordered group map and coverage on a synthetic source with repeated
-   residue names, missing labels and an unchanged wall after a group
-   edit. Carry the explicit scale, weights, state, references and
-   historical versus verified reads through the same feature ID.
-2. For [pose reach](pose_reach_study.md#scope-and-decision) under
-   [#39](https://git.uibcdf.org/MolI/topomt/issues/39), extend the
-   controls to asymmetric partial coverage of overlapping balls, a
-   three-parent geometry and persistent ambiguity. Keep the individual
-   intervals even if attribution remains unresolved. Measure repeated
-   evaluation cost before considering a public reader.
-3. Test [route-local annotation](../provider_observations.md#where-does-the-limiting-chemistry-occur)
-   on rejoining and blind arms. Keep the route objective and endpoints
-   fixed and test ownership when resampling a path. Continue the
-   [synthetic family and support review](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-   before new protein measurements and matched comparisons.
+The [next experiment and active sequence](#where-to-resume-implementation)
+now cover ordered maps, asymmetric gates and overlapping poses.
 
 **Local verification.** Ixtlilton, `MolI_dev@3.14`, serial low-priority
 CPU, one numerical thread and 3 GiB address-space limit. Temporary
