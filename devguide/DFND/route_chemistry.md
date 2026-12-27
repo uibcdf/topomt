@@ -185,6 +185,36 @@ interval. Cost can grow rapidly with the number of distinct radii.
 Protein throughput, arbitrary precision refinement and public
 exposure remain open.
 
+### Disjoint limiting atoms and local wall atoms
+
+**Keep both atom lists.** In the original tube, look between
+0.1796875 and 0.18359375 nm from either end. The largest sphere
+centered on the axis there is limited by atoms 4–7. For a probe of
+radius 0.215 nm the connected wall inside the same slice belongs
+entirely to atoms 0–3 at the left end and 8–11 at the right end.
+
+The two transitions can be predicted separately. Let $s$ measure
+distance from the nearer end, $d=0.5$ nm the ring separation and
+$\rho_o,\rho_m$ the outer and middle atom radii enlarged by the
+probe. The switch on the axis occurs at $s=d/2-w$, about 0.176238 nm.
+For the fixed-probe wall, each pair of expanded spheres gives concentric
+disks on a transverse plane. The larger disk hides the smaller one.
+Their squared radii coincide at
+
+$$
+\rho_o^2-s^2=\rho_m^2-(d-s)^2,\qquad
+s=\frac{d^2+\rho_o^2-\rho_m^2}{2d}\simeq 0.187969\ \mathrm{nm}.
+$$
+
+The chosen slices lie strictly between these events. The
+[test](../../devtools/tests/test_route_chemistry.py) checks the
+inequalities using the received probe radius, then requests both
+connected walls from `get_feature_route_access`. Both have four
+positive-area contributors, all outside the four atoms that limit
+axial clearance. A wall label describes the environment exposed to a
+probe of the chosen size. A route label identifies the atom restricting
+local expansion at a specific center.
+
 ## Different atoms of the same group
 
 Can a wall look identical overall while presenting different chemistry

@@ -297,6 +297,46 @@ def test_mixed_pair_has_two_switches_one_tangent_or_permanent_tie():
     assert len(same['spans']) == 1
 
 
+def test_limiting_atoms_and_local_wall_can_be_disjoint_on_the_same_interval():
+    model, _ = _tube_model('original')
+    topo = _capture(model)
+    (parent,) = topo.get_features(by='type', value='channel')
+    path = _path([(-2, 0, 0), (2, 0, 0)])
+    # Distance from the nearer end. The axial hyperbola switches before
+    # the equal cross-sectional disk radii of the expanded atom pair.
+    start, end = F(46, 256), F(47, 256)
+    delta = (F(5, 16) + model.probe) ** 2 - (F(1, 4) + model.probe) ** 2
+    assert (F(1, 4) - start) ** 2 < F(39, 7168)
+    assert start < end < F(1, 4) - delta
+    intervals = [(0, start, end), (0, 1 - end, 1 - start)]
+    row = route_composition(
+        topo,
+        parent.feature_id,
+        path,
+        objective='axial',
+        source_id=topo.input_context.source_id,
+        atom_labels={i: 'middle' for i in range(4, 8)},
+        label_source='middle ring',
+    )
+    middle = row['profile']['spans'][1]
+    assert middle['atom_indices'] == (4, 5, 6, 7)
+    cut = topo.get_feature_route_access(
+        parent.feature_id,
+        path,
+        intervals=intervals,
+        include_boundary=True,
+        backend='python',
+    )
+    for i, ((_, lo, hi), slab) in enumerate(
+        zip(intervals, cut['intervals'], strict=True)
+    ):
+        assert middle['start_nm'][1] < lo < hi < middle['end_nm'][0]
+        assert slab['status'] == 'no_hull_access'
+        parts = slab['boundary']['wall']['atoms']
+        assert set(parts) == set(range(8 * i, 8 * i + 4))
+        assert all(v['wall']['status'] == 'bounded' for v in parts.values())
+
+
 def _nearest(atoms, position):
     distances = {
         j: _sqrt((x - position) ** 2 + y**2 + z**2, 256) - _exact(r)
