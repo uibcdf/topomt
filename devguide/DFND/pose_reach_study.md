@@ -65,3 +65,24 @@ answer is the intersection with a ball centered at $w$ of radius
 $p$. Use the two spherical caps on opposite sides of their radical
 plane and bracket the square roots on the actual received inputs.
 This construction is independent of DFND's source enclosures.
+
+## Second control chosen after the single-lens replay
+
+One full or absent parent made the first partial overlap identifiable
+from the two individual volumes. Now put one ball of radius $1/64$ nm
+at $(0,0,11/64)$ nm. The two individual lens volumes $L$ are equal
+by reflection. Check both separately with the same independent proof.
+Let $V$ be the pose volume.
+
+* At 1.4 Å, each parent reaches its whole half of the pose.
+  For positive x the squared distance to $w$ is at most
+  $g^2+(c-q_z+t)^2 < p^2$. Reflect for negative x. The union has
+  volume $V$, the shared volume is $2L-V$ and each exclusive share
+  has volume $V-L$.
+* At 1.6 Å, $g>p$ keeps the reached portions strictly separate.
+  The union has volume $2L$, the shared volume is zero and the
+  unreached volume is $V-2L$.
+
+Require an honest enclosure before any spatial subdivision and the
+same $10^{-8}$ fraction criterion after one bisection. The algorithm
+must choose its cut without receiving the gate axis or pocket labels.
