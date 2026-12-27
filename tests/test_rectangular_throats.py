@@ -1,12 +1,18 @@
 """Test a reserved boundary with one, two tied or two unequal throats."""
 
+from dataclasses import replace
 from fractions import Fraction as F
 from itertools import pairwise
 from math import inf, nextafter
 
 import pytest
 
+from devtools.benchlab import rectangular_registration as registry
 from devtools.benchlab import rectangular_throats as study
+from devtools.benchlab.asymmetric_chamber import _read
+from devtools.benchlab.motif_qualification import _capture
+from devtools.reference_validator.model import point
+from devtools.reference_validator.verify.geometry import point_is_free
 
 
 @pytest.mark.parametrize('case', ['single', 'tied', 'unequal'])
@@ -58,6 +64,7 @@ def test_transverse_limit_and_side_coverage(case):
 )
 def test_independent_closures_and_measured_rooms(case, sequence):
     reference = study.reference(case)
+    assert reference == registry.references()[case]
     rows = reference['sweep']
     assert [
         ''.join(str(len(r['outlets'])) for r in row['rooms']) for row in rows
@@ -93,3 +100,95 @@ def test_independent_closures_and_measured_rooms(case, sequence):
     for portal in reference['portals']:
         lo, hi = map(F, portal['area_nm2'])
         assert 0 < lo <= hi and hi - lo <= F(1, 10**12)
+
+
+@pytest.mark.parametrize('case', ['single', 'tied', 'unequal'])
+def test_registration_and_refusal_on_the_captured_channel(case):
+    result = registry.evaluate(case, 'python')
+    receipt = _read(
+        study.CASE / 'rectangular_throats_dfnd_v1.json.gz',
+        '0843efeae0ab604b094e8dcd1c39b6fd7b4f063c9847695bbdecc352f5512006',
+    )
+    assert receipt['reference_sha256'] == registry.REFERENCE
+    assert receipt['backends'] == ['python', 'rust']
+    saved = receipt['cases'][case]
+    # Mesh-local keys belong to the archived run. Compare physical
+    # quantities and assignments when replaying in another checkout.
+    assert [r['types'] for r in result['sweep']] == [r['types'] for r in saved['sweep']]
+    for measured, prior in zip(
+        result['volumes_nm3'], saved['volumes_nm3'], strict=True
+    ):
+        registry.checked_bounds(measured, prior, 9)
+    for measured, prior in zip(result['throats'], saved['throats'], strict=True):
+        assert measured['x_nm'] == prior['x_nm']
+        assert measured['atoms'] == prior['atoms']
+        registry.checked_bounds(measured['area_nm2'], prior['area_nm2'], 12)
+    assert result['axis_status'] == ('ambiguous' if case == 'tied' else 'located')
+    assert result['limiting_x_nm'] == (
+        ['-1/16', '1/16'] if case == 'tied' else ['1/16']
+    )
+    assert len(result['throats']) == (1 if case == 'single' else 2)
+    assert len(result['sweep']) == (7 if case == 'unequal' else 6)
+    assert result['sweep'][0]['types'] == ['channel']
+    assert result['sweep'][2]['types'] == (
+        ['pocket', 'void', 'pocket'] if case == 'tied' else ['pocket', 'pocket']
+    )
+    assert result['sweep'][-2]['types'] == ['void'] * (3 if case == 'unequal' else 2)
+    assert result['sweep'][-1]['types'] == ['void', 'void']
+    if case == 'single':
+        left, right = result['children']
+        assert left['feature_id'] != right['feature_id']
+        assert left['parent_id'] == right['parent_id'] == result['channel_id']
+        assert left['mouth_id'] != right['mouth_id']
+        assert left['portal_id'] == right['portal_id']
+        assert left['support_key'] != right['support_key']
+        assert set(left['contactable_atom_indices']) & set(
+            right['contactable_atom_indices']
+        ) == set(range(4, 8))
+        assert set(left['wall_atom_indices']) == set(range(8))
+        assert set(right['wall_atom_indices']) == set(range(4, 12))
+        assert F(result['volumes_nm3'][0][0]) > F(result['volumes_nm3'][-1][1])
+    else:
+        assert result['children'] == []
+        assert result['reason'] == 'requires_one_axial_throat'
+        assert F(result['center_nm3'][0]) > 0
+        assert result['sweep'][-2]['midpoint_fit'] == 'overlap'
+        assert result['sweep'][-2]['middle_fit'] == (
+            'free' if case == 'unequal' else 'overlap'
+        )
+        assert result['core_joins'] == (
+            [[0], [0, 1], [1]] if case == 'tied' else [[0], [0], [1]]
+        )
+
+
+def test_registration_rejects_a_volume_from_the_other_side():
+    first, second = registry.references()['single']['parts']
+    with pytest.raises(ArithmeticError, match='bounds'):
+        registry.checked_bounds(first['volume_nm3'], second['volume_nm3'], 9)
+
+
+def test_probe_fits_the_unequal_middle_room_after_it_loses_the_midpoint():
+    model = replace(study.model('unequal'), probe=42 * study.UNIT)
+    # Between the two internal rings, x must exceed -16+sqrt(161)
+    # and be less than 16-sqrt(324) in the protocol's units.
+    assert 12**2 < (39 + 42) ** 2 - 80**2 < 13**2
+    assert (40 + 42) ** 2 - 80**2 == 18**2
+    assert point_is_free(model, point((-3 * study.UNIT, 0, 0)))
+    assert not point_is_free(model, point((0, 0, 0)))
+
+
+@pytest.mark.parametrize('case', ['single', 'unequal'])
+def test_benchlab_reads_the_registered_pair_or_the_measured_middle(case):
+    guide = study.CASE / 'rectangular_throats.md'
+    source = (
+        guide.read_text().split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+    )
+    topo, _, (channel,), _ = _capture(study.model(case), 'python')
+    namespace = {'topo': topo, 'feature_id': channel.feature_id}
+    exec(compile(source, str(guide), 'exec'), namespace)
+    if case == 'single':
+        assert len(namespace['children']) == 2
+        assert len(topo.get_part_of_relations(channel.feature_id)) == 2
+    else:
+        assert namespace['middle']['extent_status'] == 'single_extent'
+        assert topo.get_part_of_relations(channel.feature_id) == ()
