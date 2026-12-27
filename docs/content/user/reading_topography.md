@@ -170,6 +170,41 @@ clearance within the numerical bounds. The [bend study](../benchlab/synthetic/cu
 shows why this clearance minimum and a minimum cross-sectional area
 can occur at different points along one route.
 
+### Which atoms limit the journey?
+
+The narrowest point answers how large a sphere can pass. To find which
+atoms limit the sphere at **each position**, measure a route profile.
+Here we ask how much of the 13 Å traversal is governed by the two end
+rings. The objective names our choice of path.
+
+```python
+tube_axis = topography.get_feature_route_profile(
+    channel.feature_id, route, objective='tube axis',
+)
+if tube_axis.status == 'measured':
+    ring_labels = {i: 'end' if i < 7 or i >= 35 else 'inner' for i in range(42)}
+    ring_lengths = tube_axis.composition(
+        ring_labels, label_source='six rings in the tube PDB', source_id=tube_axis.source_id,
+    )
+    print(len(tube_axis.spans), ring_lengths['coverage']['value'])
+    print(ring_lengths['labels']['end']['fraction_of_known']['interval'])
+else:
+    print(tube_axis.reason)
+```
+
+The end rings account for about **1.42%** of the length. The four
+inner rings account for the rest. All seven spans have labels. Each
+span lists the original atom indices that limit expansion there.
+Inspect `tube_axis.stations` for switches and minima and
+`tube_axis.clearance` for the passage check used by the profile.
+
+You can call `composition` again with a different set of atom labels.
+Omitted labels keep their share as unknown. With a captured MolSysMT
+site assignment, `tube_axis.hydrophobic_composition()` asks the same
+question about hydrophobic sites. The [length convention](../dfnd/measurements.md#limiting-atoms-along-a-route)
+counts a return journey twice. To measure the area those atoms expose
+on the whole feature, use the [wall profile](#what-fraction-of-the-wall-do-these-atoms-present).
+
 ## Inspect candidate junctions
 
 On a channel with three or four physical openings, use the parent ID

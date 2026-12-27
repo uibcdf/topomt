@@ -167,3 +167,54 @@ def test_partial_annotations_and_saved_read_keep_their_units(
         assert old['profile']['coverage'] == (F(3, 4),) * 2
         assert old['profile']['unknown_nm'] == (F(5, 128),) * 2
         assert [s['missing'] for s in old['profile']['spans']] == [(8,), (22,)]
+
+
+def test_relabel_the_saved_public_profile_without_repeating_site_recognition(
+    residue_channel, monkeypatch
+):
+    source, topo, fid = residue_channel
+
+    def fail(*args, **kwargs):
+        pytest.fail('Repeated recognition')
+
+    monkeypatch.setattr(msm.physchem, 'get_hydrophobic_sites', fail)
+    axis = topo.get_feature_route_profile(fid, _path(), objective='axis')
+    saved = pickle.dumps(axis)
+    with puw.context(standard_units=['pm', 'fs', 'radians']):
+        restored = pickle.loads(saved)
+        result = restored.hydrophobic_composition()
+        assert result['source_check'] == 'historical'
+        assert result['sites']['attribution']['items']
+        assert result['method'] == 'molsysmt_hydrophobic_sites'
+        assert result['labels']['match']['fraction_of_known']['value'] == 0.5
+        assert result['labels']['unmatched']['fraction_of_known']['value'] == 0.5
+        assert result['spans'][0]['by_label']['match'] == CB[:3]
+        assert result['spans'][1]['by_label']['match'] == CB[3:]
+        result['sites']['hydrophobic_atom_indices'][:] = -1
+        verified = restored.hydrophobic_composition(current_system=msm.copy(source))
+        assert verified['source_check'] == 'verified'
+        assert tuple(verified['sites']['hydrophobic_atom_indices']) == CB
+        assert verified['selected_atom_indices'] == SELECTED
+        assert (
+            verified['chemical_graph_key']
+            == topo.get_feature_wall_profile(fid).hydrophobic_composition()[
+                'chemical_graph_key'
+            ]
+        )
+        assert tpm.get_attribution(verified)
+        labels = {
+            i: 'alpha' if i in CA else 'beta' for i in SELECTED if i not in (8, 22)
+        }
+        reduced = restored.composition(labels, label_source='withheld pair')
+        assert reduced['coverage']['value'] == 0.75
+        assert reduced['labels']['alpha']['possible_fraction'] == (0.375, 0.625)
+        assert [s['missing'] for s in reduced['spans']] == [(8,), (22,)]
+        assert tuple(
+            puw.get_value(x, to_unit='pm') for x in reduced['unknown_length_interval']
+        ) == pytest.approx((39.0625,) * 2)
+    moved = msm.copy(source)
+    xyz = puw.get_value(msm.get(moved, coordinates=True), to_unit='nm').copy()
+    xyz[0, 8, 0] += 0.05
+    moved.structures.coordinates = puw.quantity(xyz, 'nm')
+    with pytest.raises(ValueError, match='geometry'):
+        restored.hydrophobic_composition(current_system=moved)

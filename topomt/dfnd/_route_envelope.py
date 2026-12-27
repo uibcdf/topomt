@@ -8,6 +8,10 @@ from typing import NamedTuple
 from topomt.dfnd.core.separator_events import _interval, _surd_key, _surd_sign
 
 
+class _UnresolvedEvents(ArithmeticError):
+    """The intervals of distinct algebraic events cannot be separated."""
+
+
 class _Line(NamedTuple):
     # Squared center distance is L² t² + m t + b.
     m: F
@@ -157,7 +161,7 @@ def _between(length2, active, start, end):
     for left, right in pairwise(sorted(cuts, key=_interval)):
         lo, hi = _interval(left)[1], _interval(right)[0]
         if lo >= hi:
-            raise ArithmeticError('Distinct route events lack a separating interval')
+            raise _UnresolvedEvents('Distinct route events lack a separating interval')
         yield left, right, _owners(length2, candidates, _rational((lo + hi) / 2))
         if right != _rational(end):
             yield right, right, _owners(length2, candidates, right)

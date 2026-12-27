@@ -29,6 +29,7 @@ connectivity and interpretation.
 | `topography.get_feature_opening_areas(feature_id)` | Free area on the atomic-center hull, by physical opening and face patch. |
 | `topography.get_feature_wall_areas(feature_id)` | Curved boundary of probe-center space and the corresponding patches on the atoms, by source atom and local region. |
 | `topography.get_feature_wall_profile(feature_id)` | [Wall composition](#wall-composition) by original atom labels, with separate counts, areas, coverage and bounds. |
+| `topography.get_feature_route_profile(feature_id, route, objective=...)` | [Limiting atoms along a route](#limiting-atoms-along-a-route) and the length associated with each label. |
 | `topography.get_feature_layer_passage(feature_id, normal, layers)` | Connected groups of probe-center anchors on parallel planes, with optional capped volumes and every free gap on supplied separators. [Example](../user/reading_topography.md#can-the-probe-pass-through-a-cut-in-a-noncoplanar-wall). |
 | `topography.get_feature_wall_events(feature_id, normal, layers, separators=planes)` | Critical heights, Cartesian position bounds and limiting atoms on each supplied wall separator. Nearby samples carry sectional basin and gap incidence. [Example](../user/reading_topography.md#where-does-a-gap-open-or-close-on-a-wall). |
 | `topography.infer_feature_wall_separators(feature_id, normal, layers)` | Separator candidates proposed from positive-area wall atoms. A resolved candidate can expose local wall-pass motifs with geometric and wet-region support. [Example](../user/reading_topography.md#find-the-wall-from-two-basin-tracks). |
@@ -331,6 +332,59 @@ Swapping the neighboring groups in the example preserves the geometry
 and 50% fraction but moves the matches to 4 and 10. Verification rejects
 the old assignment on that graph. Omit `current_system` to read the
 historical record without running recognition again.
+
+## Limiting atoms along a route
+
+Two paths through a channel can have the same bottleneck radius and
+pass different groups of atoms. Supply an ordered polyline on a strict
+shared-face DFND parent. Record why you chose it in `objective`. The
+[tube example](../user/reading_topography.md#which-atoms-limit-the-journey)
+uses the axis. The query checks the path you supply, including the
+interior of every segment. It does not search for an optimal path.
+
+For a point $x(t)=a+t(b-a)$ on a segment, the largest sphere centered
+there can grow until its radius reaches
+
+$$
+c(t)=\min_i \left(\lVert x(t)-c_i\rVert-r_i\right),\qquad 0\le t\le 1.
+$$
+
+Here $c_i$ and $r_i$ are the selected atom centers and radii. A limiting
+atom attains this minimum. The captured probe can still be smaller and
+leave a gap. An atom can limit a path without contributing a positive
+area to the wall of the fixed probe.
+
+Within one radius class, squared center distances share a quadratic
+term. Cancelling it leaves straight lines whose lower envelope gives
+the candidates. Across classes, equality of surface distances gives
+at most a quadratic equation after squaring. Checking the sign before
+squaring rejects spurious roots. The calculation preserves ties on a
+whole interval and ties at a single point.
+
+* `spans` give the limiting atoms on open intervals in traversal order.
+  Each record bounds the start, end, closest approach and length along
+  the path. Forward collinear subdivisions are immaterial.
+* `stations` locate bends, endpoints, changes and minima. Each record
+  bounds the Cartesian position, distance travelled and local clearance.
+  `limiting` marks global minima. Reaching a position again after a
+  reversal counts as another visit.
+* `composition` divides the length of a tied span equally among its
+  limiting atoms. An isolated station has zero length. `coverage` is the
+  labelled share of the whole route. `fraction_of_known` uses only
+  assigned length. `possible_fraction` allows any assignment of unknown
+  length to that label or to other labels. Check interval bounds when
+  a fraction has no single reported value.
+
+`hydrophobic_composition` reuses a [captured full-graph assignment](#same-geometry-different-chemical-neighbors).
+An unmatched atom has no implied polarity. The length shares describe
+this particular traversal. They carry no residence-time, binding-energy
+or surface-area interpretation.
+
+Inspect `status` before using the profile. A blocked route returns
+`unavailable`. If distinct changes cannot be ordered by their
+outward bounds, the profile reports `unresolved` with reason
+`inseparable_events`. Its independent `clearance` result remains
+available. Only a measured profile supports composition.
 
 ## Connected wall patches
 

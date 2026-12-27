@@ -42,6 +42,7 @@ from topomt.topography.interface_support import (
 )
 from topomt.topography.pose import FeaturePoseEvaluation, FeaturePoseEvaluator
 from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
+from topomt.topography.route_profile import FeatureRouteProfile
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
 from topomt.topography.wall_profile import FeatureWallProfile
 
@@ -2939,11 +2940,54 @@ class Topography(Mapping[str, BaseFeature]):
         >>> result = topo.get_feature_route_clearance('CHA-1', path)  # doctest: +SKIP
         >>> result['capacity_interval']  # doctest: +SKIP
         """
-        from topomt.dfnd.feature_route_clearance import _feature_route_clearance
+        from topomt.dfnd.feature_route_clearance import (
+            _feature_route_clearance,
+            _positions,
+        )
 
         return _feature_route_clearance(
-            getattr(self, 'dfnd', None), self.get_feature_by_id(feature_id), route
+            getattr(self, 'dfnd', None),
+            self.get_feature_by_id(feature_id),
+            _positions(route),
         )
+
+    @_route_access_arguments
+    def get_feature_route_profile(
+        self, feature_id: FeatureID, route: Any, *, objective: str
+    ) -> FeatureRouteProfile:
+        """Find which atoms limit local expansion along a supplied traversal.
+
+        Parameters
+        ----------
+        feature_id : str
+            Registered wet parent from a strict shared-face DFND capture.
+        route : length quantity
+            Ordered Cartesian positions in the captured frame, shape (N, 3).
+        objective : str
+            Purpose of the supplied traversal. This records the caller's
+            choice without performing a path search.
+
+        Returns
+        -------
+        FeatureRouteProfile
+            Detached spans, stations and clearance. Reuse the profile for
+            different atom labels. Check status before interpreting lengths.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid positions, identifier or objective.
+        ValueError
+            Missing strict parent or inconsistent input mapping.
+
+        Examples
+        --------
+        >>> profile = topo.get_feature_route_profile('CHA-1', path, objective='axis')  # doctest: +SKIP
+        >>> profile.status, profile.spans  # doctest: +SKIP
+        """
+        from topomt.dfnd.route_profile import _prepare
+
+        return _prepare(self, feature_id, route, objective)
 
     @_route_access_arguments
     def get_feature_route_access(

@@ -39,10 +39,9 @@ def _positions(route):
 
 
 @attributed('component_analysis')
-def _feature_route_clearance(data, feature, route):
+def _feature_route_clearance(data, feature, positions):
     graph, key = _checked_graph(data)
     _, parent = _parent(data, feature)
-    positions = _positions(route)
     probe, network = F(data.dfn.query.probe_radius), data.network
     result = dict(
         feature_id=feature.feature_id,

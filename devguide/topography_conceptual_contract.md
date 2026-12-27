@@ -53,6 +53,14 @@ contributions across its regions. Retain missing labels, coverage and
 the assignment source. A group of labeled atoms alone cannot establish
 a connected surface patch or a new topographic feature.
 
+On a [supplied traversal](DFND/route_chemistry.md), measure the length
+over which an atom limits local expansion of a centered sphere. Share
+ties equally and retain isolated contributors at zero length. Keep the
+parent, path objective, direction and repeated visits. Atom identity
+and chemical assignments can be shared with a wall measurement.
+Length, positive-area wall support and contact area have different
+denominators. The profile is an evaluation of the existing parent.
+
 The [capacity motif query](../docs/content/user/reading_topography.md#follow-capacity-cores-as-the-probe-radius-changes)
 scopes a strict probe-radius sweep to one captured wet parent. It
 retains the sampled lobes, their shape supports and bounds on the

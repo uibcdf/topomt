@@ -65,6 +65,12 @@ interval. The reported access and surface areas depend on that interval's
 scale. Endpoint opening IDs identify the route and can differ from the
 original openings reachable inside a particular slab.
 
+The [limiting atoms on a traversal](route_chemistry.md) are obtained
+with `get_feature_route_profile`. They describe expansion at each point
+of the supplied path. The set can be disjoint from the lining atoms
+on the wall returned by `get_feature_route_access` for the same interval.
+Neither query creates new registered features.
+
 ## Concavity (the negative space: wet resident components)
 
 For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.

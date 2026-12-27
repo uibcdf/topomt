@@ -404,7 +404,7 @@ def test_distinct_unseparated_events_are_never_merged_as_a_tie():
 
 @pytest.mark.parametrize('shift', [0, 1, 3])
 def test_remote_classes_leave_the_point_tie_and_no_pairwise_search(monkeypatch, shift):
-    from devtools.benchlab import route_envelope as sweep
+    from topomt.dfnd import _route_envelope as sweep
 
     path = [(-3, 0, 0), (3, 0, 0)]
     atoms = {1: ((shift, 1, 0), F(1, 2)), 2: ((shift, 2, 0), F(3, 2))}

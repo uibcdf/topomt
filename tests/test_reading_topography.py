@@ -544,6 +544,15 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['axial_throat']['reason'] == 'blocked_chord'
     assert result['route_clearance']['status'] == 'measured'
     assert result['route_clearance']['limiting_positions']
+    axis = result['tube_axis']
+    assert axis.status == 'measured' and axis.objective == 'tube axis'
+    assert axis.clearance['route_nm'] == result['route_clearance']['route_nm']
+    assert len(axis.spans) == 7
+    rings = result['ring_lengths']
+    assert rings['coverage']['value'] == 1
+    assert rings['labels']['end']['fraction_of_known']['value'] == pytest.approx(
+        0.01424854260201543
+    )
     assert result['junctions']['status'] == 'candidates'
     assert [row['degrees'] for row in result['junctions']['topologies']] == [[3]]
     inferred = result['channel_motifs']

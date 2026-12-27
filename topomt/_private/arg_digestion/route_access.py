@@ -9,6 +9,7 @@ from .digest import arg_digest
 from .probe_access import _backend
 from .section_access import _include_boundary
 from .shore_areas import _feature, _Reader
+from .wall_profile import _text
 
 
 def _route_access_arguments(reader: _Reader) -> _Reader:
@@ -58,6 +59,7 @@ def _intervals(value, caller=None):
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
     'route': _route,
+    'objective': _text('objective'),
     'intervals': _intervals,
     'include_boundary': _include_boundary,
     'backend': _backend,
