@@ -145,6 +145,12 @@ def _lens(model, ball, side):
     assert g.upper < abs(anchor[0]) < min(-left, right) - r - p
     assert segment_is_free(model, (anchor[0], F(0), c), anchor)
     d2 = (g - _exact(side * x)).square() + _exact((c - z) ** 2)
+    return _two_caps(t, p, d2)
+
+
+def _two_caps(t, p, d2):
+    """Independent sphere intersection for these targets with t <= p."""
+    assert t <= p
     if d2.upper < (p - t) ** 2:
         return _sphere(t)
     if d2.lower > (p + t) ** 2:
@@ -208,6 +214,15 @@ def test_two_partial_owners_need_joint_spatial_information(large):
     for owner in (left, right):
         _check(coarse.by_feature[owner], lens, whole)
     assert coarse.reached.lower >= coarse.by_feature[left].lower
+    (direct,) = measure_pose_batch(
+        topo, (right, left), model, ((ball,),), target_depth=0, use_cap_bounds=True
+    )
+    assert direct.use_cap_bounds
+    _check(direct.reached, union, whole)
+    _check(direct.shared, shared, whole)
+    _check(direct.volume_for(left), exclusive, whole)
+    with pytest.raises(ValueError, match='boolean'):
+        measure_pose_reach(topo, (left, right), model, (ball,), use_cap_bounds=1)
     row = measure_pose_reach(topo, (left, right), model, (ball,), target_depth=1)
     assert row.status == 'bounded'
     assert row.unresolved_upper < coarse.unresolved_upper
@@ -318,21 +333,26 @@ def test_shifted_pose_can_keep_joint_ambiguity_after_one_cut():
     _check(refined.volume_for(), ZERO, whole)
 
 
-def _prism():
+def _prism(*, with_clash=False):
     vertices = ((F(5, 16), F(0)), (-F(5, 32), F(35, 128)), (-F(5, 32), -F(35, 128)))
     c = F(3, 16)
     sites = [(x, y, z) for x, y in vertices for z in (-c, c)]
     sites.extend((-x / 4, -y / 4, F(0)) for x, y in vertices)
     sites.extend((x, y, F(0)) for x, y in vertices)
+    radii = [F(1, 64)] * 6 + [F(17, 256)] * 3 + [F(21, 256)] * 3
+    if with_clash:
+        sites.append((F(0), F(0), F(29, 512)))
+        radii.append(F(1, 64))
     model = Model.from_spheres(
         sites,
-        [F(1, 64)] * 6 + [F(17, 256)] * 3 + [F(21, 256)] * 3,
+        radii,
         F(9, 64),
         domain=Box(point((-1, -1, -1)), point((1, 1, 1))),
     ).with_center_hull()
-    assert (
-        model.source_sha256
-        == 'c9f560bde8bc16db4aa3d56cfc799510eef5a56fb86a4f1c75895b176ca2a148'
+    assert model.source_sha256 == (
+        '097fd0479bef8d0254decdeb322ba97bfacba31cb4031a28d2a7dd57bd8d8c5a'
+        if with_clash
+        else 'c9f560bde8bc16db4aa3d56cfc799510eef5a56fb86a4f1c75895b176ca2a148'
     )
     ball = Atom(0, point((0, 0, F(47, 256))), F(1, 1024))
     for *n, offset in domain_planes(model):

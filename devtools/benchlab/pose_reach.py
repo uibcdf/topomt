@@ -44,6 +44,7 @@ class PoseReach:
     component_keys: Mapping[str, str]
     source_depth: int
     target_depth: int
+    use_cap_bounds: bool
     max_unresolved_fraction: F
     certified: Mapping[tuple[str, ...], F]
     by_feature: Mapping[str, _Interval]
@@ -225,7 +226,57 @@ def _hit(cell, scale, ball, total, corners, sources, probe, grid):
     low = _lens(cell, scale, ball, Atom(0, w, lo), total)
     high = _lens(cell, scale, ball, Atom(0, w, hi), total)
     bounds = _Interval(low.lower, high.upper).clip(F(0), total.upper)
-    return bounds, w if high.upper and low != total else None
+    return bounds, (w, lo, hi) if high.upper and low != total else None
+
+
+def _disjoint_caps(ball, trials, *, misses):
+    """Prove pairwise disjoint hit or miss directions over the entire ball."""
+    t = ball.radius
+    caps = []
+    for w, lo, hi in trials:
+        v = sub(w, ball.center)
+        d2 = dot(v, v)
+        excess = lo**2 - d2 if misses else d2 - hi**2
+        # At radial distance s the necessary projection along v (hits)
+        # or -v (misses) is (excess +/- s²)/(2s). Under this condition
+        # its minimum on (0,t] is at t and is nonnegative.
+        if excess < t * t:
+            return False
+        height = (excess - t * t if misses else excess + t * t) / (2 * t)
+        perpendicular2 = d2 - height**2
+        if perpendicular2 < 0:
+            return False
+        caps.append((v, height, perpendicular2))
+    for (v, h, a), (w, k, b) in combinations(caps, 2):
+        # A common unit direction would imply v·w >= h*k - sqrt(a*b).
+        # Reversing both axes for misses preserves their dot product.
+        gap = h * k - dot(v, w)
+        if gap <= 0 or gap**2 <= a * b:
+            return False
+    return True
+
+
+def _tighten_caps(proof, ball, total, trials):
+    """Account for exact owner sets only when every possible owner participates."""
+    if len(trials) < 2 or any(
+        v.upper and k not in trials for k, v in proof.hits.items()
+    ):
+        return
+    if _disjoint_caps(ball, trials.values(), misses=False):
+        proof.union_lower = sum((v.lower for v in proof.hits.values()), F(0))
+        proof.shared_upper = F(0)
+        for i in trials:
+            if proof.hits[i].lower:
+                proof.known[(i,)] = proof.hits[i].lower
+    elif _disjoint_caps(ball, trials.values(), misses=True):
+        # Every point missed by i is reached by all the other owners.
+        # The all-owner lower bound is already supplied by _certified.
+        proof.union_lower = total.lower
+        for i in trials:
+            missed = total.lower - proof.hits[i].upper
+            if missed > 0:
+                group = tuple(sorted(trials.keys() - {i}))
+                proof.known[group] = max(proof.known.get(group, F(0)), missed)
 
 
 def _pose_pieces(balance):
@@ -247,20 +298,22 @@ def _pose_pieces(balance):
             yield ball, box, cell, atlas.scale, total
 
 
-def _assign(cell, scale, ball, total, groups, probe, source_scale, depth):
+def _assign(
+    cell, scale, ball, total, groups, probe, source_scale, depth, use_cap_bounds
+):
     """Keep joint lower bounds before and after a spatial cut."""
     vertices = [cartesian(x) for x in {p for face in cell for p in face}]
     corners = _projectable(
         tuple(F(x * source_scale, scale) for x in v) for v in vertices
     )
     hits = {}
-    trials = set()
+    trials = {}
     for fid, clouds in groups.items():
         hits[fid], trial = _hit(
             cell, scale, ball, total, corners, clouds, probe, source_scale * _GRID
         )
         if trial is not None:
-            trials.add(trial)
+            trials[fid] = trial
     # Every shared point occurs in a group other than the largest, even
     # with three or more parents. Preserve a proved zero through summation.
     upper = [v.upper for v in hits.values()]
@@ -270,12 +323,15 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth):
         max(v.lower for v in hits.values()),
         min(total.upper, sum(upper, F(0)) - max(upper)),
     )
-    if not depth or len(trials) < 2:
+    if use_cap_bounds:
+        _tighten_caps(proved, ball, total, trials)
+    centers = {w for w, _, _ in trials.values()}
+    if not depth or len(centers) < 2:
         return proved
 
     # Bisect the projected range perpendicular to the most distant pair
     # of partial witnesses, independent of the order of the selected IDs.
-    a, b = max(combinations(sorted(trials), 2), key=lambda pair: _squared(*pair))
+    a, b = max(combinations(sorted(centers), 2), key=lambda pair: _squared(*pair))
     normal = sub(b, a)
     projection = [dot(normal, v) for v in vertices]
     if max(projection) == min(projection):
@@ -289,7 +345,17 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth):
         check += part
         if not part.upper:
             continue
-        child = _assign(half, scale, ball, part, groups, probe, source_scale, depth - 1)
+        child = _assign(
+            half,
+            scale,
+            ball,
+            part,
+            groups,
+            probe,
+            source_scale,
+            depth - 1,
+            use_cap_bounds,
+        )
         combined.add(child)
     if check.upper < total.lower or check.lower > total.upper:
         raise ArithmeticError('Pose bisection lost volume')
@@ -297,7 +363,7 @@ def _assign(cell, scale, ball, total, groups, probe, source_scale, depth):
     return proved
 
 
-def _account(data, atlas, owners, source_depth, target_depth, balances):
+def _account(data, atlas, owners, source_depth, target_depth, balances, use_cap_bounds):
     # Pose cells use their own coordinate scale. DFND cloud generation
     # receives targets on the reference atlas scale, including dry space.
     # Pose atom IDs may repeat across poses. Only the local position of
@@ -324,7 +390,15 @@ def _account(data, atlas, owners, source_depth, target_depth, balances):
     for i, (j, (ball, _, cell, scale, total)) in enumerate(pieces):
         selected = {fid: clouds[i] for fid, clouds in groups.items()}
         proof = _assign(
-            cell, scale, ball, total, selected, probe, atlas.scale, target_depth
+            cell,
+            scale,
+            ball,
+            total,
+            selected,
+            probe,
+            atlas.scale,
+            target_depth,
+            use_cap_bounds,
         )
         results[j].add(proof)
         inside[j] += total
@@ -356,6 +430,7 @@ def measure_pose_reach(
     section: Box | None = None,
     source_depth: int = 0,
     target_depth: int = 1,
+    use_cap_bounds: bool = False,
     max_unresolved_fraction: F = F(1, 10**8),
 ) -> PoseReach:
     """Bound the selected owners of occupied space in one aligned frame.
@@ -376,6 +451,9 @@ def measure_pose_reach(
         Additional source splits per path, from zero to six.
     target_depth
         Maximum joint cuts per pose cell path, from zero to six.
+    use_cap_bounds
+        Also test for disjoint hit or miss directions before each cut.
+        Set target_depth to zero to evaluate the directional proof alone.
     max_unresolved_fraction
         Permitted common remainder as a fraction of the entire pose.
         This acceptance test does not trigger extra refinement.
@@ -406,6 +484,7 @@ def measure_pose_reach(
         section=section,
         source_depth=source_depth,
         target_depth=target_depth,
+        use_cap_bounds=use_cap_bounds,
         max_unresolved_fraction=max_unresolved_fraction,
     )[0]
 
@@ -420,6 +499,7 @@ def measure_pose_batch(
     section: Box | None = None,
     source_depth: int = 0,
     target_depth: int = 1,
+    use_cap_bounds: bool = False,
     max_unresolved_fraction: F = F(1, 10**8),
 ) -> tuple[PoseReach, ...]:
     """Evaluate several separate poses against one selected set of parents.
@@ -431,7 +511,7 @@ def measure_pose_batch(
     poses
         Nonempty tuple of aligned poses in nm. Keep batches small because
         all clipped targets are retained until their sources are assigned.
-    section, source_depth, target_depth, max_unresolved_fraction
+    section, source_depth, target_depth, use_cap_bounds, max_unresolved_fraction
         One observation window and refinement policy. Each pose has its
         own uncertainty budget relative to its full volume.
 
@@ -458,6 +538,8 @@ def measure_pose_batch(
         or len(set(feature_ids)) != len(feature_ids)
     ):
         raise ValueError('Select distinct wet parents')
+    if type(use_cap_bounds) is not bool:
+        raise ValueError('Expected a boolean cap policy')
     budget = scalar(max_unresolved_fraction)
     if (
         not 0 <= budget <= 1
@@ -486,14 +568,27 @@ def measure_pose_batch(
     )
     _targets(data, atlas, _dry_cells(data, view['result_key']), include_wet=True)
     balances = _balances(reference, poses, section)
-    proofs = _account(data, atlas, owners, source_depth, target_depth, balances)
+    proofs = _account(
+        data, atlas, owners, source_depth, target_depth, balances, use_cap_bounds
+    )
     return tuple(
-        _report(balance, proof, view, owners, source_depth, target_depth, budget)
+        _report(
+            balance,
+            proof,
+            view,
+            owners,
+            source_depth,
+            target_depth,
+            budget,
+            use_cap_bounds,
+        )
         for balance, proof in zip(balances, proofs, strict=True)
     )
 
 
-def _report(balance, proof, view, owners, source_depth, target_depth, budget):
+def _report(
+    balance, proof, view, owners, source_depth, target_depth, budget, use_cap_bounds
+):
     rest = balance.occupied.upper - sum(proof.known.values(), F(0))
     if rest < 0:
         raise ArithmeticError('Certified reach exceeds occupied volume')
@@ -506,6 +601,7 @@ def _report(balance, proof, view, owners, source_depth, target_depth, budget):
         ),
         source_depth=source_depth,
         target_depth=target_depth,
+        use_cap_bounds=use_cap_bounds,
         max_unresolved_fraction=budget,
         certified=MappingProxyType(dict(proof.known)),
         by_feature=MappingProxyType(proof.hits),
