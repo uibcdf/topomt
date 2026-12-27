@@ -1,10 +1,10 @@
 ---
 summary: Develop explicit physicochemical observations on topographic feature supports, complementary to BindingMT.
 issue: uibcdf/topomt#198
-status: open
+status: partial
 opened: 2026-11-12
 closed:
-verification: inspected
+verification: measured
 area: [science, architecture, characterization]
 guard:
 normative:
@@ -166,9 +166,17 @@ source IDs and annotation coverage at a bottleneck, on a blind arm
 and on a returning arm. It compares additive clearance for unequal
 radii. The [propanol control](../DFND/route_chemistry.md#different-atoms-of-the-same-group)
 separates two carbon environments in each group and checks the
-partition against clipped wall areas. These BenchLab results retain
-the full assignment, including unmatched sites. Transfer to a residue
-and a public route reader still require qualification.
+partition against clipped wall areas. The [leucine control](../DFND/route_chemistry.md#a-mixed-residue-on-an-authored-channel)
+uses four complete Gly–Leu–Gly graphs on a synthetic support. It
+separates atom matches within each residue from a group scale.
+
+At `c0faadc9` the [public traversal profile](../DFND/route_chemistry.md#reading-a-traversal)
+keeps the objective, repeated visits, isolated ties, partial labels,
+source checks and historical reads under a different unit system.
+The [wall and route tests](../../devtools/tests/test_residue_route.py)
+exercise the same captured recognition without a second assignment.
+Group scales, other chemistry models and supports, protein transfer and
+the wider acceptance criteria remain open under [Forgejo #151](https://git.uibcdf.org/MolI/topomt/issues/151).
 
 ## Original proposal delivery
 

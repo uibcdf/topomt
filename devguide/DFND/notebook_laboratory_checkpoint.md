@@ -52,6 +52,56 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 public route composition and mixed residues
+
+Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) the static
+delivery 5 now includes an optional reader for limiting length. This
+does not change the completed stage counts or open a protein study.
+
+* `bc8bc6f0` · [Four leucines](route_chemistry.md#a-mixed-residue-on-an-authored-channel).
+  The two halves of an authored channel have 75% and 25% matched
+  limiting length despite identical residue scores and a 50% matched
+  wall. Losing one group name and withholding two atom labels can
+  have the same coverage while losing different atoms.
+* `38ae5740` · [Cost by radius count](route_chemistry.md#cost-of-several-radius-classes).
+  A strict midpoint loser needs a valid equality against the winner
+  to matter inside the interval. The screen retained all ordered
+  events in the timed panel. Times refer to the sweep alone.
+* `c0faadc9` · [Public route reader](route_chemistry.md#reading-a-traversal).
+  Save the ordered profile once and reuse labels or captured sites.
+  Preserve the original clearance when two events cannot be separated.
+  Keep group polarity in BenchLab until the model and assignment
+  contract are ready for public use.
+
+**Next, in order.**
+
+1. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39), tighten
+   the [intermediate prism](pose_reach_prism.md#measurements) bounds
+   at `43/512` nm. Keep positive triple and unreached volumes possible.
+   Test larger aligned poses before deciding on a public reader.
+2. Reconcile the synthetic cases and remaining family, support and
+   assignment questions with the [static plan](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   Continue to reserve the matched third-party and blind cryptic-pocket
+   comparisons for the molecular phase.
+
+**Checks.** Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU, one
+numerical thread per library and a 3 GiB address limit. The commands
+below passed 108 tests in 47.58 s (363,372 KiB peak) and 34 tests in
+175.34 s (422,572 KiB peak). Ruff, formatting, the bounded Topography
+mypy project and nine targeted files passed. See the [HTML check](documentation_checkpoint.md#limiting-atoms-on-a-supplied-path-2026-12-26).
+Full suite, package, remote CI and release validation remain separate
+under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+```bash
+python -B -m pytest --receptor=llm tests/test_route_profile.py \
+  devtools/tests/test_route_chemistry.py devtools/tests/test_route_sites.py \
+  devtools/tests/test_residue_route.py devtools/tests/test_mapped_wall_polarity.py \
+  tests/test_wall_profile.py tests/test_wall_chemistry.py \
+  tests/test_feature_route_clearance.py tests/test_feature_route_access.py \
+  tests/test_scientific_attribution.py
+python -B -m pytest --receptor=llm tests/test_reading_topography.py tests/test_dfnd_documentation.py
+```
+
 ### 26 December 2026 paired access and simultaneous partial reach
 
 Under the [static handoff](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -71,21 +121,8 @@ these are delivery 5 controls. The stage counts above are unchanged.
   remains unresolved. [Small batches](pose_reach_prism.md#batch-memory-on-ixtlilton)
   of up to eight poses matched separate results exactly.
 
-**Next, in order.**
-
-1. Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) review
-   the wall and route outputs for public use. Test a mixed residue,
-   missing assignments and saved reads across unit systems. Keep the
-   path objective, repeat visits, exact ties and unavailable states.
-   Bound the cost of several radius classes and decide how to expose
-   inseparable events.
-2. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) use the
-   intermediate prism at `43/512` nm to test tighter intersection
-   bounds. Keep positive triple and unreached volumes possible. Extend
-   to larger aligned poses before deciding on a public reader.
-3. Continue the synthetic family and support review before new protein
-   measurements. Retain the [molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-   and its matched third-party and blind cryptic-pocket comparisons.
+The [public route review](#26-december-2026-public-route-composition-and-mixed-residues)
+above records the next decisions and handoff.
 
 **Verification.** On Ixtlilton in `MolI_dev@3.14` with a 3 GiB address
 limit, a single idle-priority CPU and one numerical thread per library,

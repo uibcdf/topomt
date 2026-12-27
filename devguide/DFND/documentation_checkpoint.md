@@ -16,6 +16,21 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Limiting atoms on a supplied path 2026-12-26
+
+At `c0faadc9` the [tube example](../../docs/content/user/reading_topography.md#which-atoms-limit-the-journey)
+uses the public profile and labels each atomic ring. The [measurement](../../docs/content/dfnd/measurements.md#limiting-atoms-along-a-route)
+defines tied length, separate visits, coverage and unresolved events.
+The fixed-probe wall and the regular tetrahedron's clearance derivation
+retain their original meanings. Parent formation and promotion are unchanged.
+
+The reader and book examples passed 34 tests in `MolI_dev@3.14`.
+Using the complete export and serial strict build recipe below,
+Sphinx 9.2.0 in `topomt-dev` built 611 HTML pages. The offline check of 299,475
+local links passed. Both the method section and the example were
+present in HTML. Build and verification took 192.52 s with 520,728 KiB
+peak RSS. Notebook execution was off. No site was deployed.
+
 ## Molecular input order 2026-12-26
 
 The [mapping section](../../docs/content/dfnd/results_and_provenance.md#snapshot-and-source-mapping)

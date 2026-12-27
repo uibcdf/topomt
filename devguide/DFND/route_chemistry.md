@@ -1,7 +1,7 @@
 # Which atoms limit this route?
 
 26 December 2026 · [#151](https://git.uibcdf.org/MolI/topomt/issues/151)
-and [#37](https://git.uibcdf.org/MolI/topomt/issues/37) · BenchLab experiment
+and [#37](https://git.uibcdf.org/MolI/topomt/issues/37) · BenchLab and public reader
 on the static [delivery route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
 
 Closing a side passage can change the atoms facing a traveller without
@@ -9,6 +9,7 @@ changing the radius profile on the main axis. A second route on the
 same channel can encounter a different part of its wall. To recover
 both effects, keep the supplied objective and endpoints, the direction
 of travel, the local limiting atoms and the coverage of their labels.
+For the current public decision, see [Reading a traversal](#reading-a-traversal).
 
 ## Matched controls
 
@@ -149,7 +150,7 @@ In the symmetric control $w^2=39/7168$ nm². The middle ring gains
 $w$ at each end. The shifted control uses two different values of $c$.
 All three cases check both transitions and the public limiting station.
 
-**Algorithm.** The [envelope sweep](../../devtools/benchlab/route_envelope.py)
+**Algorithm.** The [envelope sweep](../../topomt/dfnd/_route_envelope.py)
 partitions each leg at the switches within each radius class. Each
 remaining open interval has one winning distance law per class, possibly
 shared by several atoms. For a pair with $\delta=R_i-R_j>0$ use
@@ -164,8 +165,9 @@ Otherwise the sign of $Q$ orders the two clearances. Retain roots of
 the quadratic or linear equation only on the correct branch. This
 excludes spurious roots from squaring. Keep coincident curves and
 point tangencies. Order the canonical real quadratic roots with
-disjoint rational bounds. An inseparable pair raises `ArithmeticError`
-and returns no allocation. Evaluate the owners at every cut by exact
+disjoint rational bounds. The private sweep signals an inseparable
+pair with an `ArithmeticError` subclass. The public reader preserves
+clearance and reports the profile as unresolved. Evaluate the owners at every cut by exact
 signs and once between consecutive cuts, where no pair can change
 order. Merge adjacent pieces with identical owner sets.
 
@@ -180,10 +182,10 @@ and deliberately unresolved ordering. A three-radius control adds
 95 direct checks. A seeded panel of 32 sets of 15 spheres adds 308
 interior comparisons against direct 256-bit distance intervals and
 reverses each traversal. These point checks supplement the analytic
-cases. The general sweep compares pairs of active radius classes per
-interval. Cost can grow rapidly with the number of distinct radii.
-Protein throughput, arbitrary precision refinement and public
-exposure remain open.
+cases. The original sweep compared all pairs of active radius classes
+per interval. The [cost experiment](#cost-of-several-radius-classes)
+tests a smaller set. Protein throughput and refinement of overlapping
+root intervals remain open.
 
 ### Disjoint limiting atoms and local wall atoms
 
@@ -262,4 +264,107 @@ remain outside the evidence.
 
 ```bash
 python -B -m pytest --receptor=llm devtools/tests/test_route_sites.py tests/test_wall_chemistry.py
+```
+
+## A mixed residue on an authored channel
+
+The [leucine control](../../devtools/tests/test_residue_route.py) at
+`bc8bc6f0` uses four copies of the RDKit sequence Gly–Leu–Gly.
+MolSysMT supplies the graph, atom names and molecule membership.
+The fixture restores the groups explicitly from RDKit monomer records.
+All four leucines have residue ID 2. Their group indices 1, 4, 7 and 10
+keep the copies separate. Only their eight selected carbons have
+authored coordinates. Use the same square and probe as in the propanol
+control, with the selection requested in reverse. All 68 heavy atoms
+enter the reference-state recognition. This is a chemical mapping
+test on a synthetic channel. It supplies no peptide conformation.
+
+| Support | Original contributor indices | MolSysMT hydrophobic site matches | Matched share |
+| --- | --- | --- | ---: |
+| Left open half | 8, 25, 42, 56 | 8, 25, 42 | 75% of length |
+| Right open half | 5, 22, 39, 59 | 59 | 25% of length |
+| Whole wall | All eight wall contributors | 8, 25, 42, 59 | 50% by count, wall area and contact area |
+
+The full graph assigns the matches to Cβ. The Cα sites remain
+unmatched. Every contributing group has the same Grantham scale value
+of 4.9, so a residue score alone cannot distinguish the two halves.
+The [mapped scale](feature_wall_areas.md#ordered-group-annotations)
+remains a BenchLab experiment.
+
+* Clearing the name of group 4 leaves atoms 22 and 25 without a group
+  assignment. The other three groups retain 75% coverage. A changed
+  group map fails verification.
+* In a separate atom assignment, omit 8 and give 22 an explicit `None`.
+  Coverage is 75% again, with a different missing set. Each class can
+  represent 3/8 to 5/8 of the full traversal. The unknown length is
+  5/128 nm, or 39.0625 pm. Historical wall areas scale by $10^6$
+  from nm² to pm².
+* Reload the public profile under pm defaults with fresh recognition
+  disabled. The historical and source-verified assignments agree.
+  Moving atom 8 by 0.05 nm fails the current-source check.
+
+## Cost of several radius classes
+
+For more than three active radii on an open rational interval, take one
+winner at its midpoint. Check every other class against that fixed
+winner. A strict loser with no valid equality on the interval loses
+throughout by continuity. Retain midpoint ties, coincident laws, point
+tangencies and any class that crosses the winner. Check both endpoints
+against all applicable classes, including those active at one point only.
+
+For $k$ classes and $s$ survivors including the reference, the number
+of pair equations is $k-1+(s-1)(s-2)/2$. The baseline is $k(k-1)/2$.
+The [24-class control](../../devtools/tests/test_route_chemistry.py)
+keeps a point tie with 23 pair equations instead of 276. In the worst
+case all classes survive. Ranking up to two events per pair against
+the surviving classes can still take cubic work on one interval.
+
+Single idle-priority CPU on Ixtlilton, `MolI_dev@3.14`. Compare
+`bc8bc6f0` and `38ae5740` before moving the sweep into the package.
+Each row starts with `random.Random(151)`. Generate 96 spheres in
+order $i=0,\ldots,95$. Draw integer coordinates with `randint` on
+[-64,64], [16,96] and [-24,24] and divide each by 16. Set the radius
+to $(8+i\bmod k)/128$ nm. Use exact fractions for the segment
+$(-4,0,0)$ to $(4,0,0)$ nm and for the spheres. Prepare `_segment_sites`
+once per row. Measure `list(_envelope(*inputs))` with `process_time`
+in three pairs, alternating the first implementation from the baseline.
+Require identical ordered event keys and atom IDs in every run.
+
+| Radii | Output records | Baseline median CPU ms | Screened median CPU ms |
+| ---: | ---: | ---: | ---: |
+| 1 | 6 | 1.450 | 1.588 |
+| 2 | 11 | 5.528 | 5.492 |
+| 4 | 11 | 22.500 | 14.168 |
+| 8 | 11 | 107.561 | 30.900 |
+| 16 | 11 | 572.385 | 75.647 |
+| 32 | 9 | 2910.301 | 155.430 |
+
+Only the last four rows use the screen. These timings exclude mesh
+construction, route validation, station reporting and chemistry. They
+describe a single synthetic segment.
+
+## Reading a traversal
+
+At `c0faadc9` the [public reader](../../docs/content/user/reading_topography.md#which-atoms-limit-the-journey)
+and BenchLab share the same surface calculation. Independent checks
+come from the authored geometry and direct distance comparisons above.
+Use `get_feature_route_clearance` for a capacity alone. Request
+`get_feature_route_profile` for the ordered contributors on a supplied
+path. Record `objective` even when paths share endpoints. Keep the
+registered strict parent and existing feature classification.
+
+The [detached profile](../../tests/test_route_profile.py) preserves
+the original clearance, including the mesh, probe and vertex sequence.
+On the two-chamber axis the outward and return legs visit the limiting
+position at 0.5 and 1.5 nm. Reloading and assigning labels do not repeat
+the envelope calculation. Reuse `composition` with original source IDs,
+or `hydrophobic_composition` when the initial capture included sites.
+A route may have a measured clearance but no separable sequence of
+events. Preserve `status='unresolved'`, `reason='inseparable_events'`
+and no lengths. An unavailable route, an unresolved profile and a
+measured route with no labels remain distinguishable.
+
+```bash
+python -B -m pytest --receptor=llm tests/test_route_profile.py \
+  devtools/tests/test_residue_route.py devtools/tests/test_route_chemistry.py
 ```
