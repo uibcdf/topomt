@@ -226,3 +226,62 @@ def route_composition(
         clearance=clearance,
         profile=profile,
     )
+
+
+def hydrophobic_route(
+    topo: Topography,
+    feature_id: str,
+    route: Any,
+    *,
+    objective: str,
+    current_system: Any,
+) -> dict[str, Any]:
+    """Compare a verified wall with a traversal using the same site assignment.
+
+    Parameters
+    ----------
+    topo, feature_id
+        Strict parent captured with hydrophobic sites on the full graph.
+    route, objective
+        Supplied Cartesian length quantity and purpose of this traversal.
+    current_system
+        Full molecular source for the reference state and geometry check.
+
+    Returns
+    -------
+    dict
+        Wall with the original recognition evidence and the separately
+        attributed route profile. Unmatched sites have no inferred polarity.
+
+    Raises
+    ------
+    ValueError
+        Missing or changed source, unavailable sites or incompatible geometry.
+
+    Examples
+    --------
+    >>> hydrophobic_route(topo, 'CHA-1', path, objective='axial',
+    ...     current_system=source)  # doctest: +SKIP
+    """
+    if current_system is None:
+        raise ValueError('Verify the site assignment against the full source')
+    wall = topo.get_feature_wall_profile(feature_id).hydrophobic_composition(
+        current_system=current_system
+    )
+    # A limiting atom need not contribute positive area to the fixed-probe
+    # wall. Read all selected labels from the original recognition record.
+    sites = wall['sites']
+    hits = set(sites['hydrophobic_atom_indices'])
+    local = route_composition(
+        topo,
+        feature_id,
+        route,
+        objective=objective,
+        source_id=wall['source_id'],
+        atom_labels={
+            i: 'match' if i in hits else 'unmatched'
+            for i in wall['selected_atom_indices']
+        },
+        label_source=sites['method_definition'],
+    )
+    return dict(wall=wall, route=local)

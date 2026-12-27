@@ -115,3 +115,52 @@ Reproduce in `MolI_dev@3.14` with one worker, SciPy/Qhull and Python DFND.
 ```bash
 python -B -m pytest --receptor=llm devtools/tests/test_route_chemistry.py
 ```
+
+## Different atoms of the same group
+
+Can a wall look identical overall while presenting different chemistry
+at each entrance? The [molecular control](../../devtools/tests/test_route_sites.py)
+places four propan-1-ol groups around a synthetic channel. The two internal
+carbons of each group are at $x=\pm 5/64$ nm, at one corner of the square
+$y,z=\pm 1/4$ nm. Their radii are 0.17 nm. Only these eight atoms enter
+the mesh, selected in reverse index order. All 16 heavy atoms remain in
+the chemical graph. The probe radius is 0.14 nm.
+
+MolSysMT `942c8483cfcd`, runtime `0.23.0+1045.gbe9aadc06`, receives the
+complete RDKit graph. Its reference-state `smarts_hydrophobic_atoms`
+assignment matches the internal carbon farther from oxygen. The other
+carbon remains unmatched by this rule. The groups have identical names
+and separate indices. Changed ends of a group change the chemistry while
+leaving the eight sites used for the geometry fixed.
+
+| Groups with oxygen at the left | Matched share of whole wall | Left half | Right half |
+| --- | ---: | ---: | ---: |
+| None | 50% | 100% | 0% |
+| Group index 2 | 50% | 75% | 25% |
+| All four | 50% | 0% | 100% |
+
+On the axial segment from left to right each carbon pair exchanges
+ownership at $x=0$. The four carbons on the left have original indices
+1, 5, 9 and 13. The four on the right have indices 2, 6, 10 and 14.
+All eight contribute at the midpoint. Each open half gives the four
+local atoms equal weight. As a separate check, clip the channel using
+`get_feature_route_access(include_boundary=True)` at the same midplane.
+Every point on one side is closer to the carbon on that side of its
+pair. Symmetry gives the four wall patches on each side equal areas.
+Both the center wall and the atomic contact areas reproduce the table.
+This equality of length and area fractions depends on the symmetry.
+
+`hydrophobic_route` rechecks the current full source and obtains the
+captured assignment through `hydrophobic_composition`. It retains the
+wall with its complete recognition record alongside the route result.
+It reads the selected source axis from the assignment so that a site
+can take part even if it has no positive wall area. Reuse with a changed
+reference graph fails. A valid recheck does not run recognition again.
+The three controls gave one mesh key, one result key and three chemical
+graph keys. These are synthetic presentations of chemically different
+parts of one group. Protein residues, other states and binding energetics
+remain outside the evidence.
+
+```bash
+python -B -m pytest --receptor=llm devtools/tests/test_route_sites.py tests/test_wall_chemistry.py
+```
