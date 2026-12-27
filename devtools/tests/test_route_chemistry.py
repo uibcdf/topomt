@@ -400,3 +400,27 @@ def test_distinct_unseparated_events_are_never_merged_as_a_tie():
     }
     with pytest.raises(ArithmeticError, match='separating interval'):
         _profile([(-1, 0, 0), (1, 0, 0)], atoms, {})
+
+
+@pytest.mark.parametrize('shift', [0, 1, 3])
+def test_remote_classes_leave_the_point_tie_and_no_pairwise_search(monkeypatch, shift):
+    from devtools.benchlab import route_envelope as sweep
+
+    path = [(-3, 0, 0), (3, 0, 0)]
+    atoms = {1: ((shift, 1, 0), F(1, 2)), 2: ((shift, 2, 0), F(3, 2))}
+    baseline = _profile(path, atoms, {2: 'known'})
+    calls = 0
+    original = sweep._roots
+
+    def count(*args):
+        nonlocal calls
+        calls += 1
+        yield from original(*args)
+
+    monkeypatch.setattr(sweep, '_roots', count)
+    atoms.update({i: ((0, 10 + i, 0), F(i, 100)) for i in range(3, 25)})
+    row = _profile(path, atoms, {2: 'known'})
+    assert row['stations'] == baseline['stations']
+    assert row['spans'] == baseline['spans']
+    assert row['by_atom_nm'] == {1: (0, 0), 2: (6, 6)}
+    assert calls <= len(atoms) - 1

@@ -94,41 +94,73 @@ def _roots(a, b, c):
     # Identical curves have no isolated exchange. Compare them on the interval.
 
 
-def _owners(length2, active, key):
+def _winners(length2, active, key):
     best = active[0]
-    ids = list(best.ids)
+    tied = [best]
     for other in active[1:]:
         order = _order(length2, other, best, key)
         if order < 0:
             best = other
-            ids = list(best.ids)
+            tied = [best]
         elif order == 0:
-            ids.extend(other.ids)
-    return tuple(sorted(ids))
+            tied.append(other)
+    return tied
+
+
+def _owners(length2, active, key):
+    return tuple(sorted(i for line in _winners(length2, active, key) for i in line.ids))
+
+
+def _crossings(length2, p, q, start, end):
+    if p.radius < q.radius:
+        p, q = q, p
+    m, b, *coefficients = _difference(length2, p, q)
+    for key in _roots(*coefficients):
+        u, sign, square = key
+        if (
+            _side(key, start) > 0
+            and _side(key, end) < 0
+            and _surd_sign(m * u + b, m * sign, square) >= 0
+        ):
+            yield key
+
+
+def _contenders(length2, active, start, end, cuts):
+    """Discard a curve only if a fixed competitor beats it on the open interval."""
+    winners = _winners(length2, active, _rational((start + end) / 2))
+    reference = winners[0]
+    tied = set(winners)
+    remaining = [reference]
+    for line in active:
+        if line is reference:
+            continue
+        crossings = tuple(_crossings(length2, reference, line, start, end))
+        # A losing curve can become relevant only through equality.
+        # Keep tangencies and coincident laws. Endpoints are checked
+        # independently against all classes in _pieces.
+        if crossings or line in tied:
+            cuts.update(crossings)
+            remaining.append(line)
+    return remaining
 
 
 def _between(length2, active, start, end):
     # Each radius contributes exactly one curve inside this rational interval.
     cuts = {_rational(start), _rational(end)}
-    for p, q in combinations(active, 2):
-        if p.radius < q.radius:
-            p, q = q, p
-        m, b, *coefficients = _difference(length2, p, q)
-        for key in _roots(*coefficients):
-            u, sign, square = key
-            if (
-                _side(key, start) > 0
-                and _side(key, end) < 0
-                and _surd_sign(m * u + b, m * sign, square) >= 0
-            ):
-                cuts.add(key)
+    candidates = remaining = active
+    if len(active) > 3:
+        candidates = _contenders(length2, active, start, end, cuts)
+        # The screen has checked all pairs involving its winner.
+        remaining = candidates[1:]
+    for p, q in combinations(remaining, 2):
+        cuts.update(_crossings(length2, p, q, start, end))
     for left, right in pairwise(sorted(cuts, key=_interval)):
         lo, hi = _interval(left)[1], _interval(right)[0]
         if lo >= hi:
             raise ArithmeticError('Distinct route events lack a separating interval')
-        yield left, right, _owners(length2, active, _rational((lo + hi) / 2))
+        yield left, right, _owners(length2, candidates, _rational((lo + hi) / 2))
         if right != _rational(end):
-            yield right, right, _owners(length2, active, right)
+            yield right, right, _owners(length2, candidates, right)
 
 
 def _pieces(length2, groups):
