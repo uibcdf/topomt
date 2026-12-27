@@ -96,9 +96,9 @@ samples by half a step. The two stations nearest the window,
 Their centers lie in the 12.5 Å plane, so the two sections are
 mirror copies. Each has more free area than the intervening window.
 Neither sample can be a strict minimum against its neighbor.
-This checks the section signal alone. A future search needs to
-inspect the interval between tied samples before it can identify
-this window independently of the starting position.
+This checks the section signal alone. The [interval search](window_localization.md)
+examines the space between the samples and recovers this window
+at all three tested offsets.
 
 ## Reproduce the experiment
 
@@ -129,4 +129,5 @@ supplementary half-step control.
 :hidden:
 
 window_transition_protocol
+window_localization
 ```

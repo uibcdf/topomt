@@ -129,6 +129,8 @@ sections can keep the same four arms while changing the chamber extent.
 The [contraction and reopening experiment](window_transition.md) asks
 whether the narrowing of the next passage can resolve a tie between
 two identical windows.
+The [interval search](window_localization.md) locates a narrow
+section even when it falls between two equally wide samples.
 
 ```{toctree}
 :hidden:

@@ -7,6 +7,8 @@ import pytest
 from devtools.benchlab import window_localization as study
 from devtools.benchlab import window_transition as previous
 from devtools.benchlab.asymmetric_chamber import _read
+from devtools.benchlab.chamber_boundary_area import area_bounds
+from devtools.benchlab.chamber_boundary_sections import _rectangle
 from devtools.reference_validator.model import Atom, Box, Model, point
 
 LOCATIONS = study.PROTOCOL_PATH.parent / 'window_localization_v1.json.gz'
@@ -69,6 +71,10 @@ def test_symmetric_tie_is_localized_on_the_entire_closed_span():
         result = study.localize(model, (left, right))
         assert result['position_nm'] == '5/4'
         assert result['possible_nm'] == [['5/4', '5/4']]
+        upper = F(result['area_nm2'][1])
+        for x in (left, right):
+            lower, _ = area_bounds(model, _rectangle(0, x, F(1, 8), F(1, 8)))
+            assert 10 * upper <= 9 * lower
 
 
 def test_reversed_or_empty_brackets_are_rejected():
