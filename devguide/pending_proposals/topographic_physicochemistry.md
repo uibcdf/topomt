@@ -155,6 +155,12 @@ state and selected geometry. They distinguish connected wall patches at
 equal area. Other chemical definitions, polarity, interfaces and viewer
 consumption remain open.
 
+The [ordered group experiment](../DFND/feature_wall_areas.md#ordered-group-annotations)
+tests two explicit polarity scales, their separate references, repeated
+names, missing labels and a changed annotation at fixed support. It
+checks historical and verified reads in BenchLab. Public group
+polarity, atom-level interpretation and molecular transfer remain open.
+
 ## Original proposal delivery
 
 Issue #198 is filed with the scientific scope and staged acceptance above. The

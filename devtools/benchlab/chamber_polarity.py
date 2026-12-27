@@ -1,5 +1,6 @@
 """Test two group scales on synthetic ring labels, without typing a molecule."""
 
+from copy import deepcopy
 from fractions import Fraction as F
 
 import molsysmt as msm
@@ -7,6 +8,7 @@ from molsysmt.native import MolSys
 
 from devtools.benchlab.bounded_feature_ownership import _capture
 from devtools.benchlab.chamber_atom_roles import _tube_model
+from topomt._ackredit import attributed
 
 _WEIGHTS = ('count', 'wall', 'contact')
 
@@ -35,14 +37,7 @@ def _mean(row, scores, weight):
     return lo, hi
 
 
-def _observe(profiles, names, scale):
-    # Each synthetic group names one ring. The four buried atoms have
-    # no assignment. Only original source indices link labels to walls.
-    names = tuple(name.upper() for name in names)
-    source = MolSys(n_atoms=12, n_groups=3)
-    source.topology.atoms['group_index'] = [i // 4 for i in range(12)]
-    source.topology.groups['group_name'] = list(names)
-    known = [i for i, name in enumerate(names) if name not in ('DUM', 'X')]
+def _lookup(source, known, scale):
     values = msm.physchem.get_polarity(
         source,
         element='group',
@@ -54,6 +49,30 @@ def _observe(profiles, names, scale):
     scores = {str(i): F(str(v)) for i, v in zip(known, values, strict=True)}
     if any(v < 0 for v in scores.values()):
         raise ValueError('This control assumes a nonnegative scale')
+    return dict(group_scores=scores)
+
+
+def _group_scores(source, names, scale):
+    if scale not in ('grantham', 'zimmerman'):
+        raise ValueError('Choose a supported group polarity scale')
+    known = [
+        i for i, name in names.items() if name and name.upper() not in ('DUM', 'X')
+    ]
+    if not known:
+        return dict(group_scores={}, scientific_attribution=None)
+    lookup = attributed(f'{scale}_polarity', route='benchlab')(_lookup)
+    return lookup(source, known, scale)
+
+
+def _observe(profiles, names, scale):
+    # Each synthetic group names one ring. The four buried atoms have
+    # no assignment. Only original source indices link labels to walls.
+    names = tuple(name.upper() for name in names)
+    source = MolSys(n_atoms=12, n_groups=3)
+    source.topology.atoms['group_index'] = [i // 4 for i in range(12)]
+    source.topology.groups['group_name'] = list(names)
+    assignment = _group_scores(source, dict(enumerate(names)), scale)
+    scores = assignment['group_scores']
     groups = msm.get(source, element='atom', group_index=True)
     labels = {i: str(g) if str(g) in scores else None for i, g in enumerate(groups)}
     rows = []
@@ -69,6 +88,7 @@ def _observe(profiles, names, scale):
                 scale=scale,
                 ring_names=names,
                 group_scores=scores.copy(),
+                scale_attribution=deepcopy(assignment['scientific_attribution']),
                 mean={w: _mean(row, scores, w) for w in _WEIGHTS},
             )
         )

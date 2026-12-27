@@ -41,6 +41,8 @@ _METHODS = {
     'povme': ('povme', 'povme2'),
     'dfnd': (),  # No published DFND paper exists; cite the executed software.
     'component_analysis': (),
+    'grantham_polarity': ('grantham_polarity',),
+    'zimmerman_polarity': ('zimmerman_polarity',),
     'feature_extent': (),
     'maximum_caliber': ('maximum_caliber',),
     'geometry': (),
@@ -63,6 +65,7 @@ _METHODS = {
     'brandes': ('brandes',),
 }
 _URLS = {
+    'molsysmt': 'https://www.uibcdf.org/molsysmt/',
     'fpocket': 'https://github.com/Discngine/fpocket',
     'pocketeer': 'https://github.com/cch1999/pocketeer',
     'alphaspace2': 'https://github.com/RedesignScience/AlphaSpace2',
@@ -153,6 +156,8 @@ def _references(method: str, route: str, target: str, metadata: dict) -> list[di
 
     producer = _producer()
     software = {
+        'grantham_polarity': 'molsysmt',
+        'zimmerman_polarity': 'molsysmt',
         'biotite_sasa': 'biotite',
         'mdtraj_sasa': 'mdtraj',
         'marching_cubes': 'skimage',
@@ -170,6 +175,7 @@ def _references(method: str, route: str, target: str, metadata: dict) -> list[di
         and observed_version is None
         and software
         in (
+            'molsysmt',
             'numpy',
             'scipy',
             'numba',
@@ -227,6 +233,8 @@ def _references(method: str, route: str, target: str, metadata: dict) -> list[di
                         'brandes',
                         'marching_cubes',
                         'fpocket_druggability',
+                        'grantham_polarity',
+                        'zimmerman_polarity',
                     )
                     else 'software_description'
                 ],

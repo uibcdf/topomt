@@ -1,6 +1,28 @@
 """Offline bibliographic records verified for #157; see devguide/attribution.md."""
 
 ARTICLES = {
+    'grantham_polarity': {
+        'id': 'doi:10.1126/science.185.4154.862',
+        'type': 'article',
+        'title': 'Amino acid difference formula to help explain protein evolution',
+        'authors': ['R. Grantham'],
+        'year': 1974,
+        'journal': 'Science',
+        'volume': '185',
+        'doi': '10.1126/science.185.4154.862',
+        'url': 'https://doi.org/10.1126/science.185.4154.862',
+    },
+    'zimmerman_polarity': {
+        'id': 'doi:10.1016/0022-5193(68)90069-6',
+        'type': 'article',
+        'title': 'The characterization of amino acid sequences in proteins by statistical methods',
+        'authors': ['J. M. Zimmerman', 'N. Eliezer', 'R. Simha'],
+        'year': 1968,
+        'journal': 'Journal of Theoretical Biology',
+        'volume': '21',
+        'doi': '10.1016/0022-5193(68)90069-6',
+        'url': 'https://doi.org/10.1016/0022-5193(68)90069-6',
+    },
     'maximum_caliber': {
         'id': 'doi:10.1103/RevModPhys.85.1115',
         'type': 'article',

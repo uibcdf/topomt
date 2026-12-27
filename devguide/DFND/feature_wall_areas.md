@@ -177,6 +177,65 @@ specific sites. A residue mean cannot answer which atoms donate or
 accept a hydrogen bond. No default polarity, threshold or family change
 follows from these synthetic labels.
 
+## Ordered group annotations
+
+**Control defined before measurement, 26 December 2026.** Use a
+single frame with four equally exposed carbon sites at the alternating
+corners of a cube of side 0.8 nm. Request atoms 10, 7, 4 and 1 of a
+twelve-atom MolSysMT source. Each of the four successive groups owns
+three atoms. Only its middle site contributes. Keep the original
+source indices even when the selection resolves to a different order.
+Give groups 0 through 3 the names ALA, ASP, ALA and DUM. These are
+authored table inputs on a synthetic source.
+
+Symmetry predicts 3/4 known by atom count, wall and contact area.
+The two ALA groups have different indices and each contributes a
+third of the known measure. Expect 49.7/3 with Zimmerman and
+(8.1 + 13 + 8.1)/3 with Grantham. Replace ASP by GLY to obtain a
+known Zimmerman zero without moving the wall. Dropping all names
+must leave the mean undefined. Preserve each assignment independently
+and reject a changed atom map, group identity, reference state or
+selected geometry on a verified read. Reading the historical values
+must never rerun the table lookup.
+
+### Results on the tetrahedral wall
+
+The [mapped experiment](../../devtools/benchlab/mapped_wall_polarity.py)
+uses a real MolSysMT source with authored labels and an explicit frame.
+It applies the [molecular input order](../topography_input_context.md#molecular-atom-order)
+to a selection with hydrogens included. The wall belongs to `PRC-1`.
+The two ALA contributions are original atom 1 of group 0 (ID 101)
+and atom 7 of group 2 (ID 103). The group index identifies a row.
+The residue name chooses the table value. The between-group check
+also assigns two sites to the same group and leaves an unsupported
+group outside the wall. Only wall groups enter the lookup.
+
+| Group names in source order | Model | Known fraction by all three weights | Known mean by all three weights |
+| --- | --- | ---: | ---: |
+| ALA / ASP / ALA / DUM | Zimmerman | 75% | 16.566667 |
+| ALA / ASP / ALA / DUM | Grantham | 75% | 9.733333 |
+| ALA / GLY / ALA / DUM | Zimmerman | 75% | 0 |
+| Missing / dum / X / DUM | Zimmerman requested | 0% | Undefined |
+
+The nonzero intervals enclose the independent means with width
+below $10^{-12}$. Changing ASP to GLY on the same feature preserves
+the recorded coverage, mesh, result and component keys. The
+[checks](../../devtools/tests/test_mapped_wall_polarity.py) round-trip
+a local snapshot, change the returned data and recover the original
+scores and references without another lookup. A verified read checks
+the selected geometry, full reference state and ordered group map,
+including IDs, names and membership. It rejects the exchange of
+identically named groups. A historical read needs none of these
+live inputs. The chemistry describes the supplied annotation at
+capture. Matching geometry cannot authenticate its biological origin.
+
+The [attribution contract](../attribution.md#method-and-route-inventory)
+keeps the selected scale and MolSysMT lookup separate from the wall
+and composition calculations. A wholly unassigned wall has no table
+execution. The source has no biochemical interpretation. A public
+reader still needs molecular controls, including a residue exposing
+different chemical groups and missing or nonstandard annotations.
+
 ## Connected wall patches
 
 The [patch reader](../../topomt/dfnd/wall_patches.py) intersects each
