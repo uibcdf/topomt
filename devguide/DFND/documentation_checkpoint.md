@@ -16,6 +16,18 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Rectangular throats 2026-12-27
+
+At `060b90a1` the [three tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
+show the single-throat registration and the middle extent available
+on a three-room parent. Both paths through the printed Python example
+ran from source. The fresh `topomt-dev` build used Sphinx 9.2.0,
+`make html` with one worker and `-W --keep-going`. The offline check
+counted 619 HTML pages and validated 304,996 local links with notebook
+execution off. The study and protocol links, table, equation and example
+rendered. The two downloads matched the source bytes. This qualifies
+the local BenchLab page and leaves public admission unchanged.
+
 ## Staggered walls 2026-12-27
 
 At `8349049c` the [BenchLab study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)

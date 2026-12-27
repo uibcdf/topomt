@@ -39,7 +39,7 @@ recover. Replaying these records does not qualify a matched comparison.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
-| 1 | Certified axial children, [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms and [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) on each of two staggered arms | Review contractions as arm descriptors. Require independent evidence of one connected extent, its portals and parent relation before widening chamber registration. |
+| 1 | [Held-out axial pair and three-room controls](DFND/registered_axial_chambers.md#a-single-limiting-radius-can-hide-another-throat), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms and [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) on each of two staggered arms | Review how to represent a chamber with two portals and zero original mouths. Keep contraction as a proposed arm descriptor. Wider registration still needs independent support. |
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
 | 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
@@ -127,6 +127,15 @@ successive area bounds resolve the direction of narrowing even when
 the position remains an interval. Both geometries admit the same four
 alternative boundaries on the parent Channel. Use these cases to
 guard against turning a local descriptor into an ownership decision.
+
+The [rectangular tubes](../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
+complete the held-out check for the single-throat axial pair. They
+also distinguish a unique limiting passage from a unique two-room
+decomposition. The three-room measurements stay on the Channel.
+For deliveries 1 and 3, review the
+[axial proposal](DFND/registered_axial_chambers.md#proposed-extension-for-review)
+before expanding the scope of `part_of`. The nonaxial and subpocket
+questions retain separate qualification.
 
 For delivery 3, the
 [snapshot guard](../tests/test_feature_chamber_evaluation.py) now

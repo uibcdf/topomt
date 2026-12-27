@@ -52,6 +52,56 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 three rectangular tubes
+
+The [reserved axial controls](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
+complete the held-out check for two certified children under
+[#179](https://git.uibcdf.org/MolI/topomt/issues/179) and
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The geometry and
+predictions are in `80027204`, the independent reference in `79473919`
+and both strict backend checks and the reader example in `060b90a1`.
+The [tests](../../tests/test_rectangular_throats.py) cover all 19
+geometry and radius combinations, including exact contact.
+
+At a probe radius of 1.5234375 Å, the single throat at 0.625 Å gives
+two registered Chambers of 0.894138 and 0.298936 Å³. The two three-room
+tubes have tied or unequal throats. Both retain the center on the
+Channel with a measured extent, without registering a pair. At a
+radius of 1.640625 Å, both exclude the midpoint, yet the unequal
+tube retains an enclosed middle room. Follow the component as well
+as its witnesses. The public replay of the two staggered arms matched
+all four frozen alternatives on each backend.
+
+**Next, in order.**
+
+1. Review the [axial proposal](registered_axial_chambers.md#proposed-extension-for-review)
+   with the maintainer before changing registration. Study the joint
+   chain of certified throats on the parent. A middle room requires
+   two internal portals, no original exterior mouth and a connected
+   support clipped on both sides. Preserve the two-child API.
+2. Retain the [staggered controls](#27-december-2026-staggered-walls-and-competing-chamber-extents)
+   for ambiguous nonaxial supports. Review directional area change as
+   an arm descriptor separately. The single-throat result gives no
+   general boundary rule for a branched channel or a subpocket.
+3. Continue the held-out wet family review, boundary atom and mixed
+   relation checks and the [synthetic inventory reconciliation](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+   before new protein studies and third-party comparisons.
+
+**Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
+idle-priority CPU, one numerical thread and 3 GiB address limit.
+The independent calculation took 19.25 s (144,172 KiB peak RSS).
+The full paired study took 36.16 s (180,048 KiB). The staggered
+public replay using frozen reference bounds took 42.14 s (203,148 KiB).
+The isolated Rust build used the same recipe and SHA-256 as the
+staggered study. The two study files passed 21 tests. The axial,
+registry, contact and reader selection passed another 54 tests with
+both backends available. Repository Ruff and formatting, bounded mypy
+and the three-file type check passed. See the
+[HTML verification](documentation_checkpoint.md#rectangular-throats-2026-12-27).
+Static delivery 1 remains open beyond the axial pair. The two plan
+counters are unchanged. Full-suite, installed-package, remote CI
+and publication checks remain separate.
+
 ### 27 December 2026 staggered walls and competing chamber extents
 
 The [two-plane transfer](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)
@@ -75,23 +125,10 @@ space. The registered Channel keeps all four extents. Replaying
 the earlier repeated and widened apertures with the revised Python
 test helper reproduced the two archived public results exactly.
 
-**Next, in order.**
-
-1. Review the proposed directional area descriptor with the maintainer.
-   Keep the probe, path, direction, section size, search intervals and
-   neighboring area bounds together. Distinguish it from the limiting
-   radius along the path. Both remain measurements in BenchLab.
-2. For static delivery 1 under [#38](https://git.uibcdf.org/MolI/topomt/issues/38),
-   require a held-out case with a unique independently justified
-   connected extent before widening child registration. Check its
-   portals, volume, `part_of` relation and readback by feature ID.
-   Replay the four competing cuts here as the ambiguity control.
-   A preferred section for one measurement cannot resolve ownership
-   by itself. Discuss any change to DFND or admission first.
-3. Continue family, atom support and mixed-relation checks against the
-   [static handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   Reconcile synthetic inputs and BenchLab units before starting new
-   protein characterization or matched third-party work.
+Keep the probe, path, direction, section size, search intervals and
+neighboring area bounds together for review as an arm descriptor.
+The [held-out axial study](#27-december-2026-three-rectangular-tubes)
+now includes the public replay of these alternatives.
 
 **Local evidence.** On Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull,
 one idle-priority CPU and a 3 GiB address limit, predictions took

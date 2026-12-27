@@ -2099,3 +2099,16 @@ survive every choice. Keep the direction of narrowing as a proposed
 arm descriptor pending review. For wider admission under
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38), check a
 uniquely supported extent and replay these competing alternatives.
+
+## One limiting passage and three rooms, 2026-12-27
+
+The [reserved tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
+verify asymmetric containment on the single-throat control. The
+[guard](../../tests/test_rectangular_throats.py) checks the two
+distinct child IDs, shared portal, independent volumes and wall
+assignments. The two four-ring controls retain a middle measurement
+on the parent even when the tightest throat is unique. The public
+queries on both staggered arms reproduced the original four alternatives
+with both backends. Review the [incidence proposal](../DFND/registered_axial_chambers.md#proposed-extension-for-review)
+under [#38](https://git.uibcdf.org/MolI/topomt/issues/38) before
+expanding axial registration. The general nonaxial boundary remains open.

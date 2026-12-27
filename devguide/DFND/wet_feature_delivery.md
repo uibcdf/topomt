@@ -886,6 +886,12 @@ their `part_of` relations. Selection of a general chamber boundary remains
 a scientific qualification question for nonaxial and multiply connected
 parents.
 
+The [rectangular controls](registered_axial_chambers.md#a-single-limiting-radius-can-hide-another-throat)
+recover a held-out registered pair, then expose a third room with
+zero exterior mouths. That room is measurable between two portals
+on the parent. Keep this distinction in readback and in the review
+of the proposed extension to several axial throats.
+
 Test the relation endpoints, direction and permitted multiplicity.
 Shared atom support and overlapping sweeps do not establish containment
 or access. Preserve source atoms, units and provenance. Test filtering,

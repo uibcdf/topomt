@@ -90,6 +90,7 @@ The shifted control breaks that symmetry.
 | Control | Accepted interpretation |
 | --- | --- |
 | [Both matched-ring meshes](axial_chamber_motifs.md) | Two admitted chambers, each with 7.92382 Å³ and one terminal opening at 2.15 Å. The free interior portal is 0.00320951 Å². The buried-atom mesh has a native region contributing volume to both disjoint halves. |
+| [Rectangular tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md) | One interior throat gives two registered children of different sizes. Tied and unequal pairs give three cores and a measured middle extent on the parent. The operation for a pair declines both. |
 | [Curved tube](physical_section_partition.md#verify-against-a-separate-construction) | Three independently verified separating planes with clipped connectivity and original mouth assignment. Alternative plane locations remain visible. |
 | [Four-window chamber and returning arm](joint_physical_partition.md) | The supplied windows define a 16.55509 Å³ central volume at 0.9375 Å, verified independently. In the return control, blocking one of two portals leaves a single surviving connected piece incident on both original mouths. |
 
@@ -100,6 +101,88 @@ requires a criterion for choosing the chamber boundaries and checking their
 extent on a held-out geometry. The [chamber reader](../../docs/content/user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts)
 reports the bounded extent and preserves distinct alternatives on the original
 Channel.
+
+## A single limiting radius can hide another throat
+
+**27 December 2026 · [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).** The
+[reserved tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats_protocol.md)
+use a 3–4–5 rectangle in the transverse plane. A maximum-clearance
+crossing of any interior ring must pass through its center. The
+single-throat control has one interior capacity minimum and two
+peaks. Perpendicular sectioning through that minimum defines the
+unique pair within this axial model. A fixed-probe partition alone
+would admit other separating planes.
+
+The [reference](../../devtools/benchlab/rectangular_throats.py)
+clips the original all-atom model into consecutive boxes and checks
+each connected volume. At a given plane all disks at the same corner
+are concentric, so only the largest radius `R` matters. In one
+quadrant put the origin at that corner and denote the half-sides by
+`a` and `b`. The free area there is the integral of
+`b − sqrt(R² − y²)` from `sqrt(R² − b²)` to `a`. The code bounds
+the arc angle using the cross product and dot product of its endpoint
+vectors. This calculation uses neither DFN faces nor portal membership.
+
+The [receiver](../../devtools/benchlab/rectangular_registration.py)
+compares each box with its joint partition by exterior incidence,
+checks each portal with the strict section integral and recovers
+the intact Channel volume. It checks both registered volumes, the
+shared portal, original mouths, cut supports and per-site contacts
+after a trusted snapshot round trip. In this fixture each room
+has eight lining atoms and the four throat atoms contribute to both.
+The registration is repeatable with a different active length unit.
+
+Both the single tube and the unequal tube have their tightest passage
+at 0.625 Å. Only the single tube has two capacity peaks. For the
+other tube, follow the probe **down** in radius. The central core
+first joins the west core through the wider throat at the 1.6015625 Å
+threshold. The east core joins at 1.5625 Å. A cut at the minimum
+alone would merge the first two rooms. In the tied tube both internal
+joins share the 1.5625 Å threshold and both incidences survive. Passage
+requires a radius strictly below the corresponding threshold.
+An outward binary64 bracket verifies each transition. The independent
+and DFND sweeps also check the exact contact radius.
+
+### Proposed extension for review
+
+Keep the existing two-child operation and its return contract. A
+separate study can first recover a chain of rooms from the captured
+parent, before making any registration decision. This is a proposal
+for the axial scope only.
+
+1. Use all certified interior minima, ordered along the opening chord.
+   Cut them jointly at the captured probe. Require a simple chain
+   with one connected part per peak, one peak per part and exactly
+   one positive-area portal between each pair of consecutive parts.
+   Resolve the original terminal openings by their supports. Reject
+   extra paths, bypasses, vanished portals and partial assignments.
+2. Retain one `part_of` relation per chamber to its channel. Keep
+   exterior incidence and internal portals separate. Each terminal
+   room owns one exterior incidence and one internal portal. A middle
+   room has **zero exterior incidences and two internal portals**.
+   Both neighbors must refer to the same physical portal with opposite
+   orientations. Keep simultaneous capacity joins and their two
+   incidences independent of any ordering chosen for display.
+3. The present [PartOf record](../../topomt/topography/relations.py)
+   requires one mouth and one portal. The current
+   [clip](../../topomt/dfnd/feature_axial_chambers.py) uses a single
+   oriented half-space. A middle room needs both bounding half-spaces,
+   its connected support and its own key. Review a compatible relation
+   representation with the maintainer before changing either contract.
+4. Check conservation per wet region and for the parent, including
+   regions split across cuts. Recompute the wall patches, contactable
+   atoms and limiting contacts on each clipped support. Keep the
+   artificial section planes out of the atomic wall area. Require
+   complete readback by feature ID after rename, snapshot, source
+   reordering and unit changes. Admit all children atomically or
+   keep the measurement and reason on the parent.
+5. Replay the two four-ring controls and a further held-out chain,
+   the original two-room capture and the
+   [four competing cuts](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md).
+   Keep broader admission pending separate evidence for curved and
+   branching passages. Directional area changes alone cannot select
+   a unique boundary for those cases.
 
 ## Catalogue review
 
