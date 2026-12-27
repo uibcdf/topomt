@@ -2086,6 +2086,16 @@ tie at half a step. The [interval follow-up](../../docs/content/benchlab/synthet
 recovers 52 positions at each of three offsets while preserving both
 repeated patterns and the reopening abstention. See the
 [arc and interval controls](../../tests/test_window_localization.py).
-Retain both extents on the parent. Review the role of the contraction
-descriptor and test a staggered wall before broader admission under
-[#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+Retain both extents on the parent.
+
+## Staggered wall transfer, 2026-12-27
+
+In the [two-plane experiment](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)
+all six search intervals contain the independent area minimum and
+exclude the two positions of tightest axial fit. The [guard](../../tests/test_staggered_window.py)
+checks each of four public extents against its own reference volume
+in both arms and both strict backends. The four original outlets
+survive every choice. Keep the direction of narrowing as a proposed
+arm descriptor pending review. For wider admission under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38), check a
+uniquely supported extent and replay these competing alternatives.

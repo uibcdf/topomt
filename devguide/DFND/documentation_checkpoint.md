@@ -16,6 +16,19 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Staggered walls 2026-12-27
+
+At `8349049c` the [BenchLab study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)
+compares the independently derived minimum of free section area,
+the limiting sphere radius along the axis and four competing volumes.
+A fresh single-worker `make html` in `topomt-dev` with Sphinx 9.2.0
+and `-W --keep-going` passed. With notebooks disabled, the offline
+site check counted 617 HTML pages and validated 302,806 local links.
+The generated page includes the equations, reference volume and
+protocol link. The case index links to the study. All three downloads
+matched their source bytes. This check covers the local documentation.
+The public operators and registration rules are unchanged.
+
 ## Interval localization 2026-12-27
 
 At `f4b37578` the [interval search](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)

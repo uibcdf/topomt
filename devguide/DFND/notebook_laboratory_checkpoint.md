@@ -52,6 +52,60 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 staggered walls and competing chamber extents
+
+The [two-plane transfer](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) is complete
+for both reserved arms. See the protocol in `902f8e73`, frozen predictions
+in `4ed4d626`, checked partitions in `edb83faf` and study in `8349049c`.
+Three search offsets on each arm retain a location interval containing
+the independent area minimum at 12.5 Å. Each interval excludes both
+planes where a sphere on the supplied axis fits most tightly. The
+area comparison alone supports continued narrowing in one arm and
+excludes it in the other. Keep the position interval in the search
+result. The analytic proof uses the symmetry of this particular fixture.
+
+The [guard](../../tests/test_staggered_window.py) checks the area,
+the four paths and the assignment of the original outlets. On both
+geometries the independent checker, the two strict DFND backends and
+the public query agree for four distinct cuts. The reference volume
+is 47.94191 Å³ at the construction plane. The three local cuts span
+0.31000 Å³ and including the early cut gives 15.47178 Å³ of disputed
+space. The registered Channel keeps all four extents. Replaying
+the earlier repeated and widened apertures with the revised Python
+test helper reproduced the two archived public results exactly.
+
+**Next, in order.**
+
+1. Review the proposed directional area descriptor with the maintainer.
+   Keep the probe, path, direction, section size, search intervals and
+   neighboring area bounds together. Distinguish it from the limiting
+   radius along the path. Both remain measurements in BenchLab.
+2. For static delivery 1 under [#38](https://git.uibcdf.org/MolI/topomt/issues/38),
+   require a held-out case with a unique independently justified
+   connected extent before widening child registration. Check its
+   portals, volume, `part_of` relation and readback by feature ID.
+   Replay the four competing cuts here as the ambiguity control.
+   A preferred section for one measurement cannot resolve ownership
+   by itself. Discuss any change to DFND or admission first.
+3. Continue family, atom support and mixed-relation checks against the
+   [static handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   Reconcile synthetic inputs and BenchLab units before starting new
+   protein characterization or matched third-party work.
+
+**Local evidence.** On Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull,
+one idle-priority CPU and a 3 GiB address limit, predictions took
+24.08 s (164,864 KiB peak RSS). The two paired Python and Rust checks
+took 180.46 s (207,340 KiB) and 174.44 s (208,436 KiB) respectively
+for the contracting and reopening arms. The offline locked release
+build of `devtools/benchlab/rust_clipping` with `extension-module`
+had SHA-256 `5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+All 93 targeted tests, Ruff, formatting, bounded Topography mypy
+and the three-file type check passed. See the
+[local HTML check](documentation_checkpoint.md#staggered-walls-2026-12-27).
+Both plan counters are unchanged. Full-suite, installed, remote CI
+and publication checks remain separate.
+
 ### 27 December 2026 locating sections between samples
 
 The [interval study](../../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md)
@@ -72,24 +126,8 @@ volume contrast at identical positions on the same inputs. The
 [checked partitions](#27-december-2026-nested-chamber-boundaries)
 and competing public extents remain unchanged.
 
-**Next, in order.**
-
-1. Review the meaning of a contraction with the maintainer before
-   changing DFND or admission under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
-   The recommended scope is a descriptor on a supplied Channel arm.
-   Record the direction, probe, section support, positions or remaining
-   intervals and the neighboring area bounds. Keep the descriptor in
-   BenchLab pending that review. The same local minimum can accompany
-   different downstream behavior and two physically admissible cuts.
-2. For a wider transfer, use a new arm with staggered, noncoplanar
-   wall atoms and an independently specified chamber. Require an
-   interval containing the reference or an explicit unresolved result.
-   Compare all supported extents against the parent and the independent
-   volume checker. Keep the repeated and reopening controls.
-3. Continue family, atom support and mixed-relation checks against the
-   [static handoff criteria](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   Reconcile synthetic inputs and BenchLab units before starting new
-   protein characterization or matched third-party work.
+The [staggered wall study](#27-december-2026-staggered-walls-and-competing-chamber-extents)
+extends the interval check to a pair of noncoplanar geometries.
 
 **Local evidence.** On Ixtlilton, `MolI_dev@3.14`, one idle-priority
 CPU and a 3 GiB address limit, the location pass took 48.18 s wall
