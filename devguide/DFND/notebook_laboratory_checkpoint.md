@@ -52,6 +52,17 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 fixed space and reach by multiple pockets
+
+The [study](fixed_space_pose_study.md) uses the controls in `98a69b92`
+to test a spatial measure for [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+In the tube a fully reached sphere overlaps 0.664184 Å³ of dry cells
+after adding buried sites. At 1.4 Å each midplane ball splits 50/50
+by space. Both pockets can reach one ball and neither can reach
+the other. The 52 directed tests passed.
+The public G3 measure, feature registration and DFND rules are unchanged.
+Full-suite, release and molecular validation remain separate.
+
 ### 26 December 2026 chamber occupancy, repeated poses and group polarity
 
 This extends [delivery 5 of the static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
@@ -78,11 +89,11 @@ the same wet and dry rules, promotion policy and original measurements.
    residue names, missing labels and an unchanged wall after a group
    edit. Carry the explicit scale, weights, state, references and
    historical versus verified reads through the same feature ID.
-2. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) decide
-   which spatial support should be held fixed for comparisons between
-   meshes. Use the two buried-site half-boxes to require invariance
-   of a separate fixed-domain observable. Keep the resident definition
-   available and retain abstention for competing supports.
+2. Review the [three questions](fixed_space_pose_study.md#which-question-does-the-user-want-to-answer)
+   under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) before
+   changing public semantics. The half-box comparison is complete.
+   For pose attribution, test the four-ball partition then a partial
+   intersection with a known cap. Keep unresolved volume visible.
 3. Test [route-local annotation](../provider_observations.md#where-does-the-limiting-chemistry-occur)
    on rejoining and blind arms. Keep the route objective and endpoints
    fixed and test ownership when resampling a path. Continue the

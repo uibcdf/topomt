@@ -186,6 +186,12 @@ verify a separate common spatial support before comparing. Keep the
 resident observable identifiable. A half-box is a control for this tube.
 It supplies no general rule for assigning dry void space to a pocket.
 
+The [fixed-window study](fixed_space_pose_study.md#tube-results)
+checks this distinction for both the denominator and a sphere near
+the wall. Its [two-pocket control](fixed_space_pose_study.md#does-a-partition-in-space-identify-the-pocket)
+also separates a spatial fraction from reach by either probe body.
+These are developer controls for the choice of observable.
+
 Use `allow_shared_carriers=False` for a parent requiring exclusive
 carriers. At 1.4 Å both `separated_gates` pockets then report
 `unsupported` with the two shared IDs and retain contacts. A chamber

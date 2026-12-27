@@ -133,6 +133,12 @@ width used in the guide passes for overlap and fails for the union.
 At 1.00 Å the single parent's zero overlap follows from selection.
 At 1.60 Å it is a geometric result for two separate parents.
 
+The [four-ball control](fixed_space_pose_study.md#does-a-partition-in-space-identify-the-pocket)
+compares the two-parent sweep with the spatial placement of a fixed
+pose. Independent inclusions and exclusions give 75% reach at 1.40 Å
+and 50% at 1.60 Å. The public reader above reports the probe sweep
+without any pose input.
+
 ## Checks and handoff
 
 * Python and Rust supply the same gate decisions at depth 6 for
