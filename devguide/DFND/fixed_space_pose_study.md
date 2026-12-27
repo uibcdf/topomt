@@ -217,7 +217,9 @@ not yet integrate a general pose against several sweeps.
 
 The [pose reach study](pose_reach_study.md#results) now answers the
 third question for the four-ball control and two partial intersections.
-It retains an explicit unresolved outcome at a limited budget. A
+The [joint bounds](pose_reach_mixed.md#results) also cover simultaneous
+partial reach by three pockets with shared and unreached portions.
+They retain an explicit unresolved outcome at a limited budget. A
 public method needs a separate decision under
 [#39](https://git.uibcdf.org/MolI/topomt/issues/39). Keep automatic
 ownership and subpocket ranking pending.

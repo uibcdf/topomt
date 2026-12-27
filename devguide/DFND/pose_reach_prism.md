@@ -156,13 +156,14 @@ of the opt-in estimator after capture.
 | Lower | 0.01340085 | 0.01340085 | 3.60 × 10⁻¹² or less | 4.445 |
 | Lower with clash | 0.01340085 | 0.01340085 | 2.46 × 10⁻¹² or less | 8.749 |
 
-**Decision.** Keep this option in BenchLab. A follow-up at
+**Scope of the directional proof.** Keep this option in BenchLab. A follow-up at
 $z=43/512$ nm has both a triple-covered neighborhood and an unreached
 neighborhood. Strict inequalities at opposite poles prove both.
 Neither disjointness test applies. The zero-cut calculation leaves
 the entire class budget unresolved even though it bounds individual
-hits and the union. Preserve this negative control when studying
-intersection bounds for mixed overlap and larger poses.
+hits and the union. The [joint intersection study](pose_reach_mixed.md#results)
+retains this negative control and resolves all eight classes with
+the additional option, including two longer poses.
 
 ## Batch memory on Ixtlilton
 

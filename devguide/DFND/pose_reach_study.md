@@ -336,14 +336,17 @@ for batch in (True,True,False,False,True):
 ## Scope and decision
 
 Keep this as a developer measurement under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
-The [three partial owners](pose_reach_prism.md#measurements) now have
-controls with and without a clash, a mixed-overlap case that remains
-unresolved and a [small batch memory check](pose_reach_prism.md#batch-memory-on-ixtlilton).
-The partial controls use small test balls to isolate a boundary, and
-the tube tests a larger ball with full coverage. Before considering a
-public reader, test mixed overlap and larger aligned poses. Retain both
-the individual and exclusive views. Keep refinement limits visible
-and verify uncertainty when the requested budget cannot be reached.
+The [three partial owners](pose_reach_prism.md#measurements) have
+controls with and without a clash and a [small batch memory check](pose_reach_prism.md#batch-memory-on-ixtlilton).
+The original intermediate pose remains unresolved with directional
+checks alone. The [joint calculation](pose_reach_mixed.md#results)
+recovers its eight owner sets and their volumes in aligned chains of
+five and seventeen spheres. On the shifted asymmetric gates, joint
+integration at depth zero recovers the two-cap answer. A zero budget
+still returns `unresolved` in the mixed prism control.
+The [bent control](pose_reach_mixed.md#result-of-the-transfer) combines
+partial reach, a clash and a half-window. The [delivery decision](pose_reach_mixed.md#delivery-decision)
+retains the marginal and exclusive views for the package implementation.
 
 The same pose can have fixed spatial occupancy and different probe
 reach. These measurements give no ligand path, energetic preference,

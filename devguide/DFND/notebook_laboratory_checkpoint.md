@@ -52,6 +52,57 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 simultaneous partial reach on aligned poses
+
+`b656c5e1` advances static delivery 5 under
+[#39](https://git.uibcdf.org/MolI/topomt/issues/39). The
+[joint intersection bounds](pose_reach_mixed.md#direct-bounds-on-joint-reach)
+are optional in BenchLab. They keep the original directional-only
+negative control. The registered wet features, the public G3 occupancy
+calculation and the stage counts above are unchanged.
+
+* The intermediate prism at `43/512` nm has all eight classes. Of
+  the single sphere, 21.56960% is reached by all three pockets and
+  18.68282% by none. The [complementary reference](pose_reach_mixed.md#complementary-calculation)
+  computes misses independently of DFND cloud construction and shares
+  the bounded face integral. Projecting to two owners, clipping to half
+  the pose and tightening the budget all retain their expected meanings.
+* [Five and seventeen overlapping balls](pose_reach_mixed.md#results)
+  meet the original precision at zero target cuts. The compact chain
+  required more joint calculations than the long one. Keep the upper
+  limit of three partial owners per piece for this experiment.
+* `a5de8069` · A [bent pose with unequal radii](pose_reach_mixed.md#result-of-the-transfer)
+  separates exterior, clash, reached and unreached portions. A local
+  four-source test retains accurate marginals while leaving the joint
+  distribution unresolved.
+
+**Next, in order.**
+
+1. Under #39, implement the [optional pose reach query](pose_reach_mixed.md#delivery-decision)
+   in the package. Start with a strict shared-face capture, its selected
+   wet parents and an aligned pose. Preserve the difference between
+   geometric reach and resident occupancy. Compare to the gates and
+   the mixed prism before public use.
+2. Return to the remaining synthetic family, support and assignment
+   checks in the [static plan](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
+   The molecular and matched third-party work follows those checks.
+
+**Checks.** Ixtlilton in `MolI_dev@3.14`, one idle-priority CPU,
+one numerical thread per library and 3 GiB address limit. At the first
+revision, 9 mixed controls passed in 129.62 s (195,712 KiB peak)
+and 35 previous controls in 117.95 s (310,176 KiB peak). The two
+additional tests (`-k 'bent or four_partial'`) passed separately in
+22.88 s (192,684 KiB peak). Ruff, formatting, the bounded Topography
+mypy project and four changed Python files passed. Full-suite, package,
+remote CI and release checks remain separate under
+[#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
+```bash
+python -B -m pytest --receptor=llm devtools/tests/test_pose_mixed.py
+python -B -m pytest --receptor=llm devtools/tests/test_pose_reach.py \
+  devtools/tests/test_pose_prism.py devtools/tests/test_fixed_pose_space.py
+```
+
 ### 26 December 2026 public route composition and mixed residues
 
 Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) the static
@@ -73,16 +124,8 @@ does not change the completed stage counts or open a protein study.
   Keep group polarity in BenchLab until the model and assignment
   contract are ready for public use.
 
-**Next, in order.**
-
-1. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39), tighten
-   the [intermediate prism](pose_reach_prism.md#measurements) bounds
-   at `43/512` nm. Keep positive triple and unreached volumes possible.
-   Test larger aligned poses before deciding on a public reader.
-2. Reconcile the synthetic cases and remaining family, support and
-   assignment questions with the [static plan](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins).
-   Continue to reserve the matched third-party and blind cryptic-pocket
-   comparisons for the molecular phase.
+The [joint pose study](#26-december-2026-simultaneous-partial-reach-on-aligned-poses)
+above records the next handoff.
 
 **Checks.** Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU, one
 numerical thread per library and a 3 GiB address limit. The commands
@@ -117,8 +160,9 @@ these are delivery 5 controls. The stage counts above are unchanged.
 * `33a021ea` and `f17e300b` · [#39 three partial pockets](pose_reach_prism.md#measurements).
   The new directional test is optional in BenchLab. All eight owner
   classes meet the frozen budget at the upper and lower positions,
-  including a clash at the lower position. The intermediate pose
-  remains unresolved. [Small batches](pose_reach_prism.md#batch-memory-on-ixtlilton)
+  including a clash at the lower position. The intermediate pose needs
+  the [additional joint proof](pose_reach_mixed.md#results).
+  [Small batches](pose_reach_prism.md#batch-memory-on-ixtlilton)
   of up to eight poses matched separate results exactly.
 
 The [public route review](#26-december-2026-public-route-composition-and-mixed-residues)
