@@ -336,10 +336,12 @@ for batch in (True,True,False,False,True):
 ## Scope and decision
 
 Keep this as a developer measurement under [#39](https://git.uibcdf.org/MolI/topomt/issues/39).
+The [three partial owners](pose_reach_prism.md#measurements) now have
+controls with and without a clash, a mixed-overlap case that remains
+unresolved and a [small batch memory check](pose_reach_prism.md#batch-memory-on-ixtlilton).
 The partial controls use small test balls to isolate a boundary, and
 the tube tests a larger ball with full coverage. Before considering a
-public reader, test three partial owners, a wider range of aligned
-pose sizes and cases with both clash and partial reach. Retain both
+public reader, test mixed overlap and larger aligned poses. Retain both
 the individual and exclusive views. Keep refinement limits visible
 and verify uncertainty when the requested budget cannot be reached.
 

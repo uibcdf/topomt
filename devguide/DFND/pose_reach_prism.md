@@ -87,3 +87,163 @@ while evaluating and retaining all results. Compare batch and separate
 calls, including an exact check of the returned records. Keep repeated
 poses distinct. Start with one, four and eight poses and increase only
 if the measurements and host pressure permit.
+
+## A second proof using directions
+
+The [estimator](../../devtools/benchlab/pose_reach.py) can now opt in
+with `use_cap_bounds=True`. The default preserves the previous study.
+For each partially covering owner the existing source calculation bounds
+its sweep on this piece between two balls of radii $l_i,h_i$ with the same
+trial center $w_i$. Use the **outer** radius for hits and the **inner**
+one for misses. The following test uses neither the prism planes nor
+the midpoint argument of the [independent reference](../../devtools/tests/test_pose_prism.py).
+
+Write $v_i=w_i-q$, $d_i^2=v_i\cdot v_i$ and $y=q+su$ with $|u|=1$
+and $0<s\le t$. The center itself has zero volume.
+
+| Event | Necessary projection | Requirement |
+| --- | --- | --- |
+| Hit | $v_i\cdot u\ge(d_i^2-h_i^2+s^2)/(2s)$ | $d_i^2-h_i^2\ge t^2$ |
+| Miss | $-v_i\cdot u\ge(l_i^2-d_i^2-s^2)/(2s)$ | $l_i^2-d_i^2\ge t^2$ |
+
+Under the stated requirements the projection bound decreases with $s$
+and stays nonnegative. Denote its value at $t$ by $a_i$. If two events
+of the same kind occur in the same direction, decomposing both vectors
+along $u$ and perpendicular to it gives
+
+$$
+v_i\cdot v_j\ge a_i a_j -
+\sqrt{(d_i^2-a_i^2)(d_j^2-a_j^2)}.
+$$
+
+Exclude the pair only after checking the sign and a strict squared
+inequality with rational arithmetic. Require all possible owners to
+participate and every pair to separate. Otherwise retain earlier bounds.
+Disjoint hits give singleton volumes. Disjoint misses assign each missed
+part to exactly the other owners. The marginal bounds already give the
+lower bound on the all-owner part. This proof also applies to the
+clipped pieces of a pose power diagram. Requested cuts still run and
+intersect their bounds with these. A clash can only belong to the
+unreached class before restriction to occupied space.
+
+## Measurements
+
+On `f17e300b` with no cuts, all three cases satisfy the frozen
+$10^{-8}$ tolerance. Entries are percentages of the **whole** pose,
+rounded independently. Shared counts each point with two or more
+owners once. The triple is included in shared.
+
+| Pose | Reached | Shared | Triple | Unreached and free | Clash |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Upper | 100 | 100 | 97.044871 | 0 | 0 |
+| Lower | 2.142041 | 0 | 0 | 97.857959 | 0 |
+| Lower with clash | 2.142041 | 0 | 0 | 73.541553 | 24.316406 |
+
+In sector order the upper pair-only parts, indexed by the missing
+owner, are 0.189940%, 1.382595% and 1.382595%. The two lower poses
+have the same three single-owner contributions of 1.471998%, 0.335021%
+and 0.335021%. The extra atom changes the feature IDs. The three anchor
+matches change from `POC-1, POC-3, POC-4` to `POC-1, POC-4, POC-2`.
+
+The common unresolved upper budget below is a **fraction** of the
+whole pose. Earlier bounds contained the reference but exceeded the
+tolerance. Times in the last column are individual CPU observations
+of the opt-in estimator after capture.
+
+| Pose | Original, no cuts | Original, one cut | Directional, no cuts | CPU s |
+| --- | ---: | ---: | ---: | ---: |
+| Upper | 0.02955129 | 0.00379879 | 4.48 × 10⁻¹² or less | 4.262 |
+| Lower | 0.01340085 | 0.01340085 | 3.60 × 10⁻¹² or less | 4.445 |
+| Lower with clash | 0.01340085 | 0.01340085 | 2.46 × 10⁻¹² or less | 8.749 |
+
+**Decision.** Keep this option in BenchLab. A follow-up at
+$z=43/512$ nm has both a triple-covered neighborhood and an unreached
+neighborhood. Strict inequalities at opposite poles prove both.
+Neither disjointness test applies. The zero-cut calculation leaves
+the entire class budget unresolved even though it bounds individual
+hits and the union. Preserve this negative control when studying
+intersection bounds for mixed overlap and larger poses.
+
+## Batch memory on Ixtlilton
+
+Use `MolI_dev@3.14`, SciPy/Qhull and Python DFND. Run the script
+below on one idle-priority CPU with one numerical thread per library,
+3 GiB address limit and the directional check on with one target cut.
+Each row uses a fresh process. A sleeping observer shares its CPU,
+sampling Linux `smaps_rollup` about every 50 ms and once at completion.
+The CPU cost includes this observer. The separate process high-water
+counter includes startup. The equality replay starts after recording
+both measurements. All six comparisons were equal, including repeated
+poses in order.
+
+| Poses | Calls | After capture KiB | Highest sampled KiB | Increase KiB | Process peak KiB | CPU s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Separate | 291504 | 291636 | 132 | 291632 | 0.393 |
+| 1 | Batch | 291636 | 291772 | 136 | 291816 | 0.410 |
+| 4 | Separate | 291520 | 292200 | 680 | 292196 | 2.683 |
+| 4 | Batch | 291512 | 292216 | 704 | 292192 | 1.800 |
+| 8 | Separate | 291624 | 292472 | 848 | 292380 | 5.279 |
+| 8 | Batch | 291536 | 292376 | 840 | 292356 | 2.750 |
+
+The Linux counters use different accounting and can disagree by a
+few pages. Sampling can miss short peaks. With one run per cell and
+similar increases at eight poses, no memory advantage is established.
+The batch retains all clipped targets. Do not extrapolate to larger
+ligands, more owners or protein captures.
+
+```bash
+set -e
+for n in 1 4 8; do
+  for mode in separate batch; do
+    python -B - "$n" "$mode" <<'PY'
+from fractions import Fraction as F
+from gc import collect
+from resource import getrusage, RUSAGE_SELF
+from sys import argv
+from threading import Event, Thread
+from time import process_time
+from devtools.benchlab.pose_reach import measure_pose_batch, measure_pose_reach
+from devtools.reference_validator.model import Atom, point
+from devtools.tests.test_pose_reach import _case, _four
+
+def rss():
+    with open('/proc/self/smaps_rollup') as stream:
+        return next(int(line.split()[1]) for line in stream if line.startswith('Rss:'))
+
+def observe():
+    while not done.wait(0.05):
+        samples.append(rss())
+
+model, topo, left, right = _case(False, asymmetric=True)
+inputs = topo, (left, right), model
+t = F(1, 128)
+pair = tuple(Atom(i, point(((2+i)*t, 0, F(11,64))), t) for i in range(2))
+panel = (_four()[:1], _four()[1:2], _four(), pair)
+poses = tuple(panel[i%4] for i in range(int(argv[1])))
+def run(mode):
+    if mode == 'batch':
+        return measure_pose_batch(*inputs, poses, use_cap_bounds=True)
+    return tuple(measure_pose_reach(*inputs, pose, use_cap_bounds=True) for pose in poses)
+
+done = Event()
+samples = []
+monitor = Thread(target=observe)
+collect()
+monitor.start()
+baseline = rss()
+cpu = process_time()
+try:
+    rows = run(argv[2])
+finally:
+    cost = process_time() - cpu
+    samples.append(rss())
+    done.set()
+    monitor.join()
+high = getrusage(RUSAGE_SELF).ru_maxrss
+assert rows == run('separate' if argv[2] == 'batch' else 'batch')
+print(len(rows), argv[2], baseline, max(samples), max(samples)-baseline,
+      high, round(cost,3), len(samples), flush=True)
+PY
+  done
+done
+```

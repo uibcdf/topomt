@@ -52,6 +52,62 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 paired access and simultaneous partial reach
+
+Under the [static handoff](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+these are delivery 5 controls. The stage counts above are unchanged.
+
+* `e0514006` · [#204 paired access](../pending_proposals/paired_site_access.md).
+  The existing public `shared_faces` and `get_probe_access_profile`
+  operations recover direct partner occlusion, persistent receptor
+  closure and a remote control. The example keeps the two-sided cleft,
+  unresolved matches and parent edges of the branched series. Carry
+  its procedure to 3PGF after specifying the mapped site in the
+  molecular phase. No protein result has been inferred.
+* `33a021ea` and `f17e300b` · [#39 three partial pockets](pose_reach_prism.md#measurements).
+  The new directional test is optional in BenchLab. All eight owner
+  classes meet the frozen budget at the upper and lower positions,
+  including a clash at the lower position. The intermediate pose
+  remains unresolved. [Small batches](pose_reach_prism.md#batch-memory-on-ixtlilton)
+  of up to eight poses matched separate results exactly.
+
+**Next, in order.**
+
+1. Under [#151](https://git.uibcdf.org/MolI/topomt/issues/151) review
+   the wall and route outputs for public use. Test a mixed residue,
+   missing assignments and saved reads across unit systems. Keep the
+   path objective, repeat visits, exact ties and unavailable states.
+   Bound the cost of several radius classes and decide how to expose
+   inseparable events.
+2. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39) use the
+   intermediate prism at `43/512` nm to test tighter intersection
+   bounds. Keep positive triple and unreached volumes possible. Extend
+   to larger aligned poses before deciding on a public reader.
+3. Continue the synthetic family and support review before new protein
+   measurements. Retain the [molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+   and its matched third-party and blind cryptic-pocket comparisons.
+
+**Verification.** On Ixtlilton in `MolI_dev@3.14` with a 3 GiB address
+limit, a single idle-priority CPU and one numerical thread per library,
+the two selections below passed 44 tests in 35.23 s (409,504 KiB peak)
+and 63 tests in 142.82 s (314,336 KiB peak). The first reported the
+NumPy shape deprecation in `test_dfnd_input_context.py`. The second
+preceded one formatting-only change to the intermediate pose test.
+
+```bash
+python -B -m pytest --receptor=llm devtools/tests/test_paired_access.py \
+  tests/test_probe_access_profile.py tests/test_dfnd_input_context.py
+python -B -m pytest --receptor=llm devtools/tests/test_pose_prism.py \
+  devtools/tests/test_pose_reach.py devtools/tests/test_fixed_pose_space.py \
+  tests/test_swept_volume.py tests/test_feature_pose.py
+```
+
+Both offline indexes, 17 reporting and comparative tests, repository
+Ruff lint and formatting, project mypy and targeted `--check-untyped-defs`
+on the five changed Python files passed. Public code and documentation
+are unchanged. Full suite, installed wheel, site, notebooks and release
+checks remain separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 limiting atoms, local walls and route chemistry
 
 The [current static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -78,22 +134,8 @@ graph construction, default costs and earlier progress counts are unchanged.
   wall of the probe at 0.215 nm. Keep these supports separate in future
   readers. A limiting atom by itself does not establish physical contact.
 
-**Next, in order.**
-
-1. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39), extend the
-   [three-pocket control](pose_reach_study.md#asymmetric-gates-and-the-triangular-prism)
-   to three partial owners of one pose. Include partial reach with a
-   clash and measure peak memory over small batches before considering
-   a public reader.
-2. Under #151, review the wall and route outputs for public use.
-   Test a mixed residue, missing assignments and a saved read across
-   unit systems. Keep the caller's path objective, repeat visits,
-   exact ties and unavailable states. Bound the cost of multiple radius
-   classes and decide how to expose inseparable events.
-3. Continue the synthetic family and support review before new
-   protein measurements. The [later molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-   includes matched provider comparisons and the separate CryptoBank
-   review for blind cryptic-pocket work.
+The [paired access and pose checkpoint](#26-december-2026-paired-access-and-simultaneous-partial-reach)
+records the subsequent controls and open decisions.
 
 **Verification on `ec6c524d` source.** Ixtlilton, `MolI_dev@3.14`, one
 idle-priority CPU, one thread per numerical library and a 3 GiB address
