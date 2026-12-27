@@ -10,6 +10,12 @@ be followed over time.
 
 ## Shared-face connectivity and trajectory cost
 
+For a mapped site, use the [paired access example](../pending_proposals/paired_site_access.md)
+to compare receptor-only and full-assembly views at the same structure.
+The parent-edge control for #154 includes a missing child and reordered
+siblings. Keep the within-structure contrast separate from a change
+along an edge.
+
 The four source atoms remain a structural identifier under either query policy.
 In the strict query, keep this carrier, each local region, its incident face
 patches and the parent finite component distinct. A single-region tetrahedron
