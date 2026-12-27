@@ -1,7 +1,7 @@
 """Admit one explicitly aligned finite participant pose."""
 
 from collections.abc import Mapping
-from numbers import Integral
+from numbers import Integral, Real
 
 import numpy as np
 
@@ -10,6 +10,7 @@ from topomt._private.smonitor import ArgumentError
 
 from .boundary_passage import _side
 from .digest import arg_digest
+from .dry_sweep import _features
 from .shore_areas import _feature, _integer, _Reader
 from .wall_profile import _text
 
@@ -112,8 +113,43 @@ def _option(name, choices):
     return digest
 
 
+def _window(value, caller=None):
+    if value is None:
+        return None
+    window = _length('window', 2)(value, caller=caller)
+    corners = puw.get_value(window, to_unit='nm')
+    if corners.shape == (2, 3) and np.all(corners[0] < corners[1]):
+        return window
+    raise ArgumentError(
+        arg_name='window',
+        value=value,
+        caller=caller,
+        reason='Supply lower and upper corners in increasing order on all three axes.',
+    )
+
+
+def _fraction(value, caller=None):
+    if (
+        not isinstance(value, Real)
+        or isinstance(value, bool)
+        or value < 0
+        or not value <= 1
+    ):
+        raise ArgumentError(
+            arg_name='max_unresolved_fraction',
+            value=value,
+            caller=caller,
+            reason='Use a fraction of the whole pose between 0 and 1.',
+        )
+    return float(value)
+
+
 ARGUMENT_DIGESTERS = {
     'feature_id': _feature,
+    'feature_ids': _features,
+    'window': _window,
+    'max_unresolved_fraction': _fraction,
+    'source_depth': _integer('source_depth', 6),
     'pose_id': _text('pose_id'),
     'pose_coordinates': _length('pose_coordinates', 2),
     'pose_radii': _length('pose_radii', 1),

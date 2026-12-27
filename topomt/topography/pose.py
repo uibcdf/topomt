@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Literal, NotRequired, TypedDict
 from topomt._ackredit import attribution_of
 from topomt._private.arg_digestion.feature_pose import _pose_arguments
 
+from ._face_contacts import _SweepVolume
 from .input_context import InputContext
 from .relations import PartOf
 
@@ -78,6 +79,38 @@ class FeaturePoseEvaluation(TypedDict):
     occupancy: _Occupancy | _Unavailable
     source_attribution: dict[str, Any] | None
     reference_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
+class PoseReachEvaluation(TypedDict):
+    """Probe-body coverage of an aligned pose at one captured radius."""
+
+    status: Literal['bounded', 'unresolved']
+    pose_volume: _SweepVolume
+    outside: _SweepVolume
+    clash: _SweepVolume
+    reached: _SweepVolume
+    unreached: _SweepVolume
+    occupied: _SweepVolume
+    shared: _SweepVolume
+    by_feature: dict[str, _SweepVolume]
+    by_owner_set: dict[tuple[str, ...], _SweepVolume]
+    owner_sets_complete: bool
+    unresolved_upper: Any
+    method: Literal['dfnd_pose_reach_v1']
+    component_keys: dict[str, str]
+    mesh_key: str
+    result_key: str
+    source_id: str
+    reference_input: InputContext
+    probe_radius: Any
+    connectivity_policy: Literal['shared_faces']
+    pose: _Pose
+    window: Any | None
+    source_depth: int
+    joint_partial_limit: Literal[3]
+    max_unresolved_fraction: float
+    source_attribution: dict[str, Any] | None
     scientific_attribution: dict[str, Any]
 
 

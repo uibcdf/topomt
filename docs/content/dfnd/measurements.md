@@ -43,6 +43,7 @@ connectivity and interpretation.
 | `topography.get_feature_dry_sweep(feature_id, tetrahedron_id=tid)` | How much volume the probe body sweeps inside a selected dry tetrahedron. |
 | `topography.get_feature_past_beach_volume(feature_id)` | How much of the entire dry mesh that probe body reaches, including cells without a shared shore. |
 | `topography.get_swept_volume(feature_ids)` | How much space one or more probe bodies can cover inside the hull and how much of it they share. |
+| `topography.evaluate_pose_reach(feature_ids, pose_coordinates, pose_radii, pose_id=...)` | [Which parts of an aligned pose](#probe-reach-on-an-aligned-pose) the selected probe bodies cover. |
 | `occupancy_grid` | A grid representation of empty sample locations within the declared carrier support, not a solvent occupancy probability. |
 
 Current on-demand empty-volume evaluation uses original atomic radii, not radii
@@ -458,6 +459,79 @@ requires a width at most $10^{-12}$ in nm³ or fraction and at most
 $10^{-9}$ times the lower bound. Check `status` for `zero`, `bounded`,
 `unresolved` or an `undefined` fraction at zero reference volume.
 Omitting the integrals with `include_occupancy=False` gives `not_computed`.
+
+## Probe reach on an aligned pose
+
+The [four markers](../user/reading_topography.md#which-pocket-reaches-each-part-of-a-pose)
+illustrate a question about the **pose**. Start with a single captured
+`shared_faces` result and a probe of radius $p>0$. For each selected wet
+parent $i$, let $C_i$ contain the admissible centers and let
+$S_i=\bigcup_{x\in C_i}B(x,p)$ denote the volume swept by the body.
+A center in a void is admissible even when the exterior cannot reach it.
+
+Let $P$ and $A$ be the unions of the unexpanded pose and reference
+balls. The reporting domain $D$ is the atomic-center hull intersected
+with the optional Cartesian window. Define $U=(P\cap D)\setminus A$
+and $S=\bigcup_i S_i$. The four disjoint parts sum to `pose_volume`.
+
+| Record | Set | Meaning |
+| --- | --- | --- |
+| `outside` | $P\setminus D$ | Outside the reporting domain |
+| `clash` | $P\cap D\cap A$ | Overlapping the reference inside the domain |
+| `reached` | $U\cap S$ | Covered by at least one selected probe body |
+| `unreached` | $U\setminus S$ | Occupied space beyond all selected bodies |
+
+`occupied` measures $U$. The window clips the target only. Centers
+outside the window can reach into it, and the body can extend into
+dry tetrahedra. Explicit atom correspondences are checked against the
+reference. A coincident ball still contributes to the clash. Adding a
+pose leaves the original mesh, classification and flow network intact.
+
+At a point $y$ of $U$, the set $K(y)=\{i:y\in S_i\}$ identifies all
+covering parents in this selection. `by_owner_set` uses sorted tuples
+for exact membership, including `()` for the empty set. `by_feature`
+counts every set containing the requested parent. `shared` counts
+points with $|K|\ge 2$ once. Changing the selection changes exclusivity.
+
+### How the bounds are obtained
+
+The power of a ball with center $a$ and radius $r$ is
+$\|y-a\|^2-r^2$. Minimum power partitions overlapping pose balls
+without double counting. The same construction partitions local
+reference clashes. For an intersection of balls, the **maximum**
+power must be nonpositive. Its cells have planar boundaries because
+power differences are affine. The calculation clips these cells in
+rational coordinates and subtracts the bounded exterior flux from
+each polyhedron's volume.
+
+On each pose piece, admissible centers give inner witnesses. Enclosing
+the other possible centers bounds how far those witnesses have to
+expand to cover every possible hit. Disjoint directions can prove
+that the hits or the misses are mutually exclusive. Otherwise, for
+two or three simultaneously partial parents, intersections of the
+inner balls and bounds on their outer shells give lower bounds for
+each membership class by inclusion and exclusion. More partial parents
+retain the marginal and directional bounds.
+
+If $L_K$ is the proved minimum in each class, the common remainder
+is $R=U_{\rm upper}-\sum_K L_K$. Every class lies between $L_K$
+and $L_K+R$, subject to additional marginal bounds. `unresolved_upper`
+encloses $R$ once for the whole pose. With more than three selected
+parents, `owner_sets_complete=False` signals a sparse table. It
+retains all positive minima, the empty set and every singleton.
+Any omitted class lies between zero and $R$.
+
+The overall `status` tests $R$ against `max_unresolved_fraction`
+(default $10^{-8}$) times the lower bound of the **whole** pose
+volume. Each record separately tests its outward interval against
+that width. A positive estimate requires a positive lower bound
+and a passing width. An interval containing zero can therefore
+have `volume=None`. `source_depth` from 0 to 6 refines the source
+enclosures. A stricter tolerance alone changes the test and leaves
+the calculation unchanged. The saved `dfnd_pose_reach_v1` result
+records the inputs, source and component keys, window, probe, bounds
+and policy. These quantities describe geometry. Inferring binding
+affinity or passage of the whole pose requires additional evidence.
 
 ## Limiting contacts by atom
 

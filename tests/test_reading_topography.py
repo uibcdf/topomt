@@ -621,6 +621,17 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert result['bodies']['overlap']['status'] == 'bounded'
     assert result['bodies']['union']['status'] == 'unresolved'
     assert result['bodies']['dry']['union']['status'] == 'exact'
+    reach = result['gate_reach']
+    assert reach['status'] == 'bounded'
+    assert reach['component_keys'].keys() == result['gate_counts'].keys()
+    assert result['gate_shares'] == pytest.approx(
+        {'outside': 0, 'clash': 0, 'reached': 75, 'unreached': 25, 'shared': 25}
+    )
+    assert len(reach['by_owner_set']) == 4
+    for part in reach['by_owner_set'].values():
+        assert result['pose_percent'](part) == pytest.approx(25)
+    for part in reach['by_feature'].values():
+        assert result['pose_percent'](part) == pytest.approx(50)
     assert len(result['groove_shores']) == 74
     assert len(result['reached_pairs']) == 15
     assert len(result['reached_shores']) == 14

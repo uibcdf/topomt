@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator, Mapping
 from fractions import Fraction
-from typing import Any, assert_type
+from typing import Any, Literal, assert_type
 
 from topomt.features.BaseFeature import BaseFeature, ShapeType
 from topomt.topography.dry_relief_support import (
@@ -135,6 +135,13 @@ def public_queries(topo: Topography, grouping: str | None, identifiers: bool) ->
     assert_type(poses.source_id, str)
     pose = poses.evaluate(None, None, pose_id='A', cutoff=None)
     assert_type(pose['allow_shared_carriers'], bool)
+    pose_reach = topo.evaluate_pose_reach(['POC-1', 'POC-2'], None, None, pose_id='A')
+    assert_type(pose_reach['owner_sets_complete'], bool)
+    assert_type(pose_reach['component_keys']['POC-1'], str)
+    assert_type(
+        pose_reach['by_owner_set'][()]['status'],
+        Literal['bounded', 'exact', 'unresolved'],
+    )
     composition = wall_profile.composition({4: 'A', 5: None}, label_source='test')
     assert_type(composition['labels']['A']['atom_indices'], tuple[int, ...])
     assert_type(composition['coverage']['wall']['value'], float | None)

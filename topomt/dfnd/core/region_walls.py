@@ -23,8 +23,17 @@ def _wall_primitive(q, a, h2, d, radius):
 
 def _cuts_ball(atlas, i, vertices, facets):
     """Does a full-dimensional power cell contain a strictly blocked point?"""
-    center, weight = atlas.xyz[i], atlas.weights[i]
-    if any(atlas.power(p, i) < 0 for p in vertices):
+    return _cuts_sphere(atlas.xyz[i], atlas.weights[i], vertices, facets)
+
+
+def _cuts_sphere(center, weight, vertices, facets):
+    """Test positive volume against a sphere in the same coordinate frame."""
+
+    def power(p):
+        d = sub(p, center)
+        return dot(d, d) - weight
+
+    if any(power(p) < 0 for p in vertices):
         return True
     # If the center is outside, the nearest point is on a face, edge or
     # vertex. Strict comparisons exclude point tangencies without a tolerance.
@@ -49,7 +58,7 @@ def _cuts_ball(atlas, i, vertices, facets):
             edge = sub(q, p)
             toward = dot(sub(center, p), edge)
             length2 = dot(edge, edge)
-            if 0 < toward < length2 and atlas.power(p, i) * length2 < toward**2:
+            if 0 < toward < length2 and power(p) * length2 < toward**2:
                 return True
     return False
 

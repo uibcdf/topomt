@@ -160,7 +160,8 @@ def _prepare_domain(data, wall, allow_shared):
     return _Domain(tuple(carriers), shared, plane_nm)
 
 
-def _prepare_reference(topo, feature, include, allow_shared) -> _PoseReference:
+def _pose_capture(topo):
+    """Require one source occurrence and its original local-to-source map."""
     data = getattr(topo, 'dfnd', None)
     if data is None:
         raise ValueError('Pose evaluation requires a captured DFND result')
@@ -168,11 +169,18 @@ def _prepare_reference(topo, feature, include, allow_shared) -> _PoseReference:
     if (
         context is None
         or topo.input_context is None
+        or data.network.input_context is None
         or context.source_id != topo.input_context.source_id
         or context.source_id != data.network.input_context.source_id
         or tuple(context.atom_indices) != tuple(data.network.atom_indices_map)
     ):
         raise ValueError('Pose evaluation requires the captured source occurrence')
+    return data
+
+
+def _prepare_reference(topo, feature, include, allow_shared) -> _PoseReference:
+    data = _pose_capture(topo)
+    context = data.input_context
     wall, _, _ = _measure(data, feature, topo=topo)
     domain = (
         _prepare_domain(data, wall, allow_shared)
@@ -253,7 +261,8 @@ def _occupancy(context, domain, coords, radii):
     )
 
 
-def _contacts(reference, wall, pose, coords, radii, cutoff):
+def _pose_atoms(reference, pose, coords, radii):
+    """Check explicit atom correspondence before either geometric query."""
     atoms = {
         i: (tuple(map(F, p)), F(r))
         for i, p, r in zip(pose['atom_indices'], coords, radii, strict=True)
@@ -262,6 +271,12 @@ def _contacts(reference, wall, pose, coords, radii, cutoff):
     for i, j in correspondence.items():
         if i not in atoms or j not in reference or atoms[i] != reference[j]:
             raise ValueError('Mapped pose atom disagrees with the captured reference')
+    return atoms
+
+
+def _contacts(reference, wall, pose, coords, radii, cutoff):
+    atoms = _pose_atoms(reference, pose, coords, radii)
+    correspondence = pose['reference_atom_map']
     pairs = []
     limit = F(puw.get_value(cutoff, to_unit='nm')) ** 2
     ordered = sorted(atoms)

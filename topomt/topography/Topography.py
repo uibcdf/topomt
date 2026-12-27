@@ -40,7 +40,11 @@ from topomt.topography.interface_support import (
     ProjectedInterfaceAssessment,
     SubfootprintGroups,
 )
-from topomt.topography.pose import FeaturePoseEvaluation, FeaturePoseEvaluator
+from topomt.topography.pose import (
+    FeaturePoseEvaluation,
+    FeaturePoseEvaluator,
+    PoseReachEvaluation,
+)
 from topomt.topography.relations import InterfaceRealization, PartOf, WetWallContact
 from topomt.topography.route_profile import FeatureRouteProfile
 from topomt.topography.spatial_support import SpatialSupport, UnavailableSpatialSupport
@@ -4172,6 +4176,103 @@ class Topography(Mapping[str, BaseFeature]):
 
         return _wall_patches(
             self, self.get_feature_by_id(feature_id), wall_atom_indices, source_id
+        )
+
+    @_pose_arguments
+    def evaluate_pose_reach(
+        self,
+        feature_ids: FeatureID
+        | list[FeatureID]
+        | tuple[FeatureID, ...]
+        | set[FeatureID],
+        pose_coordinates: Any,
+        pose_radii: Any,
+        *,
+        pose_id: str,
+        window: Any = None,
+        source_depth: int = 0,
+        max_unresolved_fraction: float = 1e-8,
+        pose_atom_indices: Iterable[int] | None = None,
+        pose_structure_index: int | None = None,
+        participants: Mapping[str, Iterable[int]] | None = None,
+        reference_atom_map: Mapping[int, int] | None = None,
+        alignment: Literal['identity'] = 'identity',
+        pbc: Literal[False] = False,
+    ) -> PoseReachEvaluation:
+        """Bound how much of a pose the selected parents' probe bodies reach.
+
+        Parameters
+        ----------
+        feature_ids : str or list, tuple or set of str
+            Distinct wet parents from one positive-radius shared_faces capture.
+        pose_coordinates, pose_radii : quantities
+            Aligned (N, 3) centers and N positive unexpanded radii.
+        pose_id : str
+            Name for this pose. Its numerical identity is recorded separately.
+        window : length quantity, optional
+            Lower and upper corners (2, 3) of a Cartesian box. Clip the
+            reporting hull while keeping every selected probe center active.
+        source_depth : int, default 0
+            Extra splits of the source enclosures, from 0 through 6.
+        max_unresolved_fraction : float, default 1e-8
+            Test the common uncertainty against this fraction of the entire
+            pose volume. This test does not trigger extra refinement.
+        pose_atom_indices, pose_structure_index : optional
+            Original participant indices in row order and participant frame.
+        participants : mapping, optional
+            Named groups covering all pose atoms. Groups may overlap.
+        reference_atom_map : mapping, optional
+            Verify coincident pose and reference atoms. Both sets of balls
+            remain in the volume balance, including mapped clashes.
+        alignment, pbc
+            Only identity alignment and nonperiodic coordinates are supported.
+
+        Returns
+        -------
+        PoseReachEvaluation
+            Volume bounds for outside, clash, reached and unreached pose.
+            Shared volume is included once in reached. Marginal hits can
+            overlap. Sorted tuples in by_owner_set designate exact sets
+            of covering parents. The empty tuple denotes unreached occupied
+            space. With more than three parents, missing sets have bounds
+            zero to unresolved_upper, shared across all uncertain classes.
+
+        Raises
+        ------
+        ArgumentError
+            Invalid pose, window, selection or precision request.
+        ValueError
+            Missing or incompatible strict support or atom correspondence.
+        ArithmeticError
+            Inconsistent volume partition or geometric bounds.
+
+        Examples
+        --------
+        >>> row = topo.evaluate_pose_reach(  # doctest: +SKIP
+        ...     ['POC-1', 'POC-2'], coordinates, radii, pose_id='fragment')
+        >>> row['by_owner_set'][('POC-1',)]['interval']  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_pose import _pose_input
+        from topomt.dfnd.pose_reach import _evaluate_pose_reach
+
+        pose = _pose_input(
+            pose_coordinates,
+            pose_radii,
+            pose_id,
+            pose_atom_indices,
+            pose_structure_index,
+            participants,
+            reference_atom_map,
+            alignment,
+            pbc,
+        )
+        return _evaluate_pose_reach(
+            self,
+            [self.get_feature_by_id(fid) for fid in feature_ids],
+            pose,
+            window,
+            source_depth,
+            max_unresolved_fraction,
         )
 
     @_pose_arguments

@@ -1018,6 +1018,63 @@ makes its entire sweep exclusive by definition. The
 [measurement](../dfnd/measurements.md#probe-body-volume-inside-the-hull)
 keeps the pockets separate in both queries.
 
+## Which pocket reaches each part of a pose?
+
+Keep the same two pockets and place four tiny spheres in the space
+between the gates. Each sphere marks an equal volume. One sits on
+each side. The other two lie on the midplane, at different heights.
+Can the probe cover all four from either pocket?
+
+```python
+gate_reach = gates.evaluate_pose_reach(
+    sorted(gate_counts),
+    puw.quantity([[-3/8, 0, 1/8], [3/8, 0, 1/8],
+                  [0, 0, 101/512], [0, 0, 0]], 'nm'),
+    puw.quantity([1/1024] * 4, 'nm'),
+    pose_id='four markers',
+)
+
+def pose_percent(part):
+    total = gate_reach['pose_volume']['volume']
+    if part['volume'] is None or total is None:
+        return None
+    return round(100 * puw.get_value(part['volume'] / total), 3)
+
+gate_shares = {key: pose_percent(gate_reach[key])
+               for key in ('outside', 'clash', 'reached', 'unreached', 'shared')}
+print(gate_reach['status'], gate_shares)
+for owners, part in gate_reach['by_owner_set'].items():
+    print(owners, pose_percent(part))
+```
+
+The probe covers **75%** of the pose. Both pockets reach the upper
+marker on the midplane. Neither reaches the lower one.
+
+| Pockets that can reach a point | Share of the pose |
+| --- | ---: |
+| `POC-1` alone | 25% |
+| `POC-2` alone | 25% |
+| Both | 25% |
+| Neither, `()` | 25% |
+
+Each pocket reaches 50% on its own. Adding those two answers from
+`by_feature` would count the upper marker twice. The `shared` volume
+is already included in `reached`. Here `outside` and `clash` are zero.
+For a real pose, check both before interpreting a missed region.
+
+The pose must already be aligned with the reference. Supply atomic
+radii without adding the probe radius. An optional `window` takes two
+opposite corners in increasing coordinate order. It restricts the
+part of the pose you measure while keeping all selected probe centers.
+If `status` is `unresolved`, inspect the intervals and the single
+`unresolved_upper` volume shared across all assignments. A missing
+estimate means the bounds still matter.
+
+Use [resident occupancy](#what-does-a-separate-pose-occupy) to ask
+how much of a specific feature the pose fills. Here the denominator
+is the **whole pose**. This [geometric reach measurement](../dfnd/measurements.md#probe-reach-on-an-aligned-pose)
+cannot establish that a ligand can enter along a particular path.
+
 ## How much space can the probe reach from outside?
 
 Measure the entire selection at once. The two pockets in this example
