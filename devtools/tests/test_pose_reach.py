@@ -331,6 +331,20 @@ def test_shifted_pose_can_keep_joint_ambiguity_after_one_cut():
     _check(refined.volume_for(left), whole - b, whole)
     _check(refined.volume_for(right), whole - a, whole)
     _check(refined.volume_for(), ZERO, whole)
+    joint = measure_pose_reach(
+        topo,
+        (left, right),
+        model,
+        (ball,),
+        target_depth=0,
+        use_intersection_bounds=True,
+    )
+    assert joint.status == 'bounded'
+    _check(joint.reached, whole, whole)
+    _check(joint.volume_for(left, right), a + b - whole, whole)
+    _check(joint.volume_for(left), whole - b, whole)
+    _check(joint.volume_for(right), whole - a, whole)
+    _check(joint.volume_for(), ZERO, whole)
 
 
 def _prism(*, with_clash=False):

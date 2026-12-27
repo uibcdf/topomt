@@ -10,6 +10,7 @@ from types import MappingProxyType
 
 from devtools.benchlab.fixed_pose_space import FixedPoseBalance, _balances
 from devtools.benchlab.junction_profiles import _clipped_power_cells, _integral
+from devtools.benchlab.pose_intersections import _greater_power, _joint_lower_bounds
 from devtools.benchlab.probe_access_volumes import _check_model, _clip, _domain
 from devtools.reference_validator.model import Atom, Box, Model, point, scalar
 from devtools.reference_validator.power_contracts import _box_planes
@@ -45,6 +46,7 @@ class PoseReach:
     source_depth: int
     target_depth: int
     use_cap_bounds: bool
+    use_intersection_bounds: bool
     max_unresolved_fraction: F
     certified: Mapping[tuple[str, ...], F]
     by_feature: Mapping[str, _Interval]
@@ -97,6 +99,15 @@ class PoseReach:
     def shared(self) -> _Interval:
         """Volume reached by at least two selected parents, counted once."""
         return self._bounds(lambda k: len(k) > 1).clip(F(0), self._shared_upper)
+
+
+@dataclass(frozen=True)
+class _Refinement:
+    source_depth: int
+    target_depth: int
+    use_cap_bounds: bool
+    use_intersection_bounds: bool
+    max_unresolved_fraction: F
 
 
 @dataclass
@@ -164,15 +175,7 @@ def _lens(cell, scale, ball, other, total):
         return total if other.radius >= ball.radius else _inside(cell, scale, other)
     # Inside both balls iff their larger power is nonpositive. On the
     # side where the pose has smaller power, integrate the other ball.
-    offset = (
-        dot(other.center, other.center)
-        - other.radius**2
-        - dot(ball.center, ball.center)
-        + ball.radius**2
-    )
-    plane = _canonical(
-        (*[2 * x for x in sub(other.center, ball.center)], offset * scale)
-    )
+    plane = _greater_power(other, ball, scale)
     near = _clip(cell, [(plane[:3], plane[3])])
     far = _clip(cell, [(tuple(-v for v in plane[:3]), -plane[3])])
     return (_inside(near, scale, other) + _inside(far, scale, ball)).clip(
@@ -257,11 +260,11 @@ def _disjoint_caps(ball, trials, *, misses):
 
 
 def _tighten_caps(proof, ball, total, trials):
-    """Account for exact owner sets only when every possible owner participates."""
+    """Report whether disjoint directions determine the classes from marginals."""
     if len(trials) < 2 or any(
         v.upper and k not in trials for k, v in proof.hits.items()
     ):
-        return
+        return False
     if _disjoint_caps(ball, trials.values(), misses=False):
         proof.union_lower = sum((v.lower for v in proof.hits.values()), F(0))
         proof.shared_upper = F(0)
@@ -277,6 +280,9 @@ def _tighten_caps(proof, ball, total, trials):
             if missed > 0:
                 group = tuple(sorted(trials.keys() - {i}))
                 proof.known[group] = max(proof.known.get(group, F(0)), missed)
+    else:
+        return False
+    return True
 
 
 def _pose_pieces(balance):
@@ -298,9 +304,7 @@ def _pose_pieces(balance):
             yield ball, box, cell, atlas.scale, total
 
 
-def _assign(
-    cell, scale, ball, total, groups, probe, source_scale, depth, use_cap_bounds
-):
+def _assign(cell, scale, ball, total, groups, probe, source_scale, depth, policy):
     """Keep joint lower bounds before and after a spatial cut."""
     vertices = [cartesian(x) for x in {p for face in cell for p in face}]
     corners = _projectable(
@@ -323,8 +327,11 @@ def _assign(
         max(v.lower for v in hits.values()),
         min(total.upper, sum(upper, F(0)) - max(upper)),
     )
-    if use_cap_bounds:
-        _tighten_caps(proved, ball, total, trials)
+    disjoint = policy.use_cap_bounds and _tighten_caps(proved, ball, total, trials)
+    if policy.use_intersection_bounds and not disjoint:
+        joint = _joint_lower_bounds(cell, scale, ball, total, hits, trials)
+        for key, lower in joint.items():
+            proved.known[key] = max(proved.known.get(key, F(0)), lower)
     centers = {w for w, _, _ in trials.values()}
     if not depth or len(centers) < 2:
         return proved
@@ -346,15 +353,7 @@ def _assign(
         if not part.upper:
             continue
         child = _assign(
-            half,
-            scale,
-            ball,
-            part,
-            groups,
-            probe,
-            source_scale,
-            depth - 1,
-            use_cap_bounds,
+            half, scale, ball, part, groups, probe, source_scale, depth - 1, policy
         )
         combined.add(child)
     if check.upper < total.lower or check.lower > total.upper:
@@ -363,7 +362,7 @@ def _assign(
     return proved
 
 
-def _account(data, atlas, owners, source_depth, target_depth, balances, use_cap_bounds):
+def _account(data, atlas, owners, balances, policy):
     # Pose cells use their own coordinate scale. DFND cloud generation
     # receives targets on the reference atlas scale, including dry space.
     # Pose atom IDs may repeat across poses. Only the local position of
@@ -383,7 +382,7 @@ def _account(data, atlas, owners, source_depth, target_depth, balances, use_cap_
     for fid, owner in owners.items():
         parts = _partitions(data.network, graph, atlas, set(owner['region_ids']))
         groups[fid] = _candidates(
-            atlas, parts, targets, probe * atlas.scale, source_depth
+            atlas, parts, targets, probe * atlas.scale, policy.source_depth
         )
     results = [_Piece.empty(owners) for _ in balances]
     inside = [_exact(0) for _ in balances]
@@ -397,8 +396,8 @@ def _account(data, atlas, owners, source_depth, target_depth, balances, use_cap_
             selected,
             probe,
             atlas.scale,
-            target_depth,
-            use_cap_bounds,
+            policy.target_depth,
+            policy,
         )
         results[j].add(proof)
         inside[j] += total
@@ -431,6 +430,7 @@ def measure_pose_reach(
     source_depth: int = 0,
     target_depth: int = 1,
     use_cap_bounds: bool = False,
+    use_intersection_bounds: bool = False,
     max_unresolved_fraction: F = F(1, 10**8),
 ) -> PoseReach:
     """Bound the selected owners of occupied space in one aligned frame.
@@ -454,6 +454,11 @@ def measure_pose_reach(
     use_cap_bounds
         Also test for disjoint hit or miss directions before each cut.
         Set target_depth to zero to evaluate the directional proof alone.
+    use_intersection_bounds
+        Integrate joint inner witnesses for two or three partial owners
+        on each piece unless the directional test already suffices.
+        Other counts keep the original bounds. Each requested spatial
+        cut can add further intersection calculations.
     max_unresolved_fraction
         Permitted common remainder as a fraction of the entire pose.
         This acceptance test does not trigger extra refinement.
@@ -485,6 +490,7 @@ def measure_pose_reach(
         source_depth=source_depth,
         target_depth=target_depth,
         use_cap_bounds=use_cap_bounds,
+        use_intersection_bounds=use_intersection_bounds,
         max_unresolved_fraction=max_unresolved_fraction,
     )[0]
 
@@ -500,6 +506,7 @@ def measure_pose_batch(
     source_depth: int = 0,
     target_depth: int = 1,
     use_cap_bounds: bool = False,
+    use_intersection_bounds: bool = False,
     max_unresolved_fraction: F = F(1, 10**8),
 ) -> tuple[PoseReach, ...]:
     """Evaluate several separate poses against one selected set of parents.
@@ -511,7 +518,7 @@ def measure_pose_batch(
     poses
         Nonempty tuple of aligned poses in nm. Keep batches small because
         all clipped targets are retained until their sources are assigned.
-    section, source_depth, target_depth, use_cap_bounds, max_unresolved_fraction
+    section, source_depth, target_depth, use_cap_bounds, use_intersection_bounds, max_unresolved_fraction
         One observation window and refinement policy. Each pose has its
         own uncertainty budget relative to its full volume.
 
@@ -540,6 +547,8 @@ def measure_pose_batch(
         raise ValueError('Select distinct wet parents')
     if type(use_cap_bounds) is not bool:
         raise ValueError('Expected a boolean cap policy')
+    if type(use_intersection_bounds) is not bool:
+        raise ValueError('Expected a boolean intersection policy')
     budget = scalar(max_unresolved_fraction)
     if (
         not 0 <= budget <= 1
@@ -568,27 +577,17 @@ def measure_pose_batch(
     )
     _targets(data, atlas, _dry_cells(data, view['result_key']), include_wet=True)
     balances = _balances(reference, poses, section)
-    proofs = _account(
-        data, atlas, owners, source_depth, target_depth, balances, use_cap_bounds
+    policy = _Refinement(
+        source_depth, target_depth, use_cap_bounds, use_intersection_bounds, budget
     )
+    proofs = _account(data, atlas, owners, balances, policy)
     return tuple(
-        _report(
-            balance,
-            proof,
-            view,
-            owners,
-            source_depth,
-            target_depth,
-            budget,
-            use_cap_bounds,
-        )
+        _report(balance, proof, view, owners, policy)
         for balance, proof in zip(balances, proofs, strict=True)
     )
 
 
-def _report(
-    balance, proof, view, owners, source_depth, target_depth, budget, use_cap_bounds
-):
+def _report(balance, proof, view, owners, policy):
     rest = balance.occupied.upper - sum(proof.known.values(), F(0))
     if rest < 0:
         raise ArithmeticError('Certified reach exceeds occupied volume')
@@ -599,16 +598,17 @@ def _report(
         component_keys=MappingProxyType(
             {fid: owner['component_key'] for fid, owner in owners.items()}
         ),
-        source_depth=source_depth,
-        target_depth=target_depth,
-        use_cap_bounds=use_cap_bounds,
-        max_unresolved_fraction=budget,
+        source_depth=policy.source_depth,
+        target_depth=policy.target_depth,
+        use_cap_bounds=policy.use_cap_bounds,
+        use_intersection_bounds=policy.use_intersection_bounds,
+        max_unresolved_fraction=policy.max_unresolved_fraction,
         certified=MappingProxyType(dict(proof.known)),
         by_feature=MappingProxyType(proof.hits),
         unresolved_upper=rest,
         _union_lower=proof.union_lower,
         _shared_upper=proof.shared_upper,
         status='bounded'
-        if rest <= budget * balance.pose_volume.lower
+        if rest <= policy.max_unresolved_fraction * balance.pose_volume.lower
         else 'unresolved',
     )
