@@ -112,10 +112,27 @@ def predict() -> dict:
     )
 
 
+def _checked_volume(values: tuple, reference: list[str]) -> list[str]:
+    """Check a public volume against the specific support measured independently."""
+    lo, hi = (F(puw.get_value(v, to_unit='nm**3')) for v in values)
+    ref_lo, ref_hi = _interval(reference)
+    if max(lo, ref_lo) > min(hi, ref_hi) or max(hi - lo, ref_hi - ref_lo) > F(1, 10**9):
+        raise ArithmeticError(
+            'The public Chamber volume disagrees with the checked interval'
+        )
+    return list(map(str, (lo, hi)))
+
+
 def _public_extents(
-    source: Model, backend: str, core: Point, necks: dict, cuts: dict
+    source: Model,
+    backend: str,
+    core: Point,
+    necks: dict,
+    cuts: dict,
+    *,
+    include_sections: bool = False,
 ) -> dict:
-    """Verify the parent Chamber query against the two checked nested volumes."""
+    """Verify all nested volumes and the overall envelope on the parent Channel."""
     topo, raw, parents, _ = capture._capture(source, backend)
     hit = locate(topo.dfnd, core)
     (parent,) = [
@@ -123,13 +140,15 @@ def _public_extents(
     ]
     before = capture._state(topo, raw), topo.to_records()
     fixed = [necks[name] for name in ('west', 'north', 'south')]
-    near, remote = sorted(F(row['east_plane_nm']) for row in cuts['candidates'])
+    ordered = sorted(cuts['candidates'], key=lambda row: F(row['east_plane_nm']))
+    names = ['near', *(f'cut-{n}' for n in range(1, len(ordered) - 1)), 'remote']
+    sections = dict(zip(names, ordered, strict=True))
     alternatives = {
         name: [
             (puw.quantity(list(p), 'nm'), tuple((x > 0) - (x < 0) for x in p))
-            for p in (*fixed, point((station, 0, 0)))
+            for p in (*fixed, point((F(row['east_plane_nm']), 0, 0)))
         ]
-        for name, station in (('near', near), ('remote', remote))
+        for name, row in sections.items()
     }
     public = topo.evaluate_feature_chamber(
         parent.feature_id,
@@ -138,11 +157,19 @@ def _public_extents(
         include_volumes=True,
     )
     mouths = set(cuts['original_mouths'].values())
+    extents = {
+        name: item for item in public['extents'] for name in item['alternatives']
+    }
     if (
-        public['extent_status'] != 'multiple_extents'
-        or len(public['extents']) != 2
+        public['status'] != 'supported'
+        or public['extent_status'] != 'multiple_extents'
+        or len(public['extents']) != len(sections)
+        or extents.keys() != sections.keys()
+        or public['alternatives'].keys() != sections.keys()
         or any(
-            row['status'] != 'admitted' or set(row['arms']) != mouths
+            row['status'] != 'admitted'
+            or set(row['arms']) != mouths
+            or set(row['separating_portals']) != mouths
             for row in public['alternatives'].values()
         )
         or before != (capture._state(topo, raw), topo.to_records())
@@ -150,29 +177,30 @@ def _public_extents(
         raise ArithmeticError(
             'The public Chamber query changed the checked ownership or parent'
         )
-    envelope = cuts['envelope']
+    by_cut = {
+        row['east_plane_nm']: _checked_volume(
+            extents[name]['volume_interval'], row['reference_volume_nm3']
+        )
+        for name, row in sections.items()
+    }
     volumes = {}
     for kind, name in (
         ('common', 'common'),
         ('possible', 'possible'),
         ('disputed', 'variable'),
     ):
-        lo, hi = (
-            F(puw.get_value(v, to_unit='nm**3'))
-            for v in public['volume_intervals'][kind]
+        volumes[kind] = _checked_volume(
+            public['volume_intervals'][kind], cuts['envelope'][f'{name}_volume_nm3']
         )
-        ref_lo, ref_hi = _interval(envelope[f'{name}_volume_nm3'])
-        if max(lo, ref_lo) > min(hi, ref_hi) or hi - lo > F(1, 10**9):
-            raise ArithmeticError(
-                'The public Chamber query disagrees with the checked volumes'
-            )
-        volumes[kind] = list(map(str, (lo, hi)))
-    return dict(
+    result = dict(
         feature_id=parent.feature_id,
         backend=backend,
         extent_status=public['extent_status'],
         volume_intervals_nm3=volumes,
     )
+    if include_sections:
+        result['cut_intervals_nm3'] = by_cut
+    return result
 
 
 def evaluate(predictions: Path, case: str, backends: tuple[str, ...]) -> dict:
