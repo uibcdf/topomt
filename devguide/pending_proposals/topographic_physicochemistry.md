@@ -161,6 +161,15 @@ names, missing labels and a changed annotation at fixed support. It
 checks historical and verified reads in BenchLab. Public group
 polarity, atom-level interpretation and molecular transfer remain open.
 
+The [route study](../DFND/route_chemistry.md) checks the original
+source IDs and annotation coverage at a bottleneck, on a blind arm
+and on a returning arm. It compares additive clearance for unequal
+radii. The [propanol control](../DFND/route_chemistry.md#different-atoms-of-the-same-group)
+separates two carbon environments in each group and checks the
+partition against clipped wall areas. These BenchLab results retain
+the full assignment, including unmatched sites. Transfer to a residue
+and a public route reader still require qualification.
+
 ## Original proposal delivery
 
 Issue #198 is filed with the scientific scope and staged acceptance above. The

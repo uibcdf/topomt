@@ -52,6 +52,69 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 26 December 2026 limiting atoms, local walls and route chemistry
+
+The [current static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+has new synthetic evidence for deliveries 3 and 5 under
+[#37](https://git.uibcdf.org/MolI/topomt/issues/37) and
+[#151](https://git.uibcdf.org/MolI/topomt/issues/151).
+The developer queries remain in BenchLab. Public API, classification,
+graph construction, default costs and earlier progress counts are unchanged.
+
+* `223581fc` · [Matched arms](route_chemistry.md#what-changes-when-the-right-gate-closes).
+  The direct profiles preserve seven equal minima. Closing the return
+  adds atom 97 to one tie. Marker 80 belongs to both walls but only
+  limits traversals taking the side arm. The blind detour is blocked.
+  Resampling preserves the accepted profiles and all missing shares.
+* `3da13883` · [Within-group chemical contrast](route_chemistry.md#different-atoms-of-the-same-group).
+  Each propan-1-ol group presents two different carbons. The same 50%
+  whole-wall match fraction accompanies local shares of 100/0, 75/25
+  or 0/100 percent on opposite halves. The original MolSysMT
+  reference-state assignment survives with its chemical graph key.
+* `4466f1c0` and `ec6c524d` · [Unequal radii](route_chemistry.md#unequal-atom-radii).
+  The central ring of the two-chamber tube limits 64.7524% of the
+  prescribed axial length. On [two short intervals](route_chemistry.md#disjoint-limiting-atoms-and-local-wall-atoms)
+  **none** of the four limiting atoms has positive area on the local
+  wall of the probe at 0.215 nm. Keep these supports separate in future
+  readers. A limiting atom by itself does not establish physical contact.
+
+**Next, in order.**
+
+1. Under [#39](https://git.uibcdf.org/MolI/topomt/issues/39), extend the
+   [three-pocket control](pose_reach_study.md#asymmetric-gates-and-the-triangular-prism)
+   to three partial owners of one pose. Include partial reach with a
+   clash and measure peak memory over small batches before considering
+   a public reader.
+2. Under #151, review the wall and route outputs for public use.
+   Test a mixed residue, missing assignments and a saved read across
+   unit systems. Keep the caller's path objective, repeat visits,
+   exact ties and unavailable states. Bound the cost of multiple radius
+   classes and decide how to expose inseparable events.
+3. Continue the synthetic family and support review before new
+   protein measurements. The [later molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+   includes matched provider comparisons and the separate CryptoBank
+   review for blind cryptic-pocket work.
+
+**Verification on `ec6c524d` source.** Ixtlilton, `MolI_dev@3.14`, one
+idle-priority CPU, one thread per numerical library and a 3 GiB address
+limit. The following selection passed **103 tests** in 38.77 s with
+peak RSS 370,008 KiB. The final control ran before committing its tested
+source. The new experiments use SciPy/Qhull and Python DFND.
+
+```bash
+python -B -m pytest --receptor=llm \
+  devtools/tests/test_route_chemistry.py devtools/tests/test_route_sites.py \
+  tests/test_feature_route_clearance.py tests/test_feature_route_access.py \
+  tests/test_side_arm_study.py tests/test_wall_chemistry.py tests/test_wall_profile.py \
+  devtools/tests/test_mapped_wall_polarity.py tests/test_scientific_attribution.py
+```
+
+The 17 reporting and comparative checks, both offline indexes,
+repository Ruff lint and formatting, project mypy and targeted
+`--check-untyped-defs` on the two new modules and their tests passed.
+Full suite, installed wheel, site, notebooks and release checks remain
+separate under [#81](https://git.uibcdf.org/MolI/topomt/issues/81).
+
 ### 26 December 2026 molecular order, group assignments and joint pose reach
 
 Use the [five-delivery route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -81,21 +144,9 @@ route, synthetic review and eventual protein comparison remain open.
   agree exactly with separate calls at 1.643 versus 2.417 s median
   CPU time. These are synthetic BenchLab measurements.
 
-**Next, in order.**
-
-1. Test [route-local annotations](../provider_observations.md#where-does-the-limiting-chemistry-occur)
-   on rejoining and blind arms. Hold objective and endpoints fixed.
-   Verify ownership across resampling, tied bottlenecks and missing
-   labels. Reuse the source map under #37 and the wall definitions
-   under #151.
-2. Under #151 test a group with chemically different exposed parts.
-   Preserve which atoms actually face the region. Under #39 check
-   three partial owners, partial reach with a clash and peak memory
-   across small batches. Decide what can be offered publicly.
-3. Continue the synthetic family and support review before new
-   protein measurements. The [later molecular sequence](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-   includes matched provider comparisons and the separate CryptoBank
-   review for blind cryptic-pocket work.
+The [route and group follow-up](route_chemistry.md) above covers
+the two arms and the within-group control. The three partial owners
+remain the next pose measurement.
 
 **Verification on `8f72af51` source.** Ixtlilton, `MolI_dev@3.14`,
 one idle-priority CPU, one thread per numerical library, 3 GiB address

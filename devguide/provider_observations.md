@@ -189,6 +189,13 @@ the spatial rule, handle shared contributions and check that the result is
 stable to resampling of that same route. A sampled minimum alone cannot
 certify the segment between samples.
 
+**Follow-up.** The [matched arms](DFND/route_chemistry.md#what-changes-when-the-right-gate-closes)
+have the same radius profile on their direct routes with different
+limiting atoms. The [group control](DFND/route_chemistry.md#different-atoms-of-the-same-group)
+changes the distribution of hydrophobic matches while keeping the
+global share fixed. Both studies use the supplied route and native
+measurements. They leave matched provider comparisons open.
+
 ### Which partner contributes what?
 
 The two PISA sides in the saved example expose buried areas of
