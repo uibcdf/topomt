@@ -6,7 +6,10 @@ import pytest
 
 from devtools.benchlab import window_localization as study
 from devtools.benchlab import window_transition as previous
+from devtools.benchlab.asymmetric_chamber import _read
 from devtools.reference_validator.model import Atom, Box, Model, point
+
+LOCATIONS = study.PROTOCOL_PATH.parent / 'window_localization_v1.json.gz'
 
 
 def _spheres(*centers):
@@ -21,6 +24,10 @@ def test_minimum_between_two_atom_planes_stays_inside_a_proper_interval():
     (span,) = result['possible_nm']
     a, b = map(F, span)
     assert 0 < a <= F(1, 64) <= b < F(1, 32)
+    # The excluded disk area at the midpoint is 3*pi/2048 nm².
+    low, high = map(F, result['area_nm2'])
+    assert low <= F(1, 16) - 3 * F(355, 113) / 2048
+    assert F(1, 16) - 3 * F(333, 106) / 2048 <= high
 
 
 def test_two_tied_minima_in_a_single_interval_survive_separately():
@@ -95,3 +102,87 @@ def test_the_locator_covers_a_shifted_arm_from_end_to_end():
     assert brackets[0][0] == '3/16' and brackets[-1][1] == '33/16'
     assert [b for _, b in brackets[:-1]] == [a for a, _ in brackets[1:]]
     assert '5/4' in [item['position_nm'] for item in profile]
+
+
+def test_replay_requires_complete_identical_minimum_positions_and_areas():
+    old = _read(
+        study.PROTOCOL_PATH.parent / 'window_transition_predictions_v1.json.gz',
+        study.TRANSITIONS,
+    )['cases']['contracting']['transition']
+    arm = _read(LOCATIONS, study.LOCATIONS)['cases']['contracting']['phases']['1/2']
+    assert study.replay_arm(arm, old) == old
+    assert study.replay_arm(arm[1:], old) is None
+    for change in (
+        dict(position_nm=None),
+        dict(position_nm='1/8'),
+        dict(area_nm2=['0', '1']),
+        dict(witness=None),
+    ):
+        assert study.replay_arm([dict(arm[0], **change), *arm[1:]], old) is None
+
+
+def test_all_frozen_arc_witnesses_touch_only_the_reported_expanded_atom():
+    records = _read(LOCATIONS, study.LOCATIONS)['cases']
+    for name, (source, end) in study._arms().items():
+        for phase, rows in records[name]['phases'].items():
+            first = 2 * source.probe
+            samples = study.stations(first, end - first, F(phase))
+            for row in rows:
+                a, b = map(F, row['bracket_nm'])
+                x = F(row['position_nm'])
+                assert a == first and a < x < b
+                first = b
+                assert (x in samples) == (phase == '0')
+                witness = row['witness']
+                p = tuple(map(F, witness['point_nm']))
+                assert p[0] == x and max(map(abs, p[1:])) < F(1, 8)
+                touches = []
+                for atom in source.atoms:
+                    squared = sum(
+                        (u - v) ** 2 for u, v in zip(atom.center, p, strict=True)
+                    )
+                    excluded = (atom.radius + source.probe) ** 2
+                    assert squared >= excluded
+                    if squared == excluded:
+                        assert atom.center[0] == x
+                        touches.append(atom.source_id)
+                assert touches == [witness['source_id']]
+            assert first == end - 2 * source.probe
+
+
+def test_replay_preserves_all_six_decisions_at_all_three_offsets():
+    results = study.replay(LOCATIONS)
+    assert set(results) == {
+        'contracting',
+        'reopening',
+        'single_window',
+        'repeated_window',
+        'repeated',
+        'widened_remote',
+    }
+    count = 0
+    for case, phases in results.items():
+        assert set(phases) == {'0', '1/2', '1/3'}
+        for result in phases.values():
+            count += len(result['minima_nm'])
+            if case == 'contracting':
+                assert result['selected_nm'] == '5/4'
+            elif case == 'single_window':
+                assert result['selected_nm'] == '1'
+            else:
+                assert result['status'] == 'ambiguous'
+                assert result['selected_nm'] is None
+            if case == 'repeated_window':
+                assert {'1', '2'} <= set(result['possible_nm'])
+            if case == 'repeated':
+                assert {'3/4', '7/4'} <= set(result['possible_nm'])
+            if case == 'widened_remote':
+                assert '2' in result['possible_nm']
+    assert count == 156
+
+
+def test_a_changed_location_record_cannot_reuse_frozen_volumes(tmp_path):
+    changed = tmp_path / LOCATIONS.name
+    changed.write_bytes(LOCATIONS.read_bytes() + b'x')
+    with pytest.raises(ValueError, match='digest'):
+        study.replay(changed)

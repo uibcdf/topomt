@@ -62,6 +62,12 @@ def transition_rank(stations: list[dict]) -> dict:
         )
         for i, area in enumerate(areas)
     ]
+    return _rank_minima(stations, minima)
+
+
+def _rank_minima(stations: list[dict], minima: list[str]) -> dict:
+    """Compare ordered constrictions from either sampling or interval localization."""
+    areas = [_interval(row['area_nm2']) for row in stations]
     # An uncertain minimum interrupts the sequence even when the volume
     # contrast excludes that station as a candidate chamber boundary.
     possible = [i for i, state in enumerate(minima) if state != 'excluded']

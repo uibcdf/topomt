@@ -1,12 +1,14 @@
 """Bound section minima along the supplied straight part of a chamber arm."""
 
 import argparse
+import json
 from fractions import Fraction as F
 from hashlib import sha256
 from itertools import pairwise
 from pathlib import Path
 
 from devtools.benchlab import paired_apertures, window_scales, window_transition
+from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.chamber_boundary_area import area_bounds_over_slab
 from devtools.benchlab.chamber_boundary_sections import _nearby, _rectangle
 from devtools.benchlab.chamber_minimum_refinement import _windows
@@ -16,6 +18,8 @@ from devtools.reference_validator.model import Model
 
 PROTOCOL_PATH = paired_apertures.CASE / 'window_localization_protocol.md'
 PROTOCOL = 'f4a3167b5ab8721a9a084907cf60b24b0ec37fe9392b8027a2f7d6b70c2763d1'
+LOCATIONS = '7ae9d340785ef50111435b799ba2579f15404928e283682e0d0301805fc66692'
+TRANSITIONS = 'cd3d658ad1d5e664c5590892fac87326d704705340db2afe3352aa4ba1d5131b'
 HALF = F(1, 8)
 BISECTIONS = 6
 PHASES = (F(), F(1, 2), F(1, 3))
@@ -172,10 +176,74 @@ def predict() -> dict:
     )
 
 
+def replay_arm(profile: list[dict], previous: dict) -> dict | None:
+    """Reuse the sleeve evidence only for a complete sequence of exact matches."""
+    rows = previous['comparisons']
+    if len(profile) != len(rows):
+        return None
+    stations_for_rank = []
+    for item, old in zip(profile, rows, strict=True):
+        p = item['position_nm']
+        if (
+            p is None
+            or item['witness'] is None
+            or item['possible_nm'] != [[p, p]]
+            or p != old['position_nm']
+            or item['area_nm2'] != old['area_nm2']
+            or old['minimum'] != 'supported'
+        ):
+            return None
+        stations_for_rank.append(
+            dict(position_nm=p, area_nm2=item['area_nm2'], status=old['persistent'])
+        )
+    return window_transition._rank_minima(stations_for_rank, ['supported'] * len(rows))
+
+
+def replay(locations: Path) -> dict:
+    """Verify the fixed location record and replay all eligible contraction tests."""
+    found = _read(locations, LOCATIONS)
+    prior = _read(
+        PROTOCOL_PATH.parent / 'window_transition_predictions_v1.json.gz', TRANSITIONS
+    )
+    baseline = _read(
+        PROTOCOL_PATH.parent / 'window_scales_predictions_v1.json.gz',
+        window_transition.CALIBRATION,
+    )
+    if (
+        found['protocol_sha256'] != PROTOCOL
+        or prior['calibration_sha256'] != window_transition.CALIBRATION
+    ):
+        raise ValueError('Changed protocol or calibration source')
+    scores = prior['calibration'] | {
+        k: v['transition'] for k, v in prior['cases'].items()
+    }
+    sources = baseline['calibration'] | baseline['cases'] | prior['cases']
+    results: dict = {}
+    for name, (model, _) in _arms().items():
+        case = found['cases'][name]
+        if not case['source_sha256'] == model.digest == sources[name]['source_sha256']:
+            raise ValueError('The locations and saved sleeves require the same arm')
+        results[name] = {}
+        for phase, profile in case['phases'].items():
+            outcome = replay_arm(profile, scores[name])
+            if outcome is not None and outcome != scores[name]:
+                raise ArithmeticError('The replay changed the contraction decision')
+            results[name][phase] = outcome
+    return results
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('output', type=Path)
+    parser.add_argument('record', type=Path)
+    parser.add_argument(
+        '--replay',
+        action='store_true',
+        help='Read the frozen location record and print the decisions.',
+    )
     args = parser.parse_args()
-    if args.output.exists():
+    if args.replay:
+        print(json.dumps(replay(args.record), sort_keys=True))
+    elif args.record.exists():
         parser.error('Choose a new output path for the location record')
-    _write(args.output, predict())
+    else:
+        _write(args.record, predict())
