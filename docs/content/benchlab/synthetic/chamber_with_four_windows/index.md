@@ -131,6 +131,9 @@ whether the narrowing of the next passage can resolve a tie between
 two identical windows.
 The [interval search](window_localization.md) locates a narrow
 section even when it falls between two equally wide samples.
+The [window with staggered walls](staggered_window.md) shows why
+the smallest free area and the tightest fit along the axis can
+occur at different positions.
 
 ```{toctree}
 :hidden:

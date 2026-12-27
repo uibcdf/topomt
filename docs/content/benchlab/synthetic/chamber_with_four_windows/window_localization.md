@@ -86,6 +86,10 @@ atom planes and retains the exact answer inside that interval.
 In a second control two separate minima at −0.625 and +0.625 Å
 both survive. A flat profile retains the entire interval.
 
+The [staggered window](staggered_window.md) takes this question back
+to the four-outlet Channel. Can we tell whether an arm keeps narrowing
+when the search can only bound the position of a constriction?
+
 ## Reproduce the check
 
 The [protocol](window_localization_protocol.md) fixes the path,
@@ -107,4 +111,5 @@ python -m pytest --receptor=llm tests/test_window_localization.py
 :hidden:
 
 window_localization_protocol
+staggered_window
 ```
