@@ -16,12 +16,27 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Folded corner and partial roof 2026-12-27
+
+The [BenchLab page](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
+at `dfd3d542` connects a split line, a hidden exit and two enclosed
+regions with the [four-control review](notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access).
+It uses the existing fit, path and mouth semantics. No method rule
+or public type changed.
+
+Built a fresh Git archive in `topomt-dev` with serial `make html`,
+`-W --keep-going` and notebook execution off. The offline navigation
+check passed 631 pages and 317,196 local links. Checked the link from
+the study index and compared the image and three downloads byte for
+byte with the archive. Export, build and checks took 204.95 s with
+529,724 KiB peak RSS. No deployment or notebook execution.
+
 ## Shape and escape 2026-12-27
 
 The [BenchLab study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
 at `e8981c24` shows how to read local fit, route limits and full
 exterior incidence together. The [checkpoint](notebook_laboratory_checkpoint.md#27-december-2026-local-shape-and-escape-on-two-open-cuts)
-records the validation scope and the two remaining controls.
+records the validation scope for these first two controls.
 
 Built the archived revision in `topomt-dev` with Sphinx 9.2.0,
 serial `make html`, `-W --keep-going` and notebook execution off.

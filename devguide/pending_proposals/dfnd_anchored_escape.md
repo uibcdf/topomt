@@ -583,7 +583,28 @@ position, probe radius, parent and its own reachable openings to
 interpret an access result. Keep these observations separate from
 the original shape assessment, its extent and its uncertainty.
 
-Next test the saved folded and partly covered controls against
-independent escape bounds. Preserve partial evidence if no matching
-upper bound can be established. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-local-shape-and-escape-on-two-open-cuts)
-records the reference, replays, timings and review gate.
+## Four controls ready for review on 27 December 2026
+
+The [fold and roof study](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
+closes the two remaining comparisons. At each point of the folded
+line, a normal path to the carrier attains the fit bound. At 1.58 Å
+two free intervals on this line communicate off the line. In the
+covered groove, all straight exits from the displaced station fail
+at 1.40 Å, while a bent route attains the station's fit bound.
+Both supports therefore have zero gap between fit and optimal
+escape. The fold still lacks width evidence. One station under
+the roof still cannot establish local shape over a finite span.
+
+The roof follow-up separates an excluded station from two positions
+that change from open to enclosed. At 1.52 Å the complete independent
+region and exterior inventory agrees with the two Voids, one Pocket
+and one Mouth. Keep the interior point below that mouth as a separate
+exclusion control. The floor limits fit there to 1.47410 Å.
+
+For review, retain local dimensions and uncertainty on their actual
+support and attach access results to the tested position, radius and
+parent. A usable detour bounds optimal escape from below. Explicitly
+record whether the fit bound or another independent upper bound
+matches it. Keep the proposal partial pending maintainer review of
+the four controls. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access)
+records the replays, timings and scope.

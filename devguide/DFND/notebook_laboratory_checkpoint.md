@@ -57,6 +57,66 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 27 December 2026 four controls for local shape and access
+
+Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+has reached the [four-control review](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md#what-do-the-four-controls-tell-us)
+under [#178](../pending_proposals/dfnd_anchored_escape.md). The
+stepped floor and transition below share a trapping profile despite
+different shape evidence. The two further controls resolve whether
+partial obstruction implies trapping.
+
+* **Folded corner.** At 1.58 Å the line admits two disjoint
+  intervals. A checked internal detour connects them in the same
+  Pocket. A normal exit attains the fit bound everywhere on that
+  line. The transverse width remains unresolved.
+* **Partial roof.** At 1.40 Å every straight exit from the displaced
+  station is blocked. A bent path attains its fit bound. Two other
+  positions share a Pocket at 1.44 Å and occupy different Voids at
+  1.52 Å. A full independent enumeration with 252 atoms at 1.52 Å
+  recovers those two closed regions, one open region and its only
+  mouth. The displaced station alone cannot establish shape extent.
+
+**Decision before further work.** Review the four results with the
+maintainer before exposing a shape reader or assigning local names.
+The proposed record keeps the measured extent, the original parent,
+the probe radius and each position's own fit, paths and reachable
+mouths. Keep mixed and unresolved results. A common trapping profile
+cannot select a shape. Retain the held-out family review, dry and
+mixed controls and the [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
+before new protein studies and third-party comparisons. No changes to
+runtime behavior, the public API or completed delivery counts.
+
+**Reproduction.** [Protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_protocol.md)
+`5d7e2556`, [independent bounds](../../devtools/benchlab/fold_roof_reference.py)
+`5bbf499a` and [paired replay](../../devtools/benchlab/fold_roof_replay.py)
+`7aacb924`. SciPy/Qhull, shared faces, positive-area dry adjacency,
+minimum size zero, one worker in `MolI_dev@3.14`. Ten pairs matched
+on result, wet and dry keys, dry cell counts, public families, routes
+and 42 readings per backend. The strict Rust clipper was built offline
+from the locked recipe in private scratch. Its SHA-256 was
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+
+The extra voids prompted [a separate protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/roof_voids_protocol.md)
+`9b06921d` before inspecting their support. The first follow-up run
+incorrectly expected the point below the opening to remain free.
+The floor excludes it above 1.47410 Å. [Follow-up](../../devtools/benchlab/roof_voids.py)
+`27940c83` keeps that point and uses its original hull projection to
+identify the mouth. Independent verification matched all three parents
+and the mouth. The other nine cuts have geometric controls at the
+declared supports. They do not carry that full-inventory guarantee.
+
+| Serial check including its own verification | Wall seconds | Peak RSS in KiB |
+| --- | ---: | ---: |
+| Continuous bounds and position predictions | 7.68 | 168,976 |
+| Ten pairs of strict captures with public reads | 60.21 | 237,800 |
+| Two roof cuts with independent topology at 1.52 Å | 156.58 | 202,780 |
+
+The focused nine-file panel passed 40 tests. Ruff and formatting
+passed across the checkout, as did the Topography and seven-file
+type checks. See the [offline site check](documentation_checkpoint.md#folded-corner-and-partial-roof-2026-12-27).
+Full-suite, remote CI and deployment evidence remain separate.
+
 ### 27 December 2026 local shape and escape on two open cuts
 
 Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -71,20 +131,8 @@ has a different void. At 4.625 Å the line has lost fit while
 seven and eight whole-system voids remain. The public catalogue,
 API, DFND policies and plan counters above are unchanged.
 
-**Next work in the static route**
-
-1. Complete the [four-control review](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
-   with the [folded corner and partial roof](../../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md).
-   Start at their saved positions. Check local fit, direct exit
-   and a path to the original mouth. A detour supplies a lower
-   bound on best escape. Require a matching upper bound before
-   calling it optimal. Preserve the unresolved transverse width
-   on the fold and the one-station extent under the roof.
-2. Return the four outcomes for maintainer review before exposing
-   a shape reader or promoting any local name. Preserve mixed and
-   unresolved evidence. Keep the dry and mixed controls and the
-   [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
-   ahead of new protein studies and third-party comparisons.
+The [four-control review](#27-december-2026-four-controls-for-local-shape-and-access)
+adds the folded and partly covered cases at their saved positions.
 
 **Evidence and replay.** Predictions `169d3557` and `ae0e1795`,
 [continuous bounds](../../devtools/benchlab/shape_escape_reference.py)
