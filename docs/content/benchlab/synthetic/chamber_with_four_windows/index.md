@@ -133,7 +133,9 @@ The [interval search](window_localization.md) locates a narrow
 section even when it falls between two equally wide samples.
 The [window with staggered walls](staggered_window.md) shows why
 the smallest free area and the tightest fit along the axis can
-occur at different positions.
+occur at different positions. [Follow that passage](arm_area.md)
+to see why a window can widen locally even when each successive
+window along the arm is smaller.
 
 ```{toctree}
 :hidden:

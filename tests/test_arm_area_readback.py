@@ -54,6 +54,23 @@ def test_selected_window_separates_the_same_outlet_for_either_normal(backend):
     assert before == (capture._state(topo, raw), topo.to_records())
 
 
+def test_chart_keeps_the_two_scales_and_the_distal_split():
+    import numpy as np
+
+    from devtools.benchlab.plot_arm_area import draw
+
+    local, wide = draw().axes
+    assert np.asarray(local.lines[0].get_xdata(), dtype=float).tolist() == [
+        12.5 + k * 0.15625 for k in range(-4, 5)
+    ]
+    shared, lower, upper = (
+        np.asarray(line.get_xydata(), dtype=float) for line in wide.lines
+    )
+    assert shared[:, 0].tolist() == [10, 12.5]
+    assert lower[0, 0] == upper[0, 0] == 15
+    assert lower[0, 1] < shared[1, 1] < upper[0, 1]
+
+
 def test_both_panels_retain_four_extents_and_separate_local_from_longer_range_change():
     data = _read(
         ref.CASE / 'arm_area_readback_v1.json.gz',
