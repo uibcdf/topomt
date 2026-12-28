@@ -2112,3 +2112,16 @@ queries on both staggered arms reproduced the original four alternatives
 with both backends. Review the [incidence proposal](../DFND/registered_axial_chambers.md#proposed-extension-for-review)
 under [#38](https://git.uibcdf.org/MolI/topomt/issues/38) before
 expanding axial registration. The general nonaxial boundary remains open.
+
+## Four rooms and two simultaneous closures, 2026-12-27
+
+The [joint axial measurement](../DFND/public_axial_capacity.md#ordered-rooms-at-the-captured-probe)
+keeps two interior rooms distinct even though both lack an exterior
+opening. The [four-room study](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
+and [regressions](../../tests/test_axial_chamber_chain.py) check their
+common portal, orientation, conservation by region and the two equal
+closure radii against the all-atom reference. Only the joint measurement
+is available for these rooms. Keep [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
+open for review of the child support and containment record. Retain the
+staggered arms as counterexamples to automatic admission from a local
+throat or from exterior incidence alone.

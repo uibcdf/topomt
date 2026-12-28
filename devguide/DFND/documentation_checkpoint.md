@@ -16,6 +16,25 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Four rooms in series 2026-12-27
+
+Source `d8c54133` adds the [BenchLab study](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
+and the [reader query](../../docs/content/user/reading_topography.md#read-several-chambers-in-order).
+The [reader tests](../../tests/test_reading_topography.py) executed
+both examples. All 27 reader and 8 DFND documentation tests passed.
+Reviewed the joint-cut derivation, measurement table, feature map and
+the existing tetrahedron example. Its thresholds and interpretation
+stay unchanged.
+
+Built the archived documentation sources in the isolated `topomt-dev`
+environment with Sphinx 9.2.0, serial `make html` and `-W --keep-going`.
+The offline verification passed on 621 pages and 307,196 local links.
+Checked the chain and protocol navigation, volume table, reader link
+and example. Both downloadable archives matched their source bytes.
+Notebook execution was off. These checks cover the local HTML and
+the selected Python examples. Deployment and installed delivery
+retain separate checks.
+
 ## Rectangular throats 2026-12-27
 
 At `060b90a1` the [three tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)

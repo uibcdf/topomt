@@ -144,12 +144,33 @@ requires a radius strictly below the corresponding threshold.
 An outward binary64 bracket verifies each transition. The independent
 and DFND sweeps also check the exact contact radius.
 
+### What the serial measurement establishes
+
+The [five-ring control](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
+has four distinct room volumes. Two rooms have no original exterior
+opening. One shared portal joins them and each has another portal
+leading to a different terminal room. At the captured radius the public
+[chain query](public_axial_capacity.md#ordered-rooms-at-the-captured-probe)
+accounts for each region and the parent volume. Both strict backends
+agree with the reserved slab volumes and free areas, including after
+source reversal. The original pair and both three-room tubes retain
+their prior registration behavior. A snapshot with a renamed mouth and
+a different unit policy preserves the interior measurements.
+
+The [guards](../../tests/test_axial_chamber_chain.py) reject a bypass,
+incomplete blocking, a repeated plane, a skipped neighbor, repeated
+sector ownership, a misplaced exterior opening and uncertain positive
+measure. The order of planes in the arrangement does not select a
+preferred first join. The returned part IDs have no registry lifetime.
+
 ### Proposed extension for review
 
-Keep the existing two-child operation and its return contract. A
-separate study can first recover a chain of rooms from the captured
-parent, before making any registration decision. This is a proposal
-for the axial scope only.
+Keep the existing two-child operation and its return contract.
+The read-only measurement now covers step 1 and the partition
+checks in steps 4 and 5. Steps 2 and 3 concern registry design.
+The outstanding acceptance checks concern the new child identities,
+their lifecycle and their physical evidence. This proposal applies
+only to the certified axial scope.
 
 1. Use all certified interior minima, ordered along the opening chord.
    Cut them jointly at the captured probe. Require a simple chain
@@ -183,6 +204,18 @@ for the axial scope only.
    Keep broader admission pending separate evidence for curved and
    branching passages. Directional area changes alone cannot select
    a unique boundary for those cases.
+
+**Decision to review for #38.** Prefer a single directed containment
+per child with an optional original exterior incidence and an ordered
+collection of one or two oriented portal references. Each shared portal
+needs one captured geometric identity and two opposite sides. Build
+the child support from the parent, the bounding oriented half-spaces
+and the unique connected slab. Preserve the original single half-space
+key and the existing single-portal accessors on a two-room capture.
+Use the new control to reject both artificial mouth IDs and duplicate
+containment records for an interior room. Do not persist a local part
+number as a cross-capture identifier. Decide how to expose the richer
+record before changing the singular fields or admitting more children.
 
 ## Catalogue review
 

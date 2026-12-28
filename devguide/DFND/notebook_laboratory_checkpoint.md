@@ -52,6 +52,58 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 four rooms on one Channel
+
+Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+now includes the [read-only chain](public_axial_capacity.md#ordered-rooms-at-the-captured-probe)
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179). The
+[five-ring protocol](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain_protocol.md)
+was fixed in `c165a0e3`. The independent checker and sealed intervals
+are in `c9ce9bbd`. Public readback, DFND evidence and the
+[worked example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
+are in `d8c54133`. These are controls in the existing tube unit.
+
+The measured chain has four rooms and three interior portals.
+Two rooms have no exterior opening. At 1.5625 Å two different
+portals close together and leave a Pocket, a Void and a Pocket.
+At 1.6015625 Å a second Void appears. The all-atom reference
+confirms the component and exterior incidence changes. At the
+1.5234375 Å capture both strict backends recover the room volumes
+and areas, with all contributions conserved by original wet region.
+Reversing input order with source IDs retained preserves the physical
+assignments. A local part ID has no independent registry lifetime.
+
+**Next, in order.**
+
+1. Review [the containment decision](registered_axial_chambers.md#proposed-extension-for-review)
+   under [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
+   with the maintainer before changing the registration API.
+   A middle chamber requires two oriented half-spaces and no original
+   Mouth. Keep the single-throat contract. Test identity, all-or-none
+   registration and per-room wall and contactable atom roles on
+   both sides of every portal before widening admission.
+2. Retain the [staggered controls](#27-december-2026-staggered-walls-and-competing-chamber-extents)
+   for competing nonaxial extents. Review the direction of area
+   change separately as an arm descriptor. The axial rule alone
+   cannot assign a general subpocket or a branched chamber.
+3. Continue the held-out wet family review, dry and mixed checks and
+   synthetic inventory reconciliation before new protein studies and
+   third-party comparisons. The two plan counters above are unchanged.
+
+**Checks.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one idle-priority
+CPU, one numerical thread, 3 GiB address limit. The reference took
+7.71 s (144,180 KiB peak RSS). The first paired readback took 18.07 s
+(181,324 KiB), using the isolated Rust companion identified in
+the checked result. A final paired replay reproduced the new archive
+byte for byte and all four earlier extents in each staggered arm on
+each backend. See [source guards](../../tests/test_axial_chamber_chain.py).
+The chain, axial and section selection passed 53 tests. The
+rectangular, staggered, junction and chamber selection passed 39,
+including callers that omit area integration. Repository Ruff and
+format checks, bounded mypy and the ten-file focused check passed.
+See the [reader and web checks](documentation_checkpoint.md#four-rooms-in-series-2026-12-27).
+Full-suite, installed-package and remote CI checks remain separate.
+
 ### 27 December 2026 three rectangular tubes
 
 The [reserved axial controls](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
@@ -72,20 +124,9 @@ tube retains an enclosed middle room. Follow the component as well
 as its witnesses. The public replay of the two staggered arms matched
 all four frozen alternatives on each backend.
 
-**Next, in order.**
-
-1. Review the [axial proposal](registered_axial_chambers.md#proposed-extension-for-review)
-   with the maintainer before changing registration. Study the joint
-   chain of certified throats on the parent. A middle room requires
-   two internal portals, no original exterior mouth and a connected
-   support clipped on both sides. Preserve the two-child API.
-2. Retain the [staggered controls](#27-december-2026-staggered-walls-and-competing-chamber-extents)
-   for ambiguous nonaxial supports. Review directional area change as
-   an arm descriptor separately. The single-throat result gives no
-   general boundary rule for a branched channel or a subpocket.
-3. Continue the held-out wet family review, boundary atom and mixed
-   relation checks and the [synthetic inventory reconciliation](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
-   before new protein studies and third-party comparisons.
+The [serial measurement](#27-december-2026-four-rooms-on-one-channel)
+now covers the follow-up on the parent. The registration review is
+still pending.
 
 **Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
 idle-priority CPU, one numerical thread and 3 GiB address limit.
