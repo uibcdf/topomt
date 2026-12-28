@@ -207,14 +207,27 @@ verified locally as
 `1b1cadebcbbf39662edf167fc15612436f84a1f8820af9273649c7b48fdfb2e2`.
 The [updated review commit](https://git.uibcdf.org/MolI/topomt/commit/0e1a1ddd92ed10f2cfa6a69bbec7785c470e352c)
 arrived later that day on the same branch. Verified that it follows
-`0c7ff8c5`, changes only `DEPDIGEST_GUIDE.md` and now matches the new
-canonical digest above. The byte check is complete. Owner validation
-and integration remain open under [#51](https://git.uibcdf.org/MolI/topomt/issues/51).
+`0c7ff8c5`, changes only `DEPDIGEST_GUIDE.md` and matched the
+canonical digest above at that point.
 The tracing example places the frame on the enclosing operation and
 preserves the dependency caller on a missing-library event.
 [Development-source compatibility](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
 is a separate review of audit scope, incomplete scans and explicit pip
 distribution names. Keep the current requirements during guide reception.
+
+The [later handoff](https://git.uibcdf.org/MolI/topomt/issues/51#issuecomment-18953)
+supersedes that copy. Verified that `7e47f0fc` follows `0e1a1ddd`
+and matches the [source at 321022d8](https://git.uibcdf.org/MolI/depdigest/src/commit/321022d8a4cda58418f8c25c03f70e03c34ea14d/standards/DEPDIGEST_GUIDE.md)
+with SHA-256
+`458fe495e78cbd82100a931e19cfd12a5e008c65084bb9c08c3ddaf85bf29820`.
+In an isolated clone the merge tree against `d67ed9e0` changed only
+`DEPDIGEST_GUIDE.md`. The whitespace check, report index and three
+isolated reporting tests passed. The runtime at `b27966a` remains
+unreleased. On adoption check matching and nonmatching conditional
+guards and keep optional discovery separate from execution. Reserve
+the full owner suite for a confirmed site turn before a PR under
+[#51](https://git.uibcdf.org/MolI/topomt/issues/51). The review
+branch remains separate from `main`.
 
 ## Build and distribution boundaries
 
