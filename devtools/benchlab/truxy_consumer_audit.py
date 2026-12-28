@@ -56,10 +56,25 @@ class _Meter:
                 self.counts[f'support_{len(ids)}'] += 1
                 self.seconds[f'support_{len(ids)}'] += elapsed
                 if self.prior is not None:
-                    rule = 'face' if len(ids) == 3 else self.rules[ids]
+                    if len(ids) == 2:
+                        rule = 'edge'
+                    elif len(ids) == 3:
+                        rule = 'face'
+                    else:
+                        rule = self.rules[ids]
                     group = ('seen_' if ids in self.prior else 'new_') + rule
                     self.calls[group] += 1
                     self.seconds[group] += elapsed
+            elif key == '_center_numerators':
+                # Magnitude of the returned integers, before Fraction reduction.
+                xyz, den = result
+                bits = max(x.bit_length() for x in (*xyz, den))
+                if bits <= 127:
+                    self.counts['center_le127'] += 1
+                elif bits <= 255:
+                    self.counts['center_le255'] += 1
+                else:
+                    self.counts['center_wider'] += 1
             elif key == 'region_plan':
                 self.counts[result[0]] += 1
                 self.seconds[result[0]] += elapsed
@@ -196,7 +211,11 @@ def _profile(capture, final):
         meter.bind(
             setup, region_graph, 'build_region_graph _cell_partitions boundary_faces'
         )
-        meter.bind(setup, native._NativeProbeAtlas, 'planes region_plan _build')
+        meter.bind(
+            setup,
+            native._NativeProbeAtlas,
+            'planes region_plan _center_numerators _lower_power_sites _build',
+        )
         meter.bind(setup, native, '_new_atom_frame')
 
         def freeze(topo, points, cut):

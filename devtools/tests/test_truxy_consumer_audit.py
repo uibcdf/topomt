@@ -52,6 +52,29 @@ def test_support_reuse_compares_ordered_sites_and_keeps_the_cell_rule():
     assert query.calls['_build'] == 1
 
 
+def test_replayed_edges_and_faces_are_independent_of_split_tetrahedron_rules():
+    capture = audit._Meter()
+    capture.timed(lambda *_: (), '_build')(None, (4, 7))
+    query = audit._Meter()
+    query.compare(capture, {})
+    build = query.timed(lambda *_: (), '_build')
+    for ids in ((4, 7), (4, 8), (4, 7, 8)):
+        build(None, ids)
+    assert query.calls['seen_edge'] == query.calls['new_edge'] == 1
+    assert query.calls['new_face'] == 1
+    with pytest.raises(KeyError):
+        build(None, (4, 7, 8, 9))
+
+
+def test_unreduced_center_widths_include_negative_and_wide_integers():
+    meter = audit._Meter()
+    center = meter.timed(lambda n, d: ((0, n, 1), d), '_center_numerators')
+    center(-(2**126), 1)
+    center(1, 2**127)
+    center(-(2**256), 1)
+    assert meter.counts == {'center_le127': 1, 'center_le255': 1, 'center_wider': 1}
+
+
 def test_receipt_checks_the_complete_ordered_reports_and_reader():
     receipt = dict(
         phase='query',
@@ -87,3 +110,36 @@ def test_saved_receiving_counts_and_public_reports():
         audit._check(row)
         assert row['profile']['calls']['new_visible_faces'] == 44
     assert final['unchanged']
+
+
+def test_split_pilot_preserves_the_capture_and_every_ordered_query_proof():
+    root = Path(__file__).resolve().parents[2] / 'devguide' / 'evidence'
+
+    def read(study):
+        return json.loads((root / f'truxy_{study}_audit_2026_12_27.json').read_text())[
+            'records'
+        ]
+
+    def without_clocks(row):
+        excluded = {'profile', 'wall_s', 'cpu_s', 's'}
+        return {key: value for key, value in row.items() if key not in excluded}
+
+    original, pilot = read('consumer'), read('split')
+    assert original[0]['clip'] == pilot[0]['clip']
+    for old, new in zip(original[1:], pilot[1:], strict=True):
+        assert without_clocks(old) == without_clocks(new)
+
+    stats = pilot[3]['profile']
+    assert stats['calls']['_center_numerators'] == pilot[1]['cells']
+    assert stats['counts'].get('center_le127', 0) == 0
+    assert stats['counts']['center_le255'] == 51709
+    assert stats['counts']['center_wider'] == 276
+    for row in pilot[5:7]:
+        audit._check(row)
+        calls = row['profile']['calls']
+        assert [calls[k] for k in ('seen_edge', 'seen_face', 'seen_spatial')] == [
+            26,
+            70,
+            2,
+        ]
+        assert calls['_build'] == 98
