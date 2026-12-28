@@ -1,0 +1,346 @@
+{
+  "records": [
+    {
+      "anchor": "87794565fddc5bdce690f038e4ff26752f204d63f809610ea4cc5cdd77e3e31f",
+      "clip": "bd106459736d2601d744467c0a737f5cb74729bab27a69870ebac8300757e1fc",
+      "core": "08394ccf88b07502fb911a94e5e7dd67cba8cf22f132dccbf03db99dbc6fcfd7",
+      "cpu": [
+        12
+      ],
+      "driver": "1e7c75705db2f1bd2bebd0a0d9dc01d0a2ab3a24906dcf54b896470b07fb8d05",
+      "phase": "source",
+      "trial": "e19b9c3ee41d6044c344fb04ebac454c5fc89fbeec2349fd7cb42e01c99e825e"
+    },
+    {
+      "arrays": [
+        "89c14aeefd926125a8fa052e1bc6e9a13b12fa5cd9e2ca54c2d8ce9b02e0b820",
+        "f2f4bd2ed7836cd22ded40a236b6db94a41d0ce7953c74ccfe16ebef9001e80d",
+        "d49e065bc4a4bbc65d3aed75b84b1343aafcf7d2c2ced77ad9d44e9723b7e676",
+        "1825eadd8e2f472ea6c5da8acc08c9bf32b6d70fc0f4daee23fbefe46830a1d7"
+      ],
+      "atoms": 7830,
+      "cells": 51985,
+      "pdb": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+      "phase": "mesh",
+      "radii_nm": {
+        "0.152": 2013,
+        "0.155": 1208,
+        "0.17": 4592,
+        "0.175": 1,
+        "0.18": 8,
+        "0.205": 4,
+        "0.231": 4
+      },
+      "s": 10.383062853012234
+    },
+    {
+      "cut": "5c47cecd836a1b9d41abd5755d90413eb2993a388c74372d6204810208e33127",
+      "details": {
+        "openings": {
+          "count": 30,
+          "digest": "ef6d788fac1aed325cabfa892a4798d266d80e5183fabe4398d92cc7cecc36c1",
+          "unique": 30
+        },
+        "regions": {
+          "count": 123,
+          "digest": "86d003900f978bf3093a88de3318811a0d8a9f0b62c83be8732ecf20c012b437",
+          "unique": 123
+        }
+      },
+      "graph": "acdfd4cb38d422caa0e643c35bb5585233a43a82ea0f53520bf69ed713462d99",
+      "ordered": "9aef9057ddf944ff93e2600b1f82a03e10ecdb7092c27cc665dcf7d01afab691",
+      "phase": "capture",
+      "records": "059640b326d56d19329b9ffe3ad8c397712d66097ccabea0461eba00dd455360",
+      "s": 50.70981473798747,
+      "signature": {
+        "dry_components": "886cadb07d6cac49b9e5d39dae3e195b3eff60f12f65d610c930ed8824ca54d0",
+        "dry_edges": "41bb4256f3f95b7440befb816f99b9b3a8862daf420ad1d6b2ce13b8c316b85b",
+        "face_gates": "8c0105b7db45b4c92df680771c934d74fff08a55c06c61bc1b11438c05a190fc",
+        "inventory": {
+          "cells": 51985,
+          "dry_cells": 47620,
+          "dry_components": 4,
+          "dry_edges": 93028,
+          "features": {
+            "mouth": 30,
+            "pocket": 30,
+            "void": 93
+          },
+          "openings": 30,
+          "sites": 7830,
+          "wet_components": 123,
+          "wet_nodes": 4913
+        },
+        "mesh": "508ea94f30fb7e8109da1d09409b49bd4d7e78633fdc5d2796bf1f384dd7a11d",
+        "mesh_edges": "78077ea875faf8ba9bd34ea72daf4ff5ce0796c53a59714159884e45ad200529",
+        "openings": "f14668f2e90b24e59226af2a998545273c514f0f15d44115f778d5b9835e190b",
+        "prepared": "b8fa62cc1cf3b933fec4d4b710f22e23ea0642f4dc298aa1fca37aa2170e6acb",
+        "public_descriptors": "0828ba07ab233ff209b69f2de8b83e169dc72bb3bccdeefbe3fbfed581821f4f",
+        "public_features": "3dd6cf1003acbbb2fb0e383af43cc19664e5f707f4bebb7c10b7a69158654ba6",
+        "wet_cells": "47bbce77b5259b765a8b7dae09b59c9b56272b4d922503c2a18f69d6f8aa11f7",
+        "wet_components": "39b7c9b073503ea6dca92b5454ade694e22a31e462b1352b9932ff36dc94ac92",
+        "wet_patches": "99f76b812d911b8e369109b96d03af12d25d11d2606dc1129c7b7d6cae23aee6",
+        "wet_seams": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "unique": 137
+    },
+    {
+      "phase": "construction",
+      "profile": {
+        "calls": {
+          "_assign_face_depths": 1,
+          "_build": 20636,
+          "_build_dry_components": 1,
+          "_build_dry_motifs": 1,
+          "_build_tetrahedron_and_face_records": 1,
+          "_cell_partitions": 51985,
+          "_circumsphere_centers_radii": 1,
+          "_face_intrusion_flags": 1,
+          "_initialize_geometry": 1,
+          "_new_atom_frame": 1,
+          "_rebuild_edge_table": 1,
+          "_rebuild_face_table": 1,
+          "_tetrahedron_condition_numbers": 1,
+          "_topography_from_dfnd_result": 1,
+          "boundary_faces": 1,
+          "build_region_graph": 1,
+          "face_gate_radius_batch": 1,
+          "get_topography": 1,
+          "planes": 51985,
+          "prepare": 1,
+          "region_plan": 51985,
+          "scientific_call": 1,
+          "tetrahedron_residence_radius_batch": 1,
+          "tetrahedron_solvent_volume_estimate_batch": 1
+        },
+        "counts": {
+          "power_bound": 45029,
+          "spatial": 1002,
+          "star": 343,
+          "support_2": 2662,
+          "support_3": 16972,
+          "support_4": 1002,
+          "visible_faces": 5611
+        },
+        "seconds": {
+          "_assign_face_depths": 0.17909787301323377,
+          "_build": 23.653753637423506,
+          "_build_dry_components": 1.1831327189865988,
+          "_build_dry_motifs": 0.17683792300522327,
+          "_build_tetrahedron_and_face_records": 7.311322797002504,
+          "_cell_partitions": 31.26104064640822,
+          "_circumsphere_centers_radii": 0.04412660398520529,
+          "_face_intrusion_flags": 0.7882968960038852,
+          "_initialize_geometry": 8.768337289977353,
+          "_new_atom_frame": 0.03221355800633319,
+          "_rebuild_edge_table": 0.49073476597550325,
+          "_rebuild_face_table": 0.3407877110003028,
+          "_tetrahedron_condition_numbers": 0.17588705799425952,
+          "_topography_from_dfnd_result": 2.568617653014371,
+          "boundary_faces": 1.1999727439833805,
+          "build_region_graph": 34.11602195299929,
+          "face_gate_radius_batch": 1.0800561560026836,
+          "get_topography": 48.14102090799133,
+          "planes": 1.4248744286305737,
+          "power_bound": 2.137447090848582,
+          "prepare": 1.6026645340025425,
+          "region_plan": 3.8604640896082856,
+          "scientific_call": 0.22661876599886455,
+          "spatial": 0.15145565263810568,
+          "star": 0.04370928602293134,
+          "support_2": 3.3134195519960485,
+          "support_3": 15.276258585276082,
+          "support_4": 5.064075500151375,
+          "tetrahedron_residence_radius_batch": 3.3601739550067578,
+          "tetrahedron_solvent_volume_estimate_batch": 0.7573125470080413,
+          "visible_faces": 1.5278520600986667
+        }
+      }
+    },
+    {
+      "dry_adjacency": "face",
+      "phase": "carriers",
+      "split_rules": {
+        "spatial": 19,
+        "visible_faces": 399
+      }
+    },
+    {
+      "access": {
+        "enclosed": 93,
+        "open": 60
+      },
+      "cpu_s": 6.099758096999992,
+      "hull": {
+        "boundary": 50,
+        "interior": 103
+      },
+      "incidences": 272,
+      "n": 153,
+      "op": "batch",
+      "patches": 199,
+      "phase": "query",
+      "profile": {
+        "calls": {
+          "_build": 49,
+          "_checked_parents": 1,
+          "_coordinates_nm": 153,
+          "_crossing_kernel": 153,
+          "_fit_power_sign": 153,
+          "_incident_patch": 327,
+          "_local_region": 272,
+          "_locate_anchor": 153,
+          "_mesh_key": 1,
+          "_new_atom_frame": 1,
+          "_prepare_fit": 1,
+          "_prepared_locator": 1,
+          "_probe_atlas": 1,
+          "_supports_hull": 211,
+          "attributed_locator": 153,
+          "candidates": 153,
+          "fit": 153,
+          "incidence": 153,
+          "locate": 452,
+          "new_visible_faces": 44,
+          "seen_face": 3,
+          "seen_spatial": 2
+        },
+        "counts": {
+          "candidate_cells": 1776,
+          "regions_1": 162,
+          "regions_2": 41,
+          "regions_3": 32,
+          "regions_4": 25,
+          "regions_5": 12,
+          "support_3": 3,
+          "support_4": 46
+        },
+        "seconds": {
+          "_build": 2.189174107974395,
+          "_checked_parents": 0.08309091100818478,
+          "_coordinates_nm": 0.034360649035079405,
+          "_crossing_kernel": 0.05644971423316747,
+          "_fit_power_sign": 0.06378174797282554,
+          "_incident_patch": 0.008540380076738074,
+          "_local_region": 2.2466992591507733,
+          "_locate_anchor": 3.3519883550470695,
+          "_mesh_key": 0.3574493549822364,
+          "_new_atom_frame": 0.036307743983343244,
+          "_prepare_fit": 0.15020562100107782,
+          "_prepared_locator": 3.9115024264901876e-05,
+          "_probe_atlas": 0.22607725000125356,
+          "_supports_hull": 0.29873537516687065,
+          "attributed_locator": 5.1603701969143,
+          "candidates": 0.39755955696455203,
+          "fit": 0.2689124351309147,
+          "incidence": 0.2926018448197283,
+          "locate": 0.04313634961727075,
+          "new_visible_faces": 2.1672986889607273,
+          "seen_face": 0.005687478987965733,
+          "seen_spatial": 0.01618794002570212,
+          "support_3": 0.005687478987965733,
+          "support_4": 2.1834866289864294
+        }
+      },
+      "proofs": {
+        "attribution": "45b68f602b65979c276eb363dab77cbbd15f5972b49bcdebf245e9b5a54cd245",
+        "intervals": "1e6289ea5d02a92eafc9573ccbef63db6ca949945bc4d07b4368fde2745f3053",
+        "memberships": "43d8eac90fec46cfd0f71e9a658f5cf6bd12a72835a39513a6f3e19cc43e14fc",
+        "reports": "6ac0921434b7c293ff1ea9b62f8635bd502b88f273ab1019eb2bf41890d44baf"
+      },
+      "unique": 137,
+      "wall_s": 6.697533457016107
+    },
+    {
+      "access": {
+        "enclosed": 93,
+        "open": 60
+      },
+      "cpu_s": 6.111743329999996,
+      "hull": {
+        "boundary": 50,
+        "interior": 103
+      },
+      "incidences": 272,
+      "n": 153,
+      "op": "batch",
+      "patches": 199,
+      "phase": "query",
+      "profile": {
+        "calls": {
+          "_build": 49,
+          "_checked_parents": 1,
+          "_coordinates_nm": 153,
+          "_crossing_kernel": 153,
+          "_fit_power_sign": 153,
+          "_incident_patch": 327,
+          "_local_region": 272,
+          "_locate_anchor": 153,
+          "_mesh_key": 1,
+          "_new_atom_frame": 1,
+          "_prepare_fit": 1,
+          "_prepared_locator": 1,
+          "_probe_atlas": 1,
+          "_supports_hull": 211,
+          "attributed_locator": 153,
+          "candidates": 153,
+          "fit": 153,
+          "incidence": 153,
+          "locate": 452,
+          "new_visible_faces": 44,
+          "seen_face": 3,
+          "seen_spatial": 2
+        },
+        "counts": {
+          "candidate_cells": 1776,
+          "regions_1": 162,
+          "regions_2": 41,
+          "regions_3": 32,
+          "regions_4": 25,
+          "regions_5": 12,
+          "support_3": 3,
+          "support_4": 46
+        },
+        "seconds": {
+          "_build": 2.15526241590851,
+          "_checked_parents": 0.08870351599762216,
+          "_coordinates_nm": 0.0307261161506176,
+          "_crossing_kernel": 0.05913102507474832,
+          "_fit_power_sign": 0.05230361895519309,
+          "_incident_patch": 0.008712797804037109,
+          "_local_region": 2.2066676941758487,
+          "_locate_anchor": 3.2833024277642835,
+          "_mesh_key": 0.3895357039873488,
+          "_new_atom_frame": 0.03320162100135349,
+          "_prepare_fit": 0.16108820401132107,
+          "_prepared_locator": 3.4616998163983226e-05,
+          "_probe_atlas": 0.24324120100936852,
+          "_supports_hull": 0.30414016207214445,
+          "attributed_locator": 5.1995164862892125,
+          "candidates": 0.38273821977782063,
+          "fit": 0.25833824076107703,
+          "incidence": 0.29227971710497513,
+          "locate": 0.03719509282382205,
+          "new_visible_faces": 2.1276365189405624,
+          "seen_face": 0.0059401179605629295,
+          "seen_spatial": 0.021685779007384554,
+          "support_3": 0.0059401179605629295,
+          "support_4": 2.149322297947947
+        }
+      },
+      "proofs": {
+        "attribution": "45b68f602b65979c276eb363dab77cbbd15f5972b49bcdebf245e9b5a54cd245",
+        "intervals": "1e6289ea5d02a92eafc9573ccbef63db6ca949945bc4d07b4368fde2745f3053",
+        "memberships": "43d8eac90fec46cfd0f71e9a658f5cf6bd12a72835a39513a6f3e19cc43e14fc",
+        "reports": "6ac0921434b7c293ff1ea9b62f8635bd502b88f273ab1019eb2bf41890d44baf"
+      },
+      "unique": 137,
+      "wall_s": 6.808317414019257
+    },
+    {
+      "phase": "pass",
+      "unchanged": true
+    }
+  ],
+  "schema": "topomt.truxy-consumer-audit/1"
+}
