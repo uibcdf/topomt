@@ -39,6 +39,9 @@ The [shape and escape study](shape_and_escape.md) follows the
 stepped floor and the unresolved transition across seven radii.
 It checks when a probe loses the direct exit, every exit or the
 ability to fit at its original position.
+The [fold and roof study](fold_and_roof_escape.md) follows the other
+two controls. It distinguishes a blocked straight path from loss of
+all exits and locates two separate voids under one roof.
 
 ## Check identity through save, readback and rename
 
