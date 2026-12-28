@@ -35,6 +35,11 @@ width at that station. Its escape route is stored separately.
 | Folded corner | A checked interior course with an unresolved transverse width. The record states its retained extent and the length of the original course. |
 | Partly covered groove | Bounded dimensions at the sampled station, a blocked direct upward route, and a checked detour ending at the original mouth. One station gives insufficient extent to assign it a local shape. |
 
+The [shape and escape study](shape_and_escape.md) follows the
+stepped floor and the unresolved transition across seven radii.
+It checks when a probe loses the direct exit, every exit or the
+ability to fit at its original position.
+
 ## Check identity through save, readback and rename
 
 For each control, save the captured `Topography` and its companion

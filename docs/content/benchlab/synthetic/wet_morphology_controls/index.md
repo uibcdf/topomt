@@ -114,6 +114,7 @@ local_shape_and_closure
 shape_stability
 folded_and_covered_transfer
 parent_shape_observations
+shape_and_escape
 local_atom_roles
 ```
 
@@ -130,6 +131,9 @@ partly covered openings.
 The [parent shape reader](parent_shape_observations.md) checks
 how those observations follow their captured feature and mouth
 through a local save and readback.
+The [shape and escape study](shape_and_escape.md) shows where a
+larger probe becomes trapped and how eight openings can belong
+to different sets of features.
 The [local atom roles study](local_atom_roles.md) follows source
 atoms on the deep stepped span and below the covered roof.
 

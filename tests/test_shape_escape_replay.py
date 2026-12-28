@@ -2,6 +2,7 @@
 
 from fractions import Fraction as F
 
+import numpy as np
 import pytest
 
 from devtools.benchlab import shape_escape_reference as ref
@@ -9,6 +10,21 @@ from devtools.benchlab import shape_escape_replay as study
 from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.well_collar import build_network
 from topomt.dfnd import available_dfnd_backends
+
+
+def test_plot_shows_the_four_limits_and_all_seven_off_course_centers():
+    from devtools.benchlab.plot_shape_escape import draw
+
+    profile, section = draw().axes
+    fit, gate = profile.lines[:2]
+    x, limits = np.asarray(fit.get_xydata()).T
+    assert list(x[limits == max(limits)]) == [1.5625, 4.6875, 7.8125, 10.9375]
+    assert max(limits) == pytest.approx(4.60027054)
+    assert np.asarray(gate.get_xydata())[0, 1] == pytest.approx(4.56235254)
+    assert max(limits) < 4.625
+    observed = np.asarray(section.collections[0].get_offsets())
+    assert sorted(observed[:, 1]) == [10.9375] * 3 + [14.0625] * 4
+    assert np.asarray(section.lines[0].get_xydata())[0, 1] == pytest.approx(14.925)
 
 
 def test_loss_of_the_line_cannot_validate_an_empty_capture():
