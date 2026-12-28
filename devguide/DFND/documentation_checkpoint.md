@@ -16,6 +16,26 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Areas on a selected section 2026-12-27
+
+The [reader](../../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
+in `d040496f` requests the area of one connected crossing. The
+[method](../../docs/content/dfnd/hierarchy_and_paths.md) and
+[measurement table](../../docs/content/dfnd/measurements.md) give
+its geometry and scope. The tube example ran directly from MyST.
+The [BenchLab comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+in `9d6450b8` gives the independent arc integral, uncertainty rule,
+both directions of travel and the competing volumes.
+
+Built archived `9d6450b8` in `topomt-dev` with Sphinx 9.2.0, serial
+`make html`, `-W --keep-going` and notebook execution off. The offline
+check passed 624 pages and 309,426 local links. Checked navigation
+from the case and the preceding study, the protocol, the area table
+and the three reader and method references. The chart and both gzip
+downloads matched their tracked sources byte for byte. The run took
+186.59 s with 527,572 KiB peak RSS. Deployment and a full notebook
+run remain separate checks.
+
 ## Registered serial chambers 2026-12-27
 
 Source `ae11f54b` documents the [chain registration](../../docs/content/user/reading_topography.md#register-every-room-in-a-chain)

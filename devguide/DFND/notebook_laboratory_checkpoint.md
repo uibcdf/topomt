@@ -52,6 +52,56 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 area changes towards a channel outlet
+
+Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+now has a [two-scale arm comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+The [section query](physical_section_partition.md) in `d040496f`
+accepts `include_portal_area=True`. Keep the step and direction
+with each difference. A local minimum at 12.5 Å occurs on both
+arms. At 15 Å the next window contracts on one arm and reopens
+on the other. Both retain the four public Chamber extents and
+15.47178 Å³ of disputed volume. Preserve this ambiguity under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The catalogue,
+default detection and the two plan counters above are unchanged.
+
+**Next work in the static route**
+
+1. Move to delivery 2 under [#178](../pending_proposals/dfnd_anchored_escape.md).
+   Review the [four parent shape controls](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+   on their registered Pocket parents. Start with the stepped floor
+   and the evidence for a local groove or cleft. Separate what holds on the
+   parent, on a connected span, at a station and across a gap.
+   Check the original mouth, competing evidence and unresolved
+   intervals before proposing a public reader or changing a name.
+2. Keep the dry and mixed checks and the
+   [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
+   ahead of new protein studies and comparisons with other engines.
+   Revisit nonaxial child admission only with independent support for
+   choosing among the measured boundaries.
+
+**Verification.** Protocol `9e7c0585`, independent area reference
+`8fcfac60`, [paired replay](../../devtools/benchlab/arm_area_readback.py)
+`85c73bbe`, [worked example](documentation_checkpoint.md#areas-on-a-selected-section-2026-12-27)
+`9d6450b8`. In `MolI_dev@3.14` on Ixtlilton, use SciPy/Qhull and
+the locked offline Rust companion identified in the serial study
+below. The 128 public section queries and four Chamber evaluations
+took 108.34 s together, with 203,184 KiB peak RSS on one idle-priority
+CPU and a 3 GiB address limit. This includes reference checks and
+graph comparisons. The section, arm, aperture and axial panel passed
+91 tests. The executed reader, DFND book, registration and Chamber
+evaluation panel passed 29 and the figure check passed separately.
+Repository Ruff and format checks, bounded Topography mypy and
+focused typing checks passed. Full-suite, installed distribution and
+remote CI checks remain separate.
+
+**Coordination.** The [new #198 report](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-18790)
+offers an optional `--power-rows` recipe against `05884718`. Keep
+the reference pin unchanged. Review the candidate separately from
+the planar sign experiment and the [#201 reuse changes](https://git.uibcdf.org/MolI/topomt/issues/201#issuecomment-17910).
+The submitted performance measurements belong to their authors.
+
 ### 27 December 2026 registered rooms, walls and occupancy
 
 Deliveries 1 and 3 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -72,16 +122,9 @@ checks. A ball centered at portal 1 occupies the two middle chambers
 equally. Keep the denominator of this pose measurement separate from
 the chamber volume for the probe center.
 
-**Next work in the static route**
-
-1. Revisit the [staggered arms](#27-december-2026-staggered-walls-and-competing-chamber-extents).
-   Test the direction of area change on each side of a window as an
-   arm descriptor. Keep all four supported extents and the disputed
-   volume in the comparison. A directional label alone cannot choose
-   a unique chamber or establish a general subpocket.
-2. Continue the held-out wet family review, dry and mixed checks and
-   synthetic inventory reconciliation before new protein studies and
-   third-party comparisons. The two plan counters above are unchanged.
+The [subsequent comparison](#27-december-2026-area-changes-towards-a-channel-outlet)
+tested the direction of area change on the staggered arms and
+retained all four extents.
 
 **Verification.** Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU,
 one numerical thread and a 3 GiB address limit. SciPy/Qhull provided

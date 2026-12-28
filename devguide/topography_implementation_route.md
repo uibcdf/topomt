@@ -39,7 +39,7 @@ recover. Replaying these records does not qualify a matched comparison.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
-| 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms and [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) on each of two staggered arms | Assess contraction as an arm descriptor separately. Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |
+| 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |
 | 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
 | 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) reach terminal and [interior IDs on two meshes](../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers). The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
@@ -127,6 +127,13 @@ successive area bounds resolve the direction of narrowing even when
 the position remains an interval. Both geometries admit the same four
 alternative boundaries on the parent Channel. Use these cases to
 guard against turning a local descriptor into an ownership decision.
+
+The [connected areas](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+confirm a minimum at the same station in both arms at two short
+steps. Only the comparison with adjacent windows separates the
+two trends. Record the step and travel direction with that
+observation. The same Channel retains every volume alternative.
+Continue with delivery 2 and the parent shape controls under #178.
 
 The [rectangular tubes](../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
 complete the held-out check for the single-throat axial pair. They
