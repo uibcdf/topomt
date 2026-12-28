@@ -24,7 +24,7 @@ of existing calculations, with no change to feature interpretation.
 | --- | --- | --- |
 | 1 | TopoMT and T-Ruxy, qualify the wide power rows and then strict dominance bounds from [#13](https://git.uibcdf.org/MolI/truxy/issues/13). Keep the [planar sign](https://git.uibcdf.org/MolI/truxy/issues/16) as a separate factor. | On a fixed ordinary mesh, charge the full sweep for preparation, fallback, transfers, DFND and public output. Repeat in alternating order. |
 | 2 | TopoMT, review the prepared anchor, grouped reports and split-cell series in dependency order under [#201](https://git.uibcdf.org/MolI/topomt/issues/201). | Validate all scalar and batch reports, failures, equality cases, attribution and bounded lifetime. The largest savings on repeated requests already come from avoiding repeated work. |
-| 3 | T-Ruxy, test exact planes and power centers on prescribed tetrahedra under [#19](https://git.uibcdf.org/MolI/truxy/issues/19). | Charge the conversion of integer rows and extra memory. Compare a single radius and reuse on three radii. Stop if the whole operation fails to improve. |
+| 3 | TopoMT, independently check T-Ruxy's [compact result](#provider-pilot-for-19) for exact planes and power centers on prescribed tetrahedra under [#19](https://git.uibcdf.org/MolI/truxy/issues/19). | Charge the conversion of integer rows and extra memory. Compare a single radius and reuse on three radii. Stop if the whole operation fails to improve. |
 | 4 | TopoMT, test certified short lists in the section partition under [#179](https://git.uibcdf.org/MolI/topomt/issues/179). | First check every ordered polygon, then whole sections, bypasses, opening assignments and bounded chamber volumes. Propose a native batch only if exact vertex lookups become expensive. |
 | 5 | Both teams, profile residual ring clipping and tetrahedron reconstruction after step 1. TopoMT can independently reduce eager record construction. | Separate owner selection, signs, intersections, canonicalization, graph assembly and materialization. Retain dry cells, failed decisions and source IDs. |
 
@@ -108,6 +108,26 @@ For `h = n · N − D b > 0` on plane `n · x = b` the second rejection uses
 `h² ≥ P |n|²`. Retain the strict intruder test, including exact tangencies,
 against all relevant atoms. Only TopoMT decides the local rule, resolves
 regions and creates links. A four-site calculation alone cannot do that.
+
+### Provider pilot for #19
+
+The 27 December [T-Ruxy report](https://git.uibcdf.org/MolI/truxy/issues/19#issuecomment-20025)
+and [TopoMT handoff](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-20029)
+support testing exact signs first and requesting full rows only when
+needed. On 5CNA at 0.14 nm this materialized 6,956 of 51,985 rows.
+Planning and incidence assembly fell from 5.210 to 3.202 s. The two
+comparisons of whole queries gave 45.206 to 44.719 s and 44.006 to
+41.289 s. On 2PK4 the whole query took 2.902 and 2.674 s respectively.
+These are provider measurements under variable load. The three-radius
+reuse comparison covered geometry alone.
+
+Use `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-centers-2026-12-27/RECEIVING.md`
+(SHA-256 `6131717dd33750e34ccb180f9943862e8fbe4824c91b310da77356e2efbc36a5`).
+T-Ruxy owns the bundle through independent review. The offline recipe
+starts at `e10fc89b` with patches. Keep the archived clipper fixed
+and check the 170,313 cell/radius comparisons, 52 captures, ordered
+dry rows and 153 attributed reports before combining this change
+with other optimizations. Independent TopoMT acceptance is pending.
 
 ## Repeated reads on a captured graph
 
