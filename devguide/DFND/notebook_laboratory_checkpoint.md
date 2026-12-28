@@ -52,6 +52,11 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+The [27 December T-Ruxy audit](truxy_performance_audit_2026_12_27.md)
+records the isolated eight- and ten-patch replays, the ordered section
+experiment and the next native calculation to evaluate. The default
+provider, production code and study sequence below remain unchanged.
+
 ### 27 December 2026 local shape and escape on two open cuts
 
 Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
