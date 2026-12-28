@@ -365,11 +365,15 @@ shows why two throats with the same closure radius need distinct
 incidences. A bypass or an uncertain assignment leaves the entire
 chain unreported and supplies a reason.
 
-Native motifs can be read on the parent result. For matched-ring channels,
-the [certified chamber registration](../user/reading_topography.md#register-the-chambers-within-the-channel)
-requires a positive-area interior portal and two connected one-sided regions.
-Each must contain a verified core and retain its own original terminal Mouth.
-The `part_of` relation records the captured geometry for each region.
+Native motifs can be read on the parent result.
+[Registering the chain](../user/reading_topography.md#register-every-room-in-a-chain)
+requires a registered Mouth at each end. Each chamber has one `part_of`
+relation to the Channel. It records one oriented portal at either end
+of the chain and two for each interior chamber. Adjacent chambers share
+the same free section and retain opposite sides. Each interior support
+is the intersection of the parent with both oriented half-spaces.
+The [two-chamber operation](../user/reading_topography.md#register-the-chambers-within-the-channel)
+remains available for a single throat and returns the same two IDs.
 
 Historical hierarchy toys provide engineering evidence for these descriptors.
 They are not automatically new qualified BenchLab cases or a guarantee of

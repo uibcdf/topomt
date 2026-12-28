@@ -672,6 +672,35 @@ and `mouth_ids` for corresponding registered mouths. A missing Mouth
 is recorded as `None` for that opening. Part IDs belong to this
 partition. The query leaves the features and their relations unchanged.
 
+### Register every room in a chain
+
+To ask which atoms line an interior chamber, first give each room its
+own feature ID. On a matched-ring Channel with both original Mouths,
+`register_axial_chamber_chain` checks the entire sequence and returns
+the chamber IDs in axial order.
+
+```{code-block} python
+room_ids = topo.register_axial_chamber_chain(feature_id)
+passages = []
+for room_id in room_ids:
+    (link,) = topo.get_part_of_relations(room_id)
+    passages.append([p.portal_id for p in link.portals])
+    print(room_id, link.mouth_id, passages[-1], link.volume_interval_nm3)
+```
+
+The [four-room example](../benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers)
+gives `[[0], [0, 1], [1, 2], [2]]`. The two middle rooms share
+passage 1. Each has a single `part_of` relation to the Channel.
+Read `link.portals` for the side, position, normal and free area of
+each passage. Portal IDs are local to the parent channel. An interior
+room has `None` for its mouth, opening and single-portal fields.
+The two original mouths still belong to the Channel.
+
+The call raises `ValueError` if the full chain cannot be certified.
+It leaves existing features intact. Repeating it on the same capture
+reuses the chamber IDs, including any you renamed. On a channel with
+just two rooms you can also use the pair operation below.
+
 ### Register the chambers within the channel
 
 When you need to address each chamber by its own feature ID, register the two

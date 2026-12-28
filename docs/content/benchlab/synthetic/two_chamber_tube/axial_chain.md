@@ -84,10 +84,52 @@ radius. Both neighbors first become reachable from C at the same
 threshold. The two entries refer to separate physical passages.
 Ordering them along the axis keeps this tie intact.
 
-The part IDs belong to the measured partition of the Channel.
-The [two-chamber registration](../../../user/reading_topography.md#register-the-chambers-within-the-channel)
-requires a single portal and one original Mouth for each child. The
-four-room measurement leaves the registered features unchanged.
+The part IDs belong to the measured partition. The query leaves
+the registered features unchanged.
+
+## Which atoms line the two interior chambers?
+
+The narrow ring between B and C belongs to both walls. To see which
+atoms contribute, [register the chain](../../../user/reading_topography.md#register-every-room-in-a-chain)
+and query each chamber by ID. The example starts from the same
+five rings and needs no choice of a cutting plane.
+
+```{code-block} python
+from devtools.benchlab.axial_chain_readback import captured_channel
+from topomt import pyunitwizard as puw
+
+topo = captured_channel()
+(channel,) = topo.get_features(by='type', value='channel')
+registered = topo.register_axial_chamber_chain(channel.feature_id)
+roles = [topo.get_feature_atom_contacts(room) for room in registered]
+common = sorted(set(roles[1]['wall_atom_indices']) & set(roles[2]['wall_atom_indices']))
+contacts = [float(puw.get_value(r['contact']['area'], to_unit='angstroms**2')) for r in roles]
+print(common, contacts)
+```
+
+| Chamber | Wall and contactable atom indices | Wall seen by the center (Å²) | Reachable atomic surface (Å²) |
+| --- | --- | ---: | ---: |
+| A | 0–7 | 2.429275 | 0.599319 |
+| B | 4–11 | 1.753314 | 0.443622 |
+| C | 8–15 | 2.871510 | 0.736167 |
+| D | 12–19 | 3.788796 | 0.945187 |
+
+The shared atoms are 8–11. Each room touches its own patch on each
+of those atoms. Summing the four contributions atom by atom recovers
+the parent areas. The three planar sections contribute zero atomic
+surface. Wall and contactable lists coincide in this example.
+
+We [specified a second mesh and a pose test](serial_registration_protocol.md)
+before measuring the chambers. Twelve buried atoms change the tetrahedra
+and some contribute support. All four rooms retain the same physical
+wall and contact areas. Some wet regions now contribute to both B and C.
+Assigning each entire region to just one room would lose that information.
+
+A test sphere of radius 1/512 nm centered on the axis at portal 1
+occupies half its volume in B and half in C. It occupies zero in A and
+D on both meshes. This measures overlap with the empty space in the
+resident tetrahedra using the original atomic radii. It has a separate
+denominator from the probe-center volumes at the top of this page.
 
 ## Reproduce the measurements
 
@@ -106,14 +148,18 @@ new paths for both outputs. The tests can also run with Python alone.
 python -m devtools.benchlab.axial_chain_reference reference.json.gz
 python -m devtools.benchlab.axial_chain_readback results.json.gz
 python -m pytest --receptor=llm devtools/tests/test_axial_chain_reference.py tests/test_axial_chamber_chain.py
+python -m devtools.benchlab.serial_chamber_reference walls.json.gz
+python -m pytest --receptor=llm devtools/tests/test_serial_chamber_reference.py tests/test_serial_chambers.py tests/test_serial_chamber_geometry.py
 ```
 
 {download}`Independent reference <axial_chain_reference_v1.json.gz>` ·
 {download}`DFND and Topography observations <axial_chain_dfnd_v1.json.gz>` ·
+{download}`Independent chamber walls <serial_chamber_reference_v1.json.gz>` ·
 [Earlier rectangular tubes](rectangular_throats.md)
 
 ```{toctree}
 :hidden:
 
 axial_chain_protocol
+serial_registration_protocol
 ```

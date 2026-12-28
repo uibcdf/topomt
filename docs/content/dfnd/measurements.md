@@ -36,6 +36,7 @@ connectivity and interpretation.
 | `topography.get_feature_axial_capacity(feature_id)` | On an axis supported by matching transverse atom rings, locate clearance peaks and certify adjacent throat capacities, with native pass and fail witnesses. [Example](../user/reading_topography.md#locate-a-chamber-peak-and-the-throat-between-chambers). |
 | `topography.get_feature_axial_capacity(feature_id, include_chambers=True)` | Two connected clipped chamber motifs with individual spatial references, volume fractions, original opening support and the free area of their shared interior portal. [Example](../user/reading_topography.md#measure-the-two-chambers-at-the-captured-probe). |
 | `topography.get_feature_axial_capacity(feature_id, include_chamber_chain=True)` | A joint cut at all certified axial throats. Read each connected room, its volume by wet region, its original openings and its side of each adjacent portal. [Example](../user/reading_topography.md#read-several-chambers-in-order). |
+| `topography.register_axial_chamber_chain(feature_id)` | Register the complete certified sequence in axial order. Each ID gives access to the chamber's oriented portals, volume, physical walls and contactable atoms. [Example](../user/reading_topography.md#register-every-room-in-a-chain). |
 | `topography.get_feature_atom_contacts(feature_id)` | Support atoms, wall atoms and all atoms the probe can touch from a wet parent or a registered axial chamber, including contacts of zero area. |
 | `topography.get_feature_local_beaches(feature_id)` | Whether the probe body can reach each wet–dry polygon from each incident region of the parent. |
 | `topography.get_feature_shore_reach(feature_id)` | Whether placements elsewhere in the same feature can also reach these polygons, with a separate test for overlap. |
@@ -210,6 +211,12 @@ The two surfaces share an angular extent. If the center-wall area is
 $W_i$, the atomic contact area is $A_i=(R_i/\rho_i)^2 W_i$. Apply this
 factor separately to each atom. Even if two atoms face equal areas
 of the center wall, their contact areas can differ.
+
+For a [registered interior chamber](../benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers),
+restrict the free regions to both sides recorded in `part_of.portals`
+before evaluating wall patches or contacts. A shared atom can contribute
+to two chambers. Count only the spherical patch approached from each
+chamber. Planar cuts contribute no wall area.
 
 * `wall` and `contact` give the totals on the expanded and original
   spheres. Each has an `area`, an outward `interval` in nm² and a
@@ -438,14 +445,15 @@ and `shared_tetrahedron_ids` before combining results. With
 available. Parent evaluations include shared carriers by default.
 
 For a [registered axial chamber](../user/reading_topography.md#how-does-a-pose-divide-between-chambers)
-let $H$ be the half-space recorded in its `part_of` relation. Replace
-$T$ by $T\cap H$ in **both** integrals. Clip the power cells at the
-same physical plane even if the integer scale changes with the pose.
-The common cut has zero volume. `tetrahedron_ids` lists carriers with
-positive volume on the selected side. `clipped_tetrahedron_ids` lists
-those split between the two sides. A split is ordinary here. Sharing a
+let $H$ be the intersection of the half-spaces recorded in its
+`part_of` relation. A terminal room has one cut, an interior room
+two. Replace $T$ by $T\cap H$ in **both** integrals. Clip the power
+cells at the same physical planes even if the integer scale changes
+with the pose. Each cut has zero volume. `tetrahedron_ids` lists carriers
+with positive volume inside the chamber. `clipped_tetrahedron_ids` lists
+those split by at least one cut. A split is ordinary here. Sharing a
 carrier with another wet component always prevents chamber occupancy.
-The two sides recover the parent by summing $U$ and $U-V$ separately.
+Sum $U$ and $U-V$ separately over the complete chain to recover the parent.
 
 The parent method `resident_carrier_power_flux_v1` and the chamber
 method `axial_chamber_power_flux_v1` both depend on the carrier set.

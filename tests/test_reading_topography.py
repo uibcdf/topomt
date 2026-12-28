@@ -251,6 +251,28 @@ def test_chain_reader_distinguishes_two_interiors_on_the_same_channel():
     assert not topo.get_part_of_relations(parent.feature_id)
 
 
+def test_serial_readers_locate_the_shared_wall_in_registered_chambers():
+    from devtools.benchlab.axial_chain_readback import captured_channel
+    from devtools.benchlab.axial_chain_reference import CASE
+
+    topo = captured_channel()
+    (channel,) = topo.get_features(by='type', value='channel')
+    namespace: dict[str, Any] = dict(topo=topo, feature_id=channel.feature_id)
+    for path, heading in (
+        (GUIDE / 'reading_topography.md', '### Register every room in a chain'),
+        (CASE / 'axial_chain.md', '## Which atoms line the two interior chambers?'),
+    ):
+        section = path.read_text().split(heading, 1)[1]
+        source = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+        exec(compile(source, str(path), 'exec'), namespace)
+    assert namespace['room_ids'] == namespace['registered']
+    assert namespace['passages'] == [[0], [0, 1], [1, 2], [2]]
+    assert namespace['common'] == [8, 9, 10, 11]
+    assert namespace['contacts'] == pytest.approx(
+        [0.599319, 0.443622, 0.736167, 0.945187], abs=1e-6
+    )
+
+
 def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     from devtools.benchlab.motif_qualification import _capture
     from devtools.benchlab.tube_core_fields import fixture
@@ -590,13 +612,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
         len(row['opening_ids'])
         for row in result['section_partition']['remaining_components']
     ) == [1, 1]
-    middle, *ends = sorted(
+    middle, *terminal_parts = sorted(
         result['joint_partition']['remaining_components'],
         key=lambda row: len(row['opening_ids']),
     )
     assert result['joint_partition']['status'] == 'separating'
     assert not middle['opening_ids'] and len(middle['boundary_portal_ids']) == 2
-    assert sorted(len(end['opening_ids']) for end in ends) == [1, 1]
+    assert sorted(len(part['opening_ids']) for part in terminal_parts) == [1, 1]
     assert result['axis_access'] == ['open', 'enclosed']
     assert result['axis']['escape']['status'] == 'bracketed'
     mixed = result['mixed']
