@@ -16,6 +16,24 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Whole and local shapes 2026-12-28
+
+At `d2fc4a39` the [feature map](../../docs/content/user/feature_hierarchy_doc.md#can-a-groove-be-a-feature-in-its-own-right)
+and [classification chapter](../../docs/content/dfnd/classification.md#morphological-refinement)
+distinguish current local-capacity names, strict access families and
+measurements along a stretch of a larger finding. The [hierarchy study](wet_morphology_hierarchy.md)
+sets out the accepted questions and independent controls. No new
+classification rule or public relation was implemented.
+
+The reader examples, DFND worked examples, parent shape observations
+and fold/roof replays passed 45 tests in `MolI_dev@3.14`. A serial
+`make html` with `-W --keep-going` on an isolated Git archive in
+`topomt-dev` passed the offline check of 631 pages and 317,202 links.
+Verified the section anchor from the chapter and both links to BenchLab.
+The export, build and checks took 180.50 s with 532,068 KiB peak RSS.
+Notebook execution was off. Deployment, the full suite and remote CI
+remain separate.
+
 ## Folded corner and partial roof 2026-12-27
 
 The [BenchLab page](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
