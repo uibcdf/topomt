@@ -101,6 +101,9 @@ to place the cut and measure both three-dimensional rooms.
 The [rectangular tubes](rectangular_throats.md) test when a single
 limiting throat can hide a third room. They also show how a probe
 can still fit in a room after it stops fitting at the midpoint.
+The [four-room channel](axial_chain.md) has two interior chambers
+without an exterior mouth. Follow their shared passage as two
+throats close together.
 The [atom study](chamber_atom_roles.md) asks which atoms a probe in
 each room can touch and how much of each surface it can reach.
 The [route study](axial_path.md) finds the same limiting radius on
@@ -133,5 +136,6 @@ core_fields
 motif_extent_audit
 inferred_chambers
 rectangular_throats
+axial_chain
 chamber_atom_roles
 ```

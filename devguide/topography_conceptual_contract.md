@@ -83,6 +83,16 @@ to the parent channel's registered mouth. Shared original wet
 regions can contribute to both motifs. Their common interior
 portal has geometric area and incidence to both chambers.
 
+The [serial measurement](DFND/public_axial_capacity.md#ordered-rooms-at-the-captured-probe)
+orders connected rooms along a certified opening chord. Each room
+identifies its capacity core and the side it occupies at every incident
+portal. A terminal room has one physical opening and one portal. An
+interior room has no physical opening and two portals. Several rooms
+can therefore have identical exterior incidence. Identify a part within
+its captured partition. The measurement creates no `Chamber` IDs or
+`part_of` relations. The separate two-child registration rule still
+requires one original Mouth on each side.
+
 The [surface pass query](../docs/content/user/reading_topography.md#does-the-saddle-lie-on-a-continuous-wall)
 reports wall-height motifs on the declared coplanar support of a wet
 parent. It preserves the wall frame, tied joining passes, positive-area

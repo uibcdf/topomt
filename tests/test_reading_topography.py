@@ -229,6 +229,28 @@ def test_reader_recovers_channel_and_opening_spatial_supports():
     assert all(o.context == support.context for o in openings)
 
 
+def test_chain_reader_distinguishes_two_interiors_on_the_same_channel():
+    from devtools.benchlab import axial_chain_reference as study
+    from devtools.benchlab.motif_qualification import _capture
+
+    topo, _, (parent,), _ = _capture(study.model(), 'python')
+    namespace: dict[str, Any] = dict(topo=topo, feature_id=parent.feature_id)
+    for path, heading in (
+        (GUIDE / 'reading_topography.md', '### Read several chambers in order'),
+        (study.CASE / 'axial_chain.md', '## Follow the central passage'),
+    ):
+        section = path.read_text().split(heading, 1)[1]
+        source = section.split('```{code-block} python\n', 1)[1].split('```', 1)[0]
+        exec(compile(source, str(path), 'exec'), namespace)
+    assert namespace['inside'] == [1, 2]
+    assert namespace['first_joins'] == [1, 2]
+    assert namespace['room_volumes'] == pytest.approx(
+        [0.189313, 0.107678, 0.236716, 0.372940], abs=1e-6
+    )
+    assert namespace['central_area'] == pytest.approx(0.00639434, abs=1e-8)
+    assert not topo.get_part_of_relations(parent.feature_id)
+
+
 def test_capacity_reader_locates_the_two_chamber_peaks_and_central_throat():
     from devtools.benchlab.motif_qualification import _capture
     from devtools.benchlab.tube_core_fields import fixture

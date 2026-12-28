@@ -352,6 +352,19 @@ and union of the surviving center pieces give the common and possible
 supports. Integrate their difference over disjoint pieces to obtain a disputed
 volume. The chosen window sets define the scope of the uncertainty.
 
+On a matched-ring axis the [serial chamber measurement](../user/reading_topography.md#read-several-chambers-in-order)
+uses every certified transverse throat. In axial order, a peak in
+room $i$ must be strictly beyond the first $i$ cuts and strictly
+before every remaining cut. These signs identify a slab. The joint
+partition must find exactly one connected part in each slab, with
+one peak inside it. Restoring the selected patches must give a path
+with one positive-area portal per adjacent pair. Only its terminal
+parts may have original exterior openings, one each. The
+[four-room example](../benchlab/synthetic/two_chamber_tube/axial_chain.md)
+shows why two throats with the same closure radius need distinct
+incidences. A bypass or an uncertain assignment leaves the entire
+chain unreported and supplies a reason.
+
 Native motifs can be read on the parent result. For matched-ring channels,
 the [certified chamber registration](../user/reading_topography.md#register-the-chambers-within-the-channel)
 requires a positive-area interior portal and two connected one-sided regions.

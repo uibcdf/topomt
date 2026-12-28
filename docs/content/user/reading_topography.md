@@ -642,6 +642,36 @@ the channel and to this probe, frame and section. The support reference
 distinguishes each clipped region even when the two chambers draw from
 the same native wet region.
 
+### Read several chambers in order
+
+A chamber in the middle of a channel can have two ways out and no
+direct opening to the exterior. To find these chambers, ask for all
+the certified throats to be cut together at the captured probe radius.
+
+```{code-block} python
+profile = topo.get_feature_axial_capacity(feature_id, include_chamber_chain=True)
+chain = profile['chamber_chain']
+if chain['status'] == 'resolved':
+    inside = [r['core_id'] for r in chain['rooms'] if not r['opening_ids']]
+    for room in chain['rooms']:
+        print(room['core_id'], room['mouth_ids'], room['portal_sides'])
+else:
+    print(chain['reason'])
+```
+
+In the [four-room channel](../benchlab/synthetic/two_chamber_tube/axial_chain.md),
+`inside` is `[1, 2]`. Both rooms meet at portal 1. Room 1 lies on
+its negative side and room 2 on its positive side, following the axis
+from the first opening to the second. Each key in `portal_sides` indexes
+both `chain['portals']` and `profile['throats']`. A portal gives the
+free area at capture. Its throat gives the probe size that closes it.
+
+The room's `regions` give volume contributions from the original wet
+regions, which can cross a cut. Use `opening_ids` for physical access
+and `mouth_ids` for corresponding registered mouths. A missing Mouth
+is recorded as `None` for that opening. Part IDs belong to this
+partition. The query leaves the features and their relations unchanged.
+
 ### Register the chambers within the channel
 
 When you need to address each chamber by its own feature ID, register the two

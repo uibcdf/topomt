@@ -138,3 +138,50 @@ and a supported relation to the parent.
 The [chamber option](axial_chamber_motifs.md) uses the same
 physical throat to return both clipped motifs at the captured
 probe, their original mouths and the intervening portal.
+
+## Ordered rooms at the captured probe
+
+`get_feature_axial_capacity(feature_id, include_chamber_chain=True)`
+adds a read-only `chamber_chain` to the same attributed result. It
+requires the complete matched-ring certificate and its strict reprobes.
+The default and the existing `include_chambers=True` path omit this
+additional partition. Request both only to inspect both measurements.
+
+The [chain reader](../../topomt/dfnd/feature_axial_chain.py) constructs
+all transverse planes from the rational throat stations and opening
+chord. The [joint arrangement](../../topomt/dfnd/feature_joint_partition.py)
+uses the captured radius. It integrates the actual free interface polygon
+when an area is requested. This cost stays off the general junction and
+joint-partition paths. The explicit backend follows the opening, station
+and ownership lookups. SciPy/Qhull remains the reference mesh.
+
+1. Match canonical planes to throat indices by exact station. The
+   integer normals can have different scales. Sorting plane records
+   by their integer coefficients need not reproduce the axial order.
+2. Require one connected part per core, a single blocked portal
+   per plane and no residual bypass. In axial order the witness of
+   core `i` must lie on the positive side of the first `i` planes
+   and the negative side of every subsequent plane. Its complete
+   vector of signs must identify exactly one part.
+3. Check the original opening IDs at the two ends independently.
+   Store registered Mouth IDs in the same order, allowing `None`
+   where the physical opening has no public Mouth. Interior rooms
+   have two empty exterior lists. Each portal must connect precisely
+   the preceding and following rooms. Its index also selects the
+   corresponding throat and limiting atoms. Both rooms reference
+   this index with opposite sides. Tied joins stay in the core record.
+4. Require strictly positive lower bounds for the room volumes and
+   portal areas. The clipped contributions must conserve each original
+   wet region. The [guard](../../tests/test_axial_chamber_chain.py)
+   also checks the total against the separate center-volume query.
+   If the topology fails these requirements the chain is `unavailable`.
+   An uncertain bound or core assignment gives `unresolved`. Both
+   return a reason, empty room and portal lists and no partition key.
+   The outer capacity result keeps its own status.
+
+Part IDs only identify pieces within the result and partition key.
+Core indices and portal indices follow the directed axis, independent
+of the order of the local pieces. Neither these IDs nor the order of
+planes establishes identity across captures. See the
+[four-room example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
+and the separate [registration proposal](registered_axial_chambers.md#proposed-extension-for-review).

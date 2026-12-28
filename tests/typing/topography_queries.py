@@ -20,6 +20,17 @@ from topomt.topography.Topography import Topography
 
 
 def public_queries(topo: Topography, grouping: str | None, identifiers: bool) -> None:
+    chain = topo.get_feature_axial_capacity('CHA-1', include_chamber_chain=True)[
+        'chamber_chain'
+    ]
+    assert_type(chain['partition_key'], str | None)
+    for room in chain['rooms']:
+        assert_type(room['portal_sides'], dict[int, Literal['negative', 'positive']])
+        assert_type(room['mouth_ids'], list[str | None])
+        assert_type(room['regions'], dict[int, tuple[Any, Any]])
+    for portal in chain['portals']:
+        assert_type(portal['part_ids'], list[int])
+        assert_type(portal['area_interval'], tuple[Any, Any])
     mapping: Mapping[str, BaseFeature] = topo
     assert_type(mapping['POC-1'], BaseFeature)
     assert_type(topo['POC-1'], BaseFeature)

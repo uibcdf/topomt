@@ -952,6 +952,32 @@ class _AxialChambers(TypedDict):
     shared_region_ids: list[int]
 
 
+class _AxialChainRoom(TypedDict):
+    part_id: int
+    core_id: int
+    witness_nm: list[str]
+    opening_ids: list[int]
+    mouth_ids: list[FeatureID | None]
+    portal_sides: dict[int, Literal['negative', 'positive']]
+    volume_interval: tuple[Any, Any]
+    regions: dict[int, tuple[Any, Any]]
+
+
+class _AxialChainPortal(_SectionPortal):
+    throat_index: int
+    position_nm: list[str]
+    normal: list[int]
+    area_interval: tuple[Any, Any]
+
+
+class _AxialChamberChain(TypedDict):
+    status: Literal['resolved', 'unresolved', 'unavailable']
+    reason: str | None
+    partition_key: str | None
+    rooms: list[_AxialChainRoom]
+    portals: list[_AxialChainPortal]
+
+
 class FeatureAxialCapacity(TypedDict):
     """Spatially certified adjoining chambers and throats on an axial support."""
 
@@ -974,6 +1000,7 @@ class FeatureAxialCapacity(TypedDict):
     cores: list[_AxialCapacityCore]
     throats: list[_AxialCapacityThroat]
     chambers: NotRequired[_AxialChambers]
+    chamber_chain: NotRequired[_AxialChamberChain]
 
 
 class _WallChartFrame(TypedDict):
@@ -4812,6 +4839,7 @@ class Topography(Mapping[str, BaseFeature]):
         *,
         backend: Literal['auto', 'python', 'rust'] = 'auto',
         include_chambers: bool = False,
+        include_chamber_chain: bool = False,
     ) -> FeatureAxialCapacity:
         """Certify chamber peaks and throat limits on a matched-ring axis.
 
@@ -4825,6 +4853,10 @@ class Topography(Mapping[str, BaseFeature]):
         include_chambers : bool, default False
             For a verified single throat, measure two connected rooms and
             the intervening free patch at the original probe.
+        include_chamber_chain : bool, default False
+            Cut all verified throats together at the original probe.
+            Measure one connected room per peak and one free portal
+            between consecutive rooms. This leaves the registry unchanged.
 
         Returns
         -------
@@ -4842,6 +4874,11 @@ class Topography(Mapping[str, BaseFeature]):
             original physical opening and registered mouth, when present.
             The shared interior patch carries its free area. Chamber
             qualification has its own status and reason.
+            The optional `chamber_chain` orders rooms along `axis_nm`.
+            Each room maps throat indices to its side of the portal
+            and keeps its exterior openings separately. Part IDs are
+            local to the partition. The chain has empty room and portal
+            lists if the complete assignment cannot be established.
 
         Raises
         ------
@@ -4854,6 +4891,8 @@ class Topography(Mapping[str, BaseFeature]):
         --------
         >>> geometry = topo.get_feature_axial_capacity('CHA-1')  # doctest: +SKIP
         >>> geometry['throats']  # doctest: +SKIP
+        >>> result = topo.get_feature_axial_capacity('CHA-1', include_chamber_chain=True)  # doctest: +SKIP
+        >>> result['chamber_chain']['rooms']  # doctest: +SKIP
         """
         from topomt.dfnd.feature_axial_capacity import _feature_axial_capacity
 
@@ -4862,6 +4901,7 @@ class Topography(Mapping[str, BaseFeature]):
             self.get_feature_by_id(feature_id),
             backend,
             include_chambers=include_chambers,
+            include_chamber_chain=include_chamber_chain,
         )
 
     @_capacity_arguments

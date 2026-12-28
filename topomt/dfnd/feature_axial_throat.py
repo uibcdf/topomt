@@ -64,7 +64,7 @@ def _segment_sites(start, end, atoms):
     return length2, sites
 
 
-def _opening_axis(data, graph, comp, points):
+def _opening_axis(data, graph, comp, points, *, backend='auto'):
     endpoints = []
     for oid in comp['opening_ids']:
         opening = graph['openings'][oid - 1]
@@ -78,7 +78,7 @@ def _opening_axis(data, graph, comp, points):
             for values in zip(*(points[i] for i in sorted(vertices)), strict=True)
         )
         for point, source in _opening_candidates(center, triangles, points, patches):
-            hit = locate_anchor(data, puw.quantity(list(point), 'nm'))
+            hit = locate_anchor(data, puw.quantity(list(point), 'nm'), backend=backend)
             if hit['component_id'] == comp['id'] and not patches.keys().isdisjoint(
                 hit['patch_ids']
             ):
@@ -112,7 +112,7 @@ def _opening_candidates(center, triangles, points, patches):
 
 
 def _band_component(intervals, t):
-    merged = []
+    merged: list[tuple[F, F]] = []
     for lo, hi in sorted(intervals):
         if lo > hi:
             continue
@@ -123,8 +123,9 @@ def _band_component(intervals, t):
     return next(((lo, hi) for lo, hi in merged if lo <= t <= hi), None)
 
 
-def _extent(chord, length2, sites, t, comparison):
-    inner, outer = [], []
+def _extent(chord: tuple[tuple[F, ...], tuple[F, ...]], length2, sites, t, comparison):
+    inner: list[tuple[F, F]] = []
+    outer: list[tuple[F, F]] = []
     for site in sites:
         difference = (site.radius + comparison) ** 2 - site.perpendicular2
         if difference < 0:

@@ -7,6 +7,7 @@ from topomt._ackredit import attributed
 
 from ._anchor import _coordinates_nm, locate_anchor
 from ._component_graph import _partition
+from .core.opening_area import _planar_integrals
 from .core.probe_regions import dot
 from .core.section_partition import SectionAtlas, face_polygon, integer_plane, opposite
 from .face_contacts import _checked_graph
@@ -19,6 +20,7 @@ from .feature_section_partition import (
     _with_volumes,
 )
 from .identity import _digest
+from .opening_areas import _measurement
 
 
 def _section_plane(atlas, position, normal):
@@ -81,9 +83,20 @@ def _arrangement_parts(geometry, sectors, planes, locate, component):
     return parts, owners, offsets, clipped
 
 
-def _portals(geometry, sectors, offsets, owners, parts, planes, supports, blocked):
-    portals = {}
-    seen = [set() for _ in blocked]
+def _portals(
+    geometry,
+    sectors,
+    offsets,
+    owners,
+    parts,
+    planes,
+    supports,
+    blocked,
+    *,
+    include_areas=False,
+):
+    portals: dict[int, dict] = {}
+    seen: list[set[tuple]] = [set() for _ in blocked]
     for signs, (facets, side) in sectors.items():
         for i, plane in enumerate(planes):
             if signs[i] > 0:
@@ -95,6 +108,7 @@ def _portals(geometry, sectors, offsets, owners, parts, planes, supports, blocke
             if len(polygon) < 3:
                 continue
             surface = geometry.atlas.polygon(polygon)
+            areas = None
             neighbor = sectors[other][1]
             for p in surface.pieces:
                 a = side.locate(p) + offsets[signs]
@@ -107,19 +121,26 @@ def _portals(geometry, sectors, offsets, owners, parts, planes, supports, blocke
                     continue
                 whole_patch = supports[i].locate_free(p)
                 seen[i].add(whole_patch)
-                portals[len(portals)] = dict(
+                portal = dict(
                     plane_id=i,
                     part_ids=[a, b],
                     witness_nm=geometry.atlas.witnesses_nm(p),
                     blocked=whole_patch in blocked[i],
                 )
+                if include_areas:
+                    # Integrate the actual interface once. A second plane may
+                    # have clipped the polygon of the original whole patch.
+                    if areas is None:
+                        areas, _ = _planar_integrals(geometry.atlas, polygon, surface)
+                    portal['area_interval'] = _measurement(areas[p])['interval']
+                portals[len(portals)] = portal
     if any(not chosen <= found for chosen, found in zip(blocked, seen, strict=True)):
         raise ArithmeticError('A selected patch has no incident sector interface')
     return portals
 
 
 def _remaining(parts, portals, measured):
-    adjacency = {i: set() for i in parts}
+    adjacency: dict[int, set[int]] = {i: set() for i in parts}
     for portal in portals.values():
         if not portal['blocked']:
             a, b = portal['part_ids']
@@ -162,7 +183,15 @@ def _remaining(parts, portals, measured):
 
 
 @attributed('component_analysis')
-def _feature_joint_partition(data, feature, sections, include_volumes):
+def _feature_joint_partition(
+    data,
+    feature,
+    sections,
+    include_volumes,
+    *,
+    include_portal_areas=False,
+    backend='auto',
+):
     graph, key = _checked_graph(data)
     _, component = _parent(data, feature)
     network = data.network
@@ -190,7 +219,7 @@ def _feature_joint_partition(data, feature, sections, include_volumes):
     stations = []
     for i, (p, normal) in enumerate(sections):
         stations.append((_coordinates_nm(p), _normal(normal)))
-        hit = locate_anchor(data, p)
+        hit = locate_anchor(data, p, backend=backend)
         if hit['component_id'] != component['id'] or hit['hull'] != 'interior':
             summary['unavailable_sections'].append(i)
     if summary['unavailable_sections']:
@@ -201,12 +230,20 @@ def _feature_joint_partition(data, feature, sections, include_volumes):
     geometry = SectionAtlas(network, probe)
     planes, supports, blocked, records = _selected_planes(geometry, stations)
     sectors = geometry.arrangement(planes)
-    locate = _original_locator(data, graph, geometry.atlas)
+    locate = _original_locator(data, graph, geometry.atlas, backend=backend)
     parts, owners, offsets, clipped = _arrangement_parts(
         geometry, sectors, planes, locate, component
     )
     portals = _portals(
-        geometry, sectors, offsets, owners, parts, planes, supports, blocked
+        geometry,
+        sectors,
+        offsets,
+        owners,
+        parts,
+        planes,
+        supports,
+        blocked,
+        include_areas=include_portal_areas,
     )
     measured = (
         _with_volumes(geometry, data, graph, component, parts, clipped)

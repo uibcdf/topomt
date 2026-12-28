@@ -76,7 +76,8 @@ It does not register a new topographic feature.
 Start with the captured `topo` and the Channel's `feature_id` at
 the starting probe. The example uses the x axis of these fixtures.
 For three rooms we use the middle peak as an interior point and the
-two measured throat positions as the windows.
+two measured throat positions as the windows. To measure every room
+in one call, use the [ordered chain](axial_chain.md#follow-the-central-passage).
 
 ```{code-block} python
 from fractions import Fraction

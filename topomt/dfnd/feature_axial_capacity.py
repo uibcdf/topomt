@@ -14,6 +14,7 @@ from .core._homogeneous import homogeneous
 from .core.axial_capacity import _axial_events, _probe_limits
 from .core.probe_regions import ProbeAtlas, along, height
 from .face_contacts import _checked_graph
+from .feature_axial_chain import _axial_chain, _empty_chain
 from .feature_axial_chambers import _axial_chambers, _unmeasured_axial_chambers
 from .feature_axial_throat import _nm, _opening_axis, _steric_atoms
 from .feature_section_access import _SectionAccess
@@ -105,9 +106,12 @@ def _routes(left, throat, right, transverse, atoms, hull, high):
 
 
 @attributed('component_analysis')
-def _feature_axial_capacity(topo, feature, backend, *, include_chambers=False):
+def _feature_axial_capacity(
+    topo, feature, backend, *, include_chambers=False, include_chamber_chain=False
+):
     access = _SectionAccess(topo, feature, backend)
     data, parent = access.data, access.parent
+    assert data is not None  # _SectionAccess verified the captured graph.
     atoms = _steric_atoms(data.network)
     result = dict(
         **access.context,
@@ -122,10 +126,12 @@ def _feature_axial_capacity(topo, feature, backend, *, include_chambers=False):
         result['chambers'] = _unmeasured_axial_chambers(
             'requires_resolved_axial_capacity'
         )
+    if include_chamber_chain:
+        result['chamber_chain'] = _empty_chain('requires_resolved_axial_capacity')
     if len(parent['opening_ids']) != 2:
         return dict(result, status='unavailable', reason='requires_two_openings')
     ends = _opening_axis(
-        data, access.graph, parent, {i: a[0] for i, a in atoms.items()}
+        data, access.graph, parent, {i: a[0] for i, a in atoms.items()}, backend=backend
     )
     if not ends or ends[0][0] == ends[1][0]:
         return dict(result, status='unavailable', reason='opening_centers_unassigned')
@@ -222,6 +228,8 @@ def _feature_axial_capacity(topo, feature, backend, *, include_chambers=False):
         )
     if include_chambers and complete:
         result['chambers'] = _axial_chambers(access, axis, result, backend)
+    if include_chamber_chain and complete:
+        result['chamber_chain'] = _axial_chain(access, axis, result, backend)
     return dict(
         result,
         status='resolved' if complete else 'unresolved',
