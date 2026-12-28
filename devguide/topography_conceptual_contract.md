@@ -391,6 +391,17 @@ public support and invariants. Passing raw motif dictionaries through dynamic
 attributes is not that promotion contract. Add feature classes only when their
 invariants or behavior justify them; adjectives do not require subclasses.
 
+The [wet morphology decision](DFND/wet_morphology_hierarchy.md) separates
+the type of a finding from its role in a particular result. A `Groove`
+or `Cleft` can describe the whole region. A localized groove along
+the approach to a pocket may instead be a part of that larger finding.
+In the latter case preserve the distinction between the whole support
+and the interior beyond a constriction. A `part_of` relation requires
+evidence of containment in the selected parent. Access alone cannot
+establish it. Preserve peer findings or unresolved alternatives where
+the evidence cannot select a principal finding. General recognition
+of these roles remains under study.
+
 For example, a **chamber window** in BenchLab specifies the internal
 transition from chamber to arm. A **throat** describes narrowing.
 Assigning both roles to one support requires evidence for each.

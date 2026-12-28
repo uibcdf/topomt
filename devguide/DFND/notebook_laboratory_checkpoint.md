@@ -57,6 +57,26 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 28 December 2026 whole and local shapes
+
+The maintainer reviewed the four outcomes below. The agreed
+[direction and study order](wet_morphology_hierarchy.md) for
+[delivery 2](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+allow a `Groove` or `Cleft` to describe a whole finding or a
+localized part. One wet component may also support peer findings.
+The distinction between a principal pocket and a lateral recess
+remains a hypothesis to test. Preserve competing interpretations.
+
+**Next experiment under [#178](../pending_proposals/dfnd_anchored_escape.md#decision-on-28-december-2026).**
+Start with the wide cut in the
+[paired-wall study](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md#measure-local-depth-and-facing-walls).
+Freeze which opening and interior support must be covered, including
+the uncovered and ambiguous parts. Compare that evidence with the
+admitted strip at 1.4 and 1.6 Å. Reuse the test on the narrow cut
+and the compact well before tackling compound shapes. Keep the
+strict regional name, opening IDs and measured shape separate.
+No public reader, threshold or promotion change was adopted.
+
 ### 27 December 2026 four controls for local shape and access
 
 Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -77,8 +97,8 @@ partial obstruction implies trapping.
   recovers those two closed regions, one open region and its only
   mouth. The displaced station alone cannot establish shape extent.
 
-**Decision before further work.** Review the four results with the
-maintainer before exposing a shape reader or assigning local names.
+**Review scope.** The [28 December decision](#28-december-2026-whole-and-local-shapes)
+sets the next test before exposing a shape reader or assigning local names.
 The proposed record keeps the measured extent, the original parent,
 the probe radius and each position's own fit, paths and reachable
 mouths. Keep mixed and unresolved results. A common trapping profile

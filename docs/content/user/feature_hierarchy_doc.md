@@ -19,7 +19,30 @@ volume, surface, path or site set. [Comparing feature extents](feature_extent.md
 | 1D boundary or line | `boundary` | An opening, rim or line can delimit or trace a regional feature. | `Mouth` is available. A `ridge` names the line of a crest. Its vocabulary entry does not provide a ridge detector. |
 | 0D point | `point` | A distinguished location on a feature. | Pit, apex and saddle point are vocabulary for landmarks. The native method has no general public detector for these landmarks. |
 
-Within one family, a more specific name can express more evidence. For example, DFND's local-capacity query can refine an open depression to a `Groove` using elongation or a `Cleft` using depth. The numerical thresholds are provisional. This assigns one type to the finding. In a saved CASTp result, a count of more than two mouths can give a `BranchedChannel` under the reader's count-based convention. That label alone does not locate a branch point. Read the [classification rules](../dfnd/classification.md) or the [saved-result example](interpreting_results.md) when comparing methods.
+### Can a groove be a feature in its own right?
+
+Yes. DFND's local-capacity query can identify an open depression as a
+`Groove` using elongation or a `Cleft` using depth. The thresholds are
+provisional. The finding has one regional name and needs no enclosing
+`Pocket`.
+
+The query matters. In the [surface groove](../benchlab/synthetic/surface_groove/index.md),
+the strict shared-face query returns a `Pocket` with one `Mouth` at
+1.4 Å. Here the name describes how the region connects to the exterior.
+The probe can leave vertically from the middle of the groove.
+
+Now consider a groove leading into a deeper recess. A long, shallow
+stretch can describe part of the approach. To count it as a second
+feature, look for its own ID, its spatial extent and its relation to
+the larger finding. In the [stepped example](../benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+two stretches have different shapes along a single opening. The strict
+result still has one regional feature. DFND currently leaves these
+stretches without separate `Groove` or `Cleft` IDs.
+
+Read the [classification rules](../dfnd/classification.md) when
+comparing methods. In a [saved CASTp result](interpreting_results.md),
+more than two mouths can give a `BranchedChannel` under the reader's
+count-based convention. That label alone does not locate a branch point.
 
 The [DFND bank view](../dfnd/dry_topography.md) describes cells that
 exclude the probe center. Changing how neighboring cells are grouped can

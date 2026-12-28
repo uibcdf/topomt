@@ -79,7 +79,18 @@ Neither query creates new registered features.
 
 ## Concavity (the negative space: wet resident components)
 
-For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.
+For components outside the zero-wall override, count native external
+links. With residence and one link, `shared_faces` reports `pocket`.
+This identifies the access family. Under `local_capacity` the two
+one-mouth rows below refine that family when the occlusion ratio is
+available. With no ratio the topological family stands.
+
+A whole-region `groove` or `cleft` takes the regional ID without an
+extra enclosing `pocket`. Local measurements on a stretch of a strict
+parent do not create child IDs. The [hierarchy study](wet_morphology_hierarchy.md)
+tests when one shape describes the whole, when a part deserves its
+own support and when no single interpretation dominates. It leaves
+the predicates below unchanged.
 
 | Component signature | Generic | Refined leaves (refining metric) | Status |
 | --- | --- | --- | --- |

@@ -554,8 +554,8 @@ distinguishes a station measurement from a continuous run,
 and follows the roof detour to its original registered mouth.
 The trial has separate rejection controls for an independent
 capture with the same result key and a reprobe of the same
-source. A decision about the public API and any catalogue
-promotion still needs maintainer review.
+source. The December 28 review below sets the interpretation to
+test before adopting an API or promoting additional findings.
 
 ## Local fit, optimal escape and opening ownership on 27 December 2026
 
@@ -601,10 +601,19 @@ region and exterior inventory agrees with the two Voids, one Pocket
 and one Mouth. Keep the interior point below that mouth as a separate
 exclusion control. The floor limits fit there to 1.47410 Å.
 
-For review, retain local dimensions and uncertainty on their actual
+Retain local dimensions and uncertainty on their actual
 support and attach access results to the tested position, radius and
 parent. A usable detour bounds optimal escape from below. Explicitly
 record whether the fit bound or another independent upper bound
-matches it. Keep the proposal partial pending maintainer review of
-the four controls. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access)
+matches it. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access)
 records the replays, timings and scope.
+
+## Decision on 28 December 2026
+
+The maintainer agreed that a `Groove` or `Cleft` can stand alone
+or be part of a larger finding. Treat the wet component as the source
+for that decision. The [hierarchy study](../DFND/wet_morphology_hierarchy.md)
+asks when the whole region can take a local name, when a pocket
+organizes the access through a groove and when neither part dominates.
+Keep this proposal partial. The four controls justify separating
+access from shape. They do not qualify a dominance rule or child IDs.
