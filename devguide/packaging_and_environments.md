@@ -205,7 +205,11 @@ supersedes the first synchronized copy. On 27 December the reviewed
 The [canonical file at 4536f5b2](https://git.uibcdf.org/MolI/depdigest/src/commit/4536f5b21a1862e5b00db995c06e451c74c2c5d4/standards/DEPDIGEST_GUIDE.md)
 verified locally as
 `1b1cadebcbbf39662edf167fc15612436f84a1f8820af9273649c7b48fdfb2e2`.
-Recheck the synchronized branch and its base before receiving the guide.
+The [updated review commit](https://git.uibcdf.org/MolI/topomt/commit/0e1a1ddd92ed10f2cfa6a69bbec7785c470e352c)
+arrived later that day on the same branch. Verified that it follows
+`0c7ff8c5`, changes only `DEPDIGEST_GUIDE.md` and now matches the new
+canonical digest above. The byte check is complete. Owner validation
+and integration remain open under [#51](https://git.uibcdf.org/MolI/topomt/issues/51).
 The tracing example places the frame on the enclosing operation and
 preserves the dependency caller on a missing-library event.
 [Development-source compatibility](https://git.uibcdf.org/MolI/MolSysSuite/issues/152)
