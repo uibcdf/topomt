@@ -36,15 +36,19 @@ def model(case: str) -> Model:
         != PROTOCOL
     ):
         raise ValueError('Changed rectangular tube protocol')
-    rows = product(RINGS[case], (-48, 48), (-64, 64))
+    return _tube(RINGS[case], record_digest([PROTOCOL, case]))
+
+
+def _tube(rings, identity):
+    rows = product(rings, (-48, 48), (-64, 64))
     return Model(
         tuple(
             Atom(i, _position(x, y, z), r * UNIT)
             for i, ((x, r), y, z) in enumerate(rows)
         ),
         39 * UNIT,
-        Box(_position(-64, -48, -64), _position(80, 48, 64)),
-        record_digest([PROTOCOL, case]),
+        Box(_position(rings[0][0], -48, -64), _position(rings[-1][0], 48, 64)),
+        identity,
         interpretation='received_binary64_nm',
     )
 
@@ -105,10 +109,12 @@ def _profile(source, anchors):
 
 def reference(case: str) -> dict:
     """Measure all components and each clipped room independently of DFND."""
-    source = model(case)
-    anchors = _anchors(case)
+    return _measure_tube(model(case), RINGS[case], _anchors(case), _radii(case))
+
+
+def _measure_tube(source, rings, anchors, radii):
     parts = []
-    for (x, _), (y, _) in pairwise(RINGS[case]):
+    for (x, _), (y, _) in pairwise(rings):
         box = Box(_position(x, -48, -64), _position(y, 48, 64))
         parts.append(
             _measure(
@@ -119,7 +125,7 @@ def reference(case: str) -> dict:
         )
     return dict(
         model_sha256=source.digest,
-        sweep=[_profile(replace(source, probe=r), anchors) for r in _radii(case)],
+        sweep=[_profile(replace(source, probe=r), anchors) for r in radii],
         parts=parts,
         portals=[
             dict(
@@ -127,7 +133,7 @@ def reference(case: str) -> dict:
                 closure_nm=str((80 - r) * UNIT),
                 area_nm2=_portal_area(source, x),
             )
-            for x, r in RINGS[case][1:-1]
+            for x, r in rings[1:-1]
         ],
     )
 
