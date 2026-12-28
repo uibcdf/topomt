@@ -1,6 +1,6 @@
 """Typed relations backed by captured topographic evidence."""
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from fractions import Fraction
 from typing import Literal
 
@@ -9,29 +9,105 @@ from .spatial_support import SpatialSupport
 
 
 @dataclass(frozen=True, slots=True)
+class ChamberPortal:
+    """One chamber's side of a free section in the captured parent.
+
+    The parent support and portal ID identify the passage. Adjacent rooms
+    share its position, normal and free area, and occupy opposite sides.
+    """
+
+    portal_id: int
+    side: Literal['negative', 'positive']
+    position_nm: tuple[str, ...]
+    normal: tuple[str, ...]
+    area_interval_nm2: tuple[float, float]
+
+
+@dataclass(frozen=True, slots=True)
 class PartOf:
     """Directed containment from a certified chamber to its captured channel.
 
-    The mouth is an original exterior opening of the channel incident on this
-    chamber. The portal and section are interior. The decimal and rational
-    coordinate strings preserve the exact section convention. The numeric
-    intervals use fixed nm² and nm³ units.
+    Read `portals` for the one or two bounding sections. Only terminal
+    rooms have an exterior mouth and a single portal. The corresponding
+    singular fields are None on interior rooms. The coordinate strings
+    preserve exact sections. Numeric intervals use fixed nm² and nm³.
     """
 
     child_id: str
     parent_id: str
     child_support: SpatialSupport
     parent_support: SpatialSupport
-    mouth_id: str
-    mouth_support: SpatialSupport
-    opening_id: int
-    portal_id: int
-    side: Literal['negative', 'positive']
-    position_nm: tuple[str, ...]
-    normal: tuple[str, ...]
+    mouth_id: str | None
+    mouth_support: SpatialSupport | None
+    opening_id: int | None
+    portal_id: int | None
+    side: Literal['negative', 'positive'] | None
+    position_nm: tuple[str, ...] | None
+    normal: tuple[str, ...] | None
     core_witness_nm: tuple[str, ...]
     volume_interval_nm3: tuple[float, float]
-    portal_area_interval_nm2: tuple[float, float]
+    portal_area_interval_nm2: tuple[float, float] | None
+    _interior_portals: tuple[ChamberPortal, ...] = ()
+
+    def __setstate__(self, state):
+        """Read trusted snapshots made before two-portal rooms existed."""
+        names = fields(self)
+        if len(state) == len(names) - 1:
+            state = [*state, ()]
+        for item, value in zip(names, state, strict=True):
+            object.__setattr__(self, item.name, value)
+
+    @property
+    def portals(self) -> tuple[ChamberPortal, ...]:
+        """Return the bounding portals in increasing axial order."""
+        if self._interior_portals:
+            if any(
+                v is not None
+                for v in (
+                    self.mouth_id,
+                    self.mouth_support,
+                    self.opening_id,
+                    self.portal_id,
+                    self.side,
+                    self.position_nm,
+                    self.normal,
+                    self.portal_area_interval_nm2,
+                )
+            ):
+                raise ValueError('An interior chamber cannot have a single outlet.')
+            left, right = self._interior_portals
+            if (
+                left.side != 'positive'
+                or right.side != 'negative'
+                or right.portal_id != left.portal_id + 1
+            ):
+                raise ValueError('Inconsistent interior chamber portal support.')
+            return self._interior_portals
+        if (
+            self.mouth_id is None
+            or self.mouth_support is None
+            or self.opening_id is None
+            or self.portal_id is None
+            or self.side not in ('negative', 'positive')
+            or self.position_nm is None
+            or self.normal is None
+            or self.portal_area_interval_nm2 is None
+        ):
+            raise ValueError('Incomplete terminal chamber support.')
+        return (
+            ChamberPortal(
+                self.portal_id,
+                self.side,
+                self.position_nm,
+                self.normal,
+                self.portal_area_interval_nm2,
+            ),
+        )
+
+    @property
+    def _axial_order(self) -> int:
+        portal = self.portals[0]
+        return portal.portal_id + int(portal.side == 'positive')
 
     @property
     def kind(self) -> Literal['part_of']:

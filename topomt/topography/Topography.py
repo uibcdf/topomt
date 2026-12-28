@@ -2101,8 +2101,9 @@ class Topography(Mapping[str, BaseFeature]):
         Returns
         -------
         tuple of PartOf
-            Immutable, directed child-to-parent records in parent and side
-            order. The legacy boundary links are read through ``children_of``.
+            Immutable, directed child-to-parent records in parent and axial
+            order. Each record has one or two oriented ``portals``. Interior
+            rooms have no original Mouth. Use ``children_of`` for boundary links.
 
         Raises
         ------
@@ -2117,7 +2118,9 @@ class Topography(Mapping[str, BaseFeature]):
             for r in self._part_of.values()
             if feature_id in (r.child_id, r.parent_id, r.mouth_id)
         )
-        return tuple(sorted(relations, key=lambda r: (r.parent_id, r.side, r.child_id)))
+        return tuple(
+            sorted(relations, key=lambda r: (r.parent_id, r._axial_order, r.child_id))
+        )
 
     def declare_interface(self, selection_a: str, selection_b: str) -> str:
         """Declare an association between two captured molecular selections.
@@ -5016,12 +5019,71 @@ class Topography(Mapping[str, BaseFeature]):
             pending.append((chamber, relation))
             ids.append(child_id)
 
-        # Neither endpoint admission nor measurement changes the registry above.
-        for chamber, relation in pending:
-            self._add_feature(chamber, relation.child_support)
-            self._part_of[relation.child_id] = relation
+        self._admit_chambers(pending)
         a, b = ids
         return a, b
+
+    def _admit_chambers(self, pending: list[tuple[Chamber, PartOf]]) -> None:
+        """Insert only new chambers, rolling back this batch on interruption."""
+        for chamber, _ in pending:
+            self._validate_new_feature(chamber)
+        try:
+            for chamber, relation in pending:
+                self._add_feature(chamber, relation.child_support)
+                self._part_of[relation.child_id] = relation
+        except BaseException:
+            for chamber, relation in reversed(pending):
+                if self._features.get(relation.child_id) is chamber:
+                    self.remove_feature(relation.child_id)
+            raise
+
+    @_capacity_arguments
+    def register_axial_chamber_chain(
+        self,
+        feature_id: FeatureID,
+        *,
+        backend: Literal['auto', 'python', 'rust'] = 'auto',
+    ) -> tuple[FeatureID, ...]:
+        """Register every connected room of a certified axial channel.
+
+        Parameters
+        ----------
+        feature_id : str
+            Captured shared-face DFND Channel with matched transverse rings.
+        backend : {'auto', 'python', 'rust'}, default 'auto'
+            Strict backend for axial reprobes and ownership checks.
+
+        Returns
+        -------
+        tuple of str
+            Chamber IDs in opening-chord order. Each chamber has one
+            containment record. Interior chambers have two portals and
+            no exterior mouth. Repeated calls preserve existing IDs.
+
+        Raises
+        ------
+        KeyError
+            The feature ID is absent.
+        ValueError
+            The complete chain or its captured support cannot be verified.
+            No partial chain is added.
+
+        Examples
+        --------
+        >>> ids = topo.register_axial_chamber_chain('CHA-1')  # doctest: +SKIP
+        >>> (room,) = topo.get_part_of_relations(ids[1])  # doctest: +SKIP
+        >>> [p.side for p in room.portals]  # doctest: +SKIP
+        """
+        from topomt.dfnd._axial_registration import _chain_relations
+
+        links = _chain_relations(self, feature_id, backend)
+        pending = [
+            (Chamber(feature_id=r.child_id, source_id=r.child_support.key), r)
+            for r in links
+            if r.child_id not in self._part_of
+        ]
+        self._admit_chambers(pending)
+        return tuple(r.child_id for r in links)
 
     @_capacity_arguments
     def get_feature_capacity_motifs(
