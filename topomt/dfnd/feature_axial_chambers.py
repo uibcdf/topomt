@@ -121,7 +121,9 @@ def _axial_chambers(access, axis, capacity, backend):
     if set(part_by_side) != {'negative', 'positive'}:
         return out
     out['portal'] = dict(
-        portal,
+        part_ids=portal['part_ids'],
+        witness_nm=portal['witness_nm'],
+        area_interval=portal['area_interval'],
         portal_id=portal_id,
         core_ids=list(throat['core_ids']),
         limiting_atom_indices=list(throat['atom_indices']),

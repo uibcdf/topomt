@@ -36,6 +36,16 @@ on more than one part. A new cut face enters the connection table
 as a planar patch. A verified bypass runs through other patches
 inside the finite hull.
 
+`include_portal_area=True` uses the same free-patch witness to index
+the planar integral on the complete section polygon. Attach
+`area_interval` and `area_status` only to the selected portal, even
+for a bypass. A free interior station implies positive area. Require
+a positive lower bound and width at most 1e-12 nm² after outward
+rounding for `bounded`. Otherwise retain both endpoints with
+`unresolved`. An unavailable section has no such portal. The area and
+volume switches operate independently. The axial Chamber reader keeps
+its original portal schema.
+
 ## Measure the clipped supports
 
 The optional volume calculation clips the original per-tetrahedron

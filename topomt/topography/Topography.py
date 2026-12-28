@@ -466,6 +466,11 @@ class _SectionPortal(TypedDict):
     witness_nm: list[str]
 
 
+class _PlanePortal(_SectionPortal):
+    area_interval: NotRequired[tuple[Any, Any]]
+    area_status: NotRequired[Literal['bounded', 'unresolved']]
+
+
 class _SectionRemainder(TypedDict):
     part_ids: list[int]
     opening_ids: list[int]
@@ -485,7 +490,7 @@ class FeatureSectionPartition(TypedDict):
     normal: list[str]
     method: Literal['strict_plane_patch']
     parts: dict[int, _SectionPart]
-    portals: dict[int, _SectionPortal]
+    portals: dict[int, _PlanePortal]
     selected_portal: int | None
     remaining_components: list[_SectionRemainder]
     status: Literal['separating', 'bypass', 'unavailable']
@@ -3215,6 +3220,7 @@ class Topography(Mapping[str, BaseFeature]):
         normal: Iterable[float],
         *,
         include_volumes: bool = False,
+        include_portal_area: bool = False,
     ) -> FeatureSectionPartition:
         """Check what disconnects when one free patch of a plane is blocked.
 
@@ -3228,6 +3234,9 @@ class Topography(Mapping[str, BaseFeature]):
             Nonzero Cartesian normal. Its length is immaterial.
         include_volumes : bool, default=False
             Integrate each clipped part and its original wet-region fractions.
+        include_portal_area : bool, default=False
+            Measure the connected free patch containing the station. Other
+            crossings of the same plane remain separate.
 
         Returns
         -------
@@ -3235,15 +3244,18 @@ class Topography(Mapping[str, BaseFeature]):
             Original openings on each spatial part and all connections through
             the plane. The selected free patch is omitted from the bypass
             calculation. An inaccessible station reports unavailability.
+            When requested, only the selected portal has an `area_interval`
+            in square length units. Use it for comparisons if `area_status`
+            is `'bounded'`. An `'unresolved'` interval retains its bounds.
 
         Raises
         ------
         ArgumentError
-            Invalid feature identifier, coordinates or normal.
+            Invalid feature identifier, coordinates, normal or measurement flag.
         ValueError
             The parent lacks compatible captured support.
         ArithmeticError
-            Clipped connectivity, ownership or volume cannot be reconciled.
+            Clipped connectivity, ownership, area or volume cannot be reconciled.
 
         Examples
         --------
@@ -3258,6 +3270,7 @@ class Topography(Mapping[str, BaseFeature]):
             position,
             normal,
             include_volumes,
+            include_portal_area=include_portal_area,
         )
 
     @_section_arguments

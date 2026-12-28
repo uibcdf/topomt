@@ -35,6 +35,25 @@ def test_block_only_the_selected_planar_piece(backend, state, expected):
     )
     assert report['status'] == expected
     assert len(report['portals']) == 2
+    assert all(set(p) == {'part_ids', 'witness_nm'} for p in report['portals'].values())
+    measured = topo.get_feature_section_partition(
+        parent.feature_id,
+        puw.quantity([0, 0, 0], 'nm'),
+        (1, 0, 0),
+        include_portal_area=True,
+    )
+    selected = measured['portals'][measured['selected_portal']]
+    assert selected.pop('area_status') == 'bounded'
+    lo, hi = (puw.get_value(x, to_unit='nm**2') for x in selected.pop('area_interval'))
+    assert 0 < lo <= hi and hi - lo <= 1e-12
+    for key in (
+        'remaining_components',
+        'portals',
+        'parts',
+        'status',
+        'selected_portal',
+    ):
+        assert measured[key] == report[key]
     assert len(report['remaining_components']) == (1 if state == 'rejoined' else 2)
     opening_counts = sorted(
         len(s['opening_ids']) for s in report['remaining_components']
@@ -53,8 +72,11 @@ def test_observed_section_volumes_include_two_fractions_of_one_wet_node():
                 puw.quantity([F(-1, 4), 0, 0], 'nm'),
                 (1, 0, 0),
                 include_volumes=True,
+                include_portal_area=True,
             )
         assert report['status'] == 'separating'
+        area = report['portals'][report['selected_portal']]['area_interval']
+        assert puw.get_value(area[0], to_unit='pm**2') > 0
         left, right = report['parts'].values()
         shared = left['regions'].keys() & right['regions'].keys()
         if fixture is buried_split_reference.fixture:
@@ -88,9 +110,48 @@ def test_section_query_validates_its_geometry_and_records_completed_analysis():
         topo.get_feature_section_partition(
             parent.feature_id, position, (1, 0, 0), include_volumes=1
         )
+    with pytest.raises(ArgumentError, match='include_portal_area'):
+        topo.get_feature_section_partition(
+            parent.feature_id, position, (1, 0, 0), include_portal_area=1
+        )
     topo.rename_feature(parent.feature_id, 'passage')
     with ackredit.session('section-partition'):
-        report = topo.get_feature_section_partition('passage', position, (1, 0, 0))
+        report = topo.get_feature_section_partition(
+            'passage', position, (1, 0, 0), include_portal_area=True
+        )
     assert report['feature_id'] == 'passage'
     assert report['source_attribution'] == topo.dfnd.attribution
     assert report['scientific_attribution']['status'] == 'recorded'
+
+
+def test_only_an_explicit_area_read_at_a_free_station_integrates_the_plane(monkeypatch):
+    from topomt.dfnd import feature_section_partition as partition
+
+    topo, channel = _received(mouth_competition.fixture('throat_first'), 'python')
+    position = puw.quantity([F(-1, 4), 0, 0], 'nm')
+    args = channel.feature_id, position, (1, 0, 0)
+    calls = []
+
+    def wide_bounds(atlas, polygon, section):
+        from collections import defaultdict
+
+        calls.append(section)
+        return defaultdict(lambda: (F(0), F(1, 100))), {}
+
+    monkeypatch.setattr(partition, '_planar_integrals', wide_bounds)
+    topo.get_feature_section_partition(*args)
+    missing = topo.get_feature_section_partition(
+        channel.feature_id,
+        puw.quantity([100, 0, 0], 'nm'),
+        (1, 0, 0),
+        include_portal_area=True,
+    )
+    assert missing['status'] == 'unavailable'
+    assert missing['selected_portal'] is None and not missing['portals']
+    assert not calls
+    result = topo.get_feature_section_partition(*args, include_portal_area=True)
+    assert len(calls) == 1
+    portal = result['portals'][result['selected_portal']]
+    assert result['status'] == 'separating'
+    assert portal['area_status'] == 'unresolved'
+    assert puw.get_value(portal['area_interval'][0], to_unit='nm**2') == 0

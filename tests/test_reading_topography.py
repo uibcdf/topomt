@@ -608,6 +608,13 @@ def test_tube_reader_finds_the_two_terminal_openings(tmp_path, monkeypatch):
     assert len(physical_junction['common_extent_groups']) == 1
     assert result['section_partition']['status'] == 'separating'
     assert len(result['section_partition']['portals']) == 1
+    assert result['crossing']['area_status'] == 'bounded'
+    lo, hi = result['crossing']['area_interval']
+    assert (
+        0
+        < result['puw'].get_value(lo, to_unit='nm**2')
+        <= result['puw'].get_value(hi, to_unit='nm**2')
+    )
     assert sorted(
         len(row['opening_ids'])
         for row in result['section_partition']['remaining_components']

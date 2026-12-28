@@ -304,9 +304,15 @@ section_partition = topography.get_feature_section_partition(
     channel.feature_id,
     puw.quantity([0, 0, 0], 'angstroms'),
     (0, 0, 1),
+    include_portal_area=True,
 )
 print(section_partition['status'])
 print([row['opening_ids'] for row in section_partition['remaining_components']])
+selected = section_partition['selected_portal']
+if selected is not None:
+    crossing = section_partition['portals'][selected]
+    if crossing['area_status'] == 'bounded':
+        print(crossing['area_interval'])
 ```
 
 The result is `separating`. The two mouths belong to different
@@ -317,6 +323,12 @@ A `bypass` means the parent stays connected through those
 other patches. A mouth that spans the plane can belong to
 several remaining pieces, so inspect the opening list of each piece
 when asking whether a particular pair of mouths stays connected.
+
+The area tells you how much of that crossing is open to **the probe
+center** at the captured radius. Only the chosen patch receives an
+area interval. If its status is `unresolved`, keep both bounds and
+defer comparisons. An unavailable station has no selected portal.
+Omit `include_portal_area` to skip the area calculation.
 
 Use `include_volumes=True` to recover volume bounds for every
 halfspace piece and its contributions from original wet regions.

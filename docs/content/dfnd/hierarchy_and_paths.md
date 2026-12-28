@@ -334,6 +334,14 @@ the cut without using the ocean as a shortcut. Opening incidence and
 optional volume bounds refer to the original captured parent. A local
 narrowing may support several valid section locations.
 
+To measure one crossing, request `include_portal_area=True`. DFND
+integrates the free area inside the plane's hull polygon and returns
+the bounds for the connected patch containing the station. This
+measurement uses the captured probe radius. It is independent of
+whether another patch provides a bypass and of which way the plane
+normal points. Comparing consecutive sections also requires a
+direction of travel and a distance between stations.
+
 The [joint section query](../user/reading_topography.md#what-space-do-several-sections-delimit-together)
 arranges several planes into convex sectors and matches every interface
 fragment to its original free planar patch. An accepted path can avoid
