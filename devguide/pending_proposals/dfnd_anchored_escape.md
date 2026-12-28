@@ -556,3 +556,34 @@ The trial has separate rejection controls for an independent
 capture with the same result key and a reprobe of the same
 source. A decision about the public API and any catalogue
 promotion still needs maintainer review.
+
+## Local fit, optimal escape and opening ownership on 27 December 2026
+
+The [shape and escape study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+qualifies the first two controls above. The shallow step has a
+10.9375 Å span where an inclined path reaches the local fit limit.
+Vertical obstruction alone would suggest trapping at 3.90 Å.
+The gap and a point in the cleft candidate also have equal fit and
+escape limits despite vertical obstruction at 4.39 Å.
+
+On a neighboring line the four positions halfway between lattice
+columns tell a different story. The excess of local fit over best
+escape peaks at 0.03792 Å. A probe of 4.58 Å is trapped over a
+combined 0.69058 Å, all within the cleft candidate. The transition
+cut, whose local shape remains unresolved, gives exactly the same
+intervals. A difference in shape evidence can therefore coexist
+with identical limits along the measured line.
+
+The finite topology check matched the component and patch assignments
+at all 14 cuts. At 4.55 Å both controls have eight mouths, but
+only four can be reached from those midpoints in the stepped model.
+At 4.625 Å both sampled lines are excluded. Seven and eight voids
+remain elsewhere in the respective systems. A reader needs the
+position, probe radius, parent and its own reachable openings to
+interpret an access result. Keep these observations separate from
+the original shape assessment, its extent and its uncertainty.
+
+Next test the saved folded and partly covered controls against
+independent escape bounds. Preserve partial evidence if no matching
+upper bound can be established. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-local-shape-and-escape-on-two-open-cuts)
+records the reference, replays, timings and review gate.

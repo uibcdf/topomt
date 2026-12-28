@@ -52,6 +52,68 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 local shape and escape on two open cuts
+
+Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+is active under [#178](../pending_proposals/dfnd_anchored_escape.md).
+The [stepped floor and transition](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+start as one Pocket with one Mouth each. On the step an inclined
+exit survives vertical blockage on the shallow line. Farther
+along, the deep line and the unresolved transition share a
+trapping profile. At 4.55 Å all four midpoints reach four
+mouths on the step and eight on the transition. At 4.58 Å each
+has a different void. At 4.625 Å the line has lost fit while
+seven and eight whole-system voids remain. The public catalogue,
+API, DFND policies and plan counters above are unchanged.
+
+**Next work in the static route**
+
+1. Complete the [four-control review](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+   with the [folded corner and partial roof](../../docs/content/benchlab/synthetic/wet_morphology_controls/folded_and_covered_transfer.md).
+   Start at their saved positions. Check local fit, direct exit
+   and a path to the original mouth. A detour supplies a lower
+   bound on best escape. Require a matching upper bound before
+   calling it optimal. Preserve the unresolved transverse width
+   on the fold and the one-station extent under the roof.
+2. Return the four outcomes for maintainer review before exposing
+   a shape reader or promoting any local name. Preserve mixed and
+   unresolved evidence. Keep the dry and mixed controls and the
+   [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
+   ahead of new protein studies and third-party comparisons.
+
+**Evidence and replay.** Predictions `169d3557` and `ae0e1795`,
+[continuous bounds](../../devtools/benchlab/shape_escape_reference.py)
+`1d6c3726`, full-inventory follow-up `6c4410ce` after observing
+seven voids on the step. The [strict replay](../../devtools/benchlab/shape_escape_replay.py)
+`5a8ee3e3` uses all atoms, one SciPy/Qhull mesh per system, strict
+shared faces, positive-area dry adjacency and zero minimum size.
+On Ixtlilton in `MolI_dev@3.14` the locked offline Rust companion
+had SHA-256 `5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+The 28 Python and Rust captures agreed on recorded wet and dry
+signatures, public families and anchored measurements. The
+[independent check](../../devtools/benchlab/shape_escape_topology.py)
+`f810cc47` matched all 14 finite region and mouth assignments
+using the covered-slab proof and checked power cells. It verifies
+the center topology. The separate backend check covers the dry graph.
+
+| Serial run including its checks | Stepped floor | Transition |
+| --- | ---: | ---: |
+| Both strict backends, seven radii each | 78.26 s, 275,372 KiB | 72.22 s, 272,712 KiB |
+| Independent topology and mouth comparison | 66.19 s, 266,368 KiB | 72.22 s, 268,264 KiB |
+
+Times are wall time and memory is peak RSS with one idle-priority
+CPU and a 3 GiB address limit. The directed panel passed 48 tests
+plus the [figure check](../../tests/test_shape_escape_replay.py).
+Repository Ruff, format, bounded Topography mypy, focused typing
+and [the site check](documentation_checkpoint.md#shape-and-escape-2026-12-27)
+passed. Full-suite, installation and remote CI qualification remain
+separate.
+
+**Coordination.** The [latest #198 trial](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-19193)
+offers `bounds.bundle` at `12e5e6a3` on top of the optional power
+rows experiment. Keep it separate from the planar sign and anchor
+reuse trials. This study uses the reference configuration.
+
 ### 27 December 2026 area changes towards a channel outlet
 
 Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -66,20 +128,9 @@ on the other. Both retain the four public Chamber extents and
 [#38](https://git.uibcdf.org/MolI/topomt/issues/38). The catalogue,
 default detection and the two plan counters above are unchanged.
 
-**Next work in the static route**
-
-1. Move to delivery 2 under [#178](../pending_proposals/dfnd_anchored_escape.md).
-   Review the [four parent shape controls](../../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
-   on their registered Pocket parents. Start with the stepped floor
-   and the evidence for a local groove or cleft. Separate what holds on the
-   parent, on a connected span, at a station and across a gap.
-   Check the original mouth, competing evidence and unresolved
-   intervals before proposing a public reader or changing a name.
-2. Keep the dry and mixed checks and the
-   [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
-   ahead of new protein studies and comparisons with other engines.
-   Revisit nonaxial child admission only with independent support for
-   choosing among the measured boundaries.
+The [local shape comparison](#27-december-2026-local-shape-and-escape-on-two-open-cuts)
+continues with delivery 2. Revisit nonaxial child admission only with
+independent support for choosing among the measured boundaries.
 
 **Verification.** Protocol `9e7c0585`, independent area reference
 `8fcfac60`, [paired replay](../../devtools/benchlab/arm_area_readback.py)

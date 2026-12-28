@@ -16,6 +16,22 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Shape and escape 2026-12-27
+
+The [BenchLab study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+at `e8981c24` shows how to read local fit, route limits and full
+exterior incidence together. The [checkpoint](notebook_laboratory_checkpoint.md#27-december-2026-local-shape-and-escape-on-two-open-cuts)
+records the validation scope and the two remaining controls.
+
+Built the archived revision in `topomt-dev` with Sphinx 9.2.0,
+serial `make html`, `-W --keep-going` and notebook execution off.
+The offline check passed 628 pages and 313,845 local links.
+Checked navigation from the case and parent reader, all three
+protocols and the enclosed length. The chart and five gzip downloads
+matched their tracked sources byte for byte. Build and checks took
+162.44 s with 527,784 KiB peak RSS. Deployment and notebook execution
+remain separate.
+
 ## Areas on a selected section 2026-12-27
 
 The [reader](../../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
