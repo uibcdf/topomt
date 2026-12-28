@@ -73,3 +73,21 @@ def test_contact_closes_the_exit_and_contact_at_the_anchor_excludes_it():
     row = dict(escape2='1/4', fit2='9/16')
     assert ref.access(row, F(1, 2) - ref.R) == 'enclosed'
     assert ref.access(row, F(3, 4) - ref.R) == 'excluded'
+
+
+@pytest.mark.parametrize('name', ['stepped_floor', 'transition'])
+def test_surviving_cell_centers_include_all_off_course_voids(name):
+    source, _, _ = controls.fixture(name)
+    expected = (
+        [(i, 4) for i in range(-4, 4)]
+        if name == 'transition'
+        else [(i, 4) for i in range(4)] + [(i, 3) for i in range(1, 4)]
+    )
+    centers = {
+        point(((i + F(1, 2)) * ref.P, 0, (k + F(1, 2)) * ref.P)) for i, k in expected
+    }
+    assert set(ref.void_centers(source, ref.TEST)) == centers
+    assert set(ref.void_centers(source, F(0.4625))) == centers
+    assert ref.void_centers(source, F(0.475)) == []
+    with pytest.raises(ValueError, match='radius'):
+        ref.void_centers(source, F(0.455))

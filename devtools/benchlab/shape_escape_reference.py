@@ -69,7 +69,7 @@ def _strip(model: Model, shallow: bool) -> tuple[F, F]:
     return fit2, vertical2
 
 
-def certify(model: Model, *, shallow: bool = False) -> tuple[F, F]:
+def _banks(model: Model) -> None:
     """Require a full exterior cover and the three intervening bank planes."""
     box = Box(point((-7 * P, -4 * P, 0)), point((7 * P, 4 * P, H)))
     if (
@@ -87,7 +87,39 @@ def certify(model: Model, *, shallow: bool = False) -> tuple[F, F]:
     }
     if not required.issubset(a.center for a in model.atoms):
         raise ValueError('Missing bank, hull or separator site')
+
+
+def certify(model: Model, *, shallow: bool = False) -> tuple[F, F]:
+    """Check the full banks and the strip's lower and upper clearance limits."""
+    _banks(model)
     return _strip(model, shallow)
+
+
+def void_centers(model: Model, radius: F) -> list[tuple[F, F, F]]:
+    """Count all free components using the column proof in shape_voids_protocol."""
+    _banks(model)
+    if radius < TEST:
+        raise ValueError('This proof requires a radius of at least 4.58 angstroms')
+    q = (radius + R) / P
+    reach2 = F(9, 2) - q * q
+    if reach2 <= 0:
+        return []
+    if _sqrt(F(5, 2), 96).upper + _sqrt(reach2, 96).upper >= q:
+        raise ArithmeticError('Insufficient clearance margin for blocked columns')
+    lattice = [tuple(v / P for v in a.center) for a in model.atoms]
+    if any(v.denominator != 1 for c in lattice for v in c):
+        raise ValueError('Expected the original lattice')
+    sites = [(2 * int(x), 2 * int(y), 2 * int(z)) for x, y, z in lattice]
+    centers = []
+    for i, k in product(range(-7, 7), range(5)):
+        # Doubled coordinates retain exact squared distances in quarter units.
+        a, b = 2 * i + 1, 2 * k + 1
+        nearest = min((a - x) ** 2 + y * y + (b - z) ** 2 for x, y, z in sites)
+        if nearest == 18:
+            centers.append(point((a * P / 2, 0, b * P / 2)))
+        elif nearest > 10:
+            raise ArithmeticError('Unexpected center clearance')
+    return centers
 
 
 def _support(row: dict, y: F, lo: F, hi: F) -> list[dict]:
