@@ -443,7 +443,7 @@ identity and a validated spatial relation.
 
 The [spatial support query](topography_spatial_support.md) identifies the
 captured probe-center region of a strict DFND feature and the free patch
-support of its Mouths. The two certified axial chambers carry individual
+support of its Mouths. Certified axial chambers carry individual
 references in their parent's context even when they share underlying
 wet-region contributions.
 
@@ -530,9 +530,11 @@ distinct namespaces. Their endpoint arity and direction are part of the kind.
 
 Certified axial registration is the first public containment path. Each
 `Chamber` has one `part_of` relation directed to its captured `Channel` and
-an individual clipped support. The relation retains the original exterior
-Mouth, its opening, and the positive-area interior portal as evidence. Both
-endpoints share a source occurrence, frame, subdivision and probe query.
+an individual clipped support. A terminal relation retains the original exterior
+Mouth, its opening and the positive-area interior portal. An interior room
+has two oriented portals and zero exterior incidences. Consecutive rooms
+record opposite sides of one physical portal. Both endpoints of each
+containment share a source occurrence, frame, subdivision and probe query.
 The [registration contract](DFND/registered_axial_chambers.md) defines
 admission and registry lifecycle for this scope.
 
@@ -603,7 +605,7 @@ contacts on a strict wet parent or certified axial chamber. Parent
 occupancy uses whole carriers. Its denominator may overlap that of
 another wet feature. Pass `allow_shared_carriers=False` to decline
 that calculation. Chamber occupancy clips the two integrals by the
-recorded half-space and always requires unshared parent carriers.
+recorded half-spaces and always requires unshared parent carriers.
 A prepared evaluator freezes its original occurrence, wall, relation
 and optional reference bounds. Reuse requires the same reference.
 The [buried sites](DFND/resident_pose_evaluation.md#what-the-tube-measures)

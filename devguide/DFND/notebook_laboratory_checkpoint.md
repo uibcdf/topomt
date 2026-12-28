@@ -52,6 +52,73 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### 27 December 2026 registered rooms, walls and occupancy
+
+Deliveries 1 and 3 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+now reach a full [registered axial sequence](registered_axial_chambers.md#registering-the-complete-chain)
+under [#38](https://git.uibcdf.org/MolI/topomt/issues/38). The
+[protocol](../../docs/content/benchlab/synthetic/two_chamber_tube/serial_registration_protocol.md)
+was fixed in `08fb67ad` and the independent per-atom reference in
+`a4d81915`. The implementation is `76c661cf`. The [worked example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers)
+and [reader](../../docs/content/user/reading_topography.md#register-every-room-in-a-chain)
+are in `ae11f54b`. No new catalog system or change in default detection.
+
+Use `register_axial_chamber_chain` for a certified sequence, or keep
+the read-only query below. Controls now span two, three and four
+chambers. On the five-ring Channel the middle two rooms share atoms
+8–11 and portal 1. Each has a second portal and no original Mouth.
+Adding twelve buried sites preserves the independent per-site area
+checks. A ball centered at portal 1 occupies the two middle chambers
+equally. Keep the denominator of this pose measurement separate from
+the chamber volume for the probe center.
+
+**Next work in the static route**
+
+1. Revisit the [staggered arms](#27-december-2026-staggered-walls-and-competing-chamber-extents).
+   Test the direction of area change on each side of a window as an
+   arm descriptor. Keep all four supported extents and the disputed
+   volume in the comparison. A directional label alone cannot choose
+   a unique chamber or establish a general subpocket.
+2. Continue the held-out wet family review, dry and mixed checks and
+   synthetic inventory reconciliation before new protein studies and
+   third-party comparisons. The two plan counters above are unchanged.
+
+**Verification.** Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU,
+one numerical thread and a 3 GiB address limit. SciPy/Qhull provided
+the mesh. The isolated Rust clipping companion built offline from
+the locked source had SHA-256
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+With both backends available, the serial reference, geometry,
+registration, pair and chain panel passed 52 tests (215,876 KiB peak
+RSS). The wall, pose, rectangular and pair panel passed 70 (312,476
+KiB). After hardening the terminal side check, the reader, DFND book,
+staggered alternatives and registration panel passed 57 (427,280 KiB).
+These selections overlap. A trusted pair and pose evaluator saved
+before the code change preserved their IDs and occupancy on reload.
+Repository Ruff and format, bounded Topography mypy, the focused
+13-file type check, both indexes and 17 report checks passed. See the
+[documentation checks](documentation_checkpoint.md#registered-serial-chambers-2026-12-27).
+The full suite, installed distribution and remote CI remain separate.
+Removed the task's isolated checkout, compiler outputs, temporary site
+and test caches. Verified that its scratch directory was gone.
+
+**Other work received on Forgejo**
+
+- [#201](https://git.uibcdf.org/MolI/topomt/issues/201#issuecomment-17910)
+  has separate reuse and hull changes in
+  `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-anchor-reuse-2026-12-27/`.
+  Both patch digests matched `SHA256SUMS`. Patch 01 applied in an
+  isolated clone of `ae11f54b`. Patch 02 requires 01 and passed the
+  applicability check in that order. Review 01 first. Preserve the
+  exact anchor choices and attribution within each provider. The
+  submitted timing evidence belongs to `24852ac7`. No switch of mesh
+  provider or new protein characterization is needed for this review.
+- [#51](../packaging_and_environments.md#published-policy-review-on-27-december-2026)
+  passed isolated administrative checks. Reserve owner validation
+  for an authorized site turn. [#74](../pending_proposals/track_python_matrix_evidence.md#clean-source-and-generated-versions-on-27-december-2026)
+  reproduces different source and installed versions. Preserve the
+  tested SHA and use a separate clean checkout for release checks.
+
 ### 27 December 2026 four rooms on one Channel
 
 Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -73,22 +140,8 @@ and areas, with all contributions conserved by original wet region.
 Reversing input order with source IDs retained preserves the physical
 assignments. A local part ID has no independent registry lifetime.
 
-**Next, in order.**
-
-1. Review [the containment decision](registered_axial_chambers.md#proposed-extension-for-review)
-   under [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
-   with the maintainer before changing the registration API.
-   A middle chamber requires two oriented half-spaces and no original
-   Mouth. Keep the single-throat contract. Test identity, all-or-none
-   registration and per-room wall and contactable atom roles on
-   both sides of every portal before widening admission.
-2. Retain the [staggered controls](#27-december-2026-staggered-walls-and-competing-chamber-extents)
-   for competing nonaxial extents. Review the direction of area
-   change separately as an arm descriptor. The axial rule alone
-   cannot assign a general subpocket or a branched chamber.
-3. Continue the held-out wet family review, dry and mixed checks and
-   synthetic inventory reconciliation before new protein studies and
-   third-party comparisons. The two plan counters above are unchanged.
+The [registration delivery](#27-december-2026-registered-rooms-walls-and-occupancy)
+above completes the follow-up on two-portal axial rooms.
 
 **Checks.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one idle-priority
 CPU, one numerical thread, 3 GiB address limit. The reference took
@@ -125,8 +178,8 @@ as its witnesses. The public replay of the two staggered arms matched
 all four frozen alternatives on each backend.
 
 The [serial measurement](#27-december-2026-four-rooms-on-one-channel)
-now covers the follow-up on the parent. The registration review is
-still pending.
+now covers the follow-up on the parent. The [explicit registration](registered_axial_chambers.md#registering-the-complete-chain)
+also admits both three-room controls as complete chains.
 
 **Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
 idle-priority CPU, one numerical thread and 3 GiB address limit.

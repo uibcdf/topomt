@@ -184,4 +184,4 @@ Core indices and portal indices follow the directed axis, independent
 of the order of the local pieces. Neither these IDs nor the order of
 planes establishes identity across captures. See the
 [four-room example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
-and the separate [registration proposal](registered_axial_chambers.md#proposed-extension-for-review).
+and the separate [registration operation](registered_axial_chambers.md#registering-the-complete-chain).

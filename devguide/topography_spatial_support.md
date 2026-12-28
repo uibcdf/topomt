@@ -33,13 +33,14 @@ are excluded from the spatial identity. Equal lining atom sets or equal volume
 intervals do not establish equal supports. Independently captured inputs have
 distinct occurrence IDs even when their geometry and query keys agree.
 
-Each certified axial chamber motif includes a `spatial_support` with the same
-context as its channel. Its key describes the parent region intersected with the
-oriented, reduced exact half-space, with one connected part certified on that
-side. The key is independent of display labels, local partition IDs and clipped
-volume estimates. Sibling supports can share native region IDs on opposite
-sides of the plane. This receipt applies to the captured probe, not to the
-reprobes used to measure the core and throat capacities.
+Each certified chamber in a [registered axial chain](DFND/registered_axial_chambers.md#registering-the-complete-chain)
+has a spatial reference in its channel's context. The original two motifs
+also return `spatial_support` directly. The key describes the parent region
+intersected with one oriented, reduced exact half-space for an end room
+or two ordered half-spaces for an interior room. The joint partition must
+certify one connected part there. The key is independent of display labels,
+local partition IDs and clipped volume estimates. Siblings can share native
+region IDs across a plane. Each receipt belongs to its captured probe.
 
 ## Ownership and compatibility
 

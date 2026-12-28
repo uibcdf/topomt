@@ -239,8 +239,10 @@ different chemical groups and missing or nonstandard annotations.
 ## Connected wall patches
 
 The [patch reader](../../topomt/dfnd/wall_patches.py) intersects each
-requested site's power cell with the hull and any certified chamber
-half-space. Every other site still supplies a clipping plane. Each
+requested site's power cell with the hull and all certified chamber
+half-spaces. For an [interior chamber](registered_axial_chambers.md#registering-the-complete-chain),
+clip both the solid and its facet constraints at both portals.
+Every other site still supplies a clipping plane. Each
 positive-area spherical piece has a strictly free side and a strictly
 blocked side inside that convex cell. Choose an interior blocked point.
 Rays from it cross the sphere once on their way to any free point.

@@ -16,6 +16,26 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Registered serial chambers 2026-12-27
+
+Source `ae11f54b` documents the [chain registration](../../docs/content/user/reading_topography.md#register-every-room-in-a-chain)
+implemented in `76c661cf`. The [BenchLab example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers)
+recovers the four contact areas and the four shared lining atoms.
+Both examples ran from the actual MyST blocks. All 28 reader and
+8 DFND documentation tests passed. Reviewed the feature map, hierarchy,
+wall derivation, clipping of the two occupancy integrals and existing
+tetrahedron example. The certified pair still has one internal portal.
+
+Built the archived `ae11f54b` sources with Sphinx 9.2.0 in `topomt-dev`,
+serial `make html`, `-W --keep-going` and notebook execution off.
+The offline site check verified 622 pages and 308,302 local links.
+Checked both protocol links, registration and reader navigation,
+volume and atomic contact tables. The two earlier downloads and the
+new per-site reference matched the tracked archives byte for byte.
+The run took 186.63 s with a peak of 524,248 KiB. This checks local
+HTML. Site deployment, a full notebook run and installed-package
+qualification remain separate.
+
 ## Four rooms in series 2026-12-27
 
 Source `d8c54133` adds the [BenchLab study](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)

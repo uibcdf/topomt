@@ -33,6 +33,9 @@ The [center volume](feature_center_volume.md), optional
 [limiting atom contacts](feature_atom_contacts.md) are available
 by feature ID on captured `shared_faces` parents. The two wall and contact
 queries also accept [registered axial chambers](registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat).
+The [complete axial chain](registered_axial_chambers.md#registering-the-complete-chain)
+includes chambers between two internal portals. Their physical
+measurements use both boundaries within the original wet parent.
 The
 [center-volume balance](center_volume_balance.md) covers the entire
 selection, including hidden components.
