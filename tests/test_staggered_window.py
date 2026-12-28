@@ -153,13 +153,9 @@ def _check_overlap(*bounds):
 
 
 def test_four_distinct_public_extents_keep_the_mouths_in_both_arms():
-    records = {
-        'contracting': 'df561118d4943e223182a83a6d9b16b7a077bf405c6ff056efe7ff2098754d01',
-        'reopening': '7ef7bf60ccf567b14c5e63f013d0610bf7c025b91b15550a2b7007e88686592a',
-    }
     models, _ = study.arms()
     matched = []
-    for name, digest in records.items():
+    for name, digest in study.CHECKS.items():
         record = _read(
             PREDICTIONS.parent / f'staggered_window_{name}_v1.json.gz', digest
         )

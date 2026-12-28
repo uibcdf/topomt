@@ -16,7 +16,7 @@ from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.nonaxial_window_selection import _interval, check_cuts
 from devtools.benchlab.rust_clipping import _load_extension
 from devtools.benchlab.tetrahedron_connectivity import Point
-from devtools.reference_validator.model import Model, point, record_digest
+from devtools.reference_validator.model import Box, Model, point, record_digest
 from devtools.reference_validator.verify.geometry import segment_is_free
 from topomt.dfnd import region_graph
 
@@ -25,6 +25,10 @@ PROTOCOL = 'e3f30383f83c6d016b8114b20f1ded1d4d508282312283fad60bf20a156ee741'
 PREDICTION_SHA = '29e2f890dca99f90530cfe45c8f74bc7122d953d1a594309b1bafb36952f3bec'
 CENTER = F(5, 4)
 SHIFT = F(1, 32)
+CHECKS = {
+    'contracting': 'df561118d4943e223182a83a6d9b16b7a077bf405c6ff056efe7ff2098754d01',
+    'reopening': '7ef7bf60ccf567b14c5e63f013d0610bf7c025b91b15550a2b7007e88686592a',
+}
 
 
 def _stagger(model: Model) -> Model:
@@ -94,6 +98,16 @@ def predict() -> dict:
     )
 
 
+def stations(box: Box) -> dict[str, Point]:
+    """Keep the three stationary cuts identical across the two arm studies."""
+    return {
+        'east': point((box.upper[0], 0, 0)),
+        'west': point((box.lower[0], 0, 0)),
+        'north': point((0, box.upper[1], 0)),
+        'south': point((0, box.lower[1], 0)),
+    }
+
+
 def evaluate(predictions: Path, case: str, backends: tuple[str, ...]) -> dict:
     """Measure the four predeclared supports, independently of the area ranking."""
     frozen = _read(predictions, PREDICTION_SHA)
@@ -113,12 +127,7 @@ def evaluate(predictions: Path, case: str, backends: tuple[str, ...]) -> dict:
         raise ArithmeticError(
             'The chamber box or bent routes failed the geometric checks'
         )
-    necks = {
-        'east': point((box.upper[0], 0, 0)),
-        'west': point((box.lower[0], 0, 0)),
-        'north': point((0, box.upper[1], 0)),
-        'south': point((0, box.lower[1], 0)),
-    }
+    necks = stations(box)
     cuts = {F(1, 2), CENTER - SHIFT, CENTER, CENTER + SHIFT}
     checks = check_cuts(source, box, paths, necks, cuts, backends)
     if any('reference_volume_nm3' not in row for row in checks['candidates']):
