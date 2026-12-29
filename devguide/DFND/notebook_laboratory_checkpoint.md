@@ -67,15 +67,58 @@ localized part. One wet component may also support peer findings.
 The distinction between a principal pocket and a lateral recess
 remains a hypothesis to test. Preserve competing interpretations.
 
-**Next experiment under [#178](../pending_proposals/dfnd_anchored_escape.md#decision-on-28-december-2026).**
-Start with the wide cut in the
-[paired-wall study](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md#measure-local-depth-and-facing-walls).
-Freeze which opening and interior support must be covered, including
-the uncovered and ambiguous parts. Compare that evidence with the
-admitted strip at 1.4 and 1.6 Å. Reuse the test on the narrow cut
-and the compact well before tackling compound shapes. Keep the
-strict regional name, opening IDs and measured shape separate.
-No public reader, threshold or promotion change was adopted.
+**First comparison completed under [#178](../pending_proposals/dfnd_anchored_escape.md#strip-coverage-on-28-december-2026).**
+The [protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage_protocol.md)
+was fixed at `22fb55c8`. The [results](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+separate a clear rectangular core, other free space in the same
+span and two ends. At 1.4 Å both extended long spans account for
+98.4% of center volume to the displayed precision. Their cores
+account for 91.6% and 87.8%. The well reaches 92.1% in span yet
+has no preferred horizontal axis. Both probes keep the wide groove
+and narrow cleft candidates local, leaving the well unresolved.
+Each extended span misses free volume and aperture at both ends.
+These development controls supply no dominance threshold.
+
+Each of the six SciPy/Qhull inputs has one strict wet component,
+one aperture and the original `POC-1` and `MOU-1` within its capture.
+Python and Rust agree on result and graph keys, dry counts, end
+assignments and measured intervals. Blocking both original sections
+separates three parts, each incident on the same original aperture.
+Independent lattice bounds (`26557567`) cover the comparison of the
+public totals and the three volumes (`c35bbbe0`). The finite validator
+(`99d6c991`) checks the unsplit topology on an equivalent trimmed
+domain, including 24 positions across the six inputs. Only the
+lattice reference measures the extended fractions.
+
+| Geometry | Full sites | Validator sites | Dry cells per cut | Paired replay (s) | Topology (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wide | 590 | 183 | 1905 | 253.03 | 126.60 |
+| Narrow | 678 | 145 | 2456 | 150.73 | 75.42 |
+| Compact | 450 | 57 | 1681 | 69.32 | 33.35 |
+
+These are single-worker verification costs on Ixtlilton in
+`MolI_dev@3.14`. Each paired replay includes both radii and both
+backends with measurements and checks. Topology covers both radii.
+The narrow topology run was interrupted and repeated successfully.
+Peak RSS across successful replays was 275,244 KiB and across the
+topology checks 173,684 KiB. The shared lattice reference took
+21.11 s and 187,116 KiB. Built the strict clipping library offline
+from the locked sources with one release codegen unit and
+`extension-module`, SHA-256
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+The [documentation check](documentation_checkpoint.md#strip-coverage-2026-12-28)
+records test and build scope. Public behavior and delivery counts
+are unchanged.
+
+**Next under #178.** Combine the existing [matched-well anchors](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+with the [original volume balance](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md).
+For each anchor record whether it fits, which descendant owns it
+and which exterior openings it reaches. Compare its state with
+the open, enclosed and lost fractions of the starting support.
+Then use the [shelf controls](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
+to distinguish a supplied internal entrance from a hull mouth.
+Check bypass and distinguish unrestricted access from an approach
+within the wall layer before interpreting which part governs entry.
 
 ### 27 December 2026 four controls for local shape and access
 

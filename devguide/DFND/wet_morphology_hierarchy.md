@@ -77,15 +77,16 @@ the access route alone does not justify a containment relation to it.
 
 ## Order of work
 
-1. **Whole finding or sampled strip.** Under [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
-   start with the [wide cut](../../docs/content/benchlab/synthetic/wet_morphology_controls/index.md#measure-local-depth-and-facing-walls).
-   Freeze the test for coverage of the opening and the interior before
-   reading a proposed global type. Repeat on the narrow cut with the
-   same floor. The compact well tests insufficient length. Keep the
-   transition, stepped floor, fold and roof as abstention and scope
-   controls. These familiar geometries serve development.
-2. **Access and interior.** Use the [matched collar](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
-   to test closure versus exclusion. The [shelf](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
+1. **Whole finding or sampled strip.** The [coverage comparison](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+   under [#178](https://git.uibcdf.org/MolI/topomt/issues/178) is complete
+   on the three development controls at 1.4 and 1.6 Å. Width relative
+   to depth distinguishes the two elongated strips at similar coverage.
+   The compact well also reaches high coverage without establishing a
+   long course. All three retain uncovered ends. Keep the transition,
+   stepped floor, fold and roof as abstention and scope controls.
+2. **Access and interior.** Next, relate each [matched collar](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+   anchor to its descendant, reachable openings and the [volume balance](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
+   to separate closure from exclusion. The [shelf](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
    distinguishes a supplied portal from an exterior opening and a
    near-wall approach from unrestricted connectivity. These tests
    alone cannot decide dominance.

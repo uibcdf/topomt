@@ -617,3 +617,19 @@ asks when the whole region can take a local name, when a pocket
 organizes the access through a groove and when neither part dominates.
 Keep this proposal partial. The four controls justify separating
 access from shape. They do not qualify a dominance rule or child IDs.
+
+## Strip coverage on 28 December 2026
+
+The [wide cut, narrow cut and well](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+retain one region and one exterior opening per capture. At 1.4 and
+1.6 Å both end witnesses still reach the roof beyond each extended
+strip. The measured wall shape has limited support even when the
+span captures most of the volume. Both ends and the middle remain
+incident on the same aperture after the original two cuts.
+
+Next compare the fate of each matched-well position with the open,
+enclosed and lost fractions of its original feature. Keep a lost
+position distinct from a surviving enclosed descendant elsewhere.
+The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-whole-and-local-shapes)
+records the comparisons and the separate test of the internal shelf
+entrance. The proposal stays partial.

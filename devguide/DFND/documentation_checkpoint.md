@@ -16,6 +16,24 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Strip coverage 2026-12-28
+
+The [coverage comparison](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+at `ea2b1b79` uses the existing strict queries and the
+[agreed scope for shape observations](wet_morphology_hierarchy.md).
+The method chapter and feature map retain their classification rules.
+The three coverage suites, prior morphology, parent and stability
+controls and the Topography reader examples passed 65 tests in
+`MolI_dev@3.14`. Ruff and formatting passed, as did the Topography
+mypy configuration and local checks on seven Python files.
+
+Serial `make html` with `-W --keep-going` from a clean Git archive in
+`topomt-dev` passed the offline check of 633 pages and 319,446 local
+links. Checked the study link and compared the plot and all seven
+downloads byte for byte. Export, build and checks took 196.13 s with
+531,308 KiB peak RSS. Notebook execution was off. The full suite,
+remote CI and live deployment remain separate.
+
 ## Whole and local shapes 2026-12-28
 
 At `d2fc4a39` the [feature map](../../docs/content/user/feature_hierarchy_doc.md#can-a-groove-be-a-feature-in-its-own-right)
