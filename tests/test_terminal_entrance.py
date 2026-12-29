@@ -9,6 +9,46 @@ from devtools.benchlab import terminal_reference as ref
 from devtools.benchlab.trench_recess import PROBES
 
 
+def _display(interval, scale):
+    lo, hi = (round(F(v) * scale * 1000) for v in interval)
+    assert lo == hi
+    return f'{lo // 1000}.{lo % 1000:03d}'
+
+
+@pytest.mark.parametrize('probe', PROBES)
+def test_reader_rounds_the_original_intervals_once(probe):
+    row = replay.receipt(probe)
+    lines = (ref.CASE / 'index.md').read_text().splitlines()
+    radius = str(float(probe * 10))
+    owners = [row['positions'][k]['feature_id'] for k in ('middle', 'recess')]
+    volumes = {
+        r['feature_id']: _display(r['volume_nm3'], 1000)
+        for r in row['parents'].values()
+    }
+    trapped = '0' if owners[0] == owners[1] else volumes[owners[1]]
+    assert (
+        f'| {radius} | `{owners[0]}` | `{owners[1]}` | {volumes[owners[0]]} | {trapped} |'
+        in lines
+    )
+    if probe < ref.H / 2:
+        for name, section in row['slices'].items():
+            x = float(ref.positions()[name][0] * 10)
+            left, right = [section['parts'][k] for k in ('course', 'recess')]
+            wall = [
+                sum(map(F, values))
+                for values in zip(*right['walls_nm2'].values(), strict=True)
+            ]
+            cells = [
+                radius,
+                f'{x:g}',
+                _display(section['area_nm2'], 100),
+                _display(left['volume_nm3'], 1000),
+                _display(right['volume_nm3'], 1000),
+                _display(wall, 100),
+            ]
+            assert '| ' + ' | '.join(cells) + ' |' in lines
+
+
 def test_figure_tracks_the_recess_owner_and_the_entrance_area():
     pytest.importorskip('matplotlib')
     from devtools.benchlab.plot_terminal_recess import panel
