@@ -96,6 +96,7 @@ asymmetric_dumbbell/index
 two_openings_pinhole/index
 void_with_island/index
 surface_depressions_with_interior_bypass/index
+trench_and_recess/index
 surface_shelf_to_core/index
 surface_bowl_shallow_d2/index
 surface_bowl_deep_d6/index
@@ -190,6 +191,7 @@ Volume definitions and precision <volume_measurements>
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |
+| [Trench with a terminal recess](trench_and_recess/index.md) | Can an internal neck close while the trench remains open? | At 1.25 Å an enclosed volume of 48.043 Å³ survives. Four atoms still contribute to the walls of both regions. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | Every fitting center within a 16 × 4 Å footprint between the middle and upper layers can escape vertically throughout the 1.4–2.2 Å probe interval. [Compare the tube and both lattices](local_exits_and_walls.md). |
 | [Partly covered groove](partly_covered_groove/index.md) | Does a roof that blocks upward access trap the probe underneath? | From the checked station the probe must travel along the trench to exit. The verified detour is available whenever a probe fits at that station. |
 | [Curved groove](curved_groove/index.md) | Do local widths follow a bend whose straight endpoint chord is blocked? | Three changing normals measure opposing walls along the course. Its entire checked band has an upward exit. |
