@@ -130,3 +130,18 @@ def test_replays_retain_the_measured_walls_and_partition_of_the_original_parent(
             ends[case, row['probe_nm']] = left
     for probe in controls.PROBES:
         replay.checked(tuple(ends['narrow', str(probe)]), ends['compact', str(probe)])
+
+
+def test_figure_keeps_the_original_ends_and_labels_volume_separately():
+    from devtools.benchlab.plot_strip_coverage import draw
+
+    axes = draw().axes
+    assert len(axes) == 6
+    for plan, bars in zip(axes[::2], axes[1::2], strict=True):
+        assert plan.get_aspect() == 1
+        for i in range(2):
+            assert sum(c[i].get_width() for c in bars.containers) == pytest.approx(100)
+        core, _, ends = bars.containers
+        assert core[0].get_width() < core[1].get_width()
+        assert ends[0].get_width() > ends[1].get_width() > 0
+    assert axes[5].containers[2][0].get_width() > 60

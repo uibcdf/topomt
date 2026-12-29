@@ -50,6 +50,11 @@ $x \in [-13.75,-4.375]$ Å and $x \in [4.375,13.75]$ Å respectively.
 Their common parent illustrates why a single label based on an
 average can hide meaningful variation.
 
+The [strip coverage experiment](strip_coverage.md) asks how far
+those measurements extend. The two long cuts have almost identical
+volume coverage and different shapes. Even a compact well can give
+high coverage when the strip is extended towards its end walls.
+
 A separate four-sphere experiment uses identical spheres and
 an identical observation box, with banks aligned or staggered
 along the course. The aligned spheres give a common paired length
@@ -109,6 +114,7 @@ enclosed volumes in the matched wells.
 ```{toctree}
 :hidden:
 
+strip_coverage
 local_support_selection
 local_shape_and_closure
 shape_stability
