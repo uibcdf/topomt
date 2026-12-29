@@ -1,4 +1,4 @@
-"""Check terminal and lateral entrances on strict SciPy/Qhull captures."""
+"""Check entrance position and recess size on strict SciPy/Qhull captures."""
 
 import argparse
 from fractions import Fraction as F
@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 from unittest.mock import patch
 
+from devtools.benchlab import larger_terminal_reference as large
 from devtools.benchlab import lateral_reference as lateral
 from devtools.benchlab import terminal_reference as ref
 from devtools.benchlab import trench_approach
@@ -26,8 +27,8 @@ from topomt import pyunitwizard as puw
 from topomt.dfnd import DFNDQuery, region_graph
 from topomt.dfnd.api import _topography_from_dfnd_result
 
-GEOMETRY = {'terminal': ref, 'lateral': lateral}
-NORMALS = {'terminal': (1, 0, 0), 'lateral': (0, 1, 0)}
+GEOMETRY = {'terminal': ref, 'lateral': lateral, large.NAME: large}
+NORMALS = {'terminal': (1, 0, 0), 'lateral': (0, 1, 0), large.NAME: (1, 0, 0)}
 DIGESTS = {
     F(12, 128): '497e30639c7b593c13142a8fea681319338013ab450e8b80100318a141d06300',
     F(14, 128): '0c98230b66291630b14e9d9a25b734a08951aede06c9375cb2b21549fa38fbe0',
@@ -44,11 +45,23 @@ LATERAL_DIGESTS = {
 }
 
 
+LARGER_DIGESTS = {
+    F(12, 128): '3800953539b08c143b0cdcdc1fa6dbe4b780444efbd310fcf97c33b95dbcba02',
+    F(14, 128): 'cf781b61b7d5095eb0bbf29850bfaa96bf7ed81b9ed827cdbcd70f8d5cd469f9',
+    F(16, 128): 'd0607bac7e5eb368312b4d798c3b47b52e7d91739385123b9a789444cbf0224a',
+    F(17, 128): 'ba24b6c6d6bce7621fae4613c49f2d50fc64c47113a5bb1f8c294de2509eda16',
+}
+
+
 def receipt(probe: F, *, case: str = 'terminal') -> dict:
     """Read the paired replay bound to this radius and independent reference."""
     if probe not in PROBES or case not in GEOMETRY:
         raise ValueError('Unregistered entrance or probe')
-    digests = DIGESTS if case == 'terminal' else LATERAL_DIGESTS
+    digests = {
+        'terminal': DIGESTS,
+        'lateral': LATERAL_DIGESTS,
+        large.NAME: LARGER_DIGESTS,
+    }[case]
     row = _read(ref.CASE / f'{case}_{128 * probe}_v1.json.gz', digests[probe])
     if (
         row['reference_sha256'] != GEOMETRY[case].DIGESTS[probe]
@@ -218,13 +231,18 @@ def _approach_checks(topo, model, case, fid, key):
     return rows
 
 
-def _compare_approaches(topo, model, fid, key, backend):
-    baseline = receipt(model.probe)
-    other = fixture('terminal', model.probe)
+def _terminal_control(probe, backend):
+    baseline = receipt(probe)
+    other = fixture('terminal', probe)
     end, raw = _capture(other, backend)
-    state, records = _state(end, raw), end.to_records()
-    if state != baseline['state']:
+    if _state(end, raw) != baseline['state']:
         raise ArithmeticError('The terminal control changed')
+    return baseline, other, end, raw
+
+
+def _compare_approaches(topo, model, fid, key, backend):
+    baseline, other, end, raw = _terminal_control(model.probe, backend)
+    state, records = baseline['state'], end.to_records()
     terminal = _approach_checks(
         end,
         other,
@@ -237,6 +255,61 @@ def _compare_approaches(topo, model, fid, key, backend):
     return dict(
         terminal=terminal, lateral=_approach_checks(topo, model, 'lateral', fid, key)
     )
+
+
+def _stations(topo, model, key, locations, positions, backend):
+    """Check each center in the same coordinate frame on both independent boxes."""
+    rows = {}
+    for name in ('old_center', 'recess'):
+        p = large.positions()[name]
+        d2 = large.distance2(model, p)
+        r = ref.H / 2
+        fit = (
+            'free'
+            if d2 > (r + model.probe) ** 2
+            else 'contact'
+            if d2 == (r + model.probe) ** 2
+            else 'overlap'
+        )
+        region = locations[name]['region']
+        owner = 'middle' if region == locations['middle']['region'] else 'recess'
+        fid = positions[owner]['feature_id'] if region is not None else None
+        access = positions[owner]['access'] if region is not None else 'excluded'
+        report = topo.get_probe_access_profile(_nm(p), backend=backend)
+        (sample,) = report['samples']
+        lo, hi = _bounds(report['fit_limit_interval'], 'nm')
+        if (
+            tuple(map(F, report['position_nm'])) != p
+            or sample['result_key'] != key
+            or not sample['from_capture']
+            or (sample['feature_id'], sample['access'], sample['fit'])
+            != (fid, access, fit)
+            or not 0 < lo <= hi
+            or not (lo + r) ** 2 <= d2 <= (hi + r) ** 2
+            or hi - lo > F(1, 10**12)
+        ):
+            raise ArithmeticError(f'Unexpected fit or access at {name}')
+        rows[name] = dict(
+            fit_limit_nm=[str(lo), str(hi)], fit=fit, access=access, feature_id=fid
+        )
+    return rows
+
+
+def _compare_size(topo, model, saved, positions, key, backend):
+    baseline, other, end, raw = _terminal_control(model.probe, backend)
+    records = end.to_records()
+    small = _stations(
+        end,
+        other,
+        baseline['state']['result_key'],
+        saved['original']['locations'],
+        baseline['positions'],
+        backend,
+    )
+    if baseline['state'] != _state(end, raw) or records != end.to_records():
+        raise ArithmeticError('A profile changed the terminal control')
+    big = _stations(topo, model, key, saved['full']['locations'], positions, backend)
+    return {'terminal': small, large.NAME: big}
 
 
 def entrance(cut: dict, oid: int) -> dict:
@@ -374,6 +447,12 @@ def _observe(model, saved, checked, backend, case):
     extra = {}
     if case == 'lateral' and model.probe in PROBES[:2]:
         extra['approaches'] = _compare_approaches(topo, model, fid, key, backend)
+    if case == large.NAME:
+        extra['stations'] = _compare_size(topo, model, saved, positions, key, backend)
+        if model.probe in PROBES[:2]:
+            extra['straight_and_turning'] = _approach_checks(
+                topo, model, case, fid, key
+            )
     slices = {}
     for name, expected_cut in saved['slices'].items():
         gate = points[name]
