@@ -134,7 +134,7 @@ def _locations(topo, full, parents, key, mouth, probe, backend, points):
             'free'
             if loc['free']
             else 'contact'
-            if name == 'neck' and probe == ref.H / 2
+            if name in ('neck', 'left_neck', 'right_neck') and probe == ref.H / 2
             else 'overlap'
         )
         access = 'excluded' if not owner else 'open' if opened else 'enclosed'
@@ -160,12 +160,10 @@ def _locations(topo, full, parents, key, mouth, probe, backend, points):
     return positions
 
 
-def _routes(topo, model, fid, oid, key, case):
-    points = GEOMETRY[case].positions()
-    (approach,) = approaches(case)
-    paths = dict(
-        course=[points[k] for k in ('west', 'middle', 'east')], approach=approach
-    )
+def _query_routes(topo, model, fid, oid, key, points, case):
+    paths = dict(course=[points[k] for k in ('west', 'middle', 'east')])
+    names = ('right_approach', 'left_approach') if case == 'paired' else ('approach',)
+    paths.update(zip(names, approaches(case), strict=True))
     for k in ('west', 'middle', 'east'):
         paths['exit_' + k] = [points[k], points['exit_' + k]]
     routes = {}
@@ -334,35 +332,53 @@ def entrance(cut: dict, oid: int) -> dict:
     return portal
 
 
-def _slab(topo, cut, model, side, ids, backend, case):
-    normal = NORMALS[case]
-    axis = normal.index(1)
+def _slab(topo, cut, model, side, ids, backend, normal, points):
+    axis = next(i for i, d in enumerate(normal) if d)
     x = F(cut['position_nm'][axis])
     front = side == 'course'
-    lo, hi = (model.domain.lower[axis], x) if front else (x, model.domain.upper[axis])
-    station = GEOMETRY[case].positions()['middle' if front else 'recess']
-    slab = topo.get_feature_section_access(
+    start, stop = model.domain.lower[axis], model.domain.upper[axis]
+    if normal[axis] < 0:
+        start, stop = stop, start
+    limits = (start, x) if front else (x, stop)
+    station = points['middle' if front else 'recess']
+    return _slab_walls(
+        topo,
         cut['feature_id'],
+        cut['result_key'],
+        station,
+        normal,
+        limits,
+        ids,
+        backend,
+    )
+
+
+def _slab_walls(topo, fid, key, station, normal, limits, ids, backend):
+    # Limits are signed Cartesian coordinates even on the reflected arm.
+    slab = topo.get_feature_section_access(
+        fid,
         _nm(station),
         normal,
-        slab_limits=(_nm([lo * d for d in normal]), _nm([hi * d for d in normal])),
+        slab_limits=tuple(_nm([x * abs(d) for d in normal]) for x in limits),
         include_boundary=True,
         backend=backend,
     )
     if (
-        slab['result_key'] != cut['result_key']
+        slab['result_key'] != key
         or len(slab['pieces']) != 1
-        or slab['status'] != ('reaches_hull' if front else 'no_hull_access')
+        or slab['status'] != ('reaches_hull' if ids else 'no_hull_access')
         or sorted(slab['pieces'][slab['selected_piece_id']]['openings']) != ids
     ):
         raise ArithmeticError('Slab and blocked section disagree on escape')
     return _wall_areas(slab['boundary']['wall']['atoms'])
 
 
-def _open_section(topo, cut, expected, model, name, oid, whole, backend, case):
+def _open_section(
+    topo, cut, expected, model, name, oid, whole, backend, geometry, normal, points
+):
     portal = entrance(cut, oid)
     area = _bounds(portal['area_interval'], 'nm**2')
-    exact = GEOMETRY[case].area(model.probe, name)
+    exact = geometry.area(model.probe, name)
     if (
         portal['area_status'] != 'bounded'
         or area[0] <= 0
@@ -381,7 +397,9 @@ def _open_section(topo, cut, expected, model, name, oid, whole, backend, case):
             1, 10**12
         ):
             raise ArithmeticError(f'The {side} volume misses its independent interval')
-        walls = _slab(topo, cut, model, side, part['opening_ids'], backend, case)
+        walls = _slab(
+            topo, cut, model, side, part['opening_ids'], backend, normal, points
+        )
         if sorted(map(int, walls)) != expected['wall_atoms'][side]:
             raise ArithmeticError(f'The {side} slab lost its wall support')
         parts[side] = dict(
@@ -417,11 +435,46 @@ def _capture(model, backend):
     return topo, raw
 
 
-def _observe(model, saved, checked, backend, case):
+def _measure_section(
+    topo, model, name, expected, front, key, backend, geometry, normal, points
+):
+    gate = points[name]
+    cut = topo.get_feature_section_partition(
+        front['feature_id'],
+        _nm(gate),
+        normal,
+        include_volumes=True,
+        include_portal_area=True,
+    )
+    if cut['result_key'] != key or tuple(map(F, cut['position_nm'])) != gate:
+        raise ArithmeticError('The section changed capture or position')
+    if 'distal' in expected:
+        (oid,) = front['opening_ids']
+        return _open_section(
+            topo,
+            cut,
+            expected,
+            model,
+            name,
+            oid,
+            front,
+            backend,
+            geometry,
+            normal,
+            points,
+        )
+    if (
+        cut['status'] != 'unavailable'
+        or cut['portals']
+        or geometry.area(model.probe, name).upper
+    ):
+        raise ArithmeticError('The closed plane still admits passage')
+    return dict(status=cut['status'], reason=cut['reason'])
+
+
+def _registered_capture(model, saved, checked, backend, points, supports):
     topo, raw = _capture(model, backend)
     data = getattr(topo, 'dfnd')
-    geometry = GEOMETRY[case]
-    points = geometry.positions()
     graph = data.dfn.region_graph
     assignment: dict = {}
     witnesses = _incidence(graph, checked, assignment=assignment)
@@ -431,10 +484,8 @@ def _observe(model, saved, checked, backend, case):
     full = saved['full']
     loc = full['locations']
     expected: dict[str, set[int]] = {}
-    for side, anchor in [('course', 'middle'), ('recess', 'recess')]:
-        expected.setdefault(loc[anchor]['region'], set()).update(
-            saved['slices']['neck']['wall_atoms'][side]
-        )
+    for anchor, atoms in supports.items():
+        expected.setdefault(loc[anchor]['region'], set()).update(atoms)
     parents = _inventory(topo, full, assignment, expected, key)
     front = parents[loc['middle']['region']]
     fid = front['feature_id']
@@ -443,45 +494,8 @@ def _observe(model, saved, checked, backend, case):
     positions = _locations(
         topo, full, parents, key, mouth, model.probe, backend, points
     )
-    routes = _routes(topo, model, fid, oid, key, case)
-    extra = {}
-    if case == 'lateral' and model.probe in PROBES[:2]:
-        extra['approaches'] = _compare_approaches(topo, model, fid, key, backend)
-    if case == large.NAME:
-        extra['stations'] = _compare_size(topo, model, saved, positions, key, backend)
-        if model.probe in PROBES[:2]:
-            extra['straight_and_turning'] = _approach_checks(
-                topo, model, case, fid, key
-            )
-    slices = {}
-    for name, expected_cut in saved['slices'].items():
-        gate = points[name]
-        cut = topo.get_feature_section_partition(
-            fid,
-            _nm(gate),
-            NORMALS[case],
-            include_volumes=True,
-            include_portal_area=True,
-        )
-        if cut['result_key'] != key or tuple(map(F, cut['position_nm'])) != gate:
-            raise ArithmeticError('The section changed capture or position')
-        if 'distal' in expected_cut:
-            slices[name] = _open_section(
-                topo, cut, expected_cut, model, name, oid, front, backend, case
-            )
-        else:
-            if (
-                cut['status'] != 'unavailable'
-                or cut['portals']
-                or geometry.area(model.probe, name).upper
-            ):
-                raise ArithmeticError('The closed plane still admits passage')
-            slices[name] = dict(status=cut['status'], reason=cut['reason'])
-    if before != topo.to_records() or state != _state(topo, raw):
-        raise ArithmeticError('A measurement changed the source')
-    return dict(
+    row = dict(
         probe_nm=str(model.probe),
-        reference_sha256=geometry.DIGESTS[model.probe],
         witnesses=witnesses,
         state=state,
         parents=parents,
@@ -489,6 +503,54 @@ def _observe(model, saved, checked, backend, case):
         mouth=mouth,
         families={f.feature_id: f.feature_type for f in topo.values()},
         positions=positions,
+    )
+    return topo, raw, before, front, row
+
+
+def _observe(model, saved, checked, backend, case):
+    geometry = GEOMETRY[case]
+    points = geometry.positions()
+    walls = saved['slices']['neck']['wall_atoms']
+    topo, raw, before, front, row = _registered_capture(
+        model,
+        saved,
+        checked,
+        backend,
+        points,
+        dict(middle=walls['course'], recess=walls['recess']),
+    )
+    key, fid = row['state']['result_key'], front['feature_id']
+    routes = _query_routes(topo, model, fid, row['opening'], key, points, case)
+    extra = {}
+    if case == 'lateral' and model.probe in PROBES[:2]:
+        extra['approaches'] = _compare_approaches(topo, model, fid, key, backend)
+    if case == large.NAME:
+        extra['stations'] = _compare_size(
+            topo, model, saved, row['positions'], key, backend
+        )
+        if model.probe in PROBES[:2]:
+            extra['straight_and_turning'] = _approach_checks(
+                topo, model, case, fid, key
+            )
+    slices = {}
+    for name, expected_cut in saved['slices'].items():
+        slices[name] = _measure_section(
+            topo,
+            model,
+            name,
+            expected_cut,
+            front,
+            key,
+            backend,
+            geometry,
+            NORMALS[case],
+            points,
+        )
+    if before != topo.to_records() or row['state'] != _state(topo, raw):
+        raise ArithmeticError('A measurement changed the source')
+    return dict(
+        **row,
+        reference_sha256=geometry.DIGESTS[model.probe],
         routes=routes,
         slices=slices,
         **extra,
