@@ -16,6 +16,42 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Larger terminal recess 2026-12-29
+
+The [size control](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md)
+at `579f9bac` tests the existing public classification and measurements.
+The [reference](../../devtools/benchlab/larger_terminal_reference.py)
+at `09d63f6b` checks four full boxes and six interiors. It also locates
+the new center on the original reference. Subsequent radii reuse
+the equal-radius power cells with a new proof check. These four
+runs took 194.73, 96.15, 36.71 and 34.97 s with peak RSS 152388 KiB.
+
+The [strict replay](../../devtools/benchlab/terminal_recess.py)
+at `2618b1eb` uses one worker, SciPy/Qhull and the same isolated
+Rust extension as the [lateral study](#lateral-recess-2026-12-29).
+Python and Rust agreed on the wet and dry graphs, openings,
+registered results and measurements. Each backend checked 413 wet
+node witnesses and 48 hull witnesses on the enlarged model. Dry
+counts were 656, 679, 714 and 714. The replay checks public fit
+bounds at both centers against all atom distances, verifies new
+memberships on each input, and compares the terminal graph against
+its saved state. The four pairs took 162.24, 131.30, 43.46 and
+41.24 s with peak RSS 222128 KiB. Those timings include repeated
+verification and multiple queries. The DFND algorithm, attribution,
+classification policy and public API are unchanged.
+
+In `MolI_dev@3.14`, 161 targeted tests passed across the three
+controls, sections, wall measurements, routes, volume balance,
+probe profiles and reader examples. Ruff and format passed on
+1612 files. The Topography mypy configuration and local checks on
+all six changed Python sources passed. The clean archive of `579f9bac`
+passed serial `make html` with `-W --keep-going` in `topomt-dev`.
+The offline verifier checked 642 pages and 329,669 local links.
+All three figures and 24 downloads matched byte for byte. Export,
+build and verification took 150.58 s with peak RSS 538564 KiB.
+Notebook execution was off. Full-suite, remote CI and deployment
+checks remain separate.
+
 ## Lateral recess 2026-12-29
 
 The [lateral study](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md)

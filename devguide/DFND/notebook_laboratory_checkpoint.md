@@ -57,23 +57,53 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 29 December 2026 lateral recess
+### 29 December 2026 larger terminal recess
 
-**Resume with the larger terminal recess under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Two of the [four reserved controls](trench_and_recess_controls.md)
-are complete. The [generator](../../devtools/benchlab/trench_recess.py)
-at `ca9878b2` fixes all four inputs. Begin with
-`fixture('larger_terminal', PROBES[0])`, 255 atoms. Check the four
-full boxes independently before DFND. Keep the terminal cuts at
-`x/h = 3.75, 4, 4.25`. The center moves to `(6, 0, -2)` in pitches.
-Check the deeper box, full neck plane, neighboring sites, crop and
-all exterior patches again. Compare the old and new side volumes,
-wall areas and memberships across all three choices. Does a larger
-interior change which side occupies more space while routes to
-the same neck stay fixed? Check the course, the two ends and access
-to the new center separately. Then retain both alternatives on the
-reflected pair. Keep delivery 2 and the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
-open through the independent review.
+**Resume with the symmetric pair under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+Three of the [four reserved controls](trench_and_recess_controls.md)
+are complete. Start with `fixture('paired', PROBES[0])`, 232 atoms,
+from the [generator](../../devtools/benchlab/trench_recess.py) at
+`ca9878b2`. Before the native replay, verify all four inventories,
+both recess centers and the original opening in the longer box.
+Test the two sections at `x/h = ±4` and their quarter-pitch
+alternatives. Orient each normal toward its own recess. A single
+cut must account for the other recess on the course side as long
+as it still communicates. Establish the union and overlap before
+combining measurements. Never add two course-side volumes.
+At closure test each surviving interior independently. Match the
+physical supports by reflection in `x = 0` and preserve both choices
+even if the triangulation breaks the symmetry. Then review all
+four controls for the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
+before the held-out review. Delivery 2 is still open.
+
+**Completed the [larger terminal study](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md).**
+The [independent reference](../../devtools/benchlab/larger_terminal_reference.py)
+at `09d63f6b` retains both center positions on both inputs. The
+[paired replay](../../devtools/benchlab/terminal_recess.py) at
+`2618b1eb` rechecks the small terminal capture on each backend and
+compares the new approach routes with the terminal evidence in
+`039f0bdb`.
+
+* On enlarging the interior, the fit limit at the old center
+  stays at about 2.703 Å. At the new center it rises from 1.25 to
+  3.75 Å. The neck closes at 1.25 Å on both inputs. The new station
+  is then excluded by contact on the old input and enclosed on the
+  new one. At that radius the enclosed volume grows from 48.043 to
+  161.716 Å³ and the open volume remains 229.557 Å³.
+* Both open radii retain all seven supplied routes to the neck with
+  the same capacities. Blocking any of the three tested passages
+  removes every distal escape. At corresponding cuts the 61 trench
+  wall sites agree in position and area. The enlarged recess has
+  54 wall atoms. Four contribute to both sides, including after
+  closure. Match sites geometrically before comparing indices.
+* At 0.9375 Å the enlarged interior has 42.95–43.07% of the volume
+  and 48.11–48.85% of the curved wall across cuts. Its relative
+  wall share exceeds its volume share in all six open partitions.
+  Neither comparison reverses the ranking or assigns a principal
+  role. A localized escape restriction remains relevant even on the
+  smaller side. See [verification](documentation_checkpoint.md#larger-terminal-recess-2026-12-29).
+
+### 29 December 2026 lateral recess
 
 **Completed the [lateral comparison](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md).**
 The [reference](../../devtools/benchlab/lateral_reference.py) at

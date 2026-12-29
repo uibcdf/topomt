@@ -2179,6 +2179,15 @@ exposed course still have vertical access to the same physical
 opening. Requiring a turn from either end distinguishes the two
 attachments without using node order or registering a separate
 Groove. The comparison is conditional on the chosen course and
-cannot select a dominant feature. The [next comparison](../DFND/notebook_laboratory_checkpoint.md#29-december-2026-lateral-recess)
-changes interior size at the original terminal entrance. Keep
-the symmetric pair and the independent hierarchy review open.
+cannot select a dominant feature.
+
+## Larger interior on 29 December 2026
+
+The [size control](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md)
+preserves the three entrance alternatives, the original opening and
+the escape split in all six open partitions. The recess now supplies
+nearly half the curved wall at the smallest probe. The exposed side
+still has more volume and wall area at every cut. The [paired control](../DFND/notebook_laboratory_checkpoint.md#29-december-2026-larger-terminal-recess)
+is next. It tests whether we retain both equivalent candidates and
+can account for shared support without double counting. Keep #179
+partial through the independent transfer review.

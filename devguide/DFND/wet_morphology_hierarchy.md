@@ -110,8 +110,12 @@ the access route alone does not justify a containment relation to it.
    allows straight paths from both ends, while the lateral approach
    requires a turn from either end. This distinction depends on a
    specified course and target. Use it to compare access roles and
-   keep the whole shape undecided. Next enlarge the terminal block
-   and test the symmetric pair. Verify connectedness,
+   keep the whole shape undecided. The [enlarged terminal control](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md)
+   increases the interior share without reversing the size ranking
+   in any tested cut. Its entrance closes at the same radius. The old
+   center keeps the same local fit limit despite the larger volume.
+   Compare the same points across models and keep fit, escape and
+   assigned extent distinct. Next test the symmetric pair. Verify connectedness,
    exterior patches, internal partitions and competing routes against
    independent geometry before interpreting dominance.
 4. **Public projection.** Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)

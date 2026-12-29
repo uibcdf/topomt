@@ -663,4 +663,15 @@ independent of the fixed point's own fit and escape. At 1.09375 Å
 the approach from the west end fails on a straight segment but
 passes via the middle. The same holds from the east end. Preserve
 the starting set, target, path constraint and radius when interpreting
-a reachability claim. The larger block and paired control remain open.
+a reachability claim.
+
+## Fixed stations on 29 December 2026
+
+The [larger terminal model](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md)
+has the same fit limit as the small model at the old center. At
+the new center it admits a much larger probe. At 1.25 Å that point
+changes from excluded to enclosed across the models. The neck still
+closes at the same radius. The [live example](../../tests/test_larger_terminal_entrance.py)
+checks both captures and the frozen records check both stations at
+all four radii. A single fit limit cannot stand in for region volume
+or escape. The reflected pair still needs independent ownership checks.
