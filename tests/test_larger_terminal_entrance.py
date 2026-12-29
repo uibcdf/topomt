@@ -108,3 +108,85 @@ def test_compare_both_sides_before_and_after_closure(probe):
             '171',
             '175',
         }
+
+
+def test_reader_compares_the_same_point_on_two_captures(capsys):
+    page = replay.ref.CASE / 'larger_terminal.md'
+    example = page.read_text().split('```python\n', 1)[1].split('```', 1)[0]
+    ns = {}
+    for source, case in [('original', 'terminal'), ('enlarged', CASE)]:
+        topo, raw = replay._capture(fixture(case, PROBES[2]), 'python')
+        assert replay._state(topo, raw) == replay.receipt(PROBES[2], case=case)['state']
+        ns[source] = topo
+    capsys.readouterr()
+    exec(compile(example, str(page), 'exec'), ns)
+    assert capsys.readouterr().out.splitlines() == [
+        'contact excluded 0.125',
+        'free enclosed 0.375',
+    ]
+
+
+def test_plot_uses_two_wall_budgets_without_double_counting_shared_atoms():
+    pytest.importorskip('matplotlib')
+    from matplotlib.patches import Rectangle
+
+    from devtools.benchlab.plot_larger_terminal import panel
+
+    original, enlarged = panel().axes
+    for ax, case in [(original, 'terminal'), (enlarged, CASE)]:
+        assert len(ax.patches) == 8
+        for j, probe in enumerate(PROBES):
+            row = replay.receipt(probe, case=case)
+            _, room = _parts(row, 'neck')
+            whole = list(row['parents'].values())
+            volume = F(room['volume_nm3'][0]) / sum(
+                F(parent['volume_nm3'][0]) for parent in whole
+            )
+
+            def wall(p):
+                return sum(F(area[0]) for area in p['walls_nm2'].values())
+
+            area = wall(room) / sum(wall(parent) for parent in whole)
+            for bar, expected in zip(
+                ax.patches[2 * j : 2 * j + 2], (volume, area), strict=True
+            ):
+                assert isinstance(bar, Rectangle)
+                assert bar.get_width() == pytest.approx(float(expected), abs=1e-8)
+
+
+@pytest.mark.parametrize('probe', PROBES)
+def test_reader_volumes_are_rounded_from_the_bounds(probe):
+    page = (replay.ref.CASE / 'larger_terminal.md').read_text().splitlines()
+    small = _parts(replay.receipt(probe), 'neck')
+    big = _parts(replay.receipt(probe, case=CASE), 'neck')
+    values = [str(float(probe * 10))]
+    for part in (big[0], small[1], big[1]):
+        lo, hi = [f'{float(F(s) * 1000):.3f}' for s in part['volume_nm3']]
+        assert lo == hi
+        values.append(lo)
+    values.append('Open' if probe < PROBES[2] else 'Enclosed')
+    assert '| ' + ' | '.join(values) + ' |' in page
+
+
+@pytest.mark.parametrize('probe', PROBES[:2])
+def test_reported_ranges_cover_the_three_cuts(probe):
+    row = replay.receipt(probe, case=CASE)
+    page = ' '.join((replay.ref.CASE / 'larger_terminal.md').read_text().split())
+    for kind in ('volume', 'wall'):
+
+        def value(record, index):
+            if kind == 'volume':
+                return F(record['volume_nm3'][index])
+            return sum(F(w[index]) for w in record['walls_nm2'].values())
+
+        shares = []
+        for name in ('before', 'neck', 'after'):
+            front, room = _parts(row, name)
+            lo, hi = [
+                value(room, i) / (value(room, i) + value(front, 1 - i)) for i in (0, 1)
+            ]
+            assert 0 < lo <= hi < F(1, 2)
+            assert round(10000 * lo) == round(10000 * hi)
+            shares.append(lo)
+        assert shares[0] > shares[1] > shares[2]
+        assert f'{100 * float(shares[2]):.2f}–{100 * float(shares[0]):.2f}%' in page
