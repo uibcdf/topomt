@@ -2159,3 +2159,17 @@ separating examples retain an exit from each side. A split does
 not establish a confined child. The reserved controls compare
 terminal and lateral attachments before any change of registration.
 General junction detection and the hierarchy decision remain open.
+
+## Terminal recess on 28 December 2026
+
+The [terminal control](../../docs/content/benchlab/synthetic/trench_and_recess/index.md)
+gives the opposite escape outcome to the shelf. Six supplied
+sections across two probes leave a connected distal region with
+no route to the original opening. All three positions share that
+role at each radius. Only one has the smallest free area in this
+set. The [regression](../../tests/test_terminal_entrance.py)
+rejects a second portal or an exit on the proposed interior and
+checks the changes of area on the shared atoms. The
+[next comparison](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-terminal-recess)
+keeps the same exposed course but attaches the recess along one
+bank. Keep #179 partial pending the other roles and transfers.

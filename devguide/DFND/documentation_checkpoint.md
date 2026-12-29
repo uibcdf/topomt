@@ -16,6 +16,37 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Terminal recess 2026-12-28
+
+The [terminal recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md)
+at `9442032f` checks the existing classification and measurement
+contracts, including the [reader example](../../tests/test_terminal_entrance.py).
+The [independent records](../../devtools/benchlab/terminal_reference.py)
+at `a927a865` hold the full topology proofs and bounded volumes.
+The replay identifies the isolated locked Rust extension by SHA-256,
+uses SciPy/Qhull and one worker, and compares against strict Python.
+The two open cases took 138.47 and 121.04 s per pair, the two
+closed cases 43.05 and 39.38 s. Peak RSS was 199992 KiB. These are
+study costs with repeated geometry and checks, including all six
+partitions with volumes and twelve slab wall queries per backend.
+The method, public surface and classification policy are unchanged.
+
+In `MolI_dev@3.14`, 91 tests passed across the reserved geometry,
+the reference and paired controls, sections, access, slab boundaries,
+volume balance, route clearance and reader examples. Ruff and format
+passed on 1603 files. The Topography mypy configuration and local
+checks on the five new Python files passed. A clean archive of
+`9442032f` passed serial `make html` with `-W --keep-going` in
+`topomt-dev`. The offline site check covered 640 pages and 327,358
+local links. The study link was present and the figure and eight
+downloads matched byte for byte. Export, build and checks took
+202.46 s with peak RSS 537428 KiB. Four additional checks now
+verify the displayed tables against the stored bounds at `b29f73f7`.
+They cover a corrected double rounding at 1.09375 Å. The incremental
+build and site verifier passed again, including the corrected
+264.113 Å³ cell in HTML. Notebook execution was off. Full-suite,
+remote CI and deployment checks remain separate.
+
 ## Competing routes 2026-12-28
 
 The [selective closures](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md)

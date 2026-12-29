@@ -97,9 +97,15 @@ the access route alone does not justify a containment relation to it.
    under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) keeps
    both parallel wall passes distinct and checks the upper bypass.
    In seven of eight separating cases both sides can still leave.
-   Next use the [reserved trench and recess controls](trench_and_recess_controls.md).
-   Compare the same recess at an end and along a bank, enlarge the
-   terminal block and test the symmetric pair. Verify connectedness,
+   On the first of the [reserved controls](trench_and_recess_controls.md),
+   the [terminal recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md)
+   loses every exit at each of three alternative cuts. The minimum
+   section area selects the central plane within this set. All three
+   give the same wall atom sets but assign different areas to the
+   four shared atoms. At closure those atoms still line both regions.
+   Keep extent, atomic support and hierarchy as separate decisions.
+   Next compare the same recess along a bank, enlarge the terminal
+   block and test the symmetric pair. Verify connectedness,
    exterior patches, internal partitions and competing routes against
    independent geometry before interpreting dominance.
 4. **Public projection.** Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)

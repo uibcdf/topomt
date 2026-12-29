@@ -57,20 +57,54 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 28 December 2026 competing routes
+### 28 December 2026 terminal recess
 
-**Resume with the terminal recess under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+**Resume with the lateral attachment under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
 The [four reserved controls](trench_and_recess_controls.md) and
 [generator](../../devtools/benchlab/trench_recess.py) at `ca9878b2`
-fix the models and probes before observing DFND. Start with
-`fixture('terminal', PROBES[0])`. Check the independent finite
-inventory, the original opening, approach and interior anchors.
-Repeat through exact neck contact, then compare the three specified
-cuts while the neck is open. Keep residual volumes and changes
-in lining support with each alternative. Follow with the lateral,
-larger terminal and paired models in that order. Only the geometry
-and prescribed segments have been checked so far. Delivery 2 and
-the [hierarchy study](wet_morphology_hierarchy.md#order-of-work) remain open.
+fix the models and probes. Start with `fixture('lateral', PROBES[0])`,
+233 atoms. Independently check the four full inventories and volumes
+before replaying DFND. The three cuts move to `y/h = 1.75, 2, 2.25`.
+Keep both ends of the original exposed course and test the lateral
+entrance separately. Verify the local neighbor geometry before using
+the four-arc calculation. Map the atoms by their lattice coordinates.
+The new box can change both the wall and the hull. Compare residual
+volumes, escape and per-atom wall support before interpreting a change
+of orientation. Then enlarge the terminal block and test the symmetric
+pair. Delivery 2 and the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
+remain open.
+
+**Completed the [terminal recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md).**
+The [reference](../../devtools/benchlab/terminal_reference.py) at
+`a927a865` precedes the [paired replay](../../devtools/benchlab/terminal_recess.py)
+at `9442032f`. The 185-site model has one exterior opening at all
+four probes. At 0.9375 and 1.09375 Å the two interior anchors
+share one `Pocket`. At 1.25 and 1.328125 Å the exposed course
+remains open and the recess becomes a `Void` of 48.043 and
+41.872 Å³ respectively. At exact contact the two flanking points
+still fit on opposite sides. At the largest probe both are excluded.
+
+* The independent validator checked the four full boxes and six
+  distal boxes. Each omitted site in a distal box is beyond reach
+  or dominated by a retained site of equal radius. The artificial
+  boundary supplies no original opening. All six sections at the
+  two smaller probes separate a side with one exit from a side with
+  none. All measured areas overlap the four-arc intervals. Only
+  the center plane minimizes area among the three alternatives.
+* Positive-area wall support includes 61 atoms along the approach
+  and 32 beyond the neck. The same four contribute to both, even
+  at closure. The original union has 89 distinct atoms. On moving
+  the cut between the two outer stations, only these four change
+  wall area on either side. Retain the selected extent and area
+  by site when comparing any future chemical profiles.
+* Both strict backends agree on the wet and dry records, positions,
+  routes, openings, public features, partitions, areas and volumes.
+  Per backend 355 node witnesses and 48 hull witnesses were checked.
+  Each cut preserved the original registration. See the
+  [verification record](documentation_checkpoint.md#terminal-recess-2026-12-28).
+  No role, new public type or dominant child follows from this case.
+
+### 28 December 2026 competing routes
 
 **Completed the [selective passage comparison](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md).**
 The [predictions](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions_protocol.md)

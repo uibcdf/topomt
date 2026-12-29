@@ -647,5 +647,12 @@ The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-acce
 records the independent references and paired checks. Keep #178
 partial. The [competing routes under #179](dfnd_channel_junctions.md#selective-closures-on-28-december-2026)
 confirm that removing the final route between the two anchors can
-leave both with an exit. The [reserved recesses](../DFND/trench_and_recess_controls.md)
-will test a change of access at a fixed location as the probe grows.
+leave both with an exit.
+
+The [first reserved recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md)
+retains a fitting center at all four probes. At 1.25 Å that center
+is enclosed, the trench center remains open, and the neck point is
+excluded by contact. At 1.328125 Å both flanking points are also
+excluded, yet the recess survives. Its 32 wall atoms include the
+four shared with the approach. The [other controls](../DFND/trench_and_recess_controls.md)
+remain necessary before interpreting the shape of the whole.
