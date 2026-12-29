@@ -16,6 +16,31 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Access and interior 2026-12-28
+
+The [well ownership](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)
+and [shelf entrance](../../docs/content/benchlab/synthetic/surface_shelf_to_core/entrance.md)
+studies at `2e7cfff7` use existing strict DFND queries. The
+[classification chapter](../../docs/content/dfnd/classification.md#morphological-refinement)
+and [feature map](../../docs/content/user/feature_hierarchy_doc.md#can-a-groove-be-a-feature-in-its-own-right)
+still apply. The original registered family, selected interior and
+point observations remain distinct. No operator, type, promotion
+rule, relation or unit changed.
+
+In `MolI_dev@3.14` the two new well suites, the original well
+controls and the point access, center volume and radius tree suites
+passed 67 tests. The shelf suites and public section partition
+checks passed 27. Ruff and formatting passed across the checkout.
+The Topography mypy configuration and local checks on the seven
+changed Python files passed.
+
+Built a clean Git archive serially in `topomt-dev` with `make html`
+and `-W --keep-going`. The offline check covered 637 pages and
+323,945 local links. Verified both study links and compared the
+plot and seven downloads byte for byte. Export, build and checks
+took 174.72 s with peak RSS 534904 KiB. Notebook execution was off.
+The full test suite, remote CI and live deployment remain separate.
+
 ## Strip coverage 2026-12-28
 
 The [coverage comparison](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)

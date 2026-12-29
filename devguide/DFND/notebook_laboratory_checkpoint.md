@@ -57,6 +57,74 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 28 December 2026 access and interior
+
+**Resume with competing roles under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+Use the [two surface depressions](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/index.md)
+to test which restrictions interrupt the north pass, the south
+pass and the higher interior route. Distinguish a cap on the whole
+domain from blocking one portal or just part of a plane. Check
+escape from each side separately. Then reserve the reversed roles
+and symmetric pair in the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
+before inspecting predictions. Delivery 2 remains open.
+
+**Completed the second comparison under [#178](../pending_proposals/dfnd_anchored_escape.md#access-and-interior-on-28-december-2026).**
+The [matched wells](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)
+test four fixed positions at eight radii in each geometry. The
+prediction (`c5a040ce`) separates loss of the upper midpoint from
+loss of the upper region. In the collared well at 1.40625 Å the
+midpoint is excluded. A point 0.15625 Å lower still fits, and
+9.03% of the upper void selected at 1.328125 Å survives. The old
+display ID now refers to its sibling. The two surviving regions
+together retain 0.5888% of the pocket at 0.9375 Å. The uniform
+well reverses which point fits at 1.484375 Å. Match descendants
+by inclusion on a fixed model and state the volume denominator.
+
+Rechecked the original 97 atoms and finite topology at all 16 cuts.
+For each well, five volume references were reused after matching
+the source, certificate and positions. Three additional cuts
+(`e4afb2ee`) include both mouth thresholds and the displaced-point
+test. The public replay (`2ac3bf6d`) agrees with the independent
+assignments and earlier profiles, graph records and volume balances.
+Strict Python and Rust agree on all 64 positions, parent and opening
+assignments, wet and dry graphs and descendant balances.
+
+The [three shelf controls](../../docs/content/benchlab/synthetic/surface_shelf_to_core/entrance.md)
+at two probes reproduce the predictions (`c9abbbb4`) and the original
+topology and face-policy result keys (`ffff6b05`). A path at 3.75 Å
+bypasses the low restriction. Blocking the entire free portal
+separates the sides. Each retains the same opening, including above
+the filled site. The old core position in that control is excluded.
+Only the attached shelf has verified approaches within 0.5 Å of the
+wall to the declared entrance. Keep this distinction when testing
+whether an approach controls access to an interior.
+
+The shelf checks allow a witness on the boundary of a closed
+half-space. Verified vertical routes lie strictly on opposite
+sides. Compare all graph keys across backends within each policy.
+Across `face` and `positive_area`, validate the component and link
+keys in their own result first, then compare the other wet fields,
+dry cells and public measurements. No shelf case has full-dimensional
+dry cells. The two dry rules have no adjacency to distinguish here.
+
+| Input | Additional volume references (s) | Paired replay (s) | Peak replay RSS (KiB) |
+| --- | ---: | ---: | ---: |
+| Uniform well | 63.30 | 159.69 | 225748 |
+| Collared well | 60.34 | 147.59 | 219088 |
+| Attached shelf | — | 15.09 | 180160 |
+| Detached shelf | — | 18.09 | 180984 |
+| Filled site | — | 15.08 | 180452 |
+
+Elapsed times include the independent topology check and both
+strict backends over every radius per replay. Shelf times include
+both dry policies and up to three seconds of monitoring overhead.
+New well references peaked at 169656 KiB. On Ixtlilton, used
+`MolI_dev@3.14`, SciPy/Qhull, shared faces, positive-area dry
+adjacency for the wells, one worker and no size filter. Rebuilt
+the strict library in isolation with the same SHA-256 as the strip
+study below. See [documentation checks](documentation_checkpoint.md#access-and-interior-2026-12-28).
+Public behavior and delivery counts are unchanged.
+
 ### 28 December 2026 whole and local shapes
 
 The maintainer reviewed the four outcomes below. The agreed
@@ -109,16 +177,6 @@ from the locked sources with one release codegen unit and
 The [documentation check](documentation_checkpoint.md#strip-coverage-2026-12-28)
 records test and build scope. Public behavior and delivery counts
 are unchanged.
-
-**Next under #178.** Combine the existing [matched-well anchors](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
-with the [original volume balance](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md).
-For each anchor record whether it fits, which descendant owns it
-and which exterior openings it reaches. Compare its state with
-the open, enclosed and lost fractions of the starting support.
-Then use the [shelf controls](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
-to distinguish a supplied internal entrance from a hull mouth.
-Check bypass and distinguish unrestricted access from an approach
-within the wall layer before interpreting which part governs entry.
 
 ### 27 December 2026 four controls for local shape and access
 

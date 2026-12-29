@@ -627,9 +627,24 @@ strip. The measured wall shape has limited support even when the
 span captures most of the volume. Both ends and the middle remain
 incident on the same aperture after the original two cuts.
 
-Next compare the fate of each matched-well position with the open,
-enclosed and lost fractions of its original feature. Keep a lost
-position distinct from a surviving enclosed descendant elsewhere.
-The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-whole-and-local-shapes)
-records the comparisons and the separate test of the internal shelf
-entrance. The proposal stays partial.
+## Access and interior on 28 December 2026
+
+The [well replay](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)
+matches the public owner of each fixed position to independent
+geometry and the volume of the corresponding descendants. In the
+collared well the upper region outlives its excluded midpoint.
+Reusing its former display ID would select the lower sibling. Keep
+the capture, support and selection radius with every such comparison.
+
+In the [shelf controls](../../docs/content/benchlab/synthetic/surface_shelf_to_core/entrance.md)
+two interior stations select the same portal. Blocking it separates
+the original region while both sides still reach the same exterior
+opening. This also happens after filling the depression. Escaping
+from a position, crossing a portal and reaching a target within a
+wall layer are distinct tests.
+
+The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-access-and-interior)
+records the independent references and paired checks. Keep #178
+partial. The [competing routes under #179](https://git.uibcdf.org/MolI/topomt/issues/179)
+are the next control before interpreting access as evidence that
+one part governs a whole finding.

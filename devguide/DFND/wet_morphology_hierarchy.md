@@ -84,14 +84,19 @@ the access route alone does not justify a containment relation to it.
    The compact well also reaches high coverage without establishing a
    long course. All three retain uncovered ends. Keep the transition,
    stepped floor, fold and roof as abstention and scope controls.
-2. **Access and interior.** Next, relate each [matched collar](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
-   anchor to its descendant, reachable openings and the [volume balance](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md)
-   to separate closure from exclusion. The [shelf](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
-   distinguishes a supplied portal from an exterior opening and a
-   near-wall approach from unrestricted connectivity. These tests
-   alone cannot decide dominance.
-3. **Competing roles.** Under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
+2. **Access and interior.** The [matched wells](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)
+   and [shelf](../../docs/content/benchlab/synthetic/surface_shelf_to_core/entrance.md)
+   complete the second comparison under #178. A point can lose fit
+   while its region survives under a different ID. A full internal
+   section can separate two parts that both reach the same opening,
+   even when the depression has been filled. Require evidence for
+   the extent of the proposed interior and test escape on both
+   sides. Preserve the distinction between reaching it along the
+   wall and reaching it anywhere inside the hull.
+3. **Competing roles.** Next under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
    check the [interior bypass](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/index.md).
+   For each proposed restriction record which of the northern,
+   southern and higher routes it blocks and which exits remain.
    Then reserve independent examples of the two reversed roles and a
    symmetric pair before inspecting predictions. Verify connectedness,
    exterior patches, internal partitions and competing routes against
