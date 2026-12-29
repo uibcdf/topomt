@@ -9,7 +9,6 @@ from pathlib import Path
 import molsysmt as msm
 import numpy as np
 import pytest
-from depdigest.core import decorator as dependency_decorator
 
 import topomt as tmt
 from devtools.provider_handoff import prepare_reference_source
@@ -47,10 +46,10 @@ def forbidden(*args, **kwargs):
     ],
 )
 def test_reference_admission_precedes_any_export(
-    source, role, inventory, reference, selector, message, monkeypatch
+    source, role, inventory, reference, selector, message, monkeypatch, patch_dependency
 ):
     invalid = _with_states(source, inventory=inventory, reference=reference)
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', lambda *a, **k: None)
+    patch_dependency(lambda *a, **k: None)
     monkeypatch.setattr(library, 'prepare_wrapper_input_pdb', forbidden)
     monkeypatch.setattr(library, 'import_upstream_module', forbidden)
     options = (
@@ -65,7 +64,7 @@ def test_reference_admission_precedes_any_export(
 
 
 def test_nonzero_references_export_existing_charges_without_preparing(
-    source, monkeypatch
+    source, monkeypatch, patch_dependency
 ):
     receptor = _with_states(source, reference=1)
     binder = _with_states(source, reference=1)
@@ -93,7 +92,7 @@ def test_nonzero_references_export_existing_charges_without_preparing(
             raise ObservedBothExports
         return path, indices
 
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', lambda *a, **k: None)
+    patch_dependency(lambda *a, **k: None)
     monkeypatch.setattr(library, 'prepare_wrapper_input_pdb', observe)
     monkeypatch.setattr(library, 'import_upstream_module', forbidden)
     with pytest.raises(ObservedBothExports):

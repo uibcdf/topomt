@@ -2,7 +2,6 @@
 
 import tomllib
 
-import depdigest.core.decorator as depdigest_decorator
 import numpy as np
 import pytest
 from packaging.requirements import Requirement
@@ -85,27 +84,19 @@ def _raise_missing_dependency(
     raise exception_class(library=pypi_name or module_name, caller=caller)
 
 
-def test_channel_skeleton_reports_missing_networkx_cleanly(monkeypatch):
+def test_channel_skeleton_reports_missing_networkx_cleanly(patch_dependency):
     from topomt.dfnd.centerline import channel_skeleton
 
-    monkeypatch.setattr(
-        depdigest_decorator,
-        'check_dependency',
-        _raise_missing_dependency,
-    )
+    patch_dependency(_raise_missing_dependency)
 
     with pytest.raises(LibraryNotFoundError):
         channel_skeleton(raw={}, component={})
 
 
-def test_thickness_profile_reports_missing_sklearn_only_for_fallback(monkeypatch):
+def test_thickness_profile_reports_missing_sklearn_only_for_fallback(patch_dependency):
     from topomt.tools.features.channels.profiles import thickness_profile
 
-    monkeypatch.setattr(
-        depdigest_decorator,
-        'check_dependency',
-        _raise_missing_dependency,
-    )
+    patch_dependency(_raise_missing_dependency)
 
     centers = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
     axis = np.array([1.0, 0.0, 0.0])
@@ -122,20 +113,33 @@ def test_thickness_profile_reports_missing_sklearn_only_for_fallback(monkeypatch
     assert profile.shape == (2,)
 
 
-def test_backend_entry_points_report_missing_optional_libraries(monkeypatch):
+def test_backend_entry_points_report_missing_optional_libraries(patch_dependency):
     from topomt.third_party.alphaspace2.library import (
         get_topography as alphaspace2_library,
     )
     from topomt.third_party.pocketeer._native_impl import pocketeer
 
-    monkeypatch.setattr(
-        depdigest_decorator,
-        'check_dependency',
-        _raise_missing_dependency,
-    )
+    patch_dependency(_raise_missing_dependency)
 
     with pytest.raises(LibraryNotFoundError):
         alphaspace2_library(molecular_system=object())
 
     with pytest.raises(LibraryNotFoundError):
         pocketeer(molecular_system=None)
+
+
+def test_dependency_probe_intercepts_decorated_calls(patch_dependency):
+    from depdigest import dep_digest
+
+    checked = []
+
+    def record(module_name, **kwargs):
+        checked.append(module_name)
+
+    @dep_digest('networkx')
+    def probe():
+        return 'called'
+
+    patch_dependency(record)
+    assert probe() == 'called'
+    assert checked == ['networkx']

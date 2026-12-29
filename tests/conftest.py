@@ -39,3 +39,18 @@ def topography_empty_1tcd(seed_topography_empty_1tcd):
     topography = seed_topography_empty_1tcd.copy(deep=True)
     assert topography is not None
     return topography
+
+
+@pytest.fixture
+def patch_dependency(monkeypatch):
+    """Replace the check invoked by @dep_digest for one test."""
+    from depdigest.core import checker, decorator
+
+    # 0.15.2 calls an imported function. In 0.16.0 the configured check
+    # resolves the same function in checker when the decorated call runs.
+    target = decorator if hasattr(decorator, 'check_dependency') else checker
+
+    def patch(replacement):
+        monkeypatch.setattr(target, 'check_dependency', replacement)
+
+    return patch

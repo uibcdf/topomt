@@ -5,7 +5,6 @@ import copy
 import molsysmt as msm
 import numpy as np
 import pytest
-from depdigest.core import decorator as dependency_decorator
 
 import topomt as tmt
 from tests.methods.fpocket4.test_chemical_context import _with_states
@@ -32,10 +31,10 @@ def source(tmp_path):
     ],
 )
 def test_state_admission_precedes_original_execution(
-    source, monkeypatch, inventory, reference, selector, message
+    source, monkeypatch, patch_dependency, inventory, reference, selector, message
 ):
     source = _with_states(source, reference=reference, inventory=inventory)
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', lambda *a, **k: None)
+    patch_dependency(lambda *a, **k: None)
 
     def forbidden(*args, **kwargs):
         pytest.fail('Original Pocketeer was loaded before state admission.')
@@ -47,7 +46,7 @@ def test_state_admission_precedes_original_execution(
 
 
 def test_nonzero_reference_exports_existing_charges_without_preparation(
-    source, monkeypatch
+    source, monkeypatch, patch_dependency
 ):
     source = _with_states(source, reference=1)
     msm.set(source, element='atom', formal_charge=[1] * 4, chemical_state=1)
@@ -56,7 +55,7 @@ def test_nonzero_reference_exports_existing_charges_without_preparation(
             source.chemical_states, to_form='molsysmt.ChemicalStatesDict'
         ).to_dict()
     )
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', lambda *a, **k: None)
+    patch_dependency(lambda *a, **k: None)
 
     class ObservedExport(Exception):
         pass

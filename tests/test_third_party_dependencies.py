@@ -7,7 +7,6 @@ from importlib.machinery import ModuleSpec
 from pathlib import Path
 from types import SimpleNamespace
 
-import depdigest.core.decorator as dependency_decorator
 import numpy as np
 import pytest
 
@@ -72,14 +71,14 @@ def test_original_engines_are_soft_dependencies(provider):
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)
-def test_missing_engine_fails_before_input_conversion(monkeypatch, provider):
+def test_missing_engine_fails_before_input_conversion(patch_dependency, provider):
     library = importlib.import_module(f'topomt.third_party.{provider}.library')
 
     def check(module_name, **kwargs):
         if module_name == provider:
             raise LibraryNotFoundError(library=provider)
 
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', check)
+    patch_dependency(check)
     with pytest.raises(LibraryNotFoundError) as caught:
         library.get_topography(object())
 
@@ -89,7 +88,9 @@ def test_missing_engine_fails_before_input_conversion(monkeypatch, provider):
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)
-def test_source_checkout_does_not_require_installed_provider(monkeypatch, provider):
+def test_source_checkout_does_not_require_installed_provider(
+    monkeypatch, patch_dependency, provider
+):
     library = importlib.import_module(f'topomt.third_party.{provider}.library')
     checked = []
 
@@ -100,7 +101,7 @@ def test_source_checkout_does_not_require_installed_provider(monkeypatch, provid
     def stop_at_input(*args, **kwargs):
         raise RuntimeError('input boundary reached')
 
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', check)
+    patch_dependency(check)
     # Reference chemistry is now the first source boundary, before PDB export.
     # Stop there: this control tests source-root dependency bypass, not whether
     # an arbitrary object is a valid MolSysMT input.

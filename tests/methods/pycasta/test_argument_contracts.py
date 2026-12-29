@@ -8,7 +8,6 @@ from types import ModuleType
 import numpy as np
 import pytest
 from argdigest import UnknownArgumentError
-from depdigest.core import decorator as dependency_decorator
 
 from topomt._private.smonitor import ArgumentError
 from topomt.third_party.pycasta import api, library, native
@@ -46,9 +45,9 @@ def forbidden(*args, **kwargs):
     ],
 )
 def test_original_arguments_fail_before_dependency_or_input_work(
-    name, value, monkeypatch
+    name, value, monkeypatch, patch_dependency
 ):
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', forbidden)
+    patch_dependency(forbidden)
     monkeypatch.setattr(library, 'prepare_wrapper_input_pdb', forbidden)
     source = None if name == 'molecular_system' else object()
     options = {} if name == 'molecular_system' else {name: value}
@@ -57,8 +56,10 @@ def test_original_arguments_fail_before_dependency_or_input_work(
 
 
 @pytest.mark.parametrize('option', ['chemical_states', 'alpha', 'bundle_file'])
-def test_library_rejects_unowned_options_before_dependency_work(option, monkeypatch):
-    monkeypatch.setattr(dependency_decorator, 'check_dependency', forbidden)
+def test_library_rejects_unowned_options_before_dependency_work(
+    option, monkeypatch, patch_dependency
+):
+    patch_dependency(forbidden)
     monkeypatch.setattr(library, 'prepare_wrapper_input_pdb', forbidden)
     with pytest.raises(UnknownArgumentError, match=option):
         library.get_topography(object(), **{option: 3})
