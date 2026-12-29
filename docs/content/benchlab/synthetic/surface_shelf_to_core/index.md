@@ -4,7 +4,7 @@ Can a probe reach the floor depression while staying close to the wall?
 Start inside the convex hull at one of three marked landing squares.
 The north and south routes meet a supplied internal entrance section.
 After crossing it, the probe can move away from the wall. The original
-hull openings provide separate exits to the ocean.
+hull opening can be reached from either side.
 
 We compare three variants of the [same floor-and-roof
 construction](../surface_depressions_with_interior_bypass/index.md).
@@ -28,6 +28,11 @@ starts and endpoints to one finite wet component in each control. Every
 reported layered path uses exact all-atom clearance and a floor-ball
 cover of each full segment. The evidence retains the original DFN patches
 crossed by those paths, including crossings between different carriers.
+
+Do the two approaches give the pocket two mouths? The
+[section and escape test](entrance.md) finds one interior portal
+and one exterior opening. The two sides can lose contact inside the
+hull while retaining their exits to the ocean.
 
 ## Which landings feed the core?
 
@@ -78,4 +83,5 @@ python -m devtools.benchlab.surface_shelf_to_core rust.json.gz --backend rust
 :hidden:
 
 protocol
+entrance
 ```
