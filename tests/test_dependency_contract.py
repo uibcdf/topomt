@@ -143,3 +143,15 @@ def test_dependency_probe_intercepts_decorated_calls(patch_dependency):
     patch_dependency(record)
     assert probe() == 'called'
     assert checked == ['networkx']
+
+
+def test_dependency_probe_preserves_optional_attribution(patch_dependency):
+    from topomt import _ackredit
+
+    ackredit = pytest.importorskip('ackredit')
+
+    def unexpected(module_name, **kwargs):
+        pytest.fail(f'Unexpected feature dependency: {module_name}')
+
+    patch_dependency(unexpected)
+    assert _ackredit.backend() is ackredit

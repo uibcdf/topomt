@@ -43,14 +43,23 @@ def topography_empty_1tcd(seed_topography_empty_1tcd):
 
 @pytest.fixture
 def patch_dependency(monkeypatch):
-    """Replace the check invoked by @dep_digest for one test."""
+    """Intercept feature dependencies while keeping attribution live."""
     from depdigest.core import checker, decorator
 
     # 0.15.2 calls an imported function. In 0.16.0 the configured check
     # resolves the same function in checker when the decorated call runs.
     target = decorator if hasattr(decorator, 'check_dependency') else checker
 
+    original = target.check_dependency
+
     def patch(replacement):
-        monkeypatch.setattr(target, 'check_dependency', replacement)
+        def check(module_name, *args, **kwargs):
+            # The outer attribution wrapper can start before argument
+            # admission. It has its own optional dependency and tests.
+            if module_name == 'ackredit':
+                return original(module_name, *args, **kwargs)
+            return replacement(module_name, *args, **kwargs)
+
+        monkeypatch.setattr(target, 'check_dependency', check)
 
     return patch
