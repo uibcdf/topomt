@@ -8,13 +8,16 @@ still fit inside the recess after it loses access to the trench.
 What changes if the same recess opens into the side of the trench?
 Compare [the straight route and the turn](lateral.md).
 Then [enlarge the interior](larger_terminal.md) while keeping the
-original entrance fixed.
+original entrance fixed. Finally, [put a recess at each end](paired.md).
+Both can lose access through separate entrances while the trench
+keeps a single exterior opening.
 
 ```{toctree}
 :hidden:
 
 lateral
 larger_terminal
+paired
 ```
 
 ```{figure} terminal.png
