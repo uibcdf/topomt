@@ -109,6 +109,10 @@ pattern. It does not establish which shape dominates. At the small
 radii the two interior volumes describe parts selected by our cuts.
 The capture registers neither a separate groove nor subpockets.
 
+Next, follow [one slot as it splits into six exits](../slotted_trench/index.md).
+This time the internal volume stays connected while the opening
+on the hull breaks apart.
+
 ## Reproduce the measurements
 
 Start with the [terminal model](index.md) and reflect its nonnegative
