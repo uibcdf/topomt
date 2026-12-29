@@ -52,6 +52,10 @@ at each pass. That evidence connects the two low apertures to the
 declared wall. Hop depth supplies the join on this mesh. The section
 and wall evidence locate the passes in space.
 
+What happens if one pass closes? The [selective closure study](pass_restrictions.md)
+shows how to keep the parallel routes distinct and check whether
+each depression can still reach the exterior.
+
 Both DFND clipping backends agree on the SciPy/Qhull mesh. The case
 checks known landmarks and supports automatic detector development.
 The [follow-up with a moved row](wall_sweep.md) locates the deepest
@@ -122,6 +126,7 @@ tests how the two wall paths and the upper bypass are assigned on the full-heigh
 :hidden:
 
 protocol
+pass_restrictions
 wall_sweep
 interior_only
 raised_wall

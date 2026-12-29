@@ -13,6 +13,33 @@ from devtools.reference_validator.verify.context import CheckedTopology
 from topomt.dfnd import region_graph
 
 
+def test_reader_distinguishes_two_low_gaps_from_one_portal():
+    from devtools.benchlab.motif_qualification import _capture
+    from devtools.benchlab.surface_pass import CASE, fixture
+
+    page = CASE / 'pass_restrictions.md'
+    snippets = page.read_text().split('```python\n')
+    assert len(snippets) == 2
+    topo, _, _, _ = _capture(fixture()[0], 'python')
+    namespace = {'topography': topo}
+    exec(compile(snippets[1].split('```', 1)[0], str(page), 'exec'), namespace)
+    assert namespace['gap_counts'] == [0, 2]
+    assert namespace['exits'] == [[1], [1]]
+
+
+def test_the_display_counts_windows_separately_from_physical_mouths():
+    pytest.importorskip('matplotlib')
+    from devtools.benchlab.plot_pass_restrictions import panel
+
+    assert panel('symmetric', 0) == (F(73, 256), [], 0)
+    assert panel('asymmetric', 0) == (F(73, 256), ['north'], 1)
+    assert (
+        panel('symmetric', 1)
+        == panel('asymmetric', 1)
+        == (F(147, 512), ['north', 'south'], 6)
+    )
+
+
 def test_saved_atom_keys_must_match_even_when_json_uses_strings():
     assert study.matches_saved(
         {'regions_by_atom': {5: [1], 6: [2]}}, {'regions_by_atom': {'5': [1], '6': [2]}}
