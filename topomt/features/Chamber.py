@@ -4,7 +4,8 @@ from .Feature2D import Feature2D
 class Chamber(Feature2D):
     """A certified probe-center chamber contained in a channel.
 
-    Obtain registered instances with ``Topography.register_axial_chambers``.
+    Use ``Topography.register_axial_chamber_chain`` for all rooms in
+    order or ``Topography.register_axial_chambers`` for a certified pair.
     The parent and the admission evidence are recorded by ``part_of``.
     """
 

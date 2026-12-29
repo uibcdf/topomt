@@ -14,7 +14,7 @@ from .core.region_volume import _power_parts
 from .core.region_walls import _cell_walls, _partition_walls
 from .core.section_partition import _CarrierPartition
 from .face_contacts import _checked_graph
-from .feature_axial_chambers import _chamber_clip
+from .feature_axial_chambers import _chamber_clip, _lattice_cuts
 from .feature_depth import _parent
 from .feature_volume import _wet_carriers
 from .identity import _digest
@@ -69,8 +69,8 @@ def _wall_support(data, feature, topo):
     mesh_key = _digest('mesh', (network.substrate_key, network.tetra_atoms))
     parent, link, clip = feature, None, None
     if topo is not None and feature.feature_type == 'chamber':
-        parent, link, plane = _chamber_clip(topo, feature, key, mesh_key)
-        clip = plane[0], plane[1] * atlas.scale
+        parent, link, planes = _chamber_clip(topo, feature, key, mesh_key)
+        clip = _lattice_cuts(planes, atlas)
     graph, comp = _parent(data, parent)
     source = list(map(int, network.atom_indices_map))
     if len(set(source)) != len(atlas.xyz) or len(atlas.sites) != len(atlas.xyz):
@@ -99,10 +99,12 @@ def _measure(data, feature, *, include_contacts=False, topo=None):
         if clip is not None:
             # A section touching only a face, edge or vertex gives this
             # chamber no volume in the carrier.
-            if all(height(clip, atlas.xyz[i]) >= 0 for i in ids):
+            if any(
+                all(height(plane, atlas.xyz[i]) >= 0 for i in ids) for plane in clip
+            ):
                 continue
             carrier = _CarrierPartition(atlas, ids, graph, members)
-            cells = list(carrier.clipped((clip,)))
+            cells = list(carrier.clipped(clip))
             witnesses = _clipped_witnesses(atlas, cells)
             if not selected.intersection(witnesses):
                 continue

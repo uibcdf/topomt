@@ -1,4 +1,4 @@
-"""Match the two connected parts of a certified axial cut to their cores."""
+"""Resolve the oriented support of a chamber within a captured channel."""
 
 from fractions import Fraction as F
 
@@ -15,15 +15,26 @@ def _chamber_key(parent_key, half_space):
     return _digest('axial-chamber-v1', (parent_key, half_space))
 
 
-def _chamber_plane(link):
+def _chamber_plane(portal):
     """Recover the oriented half-space in nm before choosing a lattice."""
-    normal = tuple(map(F, link.normal))
-    plane = integer_plane(normal, dot(normal, tuple(map(F, link.position_nm))))
-    return opposite(plane) if link.side == 'positive' else plane
+    normal = tuple(map(F, portal.normal))
+    plane = integer_plane(normal, dot(normal, tuple(map(F, portal.position_nm))))
+    return opposite(plane) if portal.side == 'positive' else plane
+
+
+def _chamber_support_key(parent_key, planes):
+    if len(planes) == 1:
+        return _chamber_key(parent_key, planes[0])
+    return _digest('axial-chamber-slab-v1', (parent_key, planes))
+
+
+def _lattice_cuts(planes_nm, atlas):
+    """Scale each offset on the lattice used for this particular measurement."""
+    return tuple((n, d * atlas.scale) for n, d in planes_nm) or None
 
 
 def _chamber_clip(topo, child, result_key, mesh_key):
-    """Recover only the oriented half-space admitted for this occurrence."""
+    """Recover the bounding half-spaces admitted for this occurrence."""
     links = topo.get_part_of_relations(child.feature_id)
     if len(links) != 1 or links[0].child_id != child.feature_id:
         raise ValueError('A chamber needs one captured containment relation')
@@ -31,6 +42,12 @@ def _chamber_clip(topo, child, result_key, mesh_key):
     parent = topo.get_feature_by_id(link.parent_id)
     context = link.child_support.context
     data = topo.dfnd
+    endpoints = [
+        (link.child_id, link.child_support),
+        (link.parent_id, link.parent_support),
+    ]
+    if link.mouth_id is not None:
+        endpoints.append((link.mouth_id, link.mouth_support))
     if (
         data.input_context is None
         or context.source_id != data.input_context.source_id
@@ -41,25 +58,22 @@ def _chamber_clip(topo, child, result_key, mesh_key):
         or child.source_id != link.child_support.key
         or parent.source_id != link.parent_support.key
         or parent.feature_type != 'channel'
-        or link.side not in ('negative', 'positive')
         or any(
-            support.context != context
+            support is None
+            or support.context != context
             or topo.get_feature_spatial_support(fid) != support
-            for fid, support in (
-                (link.child_id, link.child_support),
-                (link.parent_id, link.parent_support),
-                (link.mouth_id, link.mouth_support),
-            )
+            for fid, support in endpoints
         )
     ):
         raise ValueError('The chamber and channel must share the captured support')
-    plane = _chamber_plane(link)
-    if (
-        _chamber_key(link.parent_support.key, plane) != link.child_support.key
-        or height(plane, tuple(map(F, link.core_witness_nm))) >= 0
+    planes = tuple(_chamber_plane(portal) for portal in link.portals)
+    witness = tuple(map(F, link.core_witness_nm))
+    expected_key = _chamber_support_key(link.parent_support.key, planes)
+    if expected_key != link.child_support.key or any(
+        height(plane, witness) >= 0 for plane in planes
     ):
         raise ValueError('The oriented cut disagrees with the chamber support')
-    return parent, link, plane
+    return parent, link, planes
 
 
 def _unmeasured_axial_chambers(reason):
@@ -107,7 +121,9 @@ def _axial_chambers(access, axis, capacity, backend):
     if set(part_by_side) != {'negative', 'positive'}:
         return out
     out['portal'] = dict(
-        portal,
+        part_ids=portal['part_ids'],
+        witness_nm=portal['witness_nm'],
+        area_interval=portal['area_interval'],
         portal_id=portal_id,
         core_ids=list(throat['core_ids']),
         limiting_atom_indices=list(throat['atom_indices']),

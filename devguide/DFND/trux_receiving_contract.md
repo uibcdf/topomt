@@ -4,7 +4,7 @@
 
 ## Working direction
 
-T-Rux is intended to become TopoMT's triangulation engine. While it
+T-Ruxy (formerly T-Rux) is intended to become TopoMT's triangulation engine. While it
 is experimental, run it in opt-in trials. SciPy/Qhull remains the
 production triangulator and the operational reference for DFND.
 Use the independent physical BenchLab references to judge provider
@@ -15,11 +15,16 @@ Use the paired runs to improve both libraries. Check the prepared
 input identity, native provider, finite mesh, wet and dry graphs and
 public features. Measure the time and memory through the first
 usable graph and on reuse. Share compact reproductions and requests
-in the [T-Rux tracker](https://git.uibcdf.org/MolI/trux/issues), using
+in the [T-Ruxy tracker](https://git.uibcdf.org/MolI/truxy/issues), using
 existing issues for the locator and final cospherical faces.
-A decision to adopt T-Rux should use repeatable evidence of physical
+A decision to adopt T-Ruxy should use repeatable evidence of physical
 agreement and a measured benefit for relevant TopoMT workflows.
 Keep the SciPy/Qhull baseline available when evaluating that decision.
+
+The [27 December performance audit](truxy_performance_audit_2026_12_27.md)
+separates triangulation, clipping, public records and repeated reads.
+It includes the receiving order for the isolated experiments and the
+[exact power-center trial](https://git.uibcdf.org/MolI/truxy/issues/19).
 
 ## Provider and scope
 

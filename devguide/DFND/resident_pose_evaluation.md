@@ -99,6 +99,25 @@ the empty volume, account for shared carriers and validate the answer
 against an independent spatial partition. Retain this whole-carrier
 definition as its own observable.
 
+## Interior chambers in a series
+
+**27 December 2026.** For a [registered chain](registered_axial_chambers.md#registering-the-complete-chain)
+use both oriented half-spaces of the interior room. The original
+`axial_chamber_power_flux_v1` integral applies to their intersection.
+Scale both offsets independently for the reference and pose lattices.
+Rebuild the clipped facets even if no tetrahedral vertex lies inside
+the room. On the unit simplex the slab $1/4\le x\le 3/4$ avoids all
+four corner balls of radius 1/8. Integrating $(1-x)^2/2$ gives
+$13/192$ in either cutting order.
+
+The [tests](../../tests/test_serial_chamber_geometry.py) check this
+bound and the four-room sum of each integral on both meshes. The test
+ball at the central portal is wholly free of the atoms. It contributes
+two equal hemispheres to the interior rooms and zero to the end rooms.
+An evaluator saved before this extension restores its optional single
+plane as an empty or one-element sequence. The parent sharing guard
+and the distinction between pose space and probe-center volume remain.
+
 ## Chamber and reuse protocol
 
 **26 December 2026, before implementation, baseline `b459ee7b`.**

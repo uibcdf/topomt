@@ -39,9 +39,9 @@ recover. Replaying these records does not qualify a matched comparison.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
-| 1 | [Registered axial pair](DFND/registered_axial_chambers.md#a-single-limiting-radius-can-hide-another-throat), [two to four rooms on a Channel](DFND/registered_axial_chambers.md#what-the-serial-measurement-establishes), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms and [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) on each of two staggered arms | Review the containment record and support for two portals and zero original mouths. Qualify wall evidence before admitting such children. Assess contraction as an arm descriptor separately. |
-| 2 | Fixed-probe families, fit and escape, exposure and local confinement | Complete the held-out family review. Preserve uncertainty where morphology cannot support a more specific name. |
-| 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) now reach individual feature IDs. The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
+| 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |
+| 2 | Fixed-probe families, exposure, local confinement and [shape versus escape](../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md) at seven radii, [the fold and roof](../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md) and [strip coverage](../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md) on three cuts | Test access to the interior on the matched wells and shelf before comparing [whole, subordinate and peer findings](DFND/wet_morphology_hierarchy.md). Complete the held-out family review before changing public classification. |
+| 3 | [Chamber atom roles](DFND/registered_axial_chambers.md#atom-roles-on-both-sides-of-the-throat) reach terminal and [interior IDs on two meshes](../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers). The [molecular selection check](topography_input_context.md#molecular-atom-order) preserves the source map for both hydrogen policies on a tied mesh. | Apply the same role checks to the next admitted support. Keep alternatives scoped separately and document the lining convention for each method. |
 | 4 | Dry caps, competing reliefs, declared participants, bounded interface patches and local shore disks | Resolve or retain competing directional supports and test mixed relations against distinct participant and dry-bank controls. |
 | 5 | [Hydrophobic matches and wall patches](DFND/feature_wall_areas.md#reference-state-chemistry), [mapped group scales](DFND/feature_wall_areas.md#ordered-group-annotations) and [resident occupancy](DFND/resident_pose_evaluation.md#what-the-tube-measures). The [public traversal profile](DFND/route_chemistry.md#reading-a-traversal) preserves missing labels and [distinct sites within one residue](DFND/route_chemistry.md#a-mixed-residue-on-an-authored-channel). BenchLab checks [limiting atoms along two arms](DFND/route_chemistry.md), [disjoint route and wall atoms](DFND/route_chemistry.md#disjoint-limiting-atoms-and-local-wall-atoms) and [different sites within each group](DFND/route_chemistry.md#different-atoms-of-the-same-group). The pose controls separate [fixed spatial fill](DFND/fixed_space_pose_study.md) from [reach by two or three pockets](DFND/pose_reach_study.md#asymmetric-gates-and-the-triangular-prism), including [three partial owners](DFND/pose_reach_prism.md#measurements) and [mixed reach on overlapping and bent poses](DFND/pose_reach_mixed.md#results). [Paired site access](pending_proposals/paired_site_access.md) distinguishes direct obstruction from a closed receptor gate. The [public reach query](DFND/pose_reach_mixed.md#public-reach-query) separates multi-parent probe reach on a pose from G3 resident occupancy. | Review group scales separately. Keep limiting length distinct from wall area. Resolve or decline competing extents before ranking subpockets. |
 
@@ -128,15 +128,28 @@ the position remains an interval. Both geometries admit the same four
 alternative boundaries on the parent Channel. Use these cases to
 guard against turning a local descriptor into an ownership decision.
 
+The [connected areas](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+confirm a minimum at the same station in both arms at two short
+steps. Only the comparison with adjacent windows separates the
+two trends. Record the step and travel direction with that
+observation. The same Channel retains every volume alternative.
+
+For delivery 2, the [three strip controls](DFND/notebook_laboratory_checkpoint.md#28-december-2026-whole-and-local-shapes)
+show why the length of a course, the shape along it and the fractions
+of opening and volume that it covers must stay separate. Next under
+#178, compare the local access to each interior with the fate of the
+starting region as the probe grows.
+
 The [rectangular tubes](../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md)
 complete the held-out check for the single-throat axial pair. They
 also distinguish a unique limiting passage from a unique two-room
 decomposition. The [serial query](DFND/public_axial_capacity.md#ordered-rooms-at-the-captured-probe)
 measures the whole chain on the Channel, even when two adjacent rooms
 have no original openings and two passages close at the same radius.
-For deliveries 1 and 3, review the
-[axial proposal](DFND/registered_axial_chambers.md#proposed-extension-for-review)
-before expanding the scope of `part_of`. The nonaxial and subpocket
+Deliveries 1 and 3 now include [registering the chain](DFND/registered_axial_chambers.md#registering-the-complete-chain).
+One `part_of` per room records all of its portal incidences. The
+two-cut atom and [occupancy checks](DFND/resident_pose_evaluation.md#interior-chambers-in-a-series)
+cover the interior rooms on two meshes. The nonaxial and subpocket
 questions retain separate qualification.
 
 For delivery 3, the
@@ -214,6 +227,17 @@ with the mixed stepped case in the
 [parent shape reader trial](../docs/content/benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md).
 It follows mixed and unresolved observations by captured
 support under #178 and verifies saved readback and renaming.
+The [escape comparison](../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+finds equal trapping intervals on two selected lines with different
+local shape evidence. Even the same total number of exterior patches
+can give different access from a position. Keep the component and its
+own openings with each reading. The [two partial supports](../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
+show why a broken line or an obstructed view cannot establish trapping.
+On the fold an interior detour joins both intervals. Under the roof
+the chosen station has an escape whenever it fits, while two nearby
+points become trapped. Preserve the unresolved width on the fold and
+the one-station extent under the roof when testing the hierarchy.
+
 Delivery 3 has [localized atom-role evidence](../docs/content/benchlab/synthetic/wet_morphology_controls/local_atom_roles.md)
 for a box on the admitted stepped-floor span and one at the covered
 station. Source-indexed physical contacts survive reversed selection
@@ -339,7 +363,7 @@ selected-frame molecular recovery, shared numerical storage, explicit source
 mapping and source-rebinding rejection. The original input reference remains
 a compatibility reference. The [spatial support slice](topography_spatial_support.md)
 binds typed references for strict DFND regions and Mouths and records explicit
-unavailability for original Pocketeer pockets. The two certified axial chambers
+unavailability for original Pocketeer pockets. Certified axial chambers
 carry individual clipped references. Provider-wide context adoption, additional
 support capabilities and versioned interchange remain open.
 The provider-output delivery below is historical and remains independently

@@ -48,8 +48,8 @@ def _clipped_solid(facets, planes):
     return vertices, list(_facets(vertices, active))
 
 
-def _clipped_free_carrier_volume(atlas, ids, plane):
-    """Bound all empty volume on one side of a straddling tetrahedron."""
+def _clipped_free_carrier_volume(atlas, ids, cuts):
+    """Bound empty volume in the intersection of the carrier and axial cuts."""
     support = atlas._build(ids)
     if not support.pieces:
         return F(0), F(0)
@@ -59,7 +59,7 @@ def _clipped_free_carrier_volume(atlas, ids, plane):
     cells = _labeled_parts(atlas, ids, support, planes, {})
     parts = []
     for site, _, facets, _, _ in cells:
-        vertices, faces = _clipped_solid(facets, (plane,))
+        vertices, faces = _clipped_solid(facets, cuts)
         # New corners on the cut can be free even when no original free
         # corner survives. Include each free sector under one volume label.
         labels = {p: 0 for p in vertices if atlas.power(p, site) > 0}

@@ -16,6 +16,113 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Strip coverage 2026-12-28
+
+The [coverage comparison](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+at `ea2b1b79` uses the existing strict queries and the
+[agreed scope for shape observations](wet_morphology_hierarchy.md).
+The method chapter and feature map retain their classification rules.
+The three coverage suites, prior morphology, parent and stability
+controls and the Topography reader examples passed 65 tests in
+`MolI_dev@3.14`. Ruff and formatting passed, as did the Topography
+mypy configuration and local checks on seven Python files.
+
+Serial `make html` with `-W --keep-going` from a clean Git archive in
+`topomt-dev` passed the offline check of 633 pages and 319,446 local
+links. Checked the study link and compared the plot and all seven
+downloads byte for byte. Export, build and checks took 196.13 s with
+531,308 KiB peak RSS. Notebook execution was off. The full suite,
+remote CI and live deployment remain separate.
+
+## Whole and local shapes 2026-12-28
+
+At `d2fc4a39` the [feature map](../../docs/content/user/feature_hierarchy_doc.md#can-a-groove-be-a-feature-in-its-own-right)
+and [classification chapter](../../docs/content/dfnd/classification.md#morphological-refinement)
+distinguish current local-capacity names, strict access families and
+measurements along a stretch of a larger finding. The [hierarchy study](wet_morphology_hierarchy.md)
+sets out the accepted questions and independent controls. No new
+classification rule or public relation was implemented.
+
+The reader examples, DFND worked examples, parent shape observations
+and fold/roof replays passed 45 tests in `MolI_dev@3.14`. A serial
+`make html` with `-W --keep-going` on an isolated Git archive in
+`topomt-dev` passed the offline check of 631 pages and 317,202 links.
+Verified the section anchor from the chapter and both links to BenchLab.
+The export, build and checks took 180.50 s with 532,068 KiB peak RSS.
+Notebook execution was off. Deployment, the full suite and remote CI
+remain separate.
+
+## Folded corner and partial roof 2026-12-27
+
+The [BenchLab page](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
+at `dfd3d542` connects a split line, a hidden exit and two enclosed
+regions with the [four-control review](notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access).
+It uses the existing fit, path and mouth semantics. No method rule
+or public type changed.
+
+Built a fresh Git archive in `topomt-dev` with serial `make html`,
+`-W --keep-going` and notebook execution off. The offline navigation
+check passed 631 pages and 317,196 local links. Checked the link from
+the study index and compared the image and three downloads byte for
+byte with the archive. Export, build and checks took 204.95 s with
+529,724 KiB peak RSS. No deployment or notebook execution.
+
+## Shape and escape 2026-12-27
+
+The [BenchLab study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+at `e8981c24` shows how to read local fit, route limits and full
+exterior incidence together. The [checkpoint](notebook_laboratory_checkpoint.md#27-december-2026-local-shape-and-escape-on-two-open-cuts)
+records the validation scope for these first two controls.
+
+Built the archived revision in `topomt-dev` with Sphinx 9.2.0,
+serial `make html`, `-W --keep-going` and notebook execution off.
+The offline check passed 628 pages and 313,845 local links.
+Checked navigation from the case and parent reader, all three
+protocols and the enclosed length. The chart and five gzip downloads
+matched their tracked sources byte for byte. Build and checks took
+162.44 s with 527,784 KiB peak RSS. Deployment and notebook execution
+remain separate.
+
+## Areas on a selected section 2026-12-27
+
+The [reader](../../docs/content/user/reading_topography.md#does-a-physical-section-separate-the-passage)
+in `d040496f` requests the area of one connected crossing. The
+[method](../../docs/content/dfnd/hierarchy_and_paths.md) and
+[measurement table](../../docs/content/dfnd/measurements.md) give
+its geometry and scope. The tube example ran directly from MyST.
+The [BenchLab comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+in `9d6450b8` gives the independent arc integral, uncertainty rule,
+both directions of travel and the competing volumes.
+
+Built archived `9d6450b8` in `topomt-dev` with Sphinx 9.2.0, serial
+`make html`, `-W --keep-going` and notebook execution off. The offline
+check passed 624 pages and 309,426 local links. Checked navigation
+from the case and the preceding study, the protocol, the area table
+and the three reader and method references. The chart and both gzip
+downloads matched their tracked sources byte for byte. The run took
+186.59 s with 527,572 KiB peak RSS. Deployment and a full notebook
+run remain separate checks.
+
+## Registered serial chambers 2026-12-27
+
+Source `ae11f54b` documents the [chain registration](../../docs/content/user/reading_topography.md#register-every-room-in-a-chain)
+implemented in `76c661cf`. The [BenchLab example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers)
+recovers the four contact areas and the four shared lining atoms.
+Both examples ran from the actual MyST blocks. All 28 reader and
+8 DFND documentation tests passed. Reviewed the feature map, hierarchy,
+wall derivation, clipping of the two occupancy integrals and existing
+tetrahedron example. The certified pair still has one internal portal.
+
+Built the archived `ae11f54b` sources with Sphinx 9.2.0 in `topomt-dev`,
+serial `make html`, `-W --keep-going` and notebook execution off.
+The offline site check verified 622 pages and 308,302 local links.
+Checked both protocol links, registration and reader navigation,
+volume and atomic contact tables. The two earlier downloads and the
+new per-site reference matched the tracked archives byte for byte.
+The run took 186.63 s with a peak of 524,248 KiB. This checks local
+HTML. Site deployment, a full notebook run and installed-package
+qualification remain separate.
+
 ## Four rooms in series 2026-12-27
 
 Source `d8c54133` adds the [BenchLab study](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)

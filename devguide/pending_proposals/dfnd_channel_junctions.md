@@ -2109,9 +2109,9 @@ distinct child IDs, shared portal, independent volumes and wall
 assignments. The two four-ring controls retain a middle measurement
 on the parent even when the tightest throat is unique. The public
 queries on both staggered arms reproduced the original four alternatives
-with both backends. Review the [incidence proposal](../DFND/registered_axial_chambers.md#proposed-extension-for-review)
-under [#38](https://git.uibcdf.org/MolI/topomt/issues/38) before
-expanding axial registration. The general nonaxial boundary remains open.
+with both backends. The [incidence review](../DFND/registered_axial_chambers.md#registering-the-complete-chain)
+under [#38](https://git.uibcdf.org/MolI/topomt/issues/38) now covers
+axial registration. The general nonaxial boundary remains open.
 
 ## Four rooms and two simultaneous closures, 2026-12-27
 
@@ -2120,8 +2120,25 @@ keeps two interior rooms distinct even though both lack an exterior
 opening. The [four-room study](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md)
 and [regressions](../../tests/test_axial_chamber_chain.py) check their
 common portal, orientation, conservation by region and the two equal
-closure radii against the all-atom reference. Only the joint measurement
-is available for these rooms. Keep [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
-open for review of the child support and containment record. Retain the
+closure radii against the all-atom reference. Explicit registration
+in `76c661cf` adds a single containment with both oriented portals for
+each interior child. The [per-room tests](../../tests/test_serial_chamber_geometry.py)
+recover the parent areas and occupancy on both meshes. Retain the
 staggered arms as counterexamples to automatic admission from a local
 throat or from exterior incidence alone.
+
+## Direction and scale of a change in crossing area, 2026-12-27
+
+The [protocol](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area_protocol.md)
+and [independent reference](../../devtools/benchlab/arm_area_reference.py)
+preceded the [public readback](../../tests/test_arm_area_readback.py).
+All 32 connected areas overlap the four-disk reference. Both strict
+backends preserve every outlet assignment and the captured graphs.
+The normal reversal and travel reversal controls test different
+invariants. The [results](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+agree with all six previous searches across adjacent windows. At
+shorter steps both arms also exhibit minima at 5 and 12.5 Å. Use
+contraction to describe a sequence of measured crossings. Keep
+the four alternatives and the disputed volume on the parent.
+General junction localization and nonaxial child admission remain
+open.

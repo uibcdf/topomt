@@ -134,6 +134,22 @@ def _public_extents(
 ) -> dict:
     """Verify all nested volumes and the overall envelope on the parent Channel."""
     topo, raw, parents, _ = capture._capture(source, backend)
+    return _captured_extents(
+        topo,
+        raw,
+        parents,
+        backend,
+        core,
+        necks,
+        cuts,
+        include_sections=include_sections,
+    )
+
+
+def _captured_extents(
+    topo, raw, parents, backend, core, necks, cuts, *, include_sections
+):
+    """Check the alternatives on the same parent used for individual sections."""
     hit = locate(topo.dfnd, core)
     (parent,) = [
         feature for feature in parents if hit['region_ids'][0] in feature.region_ids

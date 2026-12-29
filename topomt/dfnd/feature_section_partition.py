@@ -239,9 +239,15 @@ def _feature_section_partition(
     if include_portal_area:
         polygon = geometry.plane_polygon(planes[0])
         areas, _ = _planar_integrals(atlas, polygon, section)
-        portals[selected]['area_interval'] = _measurement(areas[selected_witness])[
-            'interval'
-        ]
+        measurement = _measurement(areas[selected_witness])
+        # An interior free station requires a positive patch even if the
+        # numerical enclosure cannot establish a positive lower bound.
+        portals[selected].update(
+            area_interval=measurement['interval'],
+            area_status='bounded'
+            if measurement['status'] == 'bounded'
+            else 'unresolved',
+        )
     if include_volumes:
         _with_volumes(
             geometry,

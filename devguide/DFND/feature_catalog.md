@@ -21,7 +21,7 @@ leaves the feature family, support and relations unchanged.
 The [connected patches](feature_wall_areas.md#connected-wall-patches)
 and [pose evaluations](resident_pose_evaluation.md) are measurements on
 the identified support. They register no new features or relations.
-For a registered axial chamber, use the oriented `part_of` plane to
+For a registered axial chamber, use every oriented `part_of` plane to
 clip both occupancy integrals. The [tube control](resident_pose_evaluation.md#what-the-tube-measures)
 distinguishes splitting a carrier across the cut from sharing it
 between wet components.
@@ -79,7 +79,18 @@ Neither query creates new registered features.
 
 ## Concavity (the negative space: wet resident components)
 
-For components outside the zero-wall override, count native external links. The single-link shape refinements below apply when local morphology measurements are available.
+For components outside the zero-wall override, count native external
+links. With residence and one link, `shared_faces` reports `pocket`.
+This identifies the access family. Under `local_capacity` the two
+one-mouth rows below refine that family when the occlusion ratio is
+available. With no ratio the topological family stands.
+
+A whole-region `groove` or `cleft` takes the regional ID without an
+extra enclosing `pocket`. Local measurements on a stretch of a strict
+parent do not create child IDs. The [hierarchy study](wet_morphology_hierarchy.md)
+tests when one shape describes the whole, when a part deserves its
+own support and when no single interpretation dominates. It leaves
+the predicates below unchanged.
 
 | Component signature | Generic | Refined leaves (refining metric) | Status |
 | --- | --- | --- | --- |
@@ -218,7 +229,7 @@ Motifs describe internal or boundary substructure on identified support. An admi
 | Separator wall event | localized contact, opening or closure on a specified transverse wall plane | Available as an [evaluation on the parent](public_wall_events.md), with limiting atoms and adjacent samples. A surface-pass motif requires evidence that ties the event to what the selected basins can reach. |
 | Axial capacity core and throat | chamber peak and the limiting interior passage between adjacent cores | Available on a [certified matched-ring support](public_axial_capacity.md) with peak and throat enclosures, core support and exact pass/fail DFN observations. |
 | Axial chamber motif → `Chamber` | the connected extent on one side of a certified interior throat, associated with a capacity core and an original opening | The [qualified two-chamber parent](axial_chamber_motifs.md) exposes both motifs. [Explicit registration](registered_axial_chambers.md) gives each a feature ID and a `part_of` relation. |
-| Rooms in an axial chain | the connected parts between successive certified throats, including the two terminal parts | [Joint measurement on the parent](public_axial_capacity.md#ordered-rooms-at-the-captured-probe) reports volume per wet region and signed incidences. Middle rooms have two interior portals and zero exterior openings. Their part IDs are local to this partition. |
+| Rooms in an axial chain → `Chamber` | the connected parts between successive certified throats, including the two terminal parts | [Joint measurement on the parent](public_axial_capacity.md#ordered-rooms-at-the-captured-probe) reports volume per wet region and signed incidences. Part IDs are local to this partition. [Register the complete chain](registered_axial_chambers.md#registering-the-complete-chain) for child IDs. Interior rooms have two portals, zero exterior openings and one containment each. |
 | Chamber window | The boundary where a chamber meets a particular arm. A throat may coincide with it. In the [staggered case](../../docs/content/benchlab/synthetic/chamber_with_staggered_arm_closures/branch_measures.md) the narrower section can lie beyond it. | A supplied window can be part of a [joint partition](joint_physical_partition.md). The [parent chamber query](../../docs/content/user/reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts) checks sets of supplied windows and preserves common, possible and disputed extent. Automatic window-motif or child registration has separate criteria. |
 | `funnel` | the **access** zone that *directs* solvent inward: a steady, appreciable narrowing of the clearance with depth (a directing truncated cone, distinct from a tube). `morphometrics['funnel']` = {gradient, steadiness, is_funnel}. NOT a leaf of `open_concavity` -- the tapering of a closed cavity is the `occlusion` descriptor, not a name | 🔶 provisional (gradient/steadiness thresholds, S12) |
 | `depth_region` | a connected part of one layer of equal hop distance from an exterior contact | Available in `local_capacity`. An enclosed component uses zero as its depth convention. |

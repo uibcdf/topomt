@@ -62,6 +62,34 @@ installed-package and test evidence for the claimed Python and OS cells under
 the current MolSysSuite CI policy, or record an explicit bounded policy
 decision where that policy permits one. Do not mark a failing matrix as green.
 
+## Clean source and generated versions on 27 December 2026
+
+Reproduced [BindingMT's observation](https://git.uibcdf.org/MolI/topomt/issues/74#issuecomment-17631)
+on a later clean detached checkout, `ae11f54be2fd3812c9bac1ac566034da39558c56`.
+Git described it as `0.5.0-1244-gae11f54b`. The tracked version still
+carried an older dirty suffix. Confirmed the imported module belonged
+to the disposable checkout before and after metadata generation.
+
+| Source of identity | Value |
+| --- | --- |
+| Clean source `topomt.__version__` | `0.5.0+590.g8567b85.dirty` |
+| Shared `importlib.metadata.version('topomt')` | `0.5.0+581.gf36d4bc.dirty` |
+| `versioningit.get_version(project_dir='.', fallback=False)` before generation | `0.5.0+1244.gae11f54b` |
+| Fresh module and newly prepared editable metadata | `0.5.0+1244.gae11f54b` |
+
+Used Linux, Python 3.14 in `MolI_dev@3.14`, setuptools 84.2.1, and only
+the declared versioningit 2.3.0 package and its metadata from `topomt-dev`
+on the temporary build path. The shared environment has versioningit 3.3.0.
+Ran `setuptools.build_meta.prepare_metadata_for_build_editable` with an
+empty output directory outside the clone. Read that directory's
+`.dist-info` explicitly. The only tracked change was `topomt/_version.py`.
+No installation or change to the active clone was needed.
+
+Retain these checks for the packaging review under [#74](https://git.uibcdf.org/MolI/topomt/issues/74).
+The existing metadata can identify a different build from the imported
+source. Keep the tested SHA with the measured result. Recheck a wheel
+and sdist from clean sources before qualifying a release.
+
 ## 2026-10-01 notebook dependency regression
 
 CI `36874210900`, at `3da03db196c3a679af54152a868024eae187aada`, failed all

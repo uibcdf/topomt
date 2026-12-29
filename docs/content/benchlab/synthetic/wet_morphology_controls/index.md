@@ -50,6 +50,11 @@ $x \in [-13.75,-4.375]$ Å and $x \in [4.375,13.75]$ Å respectively.
 Their common parent illustrates why a single label based on an
 average can hide meaningful variation.
 
+The [strip coverage experiment](strip_coverage.md) asks how far
+those measurements extend. The two long cuts have almost identical
+volume coverage and different shapes. Even a compact well can give
+high coverage when the strip is extended towards its end walls.
+
 A separate four-sphere experiment uses identical spheres and
 an identical observation box, with banks aligned or staggered
 along the course. The aligned spheres give a common paired length
@@ -109,11 +114,14 @@ enclosed volumes in the matched wells.
 ```{toctree}
 :hidden:
 
+strip_coverage
 local_support_selection
 local_shape_and_closure
 shape_stability
 folded_and_covered_transfer
 parent_shape_observations
+shape_and_escape
+fold_and_roof_escape
 local_atom_roles
 ```
 
@@ -130,6 +138,11 @@ partly covered openings.
 The [parent shape reader](parent_shape_observations.md) checks
 how those observations follow their captured feature and mouth
 through a local save and readback.
+The [shape and escape study](shape_and_escape.md) shows where a
+larger probe becomes trapped and how eight openings can belong
+to different sets of features.
+The [fold and roof study](fold_and_roof_escape.md) shows how a probe
+can escape around a bend and where two nearby positions become trapped.
 The [local atom roles study](local_atom_roles.md) follows source
 atoms on the deep stepped span and below the covered roof.
 

@@ -194,6 +194,13 @@ trap a larger probe on these fixed models. In the well a single parent
 splits into two open regions. In the groove the probe can leave directly
 above its midpoint. This distinction requires evidence across radii.
 
+The [stepped floor](../benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+illustrates a second distinction. A groove-like stretch and a cleft-like
+stretch lie along the same opening. Each description applies to its
+measured span. The shared-face result keeps one `Pocket` and one `Mouth`.
+Refining a type on the whole region and [registering a separate part](../user/feature_hierarchy_doc.md#can-a-groove-be-a-feature-in-its-own-right)
+require different evidence.
+
 These current values describe `classify.py` at the reviewed source. They are
 included so the result can be reconstructed, not to recommend calibration on
 the three teaching cases. The bridge selects the public class from the refined

@@ -19,7 +19,30 @@ volume, surface, path or site set. [Comparing feature extents](feature_extent.md
 | 1D boundary or line | `boundary` | An opening, rim or line can delimit or trace a regional feature. | `Mouth` is available. A `ridge` names the line of a crest. Its vocabulary entry does not provide a ridge detector. |
 | 0D point | `point` | A distinguished location on a feature. | Pit, apex and saddle point are vocabulary for landmarks. The native method has no general public detector for these landmarks. |
 
-Within one family, a more specific name can express more evidence. For example, DFND's local-capacity query can refine an open depression to a `Groove` using elongation or a `Cleft` using depth. The numerical thresholds are provisional. This assigns one type to the finding. In a saved CASTp result, a count of more than two mouths can give a `BranchedChannel` under the reader's count-based convention. That label alone does not locate a branch point. Read the [classification rules](../dfnd/classification.md) or the [saved-result example](interpreting_results.md) when comparing methods.
+### Can a groove be a feature in its own right?
+
+Yes. DFND's local-capacity query can identify an open depression as a
+`Groove` using elongation or a `Cleft` using depth. The thresholds are
+provisional. The finding has one regional name and needs no enclosing
+`Pocket`.
+
+The query matters. In the [surface groove](../benchlab/synthetic/surface_groove/index.md),
+the strict shared-face query returns a `Pocket` with one `Mouth` at
+1.4 Å. Here the name describes how the region connects to the exterior.
+The probe can leave vertically from the middle of the groove.
+
+Now consider a groove leading into a deeper recess. A long, shallow
+stretch can describe part of the approach. To count it as a second
+feature, look for its own ID, its spatial extent and its relation to
+the larger finding. In the [stepped example](../benchlab/synthetic/wet_morphology_controls/parent_shape_observations.md)
+two stretches have different shapes along a single opening. The strict
+result still has one regional feature. DFND currently leaves these
+stretches without separate `Groove` or `Cleft` IDs.
+
+Read the [classification rules](../dfnd/classification.md) when
+comparing methods. In a [saved CASTp result](interpreting_results.md),
+more than two mouths can give a `BranchedChannel` under the reader's
+count-based convention. That label alone does not locate a branch point.
 
 The [DFND bank view](../dfnd/dry_topography.md) describes cells that
 exclude the probe center. Changing how neighboring cells are grouped can
@@ -76,7 +99,7 @@ measurements on a feature. The routes have no separate public feature IDs.
 | Observation | What it means in a result | How to inspect it |
 | --- | --- | --- |
 | A particular mouth is an opening of a particular channel. | Two identifiable findings are linked. Both mouths can share the same parent. | For the [tube](reading_topography.md), follow `children_of(channel.feature_id)`, then `parents_of(mouth.feature_id)`. |
-| A certified chamber is part of a channel. | The clipped region has its own support in the channel's captured context. The original mouth and interior portal appear in the evidence. | [Register the chambers](reading_topography.md#register-the-chambers-within-the-channel) and inspect `get_part_of_relations`. |
+| A certified chamber is part of a channel. | Each chamber has its own clipped support. A terminal chamber retains one original mouth and a portal. An interior chamber has two portals. | [Register the chambers](reading_topography.md#register-every-room-in-a-chain) and inspect `get_part_of_relations`. |
 | Which passages belong to this feature? | Neighbors can share a face while using different parts of it. | [Trace two pockets](reading_topography.md#can-two-pockets-share-a-face) with `get_feature_face_contacts` on a shared-face DFND result. |
 | What bounds the piece of a passage near a station? | The curved wall has original source atoms. Positive-area mesh shores give its structural dry neighbors. | [Measure the selected slab](reading_topography.md#what-forms-the-wall-of-a-passage-segment) with `include_boundary=True`. |
 | Where can a probe leave a supplied route? | Original openings reachable inside each transverse window, with length bounds and optional walls and dry banks. | [Compare windows along the route](reading_topography.md#compare-access-along-a-route). |
@@ -120,7 +143,7 @@ measurements on a feature. The routes have no separate public feature IDs.
 | A gap on a wall opens or closes at a particular height. | A limiting contact gives a position and source atoms. Nearby sections show which basins can reach the gap. | Call [`get_feature_wall_events`](reading_topography.md#where-does-a-gap-open-or-close-on-a-wall) with a window and named separators. |
 | Chamber peaks and an interior throat can be localized on a certified tube axis. | The same physical limit can have different graph support on different meshes. | Call [`get_feature_axial_capacity`](reading_topography.md#locate-a-chamber-peak-and-the-throat-between-chambers) on a supported axial parent. |
 | A chamber can have a measured extent within a channel. | A certified cut and the original mouth bound the connected support of each motif. Each side has its own spatial reference. | Use [`include_chambers=True`](reading_topography.md#measure-the-two-chambers-at-the-captured-probe) to recover both rooms and their portal. |
-| Several chambers can lie in series. | An interior room can have two internal portals and no exterior mouth. The full chain is a measurement on the Channel. | Use [`include_chamber_chain=True`](reading_topography.md#read-several-chambers-in-order) for the ordered rooms, volume contributions and shared areas. |
+| Several chambers can lie in series. | Measure them on the Channel, then register the complete chain if you need individual IDs. | Use [`include_chamber_chain=True`](reading_topography.md#read-several-chambers-in-order) for volume contributions and shared areas. Use [chamber IDs](../benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers) for atom contacts. |
 | A localized wall pass can join two basins. | The same two atoms limit the event and bound the connected gap, with positive wall area on the incident wet regions. | Call [`infer_feature_wall_separators`](reading_topography.md#find-the-wall-from-two-basin-tracks) with the basin tracks and look for wall-pass motifs on a resolved wall. |
 | A proposed section could block a passage or leave a bypass. | The [paired side arms](../benchlab/synthetic/curved_tube_120/section_partition.md#blind-and-rejoining-arms) retain the other free patches of the same plane. | Call [`get_feature_section_partition`](reading_topography.md#does-a-physical-section-separate-the-passage) to inspect connected pieces, openings and optional clipped volumes. |
 | Several cuts can support different chamber extents. | The common volume belongs to every admitted alternative. The disputed volume depends on the choice of windows. | Use [`evaluate_feature_chamber`](reading_topography.md#how-much-of-a-chamber-is-shared-by-several-cuts) on the captured Channel. |

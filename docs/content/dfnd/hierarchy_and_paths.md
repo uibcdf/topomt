@@ -334,6 +334,14 @@ the cut without using the ocean as a shortcut. Opening incidence and
 optional volume bounds refer to the original captured parent. A local
 narrowing may support several valid section locations.
 
+To measure one crossing, request `include_portal_area=True`. DFND
+integrates the free area inside the plane's hull polygon and returns
+the bounds for the connected patch containing the station. This
+measurement uses the captured probe radius. It is independent of
+whether another patch provides a bypass and of which way the plane
+normal points. Comparing consecutive sections also requires a
+direction of travel and a distance between stations.
+
 The [joint section query](../user/reading_topography.md#what-space-do-several-sections-delimit-together)
 arranges several planes into convex sectors and matches every interface
 fragment to its original free planar patch. An accepted path can avoid
@@ -365,11 +373,15 @@ shows why two throats with the same closure radius need distinct
 incidences. A bypass or an uncertain assignment leaves the entire
 chain unreported and supplies a reason.
 
-Native motifs can be read on the parent result. For matched-ring channels,
-the [certified chamber registration](../user/reading_topography.md#register-the-chambers-within-the-channel)
-requires a positive-area interior portal and two connected one-sided regions.
-Each must contain a verified core and retain its own original terminal Mouth.
-The `part_of` relation records the captured geometry for each region.
+Native motifs can be read on the parent result.
+[Registering the chain](../user/reading_topography.md#register-every-room-in-a-chain)
+requires a registered Mouth at each end. Each chamber has one `part_of`
+relation to the Channel. It records one oriented portal at either end
+of the chain and two for each interior chamber. Adjacent chambers share
+the same free section and retain opposite sides. Each interior support
+is the intersection of the parent with both oriented half-spaces.
+The [two-chamber operation](../user/reading_topography.md#register-the-chambers-within-the-channel)
+remains available for a single throat and returns the same two IDs.
 
 Historical hierarchy toys provide engineering evidence for these descriptors.
 They are not automatically new qualified BenchLab cases or a guarantee of

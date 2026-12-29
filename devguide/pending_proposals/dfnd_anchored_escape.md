@@ -554,5 +554,82 @@ distinguishes a station measurement from a continuous run,
 and follows the roof detour to its original registered mouth.
 The trial has separate rejection controls for an independent
 capture with the same result key and a reprobe of the same
-source. A decision about the public API and any catalogue
-promotion still needs maintainer review.
+source. The December 28 review below sets the interpretation to
+test before adopting an API or promoting additional findings.
+
+## Local fit, optimal escape and opening ownership on 27 December 2026
+
+The [shape and escape study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+qualifies the first two controls above. The shallow step has a
+10.9375 Å span where an inclined path reaches the local fit limit.
+Vertical obstruction alone would suggest trapping at 3.90 Å.
+The gap and a point in the cleft candidate also have equal fit and
+escape limits despite vertical obstruction at 4.39 Å.
+
+On a neighboring line the four positions halfway between lattice
+columns tell a different story. The excess of local fit over best
+escape peaks at 0.03792 Å. A probe of 4.58 Å is trapped over a
+combined 0.69058 Å, all within the cleft candidate. The transition
+cut, whose local shape remains unresolved, gives exactly the same
+intervals. A difference in shape evidence can therefore coexist
+with identical limits along the measured line.
+
+The finite topology check matched the component and patch assignments
+at all 14 cuts. At 4.55 Å both controls have eight mouths, but
+only four can be reached from those midpoints in the stepped model.
+At 4.625 Å both sampled lines are excluded. Seven and eight voids
+remain elsewhere in the respective systems. A reader needs the
+position, probe radius, parent and its own reachable openings to
+interpret an access result. Keep these observations separate from
+the original shape assessment, its extent and its uncertainty.
+
+## Four controls ready for review on 27 December 2026
+
+The [fold and roof study](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md)
+closes the two remaining comparisons. At each point of the folded
+line, a normal path to the carrier attains the fit bound. At 1.58 Å
+two free intervals on this line communicate off the line. In the
+covered groove, all straight exits from the displaced station fail
+at 1.40 Å, while a bent route attains the station's fit bound.
+Both supports therefore have zero gap between fit and optimal
+escape. The fold still lacks width evidence. One station under
+the roof still cannot establish local shape over a finite span.
+
+The roof follow-up separates an excluded station from two positions
+that change from open to enclosed. At 1.52 Å the complete independent
+region and exterior inventory agrees with the two Voids, one Pocket
+and one Mouth. Keep the interior point below that mouth as a separate
+exclusion control. The floor limits fit there to 1.47410 Å.
+
+Retain local dimensions and uncertainty on their actual
+support and attach access results to the tested position, radius and
+parent. A usable detour bounds optimal escape from below. Explicitly
+record whether the fit bound or another independent upper bound
+matches it. The [implementation checkpoint](../DFND/notebook_laboratory_checkpoint.md#27-december-2026-four-controls-for-local-shape-and-access)
+records the replays, timings and scope.
+
+## Decision on 28 December 2026
+
+The maintainer agreed that a `Groove` or `Cleft` can stand alone
+or be part of a larger finding. Treat the wet component as the source
+for that decision. The [hierarchy study](../DFND/wet_morphology_hierarchy.md)
+asks when the whole region can take a local name, when a pocket
+organizes the access through a groove and when neither part dominates.
+Keep this proposal partial. The four controls justify separating
+access from shape. They do not qualify a dominance rule or child IDs.
+
+## Strip coverage on 28 December 2026
+
+The [wide cut, narrow cut and well](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+retain one region and one exterior opening per capture. At 1.4 and
+1.6 Å both end witnesses still reach the roof beyond each extended
+strip. The measured wall shape has limited support even when the
+span captures most of the volume. Both ends and the middle remain
+incident on the same aperture after the original two cuts.
+
+Next compare the fate of each matched-well position with the open,
+enclosed and lost fractions of its original feature. Keep a lost
+position distinct from a surviving enclosed descendant elsewhere.
+The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-whole-and-local-shapes)
+records the comparisons and the separate test of the internal shelf
+entrance. The proposal stays partial.

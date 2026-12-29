@@ -4,6 +4,7 @@ from collections.abc import Mapping
 
 from topomt._private.smonitor import ArgumentError
 
+from .capacity_motifs import _flag
 from .digest import arg_digest
 from .probe_access import _position
 from .shore_areas import _feature, _Reader
@@ -25,17 +26,6 @@ def _normal(value, caller=None):
         raise ArgumentError(
             arg_name='normal', value=value, caller=caller, reason=str(exc)
         ) from exc
-
-
-def _volumes(value, caller=None):
-    if type(value) is bool:
-        return value
-    raise ArgumentError(
-        arg_name='include_volumes',
-        value=value,
-        caller=caller,
-        reason='Expected a boolean.',
-    )
 
 
 def _sections(value, caller=None):
@@ -93,7 +83,8 @@ ARGUMENT_DIGESTERS = {
     'center': _position('center'),
     'position': _position('position'),
     'normal': _normal,
-    'include_volumes': _volumes,
+    'include_volumes': _flag('include_volumes'),
+    'include_portal_area': _flag('include_portal_area'),
     'sections': _sections,
     'alternatives': _alternatives,
     'window_alternatives': _window_alternatives,

@@ -78,8 +78,9 @@ def _wall_patches(topo, feature, indices, source_id):
     joins: set[tuple[int, int]] = set()
     planes, hull = _hull(network, atlas)
     if clip is not None:
-        planes = (*planes, clip)
-        hull = solid_clip(hull, clip)
+        planes = (*planes, *clip)
+        for constraint in clip:
+            hull = solid_clip(hull, constraint)
     for i, faces in _cells(atlas, hull, sites=(local[a] for a in indices)):
         groups, labels, facets, areas = _pieces(atlas, i, faces, planes)
         ids = {}

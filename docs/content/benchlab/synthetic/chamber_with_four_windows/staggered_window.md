@@ -62,6 +62,10 @@ trends **without choosing a point inside the interval**. This comparison
 uses areas alone. It requires three consecutive interior minima and
 keeps uncertain comparisons unresolved.
 
+Do these arms already look different just past the central window?
+The [two-scale comparison](arm_area.md) measures the connected
+crossing at each station and keeps all four possible chamber cuts.
+
 ## What would each boundary assign to the chamber?
 
 We kept the west, north and south cuts fixed. For the east cut we
@@ -189,4 +193,5 @@ python -m pytest --receptor=llm tests/test_staggered_window.py
 :hidden:
 
 staggered_window_protocol
+arm_area
 ```

@@ -391,6 +391,17 @@ public support and invariants. Passing raw motif dictionaries through dynamic
 attributes is not that promotion contract. Add feature classes only when their
 invariants or behavior justify them; adjectives do not require subclasses.
 
+The [wet morphology decision](DFND/wet_morphology_hierarchy.md) separates
+the type of a finding from its role in a particular result. A `Groove`
+or `Cleft` can describe the whole region. A localized groove along
+the approach to a pocket may instead be a part of that larger finding.
+In the latter case preserve the distinction between the whole support
+and the interior beyond a constriction. A `part_of` relation requires
+evidence of containment in the selected parent. Access alone cannot
+establish it. Preserve peer findings or unresolved alternatives where
+the evidence cannot select a principal finding. General recognition
+of these roles remains under study.
+
 For example, a **chamber window** in BenchLab specifies the internal
 transition from chamber to arm. A **throat** describes narrowing.
 Assigning both roles to one support requires evidence for each.
@@ -443,7 +454,7 @@ identity and a validated spatial relation.
 
 The [spatial support query](topography_spatial_support.md) identifies the
 captured probe-center region of a strict DFND feature and the free patch
-support of its Mouths. The two certified axial chambers carry individual
+support of its Mouths. Certified axial chambers carry individual
 references in their parent's context even when they share underlying
 wet-region contributions.
 
@@ -530,9 +541,11 @@ distinct namespaces. Their endpoint arity and direction are part of the kind.
 
 Certified axial registration is the first public containment path. Each
 `Chamber` has one `part_of` relation directed to its captured `Channel` and
-an individual clipped support. The relation retains the original exterior
-Mouth, its opening, and the positive-area interior portal as evidence. Both
-endpoints share a source occurrence, frame, subdivision and probe query.
+an individual clipped support. A terminal relation retains the original exterior
+Mouth, its opening and the positive-area interior portal. An interior room
+has two oriented portals and zero exterior incidences. Consecutive rooms
+record opposite sides of one physical portal. Both endpoints of each
+containment share a source occurrence, frame, subdivision and probe query.
 The [registration contract](DFND/registered_axial_chambers.md) defines
 admission and registry lifecycle for this scope.
 
@@ -603,7 +616,7 @@ contacts on a strict wet parent or certified axial chamber. Parent
 occupancy uses whole carriers. Its denominator may overlap that of
 another wet feature. Pass `allow_shared_carriers=False` to decline
 that calculation. Chamber occupancy clips the two integrals by the
-recorded half-space and always requires unshared parent carriers.
+recorded half-spaces and always requires unshared parent carriers.
 A prepared evaluator freezes its original occurrence, wall, relation
 and optional reference bounds. Reuse requires the same reference.
 The [buried sites](DFND/resident_pose_evaluation.md#what-the-tube-measures)

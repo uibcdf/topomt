@@ -19,7 +19,24 @@ from topomt.topography.relations import InterfaceRealization
 from topomt.topography.Topography import Topography
 
 
+def section_query(topo: Topography, station: Any) -> None:
+    section = topo.get_feature_section_partition(
+        'CHA-1', station, (1, 0, 0), include_portal_area=True
+    )
+    if section['selected_portal'] is not None:
+        patch = section['portals'][section['selected_portal']]
+        assert_type(patch['area_interval'], tuple[Any, Any])
+        assert_type(patch['area_status'], Literal['bounded', 'unresolved'])
+
+
 def public_queries(topo: Topography, grouping: str | None, identifiers: bool) -> None:
+    ids = topo.register_axial_chamber_chain('CHA-1')
+    assert_type(ids, tuple[str, ...])
+    for relation in topo.get_part_of_relations(ids[0]):
+        assert_type(relation.mouth_id, str | None)
+        for incidence in relation.portals:
+            assert_type(incidence.side, Literal['negative', 'positive'])
+            assert_type(incidence.area_interval_nm2, tuple[float, float])
     chain = topo.get_feature_axial_capacity('CHA-1', include_chamber_chain=True)[
         'chamber_chain'
     ]

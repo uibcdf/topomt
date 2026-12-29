@@ -52,6 +52,283 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+The [27 December T-Ruxy audit](truxy_performance_audit_2026_12_27.md)
+records the isolated eight- and ten-patch replays, the ordered section
+experiment and the next native calculation to evaluate. The default
+provider, production code and study sequence below remain unchanged.
+
+### 28 December 2026 whole and local shapes
+
+The maintainer reviewed the four outcomes below. The agreed
+[direction and study order](wet_morphology_hierarchy.md) for
+[delivery 2](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+allow a `Groove` or `Cleft` to describe a whole finding or a
+localized part. One wet component may also support peer findings.
+The distinction between a principal pocket and a lateral recess
+remains a hypothesis to test. Preserve competing interpretations.
+
+**First comparison completed under [#178](../pending_proposals/dfnd_anchored_escape.md#strip-coverage-on-28-december-2026).**
+The [protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage_protocol.md)
+was fixed at `22fb55c8`. The [results](../../docs/content/benchlab/synthetic/wet_morphology_controls/strip_coverage.md)
+separate a clear rectangular core, other free space in the same
+span and two ends. At 1.4 Å both extended long spans account for
+98.4% of center volume to the displayed precision. Their cores
+account for 91.6% and 87.8%. The well reaches 92.1% in span yet
+has no preferred horizontal axis. Both probes keep the wide groove
+and narrow cleft candidates local, leaving the well unresolved.
+Each extended span misses free volume and aperture at both ends.
+These development controls supply no dominance threshold.
+
+Each of the six SciPy/Qhull inputs has one strict wet component,
+one aperture and the original `POC-1` and `MOU-1` within its capture.
+Python and Rust agree on result and graph keys, dry counts, end
+assignments and measured intervals. Blocking both original sections
+separates three parts, each incident on the same original aperture.
+Independent lattice bounds (`26557567`) cover the comparison of the
+public totals and the three volumes (`c35bbbe0`). The finite validator
+(`99d6c991`) checks the unsplit topology on an equivalent trimmed
+domain, including 24 positions across the six inputs. Only the
+lattice reference measures the extended fractions.
+
+| Geometry | Full sites | Validator sites | Dry cells per cut | Paired replay (s) | Topology (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wide | 590 | 183 | 1905 | 253.03 | 126.60 |
+| Narrow | 678 | 145 | 2456 | 150.73 | 75.42 |
+| Compact | 450 | 57 | 1681 | 69.32 | 33.35 |
+
+These are single-worker verification costs on Ixtlilton in
+`MolI_dev@3.14`. Each paired replay includes both radii and both
+backends with measurements and checks. Topology covers both radii.
+The narrow topology run was interrupted and repeated successfully.
+Peak RSS across successful replays was 275,244 KiB and across the
+topology checks 173,684 KiB. The shared lattice reference took
+21.11 s and 187,116 KiB. Built the strict clipping library offline
+from the locked sources with one release codegen unit and
+`extension-module`, SHA-256
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+The [documentation check](documentation_checkpoint.md#strip-coverage-2026-12-28)
+records test and build scope. Public behavior and delivery counts
+are unchanged.
+
+**Next under #178.** Combine the existing [matched-well anchors](../../docs/content/benchlab/synthetic/matched_well_collar/index.md)
+with the [original volume balance](../../docs/content/benchlab/synthetic/matched_well_collar/volume_partition.md).
+For each anchor record whether it fits, which descendant owns it
+and which exterior openings it reaches. Compare its state with
+the open, enclosed and lost fractions of the starting support.
+Then use the [shelf controls](../../docs/content/benchlab/synthetic/surface_shelf_to_core/index.md)
+to distinguish a supplied internal entrance from a hull mouth.
+Check bypass and distinguish unrestricted access from an approach
+within the wall layer before interpreting which part governs entry.
+
+### 27 December 2026 four controls for local shape and access
+
+Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+has reached the [four-control review](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_escape.md#what-do-the-four-controls-tell-us)
+under [#178](../pending_proposals/dfnd_anchored_escape.md). The
+stepped floor and transition below share a trapping profile despite
+different shape evidence. The two further controls resolve whether
+partial obstruction implies trapping.
+
+* **Folded corner.** At 1.58 Å the line admits two disjoint
+  intervals. A checked internal detour connects them in the same
+  Pocket. A normal exit attains the fit bound everywhere on that
+  line. The transverse width remains unresolved.
+* **Partial roof.** At 1.40 Å every straight exit from the displaced
+  station is blocked. A bent path attains its fit bound. Two other
+  positions share a Pocket at 1.44 Å and occupy different Voids at
+  1.52 Å. A full independent enumeration with 252 atoms at 1.52 Å
+  recovers those two closed regions, one open region and its only
+  mouth. The displaced station alone cannot establish shape extent.
+
+**Review scope.** The [28 December decision](#28-december-2026-whole-and-local-shapes)
+sets the next test before exposing a shape reader or assigning local names.
+The proposed record keeps the measured extent, the original parent,
+the probe radius and each position's own fit, paths and reachable
+mouths. Keep mixed and unresolved results. A common trapping profile
+cannot select a shape. Retain the held-out family review, dry and
+mixed controls and the [synthetic coverage review](wet_feature_delivery.md#coverage-matrix)
+before new protein studies and third-party comparisons. No changes to
+runtime behavior, the public API or completed delivery counts.
+
+**Reproduction.** [Protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/fold_and_roof_protocol.md)
+`5d7e2556`, [independent bounds](../../devtools/benchlab/fold_roof_reference.py)
+`5bbf499a` and [paired replay](../../devtools/benchlab/fold_roof_replay.py)
+`7aacb924`. SciPy/Qhull, shared faces, positive-area dry adjacency,
+minimum size zero, one worker in `MolI_dev@3.14`. Ten pairs matched
+on result, wet and dry keys, dry cell counts, public families, routes
+and 42 readings per backend. The strict Rust clipper was built offline
+from the locked recipe in private scratch. Its SHA-256 was
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+
+The extra voids prompted [a separate protocol](../../docs/content/benchlab/synthetic/wet_morphology_controls/roof_voids_protocol.md)
+`9b06921d` before inspecting their support. The first follow-up run
+incorrectly expected the point below the opening to remain free.
+The floor excludes it above 1.47410 Å. [Follow-up](../../devtools/benchlab/roof_voids.py)
+`27940c83` keeps that point and uses its original hull projection to
+identify the mouth. Independent verification matched all three parents
+and the mouth. The other nine cuts have geometric controls at the
+declared supports. They do not carry that full-inventory guarantee.
+
+| Serial check including its own verification | Wall seconds | Peak RSS in KiB |
+| --- | ---: | ---: |
+| Continuous bounds and position predictions | 7.68 | 168,976 |
+| Ten pairs of strict captures with public reads | 60.21 | 237,800 |
+| Two roof cuts with independent topology at 1.52 Å | 156.58 | 202,780 |
+
+The focused nine-file panel passed 40 tests. Ruff and formatting
+passed across the checkout, as did the Topography and seven-file
+type checks. See the [offline site check](documentation_checkpoint.md#folded-corner-and-partial-roof-2026-12-27).
+Full-suite, remote CI and deployment evidence remain separate.
+
+### 27 December 2026 local shape and escape on two open cuts
+
+Delivery 2 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+is active under [#178](../pending_proposals/dfnd_anchored_escape.md).
+The [stepped floor and transition](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)
+start as one Pocket with one Mouth each. On the step an inclined
+exit survives vertical blockage on the shallow line. Farther
+along, the deep line and the unresolved transition share a
+trapping profile. At 4.55 Å all four midpoints reach four
+mouths on the step and eight on the transition. At 4.58 Å each
+has a different void. At 4.625 Å the line has lost fit while
+seven and eight whole-system voids remain. The public catalogue,
+API, DFND policies and plan counters above are unchanged.
+
+The [four-control review](#27-december-2026-four-controls-for-local-shape-and-access)
+adds the folded and partly covered cases at their saved positions.
+
+**Evidence and replay.** Predictions `169d3557` and `ae0e1795`,
+[continuous bounds](../../devtools/benchlab/shape_escape_reference.py)
+`1d6c3726`, full-inventory follow-up `6c4410ce` after observing
+seven voids on the step. The [strict replay](../../devtools/benchlab/shape_escape_replay.py)
+`5a8ee3e3` uses all atoms, one SciPy/Qhull mesh per system, strict
+shared faces, positive-area dry adjacency and zero minimum size.
+On Ixtlilton in `MolI_dev@3.14` the locked offline Rust companion
+had SHA-256 `5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+The 28 Python and Rust captures agreed on recorded wet and dry
+signatures, public families and anchored measurements. The
+[independent check](../../devtools/benchlab/shape_escape_topology.py)
+`f810cc47` matched all 14 finite region and mouth assignments
+using the covered-slab proof and checked power cells. It verifies
+the center topology. The separate backend check covers the dry graph.
+
+| Serial run including its checks | Stepped floor | Transition |
+| --- | ---: | ---: |
+| Both strict backends, seven radii each | 78.26 s, 275,372 KiB | 72.22 s, 272,712 KiB |
+| Independent topology and mouth comparison | 66.19 s, 266,368 KiB | 72.22 s, 268,264 KiB |
+
+Times are wall time and memory is peak RSS with one idle-priority
+CPU and a 3 GiB address limit. The directed panel passed 48 tests
+plus the [figure check](../../tests/test_shape_escape_replay.py).
+Repository Ruff, format, bounded Topography mypy, focused typing
+and [the site check](documentation_checkpoint.md#shape-and-escape-2026-12-27)
+passed. Full-suite, installation and remote CI qualification remain
+separate.
+
+**Coordination.** The [latest #198 trial](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-19193)
+offers `bounds.bundle` at `12e5e6a3` on top of the optional power
+rows experiment. Keep it separate from the planar sign and anchor
+reuse trials. This study uses the reference configuration.
+
+### 27 December 2026 area changes towards a channel outlet
+
+Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+now has a [two-scale arm comparison](../../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md)
+under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+The [section query](physical_section_partition.md) in `d040496f`
+accepts `include_portal_area=True`. Keep the step and direction
+with each difference. A local minimum at 12.5 Å occurs on both
+arms. At 15 Å the next window contracts on one arm and reopens
+on the other. Both retain the four public Chamber extents and
+15.47178 Å³ of disputed volume. Preserve this ambiguity under
+[#38](https://git.uibcdf.org/MolI/topomt/issues/38). The catalogue,
+default detection and the two plan counters above are unchanged.
+
+The [local shape comparison](#27-december-2026-local-shape-and-escape-on-two-open-cuts)
+continues with delivery 2. Revisit nonaxial child admission only with
+independent support for choosing among the measured boundaries.
+
+**Verification.** Protocol `9e7c0585`, independent area reference
+`8fcfac60`, [paired replay](../../devtools/benchlab/arm_area_readback.py)
+`85c73bbe`, [worked example](documentation_checkpoint.md#areas-on-a-selected-section-2026-12-27)
+`9d6450b8`. In `MolI_dev@3.14` on Ixtlilton, use SciPy/Qhull and
+the locked offline Rust companion identified in the serial study
+below. The 128 public section queries and four Chamber evaluations
+took 108.34 s together, with 203,184 KiB peak RSS on one idle-priority
+CPU and a 3 GiB address limit. This includes reference checks and
+graph comparisons. The section, arm, aperture and axial panel passed
+91 tests. The executed reader, DFND book, registration and Chamber
+evaluation panel passed 29 and the figure check passed separately.
+Repository Ruff and format checks, bounded Topography mypy and
+focused typing checks passed. Full-suite, installed distribution and
+remote CI checks remain separate.
+
+**Coordination.** The [new #198 report](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-18790)
+offers an optional `--power-rows` recipe against `05884718`. Keep
+the reference pin unchanged. Review the candidate separately from
+the planar sign experiment and the [#201 reuse changes](https://git.uibcdf.org/MolI/topomt/issues/201#issuecomment-17910).
+The submitted performance measurements belong to their authors.
+
+### 27 December 2026 registered rooms, walls and occupancy
+
+Deliveries 1 and 3 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
+now reach a full [registered axial sequence](registered_axial_chambers.md#registering-the-complete-chain)
+under [#38](https://git.uibcdf.org/MolI/topomt/issues/38). The
+[protocol](../../docs/content/benchlab/synthetic/two_chamber_tube/serial_registration_protocol.md)
+was fixed in `08fb67ad` and the independent per-atom reference in
+`a4d81915`. The implementation is `76c661cf`. The [worked example](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md#which-atoms-line-the-two-interior-chambers)
+and [reader](../../docs/content/user/reading_topography.md#register-every-room-in-a-chain)
+are in `ae11f54b`. No new catalog system or change in default detection.
+
+Use `register_axial_chamber_chain` for a certified sequence, or keep
+the read-only query below. Controls now span two, three and four
+chambers. On the five-ring Channel the middle two rooms share atoms
+8–11 and portal 1. Each has a second portal and no original Mouth.
+Adding twelve buried sites preserves the independent per-site area
+checks. A ball centered at portal 1 occupies the two middle chambers
+equally. Keep the denominator of this pose measurement separate from
+the chamber volume for the probe center.
+
+The [subsequent comparison](#27-december-2026-area-changes-towards-a-channel-outlet)
+tested the direction of area change on the staggered arms and
+retained all four extents.
+
+**Verification.** Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU,
+one numerical thread and a 3 GiB address limit. SciPy/Qhull provided
+the mesh. The isolated Rust clipping companion built offline from
+the locked source had SHA-256
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+With both backends available, the serial reference, geometry,
+registration, pair and chain panel passed 52 tests (215,876 KiB peak
+RSS). The wall, pose, rectangular and pair panel passed 70 (312,476
+KiB). After hardening the terminal side check, the reader, DFND book,
+staggered alternatives and registration panel passed 57 (427,280 KiB).
+These selections overlap. A trusted pair and pose evaluator saved
+before the code change preserved their IDs and occupancy on reload.
+Repository Ruff and format, bounded Topography mypy, the focused
+13-file type check, both indexes and 17 report checks passed. See the
+[documentation checks](documentation_checkpoint.md#registered-serial-chambers-2026-12-27).
+The full suite, installed distribution and remote CI remain separate.
+Removed the task's isolated checkout, compiler outputs, temporary site
+and test caches. Verified that its scratch directory was gone.
+
+**Other work received on Forgejo**
+
+- [#201](https://git.uibcdf.org/MolI/topomt/issues/201#issuecomment-17910)
+  has separate reuse and hull changes in
+  `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-anchor-reuse-2026-12-27/`.
+  Both patch digests matched `SHA256SUMS`. Patch 01 applied in an
+  isolated clone of `ae11f54b`. Patch 02 requires 01 and passed the
+  applicability check in that order. Review 01 first. Preserve the
+  exact anchor choices and attribution within each provider. The
+  submitted timing evidence belongs to `24852ac7`. No switch of mesh
+  provider or new protein characterization is needed for this review.
+- [#51](../packaging_and_environments.md#published-policy-review-on-27-december-2026)
+  passed isolated administrative checks. Reserve owner validation
+  for an authorized site turn. [#74](../pending_proposals/track_python_matrix_evidence.md#clean-source-and-generated-versions-on-27-december-2026)
+  reproduces different source and installed versions. Preserve the
+  tested SHA and use a separate clean checkout for release checks.
+
 ### 27 December 2026 four rooms on one Channel
 
 Delivery 1 of the [static route](../topography_implementation_route.md#delivery-evidence-and-transition-to-proteins)
@@ -73,22 +350,8 @@ and areas, with all contributions conserved by original wet region.
 Reversing input order with source IDs retained preserves the physical
 assignments. A local part ID has no independent registry lifetime.
 
-**Next, in order.**
-
-1. Review [the containment decision](registered_axial_chambers.md#proposed-extension-for-review)
-   under [#38](https://git.uibcdf.org/MolI/topomt/issues/38)
-   with the maintainer before changing the registration API.
-   A middle chamber requires two oriented half-spaces and no original
-   Mouth. Keep the single-throat contract. Test identity, all-or-none
-   registration and per-room wall and contactable atom roles on
-   both sides of every portal before widening admission.
-2. Retain the [staggered controls](#27-december-2026-staggered-walls-and-competing-chamber-extents)
-   for competing nonaxial extents. Review the direction of area
-   change separately as an arm descriptor. The axial rule alone
-   cannot assign a general subpocket or a branched chamber.
-3. Continue the held-out wet family review, dry and mixed checks and
-   synthetic inventory reconciliation before new protein studies and
-   third-party comparisons. The two plan counters above are unchanged.
+The [registration delivery](#27-december-2026-registered-rooms-walls-and-occupancy)
+above completes the follow-up on two-portal axial rooms.
 
 **Checks.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one idle-priority
 CPU, one numerical thread, 3 GiB address limit. The reference took
@@ -125,8 +388,8 @@ as its witnesses. The public replay of the two staggered arms matched
 all four frozen alternatives on each backend.
 
 The [serial measurement](#27-december-2026-four-rooms-on-one-channel)
-now covers the follow-up on the parent. The registration review is
-still pending.
+now covers the follow-up on the parent. The [explicit registration](registered_axial_chambers.md#registering-the-complete-chain)
+also admits both three-room controls as complete chains.
 
 **Local evidence.** Ixtlilton, `MolI_dev@3.14`, SciPy/Qhull, one
 idle-priority CPU, one numerical thread and 3 GiB address limit.

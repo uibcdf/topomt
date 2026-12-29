@@ -15,7 +15,7 @@ from .core.probe_regions import ProbeAtlas, dot, height, sub
 from .core.region_volume import _free_carrier_volume
 from .core.region_walls import _cuts_ball
 from .core.section_partition import _clipped_free_carrier_volume, _clipped_solid
-from .feature_axial_chambers import _chamber_plane
+from .feature_axial_chambers import _chamber_plane, _lattice_cuts
 from .feature_axial_throat import _steric_atoms
 from .feature_volume import _outward, _wet_carriers
 from .identity import _digest
@@ -71,7 +71,7 @@ def _reaches(atlas, ids, atoms, clip):
         for face, plane in atlas.planes(ids).items()
     ]
     if clip is not None:
-        vertices, facets = _clipped_solid(facets, (clip,))
+        vertices, facets = _clipped_solid(facets, clip)
         if not vertices:
             raise ArithmeticError('A split carrier has lost its chamber portion')
     return any(_cuts_ball(atlas, i, vertices, facets) for i in atoms)
@@ -89,7 +89,15 @@ class _Carrier:
 class _Domain:
     carriers: tuple[_Carrier, ...]
     shared: tuple[int, ...]
-    plane_nm: tuple[tuple[int, ...], int] | None
+    planes_nm: tuple[tuple[tuple[int, ...], int], ...]
+
+    def __setstate__(self, state):
+        # Evaluators captured before serial registration stored one optional cut.
+        if 'plane_nm' in state:
+            plane = state.pop('plane_nm')
+            state['planes_nm'] = () if plane is None else (plane,)
+        for field, value in state.items():
+            object.__setattr__(self, field, value)
 
 
 @dataclass(frozen=True)
@@ -111,12 +119,6 @@ class _PoseReference:
     source_attribution: dict[str, Any] | None
 
 
-def _lattice_cut(plane_nm, atlas):
-    if plane_nm is None:
-        return None
-    return plane_nm[0], plane_nm[1] * atlas.scale
-
-
 def _empty(atlas, ids, clip):
     if clip is None:
         return _free_carrier_volume(atlas, ids)
@@ -136,28 +138,34 @@ def _prepare_domain(data, wall, allow_shared):
     shared = tuple(
         tid for tid, _, _, members in rows if not selected.issuperset(members)
     )
-    plane_nm = _chamber_plane(wall['part_of']) if 'part_of' in wall else None
-    if shared and (not allow_shared or plane_nm is not None):
+    planes_nm = (
+        tuple(_chamber_plane(p) for p in wall['part_of'].portals)
+        if 'part_of' in wall
+        else ()
+    )
+    if shared and (not allow_shared or planes_nm):
         return dict(
             status='unsupported',
             reason='shared_resident_carriers',
             shared_tetrahedron_ids=shared,
         )
     reference = ProbeAtlas(network.atom_coords, network.atom_radii, 0)
-    plane = _lattice_cut(plane_nm, reference)
+    cuts = _lattice_cuts(planes_nm, reference)
     carriers = []
     for tid, ids, _, _ in rows:
         split = False
-        if plane is not None:
-            distances = [height(plane, reference.xyz[i]) for i in ids]
-            if min(distances) >= 0:
+        if cuts is not None:
+            distances = [
+                [height(plane, reference.xyz[i]) for i in ids] for plane in cuts
+            ]
+            if any(min(values) >= 0 for values in distances):
                 continue
-            split = max(distances) > 0
-        bounds = _empty(reference, ids, plane if split else None)
+            split = any(max(values) > 0 for values in distances)
+        bounds = _empty(reference, ids, cuts if split else None)
         carriers.append(_Carrier(tid, ids, split, bounds))
     if not carriers:
         raise ArithmeticError('Missing resident support on the selected side')
-    return _Domain(tuple(carriers), shared, plane_nm)
+    return _Domain(tuple(carriers), shared, planes_nm)
 
 
 def _pose_capture(topo):
@@ -220,7 +228,7 @@ def _occupancy(context, domain, coords, radii):
         [*puw.get_value(context.radii, to_unit='nm'), *radii],
         0,
     )
-    plane = _lattice_cut(domain.plane_nm, combined)
+    cuts = _lattice_cuts(domain.planes_nm, combined)
     # Coincident centers retain only the largest ball. Fully contained
     # spheres cannot remove any volume either.
     exposed = []
@@ -241,7 +249,7 @@ def _occupancy(context, domain, coords, radii):
         u, v = carrier.reference
         before_lo += u
         before_hi += v
-        clip = plane if carrier.split else None
+        clip = cuts if carrier.split else None
         if v and exposed and _reaches(combined, carrier.ids, exposed, clip):
             changed = True
             u, v = _empty(combined, carrier.ids, clip)
@@ -250,7 +258,7 @@ def _occupancy(context, domain, coords, radii):
     return dict(
         status='computed',
         method='resident_carrier_power_flux_v1'
-        if plane is None
+        if cuts is None
         else 'axial_chamber_power_flux_v1',
         tetrahedron_ids=tuple(c.tid for c in domain.carriers),
         clipped_tetrahedron_ids=tuple(c.tid for c in domain.carriers if c.split),

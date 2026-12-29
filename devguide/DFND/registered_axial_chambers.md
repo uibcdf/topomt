@@ -11,15 +11,16 @@ This delivery covers the axial containment slice of
 the two measured motifs. `register_axial_chambers(feature_id)` explicitly admits
 both as `Chamber` features when the channel supplies one certified throat, two
 connected clipped supports and one distinct original Mouth on each side.
+For two or more rooms use [registration of the complete chain](#registering-the-complete-chain).
 The registration reads the evidence from the current capture and accepts no
 caller-supplied support references. Positive chamber volume and portal area
 are part of the certificate. The original atom inventory, wet and dry graphs,
 and native feature classification are independent of this operation.
 
 `PartOf` is an immutable record from the registered chamber to its captured
-channel. It keeps the child, parent and opening supports, the physical mouth and
-portal incidence, the cut and a core witness. Its volume and area intervals use
-explicit nm³ and nm². The original Mouth is provenance of exterior incidence.
+channel. It keeps the child and parent supports, oriented portals and a core
+witness. Terminal records also carry their opening support and original Mouth.
+Volume and area intervals use explicit nm³ and nm².
 `get_part_of_relations` finds the record from the chamber, channel or original
 Mouth. The legacy point and boundary links remain available from `parents_of`
 and `children_of`.
@@ -41,19 +42,20 @@ chambers is rejected until those dependants have been removed.
 [#180](https://git.uibcdf.org/MolI/topomt/issues/180).** A registered
 chamber can be passed to `get_feature_wall_areas` or
 `get_feature_atom_contacts` at its original probe. The returned
-`part_of` relation identifies the child, channel, cut and incident Mouth.
+`part_of` relation identifies the child, channel, oriented cuts and any
+original terminal Mouth.
 The channel keeps its component key and original local region IDs.
 An unregistered alternative remains an evaluation on its parent.
 
 Check the occurrence, mesh, probe, result key and registered supports before
-using the half-space. Recompute its reduced key in nm and convert the offset
-to lattice units. Intersect each solid power cell of a wet carrier with that
-closed half-space, dropping intersections of zero volume. A strictly free
+using the half-spaces. Recompute the support key in nm and convert each
+offset to lattice units. Intersect each solid power cell of a wet carrier
+with all closed half-spaces, dropping intersections of zero volume. A strictly free
 corner implies nearby free interior points. Conversely convex power attains
 its maximum at a vertex, so a cell without a free corner supplies no free
 volume. Label each free corner by the original wet region and select the
 channel's labels. Registration already certified one connected part on
-that side. A new cut or an unregistered chamber would need its own check.
+in the slab. A new cut or an unregistered chamber would need its own check.
 
 For the interior witness, let $q>0$ be the corner power and $s$ its
 directional derivative towards the clipped cell's vertex mean. A fraction
@@ -90,7 +92,8 @@ The shifted control breaks that symmetry.
 | Control | Accepted interpretation |
 | --- | --- |
 | [Both matched-ring meshes](axial_chamber_motifs.md) | Two admitted chambers, each with 7.92382 Å³ and one terminal opening at 2.15 Å. The free interior portal is 0.00320951 Å². The buried-atom mesh has a native region contributing volume to both disjoint halves. |
-| [Rectangular tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md) | One interior throat gives two registered children of different sizes. Tied and unequal pairs give three cores and a measured middle extent on the parent. The operation for a pair declines both. |
+| [Rectangular tubes](../../docs/content/benchlab/synthetic/two_chamber_tube/rectangular_throats.md) | One interior throat gives two registered children of different sizes. The chain operation registers three on both the tied and unequal controls. The pair operation declines both. |
+| [Five rings](../../docs/content/benchlab/synthetic/two_chamber_tube/axial_chain.md) | Four children. Two interior chambers meet at a common portal. The wall, contact and occupancy partitions recover their respective parent measures on two tessellations. |
 | [Curved tube](physical_section_partition.md#verify-against-a-separate-construction) | Three independently verified separating planes with clipped connectivity and original mouth assignment. Alternative plane locations remain visible. |
 | [Four-window chamber and returning arm](joint_physical_partition.md) | The supplied windows define a 16.55509 Å³ central volume at 0.9375 Å, verified independently. In the return control, blocking one of two portals leaves a single surviving connected piece incident on both original mouths. |
 
@@ -163,59 +166,57 @@ sector ownership, a misplaced exterior opening and uncertain positive
 measure. The order of planes in the arrangement does not select a
 preferred first join. The returned part IDs have no registry lifetime.
 
-### Proposed extension for review
+### Registering the complete chain
 
-Keep the existing two-child operation and its return contract.
-The read-only measurement now covers step 1 and the partition
-checks in steps 4 and 5. Steps 2 and 3 concern registry design.
-The outstanding acceptance checks concern the new child identities,
-their lifecycle and their physical evidence. This proposal applies
-only to the certified axial scope.
+**27 December 2026 · [#38](https://git.uibcdf.org/MolI/topomt/issues/38).**
+`register_axial_chamber_chain(feature_id)` returns the feature IDs in
+the direction of the opening chord. It registers the entire certified
+sequence on explicit request. The measurement remains available by
+itself. The pair operation and the default catalogue keep their
+previous scopes.
 
-1. Use all certified interior minima, ordered along the opening chord.
-   Cut them jointly at the captured probe. Require a simple chain
-   with one connected part per peak, one peak per part and exactly
-   one positive-area portal between each pair of consecutive parts.
-   Resolve the original terminal openings by their supports. Reject
-   extra paths, bypasses, vanished portals and partial assignments.
-2. Retain one `part_of` relation per chamber to its channel. Keep
-   exterior incidence and internal portals separate. Each terminal
-   room owns one exterior incidence and one internal portal. A middle
-   room has **zero exterior incidences and two internal portals**.
-   Both neighbors must refer to the same physical portal with opposite
-   orientations. Keep simultaneous capacity joins and their two
-   incidences independent of any ordering chosen for display.
-3. The present [PartOf record](../../topomt/topography/relations.py)
-   requires one mouth and one portal. The current
-   [clip](../../topomt/dfnd/feature_axial_chambers.py) uses a single
-   oriented half-space. A middle room needs both bounding half-spaces,
-   its connected support and its own key. Review a compatible relation
-   representation with the maintainer before changing either contract.
-4. Check conservation per wet region and for the parent, including
-   regions split across cuts. Recompute the wall patches, contactable
-   atoms and limiting contacts on each clipped support. Keep the
-   artificial section planes out of the atomic wall area. Require
-   complete readback by feature ID after rename, snapshot, source
-   reordering and unit changes. Admit all children atomically or
-   keep the measurement and reason on the parent.
-5. Replay the two four-ring controls and a further held-out chain,
-   the original two-room capture and the
-   [four competing cuts](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md).
-   Keep broader admission pending separate evidence for curved and
-   branching passages. Directional area changes alone cannot select
-   a unique boundary for those cases.
+1. [Read the joint partition](public_axial_capacity.md#ordered-rooms-at-the-captured-probe).
+   Require one connected part per peak, a unique peak in each part,
+   a simple path with positive portal areas and resolvable original
+   Mouths at the two ends. Reject uncertainty and incomplete assignment.
+2. [Prepare every relation](../../topomt/dfnd/_axial_registration.py)
+   against the same capture. Each child has one immutable
+   [PartOf](../../topomt/topography/relations.py) and one or two
+   `ChamberPortal` entries in `portals`. Parent support and local portal
+   ID identify a passage. The preceding room records its negative side,
+   the following room its positive side. Both store the same position,
+   directed chord normal and area bounds. The portal order preserves
+   distinct incidences even at a simultaneous closure.
+3. A terminal keeps the original Mouth, opening, singular portal fields
+   and single half-space key. An interior has `None` for those fields.
+   Its key binds the parent and both ordered, oriented, reduced planes.
+   The core must be strictly inside all bounds. Clipped volume, local
+   part ID and display labels play no role in this key.
+4. Validate existing records before insertion. A renamed chamber retains
+   its ID. Removing one leaves the siblings and their supports intact.
+   A later request can restore the missing chamber. A failed insertion
+   rolls back additions to this batch. The [lifecycle tests](../../tests/test_serial_chambers.py)
+   cover interrupted insertion, trusted snapshots, absent Mouths,
+   replacement of the source and the three-room controls.
+5. Use the [same supports](../../topomt/dfnd/feature_axial_chambers.py)
+   for wall areas, limiting contacts, connected patches and
+   [occupancy](resident_pose_evaluation.md#interior-chambers-in-a-series).
+   Interior support can cross several tetrahedra and a wet region can
+   contribute to several chambers. Never assign an entire crossed
+   region by its witness.
 
-**Decision to review for #38.** Prefer a single directed containment
-per child with an optional original exterior incidence and an ordered
-collection of one or two oriented portal references. Each shared portal
-needs one captured geometric identity and two opposite sides. Build
-the child support from the parent, the bounding oriented half-spaces
-and the unique connected slab. Preserve the original single half-space
-key and the existing single-portal accessors on a two-room capture.
-Use the new control to reject both artificial mouth IDs and duplicate
-containment records for an interior room. Do not persist a local part
-number as a cross-capture identifier. Decide how to expose the richer
-record before changing the singular fields or admitting more children.
+The [reserved control](../../docs/content/benchlab/synthetic/two_chamber_tube/serial_registration_protocol.md)
+precedes the [independent per-site reference](../../devtools/benchlab/serial_chamber_reference.py).
+The [geometry checks](../../tests/test_serial_chamber_geometry.py) recover
+eight wall and contactable atoms per room. Atoms 8–11 belong to the two
+interior walls. Twelve strictly buried sites leave the areas unchanged
+while changing the supporting cells. The two areas sum separately by
+atom to the parent bounds. Some limiting sites can have zero area in
+other geometries, so the two lists still have separate definitions.
+
+The [four competing cuts](../../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md)
+remain distinct alternatives on the parent. Directional area change alone
+cannot select a unique boundary for a curved or branching passage.
 
 ## Catalogue review
 
@@ -271,8 +272,8 @@ links with notebook execution off. The registration example ran from source
 and from the installed package.
 
 The full stage still requires family-level review and qualification. The
-implementation here establishes public containment for two axial chambers;
-the verified nonaxial sections retain their supplied geometry and scope.
+original pair review covers two axial chambers. The later serial checks
+are recorded above. Nonaxial sections retain their supplied geometry and scope.
 
 **Nonaxial continuation.** The
 [tested alternatives](../../docs/content/benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md)
@@ -280,7 +281,7 @@ preserve a common chamber and a measurable interval of disputed volume despite
 identical ownership and incidence. The bounded study retains each alternative
 and requires additional spatial evidence before admitting a unique child.
 
-**Pose evaluation.** A saved axial cut also defines the half-space for
+**Pose evaluation.** Saved axial cuts also define the half-spaces for
 [chamber occupancy](resident_pose_evaluation.md#what-the-tube-measures).
 Check both the chamber relation and the parent before measuring. The
 empty-volume integral uses original atomic radii. Retain the existing
