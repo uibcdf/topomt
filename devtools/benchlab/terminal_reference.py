@@ -92,10 +92,12 @@ def distal_box(model: Model, cut: F) -> Model:
     return replace(model, domain=domain, atoms=retained)
 
 
-def free_on_side(cell: dict, atom: Atom, probe: F, cut: F, direction: int) -> bool:
+def free_on_side(
+    cell: dict, atom: Atom, probe: F, cut: F, direction: int, *, axis: int = 0
+) -> bool:
     """Test the maximum squared distance at all vertices of a clipped power cell."""
     vertices = [decode_point(v) for v in cell['vertices']]
-    offsets = [direction * (p[0] - cut) for p in vertices]
+    offsets = [direction * (p[axis] - cut) for p in vertices]
     if max(offsets) <= 0:
         return False
     radius2 = (atom.radius + probe) ** 2
@@ -115,28 +117,28 @@ def free_on_side(cell: dict, atom: Atom, probe: F, cut: F, direction: int) -> bo
     return False
 
 
-def walls(model: Model, proof: dict, cut: F) -> dict:
+def walls(model: Model, proof: dict, cut: F, *, axis: int = 0) -> dict:
     """Identify positive-area expanded-sphere patches on each side of a gate."""
     indices = {}
     cells = {c['atom_id']: c for c in proof['cells']}
     for side, sign in [('course', -1), ('recess', 1)]:
         ids = []
         for atom in model.atoms:
-            x, y, z = atom.center
-            if sign * (x - cut) <= -(atom.radius + model.probe):
+            distance = sign * (atom.center[axis] - cut)
+            if distance <= -(atom.radius + model.probe):
                 continue
             cell = cells[atom.source_id]
             if not cell['free_vertices'] or not free_on_side(
-                cell, atom, model.probe, cut, sign
+                cell, atom, model.probe, cut, sign, axis=axis
             ):
                 continue
             # The center or its projection must supply a strictly inside
             # point in this atom's own cell. Strict straddling in a solid
             # cell gives a wall patch. A single tangency never suffices.
-            if sign * (x - cut) < 0:
-                p = point((cut, y, z))
+            if distance < 0:
+                p = point([cut if i == axis else v for i, v in enumerate(atom.center)])
                 if any(
-                    _squared(a.center, p) <= (cut - x) ** 2
+                    _squared(a.center, p) <= distance**2
                     for a in model.atoms
                     if a != atom
                 ):
@@ -154,9 +156,15 @@ def walls(model: Model, proof: dict, cut: F) -> dict:
 
 def reference(probe: F) -> dict:
     """Check the whole model and each independently bounded distal inventory."""
-    model = fixture('terminal', probe)
-    anchors = positions()
-    proof = topology_certificate(model)
+    return _reference(
+        fixture('terminal', probe), positions(), distal_box, axis=0, case='terminal'
+    )
+
+
+def _reference(model, anchors, crop, *, axis, case, proof=None):
+    if proof is None:
+        proof = topology_certificate(model)
+    probe = model.probe
     full, _ = _measure_with_context(model, anchors, REQUEST, proof=proof)
     opened = probe < H / 2
     loc = full['locations']
@@ -175,14 +183,17 @@ def reference(probe: F) -> dict:
             for k in ('west', 'middle', 'east')
         )
     ):
-        raise ArithmeticError(f'Unexpected terminal inventory {full}')
+        raise ArithmeticError(f'Unexpected {case} inventory {full}')
     slices = {}
     for name in PLANES if opened else ('neck',):
         gate = anchors[name]
-        cut = gate[0]
-        row = dict(x_nm=str(cut), wall_atoms=walls(model, proof, cut))
+        cut = gate[axis]
+        row = {
+            ('x_nm', 'y_nm')[axis]: str(cut),
+            'wall_atoms': walls(model, proof, cut, axis=axis),
+        }
         if opened:
-            box = distal_box(model, cut)
+            box = crop(model, cut)
             distal, _ = _measure_with_context(
                 box, dict(gate=gate, recess=anchors['recess']), REQUEST
             )
@@ -198,7 +209,7 @@ def reference(probe: F) -> dict:
             row['distal'] = distal
         slices[name] = row
     return dict(
-        schema='topomt.benchlab.terminal-reference/1',
+        schema=f'topomt.benchlab.{case}-reference/1',
         protocol_sha256=PROTOCOL,
         probe_nm=str(probe),
         full=full,
