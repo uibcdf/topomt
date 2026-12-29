@@ -1,4 +1,4 @@
-"""Replay the terminal trench on one strict SciPy/Qhull capture per radius."""
+"""Check terminal and lateral entrances on strict SciPy/Qhull captures."""
 
 import argparse
 from fractions import Fraction as F
@@ -7,7 +7,9 @@ from pathlib import Path
 from typing import Literal
 from unittest.mock import patch
 
+from devtools.benchlab import lateral_reference as lateral
 from devtools.benchlab import terminal_reference as ref
+from devtools.benchlab import trench_approach
 from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.catalog_topology import _check_public
 from devtools.benchlab.corridor_path import measure
@@ -24,7 +26,8 @@ from topomt import pyunitwizard as puw
 from topomt.dfnd import DFNDQuery, region_graph
 from topomt.dfnd.api import _topography_from_dfnd_result
 
-NORMAL = (1, 0, 0)
+GEOMETRY = {'terminal': ref, 'lateral': lateral}
+NORMALS = {'terminal': (1, 0, 0), 'lateral': (0, 1, 0)}
 DIGESTS = {
     F(12, 128): '497e30639c7b593c13142a8fea681319338013ab450e8b80100318a141d06300',
     F(14, 128): '0c98230b66291630b14e9d9a25b734a08951aede06c9375cb2b21549fa38fbe0',
@@ -33,13 +36,23 @@ DIGESTS = {
 }
 
 
-def receipt(probe: F) -> dict:
+LATERAL_DIGESTS = {
+    F(12, 128): '6937c159943bd0745b830c3124431736d8545d20dbb9a12008d45fd5bc1e623f',
+    F(14, 128): '360d8d12969feacb5addd56e02b17fda75c2e879e6a56e0965eb297c5d40bd35',
+    F(16, 128): '7a4aff872f9c692e03a184a5d3f200e33a067d97e8aa10b4f7f01ee1ddfa708d',
+    F(17, 128): '18e9e6855a25239def16f64a88f6461bc35892f65958670454e5344ddfdf3beb',
+}
+
+
+def receipt(probe: F, *, case: str = 'terminal') -> dict:
     """Read the paired replay bound to this radius and independent reference."""
-    if probe not in PROBES:
-        raise ValueError('Unregistered terminal probe')
-    row = _read(ref.CASE / f'terminal_{128 * probe}_v1.json.gz', DIGESTS[probe])
+    if probe not in PROBES or case not in GEOMETRY:
+        raise ValueError('Unregistered entrance or probe')
+    digests = DIGESTS if case == 'terminal' else LATERAL_DIGESTS
+    row = _read(ref.CASE / f'{case}_{128 * probe}_v1.json.gz', digests[probe])
     if (
-        row['reference_sha256'] != ref.DIGESTS[probe]
+        row['reference_sha256'] != GEOMETRY[case].DIGESTS[probe]
+        or row['schema'] != f'topomt.benchlab.{case}-recess/1'
         or F(row['probe_nm']) != probe
         or row['backends'] != ['python', 'rust']
     ):
@@ -96,9 +109,9 @@ def _inventory(topo, full, assignment, expected, key):
     return result
 
 
-def _locations(topo, full, parents, key, mouth, probe, backend):
+def _locations(topo, full, parents, key, mouth, probe, backend, points):
     positions = {}
-    for name, p in ref.positions().items():
+    for name, p in points.items():
         report = topo.get_probe_access_profile(_nm(p), backend=backend)
         (s,) = report['samples']
         loc = full['locations'][name]
@@ -134,9 +147,9 @@ def _locations(topo, full, parents, key, mouth, probe, backend):
     return positions
 
 
-def _routes(topo, model, fid, oid, key):
-    points = ref.positions()
-    (approach,) = approaches('terminal')
+def _routes(topo, model, fid, oid, key, case):
+    points = GEOMETRY[case].positions()
+    (approach,) = approaches(case)
     paths = dict(
         course=[points[k] for k in ('west', 'middle', 'east')], approach=approach
     )
@@ -170,6 +183,62 @@ def _routes(topo, model, fid, oid, key):
     return routes
 
 
+def _approach_checks(topo, model, case, fid, key):
+    paths = trench_approach.routes(case, model.probe)
+    rows = {}
+    for name, (path, clear) in paths.items():
+        expected = measure(model, path)
+        row = topo.get_feature_route_clearance(
+            fid, puw.quantity([list(p) for p in path], 'nm')
+        )
+        decision = ('measured', None) if clear else ('unavailable', 'blocked_route')
+        if (
+            clear != expected['clear']
+            or (row['status'], row['reason']) != decision
+            or row['result_key'] != key
+            or row['route_nm'] != expected['points_nm']
+            or row['endpoint_opening_ids'] != [[], []]
+            or not _overlap(
+                _bounds(row['capacity_interval'], 'nm'), expected['capacity_nm']
+            )
+        ):
+            raise ArithmeticError(f'Unexpected {case} approach at {name}')
+        atoms = sorted(
+            {i for p in row['limiting_positions'] for i in p['atom_indices']}
+        )
+        if clear and atoms != expected['atoms']:
+            raise ArithmeticError('The limiting atoms changed on the approach')
+        rows[name] = dict(
+            status=row['status'],
+            reason=row['reason'],
+            points_nm=row['route_nm'],
+            capacity_nm=expected['capacity_nm'],
+            limiting_atoms=atoms,
+        )
+    return rows
+
+
+def _compare_approaches(topo, model, fid, key, backend):
+    baseline = receipt(model.probe)
+    other = fixture('terminal', model.probe)
+    end, raw = _capture(other, backend)
+    state, records = _state(end, raw), end.to_records()
+    if state != baseline['state']:
+        raise ArithmeticError('The terminal control changed')
+    terminal = _approach_checks(
+        end,
+        other,
+        'terminal',
+        baseline['positions']['middle']['feature_id'],
+        state['result_key'],
+    )
+    if state != _state(end, raw) or records != end.to_records():
+        raise ArithmeticError('A route changed the terminal control')
+    return dict(
+        terminal=terminal, lateral=_approach_checks(topo, model, 'lateral', fid, key)
+    )
+
+
 def entrance(cut: dict, oid: int) -> dict:
     """Require a single patch separating the entire recess from the original exit."""
     selected = cut['selected_portal']
@@ -192,16 +261,18 @@ def entrance(cut: dict, oid: int) -> dict:
     return portal
 
 
-def _slab(topo, cut, model, side, ids, backend):
-    x = F(cut['position_nm'][0])
+def _slab(topo, cut, model, side, ids, backend, case):
+    normal = NORMALS[case]
+    axis = normal.index(1)
+    x = F(cut['position_nm'][axis])
     front = side == 'course'
-    lo, hi = (model.domain.lower[0], x) if front else (x, model.domain.upper[0])
-    station = ref.positions()['middle' if front else 'recess']
+    lo, hi = (model.domain.lower[axis], x) if front else (x, model.domain.upper[axis])
+    station = GEOMETRY[case].positions()['middle' if front else 'recess']
     slab = topo.get_feature_section_access(
         cut['feature_id'],
         _nm(station),
-        NORMAL,
-        slab_limits=(_nm((lo, 0, 0)), _nm((hi, 0, 0))),
+        normal,
+        slab_limits=(_nm([lo * d for d in normal]), _nm([hi * d for d in normal])),
         include_boundary=True,
         backend=backend,
     )
@@ -215,10 +286,10 @@ def _slab(topo, cut, model, side, ids, backend):
     return _wall_areas(slab['boundary']['wall']['atoms'])
 
 
-def _open_section(topo, cut, expected, model, name, oid, whole, backend):
+def _open_section(topo, cut, expected, model, name, oid, whole, backend, case):
     portal = entrance(cut, oid)
     area = _bounds(portal['area_interval'], 'nm**2')
-    exact = ref.area(model.probe, name)
+    exact = GEOMETRY[case].area(model.probe, name)
     if (
         portal['area_status'] != 'bounded'
         or area[0] <= 0
@@ -237,7 +308,7 @@ def _open_section(topo, cut, expected, model, name, oid, whole, backend):
             1, 10**12
         ):
             raise ArithmeticError(f'The {side} volume misses its independent interval')
-        walls = _slab(topo, cut, model, side, part['opening_ids'], backend)
+        walls = _slab(topo, cut, model, side, part['opening_ids'], backend, case)
         if sorted(map(int, walls)) != expected['wall_atoms'][side]:
             raise ArithmeticError(f'The {side} slab lost its wall support')
         parts[side] = dict(
@@ -256,7 +327,7 @@ def _pair(bounds):
     return F(bounds[0]), F(bounds[1])
 
 
-def _observe(model, saved, checked, backend):
+def _capture(model, backend):
     network = build_network(model)
     raw = network.get_topography(
         query=DFNDQuery(
@@ -269,8 +340,15 @@ def _observe(model, saved, checked, backend):
         workers=1,
     )
     topo = _topography_from_dfnd_result(None, network, raw)
+    _check_model(getattr(topo, 'dfnd'), model)
+    return topo, raw
+
+
+def _observe(model, saved, checked, backend, case):
+    topo, raw = _capture(model, backend)
     data = getattr(topo, 'dfnd')
-    _check_model(data, model)
+    geometry = GEOMETRY[case]
+    points = geometry.positions()
     graph = data.dfn.region_graph
     assignment: dict = {}
     witnesses = _incidence(graph, checked, assignment=assignment)
@@ -289,25 +367,34 @@ def _observe(model, saved, checked, backend):
     fid = front['feature_id']
     (oid,) = front['opening_ids']
     (mouth,) = [getattr(f, 'feature_id') for f in topo.children_of(fid)]
-    positions = _locations(topo, full, parents, key, mouth, model.probe, backend)
-    routes = _routes(topo, model, fid, oid, key)
+    positions = _locations(
+        topo, full, parents, key, mouth, model.probe, backend, points
+    )
+    routes = _routes(topo, model, fid, oid, key, case)
+    extra = {}
+    if case == 'lateral' and model.probe in PROBES[:2]:
+        extra['approaches'] = _compare_approaches(topo, model, fid, key, backend)
     slices = {}
     for name, expected_cut in saved['slices'].items():
-        gate = ref.positions()[name]
+        gate = points[name]
         cut = topo.get_feature_section_partition(
-            fid, _nm(gate), NORMAL, include_volumes=True, include_portal_area=True
+            fid,
+            _nm(gate),
+            NORMALS[case],
+            include_volumes=True,
+            include_portal_area=True,
         )
         if cut['result_key'] != key or tuple(map(F, cut['position_nm'])) != gate:
             raise ArithmeticError('The section changed capture or position')
         if 'distal' in expected_cut:
             slices[name] = _open_section(
-                topo, cut, expected_cut, model, name, oid, front, backend
+                topo, cut, expected_cut, model, name, oid, front, backend, case
             )
         else:
             if (
                 cut['status'] != 'unavailable'
                 or cut['portals']
-                or ref.area(model.probe, name).upper
+                or geometry.area(model.probe, name).upper
             ):
                 raise ArithmeticError('The closed plane still admits passage')
             slices[name] = dict(status=cut['status'], reason=cut['reason'])
@@ -315,7 +402,7 @@ def _observe(model, saved, checked, backend):
         raise ArithmeticError('A measurement changed the source')
     return dict(
         probe_nm=str(model.probe),
-        reference_sha256=ref.DIGESTS[model.probe],
+        reference_sha256=geometry.DIGESTS[model.probe],
         witnesses=witnesses,
         state=state,
         parents=parents,
@@ -325,35 +412,42 @@ def _observe(model, saved, checked, backend):
         positions=positions,
         routes=routes,
         slices=slices,
+        **extra,
     )
 
 
 def observe(
-    probe: F, backend: Literal['python', 'rust'], library: Path | None = None
+    probe: F,
+    backend: Literal['python', 'rust'],
+    library: Path | None = None,
+    *,
+    case: str = 'terminal',
 ) -> dict:
     """Check an individual capture and all measurements against the held geometry."""
     if not __debug__ or (backend == 'rust') != (library is not None):
         raise ValueError('Use assertions and supply a library only for Rust')
-    model = fixture('terminal', probe)
-    saved = ref.read(probe)
+    if case not in GEOMETRY:
+        raise ValueError('Unregistered entrance')
+    model = fixture(case, probe)
+    saved = GEOMETRY[case].read(probe)
     checked = CheckedTopology(model, saved['proof'])
     if checked.result['certificate_sha256'] != saved['full']['topology_sha256']:
-        raise ArithmeticError('Unexpected terminal topology certificate')
+        raise ArithmeticError('Unexpected entrance topology certificate')
     extension = _load_extension(library) if library is not None else None
     with patch.object(
         region_graph, '_load_installed_extension', return_value=extension
     ):
-        return _observe(model, saved, checked, backend)
+        return _observe(model, saved, checked, backend, case)
 
 
-def study(probe: F, library: Path) -> dict:
+def study(probe: F, library: Path, *, case: str = 'terminal') -> dict:
     """Compare two independent captures on the fixed mesh inputs."""
-    py = observe(probe, 'python')
-    native = observe(probe, 'rust', library)
+    py = observe(probe, 'python', case=case)
+    native = observe(probe, 'rust', library, case=case)
     if py != native:
-        raise ArithmeticError('Strict backends disagree on the terminal recess')
+        raise ArithmeticError(f'Strict backends disagree on the {case} recess')
     return dict(
-        schema='topomt.benchlab.terminal-recess/1',
+        schema=f'topomt.benchlab.{case}-recess/1',
         backends=['python', 'rust'],
         rust_sha256=sha256(library.read_bytes()).hexdigest(),
         **py,
@@ -365,7 +459,8 @@ if __name__ == '__main__':
     parser.add_argument('probe_nm', type=F, choices=PROBES)
     parser.add_argument('output', type=Path)
     parser.add_argument('--rust-library', type=Path, required=True)
+    parser.add_argument('--case', choices=tuple(GEOMETRY), default='terminal')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path')
-    _write(args.output, study(args.probe_nm, args.rust_library))
+    _write(args.output, study(args.probe_nm, args.rust_library, case=args.case))
