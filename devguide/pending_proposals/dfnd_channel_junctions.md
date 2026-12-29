@@ -2142,3 +2142,20 @@ contraction to describe a sequence of measured crossings. Keep
 the four alternatives and the disputed volume on the parent.
 General junction localization and nonaxial child admission remain
 open.
+
+## Selective closures on 28 December 2026
+
+In the [two depressions](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md)
+the full vertical divider has one portal. Intersecting it with
+the higher ceiling gives two low passes between the same parts
+and another crossing above them. Apply any restriction to the
+individual incidences before merging parallel edges. Keep the
+original opening as a destination outside the finite network.
+Otherwise a return through the ocean could appear to bypass a cut.
+
+The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-competing-routes)
+records all 33 masks and the independent extent checks. Seven
+separating examples retain an exit from each side. A split does
+not establish a confined child. The reserved controls compare
+terminal and lateral attachments before any change of registration.
+General junction detection and the hierarchy decision remain open.

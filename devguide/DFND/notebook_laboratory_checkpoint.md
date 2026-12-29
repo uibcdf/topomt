@@ -57,16 +57,68 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 28 December 2026 access and interior
+### 28 December 2026 competing routes
 
-**Resume with competing roles under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Use the [two surface depressions](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/index.md)
-to test which restrictions interrupt the north pass, the south
-pass and the higher interior route. Distinguish a cap on the whole
-domain from blocking one portal or just part of a plane. Check
-escape from each side separately. Then reserve the reversed roles
-and symmetric pair in the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
-before inspecting predictions. Delivery 2 remains open.
+**Resume with the terminal recess under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+The [four reserved controls](trench_and_recess_controls.md) and
+[generator](../../devtools/benchlab/trench_recess.py) at `ca9878b2`
+fix the models and probes before observing DFND. Start with
+`fixture('terminal', PROBES[0])`. Check the independent finite
+inventory, the original opening, approach and interior anchors.
+Repeat through exact neck contact, then compare the three specified
+cuts while the neck is open. Keep residual volumes and changes
+in lining support with each alternative. Follow with the lateral,
+larger terminal and paired models in that order. Only the geometry
+and prescribed segments have been checked so far. Delivery 2 and
+the [hierarchy study](wet_morphology_hierarchy.md#order-of-work) remain open.
+
+**Completed the [selective passage comparison](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md).**
+The [predictions](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions_protocol.md)
+at `63bf79d3` distinguish a local cut on the middle plane from
+limiting height throughout the region. The original and moved row
+models have one physical opening each. Their lower halves have
+zero, one or six windows per side at the two selected heights.
+The artificial ceilings never count as physical exits.
+
+* The [independent study](../../devtools/benchlab/pass_restriction_reference.py)
+  at `69ccd035` uses all 17 atoms in the two original boxes, four
+  capped boxes and sixteen sectors. Each sector is connected. The
+  geometry checks both outer end faces, retains every original side
+  window exactly once and resolves the volume of every component
+  to absolute interval width at most `1e-9` nm³.
+* The [public replay](../../devtools/benchlab/pass_restrictions.py)
+  at `ad8cfa22` checks both original wall profiles including
+  atom-to-region mappings, route clearance, horizontal gaps, both
+  partitions, all 16 volume intervals and opening incidence. At the
+  higher cut, both passes connect the same lower parts. Reopen or
+  remove individual links before grouping neighbors. Only BenchLab
+  applies these masks. The public query blocks complete selected
+  patches. The two full-plane cuts each leave both sides open.
+* Of 33 restrictions, 25 keep an interior crossing. Seven separate
+  the starts while retaining exterior access on both sides. Only
+  the low global ceiling on the symmetric floor removes both exits.
+  This is a finite enumeration of the chosen masks. It provides
+  no general accuracy estimate or rule for selecting a principal
+  finding. The original `POC-1` and `MOU-1` remain unchanged.
+
+On Ixtlilton, `MolI_dev@3.14`, one idle-priority CPU, 3 GiB address
+limit. Both strict backends used SciPy/Qhull, shared faces, positive
+area for dry adjacency, one worker and zero size filter. Wet and dry
+graphs and the recorded measurements agreed. Both dry inventories
+are empty. The offline Rust rebuild matched the strip study SHA-256.
+The second replay reproduced both result files byte for byte.
+
+| Model | Reference elapsed (s) | Replay elapsed (s) | Replay CPU (s) | Replay peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Symmetric | 12.07 | 27.16 | 24.88 | 176292 |
+| Moved row | 15.08 | 73.97 | 21.89 | 176004 |
+
+Each replay checks the full-hull certificate and both backends.
+Shared load and the three-second monitor affect elapsed times.
+The reference runs peaked at 168584 KiB. See [documentation checks](documentation_checkpoint.md#competing-routes-2026-12-28).
+No change to the production code, feature catalogue or plan counts.
+
+### 28 December 2026 access and interior
 
 **Completed the second comparison under [#178](../pending_proposals/dfnd_anchored_escape.md#access-and-interior-on-28-december-2026).**
 The [matched wells](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)

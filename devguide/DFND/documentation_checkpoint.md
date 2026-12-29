@@ -16,6 +16,30 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Competing routes 2026-12-28
+
+The [selective closures](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md)
+at `fef1e4a9` use the existing public layer and section queries.
+Checked the example on the symmetric capture and the distinction
+between full public patches and selectively reopened incidences in
+BenchLab. The [classification chapter](../../docs/content/dfnd/classification.md#morphological-refinement)
+and reader remain applicable. The original family and mouth,
+attribution boundary, method, units and public interfaces are unchanged.
+
+In `MolI_dev@3.14`, 81 tests passed across the reference and replay,
+original surface and sweep cases, public layers, sections, joint
+partitions, wall passes and reader examples. Five additional tests
+verify the geometry of the [reserved controls](trench_and_recess_controls.md).
+Ruff and formatting passed on 1598 files. The Topography mypy
+configuration and local checks on seven Python files passed.
+
+Serial `make html` with `-W --keep-going` in `topomt-dev` used a
+fresh archive of `ca9878b2`. The offline verifier checked 639 pages
+and 326,211 local links. Verified the study and protocol links and
+compared the figure and four downloads byte for byte. Export, build
+and checks took 189.83 s with peak RSS 537700 KiB. Notebook execution
+was off. The full suite, remote CI and deployment remain separate.
+
 ## Access and interior 2026-12-28
 
 The [well ownership](../../docs/content/benchlab/synthetic/matched_well_collar/anchor_ownership.md)

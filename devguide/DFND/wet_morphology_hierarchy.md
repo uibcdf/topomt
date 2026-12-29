@@ -93,14 +93,15 @@ the access route alone does not justify a containment relation to it.
    the extent of the proposed interior and test escape on both
    sides. Preserve the distinction between reaching it along the
    wall and reaching it anywhere inside the hull.
-3. **Competing roles.** Next under [#179](https://git.uibcdf.org/MolI/topomt/issues/179)
-   check the [interior bypass](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/index.md).
-   For each proposed restriction record which of the northern,
-   southern and higher routes it blocks and which exits remain.
-   Then reserve independent examples of the two reversed roles and a
-   symmetric pair before inspecting predictions. Verify connectedness,
+3. **Competing roles.** The [passage study](../../docs/content/benchlab/synthetic/surface_depressions_with_interior_bypass/pass_restrictions.md)
+   under [#179](https://git.uibcdf.org/MolI/topomt/issues/179) keeps
+   both parallel wall passes distinct and checks the upper bypass.
+   In seven of eight separating cases both sides can still leave.
+   Next use the [reserved trench and recess controls](trench_and_recess_controls.md).
+   Compare the same recess at an end and along a bank, enlarge the
+   terminal block and test the symmetric pair. Verify connectedness,
    exterior patches, internal partitions and competing routes against
-   independent geometry. Use the finite validator within its scope.
+   independent geometry before interpreting dominance.
 4. **Public projection.** Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
    and [#38](https://git.uibcdf.org/MolI/topomt/issues/38), compare
    original and restored supports, units, atom roles, relations and

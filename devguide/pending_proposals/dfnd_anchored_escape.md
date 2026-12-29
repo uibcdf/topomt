@@ -645,6 +645,7 @@ wall layer are distinct tests.
 
 The [checkpoint](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-access-and-interior)
 records the independent references and paired checks. Keep #178
-partial. The [competing routes under #179](https://git.uibcdf.org/MolI/topomt/issues/179)
-are the next control before interpreting access as evidence that
-one part governs a whole finding.
+partial. The [competing routes under #179](dfnd_channel_junctions.md#selective-closures-on-28-december-2026)
+confirm that removing the final route between the two anchors can
+leave both with an exit. The [reserved recesses](../DFND/trench_and_recess_controls.md)
+will test a change of access at a fixed location as the probe grows.
