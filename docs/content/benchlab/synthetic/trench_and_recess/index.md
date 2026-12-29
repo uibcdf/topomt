@@ -5,6 +5,15 @@ course. What happens if it continues under a roof at one end?
 **That last stretch has a single way out.** A larger probe can
 still fit inside the recess after it loses access to the trench.
 
+What changes if the same recess opens into the side of the trench?
+Compare [the straight route and the turn](lateral.md).
+
+```{toctree}
+:hidden:
+
+lateral
+```
+
 ```{figure} terminal.png
 :alt: A side view and a transverse section show one connected region at 0.9375 angstrom. At 1.25 angstrom the central passage closes, leaving an isolated recess on the right.
 

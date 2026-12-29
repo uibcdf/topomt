@@ -6,6 +6,7 @@ import pytest
 
 from devtools.benchlab import lateral_reference as lateral
 from devtools.benchlab import terminal_recess as replay
+from devtools.benchlab.trench_approach import direct_fraction
 from devtools.benchlab.trench_recess import PROBES, fixture
 
 
@@ -59,6 +60,10 @@ def _totals(areas):
 
 
 def _match_sides(probe, parts):
+    lateral_course, lateral_recess = [
+        parts[1][k]['walls_nm2'] for k in ('course', 'recess')
+    ]
+    assert lateral_course.keys() & lateral_recess.keys() == {'96', '117', '118', '139'}
     for side in ('course', 'recess'):
         end, bank = [p[side] for p in parts]
         _agree(end['volume_nm3'], bank['volume_nm3'])
@@ -111,3 +116,60 @@ def test_moving_the_neck_preserves_the_interior_but_changes_the_course_support(p
             }
             separate.append(parts)
         _match_sides(probe, separate)
+
+
+def test_figure_marks_the_same_five_stations_as_the_clearance_queries():
+    pytest.importorskip('matplotlib')
+    from matplotlib.patches import Rectangle
+
+    from devtools.benchlab.plot_lateral_recess import panel
+
+    fig = panel()
+    view, bands = fig.axes
+    assert view.get_aspect() == 1
+    assert len(bands.patches) == 3
+    for bar, (case, probe) in zip(
+        bands.patches,
+        (('terminal', PROBES[0]), ('lateral', PROBES[0]), ('lateral', PROBES[1])),
+        strict=True,
+    ):
+        assert isinstance(bar, Rectangle)
+        fraction = direct_fraction(case, probe)
+        assert bar.get_width() == pytest.approx(10 * float(fraction.lower))
+        rows = replay.receipt(probe, case='lateral')['approaches'][case]
+        for u in range(-2, 3):
+            included = abs(2.5 * u) <= bar.get_width() / 2
+            assert included == (rows[f'direct_{u}']['status'] == 'measured')
+
+
+def test_reader_can_reproduce_the_turn_on_a_live_capture(capsys):
+    page = (lateral.CASE / 'lateral.md').read_text()
+    example = page.split('```python\n', 1)[1].split('```', 1)[0]
+    topo, raw = replay._capture(fixture('lateral', PROBES[1]), 'python')
+    assert (
+        replay._state(topo, raw) == replay.receipt(PROBES[1], case='lateral')['state']
+    )
+    capsys.readouterr()
+    exec(example, dict(topography=topo))
+    assert capsys.readouterr().out.splitlines() == [
+        'unavailable blocked_route',
+        'measured None',
+    ]
+
+
+@pytest.mark.parametrize('probe', PROBES[:2])
+def test_reader_numbers_come_from_the_open_lateral_neck(probe):
+    row = replay.receipt(probe, case='lateral')
+    section = row['slices']['neck']
+
+    def rounded(pair, scale, digits):
+        a, b = [f'{float(F(x) * scale):.{digits}f}' for x in pair]
+        assert a == b
+        return a
+
+    volume = rounded(section['parts']['recess']['volume_nm3'], 1000, 3)
+    area = rounded(section['area_nm2'], 100, 3)
+    span = direct_fraction('lateral', probe)
+    percent = rounded((span.lower, span.upper), 100, 2)
+    line = f'| {float(probe * 10)} | {area} | {volume} | 100% | {percent}% |'
+    assert line in (lateral.CASE / 'lateral.md').read_text().splitlines()

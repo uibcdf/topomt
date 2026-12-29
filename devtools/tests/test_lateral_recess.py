@@ -14,6 +14,46 @@ from devtools.reference_validator.model import Box, point
 
 
 @pytest.mark.parametrize('probe', PROBES)
+def test_same_physical_opening_on_different_hulls(probe):
+    # Every external plane except the top is a complete lattice.
+    # Off the common rectangle even the extended top is fully covered.
+    shared = {
+        (x, y)
+        for x, y in product(range(-4, 5), range(-2, 3))
+        if abs(x) == 4 or abs(y) == 2
+    }
+    for case in ('terminal', 'lateral'):
+        model = fixture(case, probe)
+        assert isinstance(model.domain, Box)
+        assert model.domain.lower == (-4 * H, -2 * H, -3 * H)
+        assert model.domain.upper == (
+            (7 * H, 2 * H, 0) if case == 'terminal' else (4 * H, 5 * H, 0)
+        )
+        assert all(a.radius == H / 2 for a in model.atoms)
+        assert all(c % H == 0 for a in model.atoms for c in a.center)
+        q = (F(1, 2) + probe / H) ** 2
+        assert F(1, 2) < q < 4
+        lo, hi = [
+            tuple(int(c / H) for c in p)
+            for p in (model.domain.lower, model.domain.upper)
+        ]
+        sites = {tuple(int(c / H) for c in a.center) for a in model.atoms}
+        for x, y, z in product(*(range(a, b + 1) for a, b in zip(lo, hi, strict=True))):
+            if x in (lo[0], hi[0]) or y in (lo[1], hi[1]) or z == lo[2]:
+                assert (x, y, z) in sites
+            if z == 0:
+                assert ((x, y, 0) in sites) == (abs(x) >= 4 or abs(y) >= 2)
+        # On the common rectangle the projection to its border
+        # dominates every extra site in the top two layers.
+        # Deeper sites cannot reach z=0 at any tested radius.
+        for x, y, z in sites:
+            if z >= -1:
+                nearest = (max(-4, min(4, x)), max(-2, min(2, y)))
+                assert nearest in shared
+                assert (*nearest, 0) in sites
+
+
+@pytest.mark.parametrize('probe', PROBES)
 def test_distal_models_match_after_checking_both_boxes_and_real_source_ids(probe):
     side = fixture('lateral', probe)
     terminal = fixture('terminal', probe)
