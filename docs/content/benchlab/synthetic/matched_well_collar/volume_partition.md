@@ -67,6 +67,10 @@ Pocket. The earlier upper void and the later lower survivor in
 the collared well both display `VOI-1` in their own captures.
 The reprobe inclusion witnesses recover their distinct ancestry.
 
+An [additional probe at 1.40625 Å](anchor_ownership.md) resolves
+the intermediate step. Both voids still exist, but the collared
+upper void has lost its midpoint and changed its display ID.
+
 ## Reproduce the volume partition
 
 ```sh

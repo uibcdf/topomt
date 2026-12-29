@@ -54,6 +54,9 @@ at the probe scales relevant to the intended interpretation.
 The [volume partition](volume_partition.md) follows the extent of
 the original Pocket and distinguishes closure from loss of fit
 through the later split into voids.
+The [point and descendant comparison](anchor_ownership.md) follows
+both voids through an exchange of display IDs. It shows how the
+upper void survives after its midpoint no longer fits.
 
 ## Replay the matched wells
 
@@ -77,4 +80,5 @@ python -m devtools.benchlab.well_collar collar collar.json.gz --rust-library "$d
 
 protocol
 volume_partition
+anchor_ownership
 ```

@@ -184,3 +184,21 @@ def test_upper_selection_follows_the_displaced_point_past_the_id_swap():
     other = study.receipt('uniform')['cuts'][-2]['anchors']
     assert other['upper']['access'] == 'enclosed'
     assert other['displaced']['access'] == 'excluded'
+
+
+@pytest.mark.parametrize('case', wells.CASES)
+def test_displayed_axial_intervals_and_owners_match_the_public_markers(case):
+    from devtools.benchlab.plot_well_anchor_ownership import upper_rows
+
+    rows = upper_rows(case)
+    cuts = study.receipt(case)['cuts'][-4:]
+    for (r, interval, fid, volume), cut in zip(rows, cuts, strict=True):
+        assert r == 10 * F(cut['probe_nm'])
+        assert (interval is None) == (fid is None) == (volume == 0)
+        for name in ('displaced', 'upper'):
+            z = 10 * float(ref.ANCHORS[name][2])
+            fits = interval is not None and interval[0] < z < interval[1]
+            anchor = cut['anchors'][name]
+            assert fits == (anchor['fit'] == 'free')
+            if fits:
+                assert anchor['parent_id'] == fid
