@@ -1,4 +1,4 @@
-"""Test straight access from a fixed exposed course to two matched necks."""
+"""Test straight access from a fixed exposed course to matched necks."""
 
 from fractions import Fraction as F
 
@@ -13,8 +13,11 @@ from devtools.reference_validator.verify._interval import _exact, _Interval, _sq
 
 def direct_fraction(case: str, probe: F) -> _Interval:
     """Bound the fraction of the course with a clear segment to the neck center."""
-    if case not in ('terminal', 'lateral') or probe not in PROBES[:2]:
-        raise ValueError('Compare the two matched open necks')
+    if (
+        case not in ('terminal', 'lateral', 'larger_terminal')
+        or probe not in PROBES[:2]
+    ):
+        raise ValueError('Compare the matched open necks')
     model = fixture(case, probe)
     points = (lateral if case == 'lateral' else end).positions()
     triangle = [points[k] for k in ('west', 'east', 'neck')]
@@ -24,7 +27,7 @@ def direct_fraction(case: str, probe: F) -> _Interval:
         for a in model.atoms
         if triangle_distance2(a.center, *triangle) <= (a.radius + probe) ** 2
     }
-    if case == 'terminal':
+    if case != 'lateral':
         if blockers:
             raise ArithmeticError('The end approach has an obstruction')
         return _exact(1)
@@ -67,7 +70,7 @@ def routes(case: str, probe: F) -> dict:
         start = point((u * H, 0, -H / 2))
         if fraction.lower < abs(u) / F(2) < fraction.upper:
             raise ArithmeticError('Unresolved position on the course')
-        clear = case == 'terminal' or abs(u) < 2 * fraction.lower
+        clear = case != 'lateral' or abs(u) < 2 * fraction.lower
         paths[f'direct_{u}'] = ([start, gate], clear)
         if abs(u) == 2:
             paths[f'via_middle_{u}'] = ([start, points['middle'], gate], True)
