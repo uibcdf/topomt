@@ -165,3 +165,47 @@ separately from automatic detection. For each candidate:
 
 These are evaluation criteria for delivery 2. Public registration,
 relations and round trips still require the checks in step 4 above.
+
+
+## Transfer to a slotted trench
+
+The [reserved panel](slotted_trench_controls.md) at `8a883e81`
+uses four new models, a rectangular lattice, three fixed radii and
+the existing course selector. The [results](../../docs/content/benchlab/synthetic/slotted_trench/index.md)
+separate three kinds of evidence. This is a transfer within planar
+box geometries. The four inputs become development controls for any
+future change to the selector.
+
+* **Access.** At 1.25 Å all six lateral paths reach different hull
+  patches in one connected region. The central path terminates at
+  contact. At 1.5625 Å no exit remains, with 347.584 Å³ available
+  to the probe center. A 93.75 Å³ interior box stays clear throughout
+  the interval. The unlipped deep model stays open. A failed vertical
+  ray is insufficient evidence of enclosure.
+* **Fixed-probe family.** The slotted input gives `Pocket`, `Channel`
+  and `Void` in increasing radius order. All six openings of the
+  `Channel` lie on the same top face. Keep the physical patches
+  distinct. Whether a user should see a through passage, a cavity
+  with several windows, or both descriptions is a separate question
+  about morphology. Neither patch count nor this geometry alone
+  supplies a general decision for that question.
+* **Shape.** The central strips reproduce the predicted shallow
+  and deep orderings at all three radii. The measured courses from
+  the opening recover a full cleft-like run on the deep model and
+  correctly leave the boundary case unresolved. The shallow result
+  changes with route selection. Both end spans remain unresolved,
+  and the widest bound in the middle comes from a transverse step.
+  At two radii it exceeds the length of the otherwise groove-like
+  run. At the smallest radius the slotted interior is cleft-like
+  along its course and also shows subsequent trapping.
+
+**Decision for review.** Keep local shape, escape and the registered
+family separately readable. Discuss the longitudinal direction used
+for a transverse measurement before changing how it is selected.
+A possible test would compare the current edge direction with that
+of a longer supported portion of the same path, keeping a real turn
+and the fold as controls. Record any boundary interval that the
+new direction crosses. A real change of wall direction must remain
+visible. Recheck the exact tie, the shallow ends and the exposed
+course shared by two interiors. No promotion rule follows from this
+panel. Registration and readback of a new class remain open.

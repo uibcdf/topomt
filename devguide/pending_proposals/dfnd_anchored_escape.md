@@ -685,3 +685,16 @@ both still admit the center and have different enclosed owners. The
 two gate positions are excluded. The three vertical routes retain
 the same original opening. These fixed anchors are controls for the
 [independent review](../DFND/wet_morphology_hierarchy.md#decision-after-the-four-trench-controls).
+
+## Independent planar review on 29 December 2026
+
+The [new controls](../../docs/content/benchlab/synthetic/slotted_trench/index.md)
+preserve a 93.75 Å³ core while the slot closes. The direct exit ends
+at 1.25 Å. Each of six displaced routes has capacity about 1.4200 Å,
+matching the geometric upper bound. The deep open model has the
+same interior wall ordering but keeps an exit. On the shallow model
+the course selector introduces a transverse step and the width bound
+there follows the long axis. The [diagnostic](../../tests/test_slotted_trench_transfer.py)
+retains two unresolved ends and tests the length condition. Discuss
+how to estimate direction at this step before revising the selector.
+Keep #178 open for automatic support and hierarchy.

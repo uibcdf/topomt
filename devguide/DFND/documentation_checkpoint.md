@@ -16,6 +16,48 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Slotted trench 2026-12-29
+
+The [transfer page](../../docs/content/benchlab/synthetic/slotted_trench/index.md)
+at `696054d4` follows the [predictions](slotted_trench_controls.md)
+and inputs frozen in `8a883e81`. A preflight check on the inputs
+identified contact at the two outermost endpoints even without
+the lip at 1.5625 Å. This negative control was recorded before
+the first validator or native run.
+
+The [reference](../../devtools/benchlab/slotted_trench_reference.py)
+at `db6c6ca4` precedes native evaluation. The complete power-cell
+inventory, individual anchor ownership and volumes were checked at
+each radius. The [replay](../../devtools/benchlab/slotted_trench.py)
+at `45b2758d` used SciPy/Qhull, one worker and the same isolated Rust
+extension as the [paired study](#paired-entrances-2026-12-29). Each
+backend checked 1,187 wet node and 102 hull patch witnesses. The wet
+and dry signatures and the ordered dry cell IDs agree (2,796 dry
+cells across the panel per backend). All 70 clear and 14 blocked
+routes agree. These elapsed times include the verification workload,
+notebooks excluded. They are costs of the study on a shared host.
+
+| Model | Independent reference (s) | Python and Rust together (s) | Peak RSS, reference / replay (KiB) |
+| --- | ---: | ---: | ---: |
+| Shallow | 39.95 | 59.57 | 170780 / 197600 |
+| Deep | 119.19 | 127.10 | 175656 / 213496 |
+| Boundary | 67.22 | 74.73 | 174604 / 201632 |
+| Slot | 146.16 | 124.86 | 177060 / 216636 |
+
+The new example ran against the 1.25 Å capture. It gave six openings,
+a blocked vertical route and a measured offset route with capacity
+about 0.142000117 nm. Its capture signature was unchanged.
+The 87 targeted tests covered independent geometry and native transfer,
+earlier shape and paired controls, center volumes, access and route
+clearance. Ruff passed repository-wide and mypy passed on the five
+new Python files and the configured Topography checks.
+
+The offline HTML build in `topomt-dev` used one worker, warnings
+as errors and notebook execution off. Navigation passed on 644 pages
+and 331,987 local links. The two new figures and eight downloadable
+files matched the committed inputs. Full tests, remote CI and release
+qualification remain separate. The public classifier is unchanged.
+
 ## Paired entrances 2026-12-29
 
 The [fourth control](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md)

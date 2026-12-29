@@ -2198,4 +2198,13 @@ recover the parent wall area per atom. One exterior opening serves
 both candidates. Closure gives two separate enclosed parents. The
 [four-control review](../DFND/wet_morphology_hierarchy.md#decision-after-the-four-trench-controls)
 retains equivalent interpretations and the tested alternative extents.
-Keep #179 partial through the independent transfer review.
+
+## Six independent exits on 29 December 2026
+
+On the [slotted trench](../../docs/content/benchlab/synthetic/slotted_trench/index.md),
+the strictly accessible interior stays connected as the hull opening
+splits into six. Each lateral route reaches a different patch.
+This control complements the paired entrances, where the distinction
+occurs inside the hull. Same-face openings alone do not locate a
+branch point or establish a tube crossing the system. Keep #179
+partial and preserve the physical exits when evaluating any grouping.

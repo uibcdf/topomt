@@ -57,16 +57,41 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 slotted trench
+
+**Review the route and the six-window interpretation with the maintainer
+before changing DFND or promotion.** The [predeclared transfer](slotted_trench_controls.md)
+and [results](../../docs/content/benchlab/synthetic/slotted_trench/index.md)
+are complete for four planar models and three probe radii. The
+[decision record](wet_morphology_hierarchy.md#transfer-to-a-slotted-trench)
+explains what transfers to this panel. Delivery 2 remains open.
+
+* The [reference](../../devtools/benchlab/slotted_trench_reference.py)
+  at `db6c6ca4` and [paired replay](../../devtools/benchlab/slotted_trench.py)
+  at `45b2758d` agree on connectivity, ownership, volumes and routes.
+  The slot changes from one opening to six and then none. At
+  1.25 Å the central path fails and all six displaced paths work.
+  The current `Channel` has all its mouths on one face. Keep all
+  six physical openings even if the interpretation changes.
+* The [shallow course](../../docs/content/benchlab/synthetic/slotted_trench/index.md#what-if-the-route-is-inferred)
+  has a short transverse step. The transverse measurement follows the
+  trench, setting the largest width bound. Only the middle radius
+  retains the central run and both ends remain unresolved. The
+  supplied strip supports a groove candidate at every radius. The
+  deep course supports a cleft candidate throughout. The equality
+  control retains uncertainty. See [verification and costs](documentation_checkpoint.md#slotted-trench-2026-12-29).
+* Next decide whether and how to distinguish a short sideways step
+  from an actual bend, and separate through-channel morphology from
+  connectivity between openings on the same face. Preserve the fixed
+  replays as controls and reserve fresh geometry for any revised
+  decision. No new production reader, classifier or protein study
+  was introduced.
+
 ### 29 December 2026 paired entrances
 
-**Resume with the held-out morphology review under #178 and #179.**
-All [four reserved controls](trench_and_recess_controls.md) are
-complete. Read the [joint decision and transfer criteria](wet_morphology_hierarchy.md#decision-after-the-four-trench-controls)
-first. Freeze the independent inputs, expected evidence and explicit
-abstentions before inspecting further detector outputs. Separate a
-supplied cut from automatic localization. Delivery 2 remains open.
-The public family, registration rules and molecular handoff are
-unchanged.
+The [four earlier controls](trench_and_recess_controls.md) and their
+[joint decision](wet_morphology_hierarchy.md#decision-after-the-four-trench-controls)
+preceded the slotted trench review.
 
 **Completed the [symmetric pair](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md).**
 The [independent reference](../../devtools/benchlab/paired_recess_reference.py)
