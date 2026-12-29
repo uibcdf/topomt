@@ -2187,7 +2187,15 @@ The [size control](../../docs/content/benchlab/synthetic/trench_and_recess/large
 preserves the three entrance alternatives, the original opening and
 the escape split in all six open partitions. The recess now supplies
 nearly half the curved wall at the smallest probe. The exposed side
-still has more volume and wall area at every cut. The [paired control](../DFND/notebook_laboratory_checkpoint.md#29-december-2026-larger-terminal-recess)
-is next. It tests whether we retain both equivalent candidates and
-can account for shared support without double counting. Keep #179
-partial through the independent transfer review.
+still has more volume and wall area at every cut.
+
+## Two equivalent entrances on 29 December 2026
+
+The [paired control](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md)
+retains both ends. In all 12 open partitions the opposite recess
+remains on the course side. The middle slab and two disjoint ends
+recover the parent wall area per atom. One exterior opening serves
+both candidates. Closure gives two separate enclosed parents. The
+[four-control review](../DFND/wet_morphology_hierarchy.md#decision-after-the-four-trench-controls)
+retains equivalent interpretations and the tested alternative extents.
+Keep #179 partial through the independent transfer review.

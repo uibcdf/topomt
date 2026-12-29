@@ -115,9 +115,11 @@ the access route alone does not justify a containment relation to it.
    in any tested cut. Its entrance closes at the same radius. The old
    center keeps the same local fit limit despite the larger volume.
    Compare the same points across models and keep fit, escape and
-   assigned extent distinct. Next test the symmetric pair. Verify connectedness,
-   exterior patches, internal partitions and competing routes against
-   independent geometry before interpreting dominance.
+   assigned extent distinct. In the [reflected pair](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md)
+   each cut disconnects its own interior. Its course side contains
+   the other end as well. The common slab and the two interiors
+   recover every atom's curved wall area. Reflection preserves
+   volumes and wall contributions at each end. Retain the tie.
 4. **Public projection.** Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)
    and [#38](https://git.uibcdf.org/MolI/topomt/issues/38), compare
    original and restored supports, units, atom roles, relations and
@@ -125,3 +127,41 @@ the access route alone does not justify a containment relation to it.
    Python and Rust against the same SciPy/Qhull inputs, including dry
    records. Review independent cases before changing defaults, adding
    an ID or exposing a reader.
+
+## Decision after the four trench controls
+
+These are development results under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).
+The [joint check](../../tests/test_paired_entrances.py) follows 16
+captures per backend. A single exterior opening persists in all of
+them. At the two smaller radii all 30 individual cuts isolate one
+interior, including 12 cuts in the paired geometry. Each interior
+still fits at the two larger radii and has lost every exterior exit.
+The matched off-center cuts bound sensitivity only at the supplied
+stations. No automatic search for an entry was exercised here.
+
+| Candidate claim | Evidence in this panel | Decision for transfer |
+| --- | --- | --- |
+| An open parent has a single principal pocket | The same one-opening inventory precedes either one or two voids. | Keep the inventory and count interiors independently. |
+| A narrow section defines the boundary | Three cuts give the same split with different extents. | Retain all three. Report the minimum among them with its sampled scope. |
+| The largest interior or a direct approach wins | Terminal and lateral access differ at equal size. Enlarging the terminal room preserves the entry. | Record size and approach separately. Neither test establishes dominance. |
+| A second interior requires a second mouth | The open pair shares the same original exit. Each half measured from one cut includes the other recess on its exposed side. | Represent two peer candidates and one common approach in the analysis. No automatic parent selection or extra mouth. |
+
+For the held-out review, freeze independent inputs, roles and
+abstentions before running the detector. Include a whole exposed
+course, a confined slit, a recess with a necessary entry, and a
+case with competing interpretations. The geometric evidence must
+justify the expected roles independently of any existing family
+label. Where a claim requires a supplied plane or station, score it
+separately from automatic detection. For each candidate:
+
+1. Localize the support independently of names or enumeration order.
+   Check the opening inventory, course coverage and alternative exits.
+2. Record the interior surviving a change of radius, the stations
+   that become excluded and the range of extents over admissible cuts.
+3. Test whether the role survives all equally justified choices and
+   whether the union explains the source. Retain equivalent candidates,
+   overlaps and any unexplained support. Abstain on a unique name
+   if the evidence does not distinguish it.
+
+These are evaluation criteria for delivery 2. Public registration,
+relations and round trips still require the checks in step 4 above.

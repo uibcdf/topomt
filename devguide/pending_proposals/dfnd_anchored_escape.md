@@ -674,4 +674,14 @@ changes from excluded to enclosed across the models. The neck still
 closes at the same radius. The [live example](../../tests/test_larger_terminal_entrance.py)
 checks both captures and the frozen records check both stations at
 all four radii. A single fit limit cannot stand in for region volume
-or escape. The reflected pair still needs independent ownership checks.
+or escape.
+
+## Reflected interiors on 29 December 2026
+
+The [paired study](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md)
+matches both interior centers on every capture. At the two open
+radii both have the same owner as the middle. At contact and overlap
+both still admit the center and have different enclosed owners. The
+two gate positions are excluded. The three vertical routes retain
+the same original opening. These fixed anchors are controls for the
+[independent review](../DFND/wet_morphology_hierarchy.md#decision-after-the-four-trench-controls).

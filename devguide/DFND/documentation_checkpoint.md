@@ -16,6 +16,46 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Paired entrances 2026-12-29
+
+The [fourth control](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md)
+at `d18ccaa9` compares both ends of a single trench.
+The [reference](../../devtools/benchlab/paired_recess_reference.py)
+at `5a37234d` verifies the complete reflected model at all four
+radii. Equal radii permit a checked reprobe of the first proof.
+The clipped terminal boxes transfer by identity of bounds, sites
+and radii after reflection. The four independent runs took 106.81,
+41.32, 40.61 and 44.27 s with peak RSS 151724 KiB.
+
+The [strict replay](../../devtools/benchlab/paired_recess.py)
+at `e6ffad62` uses the same isolated release extension as the
+[lateral control](#lateral-recess-2026-12-29) and one worker.
+Python and Rust agree on all four SciPy/Qhull inputs including
+the wet and dry graphs, openings, wall and volume checks, profiles,
+routes and public records. Each backend checked 529 wet node
+and 48 hull face witnesses. The paired runs took 302.66,
+284.82, 62.60 and 58.92 s with peak RSS 208732 KiB. These times include the
+independent checks, alternative sections and wall integration.
+They do not estimate the cost of a normal DFND query.
+
+The example ran on all four strict captures. Its twelve feature IDs
+and access decisions matched the saved results and the captures
+remained unchanged. Targeted tests passed for all four constructions,
+sections, access, curved boundaries and routes (144) and center volumes
+and probe profiles (25). The tests include the two reflected caps
+against the original terminal control and rejection of overlapping
+assignments and altered wall areas. Ruff passed across the repository.
+Mypy passed for the six changed Python files and the configured
+Topography surface.
+
+The offline HTML build used the committed sources in `topomt-dev`
+with one worker and warnings treated as errors. The navigation check
+passed on 643 pages and 330824 local links with notebook execution off.
+The four figures and 32 downloads matched their sources
+byte for byte. This verifies local delivery only. Full tests, remote
+CI and release qualification remain separate. No production code or
+default classification changed.
+
 ## Larger terminal recess 2026-12-29
 
 The [size control](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md)

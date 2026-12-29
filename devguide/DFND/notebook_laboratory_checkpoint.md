@@ -57,24 +57,41 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 29 December 2026 larger terminal recess
+### 29 December 2026 paired entrances
 
-**Resume with the symmetric pair under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-Three of the [four reserved controls](trench_and_recess_controls.md)
-are complete. Start with `fixture('paired', PROBES[0])`, 232 atoms,
-from the [generator](../../devtools/benchlab/trench_recess.py) at
-`ca9878b2`. Before the native replay, verify all four inventories,
-both recess centers and the original opening in the longer box.
-Test the two sections at `x/h = ±4` and their quarter-pitch
-alternatives. Orient each normal toward its own recess. A single
-cut must account for the other recess on the course side as long
-as it still communicates. Establish the union and overlap before
-combining measurements. Never add two course-side volumes.
-At closure test each surviving interior independently. Match the
-physical supports by reflection in `x = 0` and preserve both choices
-even if the triangulation breaks the symmetry. Then review all
-four controls for the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
-before the held-out review. Delivery 2 is still open.
+**Resume with the held-out morphology review under #178 and #179.**
+All [four reserved controls](trench_and_recess_controls.md) are
+complete. Read the [joint decision and transfer criteria](wet_morphology_hierarchy.md#decision-after-the-four-trench-controls)
+first. Freeze the independent inputs, expected evidence and explicit
+abstentions before inspecting further detector outputs. Separate a
+supplied cut from automatic localization. Delivery 2 remains open.
+The public family, registration rules and molecular handoff are
+unchanged.
+
+**Completed the [symmetric pair](../../docs/content/benchlab/synthetic/trench_and_recess/paired.md).**
+The [independent reference](../../devtools/benchlab/paired_recess_reference.py)
+at `5a37234d` fixes the longer 232-site box at all four radii.
+The [replay](../../devtools/benchlab/paired_recess.py) at
+`e6ffad62` compares each reflected end with the other end on the
+same capture. The [cross-control tests](../../tests/test_paired_entrances.py)
+also match both ends to the original terminal recess by physical
+position. See the [verification record](documentation_checkpoint.md#paired-entrances-2026-12-29).
+
+* Both small probes reach the two ends through one connected region
+  with one exterior opening. Blocking any single tested entrance
+  preserves escape from the other end. At 0.9375 Å the neck cuts
+  assign 80.295 Å³ to each end and 306.947 Å³ to their shared
+  approach. The shared approach contributes once to the total.
+* The two gates close at exact contact at 1.25 Å. Both interior
+  centers still fit. The capture has two independent `Void` records,
+  one open `Pocket` and one `Mouth`. At 1.328125 Å overlap replaces
+  contact at both gates and the same inventory persists.
+* The 61 middle and 32 + 32 interior wall sites give 117 distinct
+  atoms. Each neck shares four sites. The two sets of four are
+  disjoint. Equal roles survive these tests. The entrance planes
+  remain supplied alternatives, with no new public child IDs.
+
+### 29 December 2026 larger terminal recess
 
 **Completed the [larger terminal study](../../docs/content/benchlab/synthetic/trench_and_recess/larger_terminal.md).**
 The [independent reference](../../devtools/benchlab/larger_terminal_reference.py)
