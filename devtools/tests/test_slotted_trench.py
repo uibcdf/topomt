@@ -59,3 +59,40 @@ def test_controls_reject_unregistered_geometry():
         ref.fixture('longer', ref.PROBES[0])
     with pytest.raises(ValueError):
         ref.fixture('deep', F(1, 10))
+
+
+@pytest.mark.parametrize('case', ref.LEVELS)
+def test_bound_proofs_cover_every_station_and_exit(case):
+    rows = ref.read(case)
+    assert len(rows) == 3
+    for p, row in zip(ref.PROBES, rows, strict=True):
+        model = ref.fixture(case, p)
+        full = row['full']
+        assert full['model_sha256'] == model.digest
+        assert full['regions'] == 1
+        expected = {F(3, 32): 1, F(1, 8): 6, F(5, 32): 0}[p] if case == 'slot' else 1
+        assert full['openings'] == expected
+        ids = {
+            v['opening'] for v in full['locations'].values() if v['opening'] is not None
+        }
+        assert len(ids) == expected
+        assert all(len(v) == expected for v in full['incidence'].values())
+        assert full['locations']['station']['free']
+        lo, hi = map(F, full['volume_nm3'])
+        assert 0 < lo <= hi and hi - lo <= F(1, 10**9)
+        if case in ('slot', 'deep'):
+            assert lo > F(3, 32)
+        assert row['strip'] == ref.strip(case, p)
+        assert len(row['routes']) == 7
+        for k, path in row['routes'].items():
+            assert path['clear'] == full['locations'][k]['free']
+
+
+def test_escape_is_decided_by_the_last_lateral_exit():
+    for row in ref.read('slot'):
+        direct = row['routes']['direct']['capacity_nm']
+        best = row['routes']['offset_1']['capacity_nm']
+        assert list(map(F, direct)) == [F(1, 8), F(1, 8)]
+        a, b = map(F, best)
+        assert F(1, 8) < a <= b < F(5, 32)
+        assert (8 * a / ref.H + 4) ** 2 <= 73 <= (8 * b / ref.H + 4) ** 2
