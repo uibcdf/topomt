@@ -16,6 +16,47 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Lateral recess 2026-12-29
+
+The [lateral study](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md)
+at `19476f1a` contrasts two entrances using the existing route, section,
+profile, wall and volume readers. The independent [box and neck](../../devtools/benchlab/lateral_reference.py)
+and [straight paths](../../devtools/benchlab/trench_approach.py)
+at `ba78d23b` precede the paired [replay](../../devtools/benchlab/terminal_recess.py)
+at `039f0bdb`. The input protocol and previous terminal records
+are unchanged. Each lateral certificate is checked on its own
+model even when the equal-radius power cells can be reused.
+
+Strict Python and Rust used SciPy/Qhull with one worker. Each backend
+matched 384 wet node and 48 hull witnesses to the independent reference.
+Both returned identical wet and dry records, parent assignments, mouths,
+profiles, routes and section results for the same input. Full-dimensional
+dry cell counts were 623, 640, 663 and 663. Each open pair also recaptured
+the terminal mesh, checked its saved state and tested both approaches
+on seven supplied routes per model and backend. Wall support has an
+independent geometric check. The area comparison uses overlapping
+bounds from the two measured geometries and conservation per site.
+
+The isolated locked Rust library has SHA-256
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`.
+At 12, 14, 16 and 17 units of 1/128 nm the paired replays took
+156.22, 137.74, 46.21 and 42.56 s. Peak RSS was 215840 KiB. These
+include repeated study checks on a shared machine. They do not measure
+the latency of a single user query. No change to the method,
+classification, attribution or public API was needed.
+
+In `MolI_dev@3.14` the targeted suites passed 124 tests (99 on
+the two controls, sections, slabs, routes and reading, then 25 on
+volume balance and probe profiles). Ruff and format passed on
+1608 files. The Topography mypy configuration and local checks
+on the seven changed Python sources passed. A clean archive of
+`19476f1a` passed serial `make html` with `-W --keep-going` in
+`topomt-dev`. The offline verifier checked 641 pages and 328,514
+local links. Both figures and all 16 downloads matched byte for
+byte. Export, build and verification took 159.60 s with peak
+RSS 539472 KiB. Notebook execution was off. Full-suite, remote
+CI and deployment checks remain separate.
+
 ## Terminal recess 2026-12-28
 
 The [terminal recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md)

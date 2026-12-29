@@ -104,8 +104,14 @@ the access route alone does not justify a containment relation to it.
    give the same wall atom sets but assign different areas to the
    four shared atoms. At closure those atoms still line both regions.
    Keep extent, atomic support and hierarchy as separate decisions.
-   Next compare the same recess along a bank, enlarge the terminal
-   block and test the symmetric pair. Verify connectedness,
+   The [lateral recess](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md)
+   preserves the physical opening, the area and volume bounds and
+   the escape outcome at all supplied cuts. The terminal approach
+   allows straight paths from both ends, while the lateral approach
+   requires a turn from either end. This distinction depends on a
+   specified course and target. Use it to compare access roles and
+   keep the whole shape undecided. Next enlarge the terminal block
+   and test the symmetric pair. Verify connectedness,
    exterior patches, internal partitions and competing routes against
    independent geometry before interpreting dominance.
 4. **Public projection.** Under [#37](https://git.uibcdf.org/MolI/topomt/issues/37)

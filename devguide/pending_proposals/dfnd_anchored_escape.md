@@ -656,3 +656,11 @@ excluded by contact. At 1.328125 Å both flanking points are also
 excluded, yet the recess survives. Its 32 wall atoms include the
 four shared with the approach. The [other controls](../DFND/trench_and_recess_controls.md)
 remain necessary before interpreting the shape of the whole.
+
+The [lateral control](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md)
+repeats that ownership sequence. The limits on straight access are
+independent of the fixed point's own fit and escape. At 1.09375 Å
+the approach from the west end fails on a straight segment but
+passes via the middle. The same holds from the east end. Preserve
+the starting set, target, path constraint and radius when interpreting
+a reachability claim. The larger block and paired control remain open.

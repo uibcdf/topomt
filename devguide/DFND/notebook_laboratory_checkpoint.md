@@ -57,22 +57,56 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 28 December 2026 terminal recess
+### 29 December 2026 lateral recess
 
-**Resume with the lateral attachment under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
-The [four reserved controls](trench_and_recess_controls.md) and
-[generator](../../devtools/benchlab/trench_recess.py) at `ca9878b2`
-fix the models and probes. Start with `fixture('lateral', PROBES[0])`,
-233 atoms. Independently check the four full inventories and volumes
-before replaying DFND. The three cuts move to `y/h = 1.75, 2, 2.25`.
-Keep both ends of the original exposed course and test the lateral
-entrance separately. Verify the local neighbor geometry before using
-the four-arc calculation. Map the atoms by their lattice coordinates.
-The new box can change both the wall and the hull. Compare residual
-volumes, escape and per-atom wall support before interpreting a change
-of orientation. Then enlarge the terminal block and test the symmetric
-pair. Delivery 2 and the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
-remain open.
+**Resume with the larger terminal recess under [#179](https://git.uibcdf.org/MolI/topomt/issues/179).**
+Two of the [four reserved controls](trench_and_recess_controls.md)
+are complete. The [generator](../../devtools/benchlab/trench_recess.py)
+at `ca9878b2` fixes all four inputs. Begin with
+`fixture('larger_terminal', PROBES[0])`, 255 atoms. Check the four
+full boxes independently before DFND. Keep the terminal cuts at
+`x/h = 3.75, 4, 4.25`. The center moves to `(6, 0, -2)` in pitches.
+Check the deeper box, full neck plane, neighboring sites, crop and
+all exterior patches again. Compare the old and new side volumes,
+wall areas and memberships across all three choices. Does a larger
+interior change which side occupies more space while routes to
+the same neck stay fixed? Check the course, the two ends and access
+to the new center separately. Then retain both alternatives on the
+reflected pair. Keep delivery 2 and the [hierarchy study](wet_morphology_hierarchy.md#order-of-work)
+open through the independent review.
+
+**Completed the [lateral comparison](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md).**
+The [reference](../../devtools/benchlab/lateral_reference.py) at
+`ba78d23b` checks the 233-atom model, four full inventories and six
+recess boxes before the [paired replay](../../devtools/benchlab/terminal_recess.py)
+at `039f0bdb`. Match physical sites by position on the trench and
+by `(-y, x-2, z)` in pitches on the recess. Atom and graph IDs
+remain local to their sources.
+
+* The original opening has the same footprint on both boxes.
+  At 0.9375 and 1.09375 Å each of the three cuts leaves the trench
+  with all original escape and the recess with none. At 1.25 Å
+  contact excludes the entire central plane. At 1.328125 Å the two
+  outer stations also fail while a separate enclosed interior remains.
+  The open region retains one Mouth at every radius.
+* Portal area, side volume and total wall area bounds overlap with
+  the terminal control. All 32 interior wall contributions match
+  after the move. Of 61 trench wall atoms, 59 occupy common sites.
+  Eight of those 59 have disjoint area intervals. The lateral atoms
+  96, 117, 118 and 139 contribute to both sides at every cut and
+  also after closure.
+* The [straight approach test](../../devtools/benchlab/trench_approach.py)
+  was added after the terminal observation and fixed before the lateral
+  replay. Straight access to the neck center covers the entire chosen
+  line for the terminal model and 57.03% then 38.26% for the lateral
+  model. From either end the lateral case blocks every straight
+  path to the free patch. Both turns through the middle work. The
+  [reader checks](../../tests/test_lateral_entrance.py) distinguish
+  this path effect from disconnection. It does not resolve dominance,
+  extent, or a new public feature type. See the
+  [verification record](documentation_checkpoint.md#lateral-recess-2026-12-29).
+
+### 28 December 2026 terminal recess
 
 **Completed the [terminal recess](../../docs/content/benchlab/synthetic/trench_and_recess/index.md).**
 The [reference](../../devtools/benchlab/terminal_reference.py) at

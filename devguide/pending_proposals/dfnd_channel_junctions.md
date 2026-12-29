@@ -2169,7 +2169,16 @@ no route to the original opening. All three positions share that
 role at each radius. Only one has the smallest free area in this
 set. The [regression](../../tests/test_terminal_entrance.py)
 rejects a second portal or an exit on the proposed interior and
-checks the changes of area on the shared atoms. The
-[next comparison](../DFND/notebook_laboratory_checkpoint.md#28-december-2026-terminal-recess)
-keeps the same exposed course but attaches the recess along one
-bank. Keep #179 partial pending the other roles and transfers.
+checks the changes of area on the shared atoms.
+
+## Lateral entrance on 29 December 2026
+
+The [side attachment](../../docs/content/benchlab/synthetic/trench_and_recess/lateral.md)
+also leaves no distal escape under the six cuts. Both ends of the
+exposed course still have vertical access to the same physical
+opening. Requiring a turn from either end distinguishes the two
+attachments without using node order or registering a separate
+Groove. The comparison is conditional on the chosen course and
+cannot select a dominant feature. The [next comparison](../DFND/notebook_laboratory_checkpoint.md#29-december-2026-lateral-recess)
+changes interior size at the original terminal entrance. Keep
+the symmetric pair and the independent hierarchy review open.
