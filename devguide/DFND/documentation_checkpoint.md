@@ -16,6 +16,61 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Static morphology admission and inventory 2026-12-30
+
+The [closeout protocol](static_morphology_closeout_protocol.md) was
+reserved in `d70b20f2`. `305f3d08` corrected the slotted-probe radius
+and reserved the exact maximum test before its execution. The
+[public study](../../docs/content/benchlab/synthetic/slotted_trench/whole_shape_admission.md),
+its six receipts and the [source inventory](../evidence/static_synthetic_inventory_v1.json)
+are tracked in `17e5996e`. The [gate review](static_projection_gates.md)
+records the scientific and public scope of each result.
+
+| Control | Receipt SHA-256 | First replay | Repeat | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| Shallow | `7654ee4c6c1f169ac57a1855436d522d70708b17935a2bae8d36661bf75b773c` | 30.68 s | 31.68 s | 190,732 KiB |
+| Deep | `8013600167331555cb1941804f5d925c55cc639084d0fd70503601b1e54b1812` | 59.33 s | 65.26 s | 203,700 KiB |
+| Equal depth and width | `fc20ebd6a08def8b703cdeb71a72d6104bb6d43f589b3184705df42d5b50e472` | 41.79 s | 41.89 s | 196,712 KiB |
+| Six slot openings | `6ccb509a1842ef829b75fb41b47ca4d3487407526abfd74e6e2b5c6066c57911` | 9.11 s | 7.87 s | 200,012 KiB |
+| Closed slot | `b3c8b3e8e4d259ac3049863d98969bf12a301b97fbe6ac6ecb364e010cc8be53` | 8.08 s | 8.09 s | 199,328 KiB |
+| Recess readback | `9c3e0423df722cf9b1c4552644afec8ad6fe31afa890b9c0fa5028c7d2afafe7` | 6.19 s | 6.46 s | 170,828 KiB |
+
+The Python strict DFND replays used SciPy/Qhull, one worker and one
+numerical thread in `MolI_dev@3.14`. All six receipts reproduced
+byte for byte. The captures preserved both graphs and
+the public record through the slab and atom-role checks. The exact
+clearance-maxima enumeration rechecked the independent original power
+cells. It found no admissible interior maximum in the shallow case
+and 12 and 4 in the deep and equal-depth controls, respectively. A
+second probe at 3.90625 Å fits behind the verified covered hull in
+both deeper controls. At 0.9375 Å the three measured slab fractions
+are 78.50%, 78.50% and 78.22%. The remaining extent still requires
+an interpretation before whole-feature admission.
+
+The public registry tests passed 75 checks with two Rust cases
+skipped in the shared environment. Both skipped comparisons then
+passed in an isolated load of the official ABI-1 companion. Its
+offline single-job build used the locked sources and produced
+`5035024c2eed7b8c93896ba0d371f59abe9c0024dc0a240841c1a17e95e05b67`,
+the same SHA-256 as the earlier receiving checkpoint. The independent
+receipt, atom, wet–dry, chemistry and pose panel passed 74 checks.
+Ruff, targeted mypy and both developer-guide indexes passed.
+
+The source wheel for `17e5996e`, built and installed in isolated scratch,
+passed six installed API checks in the Conda Python with the same Rust
+companion. These cover axial room backend agreement, dry relief, a wet–dry
+relation, a projected interface and wall/group area. The wheel
+`topomt-0.5.0+1343.g17e5996e-py3-none-any.whl` had SHA-256
+`f7b4cd6955a70e1ec39795ef4ee4367296a9770adb0886549b99e1c9fd8595b1`.
+
+The warnings-as-errors local Sphinx build of that source revision generated
+652 HTML pages in 126.66 s wall time with one worker and 574,624 KiB peak
+RSS. The offline site check verified 339,497 local links and the six
+whole-shape downloads matched the committed receipts byte for byte.
+Notebook execution was disabled. The checks qualify this selected panel
+and local rendering. Full-suite, support-matrix and hosted publication
+evidence remain separate.
+
 ## Recess lineage across probe radii 2026-12-29
 
 The [protocol](recess_radius_lineage_protocol.md) was committed as
