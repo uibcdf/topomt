@@ -16,6 +16,44 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Lateral recess transverse transfer 2026-12-29
+
+The [protocol](lateral_recess_transverse_protocol.md) was reserved in
+`67828427` before executing the comparison. The [study page](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)
+and its three compressed replay receipts are tracked in `76fc81cb`.
+
+| Probe (Å) | Receipt SHA-256 | First replay | Repeat | Peak RSS |
+| ---: | --- | ---: | ---: | ---: |
+| 0.9375 | `1bc9d2cbb6ab96078c7cdbbd2efc6f2f63e7a02cddc16dc2a09923abb31fb0e6` | 67.77 s | 70.76 s | 210,212 KiB |
+| 1.09375 | `6dc2fcdc6dc64d06cb84ef73d9a2886020a9c8238772bb5d6bbb7b16dadca502` | 64.49 s | 63.87 s | 210,084 KiB |
+| 1.25 | `a65da412b30fecf65a5290935ba0e22de05f17acab6337b25b3bdb4353e1c365` | 28.38 s | 27.57 s | 209,336 KiB |
+
+The strict Python backend used SciPy/Qhull and one worker in
+`MolI_dev@3.14`. All three receipts reproduced byte for byte.
+Each replay checks the archived independent geometry and
+capture identities. The two open probes and both station sets show that a
+known neck plane lets repeated sections retain the full trench prism and
+exclude the recess. The end planes alone retain the recess witness in the
+course part. This limits the result to a supplied separator. The next
+experiment must propose its own candidate and check for bypasses.
+
+At 1.25 Å the neck is at contact and the recess remains habitable as an
+enclosed `Void`. The public readback preserves the exposed mouth and the
+curved wall areas by source atom, including the four atoms with disjoint
+wall patches on both sides. Save and reload preserve the registry, wet
+graph signature and dry cell IDs in all three captures. The raw dry graph
+signature agrees with the archived paired result.
+
+The 79 directed tests passed. Ruff, targeted mypy, the report index and
+the offline comparative checks passed. Following imported modules with
+mypy also reports errors in modules outside this experiment and missing
+type information for dependencies. The full suite and remote CI are deferred.
+
+The HTML build from `76fc81cb` used `topomt-dev`, one worker, warnings as
+errors and notebook execution off. It took 126.32 s and used 571,684 KiB
+peak RSS. The offline navigation check verified 649 pages and 337,173 local
+links. All three linked downloads match the tracked bytes.
+
 ## Bent trench transverse support 2026-12-29
 
 The [protocol](bent_trench_transverse_support_protocol.md) was
