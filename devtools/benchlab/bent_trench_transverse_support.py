@@ -93,7 +93,7 @@ def slice_parts(arr: sections.Arrangement, model: Model, axis: int, p: Point) ->
     whole = geometry.plane_support(plane)
     station_scaled = tuple(x * atlas.scale for x in p)
     selected = whole.locate_free(station_scaled)
-    assignments = {}
+    assignments: dict[int, list[str]] = {}
     for signs, (facets, _) in arr.sectors.items():
         if any(
             signs[i] != signs_at_station[i]
@@ -229,7 +229,7 @@ def study(layout: str) -> dict:
     edges = [tuple(row['part_ids']) for row in arr.portals.values()]
     trials = {}
     for name, fractions in SAMPLES.items():
-        rows = dict(fractions=list(map(str, fractions)))
+        rows: dict = dict(fractions=list(map(str, fractions)))
         for rule in ('any', 'every'):
             assigned = _assign(support, name, rule == 'every', edges)
             rows[rule] = _volumes(arr, assigned, sectors, prior['reference']['cores'])

@@ -291,3 +291,22 @@ Require recovery of the known clear cleft prism where it meets the
 measured course and exclusion of the groove's far-end false
 assignment. Keep overlapping candidates and unmeasured parts on the
 original parent when the evidence leaves their boundary open.
+
+## Transverse support on the unequal-arm bend
+
+The [transverse-section study](../../docs/content/benchlab/synthetic/bent_trench_width/transverse_support.md)
+uses two fixed station sets on the four- and six-plane layouts.
+Requiring a part to appear in all sampled sections of its
+longitudinal slab recovers the full cleft prism in both layouts.
+The far end of the narrow arm stays outside the groove in all four
+trials. A single qualifying section includes that far end in
+three trials. The stricter rule gives a 21.02% cleft share and a
+55.84% groove share, leaves 23.14% outside the two supports, and
+keeps the same registered parent and mouth.
+
+The persistence and connection checks qualify this planar control.
+Before accepting a general support rule, transfer the test to an
+independent geometry with a competing branch or a changing section.
+Track shape, unmeasured volume and original apertures through the
+comparison. Keep the unresolved alternatives available for the
+public reader before deciding whether they can describe a whole feature.

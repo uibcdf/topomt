@@ -58,6 +58,12 @@ transverse planes also removes part of a verified clear cleft
 strip from the chain. The next support test must recover that
 strip by its transverse connection to the observed course.
 
+The [transverse-section comparison](DFND/wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
+recovers the clear strip and excludes the far end in both layouts.
+The support volumes are stable for the two tested station sets.
+The next acceptance check for delivery 2 transfers the rule to
+independent geometry before proposing whole-feature assignment.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

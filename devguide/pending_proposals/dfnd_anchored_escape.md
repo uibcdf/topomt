@@ -37,6 +37,11 @@ The refined course still misses a certified clear transverse slice
 of the cleft. Compare the next support definition against both controls
 before deciding the extent of the local shape or changing a family.
 
+The [transverse-section comparison](../DFND/wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
+passes both controls on the unequal-arm bend. Transfer its sampled
+continuation rule to independent geometry and review its remaining
+space before exposing a general shape assignment.
+
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4
 extends the escape test to an open depression.

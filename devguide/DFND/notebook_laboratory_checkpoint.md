@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 transverse support on the unequal-arm bend
+
+The [transverse-section comparison](../../docs/content/benchlab/synthetic/bent_trench_width/transverse_support.md)
+recovers the omitted cleft prism and excludes the groove's far-end
+assignment with both station sets and both plane layouts. The
+stricter sampled rule gives 21.02% cleft and 55.84% groove volume.
+Retain the [verification](documentation_checkpoint.md#bent-trench-transverse-support-2026-12-29)
+and carry the [acceptance controls](wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
+to an independent case with a branch or changing cross section
+before deciding a general support rule.
+
 ### 29 December 2026 traversed sections on the unequal-arm bend
 
 The [section-chain comparison](../../docs/content/benchlab/synthetic/bent_trench_width/sections.md)
@@ -67,8 +78,8 @@ planes leaves the groove share stable but loses 5/54 of the known
 clear cleft prism. The lost slice has a certified transverse route
 to the cleft course. Read the [verification record](documentation_checkpoint.md#bent-trench-sections-2026-12-29)
 and the [decision](wet_morphology_hierarchy.md#where-a-traced-chain-falls-short).
-Continue with connected transverse sections rather than using the
-longitudinal visited pieces alone as shape support.
+The transverse comparison above follows the connected patches
+missed by the longitudinal chain.
 
 ### 29 December 2026 coverage on the unequal-arm bend
 

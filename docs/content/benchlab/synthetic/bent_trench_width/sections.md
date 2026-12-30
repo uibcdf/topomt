@@ -82,6 +82,8 @@ observed course reaches. The cleft example also tests what that
 chain leaves behind. The next comparison will check whether a
 finite sequence of connected cross sections can recover the
 clear strip across such a cut while excluding the other arm.
+The [transverse-section comparison](transverse_support.md) tests
+that continuation at two sets of stations within each interval.
 
 ## Reproduce the comparison
 
@@ -100,4 +102,10 @@ python -m devtools.benchlab.bent_trench_sections "$out/sections_coarse_v1.json.g
 python -m devtools.benchlab.bent_trench_sections "$out/sections_refined_v1.json.gz" --refined
 python -m devtools.benchlab.plot_bent_trench_sections \
     "$out/sections_coarse_v1.json.gz" "$out/sections_refined_v1.json.gz" "$out/connected_sections.png"
+```
+
+```{toctree}
+:hidden:
+
+transverse_support
 ```
