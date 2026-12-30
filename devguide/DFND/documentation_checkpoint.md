@@ -16,6 +16,31 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Trench direction and window depth 2026-12-29
+
+The [follow-up](../../docs/content/benchlab/synthetic/slotted_trench/index.md#measuring-across-a-longer-stretch-of-the-route)
+at `fa18f996` reused the frozen paths and atom models. The
+[protocol](trench_course_and_window_protocol.md) fixes the three
+window sizes, wall bounds and clear path tests. The diagnostic took
+88.07 s and peaked at 172,288 KiB RSS with one native thread in
+`MolI_dev@3.14`. The [course replay](../../docs/content/benchlab/synthetic/slotted_trench/course_review_v1.json.gz)
+has SHA-256 `7916efe337beb8b67074d63ab15a54534f847d3b43ed471dbad05e29a5d68f9d`.
+It carries the input hashes, measured spans and comparison bounds.
+
+The 56 directed tests include the new exact wall and window checks,
+the paired native slotted trench replay, the bent course, the fold,
+the open U and the reporting protocol. Repository-wide Ruff,
+targeted mypy, the report-index check and the offline comparison
+check passed. These checks apply to the BenchLab diagnostic.
+The full test suite and remote CI remain deferred.
+
+Sphinx built the HTML from the `fa18f996` source archive with
+one worker, warnings as errors and notebook execution off, using
+`topomt-dev` and the repository source for the package import.
+The build took 117.22 s and peaked at 565,352 KiB RSS.
+The offline verifier checked 644 pages and 331,994 local links.
+The downloaded replay matched the tracked bytes.
+
 ## Slotted trench 2026-12-29
 
 The [transfer page](../../docs/content/benchlab/synthetic/slotted_trench/index.md)
