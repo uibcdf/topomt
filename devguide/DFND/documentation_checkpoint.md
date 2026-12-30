@@ -43,6 +43,19 @@ available and zero memory pressure at launch. No allocation was assumed.
 The controls resolve the supplied terminal cuts. Wider automatic extent
 selection and public registration remain under the static gates.
 
+The selected BenchLab, transfer and saved-result panel passed 39
+tests in 20.21 s. Four relevant public reader examples also passed.
+The first, broader 67-test selection reached its 110 s CPU budget
+after 54 progress events. The successful narrower runs qualify the
+stated scope. Full reader-suite evidence remains separate. Ruff,
+targeted mypy and both developer-guide indexes passed.
+
+The warnings-as-errors local Sphinx build for `727a175c` produced
+653 pages in 115.13 s with one worker and 549,344 KiB peak RSS. The
+offline checker verified all 340,658 local links. The four files
+downloadable from the new page matched the receipts byte for byte.
+Notebook execution was disabled.
+
 ## Static morphology admission and inventory 2026-12-30
 
 The [closeout protocol](static_morphology_closeout_protocol.md) was
