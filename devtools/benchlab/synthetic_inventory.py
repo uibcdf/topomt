@@ -74,9 +74,10 @@ def _navigation() -> list[Path]:
 def inventory() -> dict:
     """Report explicit links, identical inputs, name matches and unresolved entries.
 
-    PDB coordinates and elements identify a possible input match. A
-    case's radii, probe, frame and scientific coverage remain in its
-    own reference and result records.
+    Explicit links include catalogue links to study pages and PDB downloads
+    on the indexed study pages. These links and the coordinate and element
+    matches identify candidate inputs. A case's radii, probe, frame and
+    scientific coverage remain in its own reference and result records.
     """
     matching: dict[str, list[str]] = defaultdict(list)
     files_in_studies = sorted(STUDIES.rglob('*.pdb'))
@@ -88,12 +89,21 @@ def inventory() -> dict:
         _, key = _geometry_keys(file)
         matching[key].append(_rooted(file))
     names: dict[str, list[str]] = defaultdict(list)
+    study_sources: dict[str, list[str]] = defaultdict(list)
     units = _units()
     navigation = _navigation()
     for page in sorted(set(units) | set(navigation)):
+        page_path = _rooted(page)
         names[page.parent.name if page.name == 'index.md' else page.stem].append(
-            _rooted(page)
+            page_path
         )
+        downloads = set(
+            re.findall(r'\{download\}`[^`]*<([^<>`]+\.pdb)>`', page.read_text())
+        )
+        for download in sorted(downloads):
+            source = (page.parent / download).resolve()
+            if source.parent == CATALOG and source.is_file():
+                study_sources[source.name].append(page_path)
 
     listed = (CATALOG / 'README.md').read_text()
     table = set(re.findall(r'^\| `([^`]+\.pdb)`', listed, re.M))
@@ -111,6 +121,8 @@ def inventory() -> dict:
             identical_study_centers=matching[key],
             named_study_pages=names[file.stem],
         )
+        if name in study_sources:
+            entries[name]['study_source_links'] = study_sources[name]
     for line in listed.splitlines():
         first = re.match(r'^\| `([^`]+\.pdb)`', line)
         if first:
@@ -130,6 +142,7 @@ def inventory() -> dict:
         if row['catalogue_links']
         or row['identical_study_centers']
         or row['named_study_pages']
+        or row.get('study_source_links')
     ]
     return dict(
         schema='topomt.benchlab.synthetic-inventory/1',

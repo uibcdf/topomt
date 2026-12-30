@@ -30,11 +30,13 @@ and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 The [source inventory](../evidence/static_synthetic_inventory_v1.json)
 records 73 packaged PDBs, 93 navigable BenchLab study indices and
 83 pages linked in the first column of the synthetic case table.
-These are different units. The 42 candidate catalogue-to-study
-matches use a direct catalogue link, an equal centre-and-element
-multiset or a shared case name. Keep each evidence type visible.
-Thirty-one entries lack those direct matches, including the legacy
-`pathological_thin_tube.pdb` alias. Its centres equal those of the
+These are different units. The 46 candidate catalogue-to-study
+matches use a catalogue link, a source download on an indexed study
+page, an equal centre-and-element multiset or a shared case name.
+The study downloads recover the deep narrow well, long pore and
+both pocket-intruder inputs. Twenty-seven entries lack those direct
+matches, including the legacy `pathological_thin_tube.pdb` alias.
+Its centres equal those of the
 2.5 Å catalogue case, and its raw fixed-column element encoding
 differs. Preserve both files and resolve radii and source mapping
 before treating a comparison as physically identical.

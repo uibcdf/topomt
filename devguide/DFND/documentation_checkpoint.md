@@ -71,6 +71,13 @@ Notebook execution was disabled. The checks qualify this selected panel
 and local rendering. Full-suite, support-matrix and hosted publication
 evidence remain separate.
 
+The source inventory now follows MyST catalogue-PDB downloads from
+indexed BenchLab studies. The initial scan recorded 42 candidate
+matches and 31 unresolved entries. The recovered links add four
+matches, leaving 27 unresolved. All four linked PDBs match the source
+SHA-256 in their independent reference records. This corrects source
+discovery. It leaves validation status at the level of each tested profile.
+
 ## Recess lineage across probe radii 2026-12-29
 
 The [protocol](recess_radius_lineage_protocol.md) was committed as

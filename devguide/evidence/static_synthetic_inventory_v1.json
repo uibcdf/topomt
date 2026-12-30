@@ -12,9 +12,11 @@
     "helical_tube.pdb",
     "nested_spheres.pdb",
     "pathological_conical_channel.pdb",
+    "pathological_deep_narrow_well.pdb",
     "pathological_edge_cavity.pdb",
     "pathological_flat_slab.pdb",
     "pathological_jittered_cube.pdb",
+    "pathological_long_pore.pdb",
     "pathological_marginal_gate_sphere.pdb",
     "pathological_mixed_radii_shell.pdb",
     "pathological_oblate_void.pdb",
@@ -27,6 +29,8 @@
     "pathological_toroidal_void.pdb",
     "pathological_two_balls.pdb",
     "pathological_u_channel.pdb",
+    "pocket_intruder_open.pdb",
+    "pocket_intruder_sealed.pdb",
     "rough_surface.pdb",
     "slab_pore_r4_t6.pdb",
     "sliver_sheet.pdb",
@@ -54,7 +58,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/argon_cube/index.md"
       ],
-      "sha256": "654517d726b523cf496e6e2e5f3d0394f4f8dfebb6a312e88973f3b495f09997"
+      "sha256": "654517d726b523cf496e6e2e5f3d0394f4f8dfebb6a312e88973f3b495f09997",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/argon_cube/index.md"
+      ]
     },
     "asymmetric_dumbbell.pdb": {
       "catalogue_links": [
@@ -66,7 +73,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md"
       ],
-      "sha256": "1846e2458e23310187549b394bd14b480f3d280d350bc085b110123200bb45e3"
+      "sha256": "1846e2458e23310187549b394bd14b480f3d280d350bc085b110123200bb45e3",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md"
+      ]
     },
     "blind_well_d12_r6.pdb": {
       "catalogue_links": [],
@@ -86,7 +96,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/blind_well_d6_r6/index.md"
       ],
-      "sha256": "7e644cf8a060cbb76675530d3bca0d153ee6ccef097fa8a581279f3cd8376e7a"
+      "sha256": "7e644cf8a060cbb76675530d3bca0d153ee6ccef097fa8a581279f3cd8376e7a",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/blind_well_d6_r6/index.md"
+      ]
     },
     "blind_well_d8_r6.pdb": {
       "catalogue_links": [],
@@ -106,7 +119,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/branched_tube_y/index.md"
       ],
-      "sha256": "d59b2c402f083010f4114caf10889013d1b4828e62ebec25c7b608a014fb4f3e"
+      "sha256": "d59b2c402f083010f4114caf10889013d1b4828e62ebec25c7b608a014fb4f3e",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/branched_tube_y/index.md"
+      ]
     },
     "curved_tube_120.pdb": {
       "catalogue_links": [
@@ -118,7 +134,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/curved_tube_120/index.md"
       ],
-      "sha256": "f32ae5dd8a588e1d5d217602e66ea9e63995e2cd5c9fab725075db486c2f76f2"
+      "sha256": "f32ae5dd8a588e1d5d217602e66ea9e63995e2cd5c9fab725075db486c2f76f2",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/curved_tube_120/index.md"
+      ]
     },
     "dumbbell.pdb": {
       "catalogue_links": [],
@@ -142,7 +161,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/flask_cryptic/index.md"
       ],
-      "sha256": "bbf809f91d011f62e21f5c38c7cae468fc0f3d2ca1fda5b28a3bde5ca8c43383"
+      "sha256": "bbf809f91d011f62e21f5c38c7cae468fc0f3d2ca1fda5b28a3bde5ca8c43383",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/flask_cryptic/index.md"
+      ]
     },
     "flask_neck_narrow.pdb": {
       "catalogue_links": [
@@ -154,7 +176,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/flask_neck_narrow/index.md"
       ],
-      "sha256": "3e20f16434cbe02e73a5ea51fc0526b416f75a974a003fb1c774b5610f094b4d"
+      "sha256": "3e20f16434cbe02e73a5ea51fc0526b416f75a974a003fb1c774b5610f094b4d",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/flask_neck_narrow/index.md"
+      ]
     },
     "flask_neck_wide.pdb": {
       "catalogue_links": [
@@ -166,7 +191,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/flask_neck_wide/index.md"
       ],
-      "sha256": "ed8a46c1e1da625aefa8bb4d77ea91ff307714911e64871112e1421fb59c8180"
+      "sha256": "ed8a46c1e1da625aefa8bb4d77ea91ff307714911e64871112e1421fb59c8180",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/flask_neck_wide/index.md"
+      ]
     },
     "helical_tube.pdb": {
       "catalogue_links": [
@@ -178,7 +206,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/helical_tube/index.md"
       ],
-      "sha256": "4d74ca0c668dc7f1027d870cc11b6756fcb814b9dfa8a71b538114e097666a02"
+      "sha256": "4d74ca0c668dc7f1027d870cc11b6756fcb814b9dfa8a71b538114e097666a02",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/helical_tube/index.md"
+      ]
     },
     "hollow_sphere_leaky.pdb": {
       "catalogue_links": [],
@@ -230,7 +261,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/nested_spheres/index.md"
       ],
-      "sha256": "cf4d65cd7eb0873e38d0e087af2ffa6846005137180607b600fde6ac9bd2d7b7"
+      "sha256": "cf4d65cd7eb0873e38d0e087af2ffa6846005137180607b600fde6ac9bd2d7b7",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/nested_spheres/index.md"
+      ]
     },
     "onion_shells_3.pdb": {
       "catalogue_links": [],
@@ -256,7 +290,10 @@
       "centers_sha256": "e01dc160dfa1ecbcbae1f3c6556aae95b89fb786311e034167618ea7ab5ff052",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "535ded34cb73e994b121319593919fdb7e7fd8085840eb2fa3074eb706bd3b6b"
+      "sha256": "535ded34cb73e994b121319593919fdb7e7fd8085840eb2fa3074eb706bd3b6b",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/conical_channel/index.md"
+      ]
     },
     "pathological_deep_narrow_well.pdb": {
       "catalogue_links": [],
@@ -264,7 +301,10 @@
       "centers_sha256": "b35187e5054a2bc34f25624a139b51098a02e4d2c7b8e56c2af9ba58d0ae52cd",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "7bfc75658191c597b1515952f120d22a39e7113243b4d5607414db0759d4e6e7"
+      "sha256": "7bfc75658191c597b1515952f120d22a39e7113243b4d5607414db0759d4e6e7",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/deep_narrow_well/index.md"
+      ]
     },
     "pathological_edge_cavity.pdb": {
       "catalogue_links": [
@@ -274,7 +314,10 @@
       "centers_sha256": "7272e93d87f814b773a074b63529d8cf0d968cf4832e9f2c11f927913c89c4f1",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "f3f72cf508e4e0b9c2dcb3283d96d8e1e93a76be4380d7e235d78127d42ab7d8"
+      "sha256": "f3f72cf508e4e0b9c2dcb3283d96d8e1e93a76be4380d7e235d78127d42ab7d8",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/edge_cavity/index.md"
+      ]
     },
     "pathological_flat_slab.pdb": {
       "catalogue_links": [
@@ -284,7 +327,10 @@
       "centers_sha256": "b26ac7854474453b5efcfae2bb39b417a1c49a1d47d37bab97a55de3d65b2f71",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "e84d64470b6a82f9682e91c14d3f5c6d91fe0e066bc770c75868b329e4e28fea"
+      "sha256": "e84d64470b6a82f9682e91c14d3f5c6d91fe0e066bc770c75868b329e4e28fea",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/flat_slab/index.md"
+      ]
     },
     "pathological_jittered_cube.pdb": {
       "catalogue_links": [
@@ -296,7 +342,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_jittered_cube/index.md"
       ],
-      "sha256": "1b3e369dc0255c3fe1e9aa84e3d918ae75dbadb8734f35b3bca1d36e604aa079"
+      "sha256": "1b3e369dc0255c3fe1e9aa84e3d918ae75dbadb8734f35b3bca1d36e604aa079",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_jittered_cube/index.md"
+      ]
     },
     "pathological_long_pore.pdb": {
       "catalogue_links": [],
@@ -304,7 +353,10 @@
       "centers_sha256": "5e30e3905c60a99f390e7297b094d573901e6e508874d7fd3e4244c6b7dd900f",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "3ab0d6f1a7a3b4dfb92dc81547ad637f67a4fdf3f5c10e4eec3493349c87e48a"
+      "sha256": "3ab0d6f1a7a3b4dfb92dc81547ad637f67a4fdf3f5c10e4eec3493349c87e48a",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/long_pore/index.md"
+      ]
     },
     "pathological_marginal_gate_sphere.pdb": {
       "catalogue_links": [
@@ -314,7 +366,10 @@
       "centers_sha256": "85121ec955f99b28bc811ab0991f89b9561975670eacfed6521fb983597444c7",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "927c3b8df998ec2e36684f99bdf3d0bd41308190054ef11e621ed0906b927555"
+      "sha256": "927c3b8df998ec2e36684f99bdf3d0bd41308190054ef11e621ed0906b927555",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/marginal_gate_sphere/index.md"
+      ]
     },
     "pathological_mixed_radii_shell.pdb": {
       "catalogue_links": [
@@ -324,7 +379,10 @@
       "centers_sha256": "d415db1989edc4726314f74c0ce8528ce6a8888185a66e770d2c8711e1f143b0",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "69672f66097fcb5d5e6bb3edc98d93a2b02e0639a618fce6a4f7dae4d570874a"
+      "sha256": "69672f66097fcb5d5e6bb3edc98d93a2b02e0639a618fce6a4f7dae4d570874a",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/mixed_radii_shell/index.md"
+      ]
     },
     "pathological_oblate_void.pdb": {
       "catalogue_links": [
@@ -334,7 +392,10 @@
       "centers_sha256": "dd7209c8b55d379200d183a243c7e1dc6db4798fcbff853ea5e970977417eae3",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "1f66c7a519d18c448d4fa0d20736c07c81b2c0970616ca50fdfee140df0148f9"
+      "sha256": "1f66c7a519d18c448d4fa0d20736c07c81b2c0970616ca50fdfee140df0148f9",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/oblate_void/index.md"
+      ]
     },
     "pathological_packed_blob_loose.pdb": {
       "catalogue_links": [],
@@ -352,7 +413,10 @@
       "centers_sha256": "96761c02689d7a8e882e58dd021c7784569c937987d79a608a5433da378490b3",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "a37f02304087188f584aa87c09c60dfdbe91e7e55204614e09be08f955b72363"
+      "sha256": "a37f02304087188f584aa87c09c60dfdbe91e7e55204614e09be08f955b72363",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/parallel_plates/index.md"
+      ]
     },
     "pathological_patchy_sphere.pdb": {
       "catalogue_links": [
@@ -364,7 +428,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md"
       ],
-      "sha256": "440fbb437e0af06a1b5e58cd645ae488f3730e83de42a0b61256f07aac2240d3"
+      "sha256": "440fbb437e0af06a1b5e58cd645ae488f3730e83de42a0b61256f07aac2240d3",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md"
+      ]
     },
     "pathological_perfect_cube.pdb": {
       "catalogue_links": [
@@ -376,7 +443,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_perfect_cube/index.md"
       ],
-      "sha256": "1cd0ba6d51eda1b3d13e689db073476202f8d163501f3ef293d8931b5396044e"
+      "sha256": "1cd0ba6d51eda1b3d13e689db073476202f8d163501f3ef293d8931b5396044e",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_perfect_cube/index.md"
+      ]
     },
     "pathological_pocket_in_pocket.pdb": {
       "catalogue_links": [],
@@ -415,7 +485,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md"
       ],
-      "sha256": "36d98300cda33866a941c9eb08a3b1149db32a37345f5574d06170a35c294870"
+      "sha256": "36d98300cda33866a941c9eb08a3b1149db32a37345f5574d06170a35c294870",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md"
+      ]
     },
     "pathological_thin_tube_r25.pdb": {
       "catalogue_links": [
@@ -430,7 +503,10 @@
       "same_center_catalogue_entries": [
         "pathological_thin_tube.pdb"
       ],
-      "sha256": "3d9d4415ddb4a818ce4bdf0b3cb77343966724f468b2532bc8db32902d76171a"
+      "sha256": "3d9d4415ddb4a818ce4bdf0b3cb77343966724f468b2532bc8db32902d76171a",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md"
+      ]
     },
     "pathological_thin_tube_r30.pdb": {
       "catalogue_links": [
@@ -442,7 +518,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md"
       ],
-      "sha256": "ede4a2b48373cda66a4a8c0e812dcd90fa0fd55a33b2d85101c3d70be3c9c109"
+      "sha256": "ede4a2b48373cda66a4a8c0e812dcd90fa0fd55a33b2d85101c3d70be3c9c109",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md"
+      ]
     },
     "pathological_toroidal_void.pdb": {
       "catalogue_links": [
@@ -452,7 +531,10 @@
       "centers_sha256": "6e9d15efe51feb57e2e0aefb2067836784ab1dec2b10ec95523c820ccba8a02b",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "eb02f33f53398ff841ae07b2c852e26c78c3752bcc06cac243d83043d73df888"
+      "sha256": "eb02f33f53398ff841ae07b2c852e26c78c3752bcc06cac243d83043d73df888",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/toroidal_void/index.md"
+      ]
     },
     "pathological_two_balls.pdb": {
       "catalogue_links": [
@@ -464,7 +546,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/pathological_two_balls/index.md"
       ],
-      "sha256": "dfdf1bd795e1a478f06d77aa9532af15c94431155de9c1e8b54654523b2d5fbc"
+      "sha256": "dfdf1bd795e1a478f06d77aa9532af15c94431155de9c1e8b54654523b2d5fbc",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pathological_two_balls/index.md"
+      ]
     },
     "pathological_u_channel.pdb": {
       "catalogue_links": [
@@ -474,7 +559,10 @@
       "centers_sha256": "8416ef56987f28f8c1fd03772db7ecaf5e2120f7d7826ee7514d50ece9592994",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "493e5d8e773d14d8e95ea035b3fee890d30905c7e85d5bf2bff479c6977f826f"
+      "sha256": "493e5d8e773d14d8e95ea035b3fee890d30905c7e85d5bf2bff479c6977f826f",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/u_channel/index.md"
+      ]
     },
     "pathological_undersampled_sphere.pdb": {
       "catalogue_links": [],
@@ -490,7 +578,10 @@
       "centers_sha256": "9f9a1682b560a9ba5d968e1116e4e04de3e79a12c23c46ffd32e73457f646c88",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "ccef492f1f678fd10f337cdd3d07899e0b7a1855b6a95a73b69613682e81c99d"
+      "sha256": "ccef492f1f678fd10f337cdd3d07899e0b7a1855b6a95a73b69613682e81c99d",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pocket_intruder/index.md"
+      ]
     },
     "pocket_intruder_sealed.pdb": {
       "catalogue_links": [],
@@ -498,7 +589,10 @@
       "centers_sha256": "554da7874923f779b4536d28473619b535c7ad8dad97633019c77771be51acad",
       "identical_study_centers": [],
       "named_study_pages": [],
-      "sha256": "6777df03e9f216fe53bdd2743c5eb10e07dcf3e9705fc16b305155fef14c7c00"
+      "sha256": "6777df03e9f216fe53bdd2743c5eb10e07dcf3e9705fc16b305155fef14c7c00",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/pocket_intruder/index.md"
+      ]
     },
     "rough_surface.pdb": {
       "catalogue_links": [
@@ -510,7 +604,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/rough_surface/index.md"
       ],
-      "sha256": "8a30552eac3dd66ca46703c002052271cfcc15a3b9d1d0ab06298d0f6f72f125"
+      "sha256": "8a30552eac3dd66ca46703c002052271cfcc15a3b9d1d0ab06298d0f6f72f125",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/rough_surface/index.md"
+      ]
     },
     "slab_pore_r4_t6.pdb": {
       "catalogue_links": [
@@ -522,7 +619,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/slab_pore_r4_t6/index.md"
       ],
-      "sha256": "90b8775562d95d3df7fd0995f2fcbc6d2fc58c34e079b54196b682be21e7e54d"
+      "sha256": "90b8775562d95d3df7fd0995f2fcbc6d2fc58c34e079b54196b682be21e7e54d",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/slab_pore_r4_t6/index.md"
+      ]
     },
     "sliver_sheet.pdb": {
       "catalogue_links": [],
@@ -532,7 +632,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/sliver_sheet/index.md"
       ],
-      "sha256": "aab6d73549a262d7f8b65efc274519cd630da3572d6e81234fa77f75d25ac684"
+      "sha256": "aab6d73549a262d7f8b65efc274519cd630da3572d6e81234fa77f75d25ac684",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/sliver_sheet/index.md"
+      ]
     },
     "solid_ball_control.pdb": {
       "catalogue_links": [
@@ -544,7 +647,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/solid_ball_control/index.md"
       ],
-      "sha256": "9a17ce894775aa28e32c121914152ed64d454a02869cb31966c307c3bd124990"
+      "sha256": "9a17ce894775aa28e32c121914152ed64d454a02869cb31966c307c3bd124990",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/solid_ball_control/index.md"
+      ]
     },
     "straight_tube_narrow_dense.pdb": {
       "catalogue_links": [],
@@ -616,7 +722,11 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/surface_groove/index.md"
       ],
-      "sha256": "3ed2bb83a6b047b262c9f1d022547701e8b39b97657111bafd9bcb0b43530d91"
+      "sha256": "3ed2bb83a6b047b262c9f1d022547701e8b39b97657111bafd9bcb0b43530d91",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/partly_covered_groove/index.md",
+        "docs/content/benchlab/synthetic/surface_groove/index.md"
+      ]
     },
     "swiss_cheese_percolating.pdb": {
       "catalogue_links": [
@@ -628,7 +738,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md"
       ],
-      "sha256": "c8f695cc9c07b6fc466387ebaa3a62c97b357fdcfe1ec1279e9f0f907cb74368"
+      "sha256": "c8f695cc9c07b6fc466387ebaa3a62c97b357fdcfe1ec1279e9f0f907cb74368",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md"
+      ]
     },
     "swiss_cheese_sparse.pdb": {
       "catalogue_links": [],
@@ -672,7 +785,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/thin_tube_r35/index.md"
       ],
-      "sha256": "234564b2167eee996254dcfea18e7803bc214fbb2a8524bf5cbcbd3abeeaa8a9"
+      "sha256": "234564b2167eee996254dcfea18e7803bc214fbb2a8524bf5cbcbd3abeeaa8a9",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/thin_tube_r35/index.md"
+      ]
     },
     "three_blocks_interface.pdb": {
       "catalogue_links": [],
@@ -692,7 +808,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/three_body_junction/index.md"
       ],
-      "sha256": "af31360a60a06cfced0227ed830af7cc5f7c7665fe9af30f974b44493d81db12"
+      "sha256": "af31360a60a06cfced0227ed830af7cc5f7c7665fe9af30f974b44493d81db12",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/three_body_junction/index.md"
+      ]
     },
     "two_blocks_fused.pdb": {
       "catalogue_links": [],
@@ -752,7 +871,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/two_openings_pinhole/index.md"
       ],
-      "sha256": "38cd69e0070865cb4522939153ce07a2cec73f3db79f62b3e48fd157acb9c96b"
+      "sha256": "38cd69e0070865cb4522939153ce07a2cec73f3db79f62b3e48fd157acb9c96b",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/two_openings_pinhole/index.md"
+      ]
     },
     "two_voids_gap14.pdb": {
       "catalogue_links": [
@@ -764,7 +886,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/two_voids_gap14/index.md"
       ],
-      "sha256": "9a31fe277081e4c596c1b42006210b1d4851c0cea6a926918e7c9c1216fc0502"
+      "sha256": "9a31fe277081e4c596c1b42006210b1d4851c0cea6a926918e7c9c1216fc0502",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/two_voids_gap14/index.md"
+      ]
     },
     "void_with_island.pdb": {
       "catalogue_links": [
@@ -776,7 +901,10 @@
       "named_study_pages": [
         "docs/content/benchlab/synthetic/void_with_island/index.md"
       ],
-      "sha256": "6faea2ddf20a103066e76598a11c0b0382bdd4d49366943a97cf837c40fa06c6"
+      "sha256": "6faea2ddf20a103066e76598a11c0b0382bdd4d49366943a97cf837c40fa06c6",
+      "study_source_links": [
+        "docs/content/benchlab/synthetic/void_with_island/index.md"
+      ]
     }
   },
   "duplicate_catalogue_centers": [
@@ -985,15 +1113,11 @@
     "interface_pocket_open.pdb",
     "onion_shells_3.pdb",
     "packed_blob_dense.pdb",
-    "pathological_deep_narrow_well.pdb",
-    "pathological_long_pore.pdb",
     "pathological_packed_blob_loose.pdb",
     "pathological_pocket_in_pocket.pdb",
     "pathological_star_void.pdb",
     "pathological_thin_tube.pdb",
     "pathological_undersampled_sphere.pdb",
-    "pocket_intruder_open.pdb",
-    "pocket_intruder_sealed.pdb",
     "surface_cleft.pdb",
     "surface_funnel.pdb",
     "swiss_cheese_sparse.pdb",

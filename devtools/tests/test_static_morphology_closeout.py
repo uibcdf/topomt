@@ -84,3 +84,29 @@ def test_synthetic_inventory_reproduces_and_keeps_legacy_radii_mapping_open():
     a, b = [entries[f'pathological_thin_tube{s}.pdb'] for s in ('', '_r25')]
     assert a['centers_sha256'] == b['centers_sha256']
     assert a['centers_and_elements_sha256'] != b['centers_and_elements_sha256']
+
+
+def test_synthetic_inventory_follows_benchlab_catalogue_downloads():
+    checked = inventory()
+    entries = checked['catalogue_entries']
+    cases = {
+        'pathological_deep_narrow_well.pdb': 'deep_narrow_well',
+        'pathological_long_pore.pdb': 'long_pore',
+        'pocket_intruder_open.pdb': 'pocket_intruder',
+        'pocket_intruder_sealed.pdb': 'pocket_intruder',
+    }
+    for pdb, study in cases.items():
+        assert entries[pdb]['study_source_links'] == [
+            f'docs/content/benchlab/synthetic/{study}/index.md'
+        ]
+        assert pdb in checked['candidates_from_index_or_pdb']
+        assert pdb not in checked['unresolved_catalogue_entries']
+
+    reference = (
+        ROOT / 'docs/content/benchlab/synthetic/deep_narrow_well/reference_v1.json'
+    )
+    assert (
+        entries['pathological_deep_narrow_well.pdb']['sha256']
+        == json.loads(reference.read_text())['pdb_sha256']
+    )
+    assert 'pathological_thin_tube.pdb' in checked['unresolved_catalogue_entries']
