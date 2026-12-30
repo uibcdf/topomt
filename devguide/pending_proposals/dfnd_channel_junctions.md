@@ -15,6 +15,12 @@ supersedes: []
 
 # Locating a junction and counting its arms
 
+**29 December 2026 · Connections below coplanar mouths.** The
+[slot and open U comparison](../../docs/content/benchlab/synthetic/slotted_trench/index.md#how-far-below-the-windows-must-the-probe-go)
+finds connections within a shallow band in the slot and a deeper
+join between the surviving arms of the U. Keep the patch identities,
+connecting depths and arm evidence for a later morphology decision.
+
 Stage 5 of the [development plan](../DFND/feature_and_motif_development_plan.md#5-locate-junctions-and-test-which-routes-depend-on-them)
 specifies the implementation and acceptance tests for junctions, virtual cuts and alternative routes.
 

@@ -15,6 +15,11 @@ supersedes: []
 
 # When a probe can fit but cannot escape
 
+The [29 December direction review](../DFND/wet_morphology_hierarchy.md#direction-and-depth-below-the-openings)
+used longer secants to recover local groove runs despite short transverse
+steps. A fresh held-out turn or change of width and the evidence needed for
+whole-feature assignment remain open.
+
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4
 extends the escape test to an open depression.

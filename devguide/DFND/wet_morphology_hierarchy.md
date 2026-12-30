@@ -209,3 +209,28 @@ new direction crosses. A real change of wall direction must remain
 visible. Recheck the exact tie, the shallow ends and the exposed
 course shared by two interiors. No promotion rule follows from this
 panel. Registration and readback of a new class remain open.
+
+## Direction and depth below the openings
+
+The [limited-window replay](../../docs/content/benchlab/synthetic/slotted_trench/index.md#measuring-across-a-longer-stretch-of-the-route)
+follows the [specified comparison](trench_course_and_window_protocol.md).
+It projects each original span onto a longer local secant, bounds
+the same half-depth width and credits only the projected length.
+All three scales recover an interior groove run at all three radii.
+That result leaves the ends unresolved. Both shallow bent sections
+retain the change between their terminal directions. The window of
+four probe radii on each side loses the central cleft at the largest probe. Two chords
+intersect obstacles and break the run. The equality control has no
+supported run at any scale. Keep the full scale comparison through
+the next test, with a fresh turn or varying-width course and a fold.
+The scope is description of the measured course before whole-feature
+assignment.
+
+At 1.25 Å the slot connects all 15 pairs of windows within 0.3125 Å
+of the upper plane. The open U at 1.4 Å needs about 5.9169 Å of
+descent between its two upper mouths. Both geometries have coplanar
+openings. Carry aperture identities and independent evidence for
+connection depth into any proposed morphology rule. Lower bounds
+require an actual separator or a complete connectivity reference.
+These examples support recording the distinction for the reader
+before deciding a threshold or altering the registered family.

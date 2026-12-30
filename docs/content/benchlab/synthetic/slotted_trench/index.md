@@ -114,6 +114,51 @@ about a passage to the opposite face. Assigning a whole shape
 requires checking where the course represents the walls and what
 lies outside its measured extent.
 
+### Measuring across a longer stretch of the route
+
+We estimated the direction at each short span from a secant along
+its neighboring path. We used three window sizes and kept the
+spans and depths fixed. The left and right wall checks include
+the sideways offset of the original span. A sideways step can
+therefore contribute a width observation with zero forward length.
+
+| Probe (Å) | Original central run (Å) | 1 probe radius (Å) | 2 probe radii (Å) | 4 probe radii (Å) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.9375 | Unresolved | 10.347 | 10.050 | 9.813 |
+| 1.25 | 10.898 | 10.337 | 9.992 | 8.952 |
+| 1.5625 | Unresolved | 8.997 | 8.731 | 8.249 |
+
+The new columns give the supported shallow groove length after
+projection. Both ends still contain unresolved spans. In the
+[bent groove](../curved_groove/recovered_bends.md) the beginning
+and end still follow different directions at every scale. At
+1.5625 Å the largest window crosses obstacles on two spans of the
+deep trench. Both spans lose their direction estimate and the
+remaining pieces are too short to support a cleft run at that
+scale. The two shorter windows retain a central cleft. The
+width-depth equality control gives no supported run at any scale.
+
+## How far below the windows must the probe go?
+
+The [open U-shaped channel](../open_u_channel/index.md) also has
+distinct mouths on its upper face. The orientation of the mouths
+alone cannot distinguish its two arms from the windows along the
+slot. We measured how far below that face a probe has to move to
+connect openings inside each object, at the captured radius.
+
+| Case | Probe radius (Å) | Openings on upper face | Descent needed to connect |
+| --- | ---: | ---: | --- |
+| Slotted trench | 1.25 | 6 | At most 0.3125 Å for every pair |
+| Open U | 1.4 | 2 | About 5.9169 Å, bounded by independent cuts |
+
+In the slot, a short descent, a horizontal segment and a short
+ascent link all 15 pairs. All 15 straight segments in the roof
+plane touch the rim and fail the strict clearance test. In the U,
+the corresponding upper band stays divided by a wall. Its two
+arms first meet deeper inside the hull. The upper bound in the
+slot comes from a constructed route. The interval in the U has
+both a connected and a separated endpoint.
+
 ## Inspect a detour in Topography
 
 Use the strict capture of the slotted model at 1.25 Å. Resolve
@@ -204,6 +249,12 @@ wet and dry graph signatures agreed across backends.
 | Deep | {download}`Reference <deep_reference_v1.json.gz>` | {download}`Replay <deep_v1.json.gz>` |
 | Boundary | {download}`Reference <boundary_reference_v1.json.gz>` | {download}`Replay <boundary_v1.json.gz>` |
 | Slot | {download}`Reference <slot_reference_v1.json.gz>` | {download}`Replay <slot_v1.json.gz>` |
+
+The {download}`course and window replay <course_review_v1.json.gz>`
+includes the direction, bounds and unresolved spans at every scale,
+the bent and folded controls, and the same-face window comparison.
+Run `python -m devtools.benchlab.trench_course_review "$out/course_review_v1.json.gz"`
+to reproduce it from the tracked inputs.
 
 Use a fresh directory `$out` and the strict release library
 `$dfn_clip` in a development checkout. The replay reads the frozen
