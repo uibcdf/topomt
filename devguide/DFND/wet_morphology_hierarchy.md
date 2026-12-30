@@ -346,3 +346,19 @@ original recess, which is now a separate `Void`. A fresh farthest
 witness cannot propagate recess identity across radii. Review this
 case with persistent distal anchors or region lineage before using
 the procedure to classify related features at different radii.
+
+### Retaining the same recess at contact
+
+The [recess lineage study](../../docs/content/benchlab/synthetic/trench_and_recess/recess_lineage.md)
+connects each of the three cut-defined interiors with its own enclosed
+descendant. The exact region and the upper free set remain on the same
+side of a fully blocked plane. The fixed interior witnesses are
+consistent with that geometric inclusion. Both ends of the paired
+trench keep their own identity even though they share a low-radius
+component, one physical mouth and equal volumes.
+
+This qualifies the sampled relation for the two fixed models. The
+paired roots use verified cuts. Neither their volume nor their
+lineage decides whether the course dominates the overall morphology.
+Use the local groove and cleft controls when reviewing how the
+feature and its subordinate approach should be represented.

@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 recess identity across radii
+
+The [recess lineage study](../../docs/content/benchlab/synthetic/trench_and_recess/recess_lineage.md)
+preserves one recess in the lateral case and two in the paired case
+through the exact contact radius. The parent splits in the native
+lineage, and complete closure of each neck plane proves spatial
+inclusion in the corresponding previously delimited piece. The
+common course retains its original mouth. Use these results and
+standalone groove and cleft controls to review feature relations.
+The contact residual of 0.762 Å³ is still in the exposed pocket.
+
 ### 29 December 2026 inferred lateral neck
 
 The [inferred-neck experiment](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_neck.md)

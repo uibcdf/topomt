@@ -49,6 +49,8 @@ within the exposed parent. The original recess lies elsewhere. The
 same geometric test can therefore find
 different features as the probe changes. Following the same recess
 across radii requires tracking the interior support that it encloses.
+The [recess lineage study](recess_lineage.md) follows those supports
+through exact contact.
 
 ## A narrow crossing can have a bypass
 
@@ -76,4 +78,10 @@ out=$(mktemp -d)
 for case in 12 14 16 bypass; do
     python -m devtools.benchlab.lateral_neck_inference "$case" "$out/$case.json.gz"
 done
+```
+
+```{toctree}
+:hidden:
+
+recess_lineage
 ```

@@ -108,6 +108,8 @@ and the interiors. The current `Pocket` label records the opening
 pattern. It does not establish which shape dominates. At the small
 radii the two interior volumes describe parts selected by our cuts.
 The capture registers neither a separate groove nor subpockets.
+The [recess lineage study](recess_lineage.md) follows both delimited
+interiors when the two entrances close.
 
 Next, follow [one slot as it splits into six exits](../slotted_trench/index.md).
 This time the internal volume stays connected while the opening

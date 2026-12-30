@@ -73,6 +73,11 @@ passes the two open recess controls and the bypass control. At
 contact a different cut wins within the residual pocket. Require
 distal identity across radii before using the cut for a stable
 parent or subordinate feature relation.
+The [recess lineage study](DFND/wet_morphology_hierarchy.md#retaining-the-same-recess-at-contact)
+establishes that identity on the inferred lateral cut and the two
+supplied paired cuts. The next decision is how that verified interior
+and the measured approach coexist with standalone groove and cleft
+features in `Topography`.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
