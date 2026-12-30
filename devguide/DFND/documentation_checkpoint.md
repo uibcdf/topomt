@@ -16,6 +16,50 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Recess lineage across probe radii 2026-12-29
+
+The [protocol](recess_radius_lineage_protocol.md) was committed as
+`98c21b3a` before the study. The [BenchLab page](../../docs/content/benchlab/synthetic/trench_and_recess/recess_lineage.md)
+and both receipts are tracked in `78fdbfd3`. The follow-up remains within
+[TopoMT #178](https://git.uibcdf.org/MolI/topomt/issues/178).
+
+| Control | Receipt SHA-256 | First replay | Repeat | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| Lateral | `0fd1e9199d7fa83b4c1799687185fbec8f968c6b49583bd52d75b36bc10d5966` | 38.24 s | 38.52 s | 237,420 KiB |
+| Paired | `3573131d9fc48e81b893fd84d5caaeaff35043f9cdcf5c5cc4d8dfa0b057a5ad` | 44.36 s | 45.26 s | 231,344 KiB |
+
+The Python strict backend used SciPy/Qhull in `MolI_dev@3.14`, with
+one worker, one numerical thread and one mesh reused across radii per
+case. Both receipts reproduced byte for byte. The lateral case reuses
+the inferred neck. The paired case uses
+its two independently verified necks. The selection retained two
+fixed witnesses in each of the three interiors. All six stayed free
+at all radii. At contact, the witnesses and the held-out reference
+centres locate the same distinct void for each original interior.
+The complete blocked planes, nested free sets and connected clipped
+parts establish geometric inclusion. The local 0.762 Å³ cut in the
+remaining lateral pocket has a separate source.
+
+The native inclusion links recover one smaller-probe parent with
+two larger-probe components in the lateral case and three in the
+paired case. Each original hull mouth has one continuation. The
+public multi-radius profile and readback across the captured radii
+agree on the access interval. The scientific result qualifies
+correspondence of measured spatial supports on these two fixed
+models. Feature classification and registration have their own
+acceptance controls.
+
+The 157 directed tests passed, including the fixed-point access profile,
+the paired reference and the earlier cut and bypass controls. Ruff,
+targeted mypy, the report index and the offline comparative checks
+passed. The full test suite and remote CI remain deferred.
+
+The HTML build from `78fdbfd3` used `topomt-dev`, one worker,
+warnings as errors and notebook execution off. It took 129.30 s
+and used 572,968 KiB peak RSS. Both linked downloads match the
+tracked bytes. The offline navigation check verified 651 pages
+and 338,336 local links.
+
 ## Inferred lateral neck and bypass 2026-12-29
 
 The [protocol](lateral_neck_inference_protocol.md) was committed in
