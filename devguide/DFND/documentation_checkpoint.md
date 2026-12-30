@@ -16,6 +16,40 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Bent trench coverage 2026-12-29
+
+The [coverage protocol](bent_trench_coverage_protocol.md) and
+its controls were reserved in `eaace539` before computing the
+reference. The [study](../../docs/content/benchlab/synthetic/bent_trench_width/coverage.md)
+and the public replay are from `b184c050`. The coverage receipt
+SHA-256 is `cd2793ef4e5766448e89397caa1774cf19b0a4bd8555bb5b681d958261bbea87`.
+
+The independent lattice bounds span the total opening area and
+volume and the nine plane sectors. The largest reported share
+interval is 0.846 percentage points at 128 subdivisions per
+pitch. The strict Python capture in `MolI_dev@3.14` uses
+SciPy/Qhull, shared faces, positive-area dry adjacency and one
+worker. The four sections recover all sector volumes and
+preserve the original registry and wet and dry graph identities.
+Sector opening incidence agrees wherever the independent bounds
+decide whether free area is present. Plane positions are read as a
+ratio of offset to normal coefficient, including rational cuts.
+
+The independent calculation used 8.19 s and 174,992 KiB RSS.
+The replays with the public partition produced identical bytes in
+81.24 and 79.62 s, with peak RSS of 224,940 KiB.
+The 63 directed tests passed. They cover the new lattice bounds,
+arrangement evidence, course classification and readback, previous
+slotted, folded and U controls, and the reporting protocol. Ruff,
+targeted mypy, the report-index check and the offline comparison
+check passed. Full tests and remote CI remain deferred.
+
+The HTML build used the `b184c050` archive, `topomt-dev`,
+one worker, warnings as errors and notebook execution off.
+It took 115.90 s and peaked at 571,092 KiB RSS. The rendered
+figure and the downloaded coverage receipt match the archived bytes.
+The offline navigation check verified 646 pages and 334,290 links.
+
 ## Unequal-arm bend 2026-12-29
 
 The [predictions and fixture](bent_trench_width_control.md) were
