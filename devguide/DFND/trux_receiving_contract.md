@@ -26,6 +26,10 @@ separates triangulation, clipping, public records and repeated reads.
 It includes the receiving order for the isolated experiments and the
 [exact power-center trial](https://git.uibcdf.org/MolI/truxy/issues/19).
 
+The [30 December CPU readback](truxy_cpu_public_readback_2026_12_30.md)
+records the current opt-in receiving scope and the distinction between
+atom-supported correspondence and selectors in each saved Topography.
+
 ## Provider and scope
 
 At the start of the review, `../trux` was clean at

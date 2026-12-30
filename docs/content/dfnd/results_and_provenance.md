@@ -83,12 +83,21 @@ is a carrier centroid, not a guaranteed free placement point.
 | `component_id`, e.g. `WET-1` | A local, rank-derived display selector; rank uses node count. |
 | `support_key` | Identifies atom-defined carriers in a local-capacity component. A shared-face component with split cells uses its member regions. |
 | `component_key` | Contextual result, side and exact support identity. |
+| Public `feature_id`, e.g. `POC-1` | Selector in the captured `Topography` registry. A trusted snapshot preserves its association with the feature's support. |
 | Feature `source_id` | Link to the promoted native occurrence; parent wet features use their component key. |
+| `external_link_support_key` | Identifies the opening support. Compare it together with the parent wet support and the input context. |
 | Track/correspondence | Evidence linking occurrences across probes/frames; not inferred from equal display labels. |
 
 In the shared-face graph, `carrier_support_key` identifies the cells even when two regions occupy different parts of the same cell. See the [split-cell example](scale_and_dynamics.md). Support equality excludes the catalog name. It does not imply equal coordinates
 across frames or universal atom identity across independently indexed systems.
 Keep the full recoverable support and source mapping, not just a digest.
+
+When comparing captures on the same prepared geometry, match a wet feature
+by its support and a mouth by its opening support and parent support. Use
+each capture's own feature IDs, local mesh indices and contextual keys when
+retrieving those findings. A matching display label in two registries by
+itself supplies no correspondence. Different subdivisions of the same
+physical space require a geometric comparison.
 
 ## Snapshot and source mapping
 

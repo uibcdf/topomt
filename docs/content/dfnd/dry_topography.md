@@ -156,6 +156,12 @@ different sets of fully dry cells. Intersecting mismatched triangles
 recovers contacts for the selected mesh. Compare physical space on
 fixed supports when comparing different meshes.
 
+When two captures have the same tetrahedral supports and source atom map,
+match a shared-face contact by the pair of cell atom quadruplets and the
+common face's atom triple. Treat the two cells as an unordered pair. In a
+saved capture the native rows retain their order and local indices. For a
+comparison between captures use the atom-defined contact and its geometry.
+
 ## Interpreting a bank
 
 Connected bank components retain atom-defined tetrahedral support. Their

@@ -8,7 +8,9 @@ import pytest
 from depdigest import is_installed
 
 import topomt as tpm
+from devtools.benchlab.trux_clipper_replay import _public_registry_receipt
 from devtools.benchlab.trux_receiving import normalized
+from devtools.benchlab.wet_route_and_lineage import _restore
 from topomt.dfnd import DelaunayFlowNetwork, DFNDMeshConfig, DFNDQuery
 
 GATES = Path(tpm.__file__).parent / 'data/systems/synthetic/separated_gates.pdb'
@@ -84,6 +86,18 @@ def test_trux_opt_in_from_public_entry_preserves_gate_passage_and_attribution():
     assert 'trux' in {
         r['context']['method'] for r in alternative.network.attribution['references']
     }
+    baseline, opt_in = [_public_registry_receipt(topo) for topo in results]
+    assert baseline['source_membership_sha256'] == opt_in['source_membership_sha256']
+    assert baseline['context_sha256'] != opt_in['context_sha256']
+    assert _public_registry_receipt(_restore(results[1])) == opt_in
+    renamed = results[1].copy()
+    original = next(
+        f.feature_id for f in renamed.values() if f.feature_type == 'pocket'
+    )
+    renamed.rename_feature(original, 'POC-1000')
+    changed = _public_registry_receipt(renamed)
+    assert changed['source_membership_sha256'] == opt_in['source_membership_sha256']
+    assert changed['feature_id_by_support'] != opt_in['feature_id_by_support']
     with pytest.raises(ValueError, match='mesh configuration'):
         reference.at_probe(
             tpm.pyunitwizard.quantity(0.1, 'nm'), triangulation_provider='trux'

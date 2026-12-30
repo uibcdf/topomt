@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import platform
+from dataclasses import asdict
 from fractions import Fraction
 from hashlib import file_digest, sha256
 from pathlib import Path
@@ -20,9 +21,76 @@ from devtools.benchlab.rust_clipping import _load_extension
 from devtools.benchlab.trux_phase_replay import _run
 from devtools.benchlab.trux_provider import PDB_SHA, SOURCE, _signature
 from devtools.benchlab.trux_receiving import CASES, ROOT, provenance
+from devtools.benchlab.wet_route_and_lineage import _restore
 from devtools.reference_validator.model import record_digest
 from topomt import pyunitwizard as puw
 from topomt.dfnd import DelaunayFlowNetwork, DFNDQuery, region_graph
+
+
+def _public_registry_receipt(topo) -> dict:
+    """Keep the physical match separate from the ordinals of one capture."""
+    ids_by_support = {}
+    memberships = {}
+    contexts = {}
+    for feature in topo.values():
+        fid = feature.feature_id
+        if feature.feature_type == 'mouth':
+            (parent,) = topo.parents_of(fid)
+            key = f'mouth:{parent.support_key}:{feature.external_link_support_key}'
+        else:
+            key = f'wet:{feature.support_key}'
+        if key in ids_by_support:
+            raise ArithmeticError('The public support cannot identify a unique feature')
+        ids_by_support[key] = fid
+        memberships[key] = dict(
+            feature_type=feature.feature_type,
+            atoms=list(map(int, feature.atom_indices)),
+        )
+        contexts[fid] = dict(
+            component_id=feature.component_id,
+            parents=sorted(topo.parents_of(fid, as_feature_ids=True)),
+            support=asdict(topo.get_feature_spatial_support(fid)),
+            opening_ordinals=[
+                getattr(feature, name, None)
+                for name in (
+                    'external_link_id',
+                    'face_ids',
+                    'tetrahedron_ids',
+                    'patch_ids',
+                )
+            ],
+        )
+    data = topo.dfnd
+    parameters = data.dfn.parameters
+    banks = [bank.raw_record['dry_edges'] for bank in data.dfn.components.dry]
+    return dict(
+        feature_id_by_support=ids_by_support,
+        source_membership_sha256=record_digest(memberships),
+        registry_order_sha256=record_digest(topo.to_records()),
+        context_sha256=record_digest(contexts),
+        bank_dry_order_sha256=record_digest(banks),
+        result_key=parameters['result_key'],
+        provider=data.mesh_config.triangulation_provider,
+        provider_info=parameters.get('triangulation_provider_info'),
+    )
+
+
+def _dry_support_order(network, rows: list[dict]) -> dict[str, str]:
+    """Resolve dry edge endpoints and faces in the input atom index space."""
+    atom_ids = network.atom_indices_map
+    cells = [tuple(sorted(map(int, cell))) for cell in atom_ids[network.tetra_atoms]]
+    by_support = []
+    for row in rows:
+        source = cells[row['source_tetrahedron_id']]
+        target = cells[row['target_tetrahedron_id']]
+        face = tuple(sorted(int(atom_ids[i]) for i in row['face_atoms_local']))
+        if set(face) != set(source).intersection(target):
+            raise ArithmeticError('Dry contact lost its shared source-atom face')
+        by_support.append((min(source, target), max(source, target), face))
+    return dict(
+        ordered_sha256=record_digest(by_support),
+        sorted_sha256=record_digest(sorted(by_support)),
+    )
 
 
 def _dry_face_edges(network, dry, permeable):
@@ -65,6 +133,7 @@ def replay(
     reciprocal: bool,
     *,
     probe: float | None = None,
+    public_readback: bool = False,
 ) -> dict:
     """Collect phase times, peak process RSS and same-mesh agreement fingerprints."""
     import trux as trx
@@ -100,6 +169,15 @@ def replay(
             result['passage'] = topo.get_point_passage(*points, backend='rust')[
                 'status'
             ]
+        if public_readback:
+            before = _public_registry_receipt(topo)
+            if before != _public_registry_receipt(_restore(topo)):
+                raise ArithmeticError(
+                    'Saved public selection or native dry order changed'
+                )
+            (rows,) = dry_rows
+            result['public_readback'] = before
+            result['dry_support_order'] = _dry_support_order(network, rows)
         return result
 
     with TemporaryDirectory(prefix='trux-frame-') as directory:
@@ -166,6 +244,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--reciprocal', action='store_true')
     parser.add_argument('--probe', type=float, help='Probe radius in nm')
+    parser.add_argument('--public-readback', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a fresh output path')
@@ -175,5 +254,6 @@ if __name__ == '__main__':
         args.library,
         args.reciprocal,
         probe=args.probe,
+        public_readback=args.public_readback,
     )
     args.output.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
