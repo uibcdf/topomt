@@ -16,6 +16,40 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Bent trench sections 2026-12-29
+
+The [section-chain protocol](bent_trench_connected_sections_protocol.md)
+was reserved in `203f087e`. Both
+[section replays](../../docs/content/benchlab/synthetic/bent_trench_width/sections.md)
+and the independent prism checks are tracked in `30cf1cfc`.
+The four-plane receipt SHA-256 is
+`601e2b6059ed5502c67bf63e7e8ca824e3879f572cb191d336f2044f23caa177`.
+The six-plane receipt SHA-256 is
+`496d491387ec1234fae5da9a978576ccb3a4a02c663a67370ef285766539d356`.
+
+The experiment uses the strict Python partition kernel behind the
+public query. It additionally reads the clipped geometry to locate
+the route inside the pieces and its exact crossings on the planes.
+Both layouts reproduce the archived coarse sector volumes and
+opening incidence. The independent all-atom check verifies the
+course, each prism and the clear transverse bridge to the portion
+of the cleft prism missed by the refined chain. The registered
+parent, mouth and capture fingerprints agree before and after.
+
+The four-plane and six-plane runs in `MolI_dev@3.14` took
+62.38 and 64.36 s with one worker and peak RSS of 225,456 KiB.
+Both receipts reproduced byte for byte on a second run.
+The 68 directed tests passed, including the crossing, coarsening and
+clear-prism controls, earlier morphology cases, and reporting checks.
+Ruff, targeted mypy and the offline indexes passed. Full tests and
+remote CI remain deferred.
+
+The HTML build used the `30cf1cfc` archive, `topomt-dev`, one
+worker, warnings as errors and notebook execution off. The build
+took 126.86 s and peaked at 567,280 KiB RSS. The figure and both
+downloads match the tracked bytes. The offline navigation check
+verified 647 pages and 335,442 links.
+
 ## Bent trench coverage 2026-12-29
 
 The [coverage protocol](bent_trench_coverage_protocol.md) and

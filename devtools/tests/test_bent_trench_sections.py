@@ -5,6 +5,7 @@ import pytest
 from devtools.benchlab import bent_trench_sections as sections
 from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.partly_covered_groove import _box_margin
+from devtools.benchlab.wall_extent import _union
 from devtools.reference_validator.model import Box, point
 
 
@@ -96,14 +97,11 @@ def test_lost_cleft_prism_can_still_reach_the_measured_course_transversely():
     bridge = Box(point((x0, 0, lo[2])), hi)
     assert _box_margin(model, bridge) > 0
     assert bridge.lower[2] < sections.trench.HEIGHT < bridge.upper[2]
-    assert (
-        sum(
-            max(F(0), min(hi[0], b[0]) - max(x0, a[0]))
-            for a, b in zip(paths['cleft'], paths['cleft'][1:])
-            if a[1] == b[1] == 0 and a[2] == b[2] == sections.trench.HEIGHT
-        )
-        == hi[0] - x0
-    )
+    assert _union(
+        (max(x0, min(a[0], b[0])), min(hi[0], max(a[0], b[0])))
+        for a, b in zip(paths['cleft'], paths['cleft'][1:])
+        if a[1] == b[1] == 0 and a[2] == b[2] == sections.trench.HEIGHT
+    ) == [(x0, hi[0])]
     assert (hi[0] - x0) * (hi[1] - y0) * (hi[2] - lo[2]) == F(core['volume_nm3']) * F(
         5, 54
     )
