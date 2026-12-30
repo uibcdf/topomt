@@ -55,6 +55,9 @@ The traced recess belongs to the separate void.
 This verifies which volumes persist as the necks close on these
 fixed sphere models. The local shape of the exposed course and the
 choice of a principal feature remain separate questions.
+The [matched trench ends](../slotted_trench/trench_ends.md#closure-can-coincide-with-loss-of-fit)
+give a control where closure of a supplied cut excludes all center
+positions on its distal side.
 
 ## Reproduce the measurements
 

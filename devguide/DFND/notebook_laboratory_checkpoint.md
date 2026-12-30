@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 30 December 2026 trench ends and residual fit
+
+The [end-wall study](../../docs/content/benchlab/synthetic/slotted_trench/trench_ends.md)
+extends the supplied course by 0.9375 Å at each end. Its slab contains
+95.44–95.93% of the parent volumes. Two bands outside the slab reach
+the original opening. The additional distal bands have detours into
+those bands, and their free volume disappears when their entire cut
+closes. The lateral and paired controls each retain 48.043 Å³ in every
+recess at neck closure. Preserve the equality case and paired symmetry
+as controls when proposing a course or separator automatically.
+
 ### 30 December 2026 static projection checks
 
 The [static gates](static_projection_gates.md) now link the wet

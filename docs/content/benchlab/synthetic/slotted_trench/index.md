@@ -10,11 +10,14 @@ have disappeared.
 The [whole-shape study](whole_shape_admission.md) checks how much
 of each open trench the measured course can explain, and whether
 it can trap a probe as the radius grows.
+The [end-wall study](trench_ends.md) extends the course and checks if
+the remaining space behaves like a recess behind a neck.
 
 ```{toctree}
 :hidden:
 
 whole_shape_admission
+trench_ends
 ```
 
 The experiment also asks whether we can tell a shallow groove

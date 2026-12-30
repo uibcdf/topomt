@@ -16,6 +16,33 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Trench-end continuation and loss of fit 2026-12-30
+
+The [trench-ends protocol](trench_ends_protocol.md) was reserved in
+`5719b739` and its shared volume arrangement was fixed in `f479479e`.
+The [BenchLab study](../../docs/content/benchlab/synthetic/slotted_trench/trench_ends.md)
+uses the frozen shallow, deep and equality fixtures and the existing
+lateral and reflected paired controls. It independently verifies
+every end-wall bound and witness route. The measured public volume
+intervals conserve the parent and reproduce the earlier central slab
+in the same arrangement. Wet and dry keys, parent and mouth IDs, and
+the base-radius accessibility of the witnesses agree on readback.
+
+| Receipt | SHA-256 | Wall time | Peak RSS |
+| --- | --- | ---: | ---: |
+| Shallow | `d34d8b1e81553300b8f0533b56b276c416bfba42b5c24c150a878dac21f9c880` | 17.64 s | 185,588 KiB |
+| Deep | `910a04514810d4913b1bbac014cee09cc1a1b3b5d3d925b6f9a3b3428c210a84` | 37.47 s | 196,660 KiB |
+| Equal depth and width | `ed9d5084059684b789f063b7692c0e3fb4fcf66329c0777816e783de86bd109d` | 24.73 s | 192,168 KiB |
+| Lateral and paired recesses | `091ddeec3218fd60663dcb23e077c1681b52d0c5175a5f16bc007fa0b98c0741` | 3.23 s | 167,844 KiB |
+
+The shallow repeat took 18.75 s and gave identical receipt bytes.
+Captures used one strict Python worker and one numerical thread with
+SciPy/Qhull in `MolI_dev@3.14`. The 4 GiB address-space and 175 s CPU
+ceilings applied to each run. The shared host had about 49 GiB memory
+available and zero memory pressure at launch. No allocation was assumed.
+The controls resolve the supplied terminal cuts. Wider automatic extent
+selection and public registration remain under the static gates.
+
 ## Static morphology admission and inventory 2026-12-30
 
 The [closeout protocol](static_morphology_closeout_protocol.md) was

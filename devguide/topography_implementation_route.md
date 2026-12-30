@@ -85,6 +85,13 @@ distinction between a shallow trench without clearance maxima and
 a deep strip that traps a larger probe. The whole-feature criterion
 and the catalogue-to-profile review remain open before handoff.
 
+The [terminal continuation comparison](../docs/content/benchlab/synthetic/slotted_trench/trench_ends.md)
+extends the supplied strips and accounts for the remaining end bands.
+The two bands past the last roof exits lose all fit as their cuts
+close. The lateral and paired recesses retain distal volumes at neck
+closure. Use this comparison to test automatic extent selection while
+retaining unresolved shape and equivalent interiors.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

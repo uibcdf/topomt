@@ -25,6 +25,8 @@ The equal-depth-and-width trench also shows why these observables
 must stay separate. It can trap a probe even though its shape
 intervals overlap. A central width and depth comparison leaves
 the end regions unassigned in all three cases.
+The [follow-up](trench_ends.md) extends the measured course and
+examines the terminal space with two more pairs of planes.
 
 ## The deep trench can trap a larger probe
 
