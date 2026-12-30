@@ -16,6 +16,33 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Unequal-arm bend 2026-12-29
+
+The [predictions and fixture](bent_trench_width_control.md) were
+committed in `0d634cf0` before the first solver run. The
+[study and readback](../../docs/content/benchlab/synthetic/bent_trench_width/index.md)
+are from `e2bf956c`. The receipt SHA-256 is
+`01217ef1bbb6271875cb7c0fc29efdddd125403bea16d1f0bf6a44c132e223b0`.
+Two serial replays in `MolI_dev@3.14` matched byte for byte and
+took 38.81 and 38.46 s, peaking at 259,680 KiB RSS. The strict DFND
+capture used SciPy/Qhull, shared faces, positive-area dry
+adjacency, the Python backend and one worker.
+
+The independent geometry bounds both reference strips and checks
+the clear paths and blocked chord. The captured parent and mouth
+retain the two local shapes and five unresolved spans at every
+window through roundtrip with a different unit policy and rename.
+The 58 directed tests cover the new bent trench, earlier course,
+slotted and folded controls, the open U and reporting protocol.
+Ruff, targeted mypy and the report-index and comparison checks
+pass. Full tests and remote CI remain deferred.
+
+The offline HTML build from `e2bf956c` used `topomt-dev`,
+one worker, warnings as errors and notebook execution off.
+It took 118.25 s and peaked at 570,348 KiB RSS. The rendered
+figure and receipt download match the tracked bytes. The local
+navigation check verified 645 pages and 333,143 links.
+
 ## Trench direction and window depth 2026-12-29
 
 The [follow-up](../../docs/content/benchlab/synthetic/slotted_trench/index.md#measuring-across-a-longer-stretch-of-the-route)
