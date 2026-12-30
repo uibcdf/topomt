@@ -16,6 +16,51 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Inferred lateral neck and bypass 2026-12-29
+
+The [protocol](lateral_neck_inference_protocol.md) was committed in
+`644e7e28` before the geometry runs. The [BenchLab study](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_neck.md)
+and its four receipts are tracked in `439373ad`. The follow-up stays
+with [TopoMT #178](https://git.uibcdf.org/MolI/topomt/issues/178).
+
+| Control | Receipt SHA-256 | First replay | Repeat | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| 0.9375 Å | `89b8b0a2969e638ba65246b1286605f256dca788d16f897ca01d3c9588fd23e8` | 36.14 s | 36.76 s | 197,964 KiB |
+| 1.09375 Å | `ea472b96ee4dfc6151c0282fcb8a83e6188c1669676b0368a81f22405e0b6ae9` | 30.16 s | 32.33 s | 197,948 KiB |
+| 1.25 Å | `9ff3f7e206a08544089fdb6da9ba65f59f063bc30774f04216847a73950e2d78` | 29.25 s | 28.45 s | 196,300 KiB |
+| Two depressions | `2eae50222d92207927ab160976db928dff161fce30ff90c4e084e5a1154ac2c3` | 8.39 s | 7.96 s | 178,552 KiB |
+
+The strict Python backend used SciPy/Qhull, one worker and one numerical
+thread in `MolI_dev@3.14`. All four receipts reproduced byte for byte.
+The input to the search is the measured straight
+course plus the atoms and the original wet component. The exact reference
+neck and held recess position are evaluated after selection. Nine candidate
+patches at each open radius give seven qualified cuts. The minimum agrees
+with the reference at y = 5 Å in both captures. The distal piece retains
+the recess witness and lacks an opening. The course prism, total volume
+and original mouth are preserved. The independent area and volume bounds
+agree with the measured intervals.
+
+At 1.25 Å, the actual recess is an enclosed 48.043 Å³ void. The search can
+still isolate a 0.762 Å³ piece of the residual pocket at y = 3.125 Å.
+That measurement describes a different piece. Use the result to guard
+distal identity across radii before considering public promotion. In the
+independent two-depression control, closing either or both low passages
+leaves an all-atom-checked upper route. The complete divider leaves two
+pieces that both retain access to the physical opening. Original native
+wet and dry evidence and public records were checked in all four runs.
+
+The 121 directed tests passed, including native passage and bypass
+controls, the archived trench measurements and developer-guide checks.
+Ruff format and lint, targeted mypy, the report index and the offline
+comparative check passed. The complete test suite and remote CI are
+deferred.
+
+The HTML build from `439373ad` used `topomt-dev`, one worker, warnings as
+errors and notebook execution off. It took 131.54 s and used 572,776 KiB
+peak RSS. The offline navigation check verified 650 pages and 337,756
+local links. All four linked downloads match the tracked bytes.
+
 ## Lateral recess transverse transfer 2026-12-29
 
 The [protocol](lateral_recess_transverse_protocol.md) was reserved in
