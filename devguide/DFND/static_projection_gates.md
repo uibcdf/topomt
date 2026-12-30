@@ -1,0 +1,54 @@
+# Static DFND-to-Topography acceptance checks
+
+This checkpoint assesses the [static delivery route](../topography_implementation_route.md)
+before starting new protein studies. The [geometric stage-six closeout](stage_6_closeout.md)
+qualifies its original panel. The gates below concern which scientific
+interpretations and spatial relations can be delivered publicly.
+
+| Capability | Verified scope | Remaining acceptance |
+| --- | --- | --- |
+| Nested wet features and motifs | The certified axial chain supplies distinct rooms, original mouths, internal portals and re-readable `part_of` relations. The nonaxial query exposes competing measured extents on its parent. | A wider unique admission rule must justify a particular nonaxial extent. Equivalent choices remain on the parent. |
+| Wet family interpretation | The [whole-shape panel](../../docs/content/benchlab/synthetic/slotted_trench/whole_shape_admission.md) qualifies local groove and cleft readings, true loss of access at a larger probe and coincident hull openings. The [recess study](../../docs/content/benchlab/synthetic/trench_and_recess/recess_lineage.md) preserves one inferred lateral interior and two equal paired interiors. | Resolve the significance of atom-scale trapping for a deep open shape and account for the free space beyond the certified strip before assigning a whole shape. Retain the existing family, aperture and unresolved morphology in these controls. |
+| Spatial support and atom roles | A certified chamber and a wet parent recover their own support, wall and contactable atoms. The new three-trench comparison checks the original IDs after a trusted save and reload. The parent and its children retain their roles under rename and unit changes in the existing guards. | Apply the checks to each newly admitted nonaxial or groove support. A site with physical wall area can be outside the support mesh. |
+| Dry relief and mixed interface | The [dry relief and interface](relief_and_interface_admission.md) checks cover an exposed cap, a buried or wet-carrier rejection, competing extents and explicitly selected participant patches on dry support. A declared association and a realized geometric patch can be read separately. The mixed local wet-wall relation preserves each wet owner's support. | Extend direction-independent relief discovery and general mixed incidence only where an independent construction warrants the new scope. Existing explicit dry and mixed registration can be qualified separately. |
+| Chemical and molecular use | The current synthetic scope covers wall grouping and weights, contacts and posed volume on identified supports. | The contribution of accessibility to observed fragment occupation belongs to the molecular phase. |
+
+The local width and depth of a `Cleft` describe shape. The exact
+control shows that a larger probe can be trapped on that same source
+geometry even though its smaller-probe course is open above. The
+shallow control gives a separate, stronger result. Its complete
+checked uniform-power partition has no interior clearance maxima
+above the base clearance, so it cannot trap a larger probe in the
+finite hull. Both controls still have unmeasured terminal volume.
+Use these cases for a review of the whole-feature criterion before
+using it to change DFND classification or admit a new child. This
+work belongs to [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
+and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
+
+## BenchLab and catalogue inventory
+
+The [source inventory](../evidence/static_synthetic_inventory_v1.json)
+records 73 packaged PDBs, 93 navigable BenchLab study indices and
+83 pages linked in the first column of the synthetic case table.
+These are different units. The 42 candidate catalogue-to-study
+matches use a direct catalogue link, an equal centre-and-element
+multiset or a shared case name. Keep each evidence type visible.
+Thirty-one entries lack those direct matches, including the legacy
+`pathological_thin_tube.pdb` alias. Its centres equal those of the
+2.5 Å catalogue case, and its raw fixed-column element encoding
+differs. Preserve both files and resolve radii and source mapping
+before treating a comparison as physically identical.
+
+This is the source reconciliation step. Confirm each candidate's
+coordinates, atom mapping, radii, probe and execution policy before
+using the family coverage table. Unlinked entries need input review
+to establish whether they are variants, shared studies or distinct
+uncovered controls. Cases produced in code can have complete
+evidence without a packaged PDB. The reference, scientific result
+and installed replay belong to the tested profile, independently
+of the catalogue-to-study identity.
+
+```bash
+out=$(mktemp -d)
+python -m devtools.benchlab.synthetic_inventory "$out/static_synthetic_inventory.json"
+```

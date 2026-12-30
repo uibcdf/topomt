@@ -79,6 +79,12 @@ supplied paired cuts. The next decision is how that verified interior
 and the measured approach coexist with standalone groove and cleft
 features in `Topography`.
 
+The [static gate review](DFND/static_projection_gates.md) adds a
+source inventory, public dry and mixed controls and an exact
+distinction between a shallow trench without clearance maxima and
+a deep strip that traps a larger probe. The whole-feature criterion
+and the catalogue-to-profile review remain open before handoff.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

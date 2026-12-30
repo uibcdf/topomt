@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 30 December 2026 static projection checks
+
+The [static gates](static_projection_gates.md) now link the wet
+morphology admission panel and a source inventory for the synthetic
+collection. The shallow trench has no strict interior clearance
+maximum above the base probe. The deep and equal-depth controls trap
+a larger probe. The central shape strips leave 21–22% of the parent
+volume beyond their end planes. The public atom roles and scoped dry
+and mixed registrations pass their readback checks. Whole-shape
+admission and complete profile reconciliation remain open.
+
 ### 29 December 2026 recess identity across radii
 
 The [recess lineage study](../../docs/content/benchlab/synthetic/trench_and_recess/recess_lineage.md)

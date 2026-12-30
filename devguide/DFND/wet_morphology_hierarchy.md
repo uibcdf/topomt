@@ -362,3 +362,15 @@ paired roots use verified cuts. Neither their volume nor their
 lineage decides whether the course dominates the overall morphology.
 Use the local groove and cleft controls when reviewing how the
 feature and its subordinate approach should be represented.
+
+### Scope of whole-shape admission
+
+The [slotted-trench admission checks](../../docs/content/benchlab/synthetic/slotted_trench/whole_shape_admission.md)
+measure the longitudinal slab that contains each certified strip. At
+0.9375 Å it covers at most about 78% of the corresponding parent.
+The terminal parts remain outside the shape measurement. Exact
+interior clearance maxima explain why the deep and equal-depth
+controls can trap a probe while the shallow control cannot. Use
+the distinction between local shape, physical extent and escape
+when reviewing a public name. The [static gates](static_projection_gates.md)
+record the outstanding acceptance work.

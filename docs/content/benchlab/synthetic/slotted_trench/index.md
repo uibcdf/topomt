@@ -7,6 +7,16 @@ and the probe escapes. Six such exits reach the exterior.
 At **1.5625 Å** the probe still fits inside, but all six exits
 have disappeared.
 
+The [whole-shape study](whole_shape_admission.md) checks how much
+of each open trench the measured course can explain, and whether
+it can trap a probe as the radius grows.
+
+```{toctree}
+:hidden:
+
+whole_shape_admission
+```
+
 The experiment also asks whether we can tell a shallow groove
 from a deep slit using their local width and depth. The comparison
 uses four new inputs. We fixed [their geometry and predictions](#geometry)
