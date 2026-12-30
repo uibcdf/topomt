@@ -9,8 +9,10 @@ paired case. It keeps the current DFND defaults and registry policies.
 ## Scope and independent controls
 
 In the shallow, deep and equality trenches start with the first frozen
-probe of 0.9375 Å. Also use 1.5625 Å on the covered slot, whose archived
-reference gives six paths to distinct openings on the same hull face.
+probe of 0.9375 Å. The covered slot has six paths to distinct openings
+on the same hull face at 1.25 Å. At 1.5625 Å it has no opening. The
+first version of this protocol incorrectly assigned the six openings
+to 1.5625 Å. Check both archived profiles after this correction.
 Compare supplied shape intervals and assess whether the support can
 justify a whole feature. The shallow strip gives a groove candidate;
 the deep strip gives a cleft candidate. The equality strip cannot justify
@@ -33,6 +35,41 @@ regions from supplied larger-probe controls independently of any class
 name. Tests of point fit or observations at a finite set of radii do not
 replace the cover. The shape rule can stay unresolved even when global
 absence of trapping is certified.
+
+## Exact follow-up to unresolved boxes
+
+For each uniformly expanded model recheck its complete archived power
+partition. In a uniform-radius model the power cells are ordinary
+Voronoi cells and stay fixed as the probe grows. Every positive strict
+local maximum of clearance in the interior is a cell vertex. At each
+interior free vertex recover all nearest atomic centres by an exact
+all-atom distance test. A vertex is a strict local maximum precisely
+when those centres enclose it in the three-dimensional interior of
+their convex hull. Equivalently the vectors from the vertex to the
+nearest centres admit no weak separating direction. In full rank the
+cone of feasible directions is pointed. If nonzero, it has a ray
+orthogonal to two independent active vectors. Check both orientations
+of every such cross product. Rank-deficient sets always have an
+orthogonal direction of increasing squared clearance.
+
+If the complete checked partition has no interior clearance maximum
+above the initial expanded radius, no larger probe can have a
+habitable component cut off from the hull. A nonempty trapped component
+would attain its maximum strictly inside the hull. A positive strict
+interior maximum instead proves trapping for some radius sufficiently
+close to the maximum. This gives neither a whole-feature name nor an
+exact escape threshold by itself.
+
+At a probe of 3.90625 Å, test the deep and equality control with a
+uniform expanded radius of 33/64 nm. On the roof every point is
+within one half horizontal pitch of a column and within 0.5 nm
+of a bank. The four vertical faces and the floor are fully tiled by
+atomic centres, so the same radius covers their largest grid cells.
+Check the tilings and show that a recorded interior maximum still
+fits and has a verified vertical route at 0.9375 Å. Compare the
+matched position through the public probe profile. Count the
+shallow and deep outcomes before deciding whether the shapes alone
+justify a public whole-feature name.
 
 ## Readback across the static flow
 
