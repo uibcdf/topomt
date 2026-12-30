@@ -44,6 +44,13 @@ parent, with both exits reaching its original mouth. Retain the
 unresolved support when deciding whether a local shape describes
 the entire finding.
 
+The [coverage follow-up](DFND/wet_morphology_hierarchy.md#the-spatial-reach-of-the-two-runs)
+checks the same parent through its public joint partition. Endpoint
+projection leaves 22.38% of the volume outside both bands and lets
+the groove band reach a sector in the narrow arm. Require evidence
+of continuation through measured cross sections before describing
+those band volumes as support for a whole feature.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

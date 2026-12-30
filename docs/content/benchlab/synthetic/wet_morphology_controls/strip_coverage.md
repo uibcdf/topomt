@@ -56,6 +56,9 @@ and the width ranges from 5.938 to about 7.652 Å. Its local shape
 remains **unresolved** under this test. All six cuts still have free
 area and volume at both ends beyond the extended strip. Coverage alone
 cannot decide which name best describes a whole topographic feature.
+The [bent-trench comparison](../bent_trench_width/coverage.md)
+adds two bands that overlap. It measures the common room and the
+part of the pocket left outside both bands separately.
 
 ## What reaches Topography?
 

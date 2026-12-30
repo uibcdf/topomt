@@ -25,6 +25,12 @@ now checks the width change on a new lattice. All three windows preserve
 the two local observations and the unresolved intervals on one saved
 parent. The scope and evidence for whole-feature assignment remain open.
 
+The [spatial comparison](../DFND/wet_morphology_hierarchy.md#the-spatial-reach-of-the-two-runs)
+now measures the bands, their common volume and the remainder.
+It also finds that a projected band collects space at the far end of
+the other arm. Test continuity of measured cross sections before using
+a coverage measure to assign shape to a whole feature.
+
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4
 extends the escape test to an open depression.

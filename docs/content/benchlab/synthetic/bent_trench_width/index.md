@@ -74,6 +74,8 @@ captured spatial support. The two vertical routes end at its
 original mouth. The measurements and their source atoms survive
 reloading with pm as the length unit and renaming both display IDs.
 The parent retains one opening and both local observations.
+The [coverage follow-up](coverage.md) measures the room these
+runs reach when projected across each arm.
 
 ## Reproduce the study
 
@@ -87,4 +89,10 @@ the readback at every window.
 ```bash
 python -m devtools.benchlab.bent_trench_width "$out/course_v1.json.gz"
 python -m devtools.benchlab.plot_bent_trench_width "$out/course_v1.json.gz" "$out/course.png"
+```
+
+```{toctree}
+:hidden:
+
+coverage
 ```

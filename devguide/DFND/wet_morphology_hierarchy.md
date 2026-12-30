@@ -251,3 +251,22 @@ The observation supports local shape descriptions attached to a
 parent. The fold stays a separate applicability control. A public
 whole-feature rule still needs an explicit spatial coverage
 criterion and controls for trapping and for several openings.
+
+## The spatial reach of the two runs
+
+The [coverage comparison](../../docs/content/benchlab/synthetic/bent_trench_width/coverage.md)
+projects the run endpoints of the held-out elbow along the two
+fixture axes. The public partition agrees with the independent
+lattice bounds for its total volume, opening area, and sector
+volumes. At 1.25 Å, 22.38% of the accessible volume lies outside
+both bands and 6.64% lies in their overlap. The groove band
+reaches 19.17 Å³ at the far end of the narrow arm. These measures
+give the reach of the planes, including space far from the
+original measured route.
+
+A coverage rule for whole features therefore needs an extent
+supported by local cross sections, their connected continuation
+and the associated access, including positive evidence for
+alternative parts. Keep the overlap and remainder explicit.
+Compare the resulting support with the independent strip and
+its strictly clear prism before using coverage in a decision.

@@ -58,19 +58,20 @@ def vertical_prefix(stop, gap, scale):
     return periods * free_period + np.clip(remainder - gap, 0, free_period)
 
 
-def _sqrt_bounds(radicand):
-    lower = root_floor(radicand)
-    upper = lower + (lower**2 < radicand)
+def _threshold(distance2, radius2):
+    min_radicand = radius2 - distance2[1]
+    max_radicand = radius2 - distance2[0]
+    lower = root_floor(min_radicand)
+    upper = root_floor(max_radicand)
+    upper += upper**2 < max_radicand
     return lower, upper
 
 
 def square_weights(floor, wall, area, scale):
     """Enclose free volume and roof area at the fixed expanded radius."""
     radius2 = scale**2
-    floors = _sqrt_bounds(radius2 - floor[::-1])
-    gaps = _sqrt_bounds(radius2 - wall[::-1])
-    lower_floor, upper_floor = floors[0][0], floors[1][1]
-    lower_gap, upper_gap = gaps[0][0], gaps[1][1]
+    lower_floor, upper_floor = _threshold(floor, radius2)
+    lower_gap, upper_gap = _threshold(wall, radius2)
     volume = np.array(
         [
             vertical_prefix(4 * scale, gap, scale) - vertical_prefix(stop, gap, scale)
@@ -126,6 +127,11 @@ def _pair(a: Bounds) -> list[str]:
     return list(map(str, a))
 
 
+def _parse_bounds(values: list[str]) -> Bounds:
+    lo, hi = map(F, values)
+    return lo, hi
+
+
 def _key(i: int, j: int) -> str:
     return f'{i},{j}'
 
@@ -161,9 +167,9 @@ def measure(model: Model, bounds: Axes, n: int) -> dict:
         jj = np.array([_side(y * scale + F(a + b, 2), ycuts) for a, b in pairwise(yy)])
         for i, j in product(np.unique(ii), np.unique(jj)):
             block = (ii[:, None] == i) & (jj == j)
-            for result, weight in zip(sectors[int(i), int(j)], weights, strict=True):
+            for pair, weight in zip(sectors[int(i), int(j)], weights, strict=True):
                 for k in (0, 1):
-                    result[k] += int(weight[k, block].sum())
+                    pair[k] += int(weight[k, block].sum())
     names = ('volume_nm3', 'opening_nm2')
     result = {}
     for name, dim, n_dim in zip(names, (3, 2), (0, 1), strict=True):
@@ -254,18 +260,25 @@ def reference(model: Model, bounds: Axes) -> dict:
             return dict(
                 **archive,
                 max_fraction_width_by_grid=widths,
-                cores=_cores(
-                    model, trench.review._bounds(archive['volume_nm3']['total'])
-                ),
+                cores=_cores(model, _parse_bounds(archive['volume_nm3']['total'])),
             )
     raise ArithmeticError('The grid no longer resolves the declared coverage')
 
 
 def _checked(value: Bounds, expected: list[str]) -> list[str]:
-    lo, hi = map(F, expected)
+    lo, hi = _parse_bounds(expected)
     if max(value[0], lo) > min(value[1], hi):
         raise ArithmeticError('The public interval differs from the lattice bounds')
     return _pair(value)
+
+
+def axis_plane(row: dict) -> tuple[int, F]:
+    """Read an axis-aligned plane's coordinate from its homogeneous coefficients."""
+    axes = [i for i, v in enumerate(row['normal']) if v]
+    if len(axes) != 1 or row['normal'][axes[0]] <= 0:
+        raise ValueError('Expected a positively oriented coordinate plane')
+    (axis,) = axes
+    return axis, F(row['offset_nm']) / row['normal'][axis]
 
 
 def receive(
@@ -274,6 +287,7 @@ def receive(
     """Compare the public plane partition with the independent sector measures."""
     topo, raw = trench._capture(model, 'python')
     before = _state(topo, raw)
+    registry = topo.to_records()
     graph = topo.dfnd.dfn.region_graph
     if (
         model.digest != course['reference']['model_sha256']
@@ -299,12 +313,9 @@ def receive(
     report = topo.get_feature_joint_partition(parent, query, include_volumes=True)
     if report['status'] not in ('separating', 'bypass') or not report['parts']:
         raise ArithmeticError('The joint partition did not produce parts')
-    plane_map = {
-        (tuple(row['normal']), F(row['offset_nm'])): i
-        for i, row in enumerate(report['planes'])
-    }
+    plane_map = {axis_plane(row): i for i, row in enumerate(report['planes'])}
     if set(plane_map) != {
-        (axis, p) for axis, values in zip((x, y), bounds) for p in values
+        (axis, p) for axis, values in enumerate(bounds) for p in values
     }:
         raise ArithmeticError('Changed arrangement planes')
     sectors: dict[str, Bounds] = {}
@@ -312,7 +323,7 @@ def receive(
     for part in report['parts'].values():
         sides = [
             tuple(part['sector'][plane_map[axis, p]] for p in ends)
-            for axis, ends in zip((x, y), bounds)
+            for axis, ends in enumerate(bounds)
         ]
         by_side = {(-1, -1): 0, (1, -1): 1, (1, 1): 2}
         key = _key(*(by_side[s] for s in sides))
@@ -337,8 +348,8 @@ def receive(
         sum((v[1] for v in sectors.values()), F(0)),
     )
     _checked(recovered, total)
-    if before != _state(topo, raw):
-        raise ArithmeticError('The plane comparison changed the captured graphs')
+    if before != _state(topo, raw) or registry != topo.to_records():
+        raise ArithmeticError('The plane comparison changed the capture')
     zero = F(0), F(0)
     groups = dict.fromkeys(KINDS, zero)
     for i, j in product(range(3), repeat=2):
@@ -356,7 +367,7 @@ def receive(
         volume_sectors_nm3=volumes,
         volume_measures_nm3={k: _pair(v) for k, v in groups.items()},
         volume_shares={
-            k: _pair(share(v, trench.review._bounds(total))) for k, v in groups.items()
+            k: _pair(share(v, _parse_bounds(total))) for k, v in groups.items()
         },
     )
 

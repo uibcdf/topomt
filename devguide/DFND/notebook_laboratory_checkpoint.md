@@ -57,6 +57,20 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 coverage on the unequal-arm bend
+
+The [coverage study](../../docs/content/benchlab/synthetic/bent_trench_width/coverage.md)
+replays the two longitudinal bands on the same captured parent.
+DFND and the independent bounds agree on total volume, total
+opening area and all nine sector volumes. The overlap is
+6.64% and the part outside both bands is 22.38% of free volume.
+One band reaches across the other arm's far end by projection
+alone. Read the [decision](wet_morphology_hierarchy.md#the-spatial-reach-of-the-two-runs)
+and [verification](documentation_checkpoint.md#bent-trench-coverage-2026-12-29).
+For delivery 2, the next test is to compare the plane reach with
+an extent that follows connected, measured cross sections and
+keeps competing claims visible.
+
 ### 29 December 2026 unequal-arm bend
 
 The [held-out bend](../../docs/content/benchlab/synthetic/bent_trench_width/index.md)
