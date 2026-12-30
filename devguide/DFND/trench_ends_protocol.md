@@ -40,11 +40,13 @@ choices of cut and the larger-probe trapping of the full trench.
 ## Public readback and matched controls
 
 Use the four supplied transverse planes on the frozen SciPy/Qhull
-mesh. Compare the five parts and the incidence of their original
-opening with the independent predictions. Check that the intervals
-for the five volumes conserve the parent, that both sides agree
-and that the original joint measurement is reproducible on the
-new partition or its coarser grouping. Record the bounds and
+mesh. Include the two original strip planes in the same arrangement
+so the old and extended volume bounds can both be recovered from
+its intervals. Group the three innermost sectors into the extended
+slab. Compare the opening incidence in the five resulting bands
+with the independent predictions. Check volume conservation,
+reflection and agreement with the original joint measurement.
+Record the bounds and
 classify the terminal volume only within the scope of these cuts.
 Check point ownership and openness from the original capture and
 after trusted save and readback. Preserve the wet and dry summaries
