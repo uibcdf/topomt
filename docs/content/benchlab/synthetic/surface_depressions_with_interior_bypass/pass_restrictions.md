@@ -57,6 +57,10 @@ routes to the exterior. A loss of communication between two chosen
 points alone cannot establish that. These virtual cuts add no
 features to the registry.
 
+The [inferred-neck study](../trench_and_recess/lateral_neck.md)
+uses this geometry to test whether a candidate cut actually
+isolates a pocket interior from the exterior.
+
 ## Inspect the public result
 
 For the strict `topography` of the symmetric floor, sample the two

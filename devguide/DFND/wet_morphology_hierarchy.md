@@ -330,3 +330,19 @@ recovers the surviving void, the open trench and its mouth.
 The walls in the two regions retain four shared source atoms.
 Keep these geometry and readback controls for a search that
 proposes the separator without its reference position.
+
+### Inferred separator and identity across radii
+
+The [inferred-neck experiment](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_neck.md)
+recovered the reference plane from the supplied straight course and
+augmented the local shape evidence with a full-component cut. Both
+open probes isolate the reference recess volume with no original
+opening. The two-depression control rejects the low passes with a
+surviving bypass and the whole divider with two exposed pieces.
+
+After contact, the same search selects another admissible cut within
+the remaining `Pocket`. Its distal piece does not contain the
+original recess, which is now a separate `Void`. A fresh farthest
+witness cannot propagate recess identity across radii. Review this
+case with persistent distal anchors or region lineage before using
+the procedure to classify related features at different radii.

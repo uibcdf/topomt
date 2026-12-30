@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 inferred lateral neck
+
+The [inferred-neck experiment](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_neck.md)
+selects the same separating patch as the independent reference at
+the two open radii. The full-component check rejects the two lower
+passes with a bypass and the full divider with two exposed parts.
+At exact contact the regular single-probe search selects a different
+cut inside the remaining pocket. The original recess is a separate
+void. Use this distinction to test [identity across radii](wet_morphology_hierarchy.md#inferred-separator-and-identity-across-radii)
+before promoting the cut to a pocket or groove boundary.
+
 ### 29 December 2026 lateral-recess transfer
 
 The [lateral-recess comparison](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)
@@ -68,9 +79,9 @@ recess witness remains within the course part. At contact the
 public readback preserves the original exposed mouth and a
 new enclosed void on the recaptured geometry.
 
-Continue with a separator search that does not receive the
-known neck position. Keep bypass, ambiguous cuts and the
-contact closure visible in the [decision record](wet_morphology_hierarchy.md#transfer-to-the-lateral-recess).
+The inferred-neck checkpoint above supplies the follow-up without
+the known neck position. The [decision record](wet_morphology_hierarchy.md#transfer-to-the-lateral-recess)
+preserves bypass, ambiguous cuts and the contact closure as controls.
 See the [verification](documentation_checkpoint.md#lateral-recess-transverse-transfer-2026-12-29).
 
 ### 29 December 2026 transverse support on the unequal-arm bend

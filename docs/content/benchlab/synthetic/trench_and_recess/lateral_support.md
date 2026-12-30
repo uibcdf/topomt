@@ -62,6 +62,8 @@ recess witness at both radii. Repeated observation proves that
 the course persists within the measured interval. Delimiting the
 recess also requires finding and verifying a transverse separator
 through which the recess communicates with the exposed course.
+The [inferred-neck experiment](lateral_neck.md) tests this step
+with the same course and the original probe radii.
 
 ## Read the change when the opening closes
 
@@ -96,4 +98,10 @@ out=$(mktemp -d)
 for n in 12 14 16; do
     python -m devtools.benchlab.lateral_recess_transverse "$n" "$out/lateral_${n}_transverse_v1.json.gz"
 done
+```
+
+```{toctree}
+:hidden:
+
+lateral_neck
 ```

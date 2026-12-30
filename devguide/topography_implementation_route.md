@@ -68,6 +68,11 @@ recover the trench support when the separator is supplied. They
 overreach into the recess when the arrangement lacks that cut.
 Evaluate how to propose and verify a separator before using
 whole-feature assignment at a branch.
+The [inferred separator](DFND/wet_morphology_hierarchy.md#inferred-separator-and-identity-across-radii)
+passes the two open recess controls and the bypass control. At
+contact a different cut wins within the residual pocket. Require
+distal identity across radii before using the cut for a stable
+parent or subordinate feature relation.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
