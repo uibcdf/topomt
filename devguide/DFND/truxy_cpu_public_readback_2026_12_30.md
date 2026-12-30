@@ -64,6 +64,9 @@ peak for the full process, including the saved readback, stayed below
 2 GiB. The single paired clocks record the split of costs and do not
 establish a complete-query speedup. The targeted provider, receiving,
 dry-adjacency and DFND documentation panel passed 26 tests.
+The warnings-as-errors Sphinx build for `e45eec7a` produced 653 pages
+in 107.10 s. The offline verifier checked 340,658 local links with
+notebook execution disabled. Both edited chapters were inspected in HTML.
 
 ## Identity contract
 
