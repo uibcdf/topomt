@@ -58,6 +58,9 @@ choice of a principal feature remain separate questions.
 The [matched trench ends](../slotted_trench/trench_ends.md#closure-can-coincide-with-loss-of-fit)
 give a control where closure of a supplied cut excludes all center
 positions on its distal side.
+The [subsequent inference](../slotted_trench/trench_end_inference.md#find-an-enclosed-interior-before-proposing-its-boundary)
+chooses candidate cut positions from the sampled descendants before
+comparing them with the reference necks in this study.
 
 ## Reproduce the measurements
 

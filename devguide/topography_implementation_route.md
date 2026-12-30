@@ -92,6 +92,14 @@ close. The lateral and paired recesses retain distal volumes at neck
 closure. Use this comparison to test automatic extent selection while
 retaining unresolved shape and equivalent interiors.
 
+The [inferred cuts](../docs/content/benchlab/synthetic/slotted_trench/trench_end_inference.md)
+recover the contrast on the regular controls without a supplied
+course or section. The terminal cuts qualify fits and detours. The
+larger-radius descendants identify candidate atomic layers for one
+lateral and two equivalent recesses. Transfer this selection beyond
+regular, plane-aligned walls before admitting the corresponding
+whole features or subordinate features on unknown structures.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

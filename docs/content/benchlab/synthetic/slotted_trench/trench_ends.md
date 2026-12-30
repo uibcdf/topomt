@@ -5,6 +5,8 @@ the ends of the 8.75 Å course. At a probe radius of 0.9375 Å those
 planes left about one fifth of the free-center volume outside the
 measured strip. Here we follow the same trench toward both end walls
 and compare what remains with a recess behind a neck.
+The [inferred-cut follow-up](trench_end_inference.md) uses the same
+fixtures without supplying the cut positions.
 
 ## A longer strip and two terminal bands
 

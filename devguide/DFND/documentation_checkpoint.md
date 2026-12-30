@@ -16,6 +16,36 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Inferred trench ends and recess sections 2026-12-30
+
+The [protocol](trench_end_inference_protocol.md) was fixed in `a6ccfa8b`
+before the first replay. The [BenchLab comparison](../../docs/content/benchlab/synthetic/slotted_trench/trench_end_inference.md)
+infers terminal cuts from the exposed hull face and complete end-wall
+grids. It proposes a separate class of section from enclosed native
+descendants across radii. The earlier reference cuts and volumes enter
+only after proposal and partition. The three recess sections and
+their volumes match their independent records. The terminal volumes
+lose fit at cut closure and preserve their detours at the base radius.
+They have no new enclosed descendant at either sampled larger radius.
+
+| Receipt | SHA-256 | Wall time | Peak RSS |
+| --- | --- | ---: | ---: |
+| Shallow | `84abca584539b128398278bcffa7fb05d2e866659a7a332f49a478a1ac1aca88` | 15.35 s | 189,536 KiB |
+| Deep | `f925660d49b9a7184f6d7594607d40bd48155ee1ad0b93fe105ef2575ba65dff` | 31.40 s | 203,900 KiB |
+| Equal depth and width | `6497c13631f451b40e1a47d64d1995e14d267d40238e4b57d8e5fecb3441f306` | 19.58 s | 198,132 KiB |
+| Lateral recess | `84af531324028bdcf0dd92a53f04412df4ba385ba6f0dc19705bbecd52830508` | 20.67 s | 214,348 KiB |
+| Paired recesses | `e9cc8cf5230554e5e656cd639b06845c64f0d92a5f2d500a5988e0c49cfa7e2b` | 24.83 s | 213,976 KiB |
+
+Two passes gave the same source captures, candidate planes, inclusion
+links, opening assignments and volume intervals. The later receipts
+also retain the enclosed and open inventory at each sampled radius.
+The Python strict SciPy/Qhull replay used one numerical thread and one
+worker with per-run ceilings of 4 GiB address space and 145 s CPU.
+The host memory pressure was zero during the preflight.
+The focused inference, replay and public transfer panel passed 42
+tests in 18.46 s. Ruff, targeted mypy and both developer-guide
+indexes passed.
+
 ## Trench-end continuation and loss of fit 2026-12-30
 
 The [trench-ends protocol](trench_ends_protocol.md) was reserved in

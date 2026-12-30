@@ -18,6 +18,7 @@ the remaining space behaves like a recess behind a neck.
 
 whole_shape_admission
 trench_ends
+trench_end_inference
 ```
 
 The experiment also asks whether we can tell a shallow groove

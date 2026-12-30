@@ -57,6 +57,17 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 30 December 2026 inferred trench ends and recesses
+
+The [inference panel](../../docs/content/benchlab/synthetic/slotted_trench/trench_end_inference.md)
+places two terminal cuts on each regular open trench and witnesses
+detours to the original mouth. The ends lose fit with closure and do
+not form separate cut components. Native inclusions at 0.9375,
+1.09375 and 1.25 Å guide the selection of the three independently
+checked recess cuts. They recover one lateral or two reflected
+interiors with matching volumes and one original mouth. Transfer
+the selection to an irregular or bent case before public admission.
+
 ### 30 December 2026 trench ends and residual fit
 
 The [end-wall study](../../docs/content/benchlab/synthetic/slotted_trench/trench_ends.md)
