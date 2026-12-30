@@ -45,6 +45,10 @@ The host memory pressure was zero during the preflight.
 The focused inference, replay and public transfer panel passed 42
 tests in 18.46 s. Ruff, targeted mypy and both developer-guide
 indexes passed.
+The warnings-as-errors Sphinx build for `ce8b06f1` rendered 654 pages
+in 111.06 s with 551,672 KiB peak RSS. The offline verifier checked
+341,824 links and the five new downloads matched their tracked bytes.
+Notebook execution was disabled.
 
 ## Trench-end continuation and loss of fit 2026-12-30
 
