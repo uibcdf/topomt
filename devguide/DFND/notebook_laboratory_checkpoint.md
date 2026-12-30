@@ -57,6 +57,19 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 traversed sections on the unequal-arm bend
+
+The [section-chain comparison](../../docs/content/benchlab/synthetic/bent_trench_width/sections.md)
+checks the original four and a refined six planes on the same
+1.25 Å capture. Tracking the exact crossed patches excludes the far
+end of the narrow arm from the groove. Adding the two interior
+planes leaves the groove share stable but loses 5/54 of the known
+clear cleft prism. The lost slice has a certified transverse route
+to the cleft course. Read the [verification record](documentation_checkpoint.md#bent-trench-sections-2026-12-29)
+and the [decision](wet_morphology_hierarchy.md#where-a-traced-chain-falls-short).
+Continue with connected transverse sections rather than using the
+longitudinal visited pieces alone as shape support.
+
 ### 29 December 2026 coverage on the unequal-arm bend
 
 The [coverage study](../../docs/content/benchlab/synthetic/bent_trench_width/coverage.md)

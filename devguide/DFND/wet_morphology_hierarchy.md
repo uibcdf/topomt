@@ -270,3 +270,24 @@ and the associated access, including positive evidence for
 alternative parts. Keep the overlap and remainder explicit.
 Compare the resulting support with the independent strip and
 its strictly clear prism before using coverage in a decision.
+
+## Where a traced chain falls short
+
+The [connected-section comparison](../../docs/content/benchlab/synthetic/bent_trench_width/sections.md)
+follows each measured run through particular free planar patches.
+Both layouts keep the 19.17 Å³ at the narrow arm's far end out of
+the groove chain. The groove covers 55.84% of the parent in both
+layouts. Adding two interior planes shifts the cleft from 21.02%
+to 17.63% and drops the recovered fraction of its clear reference
+prism from the whole prism to 49/54. The omitted slice still
+connects transversely to the measured cleft line inside a verified
+clear box. The added cut makes part of a locally supported section
+invisible to a selection based only on longitudinal crossings.
+
+Use this positive and negative pair in the next test. Try following
+the connected cross section at each measured station, with an
+explicit rule for linking the sections across the next interval.
+Require recovery of the known clear cleft prism where it meets the
+measured course and exclusion of the groove's far-end false
+assignment. Keep overlapping candidates and unmeasured parts on the
+original parent when the evidence leaves their boundary open.

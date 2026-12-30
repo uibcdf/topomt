@@ -51,6 +51,13 @@ the groove band reach a sector in the narrow arm. Require evidence
 of continuation through measured cross sections before describing
 those band volumes as support for a whole feature.
 
+The [section-chain comparison](DFND/wet_morphology_hierarchy.md#where-a-traced-chain-falls-short)
+checks that continuation with witnessed crossings. It keeps the
+far end of the narrow arm out of the groove. Adding two
+transverse planes also removes part of a verified clear cleft
+strip from the chain. The next support test must recover that
+strip by its transverse connection to the observed course.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

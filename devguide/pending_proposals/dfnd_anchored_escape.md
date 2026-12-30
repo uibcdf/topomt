@@ -31,6 +31,12 @@ It also finds that a projected band collects space at the far end of
 the other arm. Test continuity of measured cross sections before using
 a coverage measure to assign shape to a whole feature.
 
+The [witnessed-crossing comparison](../DFND/wet_morphology_hierarchy.md#where-a-traced-chain-falls-short)
+now excludes the spurious contribution in both plane layouts.
+The refined course still misses a certified clear transverse slice
+of the cleft. Compare the next support definition against both controls
+before deciding the extent of the local shape or changing a family.
+
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4
 extends the escape test to an open depression.

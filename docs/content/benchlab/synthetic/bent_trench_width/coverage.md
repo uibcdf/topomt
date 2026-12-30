@@ -40,6 +40,8 @@ far end of the **narrow** arm. That sector contributes about
 19.17 Å³ to the groove band although the groove measurement
 comes from the wide arm. A band can reach space far from the
 measurement it projects.
+The [connected-section comparison](sections.md) follows the actual
+route through the same planes to see which pieces it reaches.
 
 Two rectangular prisms enclose the immediate neighborhoods of
 the independently specified strips. All points in the prisms
@@ -77,4 +79,10 @@ unassigned fractions, and the original mouth identity.
 ```bash
 python -m devtools.benchlab.bent_trench_coverage "$out/coverage_v1.json.gz"
 python -m devtools.benchlab.plot_bent_trench_coverage "$out/coverage_v1.json.gz" "$out/coverage.png"
+```
+
+```{toctree}
+:hidden:
+
+sections
 ```

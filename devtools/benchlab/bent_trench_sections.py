@@ -71,8 +71,8 @@ def trace(path: list[Point], cuts: tuple[Cut, ...]) -> list[Span] | None:
                     _interpolate(a, b, lo), _interpolate(a, b, hi), _signs(middle, cuts)
                 )
             )
-    for a, b in pairwise(spans):
-        if sum(x != y for x, y in zip(a.signs, b.signs, strict=True)) > 1:
+    for before, after in pairwise(spans):
+        if sum(x != y for x, y in zip(before.signs, after.signs, strict=True)) > 1:
             return None
     return spans or None
 
@@ -226,8 +226,8 @@ def coarse_sector(signs: tuple[int, ...], cuts: tuple[Cut, ...], old: tuple) -> 
     by_plane = dict(zip(cuts, signs, strict=True))
     bands = {(-1, -1): 0, (1, -1): 1, (1, 1): 2}
     return ','.join(
-        str(bands[tuple(by_plane[i, F(p)] for p in endpoints)])
-        for i, endpoints in enumerate(old)
+        str(bands[by_plane[i, F(lower)], by_plane[i, F(upper)]])
+        for i, (lower, upper) in enumerate(old)
     )
 
 
