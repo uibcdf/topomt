@@ -16,6 +16,40 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Bent trench transverse support 2026-12-29
+
+The [protocol](bent_trench_transverse_support_protocol.md) was
+reserved in `b71a6d88` before either solver run. The
+[study page](../../docs/content/benchlab/synthetic/bent_trench_width/transverse_support.md)
+and receipts are tracked in `aad1ac58`.
+
+| Layout | Receipt SHA-256 | First replay |
+| --- | --- | ---: |
+| Four planes | `807426ddb22b93517fb7a24912fc3fc366740c69edd61b10a918e5eb4666319c` | 66.64 s |
+| Six planes | `3e15f6d2d5e3e4190d00934dc684724e1ebdfe2a5c2f134fbcb5a871308e8211` | 73.38 s |
+
+The Python backend used SciPy/Qhull and one worker in
+`MolI_dev@3.14`. Both layouts preserve the captured registry,
+opening and graph identities and reproduce the coarse sector
+volumes. The all-atom tests qualify the interior witnesses.
+In both station sets, requiring repeated section membership
+recovers the full cleft prism and leaves the narrow-arm far end
+outside the groove. The observed shares describe the tested
+finite sections and clipped parts.
+
+The replays used up to 224,900 KiB RSS. The four- and six-plane
+receipts reproduced byte for byte in 64.18 and 69.93 s. The 71
+directed tests passed, including previous local morphology, bound,
+incidence and reporting checks. Ruff, targeted mypy, the
+report-index check and the offline comparison check passed.
+Full tests and remote CI remain deferred.
+
+The HTML build from `aad1ac58` used `topomt-dev`, one worker,
+warnings as errors and notebook execution off. It took 120.91 s
+and peaked at 569,672 KiB RSS. The figure and both downloads
+match the tracked bytes. The offline navigation check verified
+648 pages and 336,018 links.
+
 ## Bent trench sections 2026-12-29
 
 The [section-chain protocol](bent_trench_connected_sections_protocol.md)
