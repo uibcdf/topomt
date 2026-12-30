@@ -77,6 +77,8 @@ and volumes agree. It cannot decide by itself whether the exposed
 course is a groove in its own right or an approach to a principal
 pocket. The current result keeps the [family name](../../../dfnd/classification.md#morphological-refinement)
 and the measurements separate.
+The [transverse-support comparison](lateral_support.md) tests how
+far a shape measured along the trench extends before the neck closes.
 
 ## Compare the walls atom by atom
 
@@ -179,4 +181,10 @@ for n in 12 14 16 17; do
         --case lateral --rust-library "$dfn_clip"
 done
 python -m devtools.benchlab.plot_lateral_recess "$out/lateral.png"
+```
+
+```{toctree}
+:hidden:
+
+lateral_support
 ```

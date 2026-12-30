@@ -47,7 +47,7 @@ def _close_intervals(values: dict, prior: dict) -> None:
     if set(values) != set(prior):
         raise ArithmeticError('The measured wall lost source atoms')
     for atom, interval in values.items():
-        if not _overlap(tuple(map(F, interval)), prior[atom]):
+        if not _overlap(coverage._parse_bounds(interval), prior[atom]):
             raise ArithmeticError(f'Changed wall area at source atom {atom}')
 
 
@@ -121,10 +121,12 @@ def _near_neck(
         if out != previous:
             raise ArithmeticError('The closed neck changed its public readback')
         return out
-    coverage._checked(tuple(map(F, out['area_nm2'])), previous['area_nm2'])
+    coverage._checked(coverage._parse_bounds(out['area_nm2']), previous['area_nm2'])
     for side, part in out['parts'].items():
         expected = previous['parts'][side]
-        coverage._checked(tuple(map(F, part['volume_nm3'])), expected['volume_nm3'])
+        coverage._checked(
+            coverage._parse_bounds(part['volume_nm3']), expected['volume_nm3']
+        )
         _close_intervals(part['walls_nm2'], expected['walls_nm2'])
         if part['opening_ids'] != expected['opening_ids']:
             raise ArithmeticError('The cut changed a physical mouth')

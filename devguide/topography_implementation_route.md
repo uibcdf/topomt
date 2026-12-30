@@ -61,8 +61,13 @@ strip by its transverse connection to the observed course.
 The [transverse-section comparison](DFND/wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
 recovers the clear strip and excludes the far end in both layouts.
 The support volumes are stable for the two tested station sets.
-The next acceptance check for delivery 2 transfers the rule to
-independent geometry before proposing whole-feature assignment.
+The [lateral transfer](DFND/wet_morphology_hierarchy.md#transfer-to-the-lateral-recess)
+checks the rule on an independent branch and follows the capture
+through exact closure and public readback. The two station sets
+recover the trench support when the separator is supplied. They
+overreach into the recess when the arrangement lacks that cut.
+Evaluate how to propose and verify a separator before using
+whole-feature assignment at a branch.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |

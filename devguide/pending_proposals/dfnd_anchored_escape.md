@@ -40,7 +40,11 @@ before deciding the extent of the local shape or changing a family.
 The [transverse-section comparison](../DFND/wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
 passes both controls on the unequal-arm bend. Transfer its sampled
 continuation rule to independent geometry and review its remaining
-space before exposing a general shape assignment.
+space before exposing a general shape assignment. The
+[side-recess transfer](../DFND/wet_morphology_hierarchy.md#transfer-to-the-lateral-recess)
+qualifies the support rule with a verified neck at two open
+probes. The arrangement using only the end planes includes the
+recess. An inferred separator is a separate acceptance check.
 
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4

@@ -310,3 +310,23 @@ independent geometry with a competing branch or a changing section.
 Track shape, unmeasured volume and original apertures through the
 comparison. Keep the unresolved alternatives available for the
 public reader before deciding whether they can describe a whole feature.
+
+## Transfer to the lateral recess
+
+The [independent lateral case](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)
+checks the same station sets at 0.9375 and 1.09375 Å. With the
+verified neck plane, repeated section support recovers the
+entire straight trench prism and excludes the recess at both
+radii. With only the two end planes, the recess witness
+remains in the part visited by the measured course. The
+independently clear approach through the neck fits inside
+that slab.
+
+The result qualifies repeated section support on the known
+side of a verified separator. It also identifies the need to
+locate a useful separator before assigning extent near a branch.
+At 1.25 Å, the exact-contact neck closes and the public readback
+recovers the surviving void, the open trench and its mouth.
+The walls in the two regions retain four shared source atoms.
+Keep these geometry and readback controls for a search that
+proposes the separator without its reference position.

@@ -57,6 +57,22 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 lateral-recess transfer
+
+The [lateral-recess comparison](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)
+transfers the transverse-support rule at two open probe radii
+and checks closure at 1.25 Å. With the known neck plane, both
+station sets preserve the full trench prism and leave the
+recess separate. With only the two end planes, the verified
+recess witness remains within the course part. At contact the
+public readback preserves the original exposed mouth and a
+new enclosed void on the recaptured geometry.
+
+Continue with a separator search that does not receive the
+known neck position. Keep bypass, ambiguous cuts and the
+contact closure visible in the [decision record](wet_morphology_hierarchy.md#transfer-to-the-lateral-recess).
+See the [verification](documentation_checkpoint.md#lateral-recess-transverse-transfer-2026-12-29).
+
 ### 29 December 2026 transverse support on the unequal-arm bend
 
 The [transverse-section comparison](../../docs/content/benchlab/synthetic/bent_trench_width/transverse_support.md)
@@ -64,9 +80,9 @@ recovers the omitted cleft prism and excludes the groove's far-end
 assignment with both station sets and both plane layouts. The
 stricter sampled rule gives 21.02% cleft and 55.84% groove volume.
 Retain the [verification](documentation_checkpoint.md#bent-trench-transverse-support-2026-12-29)
-and carry the [acceptance controls](wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
-to an independent case with a branch or changing cross section
-before deciding a general support rule.
+and the [acceptance controls](wet_morphology_hierarchy.md#transverse-support-on-the-unequal-arm-bend)
+into the lateral-recess transfer above before deciding a
+general support rule.
 
 ### 29 December 2026 traversed sections on the unequal-arm bend
 
