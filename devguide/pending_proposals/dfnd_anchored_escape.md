@@ -17,8 +17,13 @@ supersedes: []
 
 The [29 December direction review](../DFND/wet_morphology_hierarchy.md#direction-and-depth-below-the-openings)
 used longer secants to recover local groove runs despite short transverse
-steps. A fresh held-out turn or change of width and the evidence needed for
-whole-feature assignment remain open.
+steps. It called for a held-out turn or change of width before deciding
+what the recovered path can say about the whole feature.
+
+The [held-out unequal-arm turn](../DFND/wet_morphology_hierarchy.md#a-held-out-elbow-with-two-shapes)
+now checks the width change on a new lattice. All three windows preserve
+the two local observations and the unresolved intervals on one saved
+parent. The scope and evidence for whole-feature assignment remain open.
 
 Stages 1–3 of the [development plan](../DFND/feature_and_motif_development_plan.md)
 specify the anchor query, radius sweep and chamber-volume tests. Stage 4

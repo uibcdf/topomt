@@ -234,3 +234,20 @@ connection depth into any proposed morphology rule. Lower bounds
 require an actual separator or a complete connectivity reference.
 These examples support recording the distinction for the reader
 before deciding a threshold or altering the registered family.
+
+## A held-out elbow with two shapes
+
+The [unequal-arm control](bent_trench_width_control.md) holds
+depth fixed and changes both width and direction. In
+[BenchLab](../../docs/content/benchlab/synthetic/bent_trench_width/index.md),
+all three window sizes and the original span directions recover
+a cleft-like arm and a groove-like arm. Both reach the same
+registered Pocket and Mouth. All three windows leave the same
+five spans outside the supported runs. The local reader preserves
+each run, the unresolved intervals and the original atom indices
+after save, readback with a different length unit, and rename.
+
+The observation supports local shape descriptions attached to a
+parent. The fold stays a separate applicability control. A public
+whole-feature rule still needs an explicit spatial coverage
+criterion and controls for trapping and for several openings.

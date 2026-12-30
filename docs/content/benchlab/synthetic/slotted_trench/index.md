@@ -137,6 +137,8 @@ deep trench. Both spans lose their direction estimate and the
 remaining pieces are too short to support a cleft run at that
 scale. The two shorter windows retain a central cleft. The
 width-depth equality control gives no supported run at any scale.
+The [unequal-arm bend](../bent_trench_width/index.md) tests how
+the same windows follow a turn where the shape itself changes.
 
 ## How far below the windows must the probe go?
 

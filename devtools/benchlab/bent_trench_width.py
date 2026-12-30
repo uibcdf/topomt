@@ -11,6 +11,13 @@ from devtools.benchlab import trench_course_review as review
 from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.motif_qualification import _state
 from devtools.benchlab.mouth_frame import _rectangular_face
+from devtools.benchlab.parent_shape_observations import (
+    _bounds_for,
+    _bundle,
+    _roundtrip,
+    _route_record,
+    _span_groups,
+)
 from devtools.benchlab.shallow_section_routes import _section
 from devtools.benchlab.terminal_recess import _capture
 from devtools.benchlab.wet_morphology_controls import development_shape
@@ -137,6 +144,58 @@ def _supported_strips(model: Model, expected: dict) -> dict:
     return compared
 
 
+def _readback(topo, owner: dict, scales: dict) -> dict:
+    routes = {}
+    observations = []
+    for scale, record in scales.items():
+        spans = record['spans']
+        for lo, hi, shape in _span_groups(spans, record['runs']):
+            key = f'spans-{lo}-{hi}'
+            sections = spans[lo:hi]
+            points = [sections[0]['start_nm'], *(s['stop_nm'] for s in sections)]
+            routes[key] = _route_record([[p[0], p[1], str(HEIGHT)] for p in points])
+            observations.append(
+                dict(
+                    state='admitted' if shape else 'unresolved',
+                    shape=shape,
+                    window_each_side_in_probe_radii=scale,
+                    location=dict(kind='course_span', route=key, span_indices=[lo, hi]),
+                    depth_nm=_bounds_for(sections, 'depth_nm'),
+                    width_nm=_bounds_for(sections, 'width_nm'),
+                    projected_length_nm=str(sum(F(s['length_nm'][0]) for s in sections))
+                    if shape
+                    else None,
+                )
+            )
+    for name, inset, roof in zip(
+        ('horizontal_exit', 'vertical_exit'),
+        (_elbow(HEIGHT)[i] for i in (0, -1)),
+        (_elbow(TOP)[i] for i in (0, -1)),
+        strict=True,
+    ):
+        routes[name] = _route_record(
+            [list(map(str, p)) for p in (inset, roof)], 'to_mouth'
+        )
+    labels = {row['shape'] for row in observations if row['shape']}
+    bundle = _bundle(
+        topo,
+        dict(parent=owner['parent'], mouth=owner['opening']['mouth_id']),
+        owner['opening_id'],
+        dict(
+            summary='mixed' if len(labels) > 1 else next(iter(labels), 'unresolved'),
+            routes=routes,
+            observations=observations,
+            access=dict(elbow=owner['elbow']['status'], chord=owner['chord']),
+            policy=dict(
+                section_depth_nm=str(PROBE / 2),
+                measurement='secant_normal_width_at_half_depth',
+                scope='local_course_observation',
+            ),
+        ),
+    )
+    return _roundtrip('bent_trench_width', topo, owner['parent'], bundle)
+
+
 def study() -> dict:
     """Replay the held-out lattice with the strict Python backend."""
     model = fixture()
@@ -153,6 +212,7 @@ def study() -> dict:
         or restored.to_records() != topo.to_records()
     ):
         raise ArithmeticError('Public readback lost the original geometry')
+    del restored
     graph = topo.dfnd.dfn.region_graph
     opening = observed['opening']
     frame = _rectangular_face(model, graph, opening['patch_ids'])
@@ -163,6 +223,7 @@ def study() -> dict:
         raise ArithmeticError('The inferred route must be available and clear')
     route_report = _route_view(topo, observed['parent'], route)
     spans = local._measure_spans(model, route, model.probe)
+    scales = review._scale_replay(model, spans, HEIGHT)
     return dict(
         schema='topomt.benchlab.bent-trench-width/1',
         reference=expected,
@@ -179,7 +240,8 @@ def study() -> dict:
             section_pieces=pieces,
             section_vertices=vertices,
         ),
-        scales=review._scale_replay(model, spans, HEIGHT),
+        scales=scales,
+        readback=_readback(topo, observed, scales),
     )
 
 

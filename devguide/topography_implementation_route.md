@@ -37,6 +37,13 @@ supplies examples for deliveries 3–5. Use the chamber wall fractions,
 route profiles and two-sided interface to specify what a reader needs to
 recover. Replaying these records does not qualify a matched comparison.
 
+The [unequal-arm bend](DFND/wet_morphology_hierarchy.md#a-held-out-elbow-with-two-shapes)
+advances deliveries 2 and 3 at 1.25 Å. The local reader reports a
+cleft-like run and a groove-like run on the same source-bound
+parent, with both exits reaching its original mouth. Retain the
+unresolved support when deciding whether a local shape describes
+the entire finding.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

@@ -57,6 +57,19 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### 29 December 2026 unequal-arm bend
+
+The [held-out bend](../../docs/content/benchlab/synthetic/bent_trench_width/index.md)
+recovers the cleft-like and groove-like arms at all three window
+sizes. Both reach one registered mouth. A certified detour goes
+around the elbow, while the chord between the same two stations is
+blocked. The local reader retains both supported runs and the five
+unresolved spans across save, reload and rename. The
+[decision record](wet_morphology_hierarchy.md#a-held-out-elbow-with-two-shapes)
+keeps this evidence available for delivery 2 before the decision
+about the extent required for a whole-feature description. Follow
+the [verification record](documentation_checkpoint.md#unequal-arm-bend-2026-12-29).
+
 ### 29 December 2026 directions and same-face connections
 
 The [slotted trench follow-up](wet_morphology_hierarchy.md#direction-and-depth-below-the-openings)
@@ -64,9 +77,9 @@ recovers a supported interior groove run at every radius across
 three secant window sizes. Both ends still contain unresolved spans.
 The longest window fails in the deep trench at the largest radius,
 and the shallow bend keeps its different terminal directions.
-Continue with an independent held-out bend or changing width and
-retain the folded carrier control. A planar run does not settle
-whole-feature admission.
+Use the follow-up above for an independent bend and width change.
+The folded carrier retains its own applicability test and a
+planar run still leaves whole-feature admission open.
 
 All 15 pairs of windows on the slot connect within 0.3125 Å below
 their common face. The two coplanar mouths of the open U require
