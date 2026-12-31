@@ -52,18 +52,32 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
-### Static handoff after the source review — 31 December 2026
+### Static handoff after the depression studies — 31 December 2026
 
-Start with `surface_funnel`, then `surface_cleft`, then the nested
-well. Use the [reserved measurements](static_projection_gates.md#next-three-source-controls)
-before looking at the DFND labels. The [ten milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
+Resume with **`hollow_sphere_void` at 1.4 Å**, then
+`hollow_sphere_pocket` at the same radius. For `hollow_sphere_leaky`
+compare 1.8 Å and 1.0 Å. Freeze the ordered models and check fit
+at the center, continuity to the hull, the entire hull for possible
+leaks and the number of connected free aperture patches. Require
+an independent component count before interpreting the public labels.
+Keep a lost interior distinct from a blocked exit. Then review the
+undersampled sphere and two-opening control. Use the
+[source queue](static_projection_gates.md#benchlab-and-catalogue-inventory)
+for the remaining systems. The [ten strategic milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
 organize the five public deliveries above. The original six geometry
 stages retain their original scope.
 
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
-  accounts for 73 PDBs, 72 distinct profiles and 49 matches to studies.
-  The remaining 23 need scientific controls. A match establishes input
+  accounts for 73 PDBs, 72 distinct profiles and 52 matches to studies.
+  The remaining 20 need scientific controls. A match establishes input
   identity. Each applicable scientific claim still needs its own check.
+* The [ten checks in this increment](depression_controls_2026_12_31.md)
+  cover three new inputs, the matched groove, a fold continuation,
+  the competing lower-well cuts, boundary atoms, dry graphs, T-Ruxy
+  and an installed replay. The strict family stays `Pocket` across
+  all four base cases. Escape, depth and width tell different stories.
+  Keep the nonunique subpocket on the parent. Revisit whole-feature
+  classification with the maintainer before changing promotion.
 * The [interior sections](fold_section_protocol.md) qualify two short
   transfers through the same folded opening at 1.1 Å. At 1.4 Å the two
   edge intervals disappear while one mouth remains. Preserve the distinct
@@ -75,16 +89,43 @@ stages retain their original scope.
   verified both ring centroids in both deposited views at 1.0 and
   1.4 Å. Keep wall contacts, participant assignment and transformed
   structures open. A cleared ray cannot establish ligand passage.
-* [T-Ruxy #13](truxy_owner_receiving_2026_12_31.md) is accepted for an
-  isolated replay with a pinned binary and SciPy/Qhull. The next
-  [supplier comparison](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-23344)
-  uses the same mesh with #13 fixed. Review #19 alone before #16 or
-  their combination. The supplier measured two observations per arm
-  from query through projection. Compare the extra cost of preparation,
-  peak memory, ordered dry rows, all wet and public signatures and trusted
-  reload before broadening the scope. The T-Ruxy team owns
+* [T-Ruxy #13](truxy_owner_receiving_2026_12_31.md) remains isolated
+  with a pinned binary and SciPy/Qhull. The [independent replay](truxy_factor_review_2026_12_31.md#fresh-process-replay)
+  checked 32 archived trials and nine fresh processes with #19 and #16
+  separately over #13. All nine preserved graph and public evidence
+  through reload. Repeat in balanced order before adoption. Keep the
+  combined and affine variants separate. The T-Ruxy team owns
   `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-factor-2026-12-31/REPLAY.md`
   through independent reception or review on 15 January 2027.
+
+#### Local checks for this increment
+
+Linux, Python 3.14.10 in `MolI_dev@3.14`, one worker and one numerical
+thread. The [installed record](depression_controls_2026_12_31.md#installed-replay)
+includes the wheel identity, limitations and measured memory.
+The three new BenchLab examples ran outside the checkout against
+that wheel using the PDB downloads from the HTML build. Their printed
+outputs matched exactly. The funnel took 6.89 s, the deeper cone
+64.56 s and the two nested cuts 21.74 s. The examples include
+post-processing. Keep these separate from detector timings.
+
+* 85 directed tests passed in 30.79 s with pytest-receptor, process
+  peak 352,840 KiB. Files under `devtools/tests/` were
+  `test_depression_sections.py`, `test_depression_install.py`,
+  `test_fold_course.py`, `test_fold_sections.py`,
+  `test_synthetic_profiles.py`, `test_static_morphology_closeout.py`,
+  `test_dfnd_synthetic_catalog.py` and `test_truxy_factor_review.py`.
+  The group also included `tests/test_escape_cover.py`,
+  `tests/test_comparative_findings.py` and `tests/test_reporting_protocol.py`.
+* Ruff lint and format, targeted mypy with imported modules skipped,
+  offline comparative findings and the development report indexes
+  passed. Sphinx built HTML with one worker, warnings as errors and
+  notebook execution off in 117.26 s, peak 581,848 KiB. Missing
+  documentation extensions came from the local Conda package cache.
+  Checked the index links and downloads for all five affected units.
+* Full CI, the installed Python matrix, notebook execution and live
+  publication remain separate. No change to the default provider,
+  strict graph, public registration or shared environment.
 
 #### Validation on the source tree through 80fb8c8f
 

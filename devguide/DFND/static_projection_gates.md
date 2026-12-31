@@ -70,7 +70,7 @@ Keep those execution models separate in the acceptance matrix.
 
 * All 46 earlier candidates have a source match in a study artifact,
   reference or explicit source digest. This establishes identity.
-* Three new units bring the total to **49 matched profiles**. The
+* The first three new units brought the total to 49 matched profiles. The
   [8 Å](../../docs/content/benchlab/synthetic/blind_well_d8_r6/index.md)
   and [12 Å](../../docs/content/benchlab/synthetic/blind_well_d12_r6/index.md)
   blind wells reuse verified decimal models from the larger-system
@@ -82,14 +82,16 @@ Keep those execution models separate in the acceptance matrix.
   `pathological_thin_tube_r25.pdb` byte for byte. The historical source
   yields element R in the current reader. Use the canonical AR file for
   radii and execution. Preserve both originals and count this profile once.
-* **23 distinct profiles** need studies. The raw link scanner still
-  reports 24 unmatched files because the historical alias has no study
-  of its own. The updated site has 97 navigable indices and 87 case
+* The [depression studies](depression_controls_2026_12_31.md) add three,
+  bringing the total to **52 of 72**. The [wheel replay](depression_controls_2026_12_31.md#installed-replay)
+  verifies the packaged PDBs separately from their scientific scope.
+* **20 distinct profiles** need studies. The raw link scanner still
+  reports 21 unmatched files because the historical alias has no study
+  of its own. The updated site has 100 navigable indices and 90 case
   table links, including generated controls and shared study units.
 
 | Independent question | Remaining catalogue sources |
 | --- | --- |
-| Local shape, exposure and interior | `surface_cleft`, `surface_funnel`, `pathological_pocket_in_pocket` |
 | Wall sampling and escape | `hollow_sphere_void`, `hollow_sphere_pocket`, `hollow_sphere_leaky`, `pathological_undersampled_sphere`, `two_openings_open` |
 | Separation and internal partitions | `onion_shells_3`, `pathological_star_void`, `two_chambers_septum` |
 | Packing | `swiss_cheese_sparse`, `packed_blob_dense`, `pathological_packed_blob_loose` |
@@ -99,8 +101,8 @@ Keep those execution models separate in the acceptance matrix.
 For each new study first bind the exact model and independent question,
 then check DFND, registered output and readback. Track installed-package
 evidence independently. The [source tests](../../devtools/tests/test_synthetic_profiles.py)
-keep the alias out of the scientific denominator and compare the three
-new controls at five probe settings.
+keep the alias out of the scientific denominator and compare the two
+wells and tetrahedron at five probe settings.
 
 The [matched separated-gates comparison](../../docs/content/benchlab/synthetic/separated_gates/index.md#where-do-the-original-detectors-find-pockets)
 completes the two-probe synthetic comparison on the six frozen sites.
@@ -116,7 +118,10 @@ python -m devtools.benchlab.synthetic_profiles > "$out/profiles.json"
 cmp "$out/profiles.json" devguide/evidence/synthetic_source_profiles_v1.json
 ```
 
-## Next three source controls
+## Reserved depression controls
+
+**Executed.** Read the [results and boundaries of the proof](depression_controls_2026_12_31.md)
+alongside the original questions below.
 
 **Reserved on 31 December 2026.** Use the [ordered PDB profiles](../evidence/synthetic_source_profiles_v1.json)
 at 1.4 Å, with 1.88 Å argon radii. Work through one system at a time.

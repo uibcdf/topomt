@@ -17,6 +17,15 @@ and the follow-up scope.
 | `Mouth` and internal apertures | Read the connected hull patches and area on the tetrahedron and separated gates, including closed and two-owner profiles. The matched-ring `part_of` record distinguishes the external Mouth from the interior portal. [Area guards](../../tests/test_feature_opening_areas.py) · [Registered evidence](registered_axial_chambers.md) | A general internal window needs a reproducible owner and boundary, including competing placements on neighboring necks. |
 | Multiple motifs on one parent | The matched-ring case sustains two chamber identities with one portal. Branched and returning structures retain separately measured junctions, arms and alternatives. Competing nonaxial extents coexist on their parent without a unique admission. [Motifs and supports](public_channel_motifs.md) · [Chamber admission](registered_axial_chambers.md) | A qualified funnel and general nested-feature admission retain their own reference requirements. |
 
+The [four depressions](depression_controls_2026_12_31.md) extend the
+one-opening controls. All four escape at and above the initial probe
+where they still fit. Their transverse profiles, dry connectivity and
+wall atoms differ. A lower well accessible at 0.8 Å admits two
+separators with the same mouth incidence but different volumes.
+The [fold continuation](fold_section_protocol.md#continuous-transverse-widths)
+verifies continuous narrowing locally. The remaining whole-shape
+and nested admission criteria still apply.
+
 The public behaviour is documented on the [reader's feature map](../../docs/content/user/feature_hierarchy_doc.md).
 For wider coverage, add independently measured profiles where the right-hand
 column identifies a concrete missing test. Retain the corresponding open

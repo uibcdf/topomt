@@ -22,6 +22,12 @@ Inventory update (2026-11-07): the catalog contains **73 entries**, including
 bytes are preserved; it is not an independent geometric control. Registration
 of the four entries adds no new scientific characterization or adopted reference.
 
+The subsequent [31 December 2026 study](depression_controls_2026_12_31.md)
+measures the three surface controls and the displaced well on their
+actual PDBs, including wall atoms, escape and two dry contact rules.
+The [catalogue review](static_projection_gates.md#benchlab-and-catalogue-inventory)
+tracks the remaining profiles separately from historical expectations.
+
 Current reference policy (2026-10-01): see the
 [notebook laboratory checkpoint](notebook_laboratory_checkpoint.md). These
 generators provide controlled geometry; their shape names do not establish
