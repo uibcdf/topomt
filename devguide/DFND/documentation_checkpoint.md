@@ -40,6 +40,10 @@ one worker and one numerical thread, with a per-process ceiling of
 zero at preflight. The evidence qualifies these two transfer controls.
 The 39 targeted inference, graph and public-geometry tests passed, as
 did Ruff, targeted mypy and the developer-guide checks.
+The warnings-as-errors Sphinx build for `90a17550` rendered 655 pages
+in 108.73 s with 550,480 KiB peak RSS. The offline verifier checked
+342,986 links. Both new downloads matched their tracked bytes and
+notebook execution was disabled.
 
 ## Inferred trench ends and recess sections 2026-12-30
 
