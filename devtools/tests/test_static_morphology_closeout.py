@@ -76,10 +76,31 @@ def test_slot_closure_and_symmetric_recesses_keep_distinct_roles():
     assert recesses['paired']['original_openings'] == [1]
 
 
-def test_synthetic_inventory_reproduces_and_keeps_legacy_radii_mapping_open():
+def test_synthetic_inventory_preserves_prior_inputs_when_adding_studies():
     checked = inventory()
     record = ROOT / 'devguide/evidence/static_synthetic_inventory_2026_12_31.json'
-    assert checked == json.loads(record.read_text())
+    previous = json.loads(record.read_text())
+    # Keep the dated inventory immutable. Each new public download must be
+    # traceable to an originally unmatched input, with its original hash.
+    added = {'blind_well_d8_r6', 'blind_well_d12_r6', 'tetrahedron_void'}
+    pages = {f'docs/content/benchlab/synthetic/{case}/index.md' for case in added}
+    for key in ('navigable_study_indices', 'study_table_pages'):
+        assert set(checked[key]) == set(previous[key]) | pages
+    for case in added:
+        name = f'{case}.pdb'
+        target = f'docs/content/benchlab/synthetic/{case}/index.md'
+        assert name in previous['unresolved_catalogue_entries']
+        assert checked['catalogue_entries'][name]['study_source_links'] == [target]
+        assert (
+            checked['catalogue_entries'][name]['sha256']
+            == previous['catalogue_entries'][name]['sha256']
+        )
+    assert set(checked['unresolved_catalogue_entries']) == set(
+        previous['unresolved_catalogue_entries']
+    ) - {f'{case}.pdb' for case in added}
+    for name, entry in previous['catalogue_entries'].items():
+        if name.removesuffix('.pdb') not in added:
+            assert checked['catalogue_entries'][name] == entry
     entries = checked['catalogue_entries']
     a, b = [entries[f'pathological_thin_tube{s}.pdb'] for s in ('', '_r25')]
     assert a['centers_sha256'] == b['centers_sha256']

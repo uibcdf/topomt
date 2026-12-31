@@ -45,28 +45,55 @@ and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## BenchLab and catalogue inventory
 
-The [31 December source inventory](../evidence/static_synthetic_inventory_2026_12_31.json)
-records 73 packaged PDBs, 94 navigable BenchLab study indices and
+The [initial 31 December inventory](../evidence/static_synthetic_inventory_2026_12_31.json)
+recorded 73 packaged PDBs, 94 navigable BenchLab study indices and
 84 pages linked in the first column of the synthetic case table.
 These are different units. The 46 candidate catalogue-to-study
 matches use a catalogue link, a source download on an indexed study
 page, an equal centre-and-element multiset or a shared case name.
 The study downloads recover the deep narrow well, long pore and
 both pocket-intruder inputs. Twenty-seven entries lack those direct
-matches, including the legacy `pathological_thin_tube.pdb` alias.
-Its centres equal those of the
-2.5 Å catalogue case, and its raw fixed-column element encoding
-differs. Preserve both files and resolve radii and source mapping
-before treating a comparison as physically identical.
+matches in that snapshot. The [source review](../evidence/synthetic_source_profiles_v1.json)
+now accounts for **all 73 files**. There are 72 distinct builder profiles.
+The [checker](../../devtools/benchlab/synthetic_profiles.py) verifies each
+ordered export against the canonical PDB. Its profile digest binds those
+bytes to the builder's ordered radii and nominal probe. A study can use
+other probes, another numerical representation or additional source radii.
+Keep those execution models separate in the acceptance matrix.
 
-This is the source reconciliation step. Confirm each candidate's
-coordinates, atom mapping, radii, probe and execution policy before
-using the family coverage table. Unlinked entries need input review
-to establish whether they are variants, shared studies or distinct
-uncovered controls. Cases produced in code can have complete
-evidence without a packaged PDB. The reference, scientific result
-and installed replay belong to the tested profile, independently
-of the catalogue-to-study identity.
+* All 46 earlier candidates have a source match in a study artifact,
+  reference or explicit source digest. This establishes identity.
+* Three new units bring the total to **49 matched profiles**. The
+  [8 Å](../../docs/content/benchlab/synthetic/blind_well_d8_r6/index.md)
+  and [12 Å](../../docs/content/benchlab/synthetic/blind_well_d12_r6/index.md)
+  blind wells reuse verified decimal models from the larger-system
+  validator capsule. The [argon tetrahedron](../../docs/content/benchlab/synthetic/tetrahedron_void/index.md)
+  has its own analytic reference. Its four separate physical openings
+  at 1.4 Å coexist with zero registered Mouth children.
+* `pathological_thin_tube.pdb` lacks the blank alternate-location column.
+  Inserting it at column 17 on each HETATM record reproduces
+  `pathological_thin_tube_r25.pdb` byte for byte. The historical source
+  yields element R in the current reader. Use the canonical AR file for
+  radii and execution. Preserve both originals and count this profile once.
+* **23 distinct profiles** need studies. The raw link scanner still
+  reports 24 unmatched files because the historical alias has no study
+  of its own. The updated site has 97 navigable indices and 87 case
+  table links, including generated controls and shared study units.
+
+| Independent question | Remaining catalogue sources |
+| --- | --- |
+| Local shape, exposure and interior | `surface_cleft`, `surface_funnel`, `pathological_pocket_in_pocket` |
+| Wall sampling and escape | `hollow_sphere_void`, `hollow_sphere_pocket`, `hollow_sphere_leaky`, `pathological_undersampled_sphere`, `two_openings_open` |
+| Separation and internal partitions | `onion_shells_3`, `pathological_star_void`, `two_chambers_septum` |
+| Packing | `swiss_cheese_sparse`, `packed_blob_dense`, `pathological_packed_blob_loose` |
+| Dry relief | `tetrahedron_spike`, `tetrahedron_spike_2` |
+| Participants and interfaces | `two_blocks_fused`, `two_blocks_interface`, `two_blocks_interface_slabs`, `two_blocks_interface_wide_gap`, `three_blocks_interface`, `interface_pocket`, `interface_pocket_open` |
+
+For each new study first bind the exact model and independent question,
+then check DFND, registered output and readback. Track installed-package
+evidence independently. The [source tests](../../devtools/tests/test_synthetic_profiles.py)
+keep the alias out of the scientific denominator and compare the three
+new controls at five probe settings.
 
 The [matched separated-gates comparison](../../docs/content/benchlab/synthetic/separated_gates/index.md#where-do-the-original-detectors-find-pockets)
 completes the two-probe synthetic comparison on the six frozen sites.
@@ -78,4 +105,6 @@ own observable.
 ```bash
 out=$(mktemp -d)
 python -m devtools.benchlab.synthetic_inventory "$out/static_synthetic_inventory.json"
+python -m devtools.benchlab.synthetic_profiles > "$out/profiles.json"
+cmp "$out/profiles.json" devguide/evidence/synthetic_source_profiles_v1.json
 ```

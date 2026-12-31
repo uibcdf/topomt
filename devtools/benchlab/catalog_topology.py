@@ -85,8 +85,18 @@ def run(
     backend: Literal['auto', 'python', 'rust'] = 'auto',
 ) -> tpm.Topography:
     """Query one original catalog PDB with strict connectivity and one worker."""
+    return run_pdb(PDBS[case], probe_angstroms, backend=backend)
+
+
+def run_pdb(
+    pdb: Path,
+    probe_angstroms: float,
+    *,
+    backend: Literal['auto', 'python', 'rust'] = 'auto',
+) -> tpm.Topography:
+    """Apply the same query to inputs with an independent reference format."""
     return tpm.get_topography(
-        str(PDBS[case]),
+        str(pdb),
         method='dfnd',
         probe_radius=puw.quantity(probe_angstroms, 'angstroms'),
         connectivity_policy='shared_faces',

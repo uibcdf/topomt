@@ -18,8 +18,10 @@ face crossing and continuous passage. The near-planar sheet tests when a thin
 atomic layer supports separate through-passages. A sampled shell and its opening
 variant test access through a wall. Two straight atomic tubes and a two-chamber
 dumbbell test longer paths and constrictions.
-The tubes have independent passage/wall/exclusion references and actual native/public
-observations; their open physical/all-atom receiving questions remain #180/#181/#184.
+The [strict tube comparison](tube_reference_comparison.md) checks all
+six probe settings against the independent references. The older
+`local_capacity` observations have separate limits on boundary
+resolution and interpreting local candidates.
 These studies do not
 establish general biological accuracy or uniform precision for every numerical
 setting. The later [volume study](volume_measurements.md) qualifies declared
@@ -31,6 +33,7 @@ necessary variants. Protein studies follow completion of that synthetic phase.
 :maxdepth: 1
 
 regular_tetrahedron/index
+tetrahedron_void/index
 separated_gates/index
 dry_cap_and_buried_core/index
 fused_bank_participants/index
@@ -114,6 +117,8 @@ pathological_thin_tube_r30/index
 thin_tube_r35/index
 pathological_two_balls/index
 blind_well_d6_r6/index
+blind_well_d8_r6/index
+blind_well_d12_r6/index
 matched_well_collar/index
 pathological_patchy_sphere/index
 nested_spheres/index
@@ -145,6 +150,7 @@ Volume definitions and precision <volume_measurements>
 | Case | Scientific question | Reference and study status |
 | --- | --- | --- |
 | [Regular tetrahedron](regular_tetrahedron/index.md) | How do residence and face transit differ as the probe grows? | Separate executed system, DFND and original-comparison notebooks; atomic-model audit and distinct failure states. |
+| [Four argon atoms](tetrahedron_void/index.md) | When do the four openings close? | Analytic face and center limits for the wider tetrahedron. |
 | [Separated gates](separated_gates/index.md) | Can a probe travel between two permeable faces of one tetrahedron? | Six carbons, an analytic passage threshold, exact gate-to-gate checks and local provider results. |
 | [Dry cap and buried core](dry_cap_and_buried_core/index.md) | Can dry contact and a reference plane distinguish a protruding cap from a buried cell in the same bank? | Exact coverage, dry face links, clipped relief volume and a buried-cell control. |
 | [Two molecular participants in one dry bank](fused_bank_participants/index.md) | Which chains contribute to a localized pocket wall when there is one dry bank? | Captured MolSysMT selections, independently checked wall support and source-bound replay. |
@@ -157,8 +163,8 @@ Volume definitions and precision <volume_measurements>
 | [Sampled closed shell](closed_shell/index.md) | How does access to the same sampled wall change with probe size? | Separate executed system/native notebooks; independent access, enclosure and finite-hull exclusion controls. Historical original-provider evidence is retained. |
 | [Shell with an opening](shell_with_opening/index.md) | Does deleting a cap change access at the same probe, and where are the exterior contacts? | Separate executed system/native notebooks; exact parent subset, independent ray/enclosure/exclusion controls and mapped contacts. Original comparisons remain planned. |
 | [An atom at a pocket mouth](pocket_intruder/index.md) | Can two face patches form one mouth, and can one added atom close it? | Exact paired connectivity and enclosure references with a checked `Pocket` to `Void` transition. |
-| [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked, and is a graph skeleton physically valid? | Separate system/native notebooks; independent two-end paths, complete wall/opening certificates and finite-hull exclusion. Native boundary/all-atom questions remain open; no original comparisons yet. |
-| [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | Separate executed system/native notebooks; independent axis, complete wall/end certificates and a 5 Å exclusion control. Channel contacts resolve at 1.4 Å; boundary numerics and local/all-atom questions remain open. |
+| [Narrow straight tube, dense sampling](straight_tube_narrow_dense/index.md) | Can a bent passage remain open after its straight axis is blocked? | The strict graph connects two ends at 1.2 and 1.4 Å. At 2.5 Å the finite hull excludes the probe. |
+| [Wide straight tube, sparse sampling](straight_tube_wide_sparse/index.md) | Can a sparsely sampled wall retain two physical ends and a clear passage at the same probe sizes? | The strict graph connects two ends at 1.4 and 2.5 Å. At 5 Å the finite hull excludes the probe. |
 | [Deep narrow well](deep_narrow_well/index.md) | Does a deep blind concavity stay connected up to its mouth? | Complete exact hull reference and a checked public `Pocket` with one `Mouth`. |
 | [From a square window to a passage](square_window_passage/index.md) | Where does an entrance become enclosed as the walls grow? | Nine profiles with fixed ends, checked lateral exits and two tetrahedra containing three regions each. |
 | [Long pore through a slab](long_pore/index.md) | Does a narrow pore connect the two ends of a slab? | Complete exact hull reference and a checked public `Channel` with two `Mouth` children. |
@@ -211,6 +217,8 @@ Volume definitions and precision <volume_measurements>
 | [Thin tube with a 3.5 Å nominal radius](thin_tube_r35/index.md) | Does widening the tube preserve the through-path at 1.4 Å? | A two-ended channel at 1.4 Å gives way to four voids at 1.7 Å. |
 | [Gap between two solid balls](pathological_two_balls/index.md) | How does the free space between two bodies meet their joint hull? | Four side contacts belong to one connected opening across 17 hull planes. |
 | [Shallow blind well](blind_well_d6_r6/index.md) | How does a shallow pocket lose connected access as the probe grows? | One `Pocket` at 1.4 Å gives way to two at 2.2 Å. |
+| [Blind well, 8 Å](blind_well_d8_r6/index.md) | Does the well stay open? | Archived hull reference and depth from the mouth. |
+| [Blind well, 12 Å](blind_well_d12_r6/index.md) | Does the deeper cut split the free space? | Independent region count and public pocket. |
 | [Well with a narrowed mouth](matched_well_collar/index.md) | Can a probe lose fit at one point while an enclosed region remains nearby? | Matched atomic centers, exact closure and fit limits, independent topology and public feature readback. |
 | [Shell with uneven wall sampling](pathological_patchy_sphere/index.md) | How do openings in a sparse hemisphere change with probe radius? | Four openings close and one splits. The shell interior stays connected. |
 | [Concentric shells](nested_spheres/index.md) | How does a growing probe affect the core and the gap between shells? | The core stays enclosed as the former intershell region divides into 69 separate voids. |
