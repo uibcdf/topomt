@@ -24,6 +24,26 @@ features. Track the evidence by family and capability in the
 | 4 | Dry relief and mixed interfaces | Qualify positive-area dry adjacency and the localization of outward surface relief on a reserved protrusion and a buried dry control. Verify local extent before registering a convexity. For a mixed interface, recover the supported patch and identified participants, using a control where geometric banks and molecular participants differ. The habitat of the probe center, structural contact and probe-body reach keep their own supports throughout. | [Dry validation](DFND/validation_plan.md) · [Native catalogue](DFND/feature_catalog.md) · [#38](https://git.uibcdf.org/MolI/topomt/issues/38) |
 | 5 | Chemical and molecular use | Read the wall polarity with the contributing atoms, weights and method declared. Check a separate pose's contacts and occupancy against independent references. After the synthetic phase, test whether verified accessibility adds information about observed fragment occupation beyond volume and a detector score. | [#151](https://git.uibcdf.org/MolI/topomt/issues/151) · [#39](https://git.uibcdf.org/MolI/topomt/issues/39) · [#191](https://git.uibcdf.org/MolI/topomt/issues/191) |
 
+### Ten milestones for the static handoff
+
+**31 December 2026.** These steps organize the five deliveries above.
+Use the first eight to decide when to leave the synthetic phase. Record
+what passed, what remains ambiguous and the scope of any deferred option.
+Keep the molecular questions in steps 9 and 10 for the subsequent phase.
+
+| Step | Current evidence and next acceptance decision |
+| --- | --- |
+| 1. Reconcile BenchLab inputs | **Inventory complete.** The [source review](DFND/static_projection_gates.md#benchlab-and-catalogue-inventory) accounts for all 27 previously unmatched files. Track the 23 outstanding studies in step 8. |
+| 2. Measure complex openings | The two [fold sections](DFND/fold_section_protocol.md) have widths, inward depth bounds, continuous paths and limiting atoms. Test how far a course can be followed across patches and keep competing origins explicit. |
+| 3. Distinguish whole and local shapes | Test the [next three sources](DFND/static_projection_gates.md#next-three-source-controls) against the established trench controls. Separate local shape, escape and interior identity before selecting a dominant `Groove`, `Cleft`, `Pocket` or `OpenConcavity`. |
+| 4. Delimit nested wet features | Transfer the axial controls to a nonaxial chamber or subpocket. Check unique and competing extents, portal incidence, alternative paths and the saved parent relation. |
+| 5. Attribute the wall and chemistry | Verify the three atom roles on independently delimited supports. Show how wall areas, contacts, missing chemistry and source identifiers affect any lining or polarity report. |
+| 6. Generalize dry and mixed features | Test an inferred relief against a buried control. Recover the physical patch, participants and wet owners at an interface where geometric banks and participants differ. |
+| 7. Review execution cost | The [wide cutoff](DFND/truxy_owner_receiving_2026_12_31.md) is qualified for isolated replay. Decide the scope of geometry on demand and reuse across radii separately under [#198](https://git.uibcdf.org/MolI/topomt/issues/198) and [#201](https://git.uibcdf.org/MolI/topomt/issues/201). Preserve SciPy/Qhull as the reference. |
+| 8. Certify the static flow | Reconcile the [matrix](DFND/wet_feature_delivery.md#coverage-matrix) with the remaining studies and independent references. Verify raw graphs, registration, uncertainty, identifiers, persistence and an installed replay. |
+| 9. Compare molecular cases | Extend the 1CRN, 2LYZ and 2PK4 pilots with matched observables and original providers under [#188](pending_proposals/dfnd_comparable_observables.md). |
+| 10. Test fragment occupation | On held-out structures, measure the incremental information from accessibility over volume and detector scores under [#191](https://git.uibcdf.org/MolI/topomt/issues/191). |
+
 ### Delivery evidence and transition to proteins
 
 **27 December 2026.** Finish the static DFND-to-Topography flow and the
@@ -82,8 +102,8 @@ features in `Topography`.
 The [static gate review](DFND/static_projection_gates.md) adds a
 source inventory, public dry and mixed controls and an exact
 distinction between a shallow trench without clearance maxima and
-a deep strip that traps a larger probe. The whole-feature criterion
-and the catalogue-to-profile review remain open before handoff.
+a deep strip that traps a larger probe. The source reconciliation is
+complete. The whole-feature criterion remains open before handoff.
 
 The [terminal continuation comparison](../docs/content/benchlab/synthetic/slotted_trench/trench_ends.md)
 extends the supplied strips and accounts for the remaining end bands.
@@ -126,8 +146,9 @@ The public reader recovers the measured local volumes on the
 captured parent and exposes competition and unassigned support.
 The molecular pilot registers 2PK4 aperture charts, a spatially
 matched void in 1CRN and the two internal mouth witnesses of 2LYZ.
-General folded shape admission and unmatched synthetic profiles
-retain their own acceptance checks.
+The [fold sections](DFND/fold_section_protocol.md) extend this evidence
+to two interior strips. General folded shape admission and the 23
+remaining catalogue studies retain their own acceptance checks.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
@@ -141,8 +162,9 @@ Before handoff, reconcile each synthetic case with the
 [coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). The
 [current inventory](DFND/static_projection_gates.md#benchlab-and-catalogue-inventory)
 counts packaged inputs, navigable pages and indexed table entries separately.
-The collections overlap. Match coordinates, radii and
-source identities, accounting for aliases, generated controls and variants.
+The [profile manifest](evidence/synthetic_source_profiles_v1.json) binds
+coordinates and radii and identifies the historical tube alias. Keep
+generated controls and study-specific variants explicit.
 Track each applicable profile through independent checks, DFND, public
 readback and installed replay. Preserve unresolved cases and their owners.
 Use [#188](pending_proposals/dfnd_comparable_observables.md)

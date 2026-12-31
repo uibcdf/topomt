@@ -52,6 +52,71 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### Static handoff after the source review — 31 December 2026
+
+Start with `surface_funnel`, then `surface_cleft`, then the nested
+well. Use the [reserved measurements](static_projection_gates.md#next-three-source-controls)
+before looking at the DFND labels. The [ten milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
+organize the five public deliveries above. The original six geometry
+stages retain their original scope.
+
+* The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
+  accounts for 73 PDBs, 72 distinct profiles and 49 matches to studies.
+  The remaining 23 need scientific controls. A match establishes input
+  identity. Each applicable scientific claim still needs its own check.
+* The [interior sections](fold_section_protocol.md) qualify two short
+  transfers through the same folded opening at 1.1 Å. At 1.4 Å the two
+  edge intervals disappear while one mouth remains. Preserve the distinct
+  support, wall and contactable atom sets when extending these sections.
+  Whole-feature assignment and branch dominance remain open.
+* [Separated gates #189](../archive/dfnd_separated_gates_comparators.md)
+  and [2LYZ #190](../archive/dfnd_2lyz_mouth_comparison.md) closed with
+  case-specific tests. The [3PGF pilot #204](../pending_proposals/paired_site_access.md#deposited-3pgf-control-31-december-2026)
+  verified both ring centroids in both deposited views at 1.0 and
+  1.4 Å. Keep wall contacts, participant assignment and transformed
+  structures open. A cleared ray cannot establish ligand passage.
+* [T-Ruxy #13](truxy_owner_receiving_2026_12_31.md) is accepted for an
+  isolated replay with a pinned binary and SciPy/Qhull. The next
+  [supplier comparison](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-23344)
+  uses the same mesh with #13 fixed. Review #19 alone before #16 or
+  their combination. The supplier measured two observations per arm
+  from query through projection. Compare the extra cost of preparation,
+  peak memory, ordered dry rows, all wet and public signatures and trusted
+  reload before broadening the scope. The T-Ruxy team owns
+  `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-factor-2026-12-31/REPLAY.md`
+  through independent reception or review on 15 January 2027.
+
+#### Validation on the source tree through 80fb8c8f
+
+Linux, Python 3.14.10, one worker and one numerical thread. Run the
+following pytest groups separately from the project root. Paths without
+a directory are relative to `tests/`. Paths prefixed with `devtools/`
+are relative to the project root.
+
+| Scope | Test files | Result | Elapsed | Peak RSS |
+| --- | --- | --- | ---: | ---: |
+| Mouths and inventory | `devtools/tests/test_fold_sections.py`, `test_folded_mouth_frames.py`, `devtools/tests/test_synthetic_profiles.py`, `devtools/tests/test_static_morphology_closeout.py`, `test_reference_validator_larger_systems.py`, `devtools/tests/test_dfnd_synthetic_catalog.py` | 36 passed | 32.73 s | 368,288 KiB |
+| Matched evidence, tracking and provider | `devtools/tests/test_matched_passage_evidence.py`, `test_reporting_protocol.py`, `devtools/tests/test_paired_pdb_access.py`, `devtools/tests/test_truxy_owner_receiving.py`, `test_benchlab_tube_reference_comparison.py` | 18 passed | 11.03 s | 312,812 KiB |
+| Historical controls | `test_tube_study.py`, `test_wide_tube_study.py`, `test_dumbbell_study.py` | 19 passed, 6 strict expected failures | 29.21 s | 324,056 KiB |
+
+The six archived `shared_faces` tube profiles match their own certified
+region and opening counts. The six expected failures exercise
+`local_capacity`. Four exhaust the arrangement budget
+([#135](../pending_proposals/dfnd_tube_boundary_budget.md)), one needs
+the large-probe exclusion policy
+([#136](../pending_proposals/dfnd_tube_all_atom_receiving.md)), and one
+retains the critical-section ordering question
+([#139](../pending_proposals/wide_tube_boundary_numerics.md)).
+Keep the [issue mapping](../ISSUE_TRACKING.md) when reading their old IDs.
+
+Ruff lint and format, scoped mypy, report indexes and comparative
+findings passed. The three new examples ran with their downloaded PDBs
+in clean directories. The full HTML build passed with warnings fatal,
+one worker and notebook execution disabled. Missing Sphinx extensions
+were imported temporarily from the local Conda cache. The rendered
+links, PDB bytes and fold download were checked. Full-suite CI and a
+clean installed replay of the matrix remain pending.
+
 ### Mouth support, static readback and the molecular pilot — 2026-12-31
 
 The [delivery checkpoint](mouth_extent_and_molecular_pilot_checkpoint.md)

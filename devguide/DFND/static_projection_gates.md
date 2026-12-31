@@ -40,6 +40,13 @@ margin is evidence of sensitivity on this source. Holding the
 physical measurement windows fixed avoids that assignment change
 across both tested partitions on the original bend and the
 oblique taper. Only the supplied straight windows were qualified.
+The [fold sections](fold_section_protocol.md) add short continuous
+paths, depth bounds and two transverse widths per fold. On this
+[same pocket](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md#how-far-does-the-fold-continue-inside)
+three physical wall atoms lie outside the ten-atom mesh support.
+One support atom contributes no wall. Test both directions of
+membership before using a carrier list to interpret the lining.
+
 This work belongs to [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
 and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
@@ -108,3 +115,47 @@ python -m devtools.benchlab.synthetic_inventory "$out/static_synthetic_inventory
 python -m devtools.benchlab.synthetic_profiles > "$out/profiles.json"
 cmp "$out/profiles.json" devguide/evidence/synthetic_source_profiles_v1.json
 ```
+
+## Next three source controls
+
+**Reserved on 31 December 2026.** Use the [ordered PDB profiles](../evidence/synthetic_source_profiles_v1.json)
+at 1.4 Å, with 1.88 Å argon radii. Work through one system at a time.
+Keep the decimal construction and the exact binary64 inputs to the
+engine distinct. Bind both to the source atom order. Resolve any sign
+change between the two models before attributing it to the algorithm.
+
+| Source | Independent question | What would weaken the proposed interpretation? |
+| --- | --- | --- |
+| [surface_funnel](../../topomt/data/synthetic/surface_funnel.pdb), 557 sites | How far can the center descend from the roof and how do the two transverse widths change? | A local widening, an interruption or a free exit in place of a wall restricts any claim of continuous narrowing. |
+| [surface_cleft](../../topomt/data/synthetic/surface_cleft.pdb), 1,583 sites | How do accessible depth and opposing wall distances compare with the first source and the [open trench](../../docs/content/benchlab/synthetic/surface_groove/index.md)? | Depth alone cannot distinguish two flanking walls from a deep, nearly circular depression. Check the transverse contrast and continuity along the proposed course. |
+| [pathological_pocket_in_pocket](../../topomt/data/synthetic/pathological_pocket_in_pocket.pdb), 442 sites | Is there an independently identifiable lower interior, and can it be assigned to one parent through a stable cut? | A blind narrowing, an alternative passage or competing cuts may preclude a unique child. Keep the measured alternatives on the parent. |
+
+The [first two builders](../../topomt/dfnd/synthetic.py) use the same
+radial carve on different lattices. The third removes a bowl and a
+well before displacing the sites. Use the following controls before
+examining the result names.
+
+1. Use the prescribed line `x = y = 0` as a reference only. Intersect
+   it with the actual center hull and every expanded sphere. Measure
+   the free interval connected to the upper hull exit and its first
+   obstruction. If the exit is covered, record that result. A blocked
+   line cannot rule out other access.
+2. At one quarter, one half and three quarters of that interval,
+   bound the connected widths along x and y through the witness.
+   Preserve both endpoints, ties and any hull exit. Use strict
+   all-atom clearance on complete segments and outward rounding.
+   Three slices can refute monotonic narrowing. A positive claim
+   throughout the interval needs bounds between slices.
+3. Withhold the axis and sections from detection. Match the probes
+   by position against wet regions, apertures and the public result.
+   Check dry support, atom roles and trusted readback. For a proposed
+   child require an independently bounded separator, bypass check and
+   distal identity across radii. Keep unresolved cases visible and
+   discuss a discrepancy before changing DFND or promotion.
+
+All three sizes exceed the [bounded hull validator](../../devtools/reference_validator/hull_model.py)
+limit of 256 centers, including its special allowance of up to 384
+for verified triangular facets. Begin with the line and segment tests,
+which scale linearly in site count for a fixed number of sections.
+Keep global component counts, completeness and volume certification
+open until an applicable reference covers them.
