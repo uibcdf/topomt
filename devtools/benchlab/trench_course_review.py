@@ -16,7 +16,7 @@ from devtools.benchlab.asymmetric_chamber import _read
 from devtools.benchlab.geometric_votes import _write
 from devtools.benchlab.wall_rays import along
 from devtools.benchlab.wet_morphology_controls import development_shape
-from devtools.reference_validator.model import Box, Model, point
+from devtools.reference_validator.model import Model, point
 from devtools.reference_validator.verify._interval import _sqrt
 from devtools.reference_validator.verify.geometry import segment_is_free
 from topomt.dfnd.core.probe_regions import cross, dot, sub
@@ -106,11 +106,11 @@ def width_bounds(
 
 def measure(model: Model, spans: list[dict], height: F, window: F) -> dict:
     """Re-measure the same spans, retaining unresolved directions and contacts."""
-    if not isinstance(model.domain, Box):
-        raise ValueError('This replay requires a horizontal opening on a box')
     if not spans or any(a['stop_nm'] != b['start_nm'] for a, b in pairwise(spans)):
         raise ValueError('Expected contiguous measurement spans')
     roof = [_point(spans[0]['start_nm']), *(_point(s['stop_nm']) for s in spans)]
+    if any(p[2] != roof[0][2] or p[2] <= height for p in roof):
+        raise ValueError('This replay requires a horizontal roof above the course')
     course = Course([point((a, b, height)) for a, b, _ in roof])
     rows = []
     for index, (a, b) in enumerate(pairwise(roof)):

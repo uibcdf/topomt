@@ -165,17 +165,22 @@ def _aligned_and_transverse(model: Model, span: dict) -> dict:
     }
 
 
-def _measure_spans(model: Model, path: list[Point], max_span: F) -> list[dict]:
-    if not isinstance(model.domain, Box) or max_span <= 0:
-        raise ValueError('Expected a planar control and positive measurement scale')
-    top = model.domain.upper[2]
+def _measure_spans(
+    model: Model, path: list[Point], max_span: F, *, roof_z: F | None = None
+) -> list[dict]:
+    if max_span <= 0:
+        raise ValueError('Expected a positive measurement scale')
+    if roof_z is None:
+        if not isinstance(model.domain, Box):
+            raise ValueError('Specify the horizontal roof for a non-box hull')
+        roof_z = model.domain.upper[2]
     spans: list[dict] = []
     for a, b in pairwise(path):
         edge = point(sub(b, a))
         size = _sqrt(dot(edge, edge), 64).upper
         count = ceil(size / max_span)
         pairs = pairwise(point(along(a, edge, F(i, count))) for i in range(count + 1))
-        spans.extend(_span(model, lo, hi, top) for lo, hi in pairs)
+        spans.extend(_span(model, lo, hi, roof_z) for lo, hi in pairs)
     return spans
 
 

@@ -52,6 +52,14 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
+### Mouth support, static readback and the molecular pilot — 2026-12-31
+
+The [delivery checkpoint](mouth_extent_and_molecular_pilot_checkpoint.md)
+records exact aperture charts, local extent readback, the static gate
+evidence and the three molecular controls. Begin with the open
+synthetic obligations when changing shape admission. The conditional
+protein studies already qualify the stated locations and routes.
+
 The [27 December T-Ruxy audit](truxy_performance_audit_2026_12_27.md)
 records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default

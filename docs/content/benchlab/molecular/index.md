@@ -69,9 +69,18 @@ from 10.45 s in the matched runs. Crambin took 2.33 s, down from 2.94 s.
 
 ## Molecular study units
 
-The pilot covers one frame per structure. Each full molecular study unit
-will have its own directory, notebooks, versioned inputs and biological context.
-For each structure the unit will document the following choices and evidence.
+The focused pilots cover one frame per structure. Each records a distinct
+geometric question before the broader molecular comparisons.
+
+```{toctree}
+:maxdepth: 1
+
+1crn/index
+2lyz/index
+2pk4/index
+```
+
+A full molecular study documents the following choices and evidence.
 
 - Structure source and revision, model/frame, assembly, chains and participants.
 - Preparation, alternate locations, hydrogens, modifications, radii and probes.

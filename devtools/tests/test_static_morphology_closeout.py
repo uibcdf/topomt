@@ -78,7 +78,7 @@ def test_slot_closure_and_symmetric_recesses_keep_distinct_roles():
 
 def test_synthetic_inventory_reproduces_and_keeps_legacy_radii_mapping_open():
     checked = inventory()
-    record = ROOT / 'devguide/evidence/static_synthetic_inventory_v1.json'
+    record = ROOT / 'devguide/evidence/static_synthetic_inventory_2026_12_31.json'
     assert checked == json.loads(record.read_text())
     entries = checked['catalogue_entries']
     a, b = [entries[f'pathological_thin_tube{s}.pdb'] for s in ('', '_r25')]

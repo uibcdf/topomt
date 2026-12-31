@@ -76,6 +76,42 @@ The [local ownership study](local_atom_ownership.md) follows these
 roles through narrower boxes, saved readback and supplied participant
 labels. It also checks isolated and curved contacts.
 
+## Where do the original detectors find pockets?
+
+The two lateral pockets in the original OpenCASTp runs use the carbon
+centers of A and C as their supports. This result holds at both probes
+with the `literature` and `castp3` definitions. Each polyhedral volume
+is 21.33 Å³. AlphaSpace2's original fixed-parameter run finds the same
+two supports and gives an AlphaSpace volume near 21.33 Å³ for each.
+The two volumes have their respective method definitions. The archive
+records the versions and settings.
+{download}`Original outputs <artifacts/separated_gates_v1/original_runs.json>`
+
+| Probe | OpenCASTp pocket supports | Strict DFND component membership of A and C | Independently checked passage |
+| --- | --- | --- | --- |
+| 1.0 Å | A and C | One finite component | AB to BC via a continuous detour |
+| 1.4 Å | A and C | Two finite components | The plane at $x=0$ separates AB and BC |
+
+The matched receipt locates a free DFND witness inside each original
+carrier. It records all-atom clearance of the polyline through
+$(-4,0,1)$, $(-2,0,1.95)$, $(2,0,1.95)$ and $(4,0,1)$ Å at the smaller
+probe. At the larger probe the complete independent hull certificate
+agrees with the strict query's separation. The two original pocket
+detectors contribute localized supports. Passage is an additional
+measurement on those supports.
+
+AlphaSpace2 also illustrates the effect of a reporting filter. The
+archived adapter returns both original pockets with `min_vertices=1`
+and returns zero with `min_vertices=20`. P2Rank was ineligible for
+this nonprotein fixture. The original fpocket clustering diagnostic
+and the unrun hosted services have their own availability records.
+
+{download}`Matched supports and passage receipt <artifacts/separated_gates_v1/matched_passage.json>`
+
+```bash
+python -m devtools.benchlab.separated_gates_matched /tmp/separated-gates-matched.json
+```
+
 ## Explore the case
 
 1. [System and independent reference](system.ipynb) — rotate the input in MolSysViewer, inspect the two gates, follow a clear path and verify the exact component counts.

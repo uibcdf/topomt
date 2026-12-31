@@ -1,0 +1,483 @@
+{
+  "alphaspace2_original": [
+    {
+      "alpha_indices": [
+        0
+      ],
+      "alpha_space_A3": 21.33333396911621,
+      "beta_indices": [
+        0
+      ],
+      "index": 0,
+      "pdb_serials": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "alpha_indices": [
+        1
+      ],
+      "alpha_space_A3": 21.33333396911621,
+      "beta_indices": [
+        1
+      ],
+      "index": 1,
+      "pdb_serials": [
+        1,
+        2,
+        5,
+        6
+      ]
+    }
+  ],
+  "original_runs_sha256": "000ec0344700b474f5d7838df51f923367ac63703c9397d2a5e84f2d66e3785b",
+  "pdb_sha256": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+  "profiles": [
+    {
+      "detour_certified": true,
+      "detour_nm": [
+        [
+          "-3602879701896397/9007199254740992",
+          "0",
+          "3602879701896397/36028797018963968"
+        ],
+        [
+          "-3602879701896397/18014398509481984",
+          "0",
+          "140512308373959483/720575940379279360"
+        ],
+        [
+          "3602879701896397/18014398509481984",
+          "0",
+          "140512308373959483/720575940379279360"
+        ],
+        [
+          "3602879701896397/9007199254740992",
+          "0",
+          "3602879701896397/36028797018963968"
+        ]
+      ],
+      "matched": {
+        "A": {
+          "location": {
+            "access": "open",
+            "anchor_nm": [
+              "-3602879701896397/9007199254740992",
+              "0",
+              "0"
+            ],
+            "component_id": 1,
+            "fit": "free",
+            "hull": "interior",
+            "openings": [
+              {
+                "id": 1,
+                "patch_ids": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            ],
+            "patch_ids": [],
+            "probe_radius_nm": 0.1,
+            "region_ids": [
+              1
+            ],
+            "result_key": "result-5f2cf72ff31dd9987b9746ccfcc095f696132d2539a8e950cadf3f9c55c1f8d8",
+            "structure_index": 0,
+            "tetrahedron_ids": [
+              1
+            ]
+          },
+          "pdb_serials": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "location": {
+            "access": "open",
+            "anchor_nm": [
+              "3602879701896397/9007199254740992",
+              "0",
+              "0"
+            ],
+            "component_id": 1,
+            "fit": "free",
+            "hull": "interior",
+            "openings": [
+              {
+                "id": 1,
+                "patch_ids": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            ],
+            "patch_ids": [],
+            "probe_radius_nm": 0.1,
+            "region_ids": [
+              2
+            ],
+            "result_key": "result-5f2cf72ff31dd9987b9746ccfcc095f696132d2539a8e950cadf3f9c55c1f8d8",
+            "structure_index": 0,
+            "tetrahedron_ids": [
+              2
+            ]
+          },
+          "pdb_serials": [
+            1,
+            2,
+            5,
+            6
+          ]
+        }
+      },
+      "opencastp_original": [
+        {
+          "features": [
+            {
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:1",
+              "type": "pocket"
+            },
+            {
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:2",
+              "type": "pocket"
+            }
+          ],
+          "pocket_definition": "literature",
+          "probe_A": 1.0
+        },
+        {
+          "features": [
+            {
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:1",
+              "type": "pocket"
+            },
+            {
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:2",
+              "type": "pocket"
+            }
+          ],
+          "pocket_definition": "castp3",
+          "probe_A": 1.0
+        }
+      ],
+      "passage": "connected",
+      "probe_A": 1.0,
+      "reference": {
+        "A": {
+          "boundary_patches": 1,
+          "regions": 1
+        },
+        "B": {
+          "boundary_patches": 1,
+          "gate_regions": {
+            "AB": "REG-1",
+            "BC": "REG-1"
+          },
+          "gates_connected": true,
+          "regions": 1
+        },
+        "C": {
+          "boundary_patches": 1,
+          "regions": 1
+        },
+        "D": {
+          "boundary_patches": 1,
+          "regions": 1
+        },
+        "hull": {
+          "boundary_patches": 1,
+          "gate_regions": {
+            "AB": "REG-1",
+            "BC": "REG-1"
+          },
+          "gates_connected": true,
+          "regions": 1
+        }
+      }
+    },
+    {
+      "detour_certified": false,
+      "detour_nm": [
+        [
+          "-3602879701896397/9007199254740992",
+          "0",
+          "3602879701896397/36028797018963968"
+        ],
+        [
+          "-3602879701896397/18014398509481984",
+          "0",
+          "140512308373959483/720575940379279360"
+        ],
+        [
+          "3602879701896397/18014398509481984",
+          "0",
+          "140512308373959483/720575940379279360"
+        ],
+        [
+          "3602879701896397/9007199254740992",
+          "0",
+          "3602879701896397/36028797018963968"
+        ]
+      ],
+      "matched": {
+        "A": {
+          "location": {
+            "access": "open",
+            "anchor_nm": [
+              "-3602879701896397/9007199254740992",
+              "0",
+              "0"
+            ],
+            "component_id": 2,
+            "fit": "free",
+            "hull": "interior",
+            "openings": [
+              {
+                "id": 1,
+                "patch_ids": [
+                  4,
+                  5,
+                  7,
+                  10,
+                  11,
+                  13
+                ]
+              }
+            ],
+            "patch_ids": [],
+            "probe_radius_nm": 0.13999999999999999,
+            "region_ids": [
+              2
+            ],
+            "result_key": "result-e2d107d044d9362db1d183c25db592c0dcb809947424b32c50ce0dcc60bace15",
+            "structure_index": 0,
+            "tetrahedron_ids": [
+              1
+            ]
+          },
+          "pdb_serials": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "C": {
+          "location": {
+            "access": "open",
+            "anchor_nm": [
+              "3602879701896397/9007199254740992",
+              "0",
+              "0"
+            ],
+            "component_id": 1,
+            "fit": "free",
+            "hull": "interior",
+            "openings": [
+              {
+                "id": 2,
+                "patch_ids": [
+                  6,
+                  8,
+                  9,
+                  12,
+                  14,
+                  15
+                ]
+              }
+            ],
+            "patch_ids": [],
+            "probe_radius_nm": 0.13999999999999999,
+            "region_ids": [
+              3
+            ],
+            "result_key": "result-e2d107d044d9362db1d183c25db592c0dcb809947424b32c50ce0dcc60bace15",
+            "structure_index": 0,
+            "tetrahedron_ids": [
+              2
+            ]
+          },
+          "pdb_serials": [
+            1,
+            2,
+            5,
+            6
+          ]
+        }
+      },
+      "opencastp_original": [
+        {
+          "features": [
+            {
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:1",
+              "type": "pocket"
+            },
+            {
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:2",
+              "type": "pocket"
+            }
+          ],
+          "pocket_definition": "literature",
+          "probe_A": 1.4
+        },
+        {
+          "features": [
+            {
+              "alpha_mesh_tetrahedra": [
+                1
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:1",
+              "type": "pocket"
+            },
+            {
+              "alpha_mesh_tetrahedra": [
+                2
+              ],
+              "mouths": 1,
+              "pdb_serials": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "polyhedral_volume_A3": 21.33333333333333,
+              "source_id": "opencastp:pocket:2",
+              "type": "pocket"
+            }
+          ],
+          "pocket_definition": "castp3",
+          "probe_A": 1.4
+        }
+      ],
+      "passage": "separate",
+      "probe_A": 1.4,
+      "reference": {
+        "A": {
+          "boundary_patches": 1,
+          "regions": 1
+        },
+        "B": {
+          "boundary_patches": 2,
+          "gate_regions": {
+            "AB": "REG-1",
+            "BC": "REG-2"
+          },
+          "gates_connected": false,
+          "regions": 2
+        },
+        "C": {
+          "boundary_patches": 1,
+          "regions": 1
+        },
+        "D": {
+          "boundary_patches": 2,
+          "regions": 2
+        },
+        "hull": {
+          "boundary_patches": 2,
+          "gate_regions": {
+            "AB": "REG-1",
+            "BC": "REG-2"
+          },
+          "gates_connected": false,
+          "regions": 2
+        }
+      }
+    }
+  ],
+  "schema": "topomt.benchlab.separated-gates-matched/1"
+}

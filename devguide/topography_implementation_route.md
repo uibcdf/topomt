@@ -120,6 +120,15 @@ on oblique and folded supports before selecting an automatic policy
 for protein pockets. Assess noncoplanar and multiple-patch cuts before
 changing promotion.
 
+The [mouth and extent transfer](DFND/mouth_extent_and_molecular_pilot_checkpoint.md)
+adds the nonrectangular roof, fold and competing-mouth controls.
+The public reader recovers the measured local volumes on the
+captured parent and exposes competition and unassigned support.
+The molecular pilot registers 2PK4 aperture charts, a spatially
+matched void in 1CRN and the two internal mouth witnesses of 2LYZ.
+General folded shape admission and unmatched synthetic profiles
+retain their own acceptance checks.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |
@@ -129,10 +138,10 @@ changing promotion.
 | 5 | [Hydrophobic matches and wall patches](DFND/feature_wall_areas.md#reference-state-chemistry), [mapped group scales](DFND/feature_wall_areas.md#ordered-group-annotations) and [resident occupancy](DFND/resident_pose_evaluation.md#what-the-tube-measures). The [public traversal profile](DFND/route_chemistry.md#reading-a-traversal) preserves missing labels and [distinct sites within one residue](DFND/route_chemistry.md#a-mixed-residue-on-an-authored-channel). BenchLab checks [limiting atoms along two arms](DFND/route_chemistry.md), [disjoint route and wall atoms](DFND/route_chemistry.md#disjoint-limiting-atoms-and-local-wall-atoms) and [different sites within each group](DFND/route_chemistry.md#different-atoms-of-the-same-group). The pose controls separate [fixed spatial fill](DFND/fixed_space_pose_study.md) from [reach by two or three pockets](DFND/pose_reach_study.md#asymmetric-gates-and-the-triangular-prism), including [three partial owners](DFND/pose_reach_prism.md#measurements) and [mixed reach on overlapping and bent poses](DFND/pose_reach_mixed.md#results). [Paired site access](pending_proposals/paired_site_access.md) distinguishes direct obstruction from a closed receptor gate. The [public reach query](DFND/pose_reach_mixed.md#public-reach-query) separates multi-parent probe reach on a pose from G3 resident occupancy. | Review group scales separately. Keep limiting length distinct from wall area. Resolve or decline competing extents before ranking subpockets. |
 
 Before handoff, reconcile each synthetic case with the
-[coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). On 28 December
-the [synthetic collection](../docs/content/benchlab/synthetic/index.md)
-links 91 study units and the [input catalogue](../topomt/data/synthetic/README.md)
-lists 73 entries. The collections overlap. Match coordinates, radii and
+[coverage matrix](DFND/wet_feature_delivery.md#coverage-matrix). The
+[current inventory](DFND/static_projection_gates.md#benchlab-and-catalogue-inventory)
+counts packaged inputs, navigable pages and indexed table entries separately.
+The collections overlap. Match coordinates, radii and
 source identities, accounting for aliases, generated controls and variants.
 Track each applicable profile through independent checks, DFND, public
 readback and installed replay. Preserve unresolved cases and their owners.
@@ -141,9 +150,9 @@ for definitions and [#189](pending_proposals/dfnd_separated_gates_comparators.md
 for the matched synthetic comparison. A detector's lack of a route
 output gives no evidence about whether a route exists.
 
-Resume the [molecular collection](../docs/content/benchlab/molecular/index.md)
-with the archived 1CRN spatial registration. Then examine why OpenCASTp
-reports two mouths where DFND finds one hull opening in 2LYZ
+Extend the [molecular collection](../docs/content/benchlab/molecular/index.md)
+from the archived 1CRN spatial registration and the
+[2LYZ comparison](../docs/content/benchlab/molecular/2lyz/index.md)
 under [#190](pending_proposals/dfnd_2lyz_mouth_comparison.md). Each protein
 gets a study unit with frozen coordinates, preparation and source index map,
 radii, probe, exterior convention and settings. Follow the raw DFND graph

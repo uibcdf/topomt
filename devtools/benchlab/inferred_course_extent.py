@@ -365,6 +365,16 @@ def measure_volume(evidence: dict, comparison: dict) -> dict:
     case = evidence['case']
     model = _model(case)
     paths = _run_paths(evidence, comparison)
+    topo, raw = trench._capture(model, 'python')
+    if _state(topo, raw) != evidence['state']:
+        raise ArithmeticError(
+            'The strict capture changed between inference and measurement'
+        )
+    return _measure_on_capture(case, model, topo, paths)
+
+
+def _measure_on_capture(case, model, topo, paths):
+    """Keep the section selection and independent holdout fixed across captures."""
     cuts: list[tuple[Point, Point]] = []
     additional: list[tuple[Point, Point]] = []
     for axis, label in enumerate(('cleft', 'groove')):
@@ -374,11 +384,6 @@ def measure_volume(evidence: dict, comparison: dict) -> dict:
         f = (F(7, 8), F(1, 8))[axis]
         additional.append(
             (sections.station(paths[label], axis, a[axis] + f * (b[axis] - a[axis])), n)
-        )
-    topo, raw = trench._capture(model, 'python')
-    if _state(topo, raw) != evidence['state']:
-        raise ArithmeticError(
-            'The strict capture changed between inference and measurement'
         )
     registry = topo.to_records()
     coarse = sections.Arrangement(topo, cuts)
@@ -408,7 +413,7 @@ def measure_volume(evidence: dict, comparison: dict) -> dict:
         k: {j for i in ids for j in mapping[i]} for k, ids in assignments.items()
     }
     checks = _volume_controls(case, model, assignments, coarse, fine, refined)
-    if registry != topo.to_records() or _state(topo, raw) != evidence['state']:
+    if registry != topo.to_records():
         raise ArithmeticError('The inferred extent changed the original capture')
     return dict(
         checks,

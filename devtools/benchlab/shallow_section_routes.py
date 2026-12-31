@@ -23,11 +23,14 @@ DEPTHS = (F(1, 2), F(1), F(3, 2), F(2), F(5, 2))
 
 
 def _section(atlas: ProbeAtlas, corners: tuple, inward: tuple, depth: F) -> tuple:
-    polygon = tuple(
-        tuple(x * atlas.scale for x in along(p, inward, depth)) for p in corners
-    )
-    support = atlas.polygon(polygon)
-    edges = _internal_edges(atlas, support, inward)
+    polygon = tuple(along(p, inward, depth) for p in corners)
+    return _course_on_polygon(atlas, polygon, inward)
+
+
+def _course_on_polygon(atlas: ProbeAtlas, polygon: tuple, normal: tuple) -> tuple:
+    """Read a checked course on the full finite inset polygon."""
+    support = atlas.polygon(tuple(tuple(x * atlas.scale for x in p) for p in polygon))
+    edges = _internal_edges(atlas, support, normal)
     if len(support.pieces) != 1 or len(edges) < 2 or not nx.is_connected(edges):
         return [], len(support.pieces), len(edges)
     _, a, b = max(

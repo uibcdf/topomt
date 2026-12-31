@@ -69,3 +69,12 @@ agreement, an evidenced disagreement or the unresolved reason. Mark an
 unreported quantity and an ineligible input separately. Include one observation
 or methodological lesson contributed by another tool. Preserve a reproducer
 and discuss any apparent strict-DFND discrepancy before changing the engine.
+
+## 31 December 2026 replay
+
+The [matched two-radius comparison](../../docs/content/benchlab/synthetic/separated_gates/index.md#where-do-the-original-detectors-find-pockets)
+links the original detector reports to the two DFND carrier witnesses.
+It records the independently checked continuous detour at 1.0 Å and
+the complete hull separation at 1.4 Å. The AlphaSpace2 reporting filter
+and the applicability of each comparison are recorded with the original
+settings.

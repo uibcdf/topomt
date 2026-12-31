@@ -58,6 +58,37 @@ interval is 5.93–7.66 Å, with outward rounding. Five isolated
 segments support a cleft vote. Each is shorter than its upper
 width bound. The control yields zero qualified shape runs.
 
+## Transfer to a pentagonal mouth face
+
+Remove the remote corner of the right-angle trench to produce a
+pentagonal roof. An exact coverage check verifies that atoms seal the
+added sloping side. Both clear reference prisms stay inside the
+modified hull. Recover the course from the actual inset polygon
+below the roof and check every segment against the atoms.
+
+Each of the two inferred shapes again recovers the middle half of
+its independent clear prism in both arrangements. The elbow and
+far end stay outside the groove assignment. On the captured pocket,
+`get_feature_shape_extents` reads **536.97 Å³** for the cleft,
+**1499.22 Å³** for the groove and **648.55 Å³** unassigned. The
+supporting atoms and the original opening accompany each group.
+The original right-angle control yields the same volumes within
+the computed bounds. The removed corner was outside the free space.
+
+The folded `edge_cavity` control has one opening spanning three
+planes at 1.4 Å. Two certified crossings link those planes. At
+1.6 Å the opening uses one plane. The three-plane case leaves the
+width and depth at its bends unresolved. In the thin-tube control,
+two distinct openings each use one plane. The choice of one mouth
+for a course requires an explicit decision on that support.
+
+{download}`Pentagonal, folded and competing mouth controls <mouth_charts_v1.json.gz>`
+
+```bash
+out=$(mktemp -d)
+python -m devtools.benchlab.mouth_chart_transfer "$out/mouth-charts.json.gz"
+```
+
 ## Replay
 
 - {download}`Inferred right-angle windows <inferred_right_angle_v1.json.gz>`

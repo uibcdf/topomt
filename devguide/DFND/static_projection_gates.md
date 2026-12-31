@@ -8,8 +8,8 @@ interpretations and spatial relations can be delivered publicly.
 | Capability | Verified scope | Remaining acceptance |
 | --- | --- | --- |
 | Nested wet features and motifs | The certified axial chain supplies distinct rooms, original mouths, internal portals and re-readable `part_of` relations. The nonaxial query exposes competing measured extents on its parent. | A wider unique admission rule must justify a particular nonaxial extent. Equivalent choices remain on the parent. |
-| Wet family interpretation | The [irregular transfer](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md) keeps the inferred bend ends open and recovers both oblique recess necks. The [inferred-window comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md) recovers both middle reference cores under two partitions and leaves the transition unresolved. | Qualify discovery and readback on nonrectangular, folded or competing mouth supports. Test cuts with several patches or without coplanar supporting triangles. Resolve or retain uncertain support before assigning a whole shape or registering a child. |
-| Spatial support and atom roles | A certified chamber and a wet parent recover their own support, wall and contactable atoms. The new three-trench comparison checks the original IDs after a trusted save and reload. The parent and its children retain their roles under rename and unit changes in the existing guards. | Apply the checks to each newly admitted nonaxial or groove support. A site with physical wall area can be outside the support mesh. |
+| Wet family interpretation | The [irregular transfer](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md) keeps the inferred bend ends open and recovers both oblique recess necks. The [inferred-window comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md) recovers both middle reference cores in two partitions on the rectangular and pentagonal faces, leaves the transition unresolved and verifies two local fold crossings. | A fold crossing leaves the neighboring shape extents open. Keep multiple candidate starting mouths explicit. Require whole-extent and access evidence before assigning the family or independently delimit a child. |
+| Spatial support and atom roles | A certified chamber and a wet parent recover their own support, wall and contactable atoms. The three-trench comparison checks the original IDs after a trusted save and reload. The [shape extent readback](../../docs/content/user/reading_topography.md#how-much-of-a-pocket-has-each-local-shape) adds bound volume, openings and source carrier atoms to local observations. | Apply physical wall and contact tests to newly admitted nonaxial or groove support. A site with physical wall area can be outside the support mesh. |
 | Dry relief and mixed interface | The [dry relief and interface](relief_and_interface_admission.md) checks cover an exposed cap, a buried or wet-carrier rejection, competing extents and explicitly selected participant patches on dry support. A declared association and a realized geometric patch can be read separately. The mixed local wet-wall relation preserves each wet owner's support. | Extend direction-independent relief discovery and general mixed incidence only where an independent construction warrants the new scope. Existing explicit dry and mixed registration can be qualified separately. |
 | Chemical and molecular use | The current synthetic scope covers wall grouping and weights, contacts and posed volume on identified supports. | The contribution of accessibility to observed fragment occupation belongs to the molecular phase. |
 
@@ -45,9 +45,9 @@ and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 ## BenchLab and catalogue inventory
 
-The [source inventory](../evidence/static_synthetic_inventory_v1.json)
-records 73 packaged PDBs, 93 navigable BenchLab study indices and
-83 pages linked in the first column of the synthetic case table.
+The [31 December source inventory](../evidence/static_synthetic_inventory_2026_12_31.json)
+records 73 packaged PDBs, 94 navigable BenchLab study indices and
+84 pages linked in the first column of the synthetic case table.
 These are different units. The 46 candidate catalogue-to-study
 matches use a catalogue link, a source download on an indexed study
 page, an equal centre-and-element multiset or a shared case name.
@@ -67,6 +67,13 @@ uncovered controls. Cases produced in code can have complete
 evidence without a packaged PDB. The reference, scientific result
 and installed replay belong to the tested profile, independently
 of the catalogue-to-study identity.
+
+The [matched separated-gates comparison](../../docs/content/benchlab/synthetic/separated_gates/index.md#where-do-the-original-detectors-find-pockets)
+completes the two-probe synthetic comparison on the six frozen sites.
+OpenCASTp and the original AlphaSpace2 run provide lateral support matches.
+The independent route and hull certificates verify the connection at 1.0 Å
+and its loss at 1.4 Å. The strength of each conclusion follows from its
+own observable.
 
 ```bash
 out=$(mktemp -d)

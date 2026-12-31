@@ -70,3 +70,15 @@ or a limit of the available evidence. Record failed proof attempts and what
 remains possible when the reference budget is insufficient. Follow the
 [comparative findings protocol](../comparative_findings.md) for any scoped
 advantage or limitation.
+
+## 31 December 2026 replay
+
+The [1CRN control](../../docs/content/benchlab/molecular/1crn/index.md)
+locates an exact free witness in a common carrier. The
+[2LYZ comparison](../../docs/content/benchlab/molecular/2lyz/index.md)
+places the two OpenCASTp inner mouth witnesses in DFND component 8 and
+verifies collision-free continuous paths between them and to one common
+hull patch. The receipt includes the colliding direct chord and the
+recovered strictly interior detour. The explanation applies to the
+archived inputs and the reported mouth counts. Broader volume or
+biological comparisons remain separate.

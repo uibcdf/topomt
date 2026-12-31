@@ -1,0 +1,46 @@
+# Two inner mouths in hen egg-white lysozyme
+
+OpenCASTp reports two mouths for one channel in archived 2LYZ.
+Strict DFND locates one connected opening on the convex hull for
+the wet component at the same site. The comparison uses the same
+1,001 heavy protein atoms, with the 101 crystallographic waters
+excluded, and the same radii, frame and 1.4 Å probe.
+
+Six of the channel's fourteen alpha-mesh carriers share their
+source atoms with strict DFND component 8. The actual mouth
+triangles give a more direct spatial check. The probe center fits
+at an exact witness on each triangle. All three witnesses lie
+inside the atomic-center hull in that same component. Opening 15
+is its only connected hull opening and uses three triangular
+supports.
+
+| OpenCASTp mouth | Source atom triplets, zero-based | Example free witness in Å |
+| --- | --- | --- |
+| 1 | (375, 477, 558), (375, 557, 558) | (14.5231, 19.0817, 33.2339) |
+| 2 | (375, 381, 557) | (16.1277, 17.7668, 31.2678) |
+
+The straight segment joining the two example witnesses collides.
+A five-segment polyline joins them strictly within the hull and
+clears every expanded atomic sphere. Independently checked
+polylines lead from each witness to the same hull patch, near
+$(17.4938,17.9507,31.9823)$ Å. The two inner surfaces and the one
+exterior opening are compatible with this geometry. Agreement of
+the complete feature volumes remains open.
+
+## Replay
+
+The receipt records the PDB and prepared-array hashes, exact
+coordinates and comparator revision. Use the Python OpenCASTp
+route from that revision in an isolated source export. TopoMT uses
+strict shared faces and SciPy/Qhull.
+
+```bash
+out=$(mktemp -d)
+revision=a5422a58f834b75d61711a02c2b76d03c849e967
+git -C ../opencastp archive "$revision" src | tar -x -C "$out"
+PYTHONPATH="$out/src" python -m devtools.benchlab.molecular_mouth_pilot \
+    2lyz "$out/2lyz.json" --comparator-revision "$revision"
+```
+
+{download}`Archived 2LYZ input <../../../../../topomt/data/CASTpFold_server/2lyz.zip>` ·
+{download}`Matched mouths and certified routes <mouth_pilot.json>`

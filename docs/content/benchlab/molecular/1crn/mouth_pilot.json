@@ -1,0 +1,57 @@
+{
+  "atoms": 327,
+  "charts": [],
+  "comparator_revision": "a5422a58f834b75d61711a02c2b76d03c849e967",
+  "dfnd_seconds": 5.112002328998642,
+  "external_comparison": [
+    {
+      "dfnd_openings": {},
+      "feature": "opencastp:void:1",
+      "mouth_witness_passage": null,
+      "opencastp_mouths": [],
+      "registered_witnesses": [
+        {
+          "carrier": [
+            93,
+            192,
+            227,
+            232
+          ],
+          "location": {
+            "access": "enclosed",
+            "anchor_nm": [
+              "259453104649577980224887282119286576286578278360150661317543769/274770318724104976728848734557001794261650319671449770298179584",
+              "692632691673115220722300417080306997932382038680573038988172175/549540637448209953457697469114003588523300639342899540596359168",
+              "10405540094505172753548326630540666685560650863577575612924559/17173144920256561045553045909812612141353144979465610643636224"
+            ],
+            "component_id": 10,
+            "fit": "free",
+            "hull": "interior",
+            "openings": [],
+            "patch_ids": [],
+            "probe_radius_nm": 0.13999999999999999,
+            "region_ids": [
+              177
+            ],
+            "result_key": "result-209ad9f4c6613dfef430ce9b349f40f17a59ca95ee4a538be637971cb4b7b842",
+            "structure_index": 0,
+            "tetrahedron_ids": [
+              1952
+            ]
+          }
+        }
+      ],
+      "shared_carriers_by_component": {
+        "10": 1
+      },
+      "support_count": 9
+    }
+  ],
+  "input_arrays_sha256": "92794748423c7829efae56bf446122c81d63a66706e317f7eb75b8430a0faa44",
+  "pdb_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+  "probe_nm": 0.13999999999999999,
+  "result_key": "result-209ad9f4c6613dfef430ce9b349f40f17a59ca95ee4a538be637971cb4b7b842",
+  "schema": "topomt.benchlab.molecular-mouth-pilot/1",
+  "selection": "all",
+  "system": "1crn"
+}
