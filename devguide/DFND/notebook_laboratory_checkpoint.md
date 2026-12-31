@@ -52,26 +52,38 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
-### Static handoff after the depression studies — 31 December 2026
+### Static handoff after the five spherical walls — 31 December 2026
 
-Resume with **`hollow_sphere_void` at 1.4 Å**, then
-`hollow_sphere_pocket` at the same radius. For `hollow_sphere_leaky`
-compare 1.8 Å and 1.0 Å. Freeze the ordered models and check fit
-at the center, continuity to the hull, the entire hull for possible
-leaks and the number of connected free aperture patches. Require
-an independent component count before interpreting the public labels.
-Keep a lost interior distinct from a blocked exit. Then review the
-undersampled sphere and two-opening control. Use the
+Resume with **`onion_shells_3` at 1.4 Å**. Check the 517 stored
+sites, radial fit and possible paths between layers independently
+before interpreting the catalogue's three-void expectation. The
+single-region shell receiver does not admit this input. The original
+power-cell checker accepts at most 256 sites. A proof by smaller
+domains needs explicit overlap, seam, full coverage and all-site
+clearance checks. Keep any incomplete count unresolved. Then study
+`pathological_star_void` and `two_chambers_septum` with separate
+interior and surface witnesses. Use the
 [source queue](static_projection_gates.md#benchlab-and-catalogue-inventory)
 for the remaining systems. The [ten strategic milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
 organize the five public deliveries above. The original six geometry
 stages retain their original scope.
 
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
-  accounts for 73 PDBs, 72 distinct profiles and 52 matches to studies.
-  The remaining 20 need scientific controls. A match establishes input
+  accounts for 73 PDBs, 72 distinct profiles and 57 matches to studies.
+  The remaining 15 need scientific controls. A match establishes input
   identity. Each applicable scientific claim still needs its own check.
-* The [ten checks in this increment](depression_controls_2026_12_31.md)
+* The [ten shell checks](shell_controls_2026_12_31.md) pass for
+  26 strict captures, including aperture splits, separate thresholds
+  for closure and loss of occupancy, face-connected dry graphs and
+  installed readback. At the five catalogue probes the wall and
+  contactable lists agree with the exact wall sites. Tetrahedron
+  support alone misses many of them. Keep detailed area and contact
+  work separate in performance measurements.
+* [AlloMT's native fpocket4 timing request #206](https://git.uibcdf.org/MolI/topomt/issues/206)
+  has a frozen launch and stage journal at AlloMT `c0d09c80`.
+  Treat this separately from DFND and the future protein comparison.
+  No ranking completed in the reported 60 s budget.
+* The [preceding depression checks](depression_controls_2026_12_31.md)
   cover three new inputs, the matched groove, a fold continuation,
   the competing lower-well cuts, boundary atoms, dry graphs, T-Ruxy
   and an installed replay. The strict family stays `Pocket` across
@@ -93,12 +105,34 @@ stages retain their original scope.
   with a pinned binary and SciPy/Qhull. The [independent replay](truxy_factor_review_2026_12_31.md#fresh-process-replay)
   checked 32 archived trials and nine fresh processes with #19 and #16
   separately over #13. All nine preserved graph and public evidence
-  through reload. Repeat in balanced order before adoption. Keep the
-  combined and affine variants separate. The T-Ruxy team owns
+  through reload. The [supplier's balanced panel](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-23779)
+  is available for independent review. Keep the defaults and isolate
+  combined and affine variants. The T-Ruxy team owns
   `/fast_data_2/MolI/topomt/local_data/benchlab/truxy-factor-2026-12-31/REPLAY.md`
   through independent reception or review on 15 January 2027.
 
 #### Local checks for this increment
+
+The [shell replay](shell_controls_2026_12_31.md#installed-replay) covers
+the clean source at `5c263516`, its isolated wheel and the matching
+stock companion. There are 26 cuts and five detailed contact checks.
+The shared environment remains unchanged.
+
+* 65 checks passed in 14.75 s with pytest-receptor, process peak
+  368,752 KiB. Run the three `devtools/tests/test_shell_*.py` files,
+  `devtools/tests/test_synthetic_profiles.py`,
+  `devtools/tests/test_static_morphology_closeout.py`,
+  `devtools/tests/test_dfnd_synthetic_catalog.py`,
+  `tests/test_reporting_protocol.py` and `tests/test_comparative_findings.py`.
+* 41 additional tests passed in 40.44 s, peak 345,568 KiB. Run
+  `tests/test_benchlab_reader.py`, `tests/test_benchlab_public_topography.py`
+  and `tests/test_feature_atom_contacts.py`.
+* The strict HTML build with one worker and notebook execution off
+  took 139.23 s, peak 595,564 KiB. Missing extensions came from the
+  local Conda cache. The two-cap example ran against source and wheel.
+  The full suite, support matrix and publication remain separate.
+
+#### Previous local checks for the depression studies
 
 Linux, Python 3.14.10 in `MolI_dev@3.14`, one worker and one numerical
 thread. The [installed record](depression_controls_2026_12_31.md#installed-replay)

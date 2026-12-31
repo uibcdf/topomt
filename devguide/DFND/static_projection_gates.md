@@ -85,14 +85,17 @@ Keep those execution models separate in the acceptance matrix.
 * The [depression studies](depression_controls_2026_12_31.md) add three,
   bringing the total to **52 of 72**. The [wheel replay](depression_controls_2026_12_31.md#installed-replay)
   verifies the packaged PDBs separately from their scientific scope.
-* **20 distinct profiles** need studies. The raw link scanner still
-  reports 21 unmatched files because the historical alias has no study
-  of its own. The updated site has 100 navigable indices and 90 case
+* The [five spherical walls](shell_controls_2026_12_31.md) bring source
+  coverage to **57 of 72**. The 26 cuts cover seal, loss of fit,
+  aperture lineage and wet and dry readback. Multi-interior ownership
+  needs new controls before extending this check to concentric shells.
+* **15 distinct profiles** need studies. The raw link scanner still
+  reports 16 unmatched files because the historical alias has no study
+  of its own. The updated site has 105 navigable indices and 95 case
   table links, including generated controls and shared study units.
 
 | Independent question | Remaining catalogue sources |
 | --- | --- |
-| Wall sampling and escape | `hollow_sphere_void`, `hollow_sphere_pocket`, `hollow_sphere_leaky`, `pathological_undersampled_sphere`, `two_openings_open` |
 | Separation and internal partitions | `onion_shells_3`, `pathological_star_void`, `two_chambers_septum` |
 | Packing | `swiss_cheese_sparse`, `packed_blob_dense`, `pathological_packed_blob_loose` |
 | Dry relief | `tetrahedron_spike`, `tetrahedron_spike_2` |
