@@ -11,6 +11,11 @@ These sources record the development of the catalogue and native representation.
 | [Earlier DFND object model](dfnd/object_model.md) | Original terms, migration table and implementation phases, including the former intermediate name for spatial realization. |
 | [Chamber registration proposal](dfnd/serial_chamber_registration_2026_12_27.md) | Review of interior rooms before adoption of [one containment with two portal incidences](../DFND/registered_axial_chambers.md#registering-the-complete-chain). |
 
+The [original mouth transfer protocol](dfnd/mouth_charts_transfer_protocol_v1.md)
+is retained byte for byte for the archived experiment. Read its links relative to
+the [current protocol](../DFND/mouth_charts_transfer_protocol.md), which corrects
+the two probe radii against the measured evidence.
+
 The [early promotion contracts](dfnd/early_promotion_contracts.md) and [earlier working sequence](dfnd/earlier_working_sequence.md) preserve superseded fields, options and case selections.
 
 The [kernel/catalogue decision](dfnd/taxonomy_architecture_decision.md), [design-question ledger](dfnd/open_design_questions.md) and [first hardening checkpoint](dfnd/checkpoint_dfnd_hardening_stint.md) retain the original detailed reasoning and engineering observations.

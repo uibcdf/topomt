@@ -68,6 +68,58 @@ The [transfer study](../wet_morphology_controls/folded_and_covered_transfer.md)
 checks how much of this course can follow the same support at larger
 insets and measures where the fold chords first encounter atoms.
 
+## How far does the fold continue inside?
+
+The two short segments in the first table prove that crossing is
+possible. How much of each edge is actually free? And which atoms
+limit the width just inside the pocket?
+
+Start from the same crossing point on each edge. Subtract the intervals
+blocked by **all 208 expanded spheres** and retain the free interval
+containing that point. The first column of widths below measures this
+entire interval. The second measures a parallel section inside the hull.
+
+| Edge | Free width on the edge (Å) | Inward step (Å) | Interior width (Å) | Limiting atoms |
+| --- | ---: | ---: | ---: | --- |
+| 143–207 | 0.12117 | 0.02481 | 0.09134 | 142 and 175 |
+| 199–207 | 0.09479 | 0.01604 | 0.07215 | 198 and 203 |
+
+The widths describe the space available to the **center** of a 1.1 Å
+probe. Its radius is already included in each expanded sphere. At
+1.4 Å the original two edges are fully covered. The main face still
+provides an opening.
+
+To define inward motion at the crease, take the vector from the crossing
+point toward the mean of the hull vertices. Remove the component parallel
+to the edge. For every starting point in the middle half of the clear
+interval, bound the distance to the first expanded atom along this
+direction. The resulting depth ranges, rounded outward, are
+**0.04962–0.15731 Å** and **0.03207–0.09955 Å**. These are local distances
+to a wall. The floor of the pocket may be much farther away in a different
+direction.
+
+Move inward by half the guaranteed depth. Check the entire surface swept
+by the middle band, the original crossing chord and its connections to
+the crossing point. The public route query assigns both ends of each
+interior detour to the original mouth. At the new position, follow the
+edge direction both ways to a wall. Each of the four first contacts
+has a unique limiting atom. All four are wall atoms in `POC-1`.
+
+The parent pocket illustrates why the distinction matters. Its
+tetrahedra use 10 source atoms. Its physical wall contains 12 atoms,
+all contactable here. Atoms 136, 166 and 167 contribute to the wall
+from outside the tetrahedral support. Atom 206 belongs to the support
+and contributes no wall. Selecting the lining by tetrahedron vertices
+alone would miss three atoms and add one.
+
+These sections establish continuity over a short distance. The earlier
+transfer toward the hull centroid used a different direction and a
+larger displacement. Neither measurement selects a longitudinal axis
+or a separate topographic feature.
+
+The {download}`section measurements <fold_sections_v1.json>` contain
+the rational bounds, the two paths and all three atom lists.
+
 ## Replay
 
 The {download}`frozen results <folded_mouth_frames_v1.json.gz>`
@@ -78,4 +130,5 @@ uses SciPy/Qhull and the strict Python backend with one worker.
 
 ```bash
 python -m devtools.benchlab.folded_mouth_frames /tmp/folded_mouth_frames_v1.json.gz
+python -m devtools.benchlab.fold_sections
 ```

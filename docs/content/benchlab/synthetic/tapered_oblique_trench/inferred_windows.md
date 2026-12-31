@@ -75,10 +75,16 @@ supporting atoms and the original opening accompany each group.
 The original right-angle control yields the same volumes within
 the computed bounds. The removed corner was outside the free space.
 
-The folded `edge_cavity` control has one opening spanning three
-planes at 1.4 Å. Two certified crossings link those planes. At
-1.6 Å the opening uses one plane. The three-plane case leaves the
-width and depth at its bends unresolved. In the thin-tube control,
+The [corner cavity](../edge_cavity/folded_frames.md) has one physical
+opening at both measured radii. As the probe grows, its center loses
+access to two supporting planes while the opening stays connected.
+
+| Probe radius (Å) | Supporting planes | Verified fold crossings |
+| ---: | ---: | ---: |
+| 1.1 | 3 | 2 |
+| 1.4 | 1 | 0 |
+
+The three-plane case leaves the width and depth at its bends unresolved. In the thin-tube control,
 two distinct openings each use one plane. The choice of one mouth
 for a course requires an explicit decision on that support.
 

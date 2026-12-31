@@ -48,3 +48,21 @@ def test_folded_opening_keeps_its_mouth_and_checked_transitions():
     route = folded['surface_route']
     assert route['public_status'] == 'measured'
     assert len(set(route['plane_order'])) == 3
+
+
+def test_chart_transfer_reports_the_two_probes_actually_used():
+    case = STUDIES / 'edge_cavity'
+    sibling = STUDIES / 'tapered_oblique_trench'
+    reference = json.loads((case / 'reference_v1.json').read_text())['profiles']
+    with gzip.open(sibling / 'mouth_charts_v1.json.gz', 'rt') as stream:
+        transfer = json.load(stream)['folded']
+    with gzip.open(case / 'folded_mouth_frames_v1.json.gz', 'rt') as stream:
+        assert transfer == json.load(stream)['profiles']
+    text = (sibling / 'inferred_windows.md').read_text()
+    assert len(transfer) == 2
+    for observed, expected in zip(transfer, reference, strict=True):
+        assert observed['model_sha256'] == expected['checked_center_hull_model_sha256']
+        probe = expected['probe_angstroms']
+        assert observed['probe_angstrom'] == probe
+        summary = f'| {probe} | {len(observed["planes"])} | {len(observed["folds"])} |'
+        assert summary in text

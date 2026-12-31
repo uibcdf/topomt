@@ -219,7 +219,10 @@ def _competing_openings():
 
 def study() -> dict:
     """Qualify planar course recovery and retain scoped reasons for abstention."""
-    protocol = trench.ROOT / 'devguide/DFND/mouth_charts_transfer_protocol.md'
+    protocol = (
+        trench.ROOT
+        / 'devguide/design_archive/dfnd/mouth_charts_transfer_protocol_v1.md'
+    )
     if sha256(protocol.read_bytes()).hexdigest() != PROTOCOL:
         raise ValueError('The reserved mouth chart protocol changed')
     return dict(
