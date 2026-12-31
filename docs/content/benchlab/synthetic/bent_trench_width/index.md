@@ -76,6 +76,8 @@ reloading with pm as the length unit and renaming both display IDs.
 The parent retains one opening and both local observations.
 The [coverage follow-up](coverage.md) measures the room these
 runs reach when projected across each arm.
+The [inferred end cuts](../trench_and_recess/irregular_transfer.md#two-open-pieces-at-each-end-of-the-bend)
+test whether either end becomes a separate mouthless piece.
 
 ## Reproduce the study
 

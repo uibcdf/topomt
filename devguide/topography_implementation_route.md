@@ -100,6 +100,13 @@ lateral and two equivalent recesses. Transfer this selection beyond
 regular, plane-aligned walls before admitting the corresponding
 whole features or subordinate features on unknown structures.
 
+The [bent and oblique transfer](../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md)
+checks local end cuts on an open bend and an inferred oblique neck
+in a modified recess. Both sides of each bend cut keep their escape.
+The recess has one independently certified enclosed descendant.
+Further delimitation must account for curved whole extent and cuts
+that lack a corresponding hull normal before changing promotion.
+
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |
 | 1 | [Two to four registered rooms on a Channel](DFND/registered_axial_chambers.md#registering-the-complete-chain), [section minima between samples](../docs/content/benchlab/synthetic/chamber_with_four_windows/window_localization.md) on six arms, [four competing extents](../docs/content/benchlab/synthetic/chamber_with_four_windows/staggered_window.md) and [directional changes at two scales](../docs/content/benchlab/synthetic/chamber_with_four_windows/arm_area.md) on both staggered arms | Keep competing nonaxial boundaries visible and require independent evidence before selecting a child. |

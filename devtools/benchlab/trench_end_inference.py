@@ -184,21 +184,24 @@ def _qualify_layer(base, high, model, candidate: Cut) -> dict:
     normal = _normal(axis)
     row = dict(axis=axis, offset_nm=str(layer), sign=sign)
     arg = point([layer if i == axis else 0 for i in range(3)])
+    return row | _qualify_plane(base, high, model, arg, normal)
+
+
+def _qualify_plane(base, high, model, arg: Point, normal: Point) -> dict:
     high_plane, _ = _section_plane(high.atlas, arg, normal)
     if high.plane_support(high_plane).pieces:
-        return dict(row, status='bypass_at_larger_probe')
+        return dict(status='bypass_at_larger_probe')
     base_plane, _ = _section_plane(base.atlas, arg, normal)
     polygon = base.plane_polygon(base_plane)
     section = base.plane_support(base_plane)
     if len(section.pieces) != 1:
-        return dict(row, status='base_patch_not_unique')
+        return dict(status='base_patch_not_unique')
     (witness,) = section.pieces
     areas, _ = _planar_integrals(base.atlas, polygon, section)
     station = _interior_station(model, base, polygon, section, witness)
     if station is None or areas[witness][0] <= 0:
-        return dict(row, status='base_patch_unresolved')
+        return dict(status='base_patch_unresolved')
     return dict(
-        row,
         status='candidate',
         position_nm=list(map(str, station)),
         area_nm2=list(map(str, areas[witness])),

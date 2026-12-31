@@ -18,6 +18,7 @@ keeps a single exterior opening.
 lateral
 larger_terminal
 paired
+irregular_transfer
 ```
 
 ```{figure} terminal.png

@@ -16,6 +16,31 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Bent and oblique transfer controls 2026-12-30
+
+The [protocol](trench_irregular_transfer_protocol.md) was fixed at
+`0ed8e742` before the first replay. The [BenchLab transfer](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md)
+obtains two separating end cuts whose pieces still meet the original
+mouth of the unequal-arm bend. Both stations have independently
+cleared roof paths on each side. The irregular floor retains a
+surviving recess behind an inferred oblique neck. The plane agrees
+with the exact transformed reference. The base and closed volumes
+fall in separate conservative bounds derived from the perturbed ball.
+
+| Receipt | SHA-256 | First replay | Repeat | Peak RSS over both runs |
+| --- | --- | ---: | ---: | ---: |
+| Bent trench | `d0e2c824fe3ade37d106c08637e89b49ad62072442bd5b2b37535faa902440e2` | 16.56 s | 16.19 s | 222,932 KiB |
+| Oblique recess | `24835595d69bd60682653d2dff523cc9b03125c65c609472511b75333056ac7e` | 22.20 s | 22.24 s | 217,292 KiB |
+
+Both repeated receipts matched byte for byte. Reusing the planar
+eligibility check also reproduced the original regular lateral receipt
+byte for byte in 18.77 s. Executions used strict Python, SciPy/Qhull,
+one worker and one numerical thread, with a per-process ceiling of
+4 GiB of address space and 175 CPU seconds. Host memory pressure was
+zero at preflight. The evidence qualifies these two transfer controls.
+The 39 targeted inference, graph and public-geometry tests passed, as
+did Ruff, targeted mypy and the developer-guide checks.
+
 ## Inferred trench ends and recess sections 2026-12-30
 
 The [protocol](trench_end_inference_protocol.md) was fixed in `a6ccfa8b`

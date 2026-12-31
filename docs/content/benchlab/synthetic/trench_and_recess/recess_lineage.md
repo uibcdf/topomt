@@ -61,6 +61,8 @@ positions on its distal side.
 The [subsequent inference](../slotted_trench/trench_end_inference.md#find-an-enclosed-interior-before-proposing-its-boundary)
 chooses candidate cut positions from the sampled descendants before
 comparing them with the reference necks in this study.
+The [irregular transfer](irregular_transfer.md) repeats the inference
+after changing the floor and receiving an oblique entrance.
 
 ## Reproduce the measurements
 
