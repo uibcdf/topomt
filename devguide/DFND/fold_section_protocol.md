@@ -38,6 +38,28 @@ The [test](../../devtools/tests/test_fold_sections.py) covers a tie, a
 free hull exit, a blocked start, two independently cleared transitions
 and the difference between support atoms and physical wall atoms.
 
-Require a continuous series of qualified sections on an inferred
-course before making an extent claim across a fold. These two local
-sections do not provide that series.
+## Continuous transverse widths
+
+The [continuation](../../devtools/benchlab/fold_course.py) uses the
+same starting point and direction on each fold. In each of eight
+consecutive quarters of the previous inset, bound the first wall
+distance from **every** origin on the interval in both edge directions.
+An uncovered direction or a possible blocked origin ends the series.
+
+Project every site onto the rectangle swept up to the outward upper
+distance bound. Clamping each orthogonal coordinate gives the exact
+minimum distance. Reject a site only when its expanded sphere misses
+this rectangle. Require a single remaining site per side before
+claiming a trend. As the origin advances, the site's coordinate along
+the transverse ray stays constant. When its longitudinal projection
+is at or beyond the far end, its perpendicular distance to the ray
+decreases strictly. The first transverse distance then decreases too.
+Reverse the argument for a projection behind the start. Keep an
+interior turn, opposing trends or alternative sites undetermined.
+
+The [two series](../../docs/content/benchlab/synthetic/edge_cavity/folded_frames.md#do-the-walls-keep-closing-in)
+reach the prescribed limit on all 16 intervals. The original public
+crossings bind both paths to one mouth. Widths decrease strictly with
+the same limiting pair on each path through twice the tested inset.
+The continuation is a local geometric result. It leaves the full
+longitudinal course, competing origins and a whole-feature extent open.

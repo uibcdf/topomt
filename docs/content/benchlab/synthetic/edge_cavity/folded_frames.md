@@ -120,6 +120,24 @@ or a separate topographic feature.
 The {download}`section measurements <fold_sections_v1.json>` contain
 the rational bounds, the two paths and all three atom lists.
 
+## Do the walls keep closing in?
+
+Continue along each inward direction to twice the inset. Divide
+the interval into eight equal parts. For every position in each
+part, bound how far the center can move in either direction parallel
+to the crease. Each side keeps a single limiting atom throughout.
+The distance to each wall decreases strictly over the whole interval.
+
+| Crease atoms | Limiting atoms | Width at the crease (Å) | At the inset (Å) | At twice the inset (Å) |
+| --- | --- | ---: | ---: | ---: |
+| 143, 207 | 142, 175 | 0.121175 | 0.091340 | 0.062289 |
+| 199, 207 | 198, 203 | 0.094787 | 0.072148 | 0.049882 |
+
+The {download}`interval checks <fold_course_v1.json>` cover the two
+short paths. They leave room for competing courses farther inside.
+The [funnel](../surface_funnel/index.md) illustrates why a few
+decreasing widths would give weaker evidence.
+
 ## Replay
 
 The {download}`frozen results <folded_mouth_frames_v1.json.gz>`
@@ -131,4 +149,5 @@ uses SciPy/Qhull and the strict Python backend with one worker.
 ```bash
 python -m devtools.benchlab.folded_mouth_frames /tmp/folded_mouth_frames_v1.json.gz
 python -m devtools.benchlab.fold_sections
+python -m devtools.benchlab.fold_course
 ```
