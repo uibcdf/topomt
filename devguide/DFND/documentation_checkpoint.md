@@ -46,6 +46,11 @@ parent-level readback on these two geometries.
 The 47 directed tests, Ruff, targeted mypy and the development
 record checks passed. Full-suite and installed-release verification
 remain separate.
+The warnings-as-errors Sphinx build for `52a41d87` rendered
+657 pages in 122.49 s with 555,272 KiB peak RSS. The offline
+verifier checked 344,732 links in 57.29 s. Notebook execution
+was disabled. The new study is navigable from the original
+bend and both linked receipts match the tracked files.
 
 ## Whole-pocket bend extent
 
