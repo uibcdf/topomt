@@ -50,6 +50,10 @@ rename checks preserve the evidence under pm.
 The 53 directed tests, Ruff, targeted mypy, the report indexes and
 offline comparative consistency passed. Full-suite and release
 qualification remain separate.
+The warnings-as-errors Sphinx build for `12c65f2b` rendered 658
+pages in 127.20 s and peaked at 555,284 KiB RSS. Notebook execution
+was disabled. The offline verifier checked 345,899 links in 57.60 s
+and the four linked receipts matched their tracked bytes.
 
 ## Fixed-course extent on right-angle and oblique bends
 
