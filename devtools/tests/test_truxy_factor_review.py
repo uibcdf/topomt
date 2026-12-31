@@ -36,3 +36,29 @@ def test_incomplete_or_wrong_route_is_not_an_accepted_replay(changed):
         receipt['runs'][0]['profile'] = '2pk4/0.15'
     with pytest.raises(ValueError):
         review.check(receipt)
+
+
+def test_replay_refuses_a_different_binary_before_any_loading(tmp_path):
+    from devtools.benchlab.truxy_factor_replay import stage
+
+    source = tmp_path / 'unverified.so'
+    source.write_bytes(b'unknown')
+    output = tmp_path / 'isolated.so'
+    with pytest.raises(ValueError, match='digest'):
+        stage(source, output, review.BRIDGE)
+    assert not output.exists()
+
+
+def test_current_replay_keeps_the_two_options_independent():
+    from devtools.benchlab.truxy_factor_replay import LIVE, check_run
+
+    rows = json.loads(LIVE.read_text())
+    assert {(x['case'], x['arm']) for x in rows} == {
+        (name, arm) for name in review.RADII for arm in ('13', '13+19', '13+16')
+    }
+    for row in rows:
+        check_run(row)
+        with pytest.raises(ValueError):
+            check_run(dict(row, full='different'))
+        with pytest.raises(ValueError):
+            check_run(dict(row, context_after='different'))

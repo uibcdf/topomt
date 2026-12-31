@@ -1,0 +1,254 @@
+[
+  {
+    "arm": "13",
+    "bridge": null,
+    "case": "separated_gates",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "36ea1eccf9e29eadab07e2ef0eab4895440028aef02bf4050579cbc353092f26",
+    "context_before": "36ea1eccf9e29eadab07e2ef0eab4895440028aef02bf4050579cbc353092f26",
+    "dry": [
+      0,
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    "full": "26e40f3aef25ca33aaeb14909b546769e9056047a6666af1ff7c25ba02f897ce",
+    "mesh": "80bdf9405eb232bc57889a4a4a02abfe4b8ef7fe93c2957ae96dfa83184f15ae",
+    "peak_kib": 285272,
+    "query_cpu_s": 0.01884118499999987,
+    "returned": 0,
+    "rows": 0,
+    "source": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+    "times_s": {
+      "input": 0.4932768740109168,
+      "load": 0.0006274189800024033,
+      "mesh": 0.07464013699791394,
+      "projection": 0.0017407959967385978,
+      "roundtrip": 0.20782354002585635,
+      "strict": 0.017102632991736755
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13+19",
+    "bridge": "1071a37cc80423967ee03e9efc8428eeb0deb8052f8c918031b3f98306a8956b",
+    "case": "separated_gates",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "9e4086feba8ff5bc651332f566006917e062e75a13d1d7273c8a1d7d6df73398",
+    "context_before": "9e4086feba8ff5bc651332f566006917e062e75a13d1d7273c8a1d7d6df73398",
+    "dry": [
+      0,
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    "full": "26e40f3aef25ca33aaeb14909b546769e9056047a6666af1ff7c25ba02f897ce",
+    "mesh": "80bdf9405eb232bc57889a4a4a02abfe4b8ef7fe93c2957ae96dfa83184f15ae",
+    "peak_kib": 285940,
+    "query_cpu_s": 0.018611952999999737,
+    "returned": 4,
+    "rows": 4,
+    "source": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+    "times_s": {
+      "input": 0.4648329699994065,
+      "load": 0.0008708130044396967,
+      "mesh": 0.07234009198145941,
+      "projection": 0.0014635400148108602,
+      "roundtrip": 0.19832481400226243,
+      "strict": 0.017167548998259008
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13+16",
+    "bridge": null,
+    "case": "separated_gates",
+    "clipper": "38dcaddcce45dbdea3792b74abb17e4078cf145319e940535c4c5e8ef53ca5de",
+    "context_after": "46d0846569897c2b1f778c8428d13d7864a8402c4332ab7c7f2fcc95b1679b12",
+    "context_before": "46d0846569897c2b1f778c8428d13d7864a8402c4332ab7c7f2fcc95b1679b12",
+    "dry": [
+      0,
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    ],
+    "full": "26e40f3aef25ca33aaeb14909b546769e9056047a6666af1ff7c25ba02f897ce",
+    "mesh": "80bdf9405eb232bc57889a4a4a02abfe4b8ef7fe93c2957ae96dfa83184f15ae",
+    "peak_kib": 285272,
+    "query_cpu_s": 0.01868045400000007,
+    "returned": 0,
+    "rows": 0,
+    "source": "643643ccbb4820cbc4e7f19e4b226bba1bad420ffeef06893d37188fd0fe8132",
+    "times_s": {
+      "input": 0.4602302970015444,
+      "load": 0.0005808690038975328,
+      "mesh": 0.07350405998295173,
+      "projection": 0.001582609984325245,
+      "roundtrip": 0.2077817110111937,
+      "strict": 0.017132992012193426
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13",
+    "bridge": null,
+    "case": "2pk4",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "47e0dad1b626966e4c69f45977200cf8810870aafe3a3aa593abd0ecb25515fb",
+    "context_before": "47e0dad1b626966e4c69f45977200cf8810870aafe3a3aa593abd0ecb25515fb",
+    "dry": [
+      8056,
+      "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6"
+    ],
+    "full": "b1b557bbad14b570f0d67ef147946992c60ffe3c8ce9fe071bdf037595b4dd72",
+    "mesh": "f58faebd4acf6423ad7d4a62d30c752f577cf0ff137cba0b8455aa8383cf24c4",
+    "peak_kib": 465812,
+    "query_cpu_s": 2.459947254,
+    "returned": 0,
+    "rows": 0,
+    "source": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+    "times_s": {
+      "input": 0.620194012997672,
+      "load": 0.0005042509874328971,
+      "mesh": 0.7320384630002081,
+      "projection": 0.10671108998940326,
+      "roundtrip": 0.5562567230081186,
+      "strict": 2.3903975739958696
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13+19",
+    "bridge": "1071a37cc80423967ee03e9efc8428eeb0deb8052f8c918031b3f98306a8956b",
+    "case": "2pk4",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "99aa2ecc46d4887346bceb3cb36c928ab920f457a2ea895a960021b602eaaaf9",
+    "context_before": "99aa2ecc46d4887346bceb3cb36c928ab920f457a2ea895a960021b602eaaaf9",
+    "dry": [
+      8056,
+      "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6"
+    ],
+    "full": "b1b557bbad14b570f0d67ef147946992c60ffe3c8ce9fe071bdf037595b4dd72",
+    "mesh": "f58faebd4acf6423ad7d4a62d30c752f577cf0ff137cba0b8455aa8383cf24c4",
+    "peak_kib": 470496,
+    "query_cpu_s": 2.398664848,
+    "returned": 912,
+    "rows": 4782,
+    "source": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+    "times_s": {
+      "input": 0.6267307820089627,
+      "load": 0.0010113379976246506,
+      "mesh": 0.7642489950230811,
+      "projection": 0.10530204902170226,
+      "roundtrip": 0.5476625160081312,
+      "strict": 2.3367954189889133
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13+16",
+    "bridge": null,
+    "case": "2pk4",
+    "clipper": "38dcaddcce45dbdea3792b74abb17e4078cf145319e940535c4c5e8ef53ca5de",
+    "context_after": "159b7ad9b3757fd592a57aeb88d5c53a1a33fda0073ff08306111688d6e66f3a",
+    "context_before": "159b7ad9b3757fd592a57aeb88d5c53a1a33fda0073ff08306111688d6e66f3a",
+    "dry": [
+      8056,
+      "1fd8f75a8217276fc26d2e80d143f192542783e3153f32977a75e39739db6af6"
+    ],
+    "full": "b1b557bbad14b570f0d67ef147946992c60ffe3c8ce9fe071bdf037595b4dd72",
+    "mesh": "f58faebd4acf6423ad7d4a62d30c752f577cf0ff137cba0b8455aa8383cf24c4",
+    "peak_kib": 467572,
+    "query_cpu_s": 2.3529276259999996,
+    "returned": 0,
+    "rows": 0,
+    "source": "491d6fc18883b7b3f82c8b9c85023129a7390c7120ba94eb16b199801f2ee1c1",
+    "times_s": {
+      "input": 0.6349651829805225,
+      "load": 0.0005897929950151592,
+      "mesh": 0.732496293989243,
+      "projection": 0.10882921901065856,
+      "roundtrip": 0.5375971999892499,
+      "strict": 2.266485952975927
+    },
+    "wide": 0
+  },
+  {
+    "arm": "13",
+    "bridge": null,
+    "case": "5cna",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "3b8cda366ae339a7ee2abbef3294d66de0f17da58e2f005ecd115b7a5498537c",
+    "context_before": "3b8cda366ae339a7ee2abbef3294d66de0f17da58e2f005ecd115b7a5498537c",
+    "dry": [
+      93028,
+      "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176"
+    ],
+    "full": "5476ce067adc467df0d696a9879ffcb2bbcd9c95529f20e86282a64b7b496a5d",
+    "mesh": "9444bff6de43a301d8209468ac8b1e554692502fd521183c795fbf5d2195e4df",
+    "peak_kib": 2244460,
+    "query_cpu_s": 30.431995702000002,
+    "returned": 0,
+    "rows": 0,
+    "source": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+    "times_s": {
+      "input": 1.073721391003346,
+      "load": 0.0005640579911414534,
+      "mesh": 7.6419667869922705,
+      "projection": 1.8962500960042235,
+      "roundtrip": 4.982307163998485,
+      "strict": 28.792919601983158
+    },
+    "wide": 858
+  },
+  {
+    "arm": "13+19",
+    "bridge": "1071a37cc80423967ee03e9efc8428eeb0deb8052f8c918031b3f98306a8956b",
+    "case": "5cna",
+    "clipper": "26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e",
+    "context_after": "4b6c54eb2988c4952b2d9136bfc712638f1400da3c57e4c6173f09efb6d8286e",
+    "context_before": "4b6c54eb2988c4952b2d9136bfc712638f1400da3c57e4c6173f09efb6d8286e",
+    "dry": [
+      93028,
+      "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176"
+    ],
+    "full": "5476ce067adc467df0d696a9879ffcb2bbcd9c95529f20e86282a64b7b496a5d",
+    "mesh": "9444bff6de43a301d8209468ac8b1e554692502fd521183c795fbf5d2195e4df",
+    "peak_kib": 2229068,
+    "query_cpu_s": 30.028710979000003,
+    "returned": 6956,
+    "rows": 51985,
+    "source": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+    "times_s": {
+      "input": 1.1729545560083352,
+      "load": 0.0008523600117769092,
+      "mesh": 7.913614265999058,
+      "projection": 2.815209275984671,
+      "roundtrip": 4.575521627004491,
+      "strict": 27.44218003700371
+    },
+    "wide": 858
+  },
+  {
+    "arm": "13+16",
+    "bridge": null,
+    "case": "5cna",
+    "clipper": "38dcaddcce45dbdea3792b74abb17e4078cf145319e940535c4c5e8ef53ca5de",
+    "context_after": "f829fb9ea0b90638a687640a20217aba65629ac17123b070f7fc62e53ab20b56",
+    "context_before": "f829fb9ea0b90638a687640a20217aba65629ac17123b070f7fc62e53ab20b56",
+    "dry": [
+      93028,
+      "44c03215d297d56dd1c6261c87010fe77f8fe25574bca27ae220ff41193bc176"
+    ],
+    "full": "5476ce067adc467df0d696a9879ffcb2bbcd9c95529f20e86282a64b7b496a5d",
+    "mesh": "9444bff6de43a301d8209468ac8b1e554692502fd521183c795fbf5d2195e4df",
+    "peak_kib": 2254260,
+    "query_cpu_s": 29.134070342,
+    "returned": 0,
+    "rows": 0,
+    "source": "820828ca6222c861b3f1ac6db7ba4cace2cbcfba9bb9337784a59a68340939c5",
+    "times_s": {
+      "input": 1.0637868750200141,
+      "load": 0.0005560490244533867,
+      "mesh": 7.626582935015904,
+      "projection": 2.0322174219763838,
+      "roundtrip": 4.824747784994543,
+      "strict": 27.335024251020513
+    },
+    "wide": 858
+  }
+]
