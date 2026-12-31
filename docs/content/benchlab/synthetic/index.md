@@ -105,6 +105,7 @@ surface_groove/index
 partly_covered_groove/index
 curved_groove/index
 bent_trench_width/index
+tapered_oblique_trench/index
 wet_morphology_controls/index
 deep_bent_depression/index
 pathological_thin_tube_r20/index
@@ -199,6 +200,7 @@ Volume definitions and precision <volume_measurements>
 | [Partly covered groove](partly_covered_groove/index.md) | Does a roof that blocks upward access trap the probe underneath? | From the checked station the probe must travel along the trench to exit. The verified detour is available whenever a probe fits at that station. |
 | [Curved groove](curved_groove/index.md) | Do local widths follow a bend whose straight endpoint chord is blocked? | Three changing normals measure opposing walls along the course. Its entire checked band has an upward exit. |
 | [Bent trench with unequal arms](bent_trench_width/index.md) | Can one opening lead to a cleft and a groove at the same floor depth? | All three direction windows recover both shapes on a single registered parent and retain unresolved intervals around the bend. |
+| [Tapered oblique trench](tapered_oblique_trench/index.md) | Does a fixed-course volume estimate survive subdivision around an oblique bend? | The two arm observations, the turn and the uncertain remainder are read on one captured pocket. |
 | [Wet morphology controls](wet_morphology_controls/index.md) | Can one open depression contain spans with different shapes? | The stepped floor has shallow and deep strips in the same pocket. Independent bounds separate their depth and width, and a transitional cut remains unresolved. |
 | [Deep bent depression](deep_bent_depression/index.md) | Can a deeper cut retain the same mouth and local width? | The upper opening and three transverse spans match the shallow groove. The sampled vertical depths increase by 11.25 Å. |
 | [Shallow surface bowl](surface_bowl_shallow_d2/index.md) | Can a mouth survive when the axis and adjacent sampled lines are blocked? | An off-axis witness confirms the remaining mouth at 2.2 Å. |

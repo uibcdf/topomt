@@ -126,13 +126,13 @@ def _inputs() -> tuple[dict, dict, dict[str, list[Point]], list]:
 class Arrangement:
     """Bind exact plane parts and the portal witnesses to the captured parent."""
 
-    def __init__(self, topo, stations: list):
+    def __init__(self, topo, stations: list, *, geometry=None):
         data = topo.dfnd
         graph = data.dfn.region_graph
         (component,) = graph['components']
-        self.geometry = geometry = SectionAtlas(
-            data.network, data.dfn.query.probe_radius
-        )
+        if geometry is None:
+            geometry = SectionAtlas(data.network, data.dfn.query.probe_radius)
+        self.geometry = geometry
         self.planes, supports, blocked, self.records = _selected_planes(
             geometry, stations
         )

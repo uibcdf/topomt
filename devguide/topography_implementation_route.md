@@ -108,8 +108,12 @@ In the tilted-hull control the inherited hull directions propose
 zero cuts, and the planes of Delaunay faces recover the withheld
 neck. The [bend volume accounting](../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
 locates the unassigned elbow and ends, and detects a spurious groove
-claim after longitudinal subdivision. Carry the guarded and unguarded
-results together into a transfer with different bend geometry. Assess
+claim after longitudinal subdivision. The
+[fixed-course transfer](../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
+reproduces attributed volumes across cuts on the right-angle and
+tapered oblique cases and reads the observations from their captured
+parent. Keep the measured windows explicit and review their discovery
+and admission before making this a default query. Assess
 noncoplanar and multiple-patch cuts before changing promotion.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |

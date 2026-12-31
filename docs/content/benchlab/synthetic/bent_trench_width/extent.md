@@ -56,6 +56,10 @@ margin gives a conservative attribution on this control. Its
 width and transfer to a different bend need separate evidence
 before using it to delimit a topographic feature.
 
+The [fixed-course transfer](../tapered_oblique_trench/index.md)
+tests a second bend with a widening oblique arm and measures
+both geometries using support windows independent of the extra cuts.
+
 ## Reproduce the experiment
 
 The {download}`volume attribution receipt <extent_v1.json.gz>`

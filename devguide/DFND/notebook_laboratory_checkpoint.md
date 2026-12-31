@@ -57,6 +57,21 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### Fixed-course transfer to the oblique taper
+
+The [fixed-course comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
+transfers a fixed physical window to a different bend with an
+oblique widening arm. The original and refined partitions agree
+on each assigned volume and the opening incidence. Both recover
+the full clear reference boxes. The oblique pocket has 419.96 Å³
+assigned to the cleft window, 1315.77 Å³ to the groove window and
+1464.45 Å³ left unassigned across the turn and ends. The live
+readback combines public `Topography` partition and route queries
+with trusted BenchLab observations. It preserves that evidence in
+a restored, renamed capture under pm. The proposed public shape
+reader still needs a decision on window discovery and how to
+represent incomplete or competing supports on different geometries.
+
 ### Whole-pocket volume around the unequal-arm bend
 
 The [extent comparison](../../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
@@ -68,8 +83,8 @@ With a half-probe-radius margin around the turn, the cleft,
 groove and unassigned shares are 19.92%, 53.87% and 26.22%.
 Both reference prism coverages reproduce, and the elbow group
 grows by 82.61 Å³. The two station sets agree within each
-layout. Use a different elbow geometry to test a boundary rule
-with support defined on the physical course across layouts.
+layout. The fixed-course transfer above follows up with physically
+specified stations that are independent of the added cuts.
 
 ### 30 December 2026 transfer to a bend and internal necks
 

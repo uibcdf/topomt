@@ -588,6 +588,15 @@ capture with the same result key and a reprobe of the same
 source. The December 28 review below sets the interpretation to
 test before adopting an API or promoting additional findings.
 
+The [fixed-course transfer](../../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
+adds bounded absolute volumes to the local observations on two bend
+controls. It reconciles both partitions and reads both observations,
+the uncertainty and the original mouth from the captured parent
+through the public partition and route queries. The extra cuts
+preserve these measurements when the physical windows are fixed.
+The next contract decision is how to supply or discover windows and
+represent competing claims on the parent.
+
 ## Local fit, optimal escape and opening ownership on 27 December 2026
 
 The [shape and escape study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)

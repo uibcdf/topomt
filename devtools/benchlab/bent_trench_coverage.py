@@ -97,9 +97,19 @@ def share(piece: Bounds, whole: Bounds) -> Bounds:
     return piece[0] / whole[1], min(F(1), piece[1] / whole[0])
 
 
+def _lattice_box(model: Model) -> tuple[int, int, int, int]:
+    box = model.domain
+    if not isinstance(box, Box) or box.lower[2] != 0 or box.upper[2] != 4 * H:
+        raise ValueError('Expected a four-layer lattice above a complete floor')
+    coordinates = [q / H for p in (box.lower, box.upper) for q in p[:2]]
+    if any(q.denominator != 1 for q in coordinates):
+        raise ValueError('The hull must end on lattice sites')
+    x0, y0, x1, y1 = map(int, coordinates)
+    return x0, y0, x1, y1
+
+
 def _columns(model: Model) -> set[tuple[int, int]]:
-    if model.domain != Box(point((-9 * H, -2 * H, 0)), point((3 * H, 10 * H, 4 * H))):
-        raise ValueError('Unexpected lattice box')
+    x0, y0, x1, y1 = _lattice_box(model)
     heights: dict[tuple[int, int], set[int]] = {}
     for atom in model.atoms:
         x, y, z = (v / H for v in atom.center)
@@ -108,11 +118,11 @@ def _columns(model: Model) -> set[tuple[int, int]]:
             or y.denominator != 1
             or z.denominator != 1
             or atom.radius + model.probe != H
-            or not (-9 <= x <= 3 and -2 <= y <= 10)
+            or not (x0 <= x <= x1 and y0 <= y <= y1)
         ):
             raise ValueError('The calculation requires complete unit lattice columns')
         heights.setdefault((int(x), int(y)), set()).add(int(z))
-    if len(heights) != 169 or any(
+    if len(heights) != (x1 - x0 + 1) * (y1 - y0 + 1) or any(
         z not in ({0}, {0, 1, 2, 3, 4}) for z in heights.values()
     ):
         raise ValueError('Incomplete floor or unexpected retained column')
@@ -152,13 +162,14 @@ def measure(model: Model, bounds: Axes, n: int) -> dict:
     if n not in (32, 64, 128, 256, 512):
         raise ValueError('Unexpected resolution')
     columns = _columns(model)
+    x0, y0, x1, y1 = _lattice_box(model)
     coordinates = tuple(tuple(x / H for x in pair) for pair in bounds)
     scale = n * lcm(*(x.denominator for pair in coordinates for x in pair))
-    if 4 * 144 * scale**3 >= 1 << 63:
+    if 4 * (x1 - x0) * (y1 - y0) * scale**3 >= 1 << 63:
         raise ValueError('The integer measure could overflow')
     xcuts, ycuts = ([int(x * scale) for x in pair] for pair in coordinates)
     sectors = {(i, j): [[0, 0], [0, 0]] for i, j in product(range(3), repeat=2)}
-    for x, y in product(range(-9, 3), range(-2, 10)):
+    for x, y in product(range(x0, x1), range(y0, y1)):
         xx = _edges(xcuts, x * scale, scale, n)
         yy = _edges(ycuts, y * scale, scale, n)
         floor, wall, area = square_bounds((x, y), columns, xx, yy, scale)

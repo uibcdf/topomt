@@ -16,6 +16,37 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Fixed-course extent on right-angle and oblique bends
+
+The [protocol](fixed_course_extent_protocol.md) was frozen in
+`e5809216` before the live comparisons. The
+[BenchLab study](../../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
+measures the same three physical sections in each window before
+refining the volume partition. The refined volumes and opening
+incidence reproduce all five original parts in both cases.
+Exact independent clear boxes are recovered in full.
+The parent-level evidence includes both exclusive volumes, all
+unassigned volume and separate course and connector observations.
+The live readback checks the public partition, original opening,
+routes and volume balance. The trusted save/readback and renaming
+checks preserve the measured support and evidence under pm.
+
+| Case | Tracked receipt SHA-256 | Wall time | Peak RSS |
+| --- | --- | ---: | ---: |
+| Right angle | `2d3a15c77afba4bdd6153020b8275499f4696b265dcf938db00f0ef0c4b8cc02` | 161.96 s | 260,836 KiB |
+| Oblique taper | `46e9b9e3568ae9d2f19dbffbba75a9c8daabd28ca0d30a4060acaa2406b6dc18` | 244.44 s | 326,788 KiB |
+
+Each replay used strict Python, SciPy/Qhull and one worker with
+one numerical thread in `MolI_dev@3.14`. The resource limits were
+4 GiB per process, 270 CPU seconds for the right-angle case and
+320 CPU seconds for the oblique case. The independent reference
+still reproduces the previously archived right-angle grid bounds
+exactly. These results qualify the declared windows and trusted
+parent-level readback on these two geometries.
+The 47 directed tests, Ruff, targeted mypy and the development
+record checks passed. Full-suite and installed-release verification
+remain separate.
+
 ## Whole-pocket bend extent
 
 The [protocol](bent_trench_extent_protocol.md) was frozen at

@@ -322,6 +322,17 @@ prism coverage reproduces. Measure any general rule on a
 physically defined interval so changing the volume partition
 does not redefine what counts as persistent support.
 
+The [fixed-course transfer](../../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
+does this for two specified windows in each of two bends. Three
+stations select connected free patches on each original physical
+window. A finer volume partition reconciles every piece against its
+original connected part and preserves all assigned volumes and the
+original opening incidence. The interval can be specified and
+measured separately from the volume subdivision. The result
+qualifies the supplied windows and their spatial readback. Test
+automatically discovered windows with missing wall evidence or
+competing assignments before adopting a general interpretation.
+
 ## Transfer to the lateral recess
 
 The [independent lateral case](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)
