@@ -40,8 +40,8 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `surface_bowl_shallow_d2.pdb` | 92 | 1.4 | shallow dent -> open pocket + surface texture | 1x pocket |
 | `surface_bowl_deep_d6.pdb` | 220 | 1.4 | deeper bowl -> dominant open pocket + surface texture | 1x pocket |
 | `surface_groove.pdb` | 240 | 1.4 | elongated open trench with a checked longitudinal route and one upper opening in [BenchLab](../../../docs/content/benchlab/synthetic/surface_groove/index.md) | Not characterized |
-| `surface_cleft.pdb` | 1583 | 1.4 | deep open concavity: characterize depth and occlusion; distinguish a cleft from a shallow groove | Not characterized |
-| `surface_funnel.pdb` | 557 | 1.4 | inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif | Not characterized |
+| `surface_cleft.pdb` | 1583 | 1.4 | deep radial cut compared with the open trench in [BenchLab](../../../docs/content/benchlab/synthetic/surface_cleft/index.md) | Not characterized |
+| `surface_funnel.pdb` | 557 | 1.4 | radial cut with a local widening measured in [BenchLab](../../../docs/content/benchlab/synthetic/surface_funnel/index.md) | Not characterized |
 | `branched_tube_y.pdb` | 88 | 1.4 | three-arm junction and separate wall pockets, checked in [BenchLab](../../../docs/content/benchlab/synthetic/branched_tube_y/index.md) | 1x channel, 1x pocket |
 | `nested_spheres.pdb` | 251 | 1.4 | core void and intershell region with 69 enclosed descendants at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/nested_spheres/index.md) | 2x void |
 | `curved_tube_120.pdb` | 144 | 1.4 | a bent passage with two connected ends at 1.4 Å and separate pockets at 3.0 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/curved_tube_120/index.md) | 1x channel, 1x pocket |
@@ -88,7 +88,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_conical_channel.pdb` | 48 | 1.4 | tapered tube with one accessible end at all three probes, checked in [BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md) | 4x pocket |
 | `pathological_star_void.pdb` | 500 | 1.4 | FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void) | 6x pocket, 1x void |
 | `pathological_toroidal_void.pdb` | 240 | 1.4 | sampled torus with probe-dependent regions and winding, checked in [BenchLab](../../../docs/content/benchlab/synthetic/toroidal_void/index.md) | 4x pocket, 2x void |
-| `pathological_pocket_in_pocket.pdb` | 442 | 1.4 | FAIL: nested pocket+sub-pocket over-segments, no hierarchy (ideal: ~2 nested) | 5x pocket |
+| `pathological_pocket_in_pocket.pdb` | 442 | 1.4 | nested well with probe-dependent access and competing cuts in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_pocket_in_pocket/index.md) | 5x pocket |
 | `pathological_u_channel.pdb` | 178 | 1.4 | nominal U-shaped cut with a basal pocket and enclosed void, checked in [BenchLab](../../../docs/content/benchlab/synthetic/u_channel/index.md) | 4x pocket, 1x void |
 | `pathological_edge_cavity.pdb` | 208 | 1.4 | corner pocket with one opening across up to three hull faces, checked in [BenchLab](../../../docs/content/benchlab/synthetic/edge_cavity/index.md) | 5x pocket |
 | `pathological_packed_blob_loose.pdb` | 104 | 1.4 | FAIL: loosely packed solid blob sprays phantom voids (ideal: 0) | 2x channel, 6x pocket, 4x void |

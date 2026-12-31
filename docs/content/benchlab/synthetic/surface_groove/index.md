@@ -82,6 +82,14 @@ The [whole-hull study](../blind_well_d6_r6/escape.md) extends escape to
 every fitting center from 1.4 Å upwards, allowing paths in any direction.
 The midpoint loses fit at about 2.942 Å.
 
+Measure the spans along and across the trench at half of the
+3.04054 Å central depth for a 1.4 Å probe. The center has 21.49771 Å
+of travel along x and 3.49771 Å along y. The [two deeper cones](../surface_cleft/index.md)
+have equal x and y spans at their respective half depths. All three
+share the same public family and escape verdict. The
+{download}`matched sections <sections_v1.json>` include the first
+contact atoms and separate measurements on both numerical inputs.
+
 The [open-volume study](open_volume_ancestry.md) follows the original
 Pocket through three probe sizes and compares its surviving volume and
 physical opening ancestry with the shallow well.

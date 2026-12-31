@@ -33,7 +33,6 @@ PENDING = {
         'pathological_undersampled_sphere',
         'two_openings_open',
     ),
-    'local_shape': ('surface_cleft', 'surface_funnel', 'pathological_pocket_in_pocket'),
     'separation': ('onion_shells_3', 'pathological_star_void', 'two_chambers_septum'),
     'packing': (
         'swiss_cheese_sparse',

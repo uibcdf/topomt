@@ -3,7 +3,7 @@
 <!-- AUTO:build_synthetic_catalog -->
 - **PDB:** `surface_cleft.pdb`
 - **Atoms:** 1583 · **Probe:** 1.4 Å
-- **Expected by construction:** deep open concavity: characterize depth and occlusion; distinguish a cleft from a shallow groove
+- **Expected by construction:** deep radial cut compared with the open trench in [BenchLab](../../../docs/content/benchlab/synthetic/surface_cleft/index.md)
 - **DFND families (significant):** Not characterized
 <!-- /AUTO -->
 
@@ -22,6 +22,6 @@ scale interpretation.
 
 ## DFND verdict
 
-Pending individual characterization. The PDB is registered, without a new DFND
-execution or independent reference certificate. Cleft classification remains
-provisional.
+At 1.4 Å the strict shared-face query returns one Pocket and one Mouth.
+Two equal transverse widths on the central line leave the overall shape
+open. The significant-family column records a separate historical query.

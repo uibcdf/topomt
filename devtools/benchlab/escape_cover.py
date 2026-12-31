@@ -5,6 +5,7 @@ from itertools import product
 from math import lcm
 
 from devtools.reference_validator.model import HullDomain, Model
+from devtools.reference_validator.verify.polytope import _cross, _dot
 from topomt._ackredit import attributed
 
 # Axes, diagonals and 2:1 slopes between a floor and an end wall.
@@ -77,6 +78,44 @@ def escape_cover(model: Model, *, levels: int = 14, budget: int = 100_000) -> di
     """
     if not isinstance(model.domain, HullDomain):
         raise ValueError('Expected the atomic-center hull')
+    return _cover(model, levels, budget)
+
+
+@attributed('geometry', route='benchlab')
+def center_escape_cover(
+    model: Model,
+    *,
+    levels: int = 14,
+    budget: int = 100_000,
+    residual: set[tuple[int, ...]] | None = None,
+) -> dict:
+    """Exclude trapping on the convex hull of a full-dimensional center set.
+
+    The octree covers the bounding box of *every* site. A trapped component
+    of the strict free set in the center hull would have a clearance maximum
+    in its three-dimensional interior. This necessary condition can be
+    excluded without enumerating the boundary facets. No claim is made for
+    the supplied model domain, arbitrary subdomains or component counts.
+    Optionally collect candidate site indices on the remaining boxes.
+    """
+    direction = normal = None
+    for atom in model.atoms:
+        v = tuple(
+            x - y for x, y in zip(atom.center, model.atoms[0].center, strict=True)
+        )
+        if direction is None:
+            if any(v):
+                direction = v
+        elif normal is None:
+            candidate = _cross(direction, v)
+            if any(candidate):
+                normal = candidate
+        elif _dot(v, normal):
+            return _cover(model, levels, budget, residual)
+    raise ValueError('Expected full-dimensional centers')
+
+
+def _cover(model: Model, levels: int, budget: int, residual=None) -> dict:
     if len({a.radius for a in model.atoms}) != 1:
         raise ValueError('The cover requires uniform atomic radii')
     if not 0 <= levels <= 14 or not 1 <= budget <= 100_000:
@@ -93,6 +132,7 @@ def escape_cover(model: Model, *, levels: int = 14, budget: int = 100_000) -> di
     )
     radius2 = int(expanded * scale) ** 2
     centers = [tuple(int(x * scale) for x in a.center) for a in model.atoms]
+    indices = {p: i for i, p in enumerate(centers)} if residual is not None else {}
     root = tuple((min(axis), max(axis)) for axis in zip(*centers, strict=True))
     pending = [(root, centers, 0)]
     counts: Counter[str] = Counter()
@@ -110,6 +150,8 @@ def escape_cover(model: Model, *, levels: int = 14, budget: int = 100_000) -> di
             counts['separated'] += 1
         elif depth == levels or boxes + 8 > budget:
             counts['unresolved'] += 1
+            if residual is not None:
+                residual.add(tuple(sorted({indices[s] for s in sites})))
         else:
             halves = [((a, (a + b) // 2), ((a + b) // 2, b)) for a, b in box]
             pending.extend((child, sites, depth + 1) for child in product(*halves))

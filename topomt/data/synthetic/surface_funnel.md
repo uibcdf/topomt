@@ -3,7 +3,7 @@
 <!-- AUTO:build_synthetic_catalog -->
 - **PDB:** `surface_funnel.pdb`
 - **Atoms:** 557 · **Probe:** 1.4 Å
-- **Expected by construction:** inward-narrowing depression: characterize clearance gradient and steadiness; funnel is a provisional motif
+- **Expected by construction:** radial cut with a local widening measured in [BenchLab](../../../docs/content/benchlab/synthetic/surface_funnel/index.md)
 - **DFND families (significant):** Not characterized
 <!-- /AUTO -->
 
@@ -21,6 +21,6 @@ end is not modeled as a biological destination or transport process.
 
 ## DFND verdict
 
-Pending individual characterization. Registration generated the PDB without
-running DFND or adopting a new independent reference. Funnel remains a
-provisional motif rather than a separate topological family.
+At 1.4 Å the strict shared-face query returns one Pocket and one Mouth.
+The transverse gap increases between two measured depths. The
+significant-family column records a separate historical query.

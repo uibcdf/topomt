@@ -105,6 +105,9 @@ surface_shelf_to_core/index
 surface_bowl_shallow_d2/index
 surface_bowl_deep_d6/index
 surface_groove/index
+surface_funnel/index
+surface_cleft/index
+pathological_pocket_in_pocket/index
 partly_covered_groove/index
 curved_groove/index
 bent_trench_width/index
@@ -203,6 +206,9 @@ Volume definitions and precision <volume_measurements>
 | [A trench with a slot](slotted_trench/index.md) | Does closing the direct way out leave a trapped interior? | The middle route touches the rim while six other exits remain. A larger probe seals the same interior. Compare local shape with access on four matched inputs. |
 | [Trench with a terminal recess](trench_and_recess/index.md), [lateral entrance](trench_and_recess/lateral.md), [enlarged interior](trench_and_recess/larger_terminal.md) and [paired recesses](trench_and_recess/paired.md) | What changes when we move, enlarge or duplicate the recess? | The lateral approach requires a turn. Enlarging the terminal recess more than triples the enclosed volume at closure. Two equivalent recesses share one exposed course and separate into two voids at the same probe radius. |
 | [Surface groove](surface_groove/index.md) | Can the probe travel along a shallow trench and reach its upper opening? | Every fitting center within a 16 × 4 Å footprint between the middle and upper layers can escape vertically throughout the 1.4–2.2 Å probe interval. [Compare the tube and both lattices](local_exits_and_walls.md). |
+| [Surface funnel](surface_funnel/index.md) | Does the available span decrease steadily with depth? | An extra section reveals a widening missed by three equally spaced measurements. |
+| [Deep indentation](surface_cleft/index.md) | Does depth distinguish a cleft? | The deep cone has equal spans in the two tested directions. The open trench has over six times as much room along its length as across it at half depth. |
+| [Well inside a bowl](pathological_pocket_in_pocket/index.md) | Where does a subpocket begin? | Only the smaller probe reaches the lower well. Two separating cuts preserve mouth incidence and assign different volumes. |
 | [Partly covered groove](partly_covered_groove/index.md) | Does a roof that blocks upward access trap the probe underneath? | From the checked station the probe must travel along the trench to exit. The verified detour is available whenever a probe fits at that station. |
 | [Curved groove](curved_groove/index.md) | Do local widths follow a bend whose straight endpoint chord is blocked? | Three changing normals measure opposing walls along the course. Its entire checked band has an upward exit. |
 | [Bent trench with unequal arms](bent_trench_width/index.md) | Can one opening lead to a cleft and a groove at the same floor depth? | All three direction windows recover both shapes on a single registered parent and retain unresolved intervals around the bend. |

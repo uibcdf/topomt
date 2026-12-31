@@ -1,0 +1,72 @@
+{
+  "case": "pathological_pocket_in_pocket",
+  "cuts": [
+    {
+      "height_nm": "1",
+      "openings": {
+        "negative": [],
+        "positive": [
+          1
+        ]
+      },
+      "portals": 1,
+      "status": "separating"
+    },
+    {
+      "height_nm": "9/10",
+      "openings": {
+        "negative": [],
+        "positive": [
+          1
+        ]
+      },
+      "portals": 1,
+      "status": "separating"
+    }
+  ],
+  "decimal": {
+    "between_cuts_nm3": "1/125000",
+    "clearance_power_nm2": "556511/50000000",
+    "lower": {
+      "boxes": 5017,
+      "height_nm": "1",
+      "leaves": 4390,
+      "status": "covered"
+    },
+    "roof_nm": "7177665888571/4729272940000",
+    "small_model_sha256": "44951bc4141032c5b581866dcc6da61bdeef1852e418bdefde7ed9f498d126e4",
+    "small_probe_nm": "2/25",
+    "station_nm": [
+      "0",
+      "0",
+      "3/5"
+    ]
+  },
+  "families": {
+    "mouth": 1,
+    "pocket": 1
+  },
+  "feature_id": "POC-1",
+  "local_regions": 107,
+  "mouth_id": "MOU-1",
+  "pdb_sha256": "00dab6107a6473d79236bfbb5b3cbbce665751449b3ce40257ed2e000077be14",
+  "received": {
+    "between_cuts_nm3": "1/125000",
+    "clearance_power_nm2": "369865000581129672427443206698878369/33230699894622896822595176507008614400",
+    "lower": {
+      "boxes": 5017,
+      "height_nm": "1",
+      "leaves": 4390,
+      "status": "covered"
+    },
+    "roof_nm": "4196068179344275606169108486262451005169593092445/2764736058077893665035418764876519051075346497536",
+    "small_model_sha256": "d59763fc8e52e2e9cfb5221c5364d6bd9529836c460697bccfd7e4cc128ef2dd",
+    "small_probe_nm": "5764607523034235/72057594037927936",
+    "station_nm": [
+      "0",
+      "0",
+      "3/5"
+    ]
+  },
+  "schema": "topomt.benchlab.nested-well/1"
+}

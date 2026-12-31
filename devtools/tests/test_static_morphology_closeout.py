@@ -82,7 +82,14 @@ def test_synthetic_inventory_preserves_prior_inputs_when_adding_studies():
     previous = json.loads(record.read_text())
     # Keep the dated inventory immutable. Each new public download must be
     # traceable to an originally unmatched input, with its original hash.
-    added = {'blind_well_d8_r6', 'blind_well_d12_r6', 'tetrahedron_void'}
+    added = {
+        'blind_well_d8_r6',
+        'blind_well_d12_r6',
+        'tetrahedron_void',
+        'surface_cleft',
+        'surface_funnel',
+        'pathological_pocket_in_pocket',
+    }
     pages = {f'docs/content/benchlab/synthetic/{case}/index.md' for case in added}
     for key in ('navigable_study_indices', 'study_table_pages'):
         assert set(checked[key]) == set(previous[key]) | pages

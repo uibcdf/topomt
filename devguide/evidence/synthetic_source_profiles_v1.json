@@ -292,11 +292,12 @@
     },
     "pathological_pocket_in_pocket": {
       "atoms": 442,
+      "evidence": "docs/content/benchlab/synthetic/pathological_pocket_in_pocket/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "f1fa44f10c9a084f5b942d315987dfabf3fb67c03b4636cfd784ccc0c509e674",
-      "question": "local_shape",
-      "route": "pending",
-      "sha256": "00dab6107a6473d79236bfbb5b3cbbce665751449b3ce40257ed2e000077be14"
+      "route": "study",
+      "sha256": "00dab6107a6473d79236bfbb5b3cbbce665751449b3ce40257ed2e000077be14",
+      "study": "docs/content/benchlab/synthetic/pathological_pocket_in_pocket/index.md"
     },
     "pathological_star_void": {
       "atoms": 500,
@@ -468,19 +469,21 @@
     },
     "surface_cleft": {
       "atoms": 1583,
+      "evidence": "docs/content/benchlab/synthetic/surface_cleft/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "0004f0ce8dfb1455e728103672ffa7264d091438ad08452713ff7ac342dd31b2",
-      "question": "local_shape",
-      "route": "pending",
-      "sha256": "b0e5646de6e18cd3395b8846d1bb7ac115d7b991556de36426e349d4066101ac"
+      "route": "study",
+      "sha256": "b0e5646de6e18cd3395b8846d1bb7ac115d7b991556de36426e349d4066101ac",
+      "study": "docs/content/benchlab/synthetic/surface_cleft/index.md"
     },
     "surface_funnel": {
       "atoms": 557,
+      "evidence": "docs/content/benchlab/synthetic/surface_funnel/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "33f56a098af47e724229a7b9dfd65764d5c90d0969b3fd035cce2ea7ed731db6",
-      "question": "local_shape",
-      "route": "pending",
-      "sha256": "d1a67f32b99fab978a1fe35def90c7a9bbef6f47e70fc3acb9d25545f9713195"
+      "route": "study",
+      "sha256": "d1a67f32b99fab978a1fe35def90c7a9bbef6f47e70fc3acb9d25545f9713195",
+      "study": "docs/content/benchlab/synthetic/surface_funnel/index.md"
     },
     "surface_groove": {
       "atoms": 240,

@@ -16,11 +16,11 @@ def test_every_catalogue_source_has_one_reviewed_disposition():
     rows = report['sources']
     assert set(rows) == {p.stem for p in CATALOG.glob('*.pdb')}
     assert Counter(r['route'] for r in rows.values()) == {
-        'study': 46,
+        'study': 49,
         'received_well': 2,
         'analytic': 1,
         'alias': 1,
-        'pending': 23,
+        'pending': 20,
     }
     assert len({r['profile_sha256'] for r in rows.values()}) == 72
     for row in rows.values():
@@ -33,7 +33,7 @@ def test_every_catalogue_source_has_one_reviewed_disposition():
     assert old['canonical'] == 'pathological_thin_tube_r25'
     assert old['profile_sha256'] == new['profile_sha256']
     assert old['sha256'] != new['sha256']
-    assert rows['surface_cleft']['route'] == 'pending'
+    assert rows['surface_cleft']['route'] == 'study'
     assert (
         rows['pocket_intruder_open']['study'] == rows['pocket_intruder_sealed']['study']
     )

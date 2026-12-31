@@ -156,15 +156,15 @@ CATALOG = [
         'surface_cleft',
         lambda: syn.surface_cleft(seed=0),
         1.4,
-        'deep open concavity: characterize depth and occlusion; '
-        'distinguish a cleft from a shallow groove',
+        'deep radial cut compared with the open trench in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/surface_cleft/index.md)',
     ),
     (
         'surface_funnel',
         lambda: syn.surface_funnel(seed=0),
         1.4,
-        'inward-narrowing depression: characterize clearance gradient and '
-        'steadiness; funnel is a provisional motif',
+        'radial cut with a local widening measured in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/surface_funnel/index.md)',
     ),
     # --- batch B: average-complexity shapes (+ parametric variants) ---
     (
@@ -488,7 +488,8 @@ CATALOG = [
         'pathological_pocket_in_pocket',
         lambda: syn.pocket_in_pocket(seed=0),
         1.4,
-        'FAIL: nested pocket+sub-pocket over-segments, no hierarchy (ideal: ~2 nested)',
+        'nested well with probe-dependent access and competing cuts in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_pocket_in_pocket/index.md)',
     ),
     (
         'pathological_u_channel',
