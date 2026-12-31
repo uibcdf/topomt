@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import platform
+from contextlib import contextmanager
 from dataclasses import asdict
 from fractions import Fraction
 from hashlib import file_digest, sha256
@@ -25,6 +26,33 @@ from devtools.benchlab.wet_route_and_lineage import _restore
 from devtools.reference_validator.model import record_digest
 from topomt import pyunitwizard as puw
 from topomt.dfnd import DelaunayFlowNetwork, DFNDQuery, region_graph
+
+OWNER_SHA256 = '26806f30dd45bfe79dc81fc1f775f7597906a791f35720fbc411b044ab6fa61e'
+
+
+@contextmanager
+def _clipper(library: Path, owner_search: str | None):
+    """Limit the process-wide diagnostic switch to one isolated replay."""
+    if owner_search is None:
+        yield _load_extension(library), {}
+        return
+    if owner_search not in ('bigint', 'fixed'):
+        raise ValueError('Expected bigint or fixed for the #13 diagnostic')
+    if sha256(library.read_bytes()).hexdigest() != OWNER_SHA256:
+        raise ValueError('Unexpected T-Ruxy #13 diagnostic library digest')
+    extension = _load_extension(library)
+    counts: dict[str, list[int]] = {}
+    initial = extension.cutoff_routes()
+    extension.set_fixed_cutoff(owner_search == 'fixed')
+    try:
+        yield extension, counts
+        final = extension.cutoff_routes()
+        for j, field in enumerate(
+            ('fallback_supports', 'fixed_supports', 'fixed_candidates')
+        ):
+            counts[field] = [b[j] - a[j] for a, b in zip(initial, final, strict=True)]
+    finally:
+        extension.set_fixed_cutoff(False)
 
 
 def _public_registry_receipt(topo) -> dict:
@@ -134,15 +162,17 @@ def replay(
     *,
     probe: float | None = None,
     public_readback: bool = False,
+    owner_search: str | None = None,
 ) -> dict:
     """Collect phase times, peak process RSS and same-mesh agreement fingerprints."""
     import trux as trx
 
     original = DelaunayFlowNetwork._dry_face_edges
     builder = _dry_face_edges if reciprocal else original
-    extension = _load_extension(library)
-    if Path(extension.__file__).resolve() != library.resolve():
-        raise RuntimeError('Unexpected native library for the replay')
+    if owner_search and (provider != 'scipy' or reciprocal or not public_readback):
+        raise ValueError(
+            'The #13 replay requires SciPy, native dry order and public readback'
+        )
 
     dry_rows = []
     dry_seconds = 0.0
@@ -200,9 +230,12 @@ def replay(
             'symbolic' if case == 'separated_gates' and provider == 'trux' else 'strict'
         )
         with (
+            _clipper(library, owner_search) as (extension, routes),
             patch.object(region_graph, '_load_installed_extension', lambda: extension),
             patch.object(DelaunayFlowNetwork, '_dry_face_edges', measure_dry),
         ):
+            if Path(extension.__file__).resolve() != library.resolve():
+                raise RuntimeError('Unexpected native library for the replay')
             phases, signature = _run(
                 path,
                 provider,
@@ -215,7 +248,7 @@ def replay(
         raise RuntimeError('The ordered dry-face builder was not measured once')
     with library.open('rb') as handle:
         native_sha = file_digest(handle, 'sha256').hexdigest()
-    return dict(
+    receipt = dict(
         schema='topomt.benchlab.trux-clipper-replay/1',
         case=case,
         provider=provider,
@@ -234,6 +267,9 @@ def replay(
         ordered_dry_sha256=record_digest(dry_rows[0]),
         signature=signature,
     )
+    if owner_search:
+        receipt['owner_search'] = dict(mode=owner_search, arity=[2, 3, 4], **routes)
+    return receipt
 
 
 if __name__ == '__main__':
@@ -245,6 +281,11 @@ if __name__ == '__main__':
     parser.add_argument('--reciprocal', action='store_true')
     parser.add_argument('--probe', type=float, help='Probe radius in nm')
     parser.add_argument('--public-readback', action='store_true')
+    parser.add_argument(
+        '--owner-search',
+        choices=('bigint', 'fixed'),
+        help='Select one arm of the isolated T-Ruxy #13 diagnostic',
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a fresh output path')
@@ -255,5 +296,6 @@ if __name__ == '__main__':
         args.reciprocal,
         probe=args.probe,
         public_readback=args.public_readback,
+        owner_search=args.owner_search,
     )
     args.output.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')

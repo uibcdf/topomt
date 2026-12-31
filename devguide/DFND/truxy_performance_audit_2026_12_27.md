@@ -12,6 +12,10 @@ Direct tables can also save reconstruction work. The earlier
 [paired provider comparison](trux_current_clipper_replay_2026_12_22.md)
 measures that trade-off on 2PK4 and 5CNA.
 
+The [31 December reception](truxy_owner_receiving_2026_12_31.md)
+checks the first candidate on complete queries and isolates its cutoff
+with a single-binary pair on 5CNA.
+
 This audit uses archived inputs and isolated copies. SciPy/Qhull remains
 the reference, the T-Ruxy mesh is opt-in and none of the review patches
 are installed. The [static route](../topography_implementation_route.md)
