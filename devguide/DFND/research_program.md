@@ -93,8 +93,8 @@ measure. It can also expose a mistake in DFND.
 | Study | What would answer the question? |
 | --- | --- |
 | [#188 · Closest published counterparts](../pending_proposals/dfnd_comparable_observables.md) | Compare fit, escape and fragment-scale regions with explicit published definitions. Identify a shared capability, a lesson for TopoMT and a control that could distinguish the methods. |
-| [#189 · Six atoms and two permeable gates](../pending_proposals/dfnd_separated_gates_comparators.md) | Locate each original result relative to the known passage at 1.0 Å and complete barrier at 1.4 Å. A pocket location and a gate-to-gate path answer separate questions. |
-| [#190 · Two mouths in lysozyme](../pending_proposals/dfnd_2lyz_mouth_comparison.md) | In the frozen 2LYZ pilot, map the two OpenCASTp mouths and the single DFND opening. Independently check which passages exist under a shared exterior definition. |
+| [#189 · Six atoms and two permeable gates](../archive/dfnd_separated_gates_comparators.md) | Locate each original result relative to the known passage at 1.0 Å and complete barrier at 1.4 Å. A pocket location and a gate-to-gate path answer separate questions. |
+| [#190 · Two mouths in lysozyme](../archive/dfnd_2lyz_mouth_comparison.md) | In the frozen 2LYZ pilot, map the two OpenCASTp mouths and the single DFND opening. Independently check which passages exist under a shared exterior definition. |
 | [#191 · Fragment occupancy within a pocket](../pending_proposals/dfnd_fragment_subpocket_accessibility.md) | On held-out proteins, compare the rank of experimentally occupied subpockets with and without DFND access while keeping volume, detector score and candidates fixed. |
 | [#154 · Association between distant gates](dynamic_topology.md#association-between-distant-features) | On two separate chambers, compare access, volume and lining-atom changes under known coupled and independent motions. Use D3Pockets and Pocketron as published comparators. |
 

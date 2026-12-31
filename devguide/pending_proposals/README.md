@@ -71,17 +71,15 @@ Archive every resolved, withdrawn, or superseded report; never delete one.
 - [`topography_context_and_support.md`](topography_context_and_support.md) — [#60](https://github.com/uibcdf/topomt/issues/60) — Adopt explicit Topography analysis context and spatial support. *(partial, measured)*
 - [`track_python_matrix_evidence.md`](track_python_matrix_evidence.md) — [#16](https://github.com/uibcdf/topomt/issues/16) — Track TopoMT Python matrix evidence before a support or release claim. *(partial, measured)*
 
-### Open (24)
+### Open (22)
 
 - [`annotation_future_import_policy.md`](annotation_future_import_policy.md) — [#57](https://github.com/uibcdf/topomt/issues/57) — Decide TopoMT's future-annotation import rule for Python 3.11–3.13. *(open, inspected)*
 - [`castpfold_pending_jobs.md`](castpfold_pending_jobs.md) — [#168](https://github.com/uibcdf/topomt/issues/168) — Resolve the disposition of retained pending CASTpFold synthetic jobs without resubmitting. *(open, inspected)*
 - [`caver_tetrahedron_applicability.md`](caver_tetrahedron_applicability.md) — [#155](https://github.com/uibcdf/topomt/issues/155) — Investigate the retained CAVER four-atom failure and supported input scope. *(open, inspected)*
-- [`dfnd_2lyz_mouth_comparison.md`](dfnd_2lyz_mouth_comparison.md) — [#190](https://git.uibcdf.org/MolI/topomt/issues/190) — Locate both original 2LYZ mouths and account for their relationship to the strict DFND opening. *(open, inspected)*
 - [`dfnd_adaptive_sampling_feedback.md`](dfnd_adaptive_sampling_feedback.md) — [#193](https://git.uibcdf.org/MolI/topomt/issues/193) — Test whether a live DFND access measurement improves adaptive exploration at a fixed budget. *(open, inspected)*
 - [`dfnd_comparable_observables.md`](dfnd_comparable_observables.md) — [#188](https://git.uibcdf.org/MolI/topomt/issues/188) — Compare definitions of probe fit, escape and fragment-scale pockets against published methods. *(open, inspected)*
 - [`dfnd_fragment_subpocket_accessibility.md`](dfnd_fragment_subpocket_accessibility.md) — [#191](https://git.uibcdf.org/MolI/topomt/issues/191) — Measure the incremental value of DFND access for ranking experimentally occupied fragment subpockets. *(open, inspected)*
 - [`dfnd_probe_maximum_caliber.md`](dfnd_probe_maximum_caliber.md) — [#186](https://git.uibcdf.org/MolI/topomt/issues/186) — Validate a maximum-caliber path reweighting and determine what independent observations can constrain. *(open, inspected)*
-- [`dfnd_separated_gates_comparators.md`](dfnd_separated_gates_comparators.md) — [#189](https://git.uibcdf.org/MolI/topomt/issues/189) — Interpret two-gate synthetic outputs on independently located and certified spatial supports. *(open, inspected)*
 - [`dfnd_shared_component_edges.md`](dfnd_shared_component_edges.md) — [#181](https://git.uibcdf.org/MolI/topomt/issues/181) — Identify common atom-pair supports of wet components and determine which parts of each edge the probe can reach. *(open, inspected)*
 - [`dfnd_time_ordered_gates.md`](dfnd_time_ordered_gates.md) — [#187](https://git.uibcdf.org/MolI/topomt/issues/187) — Qualify continuous probe passage through two gates whose order of opening changes the outcome. *(open, inspected)*
 - [`docs_action_runtime_refresh.md`](docs_action_runtime_refresh.md) — [#177](https://github.com/uibcdf/topomt/issues/177) — Refresh deprecated Action runtimes in the documentation workflow at a grouped checkpoint. *(open, inspected)*

@@ -87,10 +87,14 @@ The two volumes have their respective method definitions. The archive
 records the versions and settings.
 {download}`Original outputs <artifacts/separated_gates_v1/original_runs.json>`
 
-| Probe | OpenCASTp pocket supports | Strict DFND component membership of A and C | Independently checked passage |
-| --- | --- | --- | --- |
-| 1.0 Å | A and C | One finite component | AB to BC via a continuous detour |
-| 1.4 Å | A and C | Two finite components | The plane at $x=0$ separates AB and BC |
+| Measurement | 1.0 Å | 1.4 Å |
+| --- | --- | --- |
+| OpenCASTp, either definition | Pockets on A and C | Pockets on A and C |
+| AlphaSpace2, fixed settings | Pockets on A and C | Same observation, independent of this sweep |
+| Gate-to-gate route in those pocket reports | Unreported | Unreported |
+| Historical local-capacity DFND | One wet group | One wet group |
+| Strict shared-face DFND | A and C in one finite component | A and C in two finite components |
+| Independent passage check | AB to BC via a continuous detour | The plane at $x=0$ separates AB and BC |
 
 The matched receipt locates a free DFND witness inside each original
 carrier. It records all-atom clearance of the polyline through

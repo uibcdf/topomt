@@ -1,13 +1,13 @@
 ---
 summary: Locate both original 2LYZ mouths and account for their relationship to the strict DFND opening.
 issue: https://git.uibcdf.org/MolI/topomt/issues/190
-status: open
+status: resolved
 opened: 2026-12-06
-closed:
+closed: 2026-12-31
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab]
-guard:
+guard: devtools/tests/test_matched_passage_evidence.py::test_two_lysozyme_mouths_have_an_interior_detour_and_common_hull_exit
 normative:
 blocked_by: []
 supersedes: []
@@ -82,3 +82,16 @@ hull patch. The receipt includes the colliding direct chord and the
 recovered strictly interior detour. The explanation applies to the
 archived inputs and the reported mouth counts. Broader volume or
 biological comparisons remain separate.
+
+## Resolution on 31 December 2026
+
+The [independent check](../../devtools/tests/test_matched_passage_evidence.py)
+reconstructs both source maps and radii, verifies the 1CRN void witness,
+and checks exact triangle membership on all three internal mouth carriers.
+In 2LYZ both routes end on the shared edge 368–556 of two triangles in
+opening 15. Both planes support the complete center set. The five interior
+segments pass strict all-atom clearance tests. Each vertex is strictly
+inside a tetrahedron of source centers. SciPy proposes the tetrahedra
+and rational containment and face tests establish the interior claim.
+The count difference is explained for this site. Provider accuracy in
+general and full-volume correspondence remain outside the comparison.

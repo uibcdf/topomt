@@ -270,10 +270,10 @@ memory and saved recovery separately. Compare the same answer and precision.
    fit from contacts or occupied volume in a supplied pose under
    [#39](https://git.uibcdf.org/MolI/topomt/issues/39). Compare methods at
    [equal observables](pending_proposals/dfnd_comparable_observables.md) on
-   [separated gates](pending_proposals/dfnd_separated_gates_comparators.md).
+   [separated gates](archive/dfnd_separated_gates_comparators.md).
    A pair of detected pockets by itself cannot establish or refute a detour.
 3. **After static and synthetic acceptance.** Start with the archived
-   [1CRN registration and 2LYZ mouth discrepancy](pending_proposals/dfnd_2lyz_mouth_comparison.md).
+   [1CRN registration and 2LYZ mouth discrepancy](archive/dfnd_2lyz_mouth_comparison.md).
    The later [held-out fragment study](pending_proposals/dfnd_fragment_subpocket_accessibility.md)
    tests the added value of access over volume and a detector score.
    Freeze candidates before looking at poses. A parent score alone ties

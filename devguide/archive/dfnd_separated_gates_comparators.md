@@ -1,13 +1,13 @@
 ---
 summary: Interpret two-gate synthetic outputs on independently located and certified spatial supports.
 issue: https://git.uibcdf.org/MolI/topomt/issues/189
-status: open
+status: resolved
 opened: 2026-12-06
-closed:
+closed: 2026-12-31
 severity: medium
-verification: inspected
+verification: measured
 area: [dfnd, benchlab]
-guard:
+guard: devtools/tests/test_matched_passage_evidence.py::test_two_gate_reports_and_checked_crossing_have_different_scopes
 normative:
 blocked_by: []
 supersedes: []
@@ -58,7 +58,7 @@ Neither observation diagnoses a defect in an external method.
 One existing case and its two probes suffice. Use the existing applicability
 studies for [CAVER](https://git.uibcdf.org/MolI/topomt/issues/111) and
 [MOLE](https://git.uibcdf.org/MolI/topomt/issues/112) when relevant. The
-[paired lattice study](dfnd_channel_wall_evidence.md) owns the separate
+[paired lattice study](../pending_proposals/dfnd_channel_wall_evidence.md) owns the separate
 decision about the public name of a passage.
 
 ## Acceptance criteria
@@ -78,3 +78,13 @@ It records the independently checked continuous detour at 1.0 Å and
 the complete hull separation at 1.4 Å. The AlphaSpace2 reporting filter
 and the applicability of each comparison are recorded with the original
 settings.
+
+## Resolution on 31 December 2026
+
+The [offline check](../../devtools/tests/test_matched_passage_evidence.py)
+reproduces the entire matched receipt from the original detector outputs,
+the two independent references and a fresh strict query. It preserves both
+OpenCASTp definitions at both probes and the fixed AlphaSpace2 supports.
+The observed reporting filter changes which results the user sees.
+Passage and local pocket detection remain separate observables. This
+comparison establishes no general limitation or ranking of the providers.

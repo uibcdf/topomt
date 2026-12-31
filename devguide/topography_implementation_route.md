@@ -146,14 +146,14 @@ source identities, accounting for aliases, generated controls and variants.
 Track each applicable profile through independent checks, DFND, public
 readback and installed replay. Preserve unresolved cases and their owners.
 Use [#188](pending_proposals/dfnd_comparable_observables.md)
-for definitions and [#189](pending_proposals/dfnd_separated_gates_comparators.md)
+for definitions and [#189](archive/dfnd_separated_gates_comparators.md)
 for the matched synthetic comparison. A detector's lack of a route
 output gives no evidence about whether a route exists.
 
 Extend the [molecular collection](../docs/content/benchlab/molecular/index.md)
 from the archived 1CRN spatial registration and the
 [2LYZ comparison](../docs/content/benchlab/molecular/2lyz/index.md)
-under [#190](pending_proposals/dfnd_2lyz_mouth_comparison.md). Each protein
+under [#190](archive/dfnd_2lyz_mouth_comparison.md). Each protein
 gets a study unit with frozen coordinates, preparation and source index map,
 radii, probe, exterior convention and settings. Follow the raw DFND graph
 through the public finding, support, apertures, atom roles and readback.

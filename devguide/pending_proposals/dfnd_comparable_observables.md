@@ -53,7 +53,7 @@ open question for the individual measurements above.
 ## Scope and exclusions
 
 This is a bounded review of published operations. The
-[two-gate study](dfnd_separated_gates_comparators.md) owns executed case
+[two-gate study](../archive/dfnd_separated_gates_comparators.md) owns executed case
 comparisons. New provider integrations and general novelty claims fall outside
 this review.
 

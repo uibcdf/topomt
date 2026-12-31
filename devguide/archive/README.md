@@ -5,7 +5,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (87)
+### Resolved (89)
 
 - [`ackredit_third_party_attribution.md`](ackredit_third_party_attribution.md) — [#157](https://github.com/uibcdf/topomt/issues/157) — Attribute all reached TopoMT scientific methods and third-party routes through Ackredit. *(resolved, measured)*
 - [`adopt_issue_backed_reporting_lifecycle.md`](adopt_issue_backed_reporting_lifecycle.md) — [#54](https://github.com/uibcdf/topomt/issues/54) — Adopt the MolSysSuite issue-backed reporting lifecycle in TopoMT. *(resolved, inspected)*
@@ -28,6 +28,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`closed_shell_split_study.md`](closed_shell_split_study.md) — [#144](https://github.com/uibcdf/topomt/issues/144) — Separate the closed-shell reference and native study with certified probe controls. *(resolved, measured)*
 - [`closed_shell_wall_cover.md`](closed_shell_wall_cover.md) — [#148](https://github.com/uibcdf/topomt/issues/148) — Certify the frozen closed-shell wall at the historical 0.2 angstrom probe. *(resolved, measured)*
 - [`comparative_findings_lifecycle.md`](comparative_findings_lifecycle.md) — [#153](https://github.com/uibcdf/topomt/issues/153) — Keep comparative findings current when DFND limitations are corrected. *(resolved, measured)*
+- [`dfnd_2lyz_mouth_comparison.md`](dfnd_2lyz_mouth_comparison.md) — [#190](https://git.uibcdf.org/MolI/topomt/issues/190) — Locate both original 2LYZ mouths and account for their relationship to the strict DFND opening. *(resolved, measured)*
 - [`dfnd_approach_and_presentation_audit_2026_11_09.md`](dfnd_approach_and_presentation_audit_2026_11_09.md) — [#173](https://github.com/uibcdf/topomt/issues/173) — Resolved documentary audit of the DFND theory and method presentation. *(resolved, measured)*
 - [`dfnd_changing_frames.md`](dfnd_changing_frames.md) — [#168](https://git.uibcdf.org/MolI/topomt/issues/168) — Measure strict DFND on changing crambin coordinates and verify lineage across a controlled Delaunay flip. *(resolved, measured)*
 - [`dfnd_component_side_neighbors.md`](dfnd_component_side_neighbors.md) — [#176](https://github.com/uibcdf/topomt/issues/176) — Query component-side neighbors separately from legacy residence-side filtering. *(resolved, measured)*
@@ -56,6 +57,7 @@ permanently. See [the reporting protocol](../reporting_protocol.md).
 - [`dfnd_radius_model_dispatch.md`](dfnd_radius_model_dispatch.md) — [#171](https://github.com/uibcdf/topomt/issues/171) — Register explicit DFND radius-model validation at the public dispatcher. *(resolved, reproduced)*
 - [`dfnd_repeated_geometry_work.md`](dfnd_repeated_geometry_work.md) — [#167](https://git.uibcdf.org/MolI/topomt/issues/167) — Reduce repeated geometric work in the public strict DFND query and the common substrate. *(resolved, measured)*
 - [`dfnd_scientific_documentation.md`](dfnd_scientific_documentation.md) — [#170](https://github.com/uibcdf/topomt/issues/170) — Present DFND theory and method in a dedicated public documentation section. *(resolved, measured)*
+- [`dfnd_separated_gates_comparators.md`](dfnd_separated_gates_comparators.md) — [#189](https://git.uibcdf.org/MolI/topomt/issues/189) — Interpret two-gate synthetic outputs on independently located and certified spatial supports. *(resolved, measured)*
 - [`dfnd_serial_geometry.md`](dfnd_serial_geometry.md) — [#169](https://git.uibcdf.org/MolI/topomt/issues/169) — Batch mesh diagnostics and avoid clearance evaluation for excluded residence candidates. *(resolved, measured)*
 - [`dfnd_shared_supports_workers.md`](dfnd_shared_supports_workers.md) — [#161](https://git.uibcdf.org/MolI/topomt/issues/161) — Measure single ownership of shared face and edge calculations across DFND workers. *(resolved, measured)*
 - [`dfnd_spatial_cut_intersections.md`](dfnd_spatial_cut_intersections.md) — [#164](https://git.uibcdf.org/MolI/topomt/issues/164) — Reuse exact edge intersections across facets of a single spatial power-cell cut. *(resolved, measured)*

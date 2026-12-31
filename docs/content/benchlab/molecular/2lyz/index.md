@@ -1,6 +1,6 @@
 # Two inner mouths in hen egg-white lysozyme
 
-OpenCASTp reports two mouths for one channel in archived 2LYZ.
+OpenCASTp, using its `literature` definition, reports two mouths for one channel in archived 2LYZ.
 Strict DFND locates one connected opening on the convex hull for
 the wet component at the same site. The comparison uses the same
 1,001 heavy protein atoms, with the 101 crystallographic waters
@@ -22,8 +22,12 @@ supports.
 The straight segment joining the two example witnesses collides.
 A five-segment polyline joins them strictly within the hull and
 clears every expanded atomic sphere. Independently checked
-polylines lead from each witness to the same hull patch, near
-$(17.4938,17.9507,31.9823)$ Å. The two inner surfaces and the one
+polylines lead from each witness to the same point on the hull, near
+$(17.4938,17.9507,31.9823)$ Å. The endpoint is on the shared edge
+**368–556** between two triangles of opening 15. All 1,001 centers
+lie on or to the interior side of each supporting plane. Counting
+the two incident triangles separately would count this exit twice.
+The two inner surfaces and the one
 exterior opening are compatible with this geometry. Agreement of
 the complete feature volumes remains open.
 
