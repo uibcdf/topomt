@@ -112,9 +112,13 @@ claim after longitudinal subdivision. The
 [fixed-course transfer](../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
 reproduces attributed volumes across cuts on the right-angle and
 tapered oblique cases and reads the observations from their captured
-parent. Keep the measured windows explicit and review their discovery
-and admission before making this a default query. Assess
-noncoplanar and multiple-patch cuts before changing promotion.
+parent. The [automatic follow-up](../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md)
+recovers windows with independent volume checks on both bends and
+abstains on a comparable-width transition. Its course uses a
+rectangular hull face carrying the original opening. Check the frame
+on oblique and folded supports before selecting an automatic policy
+for protein pockets. Assess noncoplanar and multiple-patch cuts before
+changing promotion.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |

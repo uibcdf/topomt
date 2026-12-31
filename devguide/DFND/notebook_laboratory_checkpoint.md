@@ -57,6 +57,19 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### Automatic windows on the two bends
+
+The [automatic window comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md)
+infers the course from a rectangular hull face carrying the mouth
+and requires agreement
+across three direction scales. Both bends recover the entire middle
+halves of the withheld prisms in both partitions. The farther narrow
+end stays outside the groove and the elbow witness remains
+unassigned. The independent transition has overlapping width and
+depth bounds. Its five isolated votes are too short to qualify a
+run. Extend the mouth frame before using the automatic route on
+a pocket whose opening needs several faces.
+
 ### Fixed-course transfer to the oblique taper
 
 The [fixed-course comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/index.md)
@@ -68,9 +81,9 @@ assigned to the cleft window, 1315.77 Å³ to the groove window and
 1464.45 Å³ left unassigned across the turn and ends. The live
 readback combines public `Topography` partition and route queries
 with trusted BenchLab observations. It preserves that evidence in
-a restored, renamed capture under pm. The proposed public shape
-reader still needs a decision on window discovery and how to
-represent incomplete or competing supports on different geometries.
+a restored, renamed capture under pm. The automatic comparison above
+subsequently qualifies window discovery on these two bends and
+abstention on the transition.
 
 ### Whole-pocket volume around the unequal-arm bend
 

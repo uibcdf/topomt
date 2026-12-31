@@ -16,6 +16,41 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Inferred windows on both bends and the ambiguous transition
+
+The [protocol](inferred_course_extent_protocol.md) was fixed at
+`c3f380c2`. The [BenchLab study](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md)
+infers its courses and keeps the three direction scales independent
+of its volume cuts. Each bend recovers the complete middle half of
+both withheld reference boxes in both layouts. Neither groove
+claims the narrow-end box, and both elbow witnesses stay unassigned.
+On the independent transition, the five agreeing cleft segments
+are isolated and each fails the minimum-length condition.
+
+| Case | Tracked receipt SHA-256 | Course and shape | Volume repartition |
+| --- | --- | ---: | ---: |
+| Right angle | `f0fce1262aec2539c8def84da7bb503df6786b9f5ced8bca92ec825fc26a2d22` | 27.10 s | 111.03 s |
+| Oblique taper | `d0b1a67d87f71bce7d504c47c40b331ad0d0b7246213aa40fa602a708bff51a0` | 57.49 s | 155.99 s |
+| Transition | `772c15e353821997c4563fb021df30297abca9177d4cd05b7f240aab8a8ce9f4` | 27.56 s | Not applicable |
+
+The executions used strict Python with SciPy/Qhull in
+`MolI_dev@3.14`, with one worker and one numerical thread per
+process. The largest peak RSS in these measurements was
+260,260 KiB. They qualify discovery on the specific planar frame
+and the tested probe, together with a geometry-specific
+abstention check.
+
+The [panel readback](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_readback_v1.json.gz)
+has SHA-256 `880cc66d7e710b9c7568380cd540bb84accd80c8a038d752d6b313476533845a`.
+It completed in 216.94 s with 326,264 KiB peak RSS. On both
+bends it reproduces the measured partition through the public
+reader and verifies routes, absolute volumes and the unresolved
+volume on the original parent. The trusted save/readback and
+rename checks preserve the evidence under pm.
+The 53 directed tests, Ruff, targeted mypy, the report indexes and
+offline comparative consistency passed. Full-suite and release
+qualification remain separate.
+
 ## Fixed-course extent on right-angle and oblique bends
 
 The [protocol](fixed_course_extent_protocol.md) was frozen in

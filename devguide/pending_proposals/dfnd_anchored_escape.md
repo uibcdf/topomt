@@ -597,6 +597,15 @@ preserve these measurements when the physical windows are fixed.
 The next contract decision is how to supply or discover windows and
 represent competing claims on the parent.
 
+The [inferred-window comparison](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md)
+now discovers qualified windows on both bends from an inset in the
+rectangular hull face carrying the opening. The volume partitions
+preserve both central reference cores and the elbow remainder. The
+comparable-width transition supplies the abstention control.
+These results qualify a restricted single-face frame. Generalize
+the frame and test competing paths and mouths before admitting
+automatic windows on protein pockets.
+
 ## Local fit, optimal escape and opening ownership on 27 December 2026
 
 The [shape and escape study](../../docs/content/benchlab/synthetic/wet_morphology_controls/shape_and_escape.md)

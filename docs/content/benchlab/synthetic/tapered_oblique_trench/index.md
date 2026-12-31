@@ -103,3 +103,12 @@ out=$(mktemp -d)
 python -m devtools.benchlab.fixed_course_extent right_angle "$out/right_angle_v1.json.gz"
 python -m devtools.benchlab.fixed_course_extent oblique "$out/oblique_v1.json.gz"
 ```
+
+The [inferred-window comparison](inferred_windows.md) holds out the
+specified windows and uses them to assess automatic recovery.
+
+```{toctree}
+:hidden:
+
+inferred_windows
+```
