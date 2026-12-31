@@ -37,6 +37,11 @@ tests, Ruff, targeted mypy, report indexes and comparative record
 consistency passed.
 Full-suite and installed-release qualification are outside this
 verification.
+The warnings-as-errors Sphinx build for `b0944c51` rendered 656 pages
+in 116.35 s with 551,676 KiB peak RSS. The offline verifier checked
+343,565 links in 49.45 s. Notebook execution was disabled. The
+study is reachable through BenchLab and its linked receipt matches
+the tracked bytes.
 
 ## Internal neck without a parallel hull face 2026-12-30
 
