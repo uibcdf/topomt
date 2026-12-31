@@ -103,9 +103,12 @@ whole features or subordinate features on unknown structures.
 The [bent and oblique transfer](../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md)
 checks local end cuts on an open bend and an inferred oblique neck
 in a modified recess. Both sides of each bend cut keep their escape.
-The recess has one independently certified enclosed descendant.
-Further delimitation must account for curved whole extent and cuts
-that lack a corresponding hull normal before changing promotion.
+Each recess has one independently certified enclosed descendant.
+In the tilted-hull control the inherited hull directions propose
+zero cuts, and the planes of Delaunay faces recover the withheld
+neck. Further delimitation must account for whole extent around
+a bend and assess noncoplanar and multiple-patch cuts before
+changing promotion.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |

@@ -57,16 +57,19 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
-### 30 December 2026 transfer to a bend and an oblique neck
+### 30 December 2026 transfer to a bend and internal necks
 
 The [transfer comparison](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md)
 uses local secants to cut the two ends of the original unequal-arm
 trench. Each cut gives two pieces that meet the same original mouth.
 The perturbed lateral recess retains one enclosed descendant at
 1.5625 Å. Inference recovers its oblique neck plane, and the base
-and enclosed volumes fall within independent bounds. The verified
-neck is parallel to a hull side. Tests of internal directions and
-curved whole-feature extents remain open.
+and enclosed volumes fall within independent bounds. The second
+recess tilts the two outside walls so the neck has no parallel
+hull face. A single plane from 56 Delaunay triangles passes the
+same section checks and recovers the withheld neck exactly. The
+next transfer should measure whole-feature extents around the
+bend and preserve competing extents if the geometry allows them.
 
 ### 30 December 2026 inferred trench ends and recesses
 

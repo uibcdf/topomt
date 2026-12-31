@@ -254,12 +254,7 @@ def _independent(original, irregular):
     return points, bounds
 
 
-def oblique_study() -> dict:
-    """Locate the detached descendant and infer the oblique neck plane."""
-    original, irregular, model = _models()
-    topo, raw, graph, opening, parent = _parent_capture(model)
-    state, registry = _state(topo, raw), topo.to_records()
-    _, directions = _opening_frame(model, graph, opening)
+def _enclosure_samples(topo, parent):
     data = topo.dfnd
     _, comp = _parent(data, parent)
     baseline = _radius_cut(data)
@@ -269,7 +264,7 @@ def oblique_study() -> dict:
         high = _radius_cut(larger.dfnd)
         lineage = _interval(high, baseline, data, 'python')
         if not lineage['regions']['complete'] or not lineage['openings']['complete']:
-            raise ArithmeticError('Incomplete inclusions in the oblique control')
+            raise ArithmeticError('Incomplete inclusions in the recess control')
         ids = {
             r['larger_id']
             for r in lineage['regions']['links']
@@ -286,17 +281,6 @@ def oblique_study() -> dict:
         )
         if closed:
             break
-    result = dict(
-        case='oblique',
-        model_sha256=model.digest,
-        state=state,
-        parent=parent.feature_id,
-        original_mouth=opening['id'],
-        samples=samples,
-    )
-    if len(closed) != 1 or not open_side:
-        return dict(result, status='unsupported_descendants')
-    (room,) = closed
     high_graph = larger.dfnd.dfn.region_graph
 
     def witnesses(regions):
@@ -306,16 +290,12 @@ def oblique_study() -> dict:
             for i in r['region_ids']
         ]
 
-    candidates = candidate_planes(
-        [a.center for a in model.atoms],
-        witnesses(open_side),
-        witnesses(closed),
-        directions,
-    )
-    if len(candidates) > 16:
-        return dict(result, status='section_budget', proposed=len(candidates))
-    base_atlas = SectionAtlas(data.network, float(model.probe))
-    high_atlas = SectionAtlas(data.network, float(probe))
+    return larger, probe, samples, closed, witnesses(open_side), witnesses(closed)
+
+
+def _qualify_candidates(model, network, probe, candidates):
+    base_atlas = SectionAtlas(network, float(model.probe))
+    high_atlas = SectionAtlas(network, float(probe))
     trials = []
     for normal, offset in candidates:
         station = point([v * offset / dot(normal, normal) for v in normal])
@@ -323,11 +303,10 @@ def oblique_study() -> dict:
             dict(normal=list(map(str, normal)), offset_nm=str(offset))
             | _qualify_plane(base_atlas, high_atlas, model, station, normal)
         )
-    result['candidates'] = trials
-    selected = [r for r in trials if r['status'] == 'candidate']
-    if len(selected) != 1:
-        return dict(result, status='unresolved_cut')
-    (plane,) = selected
+    return trials
+
+
+def _measure_extent(topo, parent, opening, larger, room, plane):
     partition = topo.get_feature_section_partition(
         parent.feature_id,
         puw.quantity(list(_point(plane['position_nm'])), 'nm'),
@@ -345,10 +324,48 @@ def oblique_study() -> dict:
         or len(distal) != 1
         or len(partition['remaining_components']) != 2
     ):
-        return dict(result, status='unresolved_base_extent')
+        return None
     initial = _sum_volumes([partition['parts'][i] for i in distal[0]['part_ids']])
     (child,) = [f for f in larger.values() if f.component_id == f'WET-{room["id"]}']
     final = _verified_bounds(larger.get_feature_center_volume(child.feature_id))
+    return initial, final, child.feature_id
+
+
+def oblique_study() -> dict:
+    """Locate the detached descendant and infer the oblique neck plane."""
+    original, irregular, model = _models()
+    topo, raw, graph, opening, parent = _parent_capture(model)
+    state, registry = _state(topo, raw), topo.to_records()
+    _, directions = _opening_frame(model, graph, opening)
+    larger, probe, samples, closed, open_points, enclosed_points = _enclosure_samples(
+        topo, parent
+    )
+    result = dict(
+        case='oblique',
+        model_sha256=model.digest,
+        state=state,
+        parent=parent.feature_id,
+        original_mouth=opening['id'],
+        samples=samples,
+    )
+    if len(closed) != 1 or not open_points:
+        return dict(result, status='unsupported_descendants')
+    (room,) = closed
+    candidates = candidate_planes(
+        [a.center for a in model.atoms], open_points, enclosed_points, directions
+    )
+    if len(candidates) > 16:
+        return dict(result, status='section_budget', proposed=len(candidates))
+    trials = _qualify_candidates(model, topo.dfnd.network, probe, candidates)
+    result['candidates'] = trials
+    selected = [r for r in trials if r['status'] == 'candidate']
+    if len(selected) != 1:
+        return dict(result, status='unresolved_cut')
+    (plane,) = selected
+    extent = _measure_extent(topo, parent, opening, larger, room, plane)
+    if extent is None:
+        return dict(result, status='unresolved_base_extent')
+    initial, final, child_id = extent
     # Read the source-derived reference only after proposing and measuring the cut.
     points, bounds = _independent(original, irregular)
     reference_position = transform(points['neck'])
@@ -359,7 +376,7 @@ def oblique_study() -> dict:
         result,
         status='measured',
         selected=plane,
-        descendant=child.feature_id,
+        descendant=child_id,
         reference_plane_matches=normal == point((-4, 3, 0))
         and dot(normal, reference_position) == F(plane['offset_nm']),
         reference_volumes_include_measurements=probe == SCALE * RADII[-1]
