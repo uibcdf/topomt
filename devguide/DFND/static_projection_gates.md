@@ -8,7 +8,7 @@ interpretations and spatial relations can be delivered publicly.
 | Capability | Verified scope | Remaining acceptance |
 | --- | --- | --- |
 | Nested wet features and motifs | The certified axial chain supplies distinct rooms, original mouths, internal portals and re-readable `part_of` relations. The nonaxial query exposes competing measured extents on its parent. | A wider unique admission rule must justify a particular nonaxial extent. Equivalent choices remain on the parent. |
-| Wet family interpretation | The [irregular transfer](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md) keeps both pieces open at each inferred end section of the bend. Delaunay faces recover the neck of a surviving recess even after both parallel hull walls are tilted away. The regular inference also covers paired equivalent recesses and terminal fit loss. | Qualify whole extent on a curved course and test cuts with several patches or without a coplanar set of supporting triangles. Resolve or retain uncertain support before assigning a whole shape or registering a child. |
+| Wet family interpretation | The [irregular transfer](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md) keeps the inferred bend ends open and recovers both oblique recess necks. The [whole-pocket bend accounting](../../docs/content/benchlab/synthetic/bent_trench_width/extent.md) locates the unassigned volume, shows an overlap after subdivision and measures a conservative margin around the elbow. | Qualify a transferable extent criterion across bends with different geometries. Test cuts with several patches or without coplanar supporting triangles. Resolve or retain uncertain support before assigning a whole shape or registering a child. |
 | Spatial support and atom roles | A certified chamber and a wet parent recover their own support, wall and contactable atoms. The new three-trench comparison checks the original IDs after a trusted save and reload. The parent and its children retain their roles under rename and unit changes in the existing guards. | Apply the checks to each newly admitted nonaxial or groove support. A site with physical wall area can be outside the support mesh. |
 | Dry relief and mixed interface | The [dry relief and interface](relief_and_interface_admission.md) checks cover an exposed cap, a buried or wet-carrier rejection, competing extents and explicitly selected participant patches on dry support. A declared association and a realized geometric patch can be read separately. The mixed local wet-wall relation preserves each wet owner's support. | Extend direction-independent relief discovery and general mixed incidence only where an independent construction warrants the new scope. Existing explicit dry and mixed registration can be qualified separately. |
 | Chemical and molecular use | The current synthetic scope covers wall grouping and weights, contacts and posed volume on identified supports. | The contribution of accessibility to observed fragment occupation belongs to the molecular phase. |
@@ -32,8 +32,12 @@ separate cut components. The recess sections recover their independent
 reference planes and volumes. The bent and irregular controls qualify
 two open end cuts and two oblique separations. The internal-neck
 control needs a mesh direction because the hull supplies no
-candidate. The next test should account for how the observed shapes
-divide the whole volume around a bend.
+candidate. The bend accounting ties one unassigned group to the
+elbow and another to each end. Agreement between two station
+sets holds within each layout, while the subdivision itself
+introduces a spurious groove claim at the narrow end. The
+margin is evidence of sensitivity on this source, and its
+transfer remains open.
 This work belongs to [#178](https://git.uibcdf.org/MolI/topomt/issues/178)
 and [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 

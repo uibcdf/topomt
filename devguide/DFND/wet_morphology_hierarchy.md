@@ -311,6 +311,17 @@ Track shape, unmeasured volume and original apertures through the
 comparison. Keep the unresolved alternatives available for the
 public reader before deciding whether they can describe a whole feature.
 
+The [whole-pocket comparison](../../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
+adds two different cuts close to the turn. Requiring every
+sampled section can still claim part of the far narrow end
+when the slab is short, and the two supports can overlap.
+Both outcomes occur with either station set. Withholding
+support in the two half-probe-radius slabs leaves disjoint
+attributions and clears the far-end claim. The reference
+prism coverage reproduces. Measure any general rule on a
+physically defined interval so changing the volume partition
+does not redefine what counts as persistent support.
+
 ## Transfer to the lateral recess
 
 The [independent lateral case](../../docs/content/benchlab/synthetic/trench_and_recess/lateral_support.md)

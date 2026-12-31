@@ -106,9 +106,11 @@ in a modified recess. Both sides of each bend cut keep their escape.
 Each recess has one independently certified enclosed descendant.
 In the tilted-hull control the inherited hull directions propose
 zero cuts, and the planes of Delaunay faces recover the withheld
-neck. Further delimitation must account for whole extent around
-a bend and assess noncoplanar and multiple-patch cuts before
-changing promotion.
+neck. The [bend volume accounting](../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
+locates the unassigned elbow and ends, and detects a spurious groove
+claim after longitudinal subdivision. Carry the guarded and unguarded
+results together into a transfer with different bend geometry. Assess
+noncoplanar and multiple-patch cuts before changing promotion.
 
 | Delivery | Evidence from source and synthetic controls | What remains before the molecular phase |
 | --- | --- | --- |

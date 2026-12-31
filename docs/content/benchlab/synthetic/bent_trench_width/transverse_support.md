@@ -85,3 +85,9 @@ python -m devtools.benchlab.bent_trench_transverse_support "$out/transverse_refi
 python -m devtools.benchlab.plot_bent_trench_transverse_support \
     "$out/transverse_refined_v1.json.gz" "$out/transverse_support.png"
 ```
+
+```{toctree}
+:hidden:
+
+extent
+```

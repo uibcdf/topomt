@@ -57,6 +57,20 @@ records the isolated eight- and ten-patch replays, the ordered section
 experiment and the next native calculation to evaluate. The default
 provider, production code and study sequence below remain unchanged.
 
+### Whole-pocket volume around the unequal-arm bend
+
+The [extent comparison](../../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
+accounts for every part of the parent. The two ends and the
+elbow have distinct unassigned groups inside the hull, all
+meeting the original mouth. Adding two cuts introduces 2.44%
+overlap and a false 7.92 Å³ groove claim at the narrow end.
+With a half-probe-radius margin around the turn, the cleft,
+groove and unassigned shares are 19.92%, 53.87% and 26.22%.
+Both reference prism coverages reproduce, and the elbow group
+grows by 82.61 Å³. The two station sets agree within each
+layout. Use a different elbow geometry to test a boundary rule
+with support defined on the physical course across layouts.
+
 ### 30 December 2026 transfer to a bend and internal necks
 
 The [transfer comparison](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md)
@@ -67,9 +81,9 @@ The perturbed lateral recess retains one enclosed descendant at
 and enclosed volumes fall within independent bounds. The second
 recess tilts the two outside walls so the neck has no parallel
 hull face. A single plane from 56 Delaunay triangles passes the
-same section checks and recovers the withheld neck exactly. The
-next transfer should measure whole-feature extents around the
-bend and preserve competing extents if the geometry allows them.
+same section checks and recovers the withheld neck exactly.
+The whole-pocket comparison above follows the separate question
+of competing shape extents around a bend.
 
 ### 30 December 2026 inferred trench ends and recesses
 

@@ -16,6 +16,28 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Whole-pocket bend extent
+
+The [protocol](bent_trench_extent_protocol.md) was frozen at
+`d8c6c307`. The [BenchLab comparison](../../docs/content/benchlab/synthetic/bent_trench_width/extent.md)
+reproduces the exact four-plane attribution. The new six-plane
+layout exposes a false 7.92 Å³ groove attribution and 2.44%
+overlap. A half-probe-radius margin removes both in this case.
+The remaining volumes preserve the original sector balance,
+opening incidence and the two independent prism fractions.
+The full volume of each cut slab lies inside its independent
+lattice bounds.
+
+The [receipt](../../docs/content/benchlab/synthetic/bent_trench_width/extent_v1.json.gz)
+has SHA-256 `65384c1106a5a2a962da84f9a03c252fa15bd8024e1a52e284d4d7ebbe463b93`.
+Two strict Python/SciPy/Qhull replays gave identical bytes.
+They took 130.41 s and 130.07 s using one worker and one numerical
+thread in `MolI_dev@3.14`, with up to 225,896 KiB RSS. The 62 directed
+tests, Ruff, targeted mypy, report indexes and comparative record
+consistency passed.
+Full-suite and installed-release qualification are outside this
+verification.
+
 ## Internal neck without a parallel hull face 2026-12-30
 
 The [internal-neck protocol](trench_internal_neck_protocol.md) was
