@@ -16,6 +16,32 @@ closed [#173](https://github.com/uibcdf/topomt/issues/173), as recorded in the
 and reader checks below remain valid within their scope; they did not exercise
 every described policy and are not exhaustive semantic qualification.
 
+## Internal neck without a parallel hull face 2026-12-30
+
+The [internal-neck protocol](trench_internal_neck_protocol.md) was
+fixed in `9c700219`. The
+[BenchLab comparison](../../docs/content/benchlab/synthetic/trench_and_recess/irregular_transfer.md#recovering-a-neck-without-a-parallel-hull-face)
+uses the same 92 witnesses for both proposal routes. Hull normals
+produce no candidates. The mesh supplies one plane from 56 distinct
+triangles, with a connected base patch and complete closure at
+1.5625 Å. The base and enclosed volumes fall within the independently
+widened bounds. The registry and the wet and dry signatures are
+checked before and after the inference.
+
+The [receipt](../../docs/content/benchlab/synthetic/trench_and_recess/internal_neck_v1.json.gz)
+has SHA-256 `43d908872a22152ea2ed98470168cc33a9e97199c6400a40b5e4722980598a3e`.
+The two strict Python/SciPy/Qhull runs matched byte for byte.
+They took 25.66 and 25.17 s with up to 217,468 KiB RSS, one worker
+and one numerical thread. Replaying the prior oblique study after
+sharing the checks reproduced its tracked bytes in 23.35 s.
+The 42 directed tests, Ruff, targeted mypy and the development
+record checks passed. The full unit suite and release matrix were
+outside this verification.
+The warnings-as-errors Sphinx build for `0a1abfc1` rendered 655 pages
+in 123.61 s and peaked at 551,008 KiB RSS. The offline verifier checked
+342,989 links in 51.38 s. Notebook execution was disabled and the
+linked download matched the tracked receipt.
+
 ## Bent and oblique transfer controls 2026-12-30
 
 The [protocol](trench_irregular_transfer_protocol.md) was fixed at
