@@ -157,6 +157,64 @@ failure and rejection of a shifted receptor. Reproduce with
 python -m pytest --receptor=llm devtools/tests/test_paired_access.py tests/test_probe_access_profile.py tests/test_dfnd_input_context.py
 ```
 
-The synthetic example is ready for the consumer. Keep #204 open for
-agreement on the molecular anchor and receipt of the paired uncut
-observations after synthetic qualification. The 3PGF outcome is unknown.
+## Deposited 3PGF control, 31 December 2026
+
+ElastNetMT selected the centroids of C1 through C5 and O5 on each
+glucose ring of D. In the deposited frame no fit is necessary.
+The [replay](../../devtools/benchlab/paired_pdb_access.py) freezes the
+input hash, label-to-author chain map, alternate A choices, ring atom
+identities and 63-atom mapping. It checks every selected atom's index,
+coordinate and radius after capture. Both centroids are **interior,
+free and open** at both radii in both complete views. The two enclosing
+intervals for local fit round to 2.531733 and 2.253787 Å and agree in
+all four captures. The paired test detects no direct obstruction by Fab
+at these two points.
+
+For an independent access check, use ElastNetMT's fixed outward directions
+and the exact binary64 inputs. For each sphere with displacement $d$ from
+the anchor and expanded radius $R$, require
+$(d\cdot d - R^2)(u\cdot u) > \max(0,d\cdot u)^2$ along direction $u$.
+This includes the ray endpoint. All eight tests passed. A free half-line
+from an interior point crosses the hull. This test does not select a
+DFND opening ID.
+
+| Full view and probe | Atoms | Capture (s) | Ring 1 / 2 (s) | Opening patches | Opening atoms | Peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [A, 1.0 Å](../evidence/paired_3pgf_v1/R1.0.jsonl) | 2,777 | 31.90 | 1.11 / 0.58 | 173 | 72 | 620,348 |
+| [A+B+C, 1.0 Å](../evidence/paired_3pgf_v1/RF1.0.jsonl) | 6,075 | 80.58 | 2.19 / 1.21 | 210 | 84 | 1,114,268 |
+| [A, 1.4 Å](../evidence/paired_3pgf_v1/R1.4.jsonl) | 2,777 | 25.67 | 1.45 / 0.58 | 167 | 72 | 574,060 |
+| [A+B+C, 1.4 Å](../evidence/paired_3pgf_v1/RF1.4.jsonl) | 6,075 | 71.56 | 2.45 / 1.13 | 191 | 83 | 1,018,176 |
+
+Within each result the two anchors share one wet component, POC-1 and
+MOU-1. Match across views by the deposited anchors. Opening membership
+changes and no opening carrier atom belongs to the 63 mapping atoms.
+The [receipt test](../../devtools/tests/test_paired_pdb_access.py)
+retains both source and local identifiers. Each run writes the point
+profiles immediately, before any optional wall computation. The point
+times exclude the independent ray check.
+
+Reproduce with [3PGF.cif](https://files.rcsb.org/download/3PGF.cif)
+and the [stock Rust companion](../../devtools/benchlab/rust_clipping/README.md).
+Run one view per process after a resource check. Use one worker and one
+numerical thread. The commands use the full geometry in each view.
+
+```bash
+python -m devtools.benchlab.paired_pdb_access 3PGF.cif R 1.4 --dry face
+python -m devtools.benchlab.paired_pdb_access 3PGF.cif RF 1.4 --dry face
+python -m devtools.benchlab.paired_pdb_access 3PGF.cif R 1.0 --dry face
+python -m devtools.benchlab.paired_pdb_access 3PGF.cif RF 1.0 --dry face
+```
+
+TopoMT `0d5ff9df`, MolSysMT `a76597dd`, Linux Python 3.14.10,
+SciPy/Qhull, `shared_faces`, `face`, hydrogen inclusion, minimum size
+zero. The stock ABI-1 companion from the same TopoMT tree was built
+offline and loaded from an isolated wheel extraction. The extension
+SHA-256 was `0cfde3b033f3dc2d751f459d6f068316e5f7b9d24d64cb4c3fcf538457d90bf4`.
+These are single observations at idle scheduling priority.
+
+Keep #204 open for the separate physical wall and participant comparison
+and the transformed structures. The optional `--walls` phase calls
+`get_feature_atom_contacts` once per distinct feature after both points.
+Its cost, the alternative dry policy and the cause of earlier timeouts
+remain unqualified. Opening carriers alone do not establish lining,
+mechanical changes or ligand passage.
