@@ -1,0 +1,131 @@
+{
+  "pathological_pocket_in_pocket": {
+    "case": "pathological_pocket_in_pocket",
+    "clipper_sha256": "28c2fcd34a28c642ea767efbfee50f4c8fa9db9e2ecd58b0c31be8f73fd8c930",
+    "face": {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 2748,
+        "components": 1,
+        "edges": 5410,
+        "graph_key": "dry-688d2924dda7e9d7c5426672e3263a4eeef535e0de84cd4080ce264360bfcf31",
+        "policy": "face",
+        "support_key": "cells-ad482a9497d28d4192b955406f058bdc5c81a026094daabb3ec7ea1910a9d99e"
+      },
+      "wet_key": "wet-0faa808715db56d346cbf304dc47f11c820d98f8633af09b9e99678d11b55220"
+    },
+    "geometry_key": "geometry-f642e281fcdb0000ac1317659e2c3a09c46642692983f2e9819873d1e3b3b1f5",
+    "nested_cuts_verified": true,
+    "packaged_pdb_count": 73,
+    "pdb_sha256": "00dab6107a6473d79236bfbb5b3cbbce665751449b3ce40257ed2e000077be14",
+    "positive_area": {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 2748,
+        "components": 1,
+        "edges": 5410,
+        "graph_key": "dry-237b1926e177920bdb69671bf985fbda6670b400340e7a995d7150b8fa21f1c6",
+        "policy": "positive_area",
+        "support_key": "cells-ad482a9497d28d4192b955406f058bdc5c81a026094daabb3ec7ea1910a9d99e"
+      },
+      "wet_key": "wet-f70b54c20e8f91fac7f5ea8def67b7e20d7017ae4ceb1a2af2f8cc969cceba91"
+    },
+    "version": "0.5.0+1379.g2323e312"
+  },
+  "surface_cleft": {
+    "case": "surface_cleft",
+    "clipper_sha256": "28c2fcd34a28c642ea767efbfee50f4c8fa9db9e2ecd58b0c31be8f73fd8c930",
+    "face": {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 7146,
+        "components": 24,
+        "edges": 10928,
+        "graph_key": "dry-4221ece93fda8747604de2fd80fae8a5eb566b2d64da6728c2c0583474743aa8",
+        "policy": "face",
+        "support_key": "cells-50b2d1d1f1fef7e7331b4cb9637fd8ebd338642cd435ab03d4407872db42a140"
+      },
+      "wet_key": "wet-b27cd607b163d4a01448bc830a552ed5b06a080a1b46bfee9a5901b381ea68de"
+    },
+    "geometry_key": "geometry-6f8a2ab6385c1dc8d6d5207fea772f25c52042ed26740182bd79ef255134ad2e",
+    "packaged_pdb_count": 73,
+    "pdb_sha256": "b0e5646de6e18cd3395b8846d1bb7ac115d7b991556de36426e349d4066101ac",
+    "positive_area": {
+      "dry": {
+        "additional_pairs": 5265,
+        "cells": 7146,
+        "components": 1,
+        "edges": 16193,
+        "graph_key": "dry-2a5b97251bd0a64c279a1ceb956e4008723f90988d9b4238f0e00aac1ce862bd",
+        "policy": "positive_area",
+        "support_key": "cells-50b2d1d1f1fef7e7331b4cb9637fd8ebd338642cd435ab03d4407872db42a140"
+      },
+      "wet_key": "wet-c1271dafb75fc3a67ef5cdb140be128747937e8517c4550a609f8a4abea90042"
+    },
+    "version": "0.5.0+1379.g2323e312"
+  },
+  "surface_funnel": {
+    "case": "surface_funnel",
+    "clipper_sha256": "28c2fcd34a28c642ea767efbfee50f4c8fa9db9e2ecd58b0c31be8f73fd8c930",
+    "face": {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 2149,
+        "components": 19,
+        "edges": 3149,
+        "graph_key": "dry-7c59e18d33b0db3d64b8b47ab358f9ddf01cd0fb5170c5e26cc05abd27ff7ed5",
+        "policy": "face",
+        "support_key": "cells-6304116bab513fb45c4de87476f37141b914b0b9b0b1f18eac6682b63c1e5d62"
+      },
+      "wet_key": "wet-ffe9c98032d6d196f3dc49e116a8a6c0ab659e02b16bf9e5522cf4a364f96dee"
+    },
+    "geometry_key": "geometry-265c6740d138c8a8cbdf38202c97700f75027df15613cdd55255c1fd7ce33004",
+    "packaged_pdb_count": 73,
+    "pdb_sha256": "d1a67f32b99fab978a1fe35def90c7a9bbef6f47e70fc3acb9d25545f9713195",
+    "positive_area": {
+      "dry": {
+        "additional_pairs": 1588,
+        "cells": 2149,
+        "components": 1,
+        "edges": 4737,
+        "graph_key": "dry-3ebaa86c2c5fb1095f8387bc135e61294772430334451b851118415c21d6bce0",
+        "policy": "positive_area",
+        "support_key": "cells-6304116bab513fb45c4de87476f37141b914b0b9b0b1f18eac6682b63c1e5d62"
+      },
+      "wet_key": "wet-f3a3b56625a6956f08aa0882666378f2ccf28fa19cab0c4e4c4bbdd97338dae8"
+    },
+    "version": "0.5.0+1379.g2323e312"
+  },
+  "surface_groove": {
+    "case": "surface_groove",
+    "clipper_sha256": "28c2fcd34a28c642ea767efbfee50f4c8fa9db9e2ecd58b0c31be8f73fd8c930",
+    "face": {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 675,
+        "components": 9,
+        "edges": 934,
+        "graph_key": "dry-4cde5df2da2b0cdcfb6832bb49608401cd937c2e8fef96447e233c7f0f9f3bc5",
+        "policy": "face",
+        "support_key": "cells-1816ad8188b63f9ddd2fb552b126c8c3477891d8ed8d965ac339faa12d672a02"
+      },
+      "wet_key": "wet-3d18736a4ea2d26de851d5b5d41eb275a60e574b080674d608bbc93176364962"
+    },
+    "geometry_key": "geometry-642ed90f9b84e03ed89b114b924a6c59484bb2fa5850d6265e8f2f7d60808f77",
+    "packaged_pdb_count": 73,
+    "pdb_sha256": "3ed2bb83a6b047b262c9f1d022547701e8b39b97657111bafd9bcb0b43530d91",
+    "positive_area": {
+      "dry": {
+        "additional_pairs": 395,
+        "cells": 675,
+        "components": 1,
+        "edges": 1329,
+        "graph_key": "dry-22f89b767614a7d0f00c97ec8ce8f8a0d812133791c57b1c20641e107da7fe4f",
+        "policy": "positive_area",
+        "support_key": "cells-1816ad8188b63f9ddd2fb552b126c8c3477891d8ed8d965ac339faa12d672a02"
+      },
+      "wet_key": "wet-42ebf5ffa87b5a7c75169348667e4e23590931ea8d4e4eabfc91d797fe40a2f1"
+    },
+    "version": "0.5.0+1379.g2323e312"
+  }
+}
