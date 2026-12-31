@@ -26,13 +26,6 @@ TETRA = 'tetrahedron_void'
 # Each remaining input has a scientific question even when another system
 # has the same nominal shape. A dry or mixed study needs its own controls.
 PENDING = {
-    'wall_sampling': (
-        'hollow_sphere_void',
-        'hollow_sphere_pocket',
-        'hollow_sphere_leaky',
-        'pathological_undersampled_sphere',
-        'two_openings_open',
-    ),
     'separation': ('onion_shells_3', 'pathological_star_void', 'two_chambers_septum'),
     'packing': (
         'swiss_cheese_sparse',

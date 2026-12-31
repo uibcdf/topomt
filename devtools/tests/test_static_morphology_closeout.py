@@ -89,6 +89,11 @@ def test_synthetic_inventory_preserves_prior_inputs_when_adding_studies():
         'surface_cleft',
         'surface_funnel',
         'pathological_pocket_in_pocket',
+        'hollow_sphere_void',
+        'hollow_sphere_pocket',
+        'hollow_sphere_leaky',
+        'pathological_undersampled_sphere',
+        'two_openings_open',
     }
     pages = {f'docs/content/benchlab/synthetic/{case}/index.md' for case in added}
     for key in ('navigable_study_indices', 'study_table_pages'):

@@ -111,27 +111,30 @@
     },
     "hollow_sphere_leaky": {
       "atoms": 89,
+      "evidence": "docs/content/benchlab/synthetic/hollow_sphere_leaky/reference_v1.json",
       "probe_A": 1.8,
       "profile_sha256": "35cce3db9265392245a187ba95667a357ea250f4e90d1f8685b02c19cf5a019c",
-      "question": "wall_sampling",
-      "route": "pending",
-      "sha256": "7261796e3268bd39d2cdb1a3fbc12c2624251feb5d4b25885fe0e5dd4806d340"
+      "route": "study",
+      "sha256": "7261796e3268bd39d2cdb1a3fbc12c2624251feb5d4b25885fe0e5dd4806d340",
+      "study": "docs/content/benchlab/synthetic/hollow_sphere_leaky/index.md"
     },
     "hollow_sphere_pocket": {
       "atoms": 96,
+      "evidence": "docs/content/benchlab/synthetic/hollow_sphere_pocket/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "50bb622ca57d8f338a002e4d21b28b628ace0cc3a391e0d3910a03c520222918",
-      "question": "wall_sampling",
-      "route": "pending",
-      "sha256": "229f18cee678230134848abd776363ad9f859738dc1b021183b87f72b707c203"
+      "route": "study",
+      "sha256": "229f18cee678230134848abd776363ad9f859738dc1b021183b87f72b707c203",
+      "study": "docs/content/benchlab/synthetic/hollow_sphere_pocket/index.md"
     },
     "hollow_sphere_void": {
       "atoms": 103,
+      "evidence": "docs/content/benchlab/synthetic/hollow_sphere_void/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "c709bffcf7ea15ed3aa9a11ac329785251048aed899394c0c342ba9a84485f11",
-      "question": "wall_sampling",
-      "route": "pending",
-      "sha256": "ad1a5cdf6fb9918b3b200da5eb2eac822b2e75d77e6af07b9d3980c6942bcf70"
+      "route": "study",
+      "sha256": "ad1a5cdf6fb9918b3b200da5eb2eac822b2e75d77e6af07b9d3980c6942bcf70",
+      "study": "docs/content/benchlab/synthetic/hollow_sphere_void/index.md"
     },
     "interface_pocket": {
       "atoms": 400,
@@ -371,11 +374,12 @@
     },
     "pathological_undersampled_sphere": {
       "atoms": 59,
+      "evidence": "docs/content/benchlab/synthetic/pathological_undersampled_sphere/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "478b4e55e49d072ff56797015239665874be6529e8fa6e3f5ad555ede933a9de",
-      "question": "wall_sampling",
-      "route": "pending",
-      "sha256": "cda468b65f46ceb8d37f3777293ccda49697fb37706a370af65963fdf64de65f"
+      "route": "study",
+      "sha256": "cda468b65f46ceb8d37f3777293ccda49697fb37706a370af65963fdf64de65f",
+      "study": "docs/content/benchlab/synthetic/pathological_undersampled_sphere/index.md"
     },
     "pocket_intruder_open": {
       "atoms": 81,
@@ -603,11 +607,12 @@
     },
     "two_openings_open": {
       "atoms": 89,
+      "evidence": "docs/content/benchlab/synthetic/two_openings_open/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "6d6529be39f500d19957e1dd9b4db3638c2843a399e16fd6200913f20765c104",
-      "question": "wall_sampling",
-      "route": "pending",
-      "sha256": "1d96ea250798d73168b846e1850ecef5403202539a9336236f925971e7a82d46"
+      "route": "study",
+      "sha256": "1d96ea250798d73168b846e1850ecef5403202539a9336236f925971e7a82d46",
+      "study": "docs/content/benchlab/synthetic/two_openings_open/index.md"
     },
     "two_openings_pinhole": {
       "atoms": 93,

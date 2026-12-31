@@ -25,9 +25,9 @@ the independently checked strict regions and openings of the frozen PDBs.
 |---|---:|---:|---|---|
 | `argon_cube.pdb` | 8 | 1.3 | 8 argon vertices of a cube with a nominal closure radius of 1.4 Å. The frozen PDB closes between 1.4005 and 1.4006 Å in [BenchLab](../../../docs/content/benchlab/synthetic/argon_cube/index.md) | 1x void |
 | `tetrahedron_void.pdb` | 4 | 1.4 | minimal 4-atom cell (sanity baseline) | (none significant) |
-| `hollow_sphere_void.pdb` | 103 | 1.4 | one enclosed void (0 mouths) | 1x void |
-| `hollow_sphere_pocket.pdb` | 96 | 1.4 | one polar opening -> pocket (1 mouth) | 1x pocket |
-| `hollow_sphere_leaky.pdb` | 89 | 1.8 | wall seals a 1.8 A probe, leaks a 1.0 A probe (sweep) | 1x void |
+| `hollow_sphere_void.pdb` | 103 | 1.4 | dense shell with a split opening at smaller probes and a sealed interior at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_void/index.md) | 1x void |
+| `hollow_sphere_pocket.pdb` | 96 | 1.4 | one polar opening at 1.4 Å and a sealed interior at 3.576223 Å in [BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_pocket/index.md) | 1x pocket |
+| `hollow_sphere_leaky.pdb` | 89 | 1.8 | 77 exits at 1.0 Å, four at 1.4 Å and a sealed interior at 1.8 Å in [BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_leaky/index.md) | 1x void |
 | `straight_tube_wide_sparse.pdb` | 77 | 1.4 | straight tube, ring radius 6 A and nominal sampling 3.5 A; characterize passage and lateral coverage independently of graph labels | 1x channel, 2x pocket |
 | `straight_tube_narrow_dense.pdb` | 81 | 1.4 | straight tube, ring radius 3.5 A and nominal sampling 2.5 A; independent BenchLab references and unresolved physical/public receiving | 1x channel, 1x pocket |
 | `dumbbell.pdb` | 94 | 1.4 | two chambers + throat: 1 void @1.4, 2 voids @2.2 (volume != connectivity) | 1x pocket, 1x void |
@@ -48,7 +48,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `flask_neck_narrow.pdb` | 94 | 1.4 | paired narrow-neck access at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_narrow/index.md) | 1x pocket, 1x void |
 | `flask_neck_wide.pdb` | 114 | 1.4 | paired wide-neck access at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/flask_neck_wide/index.md) | 2x pocket |
 | `two_openings_pinhole.pdb` | 93 | 1.4 | the off-axis mouth near the small cap is free at 1.0 Å and closes by 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/two_openings_pinhole/index.md) | 1x pocket, 2 dry bodies |
-| `two_openings_open.pdb` | 89 | 1.4 | both mouths register -> channel (2 mouths) | 1x channel, 2 dry bodies |
+| `two_openings_open.pdb` | 89 | 1.4 | two polar openings at 1.4 Å with separate closure thresholds in [BenchLab](../../../docs/content/benchlab/synthetic/two_openings_open/index.md) | 1x channel, 2 dry bodies |
 | `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers with a certified detour at 1.4 Å and separate voids at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | 2x pocket, 1x void |
 | `swiss_cheese_percolating.pdb` | 152 | 1.4 | 27 connected chamber centers with 92 or six openings, checked in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1x pocket |
 | `swiss_cheese_sparse.pdb` | 261 | 1.4 | wider-spaced voids -> partially separated cavities | 5x pocket, 1x void |
@@ -75,7 +75,7 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_jittered_cube.pdb` | 61 | 1.4 | 49 corresponding openings and a public Channel after lattice displacement in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md) | 3x pocket |
 | `pathological_two_balls.pdb` | 54 | 1.4 | inter-body gap with one connected opening in the joint center hull in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_two_balls/index.md) | 1x pocket, 2 dry bodies |
 | `pathological_parallel_plates.pdb` | 98 | 1.4 | two sampled plates with a free midplane at 0.3 Å and enclosed regions at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/parallel_plates/index.md) | 5x pocket, 4x void |
-| `pathological_undersampled_sphere.pdb` | 59 | 1.4 | FAIL: same R=10 cavity reads as channel when wall is sparsely sampled (sampling sensitivity) | 1x channel |
+| `pathological_undersampled_sphere.pdb` | 59 | 1.4 | sparse sampling leaves three verified exits at 1.4 Å on the stored shell in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_undersampled_sphere/index.md) | 1x channel |
 | `pathological_thin_tube_r20.pdb` | 24 | 1.4 | 21 hull openings at 0.05 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r20/index.md) | (none significant) |
 | `pathological_thin_tube_r25.pdb` | 30 | 1.4 | off-axis passage at 0.5 Å and full exclusion at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_thin_tube_r25/index.md) | 2x pocket |
 | `pathological_thin_tube.pdb` | 30 | 1.4 | historical alias of pathological_thin_tube_r25: identical stored coordinates, legacy PDB encoding; not an independent geometry | Historical alias; no independent run |

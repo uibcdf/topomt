@@ -58,19 +58,22 @@ CATALOG = [
         'hollow_sphere_void',
         lambda: syn.hollow_sphere(10.0, 3.5, jitter=0.1, seed=0),
         1.4,
-        'one enclosed void (0 mouths)',
+        'dense shell with a split opening at smaller probes and a sealed interior at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_void/index.md)',
     ),
     (
         'hollow_sphere_pocket',
         lambda: syn.hollow_sphere_with_opening(10.0, 3.5, 30.0, jitter=0.1, seed=0),
         1.4,
-        'one polar opening -> pocket (1 mouth)',
+        'one polar opening at 1.4 Å and a sealed interior at 3.576223 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_pocket/index.md)',
     ),
     (
         'hollow_sphere_leaky',
         lambda: syn.hollow_sphere(12.0, 4.5, jitter=0.1, seed=0),
         1.8,
-        'wall seals a 1.8 A probe, leaks a 1.0 A probe (sweep)',
+        '77 exits at 1.0 Å, four at 1.4 Å and a sealed interior at 1.8 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/hollow_sphere_leaky/index.md)',
     ),
     (
         'straight_tube_wide_sparse',
@@ -217,7 +220,8 @@ CATALOG = [
             opening1_half_angle_deg=35.0, opening2_half_angle_deg=25.0, seed=0
         ),
         1.4,
-        'both mouths register -> channel (2 mouths)',
+        'two polar openings at 1.4 Å with separate closure thresholds in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/two_openings_open/index.md)',
     ),
     # --- batch C: sophisticated / anomalous shapes (+ parametric variants) ---
     (
@@ -397,7 +401,8 @@ CATALOG = [
         'pathological_undersampled_sphere',
         lambda: syn.hollow_sphere(10.0, 4.6, jitter=0.1, seed=0),
         1.4,
-        'FAIL: same R=10 cavity reads as channel when wall is sparsely sampled (sampling sensitivity)',
+        'sparse sampling leaves three verified exits at 1.4 Å on the stored shell in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_undersampled_sphere/index.md)',
     ),
     # thin-tube radius family: same shape, behaviour changes with the radius
     (
