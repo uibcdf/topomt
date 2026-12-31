@@ -370,6 +370,36 @@ rejoining channel studies](../benchlab/synthetic/chamber_with_four_windows/joint
 show how to use the result to check a chamber boundary or rule out
 a bypass.
 
+## How much of a pocket has each local shape?
+
+Use `get_feature_shape_extents` when you have measured sections and
+identified which connected partition pieces support your local cleft or
+groove observations. Keep the partition key and the parent's spatial
+support with those observations so you can verify them on the captured
+geometry later.
+
+```python
+support = topography.get_feature_spatial_support(pocket.feature_id)
+cut = topography.get_feature_joint_partition(pocket.feature_id, sections)
+# The part IDs below come from the observations on this specific partition.
+observed_parts = {'cleft': [cleft_part_id], 'groove': [groove_part_id]}
+shapes = topography.get_feature_shape_extents(
+    pocket.feature_id, sections, observed_parts, support, cut['partition_key']
+)
+for label, piece in shapes['observations'].items():
+    print(label, piece['volume_interval'], piece['opening_ids'])
+print(shapes['competing']['volume_interval'], shapes['unassigned']['volume_interval'])
+```
+
+Each volume interval bounds space for the **center** of the probe at the
+captured radius. A part claimed by both shapes appears once in
+`competing`. Unclaimed parts appear in `unassigned`. Each group lists its
+original opening and wet-region IDs and the atom indices of the intersected
+regions' supporting tetrahedra. Use the wall or contact evaluation to find
+lining or contactable atoms for a scientific interpretation. The labels
+come from your observations. The registered parent and its family are
+preserved. [Inferred-window BenchLab study](../benchlab/synthetic/tapered_oblique_trench/inferred_windows.md)
+
 ## How much of a chamber is shared by several cuts?
 
 On the [stepped outlet](../benchlab/synthetic/chamber_with_four_windows/nonaxial_admission.md),

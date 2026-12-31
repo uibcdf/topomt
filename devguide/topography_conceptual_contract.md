@@ -402,6 +402,18 @@ establish it. Preserve peer findings or unresolved alternatives where
 the evidence cannot select a principal finding. General recognition
 of these roles remains under study.
 
+The [local shape extent reader](../docs/content/user/reading_topography.md#how-much-of-a-pocket-has-each-local-shape)
+associates declared cleft and groove observations with the current
+wet parent's measured partition and its spatial-support identity.
+Competing and unassigned pieces retain their own bounds. Part IDs are
+local to that partition. The opening IDs and support atoms refer back
+to the captured query. Support atoms identify contributing carriers.
+Physical wall area and contactability have separate evaluations.
+Whole-feature admission additionally requires one supported shape over
+the full connected extent, compatible opening and access evidence, and
+resolution of any scientifically relevant competing interpretation.
+When those requirements are open, read the observations on the parent.
+
 For example, a **chamber window** in BenchLab specifies the internal
 transition from chamber to arm. A **throat** describes narrowing.
 Assigning both roles to one support requires evidence for each.

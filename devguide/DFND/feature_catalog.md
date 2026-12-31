@@ -47,6 +47,13 @@ evaluation. Preserve the registered family. A [point-to-point route](point_passa
 and its alternative after blocking crossings are evaluations on that
 family. A successful bypass creates no new feature or mouth.
 
+The [local shape extent reader](../../docs/content/user/reading_topography.md#how-much-of-a-pocket-has-each-local-shape)
+reports verified partition pieces for two supplied shape observations.
+Competition and the unassigned remainder stay visible on the parent.
+Treat the readback as localized geometry. Whole-feature or subordinate
+registration also needs the geometric and opening evidence in the
+[wet morphology decision](wet_morphology_hierarchy.md).
+
 The [section exit query](../../docs/content/user/reading_topography.md#can-the-probe-leave-sideways)
 records sampled straight exits on an existing wet feature. The
 physical opening and the role relative to a chosen terminal pair

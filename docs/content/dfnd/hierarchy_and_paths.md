@@ -4,6 +4,13 @@ A connected region can contain several chambers and narrow internal contacts.
 DFND can describe that structure without replacing the component's primary
 support or assigning each subregion a new family.
 
+The [local shape extent reader](../user/reading_topography.md#how-much-of-a-pocket-has-each-local-shape)
+uses sections through a captured wet parent. Its intervals describe
+the pieces associated with measured shape observations, including
+competing assignments and the rest of the parent. The original wet
+regions and physical openings stay traceable across the virtual cuts.
+The extent reader preserves the parent family.
+
 ## Topological depth
 
 For a component with exterior links, boundary nodes are its nodes incident to

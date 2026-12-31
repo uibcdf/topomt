@@ -1,6 +1,7 @@
 """Check jointly blocked planar patches and their finite connected volumes."""
 
 from collections import Counter
+from dataclasses import replace
 from fractions import Fraction as F
 
 import pytest
@@ -74,6 +75,54 @@ def test_joint_query_refuses_missing_or_invalid_sections():
     for rows in ([], [(None, (1, 0, 0))], [_section((0, 0, 0), (0, 0, 0))]):
         with pytest.raises(ArgumentError, match='sections'):
             topo.get_feature_joint_partition(parent.feature_id, rows)
+
+
+def test_shape_extent_readback_keeps_competing_parts_and_source_atoms():
+    model, _, _ = fixture('rejoined')
+    topo, parent = _receive(model, 'python')
+    fid = parent.feature_id
+    cuts = [_section((0, 0, 0), (1, 0, 0))]
+    report = topo.get_feature_joint_partition(fid, cuts, include_volumes=True)
+    left, right = sorted(report['parts'])
+    support = topo.get_feature_spatial_support(fid)
+    before = topo.to_records()
+    result = topo.get_feature_shape_extents(
+        fid, cuts, {'cleft': [left], 'groove': [left]}, support, report['partition_key']
+    )
+    assert result['competing']['part_ids'] == [left]
+    assert result['unassigned']['part_ids'] == [right]
+    assert result['observations']['cleft']['part_ids'] == []
+    assert result['observations']['groove']['part_ids'] == []
+    assert set(result['competing']['support_atom_indices']) <= set(
+        topo.input_context.atom_indices
+    )
+    assert result['competing']['support_atom_indices']
+    assert result['competing']['opening_ids'] == report['parts'][left]['opening_ids']
+    assert result['competing']['region_ids'] == sorted(report['parts'][left]['regions'])
+    assert all(
+        puw.get_value(got, to_unit='nm**3') == puw.get_value(want, to_unit='nm**3')
+        for got, want in zip(
+            result['competing']['volume_interval'],
+            report['parts'][left]['volume_interval'],
+            strict=True,
+        )
+    )
+    foreign = replace(support, context=replace(support.context, source_id='other'))
+    with pytest.raises(ValueError, match='captured support'):
+        topo.get_feature_shape_extents(
+            fid,
+            cuts,
+            {'cleft': [left]},
+            foreign,
+            report['partition_key'],
+        )
+    assert topo.to_records() == before
+    with pytest.raises(ValueError, match='partition'):
+        topo.get_feature_shape_extents(fid, cuts, {'cleft': [left]}, support, 'other')
+    with pytest.raises(ValueError, match='part'):
+        topo.get_feature_shape_extents(
+            fid, cuts, {'cleft': [12345]}, support, report['partition_key']
+        )
 
 
 def test_crossing_planes_block_both_fragments_of_each_original_patch():

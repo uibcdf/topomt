@@ -549,6 +549,29 @@ class FeatureJointPartition(TypedDict):
     scientific_attribution: dict[str, Any]
 
 
+class ShapeExtentSupport(TypedDict):
+    """Measured support from one disjoint group of partition parts."""
+
+    part_ids: list[int]
+    opening_ids: list[int]
+    region_ids: list[int]
+    support_atom_indices: list[int]
+    volume_interval: tuple[Any, Any]
+
+
+class FeatureShapeExtents(TypedDict):
+    """Caller-assigned local shapes, competing claims and unassigned space."""
+
+    feature_id: FeatureID
+    spatial_support: SpatialSupport
+    partition_key: str
+    observations: dict[str, ShapeExtentSupport]
+    unassigned: ShapeExtentSupport
+    competing: ShapeExtentSupport
+    source_attribution: dict[str, Any] | None
+    scientific_attribution: dict[str, Any]
+
+
 class FeatureJunctionCandidates(TypedDict):
     """Junction hypotheses and their support on one captured strict DFN."""
 
@@ -3324,6 +3347,84 @@ class Topography(Mapping[str, BaseFeature]):
             sections,
             include_volumes,
         )
+
+    def get_feature_shape_extents(
+        self,
+        feature_id: FeatureID,
+        sections: Iterable[tuple[Any, Iterable[float]]],
+        shape_parts: Mapping[str, Iterable[int]],
+        spatial_support: SpatialSupport,
+        partition_key: str,
+    ) -> FeatureShapeExtents:
+        """Measure declared local shape extents and retain ambiguous volume.
+
+        Parameters
+        ----------
+        feature_id : str
+            Current identifier of the captured wet parent.
+        sections : iterable of pairs
+            Sections of the original `get_feature_joint_partition` query.
+        shape_parts : mapping
+            Map the supplied local labels `cleft` and `groove` to part IDs
+            from that query. Omitted IDs remain unassigned. IDs claimed by
+            both labels contribute once to the competing volume.
+        spatial_support : SpatialSupport
+            The parent's spatial reference when the observations were made.
+        partition_key : str
+            Key of the measured arrangement used to select the parts.
+
+        Returns
+        -------
+        FeatureShapeExtents
+            Exclusive observations, competing support and unassigned support,
+            each with volume, initial opening IDs and atoms supporting the
+            original intersected wet regions. The caller supplies the labels.
+
+        Raises
+        ------
+        ValueError
+            The spatial support, measured partition or part IDs differ from
+            the declared evidence.
+
+        Examples
+        --------
+        >>> support = topo.get_feature_spatial_support('POC-1')  # doctest: +SKIP
+        >>> cut = topo.get_feature_joint_partition('POC-1', sections)  # doctest: +SKIP
+        >>> evidence = {'groove': [1]}  # doctest: +SKIP
+        >>> result = topo.get_feature_shape_extents('POC-1', sections, evidence, support, cut['partition_key'])  # doctest: +SKIP
+        """
+        from topomt.dfnd.feature_shape_extent import _shape_extents, _shape_part_ids
+
+        current = self.get_feature_spatial_support(feature_id)
+        if (
+            not isinstance(current, SpatialSupport)
+            or current.kind != 'probe_center_region'
+            or current != spatial_support
+        ):
+            raise ValueError('Shape evidence belongs to a different captured support')
+        selected = _shape_part_ids(shape_parts)
+        report = self.get_feature_joint_partition(
+            feature_id, sections, include_volumes=True
+        )
+        if (
+            report['status'] == 'unavailable'
+            or not partition_key
+            or report['partition_key'] != partition_key
+        ):
+            raise ValueError('Shape evidence belongs to a different measured partition')
+        extents = _shape_extents(
+            report, getattr(self, 'dfnd').dfn.region_graph, selected
+        )
+        return {
+            'feature_id': feature_id,
+            'spatial_support': current,
+            'partition_key': partition_key,
+            'observations': extents['observations'],
+            'unassigned': extents['unassigned'],
+            'competing': extents['competing'],
+            'source_attribution': report['source_attribution'],
+            'scientific_attribution': report['scientific_attribution'],
+        }
 
     def get_feature_junction_candidates(
         self, feature_id: FeatureID
