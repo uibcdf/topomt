@@ -60,13 +60,13 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pocket_intruder_sealed.pdb` | 82 | 1.4 | one extra atom in the mouth seals it -> void (4th-atom intrusion) | 1x void |
 | `flask_cryptic.pdb` | 88 | 1.4 | a neck with a certified detour at 1.0 Å and enclosure at 1.4 Å, checked in [BenchLab](../../../docs/content/benchlab/synthetic/flask_cryptic/index.md) | 1x void |
 | `rough_surface.pdb` | 75 | 1.4 | backing-layer interstices and surface openings checked in [BenchLab](../../../docs/content/benchlab/synthetic/rough_surface/index.md) | 3x pocket, 14x void |
-| `two_blocks_fused.pdb` | 250 | 1.4 | narrow gap -> dry network bridges -> one body (interface fuses) | 5x pocket |
-| `two_blocks_interface.pdb` | 250 | 1.4 | solvent-wide gap -> two dry banks + a wet interface lined by both | 3x pocket, 2 dry bodies |
-| `two_blocks_interface_wide_gap.pdb` | 250 | 1.4 | wide solvent gap (>=3.4 A vdW clearance) -> two dry banks + a wet interface lined by both | 3x pocket, 2 dry bodies |
-| `two_blocks_interface_slabs.pdb` | 100 | 1.4 | local interface fragment: only the two facing x-layers from each block | 1x channel, 2x pocket, 2 dry bodies |
-| `three_blocks_interface.pdb` | 192 | 1.4 | three bodies in a row -> two interfaces | 2x pocket, 3 dry bodies |
-| `interface_pocket.pdb` | 400 | 1.4 | cavity at the contact plane -> buried pocket lined by both bodies | 5x pocket, 1x void |
-| `interface_pocket_open.pdb` | 396 | 1.4 | interface cavity with a mouth -> one-mouth pocket lined by both bodies | 3x pocket |
+| `two_blocks_fused.pdb` | 250 | 1.4 | a fully dry hull with one bank spanning two participants in [BenchLab](../../../docs/content/benchlab/synthetic/two_blocks_fused/index.md) | 5x pocket |
+| `two_blocks_interface.pdb` | 250 | 1.4 | one channel with 15 openings and a certified dry bridge between the blocks in [BenchLab](../../../docs/content/benchlab/synthetic/two_blocks_interface/index.md) | 3x pocket, 2 dry bodies |
+| `two_blocks_interface_wide_gap.pdb` | 250 | 1.4 | a uniformly free midplane, two dry banks and one connected opening in [BenchLab](../../../docs/content/benchlab/synthetic/two_blocks_interface_wide_gap/index.md) | 3x pocket, 2 dry bodies |
+| `two_blocks_interface_slabs.pdb` | 100 | 1.4 | 50 sites per slab, one channel with 15 openings and two dry banks in [BenchLab](../../../docs/content/benchlab/synthetic/two_blocks_interface_slabs/index.md) | 1x channel, 2x pocket, 2 dry bodies |
+| `three_blocks_interface.pdb` | 192 | 1.4 | two separate one-opening pockets and three dry banks in [BenchLab](../../../docs/content/benchlab/synthetic/three_blocks_interface/index.md) | 2x pocket, 3 dry bodies |
+| `interface_pocket.pdb` | 400 | 1.4 | an enclosed void with independently attributed wall atoms from both participants in one dry bank in [BenchLab](../../../docs/content/benchlab/synthetic/interface_pocket/index.md) | 5x pocket, 1x void |
+| `interface_pocket_open.pdb` | 396 | 1.4 | an open pocket with one mouth and independently attributed walls from both participants in one dry bank in [BenchLab](../../../docs/content/benchlab/synthetic/interface_pocket_open/index.md) | 3x pocket |
 | `three_body_junction.pdb` | 176 | 1.4 | region with certified wall contacts from all three source blocks in [BenchLab](../../../docs/content/benchlab/synthetic/three_body_junction/index.md) | 1x pocket, 2 dry bodies |
 | `pathological_deep_narrow_well.pdb` | 200 | 1.4 | FAIL: deep narrow well fragments into stacked pockets (ideal: 1 pocket) | 5x pocket |
 | `pathological_long_pore.pdb` | 160 | 1.4 | FAIL: long pore loses through-connectivity (ideal: 1 channel) | 2x pocket |
@@ -94,8 +94,8 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_packed_blob_loose.pdb` | 104 | 1.4 | one channel splits into a pocket and a void between 1.4 and 2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md) | 2x channel, 6x pocket, 4x void |
 | `packed_blob_dense.pdb` | 202 | 1.4 | one enclosed region at 1.4 Å and complete exclusion at 1.402 Å in [BenchLab](../../../docs/content/benchlab/synthetic/packed_blob_dense/index.md) | (none significant) |
 | `two_chambers_septum.pdb` | 313 | 1.4 | two enclosed chambers separated by a covered section at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/two_chambers_septum/index.md) | 5x pocket, 2x void |
-| `tetrahedron_spike.pdb` | 4 | 1.4 | convexity probe: equilateral triangular base (r=2.17) + a long axial spike at z=10 (a protrusion/knob, not a cavity); no significant wet family | (none significant) |
-| `tetrahedron_spike_2.pdb` | 4 | 1.4 | convexity probe: narrow elongated base + a slightly off-axis spike at z=10 (asymmetric protrusion variant); no significant wet family | (none significant) |
+| `tetrahedron_spike.pdb` | 4 | 1.4 | one pocket at 1.4 Å and a dry tetrahedron at 4 Å with a planar retained base in [BenchLab](../../../docs/content/benchlab/synthetic/tetrahedron_spike/index.md) | (none significant) |
+| `tetrahedron_spike_2.pdb` | 4 | 1.4 | offset tip over a planar base, one pocket at 1.4 Å and a dry tetrahedron at 4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/tetrahedron_spike_2/index.md) | (none significant) |
 
 ## Exact-model supplements
 

@@ -16,11 +16,10 @@ def test_every_catalogue_source_has_one_reviewed_disposition():
     rows = report['sources']
     assert set(rows) == {p.stem for p in CATALOG.glob('*.pdb')}
     assert Counter(r['route'] for r in rows.values()) == {
-        'study': 60,
+        'study': 69,
         'received_well': 2,
         'analytic': 1,
         'alias': 1,
-        'pending': 9,
     }
     assert len({r['profile_sha256'] for r in rows.values()}) == 72
     for row in rows.values():

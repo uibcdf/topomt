@@ -23,20 +23,8 @@ RECORD = ROOT / 'devguide/evidence/synthetic_source_profiles_v1.json'
 WELLS = ('blind_well_d8_r6', 'blind_well_d12_r6')
 CAPSULE = Path('devguide/evidence/reference_validator_larger_systems_v1')
 TETRA = 'tetrahedron_void'
-# Each remaining input has a scientific question even when another system
-# has the same nominal shape. A dry or mixed study needs its own controls.
-PENDING = {
-    'relief': ('tetrahedron_spike', 'tetrahedron_spike_2'),
-    'interfaces': (
-        'two_blocks_fused',
-        'two_blocks_interface',
-        'two_blocks_interface_slabs',
-        'two_blocks_interface_wide_gap',
-        'three_blocks_interface',
-        'interface_pocket',
-        'interface_pocket_open',
-    ),
-}
+# Group future catalogue inputs by the independent question each still needs.
+PENDING: dict[str, tuple[str, ...]] = {}
 
 
 def check_alias(raw: bytes, canonical: bytes) -> None:

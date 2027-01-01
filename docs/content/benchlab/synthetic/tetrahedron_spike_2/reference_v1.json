@@ -1,0 +1,219 @@
+{
+  "case": "tetrahedron_spike_2",
+  "cuts": [
+    {
+      "cells": 4,
+      "edges": 45,
+      "hull_sha256": "417ec5c403f356f2bbe6f32252ff255dd1d49e174d2c4149ebc2f53e77f196f1",
+      "input_box_model_sha256": "5f803274546a4b5f5c5d5048f8a93810eb48153035b8d57431db7d869465c468",
+      "landmarks": [
+        {
+          "position_nm": [
+            "-23058430092136943/1729382256910270464",
+            "0",
+            "1/2"
+          ],
+          "region": 0,
+          "state": "free"
+        }
+      ],
+      "plane_count": 4,
+      "power_proof_sha256": "0057aba1a018cce5b64af15c5456451312a3e70027162902a07cfa4e9951071e",
+      "probe_A": 1.4,
+      "probe_nm": "5044031582654955/36028797018963968",
+      "regions": [
+        {
+          "capacity_A": [
+            3.375746,
+            3.375747
+          ],
+          "hull": "boundary",
+          "openings": [
+            {
+              "capacity_A": [
+                3.375746,
+                3.375747
+              ],
+              "hull": "boundary",
+              "planes": [
+                0,
+                2,
+                3
+              ],
+              "witness_nm": [
+                "-1924814399327556528695440373335149097504396726213077/47660611320929143498666430932572380808222941879730176",
+                "-14334209380663933674162040840565198121645815900725431982231929993469/103029269464889532414022731427285874196225910857722591295244743999488",
+                "82146290139507800975892404046946057/165355962675643534602146319150471554"
+              ]
+            }
+          ],
+          "wall_sites": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "witness_nm": [
+            "-1924814399327556528695440373335149097504396726213077/47660611320929143498666430932572380808222941879730176",
+            "-14334209380663933674162040840565198121645815900725431982231929993469/103029269464889532414022731427285874196225910857722591295244743999488",
+            "82146290139507800975892404046946057/165355962675643534602146319150471554"
+          ]
+        }
+      ],
+      "separators": [],
+      "vertices": 30
+    },
+    {
+      "cells": 4,
+      "edges": 45,
+      "hull_sha256": "29c44a81fc32f83f7b8a33322e1e1e305b9afa4371112ac10fe4e6b66dd4e76e",
+      "input_box_model_sha256": "7b6d6a463f3c4b1a0fb941619ae73abc576fc58e0a07738c5559e50a3c4edc48",
+      "landmarks": [
+        {
+          "position_nm": [
+            "-23058430092136943/1729382256910270464",
+            "0",
+            "1/2"
+          ],
+          "region": null,
+          "state": "blocked"
+        }
+      ],
+      "plane_count": 4,
+      "power_proof_sha256": "a5ffbe84a6ccea1d3baf04d51bbece9284ffb941d17106d29f493a9f8cf474ae",
+      "probe_A": 4.0,
+      "probe_nm": "3602879701896397/9007199254740992",
+      "regions": [],
+      "separators": [],
+      "vertices": 30
+    }
+  ],
+  "geometry": {
+    "decimal": {
+      "base_area_nm2": "6/125",
+      "center_hull_volume_nm3": "2/125",
+      "interior_clear_at_nominal_probe": true,
+      "interior_point_nm": [
+        "-1/75",
+        "0",
+        "1/2"
+      ],
+      "projection_barycentric": [
+        "3/4",
+        "1/8",
+        "1/8"
+      ],
+      "retained_rank": 2,
+      "tip": 3,
+      "tip_height_nm": "1"
+    },
+    "received": {
+      "base_area_nm2": "31153781151208965266779819709825/649037107316853453566312041152512",
+      "center_hull_volume_nm3": "31153781151208965266779819709825/1947111321950560360698936123457536",
+      "interior_clear_at_nominal_probe": true,
+      "interior_point_nm": [
+        "-23058430092136943/1729382256910270464",
+        "0",
+        "1/2"
+      ],
+      "projection_barycentric": [
+        "34587645138205411/46116860184273880",
+        "11529215046068469/92233720368547760",
+        "11529215046068469/92233720368547760"
+      ],
+      "retained_rank": 2,
+      "tip": 3,
+      "tip_height_nm": "1"
+    }
+  },
+  "groups": [],
+  "observed": [
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 0,
+        "components": 0,
+        "edges": 0,
+        "graph_key": "dry-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "policy": "face",
+        "support_key": "cells-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hull_face_witnesses": 3,
+      "openings": 1,
+      "parents": [
+        {
+          "component_id": 1,
+          "feature_id": "POC-1",
+          "feature_type": "pocket",
+          "mouth_ids": [
+            "MOU-1"
+          ],
+          "opening_ids": [
+            1
+          ],
+          "support": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "probe_A": 1.4,
+      "public_families": {
+        "mouth": 1,
+        "pocket": 1
+      },
+      "region_witnesses": 1,
+      "regions": 1,
+      "relief": {
+        "discovery": "unsupported_geometry",
+        "dry": {
+          "additional_pairs": 0,
+          "cells": 0,
+          "components": 0,
+          "edges": 0,
+          "graph_key": "dry-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "policy": "positive_area",
+          "support_key": "cells-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explicit": "retained_reference_rank_2"
+      },
+      "wet_key": "wet-a006a5efc0bc72d00443c8ac456f234edbde56aff3287e62a4241f62aad9521a"
+    },
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 1,
+        "components": 1,
+        "edges": 0,
+        "graph_key": "dry-f5a0ddd31bf644c2d60503cc47a48ed491a7f9b7112a59db3e377efe282bc053",
+        "policy": "face",
+        "support_key": "cells-5652b46734edd3186998d563f1a403e7e854a0e8dd08ed8edfdc1d669f7e41e0"
+      },
+      "hull_face_witnesses": 0,
+      "openings": 0,
+      "parents": [],
+      "probe_A": 4.0,
+      "public_families": {},
+      "region_witnesses": 0,
+      "regions": 0,
+      "relief": {
+        "discovery": "unsupported_geometry",
+        "dry": {
+          "additional_pairs": 0,
+          "cells": 1,
+          "components": 1,
+          "edges": 0,
+          "graph_key": "dry-7962058789f75eafd812de918ab94cd33a96fe318abd194021d59ad482472a84",
+          "policy": "positive_area",
+          "support_key": "cells-5652b46734edd3186998d563f1a403e7e854a0e8dd08ed8edfdc1d669f7e41e0"
+        },
+        "explicit": "retained_reference_rank_2"
+      },
+      "wet_key": "wet-07dc3e3c9fb054834a65930d9b1f23275b2176dd32de84c36611f3420fd8d9c9"
+    }
+  ],
+  "pdb_sha256": "c6564681f33fed2d82979b2dac9aed7bfcd6b07732b3c120f649f55ea49c352e",
+  "schema": "topomt.benchlab.catalogue-relief-interfaces/1"
+}

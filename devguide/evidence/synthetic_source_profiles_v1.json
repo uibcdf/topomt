@@ -138,19 +138,21 @@
     },
     "interface_pocket": {
       "atoms": 400,
+      "evidence": "docs/content/benchlab/synthetic/interface_pocket/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "ed1b7f7d1fcbcac19646e43923f9a0bd80be9f086b1ff67350e434b0bdc0512d",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "bc4c45500d15107a0b9894107859cf62205a349bcb3e05ec90bb7f1c93ca415d"
+      "route": "study",
+      "sha256": "bc4c45500d15107a0b9894107859cf62205a349bcb3e05ec90bb7f1c93ca415d",
+      "study": "docs/content/benchlab/synthetic/interface_pocket/index.md"
     },
     "interface_pocket_open": {
       "atoms": 396,
+      "evidence": "docs/content/benchlab/synthetic/interface_pocket_open/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "94bc74cda20ec374fa5172a9940177cc13b1e1dcff12e473e2e736a7bd5649a9",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "7fd5a5699bb866204bfef15679f4f642f6783aeb3931f18a43a318f3cdf43073"
+      "route": "study",
+      "sha256": "7fd5a5699bb866204bfef15679f4f642f6783aeb3931f18a43a318f3cdf43073",
+      "study": "docs/content/benchlab/synthetic/interface_pocket_open/index.md"
     },
     "nested_spheres": {
       "atoms": 251,
@@ -522,19 +524,21 @@
     },
     "tetrahedron_spike": {
       "atoms": 4,
+      "evidence": "docs/content/benchlab/synthetic/tetrahedron_spike/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "4a41837ccc378ef620092543a3169a6e85ffa5fc37715e08dd866f429e476ba7",
-      "question": "relief",
-      "route": "pending",
-      "sha256": "e80a121b08ff0f6bd1efae692764dae4461eb02009b09d35ed68203b61794aa4"
+      "route": "study",
+      "sha256": "e80a121b08ff0f6bd1efae692764dae4461eb02009b09d35ed68203b61794aa4",
+      "study": "docs/content/benchlab/synthetic/tetrahedron_spike/index.md"
     },
     "tetrahedron_spike_2": {
       "atoms": 4,
+      "evidence": "docs/content/benchlab/synthetic/tetrahedron_spike_2/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "692af99418bd48481e305964100bfaa1cd0f891da848c3754d3d644d339656fe",
-      "question": "relief",
-      "route": "pending",
-      "sha256": "c6564681f33fed2d82979b2dac9aed7bfcd6b07732b3c120f649f55ea49c352e"
+      "route": "study",
+      "sha256": "c6564681f33fed2d82979b2dac9aed7bfcd6b07732b3c120f649f55ea49c352e",
+      "study": "docs/content/benchlab/synthetic/tetrahedron_spike_2/index.md"
     },
     "tetrahedron_void": {
       "atoms": 4,
@@ -555,11 +559,12 @@
     },
     "three_blocks_interface": {
       "atoms": 192,
+      "evidence": "docs/content/benchlab/synthetic/three_blocks_interface/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "cc87c51539fcd967efa17ef34cce2ab42edc58a45310159c283a7a8dcf67233b",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "0c95528c2334b860eeb4a8a8b4b3c9abe9afb43aefb0f7a1d436b9a9070574a8"
+      "route": "study",
+      "sha256": "0c95528c2334b860eeb4a8a8b4b3c9abe9afb43aefb0f7a1d436b9a9070574a8",
+      "study": "docs/content/benchlab/synthetic/three_blocks_interface/index.md"
     },
     "three_body_junction": {
       "atoms": 176,
@@ -572,35 +577,39 @@
     },
     "two_blocks_fused": {
       "atoms": 250,
+      "evidence": "docs/content/benchlab/synthetic/two_blocks_fused/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "13dfbcab1169e70f7fd68042facc60363ab8404f5da038baa45a074e25e1b8db",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "8801d6a874ea975d733210193aa8512e0327ef37db0da90a03c15ae11eb7a21f"
+      "route": "study",
+      "sha256": "8801d6a874ea975d733210193aa8512e0327ef37db0da90a03c15ae11eb7a21f",
+      "study": "docs/content/benchlab/synthetic/two_blocks_fused/index.md"
     },
     "two_blocks_interface": {
       "atoms": 250,
+      "evidence": "docs/content/benchlab/synthetic/two_blocks_interface/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "9e8a4d5135165696b525477a9c0367b528cef285d4d701d053f365dc6eaeea70",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "916be6a189de1e6037ed9815bfd02f190bfd3da12abfc26707e6543d054b50df"
+      "route": "study",
+      "sha256": "916be6a189de1e6037ed9815bfd02f190bfd3da12abfc26707e6543d054b50df",
+      "study": "docs/content/benchlab/synthetic/two_blocks_interface/index.md"
     },
     "two_blocks_interface_slabs": {
       "atoms": 100,
+      "evidence": "docs/content/benchlab/synthetic/two_blocks_interface_slabs/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "d679053499e3d7450369f79f738c19a0a6a2234abda1b8da88214fbcc9408460",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "d60ece8bb1dd639e124b6f1d3f06e31903e286699a35804f448aec5ce0c21726"
+      "route": "study",
+      "sha256": "d60ece8bb1dd639e124b6f1d3f06e31903e286699a35804f448aec5ce0c21726",
+      "study": "docs/content/benchlab/synthetic/two_blocks_interface_slabs/index.md"
     },
     "two_blocks_interface_wide_gap": {
       "atoms": 250,
+      "evidence": "docs/content/benchlab/synthetic/two_blocks_interface_wide_gap/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "703cc230db1afe66d4a637fdcf88060a27b0556b217be376332fe05e910faeff",
-      "question": "interfaces",
-      "route": "pending",
-      "sha256": "6b536a3e14efd555eca27202bf3b6e9f5fa19882d9c1997778ff8ba255cdb7e1"
+      "route": "study",
+      "sha256": "6b536a3e14efd555eca27202bf3b6e9f5fa19882d9c1997778ff8ba255cdb7e1",
+      "study": "docs/content/benchlab/synthetic/two_blocks_interface_wide_gap/index.md"
     },
     "two_chambers_septum": {
       "atoms": 313,

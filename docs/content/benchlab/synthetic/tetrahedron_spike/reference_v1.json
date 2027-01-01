@@ -1,0 +1,219 @@
+{
+  "case": "tetrahedron_spike",
+  "cuts": [
+    {
+      "cells": 4,
+      "edges": 48,
+      "hull_sha256": "0d7e11b08ee0d49957946795b11a31b0a48e30efcfbbafcb0536c4918259b845",
+      "input_box_model_sha256": "a66d767a407471cceef89e358ddc0cb94e0f2c8c15d9432d4d156e7f82bb73c2",
+      "landmarks": [
+        {
+          "position_nm": [
+            "0",
+            "0",
+            "1/2"
+          ],
+          "region": 0,
+          "state": "free"
+        }
+      ],
+      "plane_count": 4,
+      "power_proof_sha256": "1e96a9f0b937e48a9ba2c6bf299c0890b215c9d6793abd78e9a318349b2c8f7f",
+      "probe_A": 1.4,
+      "probe_nm": "5044031582654955/36028797018963968",
+      "regions": [
+        {
+          "capacity_A": [
+            3.355535,
+            3.355536
+          ],
+          "hull": "interior",
+          "openings": [
+            {
+              "capacity_A": [
+                3.325033,
+                3.325034
+              ],
+              "hull": "boundary",
+              "planes": [
+                0,
+                2,
+                3
+              ],
+              "witness_nm": [
+                "-42507338074319683638209358762379517482841481411141/757097881590257479596050595832141918374387519586304",
+                "0",
+                "5069905335059659303635041748158553/10506843750455428504409641163765714"
+              ]
+            }
+          ],
+          "wall_sites": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "witness_nm": [
+            "-20212869913582506686582248003/482883607843738965994571644796928",
+            "0",
+            "7421553697555526623202992902117557/15576890575604482885591488987660288"
+          ]
+        }
+      ],
+      "separators": [],
+      "vertices": 32
+    },
+    {
+      "cells": 4,
+      "edges": 48,
+      "hull_sha256": "aab22fe72ab1ce01f4fbc8729855c9d22f33a54610aebe1e63d2e4688309e5ff",
+      "input_box_model_sha256": "19c8d6630572ceab3329e96bcc0848a814e64c37544d1168f156b9fc0270b471",
+      "landmarks": [
+        {
+          "position_nm": [
+            "0",
+            "0",
+            "1/2"
+          ],
+          "region": null,
+          "state": "blocked"
+        }
+      ],
+      "plane_count": 4,
+      "power_proof_sha256": "3db54f832942aa7304e30cc819a0cc2ccfdeac9eecafac11301a86ebe2168e9c",
+      "probe_A": 4.0,
+      "probe_nm": "3602879701896397/9007199254740992",
+      "regions": [],
+      "separators": [],
+      "vertices": 32
+    }
+  ],
+  "geometry": {
+    "decimal": {
+      "base_area_nm2": "30597/500000",
+      "center_hull_volume_nm3": "10199/500000",
+      "interior_clear_at_nominal_probe": true,
+      "interior_point_nm": [
+        "0",
+        "0",
+        "1/2"
+      ],
+      "projection_barycentric": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "retained_rank": 2,
+      "tip": 3,
+      "tip_height_nm": "1"
+    },
+    "received": {
+      "base_area_nm2": "79434353490295060093745010443859/1298074214633706907132624082305024",
+      "center_hull_volume_nm3": "26478117830098353364581670147953/1298074214633706907132624082305024",
+      "interior_clear_at_nominal_probe": true,
+      "interior_point_nm": [
+        "0",
+        "0",
+        "1/2"
+      ],
+      "projection_barycentric": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "retained_rank": 2,
+      "tip": 3,
+      "tip_height_nm": "1"
+    }
+  },
+  "groups": [],
+  "observed": [
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 0,
+        "components": 0,
+        "edges": 0,
+        "graph_key": "dry-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "policy": "face",
+        "support_key": "cells-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "hull_face_witnesses": 3,
+      "openings": 1,
+      "parents": [
+        {
+          "component_id": 1,
+          "feature_id": "POC-1",
+          "feature_type": "pocket",
+          "mouth_ids": [
+            "MOU-1"
+          ],
+          "opening_ids": [
+            1
+          ],
+          "support": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "probe_A": 1.4,
+      "public_families": {
+        "mouth": 1,
+        "pocket": 1
+      },
+      "region_witnesses": 1,
+      "regions": 1,
+      "relief": {
+        "discovery": "unsupported_geometry",
+        "dry": {
+          "additional_pairs": 0,
+          "cells": 0,
+          "components": 0,
+          "edges": 0,
+          "graph_key": "dry-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "policy": "positive_area",
+          "support_key": "cells-4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explicit": "retained_reference_rank_2"
+      },
+      "wet_key": "wet-c2763312cd210f81712d3260a042e2e843714ffe137d661799a860b9b4beeb3a"
+    },
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 1,
+        "components": 1,
+        "edges": 0,
+        "graph_key": "dry-038d1ad169e5ebb1b8b5578032d5c93e64bbc59abfcf88d9a06ca771e7ea1897",
+        "policy": "face",
+        "support_key": "cells-5652b46734edd3186998d563f1a403e7e854a0e8dd08ed8edfdc1d669f7e41e0"
+      },
+      "hull_face_witnesses": 0,
+      "openings": 0,
+      "parents": [],
+      "probe_A": 4.0,
+      "public_families": {},
+      "region_witnesses": 0,
+      "regions": 0,
+      "relief": {
+        "discovery": "unsupported_geometry",
+        "dry": {
+          "additional_pairs": 0,
+          "cells": 1,
+          "components": 1,
+          "edges": 0,
+          "graph_key": "dry-633acd543cf06c0a495ea42935dec4a3e6b85b47014f3ec0320486cc1cd6c5e7",
+          "policy": "positive_area",
+          "support_key": "cells-5652b46734edd3186998d563f1a403e7e854a0e8dd08ed8edfdc1d669f7e41e0"
+        },
+        "explicit": "retained_reference_rank_2"
+      },
+      "wet_key": "wet-07dc3e3c9fb054834a65930d9b1f23275b2176dd32de84c36611f3420fd8d9c9"
+    }
+  ],
+  "pdb_sha256": "e80a121b08ff0f6bd1efae692764dae4461eb02009b09d35ed68203b61794aa4",
+  "schema": "topomt.benchlab.catalogue-relief-interfaces/1"
+}

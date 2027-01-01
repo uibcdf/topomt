@@ -24,6 +24,9 @@ probe grows.
 The [six studies of disconnected interiors](layer_comparison.md)
 show how to follow a channel into two different topographic features
 and check whether a single wet node can represent a real void.
+The [nine relief and interface studies](relief_and_interface_comparison.md)
+check when a tetrahedral tip can be measured, where a dry bridge
+coexists with wet passage and which blocks contribute to a cavity wall.
 The [strict tube comparison](tube_reference_comparison.md) checks all
 six probe settings against the independent references. The older
 `local_capacity` observations have separate limits on boundary
@@ -115,6 +118,16 @@ two_chambers_septum/index
 swiss_cheese_sparse/index
 packed_blob_dense/index
 pathological_packed_blob_loose/index
+relief_and_interface_comparison
+tetrahedron_spike/index
+tetrahedron_spike_2/index
+two_blocks_fused/index
+two_blocks_interface/index
+two_blocks_interface_slabs/index
+two_blocks_interface_wide_gap/index
+three_blocks_interface/index
+interface_pocket/index
+interface_pocket_open/index
 two_openings_pinhole/index
 void_with_island/index
 surface_depressions_with_interior_bypass/index
@@ -230,6 +243,15 @@ Volume definitions and precision <volume_measurements>
 | [Porous block](swiss_cheese_sparse/index.md) | Where do 27 nominal cut centers lead? | One channel connects 22 centers. The separate pocket contains none. |
 | [Dense packing](packed_blob_dense/index.md) | Is one wet node meaningful? | Its enclosed space disappears between 1.4 and 1.402 Å. |
 | [Loose packing](pathological_packed_blob_loose/index.md) | Which regions survive at 2 Å? | One channel leaves both a pocket and a void. |
+| [A centered tetrahedral spike](tetrahedron_spike/index.md) | Does a long axial tip give a dry relief? | One pocket at 1.4 Å, a dry cell at 4 Å and a planar retained base. |
+| [An off-center tetrahedral spike](tetrahedron_spike_2/index.md) | What changes when the tip is displaced? | Hull volume and capacity change while the one-opening result persists at 1.4 Å. |
+| [Two blocks with a fully dry gap](two_blocks_fused/index.md) | Can contact exist without probe access? | One dry bank spans two distinct participants. |
+| [A wet passage around a dry bridge](two_blocks_interface/index.md) | Can wet passage coexist with a dry bridge? | One channel with 15 openings surrounds a certified dry path. |
+| [The same gap cut down to two slabs](two_blocks_interface_slabs/index.md) | What changes when the blocks are cropped? | The same wall contribution and opening count coexist with two dry banks. |
+| [A wide gap with a free midplane](two_blocks_interface_wide_gap/index.md) | Does wider separation break the dry bridge? | The free midplane separates the banks and leaves one connected opening. |
+| [Three blocks with two separate gaps](three_blocks_interface/index.md) | Which participants line each gap? | Two pockets each have wall atoms from the middle block and one neighbor. |
+| [A buried cavity shared by two participants](interface_pocket/index.md) | Can two participants line an enclosed void? | Both contribute 24 wall atoms within one dry bank. |
+| [An open cavity shared by two participants](interface_pocket_open/index.md) | What changes when the upper path is cut? | One pocket has a single mouth and wall atoms from both blocks. |
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |

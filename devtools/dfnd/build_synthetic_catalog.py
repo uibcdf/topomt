@@ -306,43 +306,43 @@ CATALOG = [
         'two_blocks_fused',
         lambda: syn.two_blocks(gap=2.0, seed=0),
         1.4,
-        'narrow gap -> dry network bridges -> one body (interface fuses)',
+        'fully dry hull at 1.4 A with one bank spanning two participants',
     ),
     (
         'two_blocks_interface',
         lambda: syn.two_blocks(gap=5.0, seed=0),
         1.4,
-        'solvent-wide gap -> two dry banks + a wet interface lined by both',
+        'one channel with 15 openings and a checked dry bridge at 1.4 A',
     ),
     (
         'two_blocks_interface_wide_gap',
         lambda: syn.two_blocks(gap=6.3, seed=0),
         1.4,
-        'wide solvent gap (>=3.4 A vdW clearance) -> two dry banks + a wet interface lined by both',
+        'free midplane between two dry banks with one connected opening at 1.4 A',
     ),
     (
         'two_blocks_interface_slabs',
         lambda: syn.two_blocks_interface_slabs(gap=5.0, seed=0),
         1.4,
-        'local interface fragment: only the two facing x-layers from each block',
+        'two facing layers per block, with 15 openings and two dry banks at 1.4 A',
     ),
     (
         'three_blocks_interface',
         lambda: syn.three_blocks(gap=5.0, seed=0),
         1.4,
-        'three bodies in a row -> two interfaces',
+        'three blocks with two one-opening gaps and three dry banks at 1.4 A',
     ),
     (
         'interface_pocket',
         lambda: syn.interface_pocket(gap=2.0, pocket_radius=6.0, seed=0),
         1.4,
-        'cavity at the contact plane -> buried pocket lined by both bodies',
+        'enclosed cavity with walls from both participants in one dry bank at 1.4 A',
     ),
     (
         'interface_pocket_open',
         lambda: syn.interface_pocket(gap=2.0, pocket_radius=6.0, mouth=True, seed=0),
         1.4,
-        'interface cavity with a mouth -> one-mouth pocket lined by both bodies',
+        'one-mouth cavity with walls from both participants in one dry bank at 1.4 A',
     ),
     (
         'three_body_junction',
@@ -547,8 +547,7 @@ CATALOG = [
             ]
         ),
         1.4,
-        'convexity probe: equilateral triangular base (r=2.17) + a long axial spike '
-        'at z=10 (a protrusion/knob, not a cavity); no significant wet family',
+        'centered tip above a planar base, one wet region at 1.4 A and dry at 4 A',
     ),
     (
         'tetrahedron_spike_2',
@@ -561,8 +560,7 @@ CATALOG = [
             ]
         ),
         1.4,
-        'convexity probe: narrow elongated base + a slightly off-axis spike at z=10 '
-        '(asymmetric protrusion variant); no significant wet family',
+        'offset tip above a planar base, one wet region at 1.4 A and dry at 4 A',
     ),
 ]
 

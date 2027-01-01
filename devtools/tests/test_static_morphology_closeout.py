@@ -100,6 +100,15 @@ def test_synthetic_inventory_preserves_prior_inputs_when_adding_studies():
         'swiss_cheese_sparse',
         'packed_blob_dense',
         'pathological_packed_blob_loose',
+        'tetrahedron_spike',
+        'tetrahedron_spike_2',
+        'two_blocks_fused',
+        'two_blocks_interface',
+        'two_blocks_interface_slabs',
+        'two_blocks_interface_wide_gap',
+        'three_blocks_interface',
+        'interface_pocket',
+        'interface_pocket_open',
     }
     pages = {f'docs/content/benchlab/synthetic/{case}/index.md' for case in added}
     for key in ('navigable_study_indices', 'study_table_pages'):
