@@ -52,33 +52,39 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
-### Static handoff after the five spherical walls — 31 December 2026
+### Static handoff after six layered and packed systems — 31 December 2026
 
-Resume with **`onion_shells_3` at 1.4 Å**. Check the 517 stored
-sites, radial fit and possible paths between layers independently
-before interpreting the catalogue's three-void expectation. The
-single-region shell receiver does not admit this input. The original
-power-cell checker accepts at most 256 sites. A proof by smaller
-domains needs explicit overlap, seam, full coverage and all-site
-clearance checks. Keep any incomplete count unresolved. Then study
-`pathological_star_void` and `two_chambers_septum` with separate
-interior and surface witnesses. Use the
-[source queue](static_projection_gates.md#benchlab-and-catalogue-inventory)
-for the remaining systems. The [ten strategic milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
-organize the five public deliveries above. The original six geometry
-stages retain their original scope.
+Resume with **`tetrahedron_spike` and then `tetrahedron_spike_2` at
+1.4 Å**. Establish the occupied regions, faces and dry carriers for
+each four-site model independently. Removing the tip leaves a planar
+triangle. Check what the [dry relief contract](relief_and_interface_admission.md#dry-relief-evidence)
+can establish with that retained rank before interpreting an exposed
+tip as a registered protrusion. Keep the buried and wet-carrier
+controls. Then use the seven participant and interface cases in the
+[source queue](static_projection_gates.md#benchlab-and-catalogue-inventory).
+The [ten strategic milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
+organize the wider static delivery. The original six geometry stages
+retain their original scope.
 
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
-  accounts for 73 PDBs, 72 distinct profiles and 57 matches to studies.
-  The remaining 15 need scientific controls. A match establishes input
+  accounts for 73 PDBs, 72 distinct profiles and 63 matches to studies.
+  The remaining nine need scientific controls. A match establishes input
   identity. Each applicable scientific claim still needs its own check.
+* The [ten layer and packing checks](layer_controls_2026_12_31.md) cover
+  53 regions and 41 openings across eight installed results. The concentric
+  walls have eight enclosed regions. In loose packing a single channel
+  yields a pocket and a void at the larger probe. Preserve exact points
+  when identifying earlier owners. The general proof limits are unchanged.
 * The [ten shell checks](shell_controls_2026_12_31.md) pass for
   26 strict captures, including aperture splits, separate thresholds
   for closure and loss of occupancy, face-connected dry graphs and
   installed readback. At the five catalogue probes the wall and
   contactable lists agree with the exact wall sites. Tetrahedron
   support alone misses many of them. Keep detailed area and contact
-  work separate in performance measurements.
+  work separate in performance measurements. The proposed consumer
+  optimizations in [#38](https://git.uibcdf.org/MolI/topomt/issues/38#issuecomment-23871)
+  and [#198](https://git.uibcdf.org/MolI/topomt/issues/198#issuecomment-23870)
+  await independent review of full contact records and timings.
 * [AlloMT's native fpocket4 timing request #206](https://git.uibcdf.org/MolI/topomt/issues/206)
   has a frozen launch and stage journal at AlloMT `c0d09c80`.
   Treat this separately from DFND and the future protein comparison.

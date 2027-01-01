@@ -16,8 +16,9 @@ gives the probe thresholds and an executable example.
 
 These checks advance the [static handoff](../topography_implementation_route.md#ten-milestones-for-the-static-handoff).
 They complete the wall sampling group in the [catalogue queue](static_projection_gates.md#benchlab-and-catalogue-inventory).
-General shape promotion, multiple interior owners and the remaining 15
-source profiles retain separate gates.
+At this checkpoint 15 source profiles remained. The subsequent
+[multiple-interior checks](layer_controls_2026_12_31.md) cover six
+of them. General shape promotion retains its own gate.
 
 | Check | Evidence |
 | --- | --- |
@@ -71,8 +72,8 @@ and largest overall value separately. Convert the square roots minus
 *a* to outward brackets and recheck both endpoints after unit conversion.
 The last-exit threshold concerns the whole hull. The center is a
 separate point query. All occupied cuts here have one free component
-and a free origin. The first multi-component case needs explicit
-ownership and a separate witness for each region.
+and a free origin. The [multi-component receiver](../../devtools/benchlab/layer_replay.py)
+uses explicit ownership and a separate witness for each region.
 
 The boundary sweep inserts tied vertices before tied edges as the
 probe shrinks. It records net changes of count. Between selected cuts,

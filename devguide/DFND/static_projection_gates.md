@@ -87,17 +87,18 @@ Keep those execution models separate in the acceptance matrix.
   verifies the packaged PDBs separately from their scientific scope.
 * The [five spherical walls](shell_controls_2026_12_31.md) bring source
   coverage to **57 of 72**. The 26 cuts cover seal, loss of fit,
-  aperture lineage and wet and dry readback. Multi-interior ownership
-  needs new controls before extending this check to concentric shells.
-* **15 distinct profiles** need studies. The raw link scanner still
-  reports 16 unmatched files because the historical alias has no study
-  of its own. The updated site has 105 navigable indices and 95 case
+  aperture lineage and wet and dry readback.
+* The [six layer and packing cases](layer_controls_2026_12_31.md)
+  bring source coverage to **63 of 72**. The receiver checks each
+  region and opening against the complete partition, including
+  multiple simultaneous parents and cross-radius splits.
+* **Nine distinct profiles** need studies. The raw link scanner still
+  reports ten unmatched files because the historical alias has no study
+  of its own. The updated site has 111 navigable indices and 101 case
   table links, including generated controls and shared study units.
 
 | Independent question | Remaining catalogue sources |
 | --- | --- |
-| Separation and internal partitions | `onion_shells_3`, `pathological_star_void`, `two_chambers_septum` |
-| Packing | `swiss_cheese_sparse`, `packed_blob_dense`, `pathological_packed_blob_loose` |
 | Dry relief | `tetrahedron_spike`, `tetrahedron_spike_2` |
 | Participants and interfaces | `two_blocks_fused`, `two_blocks_interface`, `two_blocks_interface_slabs`, `two_blocks_interface_wide_gap`, `three_blocks_interface`, `interface_pocket`, `interface_pocket_open` |
 
