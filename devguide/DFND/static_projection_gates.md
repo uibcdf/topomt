@@ -92,15 +92,16 @@ Keep those execution models separate in the acceptance matrix.
   bring source coverage to **63 of 72**. The receiver checks each
   region and opening against the complete partition, including
   multiple simultaneous parents and cross-radius splits.
-* **Nine distinct profiles** need studies. The raw link scanner still
-  reports ten unmatched files because the historical alias has no study
-  of its own. The updated site has 111 navigable indices and 101 case
-  table links, including generated controls and shared study units.
-
-| Independent question | Remaining catalogue sources |
-| --- | --- |
-| Dry relief | `tetrahedron_spike`, `tetrahedron_spike_2` |
-| Participants and interfaces | `two_blocks_fused`, `two_blocks_interface`, `two_blocks_interface_slabs`, `two_blocks_interface_wide_gap`, `three_blocks_interface`, `interface_pocket`, `interface_pocket_open` |
+* The [two spikes and seven interfaces](catalogue_relief_interfaces_2027_01_01.md)
+  bring source coverage to **72 of 72**. The historical tube alias uses
+  the canonical argon study. The site has 120 navigable study indices
+  and 110 links in the case table.
+* The [coverage matrix](wet_feature_delivery.md#coverage-matrix)
+  still governs each observable. The spikes exercise the rank
+  requirement for the retained hull. The blocks distinguish wet
+  ownership, dry banks and declared participants. Spatial interface
+  realization requires its own support under
+  [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
 For each new study first bind the exact model and independent question,
 then check DFND, registered output and readback. Track installed-package

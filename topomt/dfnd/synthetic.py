@@ -932,9 +932,11 @@ def flat_slab(
 def two_blocks(
     gap=4.0, half=7.0, spacing=3.2, atom_radius=ARGON_VDW_RADIUS, jitter=0.1, seed=0
 ):
-    """Two solid blocks separated by a gap along x -> two bodies sharing one
-    interface. The wet layer in the gap is the wet half of the interface; each
-    block is a dry bank. ``gap`` is the spacing between the facing inner faces."""
+    """Sample two blocks across a nominal gap along x.
+
+    The coordinate bands identify the two source participants. Probe fit and
+    dry-bank connectivity depend on the sampled surfaces and the probe radius.
+    """
     block = solid_block(half, spacing)
     offset = half + gap / 2.0
     left = block + np.array([-offset, 0.0, 0.0])
@@ -982,7 +984,7 @@ def two_blocks_interface_slabs(
 def three_blocks(
     gap=4.0, half=6.0, spacing=3.2, atom_radius=ARGON_VDW_RADIUS, jitter=0.1, seed=0
 ):
-    """Three solid blocks in a row along x -> three bodies and two interfaces."""
+    """Sample three blocks and their two nominal gaps along x."""
     block = solid_block(half, spacing)
     step = 2.0 * half + gap
     blocks = [block + np.array([k * step, 0.0, 0.0]) for k in (-1, 0, 1)]
@@ -999,10 +1001,12 @@ def interface_pocket(
     jitter=0.1,
     seed=0,
 ):
-    """Two blocks in tight contact except for a spherical cavity carved out of the
-    contact plane -> a buried pocket whose lining comes from both bodies (the
-    protein-protein interface pocket). With ``mouth=True`` a channel is also bored
-    from the cavity to the +z surface, so the interface pocket gains one mouth."""
+    """Carve a spherical cut between two sampled blocks.
+
+    With ``mouth=True`` also remove sites towards the positive z surface.
+    The sampled walls and chosen probe determine the connected regions and
+    their openings.
+    """
     block = solid_block(half, spacing)
     offset = half + gap / 2.0
     left = block + np.array([-offset, 0.0, 0.0])

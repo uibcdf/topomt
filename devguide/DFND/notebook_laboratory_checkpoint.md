@@ -52,24 +52,27 @@ A separately registered child requires a supported relation under
 
 ## Where to resume implementation
 
-### Static handoff after six layered and packed systems — 31 December 2026
+### Static handoff after the synthetic catalogue — 1 January 2027
 
-Resume with **`tetrahedron_spike` and then `tetrahedron_spike_2` at
-1.4 Å**. Establish the occupied regions, faces and dry carriers for
-each four-site model independently. Removing the tip leaves a planar
-triangle. Check what the [dry relief contract](relief_and_interface_admission.md#dry-relief-evidence)
-can establish with that retained rank before interpreting an exposed
-tip as a registered protrusion. Keep the buried and wet-carrier
-controls. Then use the seven participant and interface cases in the
-[source queue](static_projection_gates.md#benchlab-and-catalogue-inventory).
-The [ten strategic milestones](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
-organize the wider static delivery. The original six geometry stages
-retain their original scope.
+All **72 distinct catalogue profiles** now have a study. The
+[static acceptance checks](static_projection_gates.md) distinguish
+input coverage from acceptance of feature shape, spatial extent,
+atom roles and chemistry. Use the
+[static handoff](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
+to review which observables transfer to the matched 1CRN, 2LYZ and
+2PK4 molecular panel under [#188](../pending_proposals/dfnd_comparable_observables.md).
+The independent controls and limits of each scientific claim
+must accompany the comparison.
 
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
-  accounts for 73 PDBs, 72 distinct profiles and 63 matches to studies.
-  The remaining nine need scientific controls. A match establishes input
-  identity. Each applicable scientific claim still needs its own check.
+  accounts for 73 PDBs and 72 distinct profiles. The historical
+  thin-tube alias uses the canonical argon study.
+* The [spikes and interfaces](catalogue_relief_interfaces_2027_01_01.md)
+  add eleven checked captures, nine wet parents and 36 openings.
+  Both spikes become dry at 4 Å with a rank-two retained base.
+  The intermediate gap has a five-cell dry bridge alongside a wet
+  channel. Each of the two cavities in a shared bank has walls from
+  both declared participants, with zero and one mouth respectively.
 * The [ten layer and packing checks](layer_controls_2026_12_31.md) cover
   53 regions and 41 openings across eight installed results. The concentric
   walls have eight enclosed regions. In loose packing a single channel

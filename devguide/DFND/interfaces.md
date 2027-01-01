@@ -28,6 +28,17 @@ stores the declaration and can register the qualified projected
 realization from this panel. The general association and interface
 contracts remain under [#38](https://git.uibcdf.org/MolI/topomt/issues/38).
 
+The [frozen catalogue panel](catalogue_relief_interfaces_2027_01_01.md)
+uses strict `shared_faces` and reports the matched participants
+separately. At 1.4 Å the full 5 Å gap has one dry bank, a
+five-cell dry bridge certified independently and one channel with
+15 openings. Cropping to the facing slabs gives two dry banks
+and preserves the same wall attribution counts. For the buried
+and open contact-plane cavities, public contact reports recover
+all the independent wall sites from both participants inside one
+dry bank. The study uses declared associations. The earlier
+bank flag described below comes from the legacy route.
+
 Design note recorded on 2026-05-22. It defines what an *interface* is in DFND,
 how it relates to the wet concavity families and the dry network, and how to
 extract it from what `get_topography` already returns. It is grounded in the

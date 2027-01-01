@@ -26,21 +26,21 @@ features. Track the evidence by family and capability in the
 
 ### Ten milestones for the static handoff
 
-**31 December 2026.** These steps organize the five deliveries above.
+**1 January 2027.** These steps organize the five deliveries above.
 Use the first eight to decide when to leave the synthetic phase. Record
 what passed, what remains ambiguous and the scope of any deferred option.
 Keep the molecular questions in steps 9 and 10 for the subsequent phase.
 
 | Step | Current evidence and next acceptance decision |
 | --- | --- |
-| 1. Reconcile BenchLab inputs | **Inventory complete.** The [source review](DFND/static_projection_gates.md#benchlab-and-catalogue-inventory) accounts for all 27 previously unmatched files. Track nine outstanding studies in step 8. |
+| 1. Reconcile BenchLab inputs | **Inventory complete.** The [source review](DFND/static_projection_gates.md#benchlab-and-catalogue-inventory) accounts for all 73 files and 72 distinct profiles. |
 | 2. Measure complex openings | [Both local paths](DFND/fold_section_protocol.md#continuous-transverse-widths) narrow continuously over twice the inset. Keep competing origins explicit and establish the wider extent across patches. |
 | 3. Distinguish whole and local shapes | [Four open depressions](DFND/depression_controls_2026_12_31.md) retain the same one-opening family. The trench differs from both radial cuts. Require independent whole-extent evidence before assigning a dominant `Groove`, `Cleft`, `Pocket` or `OpenConcavity`. |
 | 4. Delimit nested wet features | The [bowl and well](../docs/content/benchlab/synthetic/pathological_pocket_in_pocket/index.md) have two cuts with the same incidence and different volumes. Require a unique nonaxial extent, bypass control and stable parent relation before registering a child. |
 | 5. Attribute the wall and chemistry | [Four parent atom lists](DFND/depression_controls_2026_12_31.md#atoms-and-dry-connectivity) survive readback. The [five shells](DFND/shell_controls_2026_12_31.md#atoms-and-dry-support) verify exact physical wall ownership beyond tetrahedral support. Require separate support for any admitted child. Show how wall areas, contacts, missing chemistry and source identifiers affect any lining or polarity report. |
-| 6. Generalize dry and mixed features | Test an inferred relief against a buried control. Recover the physical patch, participants and wet owners at an interface where geometric banks and participants differ. |
+| 6. Generalize dry and mixed features | The [final catalogue panel](DFND/catalogue_relief_interfaces_2027_01_01.md) qualifies the rank-two spike controls, bank connectivity, participant declarations and wall attribution. Dry relief with a full-rank reference and projected mixed-interface registration retain their [dedicated controls](DFND/relief_and_interface_admission.md). Extend localized realizations on molecular coordinates under #37 and #38. |
 | 7. Review execution cost | [Independent measurements](DFND/truxy_factor_review_2026_12_31.md#fresh-process-replay) qualify #19 and #16 separately over #13 for isolated replay. Keep balanced repetition and reuse across radii under [#198](https://git.uibcdf.org/MolI/topomt/issues/198) and [#201](https://git.uibcdf.org/MolI/topomt/issues/201). Check the [contact proposal](https://git.uibcdf.org/MolI/topomt/issues/38#issuecomment-23871) independently. Preserve SciPy/Qhull as the reference. |
-| 8. Certify the static flow | The [installed depressions](DFND/depression_controls_2026_12_31.md#installed-replay) cover four inputs and two dry policies. The [installed shells](DFND/shell_controls_2026_12_31.md#installed-replay) add 26 queries with ordinary face adjacency. The [installed layered and packed systems](DFND/layer_controls_2026_12_31.md#installed-replay) add eight results with multiple owners, loss of fit and a channel split. Next check two dry relief inputs and seven interfaces. Reconcile the [matrix](DFND/wet_feature_delivery.md#coverage-matrix) with independent references, registration and persistence. |
+| 8. Certify the static flow | The [installed depressions](DFND/depression_controls_2026_12_31.md#installed-replay), [shells](DFND/shell_controls_2026_12_31.md#installed-replay), [layers and packings](DFND/layer_controls_2026_12_31.md#installed-replay) and [spikes and interfaces](DFND/catalogue_relief_interfaces_2027_01_01.md#installed-replay) exercise unique ownership, physical openings and registration through readback. Catalogue coverage is complete. Use the [matrix](DFND/wet_feature_delivery.md#coverage-matrix) to choose observables qualified for a controlled molecular transfer. |
 | 9. Compare molecular cases | Extend the 1CRN, 2LYZ and 2PK4 pilots with matched observables and original providers under [#188](pending_proposals/dfnd_comparable_observables.md). |
 | 10. Test fragment occupation | On held-out structures, measure the incremental information from accessibility over volume and detector scores under [#191](https://git.uibcdf.org/MolI/topomt/issues/191). |
 

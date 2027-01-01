@@ -62,6 +62,11 @@ query with an analytically free point strictly inside the cap.
 
 ### Directional candidate discovery
 
+The two [catalogue spikes](catalogue_relief_interfaces_2027_01_01.md#tip-geometry-and-the-retained-reference)
+exercise the rank requirement on an exposed tip. At 1.4 Å both
+support an open wet region. At 4 Å both are dry. Removing the tip
+at either radius leaves the same rank-two reference triangle.
+
 `discover_dry_reliefs` takes a positive Cartesian axis. Starting
 from the exposed center hull, identify sites on outward planes with a
 positive axial component whose projections lie strictly inside the
@@ -117,6 +122,10 @@ recover either two equivalent pairs or one pair with a measured
 unmatched cap, depending on the visibility of the steeper face.
 
 ## Molecular participants and explicit admission
+
+The [seven frozen interface controls](catalogue_relief_interfaces_2027_01_01.md#participant-walls-and-dry-bridges)
+cover split and fused banks, adjacent pairs with a common participant,
+and exact per-participant wall attribution on a void and a pocket.
 
 Call `declare_interface` with two nonempty disjoint MolSysMT
 selections. Resolve both on the retained selected frame, map them

@@ -92,15 +92,17 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 
 ---
 
-## Phase 2 — Interfaces and adversarial-but-handled (expected to PASS)
+## Phase 2 — Interfaces and adversarial cases
 
 | PDB | case | probe | check | expected |
 |---|---|---|---|---|
-| `two_blocks_fused` | two blocks, narrow gap | 1.4 | dry bodies | 1 dry body (gap fuses) |
-| `two_blocks_interface` | two blocks, solvent-wide gap | 1.4 | dry bodies + lining | 2 dry banks (>=50) + dominant wet component lined by both |
-| `three_blocks_interface` | three blocks in a row | 1.4 | dry bodies | 3 dry banks |
-| `interface_pocket` | cavity carved at the contact plane | 1.4 | lining bodies | dominant cavity lined by both bodies (minority fraction >0.3) |
-| `interface_pocket_open` | interface cavity with a mouth | 1.4 | family + lining | dominant 1-mouth pocket lined by both bodies |
+| [Fused blocks](../../docs/content/benchlab/synthetic/two_blocks_fused/index.md) | two blocks, narrow gap | 1.4 | dry bank and participants | full exclusion in one bank spanning both participants |
+| [Intermediate gap](../../docs/content/benchlab/synthetic/two_blocks_interface/index.md) | two blocks with a dry bridge | 1.4 | dry bank, apertures and lining | one dry bank and a 15-opening channel with 25 wall atoms from each participant |
+| [Cropped slabs](../../docs/content/benchlab/synthetic/two_blocks_interface_slabs/index.md) | retain two x layers per block | 1.4 | matching wet incidence and dry change | two dry banks and a 15-opening channel |
+| [Wide gap](../../docs/content/benchlab/synthetic/two_blocks_interface_wide_gap/index.md) | two blocks with a free midplane | 1.4 | dry separation and access | two dry banks and one connected opening around the gap |
+| [Three blocks](../../docs/content/benchlab/synthetic/three_blocks_interface/index.md) | three blocks in a row | 1.4 | dry banks and wall membership | three banks and two pockets each lined by one adjacent pair |
+| [Buried cavity](../../docs/content/benchlab/synthetic/interface_pocket/index.md) | cavity carved at the contact plane | 1.4 | family and exact wall attribution | one void with 24 wall atoms from each participant |
+| [Open cavity](../../docs/content/benchlab/synthetic/interface_pocket_open/index.md) | cavity with an upper cut | 1.4 | family and exact wall attribution | one pocket with 26 wall atoms from each participant |
 | [`three_body_junction`](../../docs/content/benchlab/synthetic/three_body_junction/index.md) | three blocks around a carved junction | 1.4 & 2.2 | source wall contacts and hull incidence | central region with contacts from three source blocks at both probes. Its opening count changes from ten to one. |
 | `sliver_sheet` | flat near-coplanar sheet | 1.4 | adversarial (alpha-shape trap) | no void, no significant channel (no false tunnel) |
 | `pocket_intruder_open` | sphere with a 3-atom wall mouth | 1.4 | family | dominant pocket |
