@@ -85,10 +85,10 @@ Each table is `PDB | case (what it is) | probe | check | expected`.
 | `two_openings_open` | sphere, two real openings | 1.4 | dominant family | channel, >=2 mouths |
 | [`asymmetric_dumbbell`](../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | unequal chambers and an offset throat | 1.4 & 2.2 | center-to-center connection and region membership | certified detour within one `Void` at 1.4 Å. The larger probe fits in each of two isolated `Void` regions. |
 | [`swiss_cheese_percolating`](../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | block of overlapping nominal spherical cuts | 1.4 & 2.2 | cavity connectivity and hull openings | all 27 centers in one checked region at both radii, with 92 or six openings |
-| `swiss_cheese_sparse` | block of wider-spaced carved voids | 1.4 | partial separation | partially separated (several pockets + a void) |
+| [`swiss_cheese_sparse`](../../docs/content/benchlab/synthetic/swiss_cheese_sparse/index.md) | 27 nominal cuts | 1.4 | separation and exit ownership | one nine-opening channel, one pocket and one void |
 | [`void_with_island`](../../docs/content/benchlab/synthetic/void_with_island/index.md) | hollow sphere with a central solid island | 1.4 & 2.2 | connected free regions and blocked chord | one `Void` at each probe, with a certified detour at 1.4 Å |
 | [`helical_tube`](../../docs/content/benchlab/synthetic/helical_tube/index.md) | sampled helical tube | 1.4 & 2.2 | certified end routes, turn chords and opening ownership | end-to-end passage at both probes. A separate `Pocket` and `Void` coexist with the channel at 2.2 Å. |
-| `onion_shells_3` | three concentric shells | 1.4 | void count | exactly 3 voids |
+| [`onion_shells_3`](../../docs/content/benchlab/synthetic/onion_shells_3/index.md) | three concentric walls | 1.4 | separation within each gap | one core and four plus three interlayer voids |
 
 ---
 
@@ -131,7 +131,7 @@ profiles already revisited.
 | [`pathological_thin_tube_r30`](../../docs/content/benchlab/synthetic/pathological_thin_tube_r30/index.md) | tube, radius 3.0 | 1.4 | a void interpreted as spurious | The exact input has three enclosed regions at 1.4 Å and a two-ended passage at 0.7 Å. |
 | [`pathological_oblate_void`](../../docs/content/benchlab/synthetic/oblate_void/index.md) | intended disk-shaped cut | 1.4 | 2 voids | 1 void |
 | [`pathological_conical_channel`](../../docs/content/benchlab/synthetic/conical_channel/index.md) | tapering tube intended to have two exits | 1.4 | several pockets | 1 channel |
-| `pathological_star_void` | central chamber + radial arms | 1.4 | fragments; void not dominant | 1 void |
+| [`pathological_star_void`](../../docs/content/benchlab/synthetic/pathological_star_void/index.md) | five-arm cut | 1.4 | historical dominant pocket | four enclosed regions with a blocked origin on the frozen input |
 | [`pathological_toroidal_void`](../../docs/content/benchlab/synthetic/toroidal_void/index.md) | cut intended to leave a sealed toroidal lumen | 1.4 | 2 significant voids | verify the actual regional partition and winding |
 | `pathological_pocket_in_pocket` | bowl with a deeper well in its floor | 1.4 | >=4 flat pockets | ~2 nested (hierarchy) |
 | [`pathological_u_channel`](../../docs/content/benchlab/synthetic/u_channel/index.md) | U-shaped cut intended to have two upper mouths | 1.4 | 0 channels and a void | 1 channel |
@@ -147,7 +147,7 @@ Likely fix: probe-sweep persistence + watershed merging of shallow basins.
 | [Regular lattice](../../docs/content/benchlab/synthetic/pathological_perfect_cube/index.md) and [displaced lattice](../../docs/content/benchlab/synthetic/pathological_jittered_cube/index.md) | three sampled cubic walls | 0.4 / 1.4 | different family counts at 1.4 Å | The strict partitions match their references at both probes. At 0.4 Å the 49 openings correspond and the catalog changes from `Percolating` to `Channel`. |
 | `pathological_undersampled_sphere` | sphere, sparse wall (spacing 4.6) | 1.4 | channel | void |
 | [`pathological_patchy_sphere`](../../docs/content/benchlab/synthetic/pathological_patchy_sphere/index.md) | sampled shell, one hemisphere sparse | 1.4 | open (channel) | original target was a `Void`. The exact frozen input has a connected interior and seven openings at 1.4 Å. |
-| `pathological_packed_blob_loose` | random blob, min-sep 3.8 (no cavity) | 1.4 | >=5 phantom features (~70–115/1000 atoms) | 0 |
+| [`pathological_packed_blob_loose`](../../docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md) | minimum separation 3.8 Å | 1.4 and 2.0 | ≥5 historical significant features at 1.4 Å | 31 strict parents then four, including a verified split |
 
 Also a property check (no single PDB): sweeping `hollow_sphere` wall spacing at
 fixed probe reclassifies the same cavity void→pocket→channel. Fix direction: the
@@ -179,8 +179,8 @@ documented tolerance band around the threshold instead of a hard `>=`.
 
 | PDB / system | case | probe | expected |
 |---|---|---|---|
-| `packed_blob_dense` | random blob at vdW contact (min-sep 3.0) | 1.4 | 0 significant features (clean) |
-| `two_chambers_septum` | two chambers, 1 Å septum | 1.4 | exactly 2 voids (septum holds) |
+| [`packed_blob_dense`](../../docs/content/benchlab/synthetic/packed_blob_dense/index.md) | minimum separation 3.0 Å | 1.4 and 1.402 | one enclosed region then no remaining free position |
+| [`two_chambers_septum`](../../docs/content/benchlab/synthetic/two_chambers_septum/index.md) | two cuts across a nominal 1 Å septum | 1.4 | two sealed chambers and a covered dividing plane |
 | [`thin_tube_r35`](../../docs/content/benchlab/synthetic/thin_tube_r35/index.md) | tube, radius 3.5 | 1.4 / 1.7 | One end-to-end channel at 1.4 Å and four enclosed regions at 1.7 Å |
 | epsilon stability (`hollow_sphere_leaky`) | tolerance sweep | 1.4 | same family for epsilon 1e-9 … 1e-2 |
 | extreme probes (`hollow_sphere_void`) | very large probe | 5.0 / 8.0 | void at 5.0; clean empty at 8.0 |
@@ -194,8 +194,8 @@ documented tolerance band around the threshold instead of a hard `>=`.
 3. Re-run that disease's rows: tests asserting the *wrong* behaviour will now
    fail — **update them to the corrected expectation** and move the row's "ideal"
    into "expected".
-4. Re-run Phase 1, 2 and 4 to confirm no regression (especially the false-positive
-   rate on `packed_blob_dense` and the success battery).
+4. Re-run phases 1, 2 and 4, including the verified single-node void
+   and loss of fit on `packed_blob_dense`. Keep the legacy size filter separate.
 5. Note the change in [`pathological_systems.md`](pathological_systems.md).
 
 Coverage note: every catalogued PDB appears in exactly one Phase 1/2/3/4 row;

@@ -298,12 +298,12 @@ def test_local_capacity_tapered_tube_reports_multiple_pockets():
     assert families['pocket'] >= 2
 
 
-def test_known_failure_star_void_lobes_fragment():
-    # SHOULD BE: one void (a central chamber with arms). CURRENTLY: the lobes
-    # fragment into several pockets and the void is not even the dominant domain.
+def test_local_capacity_star_cut_reports_multiple_pockets():
+    # Preserve the earlier policy on generated coordinates. The exported
+    # PDB has four independently verified closed regions at 1.4 Å.
     domains = _domains(*syn.star_void(seed=0))
     dominant = max(domains, key=lambda d: d['n_resident_nodes'])
-    assert dominant['family'] != 'void'  # lobes fragment off the core
+    assert dominant['family'] != 'void'
     assert len(_significant_pockets(domains)) >= 3
 
 
@@ -344,19 +344,16 @@ def test_robustness_thin_septum_keeps_two_voids_apart():
     assert families['void'] == 2
 
 
-def test_known_failure_loosely_packed_blob_sprays_phantom_voids():
-    # SHOULD BE: zero cavities (a solid blob has none). CURRENTLY: a loosely packed
-    # blob (gaps between atoms) sprays many phantom voids -- the false-positive rate
-    # is a steep function of packing density. This is the headline noise number.
+def test_local_capacity_loose_packing_has_several_significant_components():
+    # The absence of deliberate cuts does not establish a zero count.
+    # The frozen input has 31 verified regions at 1.4 Å.
     domains = _domains(*syn.packed_blob(12.0, 3.8, seed=0))
     significant = [d for d in domains if d['n_resident_nodes'] >= 5]
-    assert len(significant) >= 5  # phantom features (ideal: 0)
+    assert len(significant) >= 5
 
 
-def test_robustness_densely_packed_blob_has_no_phantom_features():
-    # A mechanism DFND HANDLES: at true vdW contact (atoms overlapping, like a real
-    # structure) a solid blob produces no spurious features -- the false-positive
-    # problem largely vanishes at realistic packing.
+def test_local_capacity_dense_packing_has_no_five_node_component():
+    # The strict unfiltered PDB result has a real single-node void.
     domains = _domains(*syn.packed_blob(12.0, 3.0, seed=0))
     assert [d for d in domains if d['n_resident_nodes'] >= 5] == []
 

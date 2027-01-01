@@ -318,8 +318,9 @@ def test_helical_tube_is_a_two_mouth_channel():
     assert channels[0] is max(domains, key=lambda d: d['n_resident_nodes'])
 
 
-def test_onion_shells_are_three_nested_voids():
-    # Three concentric shells -> a core void plus two shell-gap voids = three voids.
+def test_local_capacity_onion_shells_have_three_significant_voids():
+    # The five-resident cutoff belongs to this historical comparison.
+    # The unfiltered strict PDB study verifies eight enclosed regions.
     coords, radii = syn.onion_shells(radii=(18.0, 12.0, 6.0), seed=0)
     voids = [
         d

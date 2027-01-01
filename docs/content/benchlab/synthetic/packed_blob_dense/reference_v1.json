@@ -1,0 +1,196 @@
+{
+  "case": "packed_blob_dense",
+  "catalogue_positions": [
+    {
+      "capacity_A": [
+        -0.395406,
+        -0.395405
+      ],
+      "free_in_space": false,
+      "nearest_sites": [
+        129
+      ],
+      "position_nm": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "capacity_A": [
+        0.325753,
+        0.325754
+      ],
+      "free_in_space": false,
+      "nearest_sites": [
+        174
+      ],
+      "position_nm": [
+        "-1/10",
+        "3/10",
+        "1/5"
+      ]
+    }
+  ],
+  "cuts": [
+    {
+      "cells": 202,
+      "edges": 7470,
+      "hull_sha256": "56c1cf5f999c51be761c0c775d5979877b074d9515737e95b1a2330bc93635e9",
+      "input_box_model_sha256": "7a935828d5cd9acd96200718f075d6c198383121b91e1aa1d6f04ba89ac9b0b7",
+      "landmarks": [
+        {
+          "position_nm": [
+            "0",
+            "0",
+            "0"
+          ],
+          "region": null,
+          "state": "blocked"
+        },
+        {
+          "position_nm": [
+            "-1/10",
+            "3/10",
+            "1/5"
+          ],
+          "region": null,
+          "state": "blocked"
+        }
+      ],
+      "plane_count": 158,
+      "power_proof_sha256": "5311bbafa76ec8f820aea6d258aab1020470f806e3dac9d5e3627c7c560b12e5",
+      "probe_A": 1.4,
+      "probe_nm": "5044031582654955/36028797018963968",
+      "regions": [
+        {
+          "capacity_A": [
+            1.401859,
+            1.40186
+          ],
+          "hull": "interior",
+          "openings": [],
+          "wall_sites": [
+            53,
+            73,
+            172,
+            184
+          ],
+          "witness_nm": [
+            "-8668880492495780216888757584022590943337255938676006204440187007/16256607187623614348886651674390968391105255060450505856907214848",
+            "-290205754752794839715112404805477457893207592397049745539984197/855610904611769176257192193388998336373960792655289781942484992",
+            "-17302120791903883760961873466150587810424267224472963771773960671/32513214375247228697773303348781936782210510120901011713814429696"
+          ]
+        }
+      ],
+      "separators": [],
+      "vertices": 4903
+    },
+    {
+      "cells": 202,
+      "edges": 7470,
+      "hull_sha256": "e08ef07746b94b2ef84bfbbbcdfbf65c70cd78fc979e25a15901a54a4de06618",
+      "input_box_model_sha256": "e1f76c2d8f222535c8b38fbd2e9108f098aa7696eadaa72a4b8c05bdd9ebe97a",
+      "landmarks": [
+        {
+          "position_nm": [
+            "0",
+            "0",
+            "0"
+          ],
+          "region": null,
+          "state": "blocked"
+        },
+        {
+          "position_nm": [
+            "-1/10",
+            "3/10",
+            "1/5"
+          ],
+          "region": null,
+          "state": "blocked"
+        }
+      ],
+      "plane_count": 158,
+      "power_proof_sha256": "dc84b01eb8aecdf3ede2bd92faa068f03077fa4dd93e286840b60ab6c480f737",
+      "probe_A": 1.402,
+      "probe_nm": "1262809335514687/9007199254740992",
+      "regions": [],
+      "separators": [],
+      "vertices": 4903
+    }
+  ],
+  "hull_budget": {
+    "max_centers": 520,
+    "max_facets": 192,
+    "max_plane_triples": 1200000,
+    "max_triangular_facets": 680
+  },
+  "observed": [
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 1004,
+        "components": 1,
+        "edges": 1927,
+        "graph_key": "dry-0dfd6c090362125dd6924a2a5e9a8a90bc925fa2039b7e101c04951b815f77cd",
+        "policy": "face",
+        "support_key": "cells-00f6b730173da5b80ea2afa70d86c23df796ff59766a1fe6e2fb41840ec54912"
+      },
+      "hull_face_witnesses": 0,
+      "openings": 0,
+      "parents": [
+        {
+          "component_id": 1,
+          "feature_id": "VOI-1",
+          "feature_type": "void",
+          "mouth_ids": [],
+          "opening_ids": [],
+          "support": [
+            53,
+            73,
+            172,
+            184
+          ]
+        }
+      ],
+      "probe_A": 1.4,
+      "public_families": {
+        "void": 1
+      },
+      "region_witnesses": 1,
+      "regions": 1,
+      "wet_key": "wet-83f3c69b5b912103d79906c63bbd339da72e03682db968d4e6c9992a5c2f8e81"
+    },
+    {
+      "dry": {
+        "additional_pairs": 0,
+        "cells": 1005,
+        "components": 1,
+        "edges": 1931,
+        "graph_key": "dry-ebe00cf50eb7a84a435a98ef372e071b5bdb642d0e09eb84330e0dab63c8615a",
+        "policy": "face",
+        "support_key": "cells-1c0db67b6737fdd8cbf401688703a85da2c812c01b0949cccfa0699de8eed814"
+      },
+      "hull_face_witnesses": 0,
+      "openings": 0,
+      "parents": [],
+      "probe_A": 1.402,
+      "public_families": {},
+      "region_witnesses": 0,
+      "regions": 0,
+      "wet_key": "wet-07dc3e3c9fb054834a65930d9b1f23275b2176dd32de84c36611f3420fd8d9c9"
+    }
+  ],
+  "pdb_sha256": "f2295a5c8fb56800fe4f1cf2a1fe4f2184d00b5f12d90b4c364e6927a0ce3c04",
+  "power_budget": {
+    "max_atoms": 520,
+    "max_clip_steps": 640000,
+    "max_edges": 32768,
+    "max_support_planes": 48,
+    "max_total_vertices": 20000,
+    "max_vertices_per_cell": 128
+  },
+  "schema": "topomt.benchlab.layer-topology/1",
+  "septum": null
+}

@@ -21,6 +21,9 @@ dumbbell test longer paths and constrictions.
 The [five spherical walls](shell_comparison.md) separate the last escape
 from the loss of all interior space. One of the openings splits as the
 probe grows.
+The [six studies of disconnected interiors](layer_comparison.md)
+show how to follow a channel into two different topographic features
+and check whether a single wet node can represent a real void.
 The [strict tube comparison](tube_reference_comparison.md) checks all
 six probe settings against the independent references. The older
 `local_capacity` observations have separate limits on boundary
@@ -105,6 +108,13 @@ hollow_sphere_pocket/index
 hollow_sphere_leaky/index
 pathological_undersampled_sphere/index
 two_openings_open/index
+layer_comparison
+onion_shells_3/index
+pathological_star_void/index
+two_chambers_septum/index
+swiss_cheese_sparse/index
+packed_blob_dense/index
+pathological_packed_blob_loose/index
 two_openings_pinhole/index
 void_with_island/index
 surface_depressions_with_interior_bypass/index
@@ -214,6 +224,12 @@ Volume definitions and precision <volume_measurements>
 | [Shell with 77 leaks](hollow_sphere_leaky/index.md) | How do many openings communicate with one interior? | The four exits at 1.4 Å come from three of the 77 openings at 1.0 Å. |
 | [Sparse spherical wall](pathological_undersampled_sphere/index.md) | Does reducing wall sampling change access? | The 59-site sphere has three exits where the 103-site sphere is closed. |
 | [Two polar caps](two_openings_open/index.md) | Which exit closes first? | The 25° and 35° caps close in turn. The same interior changes from channel to pocket to void. |
+| [Three concentric walls](onion_shells_3/index.md) | Do the two gaps each hold a single region? | The core and the two gaps hold one, four and three voids. |
+| [Five-arm cut](pathological_star_void/index.md) | Does the intended center reveal the cavity? | Four interiors survive with the origin blocked. |
+| [Thin partition](two_chambers_septum/index.md) | Can the center go around a 1 Å partition? | The entire dividing section is covered and two enclosed chambers survive. |
+| [Porous block](swiss_cheese_sparse/index.md) | Where do 27 nominal cut centers lead? | One channel connects 22 centers. The separate pocket contains none. |
+| [Dense packing](packed_blob_dense/index.md) | Is one wet node meaningful? | Its enclosed space disappears between 1.4 and 1.402 Å. |
+| [Loose packing](pathological_packed_blob_loose/index.md) | Which regions survive at 2 Å? | One channel leaves both a pocket and a void. |
 | [Shell with unequal openings](two_openings_pinhole/index.md) | Can a small opening pass the probe off its nominal axis? | One off-axis mouth and one broad mouth share a channel at 1.0 Å. The smaller mouth closes by 1.4 Å. |
 | [Cavity with a solid island](void_with_island/index.md) | Can the probe move between opposite sides of an internal obstacle? | A 20-segment detour joins the two sides at 1.4 Å. At 2.2 Å a cavity survives with all three chosen points covered. |
 | [Two surface depressions and an interior bypass](surface_depressions_with_interior_bypass/index.md) | Can the graph distinguish a route on the wall from an interior shortcut? | Three five-crossing paths share a depth join. Two follow separate low apertures, and the shorter route bypasses both. |

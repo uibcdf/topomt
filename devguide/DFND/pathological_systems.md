@@ -221,7 +221,9 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
   [tapered tube study](../../docs/content/benchlab/synthetic/conical_channel/index.md)
   certifies one opening and two free regions at 1.4 Å, with the narrow end
   blocked. Strict DFND identifies the pocket and the separate void.
-- **Star/branched void** → lobes fragment; the core void is not even dominant.
+- **Star cut.** The historical count favored pockets over the core void.
+  The [stored star](../../docs/content/benchlab/synthetic/pathological_star_void/index.md)
+  has four closed interiors at 1.4 Å. Strict DFND separates all four.
 - **Toroidal cut.** The early local-capacity result included two voids.
   The [toroidal study](../../docs/content/benchlab/synthetic/toroidal_void/index.md)
   certifies 12 enclosed regions at 1.4 Å. At 0.53 Å one of 89 enclosed regions
@@ -242,12 +244,14 @@ a few are handled (see the next section). Pinned in `test_dfnd_pathological.py`.
 - **Isolated outlier atom.** Appending one atom 100 Å away spans huge Delaunay
   slivers and creates a phantom pocket — the result is not robust to outliers.
 
-**False-positive rate at scale (the headline number)**
-- **Loosely packed blob** (`min_separation = 3.8 Å`) → many phantom voids,
-  **~70–115 spurious features per 1000 atoms**. The rate is a *steep* function of
-  packing: at vdW contact (`3.0 Å`, atoms overlapping) it drops to **zero**. This
-  both quantifies the noise risk and supports the hope that real structures
-  (atoms in contact) mitigate it — but the margin is a knife-edge.
+**Historical packing hypothesis, superseded for the two stored PDBs**
+- The early estimate of 70–115 false positives per 1,000 atoms assumed
+  that an uncarved packing had no free regions. Retire that estimate.
+  The [loose input](../../docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md)
+  has 31 checked regions at 1.4 Å. The
+  [dense input](../../docs/content/benchlab/synthetic/packed_blob_dense/index.md)
+  has one small void at 1.4 Å and no free space at 1.402 Å.
+  These distinct point sets cannot calibrate a molecular error rate.
 - **Coarse-grained shell** (few large beads) → a closed cavity leaks and reads as
   open: the low-resolution / CA-only realistic case of the sampling disease.
 
@@ -260,8 +264,8 @@ Pinned as passing tests, so a regression that breaks them is caught:
   junk; a 5 Å probe still reports the void.
 - **Thin septum holds.** A 1 Å internal wall keeps two chambers as two voids (no
   bleed-through) — the inverse of the fusion failures.
-- **Dense packing is clean.** At vdW contact a solid blob yields zero spurious
-  features.
+- **Dense packing.** No component reaches the original five-resident
+  threshold. Preserve that regression separately from the unfiltered study.
 
 ## Watch list (not yet pinned as clean failures)
 
@@ -275,21 +279,15 @@ Pinned as passing tests, so a regression that breaks them is caught:
   Monte-Carlo largest-passing-disk would quantify the approximation error in the
   primitive itself.
 
-## Failure families (summary)
+## Original failure hypotheses
 
-~25 pinned failures (plus 4 passing robustness checks) cluster into four
-underlying diseases:
+The early regression markers motivated four questions. Use the linked
+studies above to determine which concerns still apply to each query.
 
-1. **Fragile single-scale segmentation** — deep well, long pore, thin gap, thin
-   tube, oblate slit, tapering cone, star void, toroidal void, pocket-in-pocket,
-   U-channel, edge cavity: long/thin/deep/branched/nested features fragment or
-   collapse. *By far the most pervasive disease — almost every non-trivial cavity
-   over-segments.* The likely fix is probe-sweep persistence + watershed merging.
-2. **Dependence on sampling / packing, not geometry** — flat slab, perfect
-   lattice, global wall density, local sparse patch, coarse-grained shell, and the
-   loose-packing false-positive rate: the answer follows how the surface is
-   sampled. *The biggest threat to real-system transfer* — but the packed-blob
-   experiment shows it largely vanishes at vdW contact, which real structures have.
+1. **Single-scale segmentation.** Check the true partition before proposing
+   a merger of small features. The stored star has four distinct interiors.
+2. **Sampling and packing.** Changing sites can open or seal an actual
+   passage. Recheck the geometry for each sample and radius.
 3. **Numerical / threshold instability** — marginal residence, marginal gate,
    non-monotone probe response: near a threshold the answer flips with noise or
    probe.

@@ -51,10 +51,10 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `two_openings_open.pdb` | 89 | 1.4 | two polar openings at 1.4 Å with separate closure thresholds in [BenchLab](../../../docs/content/benchlab/synthetic/two_openings_open/index.md) | 1x channel, 2 dry bodies |
 | `asymmetric_dumbbell.pdb` | 86 | 1.4 | unequal chambers with a certified detour at 1.4 Å and separate voids at 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/asymmetric_dumbbell/index.md) | 2x pocket, 1x void |
 | `swiss_cheese_percolating.pdb` | 152 | 1.4 | 27 connected chamber centers with 92 or six openings, checked in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_percolating/index.md) | 1x pocket |
-| `swiss_cheese_sparse.pdb` | 261 | 1.4 | wider-spaced voids -> partially separated cavities | 5x pocket, 1x void |
+| `swiss_cheese_sparse.pdb` | 261 | 1.4 | 27 nominal cut centers and three free regions at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_sparse/index.md) | 5x pocket, 1x void |
 | `void_with_island.pdb` | 131 | 1.4 | connected cavity with an internal obstruction, checked at 1.4 and 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/void_with_island/index.md) | 1x void |
 | `helical_tube.pdb` | 384 | 1.4 | helical channel with exact end-to-end paths at 1.4 and 2.2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/helical_tube/index.md) | 1x channel, 2x pocket |
-| `onion_shells_3.pdb` | 517 | 1.4 | three concentric shells -> three nested voids | 3x void |
+| `onion_shells_3.pdb` | 517 | 1.4 | eight enclosed regions separated across three bands at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/onion_shells_3/index.md) | 3x void |
 | `sliver_sheet.pdb` | 36 | 1.4 | flat sheet: no false tunnel/void (alpha-shape sliver trap) | 2x pocket |
 | `pocket_intruder_open.pdb` | 81 | 1.4 | 3-atom wall mouth open -> pocket | 1x pocket |
 | `pocket_intruder_sealed.pdb` | 82 | 1.4 | one extra atom in the mouth seals it -> void (4th-atom intrusion) | 1x void |
@@ -86,14 +86,14 @@ the independently checked strict regions and openings of the frozen PDBs.
 | `pathological_marginal_gate_sphere.pdb` | 86 | 1.4 | probe-dependent disconnection and mouth closure on the frozen shell, checked in [BenchLab](../../../docs/content/benchlab/synthetic/marginal_gate_sphere/index.md) | 1x channel |
 | `pathological_oblate_void.pdb` | 183 | 1.4 | a shallow cut with two separated voids and a full-exclusion control, checked in [BenchLab](../../../docs/content/benchlab/synthetic/oblate_void/index.md) | 5x pocket, 2x void |
 | `pathological_conical_channel.pdb` | 48 | 1.4 | tapered tube with one accessible end at all three probes, checked in [BenchLab](../../../docs/content/benchlab/synthetic/conical_channel/index.md) | 4x pocket |
-| `pathological_star_void.pdb` | 500 | 1.4 | FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void) | 6x pocket, 1x void |
+| `pathological_star_void.pdb` | 500 | 1.4 | four interiors with a blocked origin at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_star_void/index.md) | 6x pocket, 1x void |
 | `pathological_toroidal_void.pdb` | 240 | 1.4 | sampled torus with probe-dependent regions and winding, checked in [BenchLab](../../../docs/content/benchlab/synthetic/toroidal_void/index.md) | 4x pocket, 2x void |
 | `pathological_pocket_in_pocket.pdb` | 442 | 1.4 | nested well with probe-dependent access and competing cuts in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_pocket_in_pocket/index.md) | 5x pocket |
 | `pathological_u_channel.pdb` | 178 | 1.4 | nominal U-shaped cut with a basal pocket and enclosed void, checked in [BenchLab](../../../docs/content/benchlab/synthetic/u_channel/index.md) | 4x pocket, 1x void |
 | `pathological_edge_cavity.pdb` | 208 | 1.4 | corner pocket with one opening across up to three hull faces, checked in [BenchLab](../../../docs/content/benchlab/synthetic/edge_cavity/index.md) | 5x pocket |
-| `pathological_packed_blob_loose.pdb` | 104 | 1.4 | FAIL: loosely packed solid blob sprays phantom voids (ideal: 0) | 2x channel, 6x pocket, 4x void |
-| `packed_blob_dense.pdb` | 202 | 1.4 | reference: at vdW contact the same blob has zero phantom features (clean) | (none significant) |
-| `two_chambers_septum.pdb` | 313 | 1.4 | reference: a 1 A septum correctly keeps two chambers as two voids | 5x pocket, 2x void |
+| `pathological_packed_blob_loose.pdb` | 104 | 1.4 | one channel splits into a pocket and a void between 1.4 and 2 Å in [BenchLab](../../../docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md) | 2x channel, 6x pocket, 4x void |
+| `packed_blob_dense.pdb` | 202 | 1.4 | one enclosed region at 1.4 Å and complete exclusion at 1.402 Å in [BenchLab](../../../docs/content/benchlab/synthetic/packed_blob_dense/index.md) | (none significant) |
+| `two_chambers_septum.pdb` | 313 | 1.4 | two enclosed chambers separated by a covered section at 1.4 Å in [BenchLab](../../../docs/content/benchlab/synthetic/two_chambers_septum/index.md) | 5x pocket, 2x void |
 | `tetrahedron_spike.pdb` | 4 | 1.4 | convexity probe: equilateral triangular base (r=2.17) + a long axial spike at z=10 (a protrusion/knob, not a cavity); no significant wet family | (none significant) |
 | `tetrahedron_spike_2.pdb` | 4 | 1.4 | convexity probe: narrow elongated base + a slightly off-axis spike at z=10 (asymmetric protrusion variant); no significant wet family | (none significant) |
 

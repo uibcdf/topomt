@@ -92,7 +92,7 @@ angle, a probe radius) are separate catalog entries; the list is meant to grow.
 | `swiss_cheese` | one mega-cluster | **percolation** |
 | `void_with_island` | 1 void | genus not tracked (documented) |
 | [`helical_tube`](../../docs/content/benchlab/synthetic/helical_tube/index.md) | certified 35.02 Å and 87.93 Å end routes | helical passage with blocked straight chords |
-| `onion_shells` | 3 voids | nested counting |
+| [`onion_shells`](../../docs/content/benchlab/synthetic/onion_shells_3/index.md) | eight voids in the stored three-wall case at 1.4 Å | count each gap separately |
 
 **Tier D — adversarial (where other detectors can fail)**
 | Shape | Expected | Why adversarial |

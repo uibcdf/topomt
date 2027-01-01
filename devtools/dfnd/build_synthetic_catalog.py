@@ -242,7 +242,8 @@ CATALOG = [
         'swiss_cheese_sparse',
         lambda: syn.swiss_cheese(11.0, 4.0, 8.0, seed=0),
         1.4,
-        'wider-spaced voids -> partially separated cavities',
+        '27 nominal cut centers and three free regions at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/swiss_cheese_sparse/index.md)',
     ),
     (
         'void_with_island',
@@ -262,7 +263,8 @@ CATALOG = [
         'onion_shells_3',
         lambda: syn.onion_shells((18.0, 12.0, 6.0), seed=0),
         1.4,
-        'three concentric shells -> three nested voids',
+        'eight enclosed regions separated across three bands at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/onion_shells_3/index.md)',
     ),
     # --- batch D: adversarial shapes (where other detectors can fail) ---
     # (dumbbell @ sep 12.5 above also serves the fusion/separation threshold case:
@@ -480,7 +482,8 @@ CATALOG = [
         'pathological_star_void',
         lambda: syn.star_void(seed=0),
         1.4,
-        'FAIL: star/branched void fragments; core void not even dominant (ideal: 1 void)',
+        'four interiors with a blocked origin at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_star_void/index.md)',
     ),
     (
         'pathological_toroidal_void',
@@ -514,19 +517,22 @@ CATALOG = [
         'pathological_packed_blob_loose',
         lambda: syn.packed_blob(12.0, 3.8, seed=0),
         1.4,
-        'FAIL: loosely packed solid blob sprays phantom voids (ideal: 0)',
+        'one channel splits into a pocket and a void between 1.4 and 2 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md)',
     ),
     (
         'packed_blob_dense',
         lambda: syn.packed_blob(12.0, 3.0, seed=0),
         1.4,
-        'reference: at vdW contact the same blob has zero phantom features (clean)',
+        'one enclosed region at 1.4 Å and complete exclusion at 1.402 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/packed_blob_dense/index.md)',
     ),
     (
         'two_chambers_septum',
         lambda: syn.two_chambers_septum(4.5, 1.0, seed=0),
         1.4,
-        'reference: a 1 A septum correctly keeps two chambers as two voids',
+        'two enclosed chambers separated by a covered section at 1.4 Å in '
+        '[BenchLab](../../../docs/content/benchlab/synthetic/two_chambers_septum/index.md)',
     ),
     # --- convexity / protrusion probes (hand-placed; a spike sticks out of a
     #     small base -- a positive/knob feature, not a cavity; no wet family) ---

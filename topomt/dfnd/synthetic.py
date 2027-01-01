@@ -777,8 +777,10 @@ def onion_shells(
     jitter=0.1,
     seed=0,
 ):
-    """Concentric hollow spheres -> a core void plus one shell-gap void per gap
-    (tests counting of nested cavities)."""
+    """Sample concentric spherical walls to study disconnected interiors.
+
+    Each interlayer gap can contain several free regions for a given probe.
+    """
     shells = []
     for k, sphere_radius in enumerate(radii):
         pts, _r = hollow_sphere(
@@ -1047,9 +1049,10 @@ def packed_blob(
     jitter=0.0,
     seed=0,
 ):
-    """A random close-packed ball of atoms with no cavity (a realistic negative
-    control). Used to measure the spurious-feature (false-positive) rate at scale.
-    Points are rejection-sampled in a ball with a minimum separation."""
+    """Rejection-sample sites in a ball with a minimum separation.
+
+    The packing can leave probe-sized gaps even without deliberate cuts.
+    """
     rng = np.random.default_rng(seed)
     accepted = []
     attempts = 0
@@ -1127,8 +1130,10 @@ def star_void(
     jitter=0.1,
     seed=0,
 ):
-    """A sealed cavity with a central chamber and several radial arms carved inside
-    a solid block (a star/branched void). Tests over-segmentation of lobes."""
+    """Remove sites along a central cut and radial arms in a sampled block.
+
+    Probe fit at the origin and connectivity along the arms depend on sampling.
+    """
     grid = _grid_box(half, half, -half, half, spacing)
     carved = np.linalg.norm(grid, axis=1) < core_radius
     for k in range(n_arms):

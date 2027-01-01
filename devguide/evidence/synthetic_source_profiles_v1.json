@@ -163,19 +163,21 @@
     },
     "onion_shells_3": {
       "atoms": 517,
+      "evidence": "docs/content/benchlab/synthetic/onion_shells_3/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "d8fa8c7683d9b936756427e7c703ef51b4d37961e9255d045d8369f3f7a4097c",
-      "question": "separation",
-      "route": "pending",
-      "sha256": "79e497646fe222dd0e39b3b1380265d22b6678f8428a949d983054e2c7244398"
+      "route": "study",
+      "sha256": "79e497646fe222dd0e39b3b1380265d22b6678f8428a949d983054e2c7244398",
+      "study": "docs/content/benchlab/synthetic/onion_shells_3/index.md"
     },
     "packed_blob_dense": {
       "atoms": 202,
+      "evidence": "docs/content/benchlab/synthetic/packed_blob_dense/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "ad4f844912c7b38383d8084d2f1003f2005b30ad4088ed5275b6164cbe7cee34",
-      "question": "packing",
-      "route": "pending",
-      "sha256": "f2295a5c8fb56800fe4f1cf2a1fe4f2184d00b5f12d90b4c364e6927a0ce3c04"
+      "route": "study",
+      "sha256": "f2295a5c8fb56800fe4f1cf2a1fe4f2184d00b5f12d90b4c364e6927a0ce3c04",
+      "study": "docs/content/benchlab/synthetic/packed_blob_dense/index.md"
     },
     "pathological_conical_channel": {
       "atoms": 48,
@@ -260,11 +262,12 @@
     },
     "pathological_packed_blob_loose": {
       "atoms": 104,
+      "evidence": "docs/content/benchlab/synthetic/pathological_packed_blob_loose/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "dbeeb30bbc37d7fe85a079e36e56e5e08c68b635e9e413f1c73ad0dbed0dfb94",
-      "question": "packing",
-      "route": "pending",
-      "sha256": "08b5b803f1f83c70b650718c8176e06f60dfd83d46dee20103d9800f959e18a2"
+      "route": "study",
+      "sha256": "08b5b803f1f83c70b650718c8176e06f60dfd83d46dee20103d9800f959e18a2",
+      "study": "docs/content/benchlab/synthetic/pathological_packed_blob_loose/index.md"
     },
     "pathological_parallel_plates": {
       "atoms": 98,
@@ -304,11 +307,12 @@
     },
     "pathological_star_void": {
       "atoms": 500,
+      "evidence": "docs/content/benchlab/synthetic/pathological_star_void/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "f444e0be0213905afb7e5b1cc38e4bab21dae6d6106eade21ffe0048c8ea4095",
-      "question": "separation",
-      "route": "pending",
-      "sha256": "c5cd08b4f29056096cc08fffd941199e9a9b4937605dd636634db67eb7ca98e8"
+      "route": "study",
+      "sha256": "c5cd08b4f29056096cc08fffd941199e9a9b4937605dd636634db67eb7ca98e8",
+      "study": "docs/content/benchlab/synthetic/pathological_star_void/index.md"
     },
     "pathological_thin_tube": {
       "atoms": 30,
@@ -509,11 +513,12 @@
     },
     "swiss_cheese_sparse": {
       "atoms": 261,
+      "evidence": "docs/content/benchlab/synthetic/swiss_cheese_sparse/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "aeade94eb96410098ea9e728e177b4e9ad525b095f0978c9469fb2a26903c783",
-      "question": "packing",
-      "route": "pending",
-      "sha256": "56bb6b1a3ffd8eeae3f6688e439e399d101a7b486c71785f48fbf33db4782b10"
+      "route": "study",
+      "sha256": "56bb6b1a3ffd8eeae3f6688e439e399d101a7b486c71785f48fbf33db4782b10",
+      "study": "docs/content/benchlab/synthetic/swiss_cheese_sparse/index.md"
     },
     "tetrahedron_spike": {
       "atoms": 4,
@@ -599,11 +604,12 @@
     },
     "two_chambers_septum": {
       "atoms": 313,
+      "evidence": "docs/content/benchlab/synthetic/two_chambers_septum/reference_v1.json",
       "probe_A": 1.4,
       "profile_sha256": "cab1af979286c395cde1bd1c60b3be7b6cb9c9940b3694f4fbce02811e50bd70",
-      "question": "separation",
-      "route": "pending",
-      "sha256": "d97b408c8b5c46f8662995554e8d082e3e3744be3d577491e4851036d06d6b28"
+      "route": "study",
+      "sha256": "d97b408c8b5c46f8662995554e8d082e3e3744be3d577491e4851036d06d6b28",
+      "study": "docs/content/benchlab/synthetic/two_chambers_septum/index.md"
     },
     "two_openings_open": {
       "atoms": 89,
