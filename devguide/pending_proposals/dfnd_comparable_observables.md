@@ -46,6 +46,12 @@ known coordinates in an enclosed void, a channel and a ligand site.
 Use the verified 2LYZ paths as lower bounds when comparing an
 external route's limiting radius with the best radius from a
 specified exterior.
+The [2LYZ matched escape study](../DFND/lysozyme_escape_and_mole_2027_01_01.md)
+now tests a pinned original MOLE build and bounds the optimal
+escape at both sites independently. The study retains the
+moved origins and the few conditions that returned a profile.
+Extend the comparative work by observable and keep the
+fragment-scale question under its own evidence criteria.
 
 The [anchored fit and escape study](dfnd_anchored_escape.md) needs antecedents
 against which its strongest claims can be tested. Existing two-probe approaches

@@ -66,6 +66,12 @@ records the first matched observables, the independently bounded
 lysozyme paths and the deposited 2PK4 ligand-position control.
 Use the limits of each observable when planning its next transfer.
 
+* The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
+  verifies two independent escape intervals and replays MOLE
+  origin, point-pair and axis queries. The native result follows
+  exact coordinates. The original provider outputs retain their
+  own search settings and include a nearby moved-origin profile.
+
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
   accounts for 73 PDBs and 72 distinct profiles. The historical
   thin-tube alias uses the canonical argon study.
