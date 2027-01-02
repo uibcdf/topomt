@@ -64,3 +64,8 @@ with TemporaryDirectory() as folder, ZipFile('1crn.zip') as archive:
 ```text
 VOI-1 enclosed
 ```
+
+## Expanded molecular comparison
+
+[Twenty-system comparison](../provider_comparison_20.md) ·
+{download}`Matched provider receipt <provider_panel_v2.json.gz>`

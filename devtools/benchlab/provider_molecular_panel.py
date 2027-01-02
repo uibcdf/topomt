@@ -1,6 +1,7 @@
 """Replay molecular provider comparisons and check selected locations independently."""
 
 import argparse
+import gzip
 import json
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -14,6 +15,7 @@ import molsysmt as msm
 import topomt as tpm
 from devtools.benchlab.catalog_topology import _received_model
 from devtools.benchlab.lysozyme_escape import _try_exit, certify_exit
+from devtools.benchlab.molecular_probe_sites import atom_axis, compare_probe_sites
 from devtools.benchlab.static_molecular_panel import (
     MOLECULAR,
     _capture,
@@ -32,19 +34,35 @@ from topomt.dfnd.region_graph import _probe_atlas
 SCHEMA = 'topomt.benchlab.molecular-providers/1'
 DATA = Path(__file__).resolve().parents[2] / 'topomt/data'
 CASES = ('1crn', '1stp', '3ptb', '2pk4', '2lyz')
+EXPANDED_CASES = tuple(
+    sorted(
+        CASES
+        + (
+            '1brq',
+            '1hel',
+            '1hfc',
+            '1hiv',
+            '1ifb',
+            '1rop',
+            '1snc',
+            '1stn',
+            '2ifb',
+            '3phv',
+            '4ca2',
+            '4phv',
+            '5cna',
+            '5dfr',
+            '8rat',
+        )
+    )
+)
 FPOCKET_REVISION = '4bb0d8447f62fee77e2c3c29f54b5fcaf5e2c066'
 
 
-def atom_axis(source: bytes) -> list[str]:
-    """Read an unambiguous single-frame PDB axis in original row order."""
-    lines = source.decode().splitlines()
-    if sum(line.startswith('MODEL ') for line in lines) > 1:
-        raise ValueError('Expected one PDB frame')
-    rows = [line for line in lines if line.startswith(('ATOM  ', 'HETATM'))]
-    serials = {int(row[6:11]) for row in rows}
-    if not rows or len(serials) != len(rows):
-        raise ValueError('Expected unique atom serials')
-    return rows
+def _archive_pdb(archive):
+    with ZipFile(archive) as saved:
+        (member,) = [name for name in saved.namelist() if name.lower().endswith('.pdb')]
+        return saved.read(member)
 
 
 def carrier_witness(model: Model, atom_ids, position, centers=None) -> dict | None:
@@ -257,8 +275,7 @@ def _original_castp(pdb, parents, case, payload, source_rows):
         archive = DATA / directory / f'{case}.zip'
         if not archive.is_file():
             continue
-        with ZipFile(archive) as saved:
-            content = saved.read(f'{case}.pdb')
+        content = _archive_pdb(archive)
         if content != payload:
             outputs[method] = dict(status='different_pdb')
             continue
@@ -343,14 +360,13 @@ def _fpocket(pdb, topo, model, parents, executable, backend):
     )
 
 
-def run(case, backend, fpocket):
+def run(case, backend, fpocket, *, expanded=False):
     """Execute a fixed 1.4 Å DFND panel and retain scoped matches by source IDs."""
     from opencastp import analyze  # type: ignore[import-untyped]
 
     revision = _opencastp_identity()
     archive = DATA / 'CASTpFold_server' / f'{case}.zip'
-    with ZipFile(archive) as saved:
-        payload = saved.read(f'{case}.pdb')
+    payload = _archive_pdb(archive)
     digest = sha256(payload).hexdigest()
     rows = atom_axis(payload)
     with TemporaryDirectory(prefix=f'topomt-providers-{case}-') as folder:
@@ -381,14 +397,22 @@ def run(case, backend, fpocket):
             result.features, result.geometry, topo.dfnd.dfn.region_graph, parents
         )
         start = perf_counter()
-        witnesses = _certify_examples(topo, model, result, shared, examples, backend)
+        if expanded:
+            observations = compare_probe_sites(pdb, topo, model, parents, backend)
+            extra = {'probe_site_providers': observations}
+        else:
+            extra = {
+                'certificates': _certify_examples(
+                    topo, model, result, shared, examples, backend
+                )
+            }
         timings['checks_s'] = perf_counter() - start
         castp = _original_castp(pdb, parents, case, payload, rows)
         fpocket_output = (
             _fpocket(pdb, topo, model, parents, fpocket, backend) if fpocket else None
         )
     return dict(
-        schema=SCHEMA,
+        schema='topomt.benchlab.molecular-providers/2' if expanded else SCHEMA,
         case=case,
         pdb_sha256=digest,
         input_arrays_sha256=arrays_digest(net),
@@ -399,13 +423,14 @@ def run(case, backend, fpocket):
         opencastp=dict(**revision, rows=shared),
         original_castp=castp,
         fpocket=fpocket_output,
-        certificates=witnesses,
+        **extra,
     ), timings
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('case', nargs='?', choices=CASES)
+    parser.add_argument('case', nargs='?', choices=EXPANDED_CASES)
+    parser.add_argument('--expanded', action='store_true')
     parser.add_argument('--inventory', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--fpocket', type=Path)
@@ -414,14 +439,30 @@ if __name__ == '__main__':
     if args.inventory is not None:
         print(json.dumps(verify_inventory(args.inventory), sort_keys=True))
     if args.case is not None:
-        record, timing = run(args.case, args.backend, args.fpocket)
-        output = args.output or MOLECULAR / args.case / 'provider_panel_v1.json'
+        if not args.expanded and args.case not in CASES:
+            parser.error('Use --expanded for the 20-system panel')
+        if args.expanded and args.fpocket is None:
+            parser.error('The expanded panel requires the original fpocket executable')
+        record, timing = run(
+            args.case, args.backend, args.fpocket, expanded=args.expanded
+        )
+        filename = (
+            'provider_panel_v2.json.gz' if args.expanded else 'provider_panel_v1.json'
+        )
+        output = args.output or MOLECULAR / args.case / filename
         if args.output:
-            with output.open('x') as handle:
-                json.dump(record, handle, indent=2, sort_keys=True)
-                handle.write('\n')
+            content = (json.dumps(record, indent=2, sort_keys=True) + '\n').encode()
+            with output.open('xb') as handle:
+                handle.write(
+                    gzip.compress(content, mtime=0)
+                    if output.suffix == '.gz'
+                    else content
+                )
         else:
-            expected = json.loads(output.read_text())
+            content = output.read_bytes()
+            expected = json.loads(
+                gzip.decompress(content) if output.suffix == '.gz' else content
+            )
             comparable = json.loads(json.dumps(record))
             # The PDB exporter adds dated metadata. Validate its atom rows instead.
             for receipt in (comparable, expected):

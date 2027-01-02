@@ -6,6 +6,10 @@ findings, and how these findings relate to the original CASTp3 and CASTpFold
 records. It checks selected disagreements using the geometry of the
 archived molecules and a 1.4 Å spherical probe.
 
+The [expanded twenty-structure panel](provider_comparison_20.md) includes
+original Pocketeer and AlphaSpace2. This page retains the focused
+geometric checks for the initial cases.
+
 ## Controlled comparison
 
 DFND and OpenCASTp receive the same coordinates and van der Waals radii

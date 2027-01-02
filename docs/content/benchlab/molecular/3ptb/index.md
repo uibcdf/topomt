@@ -15,3 +15,8 @@ unresolved by the sampled routes.
 
 [Panel protocol and replay](../provider_comparison.md) ·
 {download}`Source and exact observations <provider_panel_v1.json>`
+
+## Expanded molecular comparison
+
+[Twenty-system comparison](../provider_comparison_20.md) ·
+{download}`Matched provider receipt <provider_panel_v2.json.gz>`

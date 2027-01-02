@@ -68,6 +68,11 @@ were needed to compare the original server results.
 
 ## Next admissions under #188
 
+The [twenty-system follow-up](molecular_provider_expansion_2027_01_01.md)
+extends the corpus and evaluates original AlphaSpace2 and Pocketeer.
+The original five-system receipts and their mouth certificates remain
+available at this checkpoint.
+
 - Extend the corpus with 1ROP as a small holdout, 1HIV as a separate
   original-server pair, and 5CNA as a larger case. For 1A4J and 1TCD, run
   source preparations separately until a coordinate and atom-identity

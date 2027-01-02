@@ -73,6 +73,11 @@ Use the limits of each observable when planning its next transfer.
   checks for different mouth counts and separates spatial correspondence
   from equivalence of a complete region.
 
+* The [twenty-system extension](molecular_provider_expansion_2027_01_01.md)
+  adds original AlphaSpace2 and Pocketeer to the matched molecular panel.
+  Each receipt traces sampled centers to the original pocket, checked
+  probe fit and the registered DFND feature when available.
+
 * The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
   verifies two independent escape intervals and replays MOLE
   origin, point-pair and axis queries. The native result follows

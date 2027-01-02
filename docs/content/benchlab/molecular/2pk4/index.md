@@ -69,3 +69,16 @@ Collective ligand fit and dynamics require distinct measurements.
 
 {download}`Matched comparison and deposited ligand measures <static_panel_v1.json>` ·
 [Three-structure comparison](../static_comparison.md)
+
+## Expanded molecular comparison
+
+Pocketeer reports zero pockets when all 745 heavy atoms of the
+archived frame are retained. On the same frame with the 630 protein
+atoms, it reports three pockets. Each has a sampled alpha-sphere
+center assigned to a DFND pocket. AlphaSpace2 reports 72 groups
+on the full input and 61 on the protein-only input. The two receipts
+identify their separate prepared atom arrays.
+
+[Twenty-system comparison](../provider_comparison_20.md) ·
+{download}`Matched provider receipt <provider_panel_v2.json.gz>` ·
+{download}`Protein-only control <provider_protein_control_v2.json.gz>`

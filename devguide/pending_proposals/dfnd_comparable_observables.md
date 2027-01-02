@@ -62,6 +62,12 @@ checks source identity against the shared OpenCASTp corpus and tests sampled
 points on common carriers, at original mouth triangles and in fpocket pockets.
 Continue from a matched observable when admitting a new provider or preparation.
 
+The [twenty-system extension](../DFND/molecular_provider_expansion_2027_01_01.md)
+evaluates original Pocketeer alpha-sphere centers and AlphaSpace2 beta sites
+against the same DFND captures. Counts and point correspondences are available
+for all admitted cases, while the complete spatial extent and the relation to
+ligand occupancy retain separate acceptance criteria.
+
 ## What was refuted
 
 A difference in terminology or a missing field in one adapter cannot establish

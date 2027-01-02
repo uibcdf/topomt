@@ -79,3 +79,8 @@ to follow both interior sites as the probe grows.
 
 escape_and_mole
 ```
+
+## Expanded molecular comparison
+
+[Twenty-system comparison](../provider_comparison_20.md) ·
+{download}`Matched provider receipt <provider_panel_v2.json.gz>`

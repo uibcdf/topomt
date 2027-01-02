@@ -83,11 +83,27 @@ geometric question before the broader molecular comparisons.
 
 static_comparison
 provider_comparison
+provider_comparison_20
+1brq/index
 1crn/index
+1hel/index
+1hfc/index
+1hiv/index
+1ifb/index
+1rop/index
+1snc/index
+1stn/index
 1stp/index
+2ifb/index
 2lyz/index
 2pk4/index
+3phv/index
 3ptb/index
+4ca2/index
+4phv/index
+5cna/index
+5dfr/index
+8rat/index
 ```
 
 A full molecular study documents the following choices and evidence.
