@@ -1,4 +1,4 @@
-"""Compare global hull openings and local OpenCASTp carrier boundaries in 2PK4."""
+"""Compare hull openings and local OpenCASTp boundaries on matched structures."""
 
 import argparse
 import json
@@ -15,6 +15,7 @@ import numpy as np
 from devtools.benchlab.carrier_boundary import ReferenceMap, cover_triangle, restrict
 from devtools.benchlab.catalog_topology import _received_model
 from devtools.benchlab.layer_reference import _fixed
+from devtools.benchlab.molecular_aperture import face_interval, face_inventory
 from devtools.benchlab.molecular_castp_controls import (
     archive_matches,
     coordinates_digest,
@@ -68,6 +69,28 @@ class _PowerBudget(PowerLimits):
 
 HULL = _HullBudget()
 POWER = _PowerBudget()
+
+
+@dataclass(frozen=True)
+class _StreptavidinHull(_HullBudget):
+    """Admit the 901 protein sites and their triangular hull."""
+
+    max_centers: int = 901
+    max_triangular_facets: int = 102
+
+
+@dataclass(frozen=True)
+class _StreptavidinPower(_PowerBudget):
+    """Retain the per-cell limits and allow all 901 site inventories."""
+
+    max_atoms: int = 901
+    max_total_vertices: int = 32768
+    max_edges: int = 49152
+    max_clip_steps: int = 917504
+
+
+STP_HULL = _StreptavidinHull()
+STP_POWER = _StreptavidinPower()
 ROOT = MOLECULAR / '2pk4'
 PROFILES = dict(protein='vdw', protein_protor='protor', protein_castp3='castp3_protor')
 SELECTIONS = dict(
@@ -76,6 +99,30 @@ SELECTIONS = dict(
     **dict.fromkeys(PROFILES, PROTEIN_SELECTION),
 )
 RECEIPTS = {name: f'topology_{name}_v1.json' for name in SELECTIONS}
+
+
+def _biotin_control(rows: list[str]) -> dict:
+    """Freeze biotin as independent queries using the original PDB row indices."""
+    if (
+        len(rows) != 1001
+        or not all(r.startswith('ATOM  ') for r in rows[:901])
+        or not all(r[17:20] == 'BTN' for r in rows[901:917])
+        or not all(r[17:20] == 'HOH' for r in rows[917:])
+    ):
+        raise ValueError('Unexpected 1STP atom axis')
+    return dict(
+        input_arrays_sha256='98bf8c024640c6a2b996415de9b8ddbaaa8d1bc8f20fcda687164f7a2449a55b',
+        positions=[
+            dict(
+                source_atom_index=i,
+                atom_name=rows[i][12:16].strip(),
+                position_nm=[
+                    str(Fraction(float(rows[i][j : j + 8]) / 10)) for j in (30, 38, 46)
+                ],
+            )
+            for i in range(901, 917)
+        ],
+    )
 
 
 def _match_input(model: Model, geometry) -> dict:
@@ -247,7 +294,7 @@ def _local(result, net, model, cells, lookup, assignments, water):
     atlas = _probe_atlas(net, model.probe, 'rust')
     # The selections in the pinned PDB are prefixes of the atom axis.
     if list(net.atom_indices_map) != list(range(len(model.atoms))):
-        raise ValueError('These local supports require the original 2PK4 atom axis')
+        raise ValueError('Local supports require the original contiguous atom axis')
     records = []
     for feature in result.features:
         fid = feature['source_id']
@@ -309,35 +356,51 @@ def _analyze(net, model, *, compatible=False):
     return result, dict(**identity, input_arrays_sha256=arrays)
 
 
-def run(preparation: str) -> dict:
-    """Recompute one frozen 2PK4 comparison with complete independent topology."""
+def _mouth_evidence(case, model, records):
+    if case == '1stp':
+        return dict(mouth_triangles=face_inventory(model, records))
+    return dict(covered_at_1_39_A=_covers(model, records))
+
+
+def run(preparation: str, *, case: str = '2pk4') -> dict:
+    """Recompute one frozen comparison with complete independent topology."""
     if not __debug__:
         raise RuntimeError('Run the public registration checks with assertions enabled')
+    if case not in ('2pk4', '1stp') or (case == '1stp' and preparation not in PROFILES):
+        raise ValueError('Expected a frozen preparation for this case')
     identity = _opencastp_identity()
-    panel = json.loads((ROOT / 'provider_panel_v1.json').read_text())
-    source = _archive_pdb(DATA / 'CASTpFold_server/2pk4.zip')
+    folder_path = MOLECULAR / case
+    panel = json.loads((folder_path / 'provider_panel_v1.json').read_text())
+    source = _archive_pdb(DATA / 'CASTpFold_server' / f'{case}.zip')
     digest = sha256(source).hexdigest()
     if digest != panel['pdb_sha256']:
-        raise ValueError('Frozen 2PK4 frame changed')
-    control = json.loads((ROOT / 'static_panel_v1.json').read_text())
-    (cut,) = [c for c in control['ligand']['cuts'] if c['probe_A'] == 1.4]
-    if control['pdb_sha256'] != digest:
-        raise ValueError('Ligand control uses a different frame')
-    with TemporaryDirectory(prefix='topomt-2pk4-') as folder:
-        path = Path(folder) / '2pk4.pdb'
+        raise ValueError('Frozen molecular frame changed')
+    source_rows = atom_axis(source)
+    hull: HullLimits
+    power: PowerLimits
+    if case == '1stp':
+        hull, power = STP_HULL, STP_POWER
+        cut = _biotin_control(source_rows)
+    else:
+        hull, power = HULL, POWER
+        control = json.loads((folder_path / 'static_panel_v1.json').read_text())
+        (cut,) = [c for c in control['ligand']['cuts'] if c['probe_A'] == 1.4]
+        if control['pdb_sha256'] != digest:
+            raise ValueError('Ligand control uses a different frame')
+    with TemporaryDirectory(prefix='topomt-matched-') as folder:
+        path = Path(folder) / f'{case}.pdb'
         path.write_bytes(source)
         topo = _capture(path, SELECTIONS[preparation], 'rust')
         if preparation in PROFILES:
             topo = protein_capture(path, topo, PROFILES[preparation], cut)
     data = getattr(topo, 'dfnd')
     net = data.network
-    model = _received_model(data, digest).with_center_hull(hull_limits=HULL)
+    model = _received_model(data, digest).with_center_hull(hull_limits=hull)
     arrays = arrays_digest(net)
     if str(model.probe) != panel['probe_nm'] or (
         preparation == 'deposited' and arrays != panel['input_arrays_sha256']
     ):
         raise ValueError('Frozen steric inputs changed')
-    source_rows = atom_axis(source)
     water = {i for i, line in enumerate(source_rows) if line[17:20] == 'HOH'}
     expected = set(range(len(source_rows)))
     if preparation != 'deposited':
@@ -350,8 +413,8 @@ def run(preparation: str) -> dict:
         raise ValueError('Capture differs from the intended PDB selection')
     result, mode = _analyze(net, model)
     identity.update(mode)
-    proof = propose_weighted(model, limits=POWER)
-    checked, cells = _check_with_geometry(model, proof, limits=POWER)
+    proof = propose_weighted(model, limits=power)
+    checked, cells = _check_with_geometry(model, proof, limits=power)
     reference = dict(
         regions=checked['n_components'],
         openings=checked['n_boundary_patches'],
@@ -361,28 +424,33 @@ def run(preparation: str) -> dict:
         hull_planes=len(domain_planes(model)),
         model_sha256=model.digest,
         certificate_sha256=record_digest(proof),
-        hull_limits=HULL.to_record(),
-        power_limits=POWER.to_record(),
+        hull_limits=hull.to_record(),
+        power_limits=power.to_record(),
     )
     lookup = ReferenceMap(model, checked)
     assignments = _assignment(topo, lookup, checked)
     local = _local(result, net, model, cells, lookup, assignments, water)
     trace = compatibility = None
     if preparation in PROFILES:
-        trace = protein_trace(result, topo, model, lookup, assignments, cut)
+        connector = case == '2pk4' and net.radii_model == 'provided'
+        trace = protein_trace(
+            result, topo, model, lookup, assignments, cut, connector=connector
+        )
         other, compatibility = _analyze(net, model, compatible=True)
         other_local = _local(other, net, model, cells, lookup, assignments, water)
         compatibility.update(
             local=other_local,
-            covered_at_1_39_A=_covers(model, other_local),
-            protein_trace=protein_trace(other, topo, model, lookup, assignments, cut),
+            protein_trace=protein_trace(
+                other, topo, model, lookup, assignments, cut, connector=connector
+            ),
+            **_mouth_evidence(case, model, other_local),
         )
         if preparation == 'protein_castp3':
             compatibility['archive_matches'] = archive_matches(
-                other, source, source_rows
+                other, source, source_rows, case=case
             )
-    return dict(
-        schema='topomt.benchlab.2pk4-topology/1',
+    row = dict(
+        schema=f'topomt.benchlab.{case}-topology/1',
         pdb_sha256=digest,
         preparation=preparation,
         selection=SELECTIONS[preparation],
@@ -398,23 +466,33 @@ def run(preparation: str) -> dict:
         checked_nodes=len(data.dfn.region_graph['nodes']),
         checked_face_patches=len(data.dfn.region_graph['patches']),
         local=local,
-        covered_at_1_39_A=_covers(model, local),
+        **_mouth_evidence(case, model, local),
         reverse_check=_reverse(topo, checked, proof, assignments),
         protein_trace=trace,
         compatibility=compatibility,
     )
+    if case == '1stp':
+        # Compare the same geometric supports even when the provider changes
+        # its local boundary. These indices are PDB coordinate-row indices.
+        row['biotin_queries'] = cut['positions']
+        row['face_limits'] = [
+            dict(triangle=f, limit_A=face_interval(model, f))
+            for f in ((98, 710, 858), (846, 848, 865), (846, 854, 865), (848, 854, 865))
+        ]
+    return row
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('preparation', choices=SELECTIONS)
+    parser.add_argument('--case', choices=('2pk4', '1stp'), default='2pk4')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    data = run(args.preparation)
+    data = run(args.preparation, case=args.case)
     encoded = json.dumps(data, sort_keys=True, indent=2) + '\n'
     if args.output:
         with args.output.open('x') as out:
             out.write(encoded)
-    elif encoded != (ROOT / RECEIPTS[args.preparation]).read_text():
+    elif encoded != (MOLECULAR / args.case / RECEIPTS[args.preparation]).read_text():
         raise ArithmeticError('Changed molecular topology receipt')
     print(args.preparation, data['reference'], len(data['local']))

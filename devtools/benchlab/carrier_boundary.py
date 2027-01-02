@@ -113,7 +113,9 @@ class ReferenceMap:
 
 def boundaries(model: Model, carriers: list) -> list:
     """Verify common faces, returning the exterior triangles of each carrier."""
-    if not 1 <= len(carriers) <= 64:
+    # The largest local boundary in the matched panel is the 82-cell
+    # streptavidin pocket. Pairwise face checks are quadratic.
+    if not 1 <= len(carriers) <= 82:
         raise ValueError('Expected a bounded carrier complex')
     centers = {a.source_id: a.center for a in model.atoms}
     rows = []

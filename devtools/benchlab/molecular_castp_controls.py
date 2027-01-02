@@ -1,4 +1,4 @@
-"""Hold the 2PK4 frame fixed while controlling radii and CASTp policies."""
+"""Hold an archived frame fixed while controlling radii and CASTp policies."""
 
 from collections import defaultdict
 from hashlib import sha256
@@ -95,21 +95,21 @@ def _tables(archive, stem, source):
     return table
 
 
-def archive_matches(result, source, source_rows) -> dict:
+def archive_matches(result, source, source_rows, *, case: str = '2pk4') -> dict:
     """Compare the two frozen archives offline against the compatible export."""
     from opencastp import export_castp_archive  # type: ignore[import-untyped]
 
-    with TemporaryDirectory(prefix='topomt-2pk4-') as folder:
+    with TemporaryDirectory(prefix='topomt-castp-') as folder:
         target = Path(folder) / 'local.zip'
-        pdb = Path(folder) / '2pk4.pdb'
+        pdb = Path(folder) / f'{case}.pdb'
         pdb.write_bytes(source)
         serials = {int(i): int(source_rows[i][6:11]) for i in result.atom_indices}
         export_castp_archive(result, target, pdb_file=pdb, atom_serials=serials)
         local = _tables(target, 'opencastp', source)
     matches = {}
     for name in ('CASTp_3.0_server', 'CASTpFold_server'):
-        archive = DATA / name / '2pk4.zip'
-        if local != _tables(archive, '2pk4', source):
+        archive = DATA / name / f'{case}.zip'
+        if local != _tables(archive, case, source):
             raise ArithmeticError(f'Region or mouth records differ from {name}')
         matches[name] = dict(
             matched_rows=len(local),

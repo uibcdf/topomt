@@ -1,5 +1,11 @@
 # Streptavidin
 
+Can the probe pass through a second opening at the biotin site?
+The [protein-only comparison](matched_regions.md) follows the same
+triangle under three radius profiles and checks the 16 biotin
+positions after removing the ligand and waters. The earlier
+comparison below retains both.
+
 The archived 1STP input has 1,001 heavy atoms in its single frame,
 including 100 heteroatom records. It is identical in the CASTp3 and
 CASTpFold archives. This is a control for whether two detectors can
@@ -20,3 +26,9 @@ would require further spatial sampling.
 
 [Twenty-system comparison](../provider_comparison_20.md) ·
 {download}`Matched provider receipt <provider_panel_v2.json.gz>`
+
+```{toctree}
+:hidden:
+
+matched_regions
+```

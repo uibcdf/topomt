@@ -81,6 +81,13 @@ radius profile it compares both OpenCASTp modes on identical input.
 Global connection, local pocket selection and ligand relevance remain
 separate observables.
 
+The [1STP transfer](../../docs/content/benchlab/molecular/1stp/matched_regions.md)
+checks both OpenCASTp modes with each of the three radius profiles.
+A fixed triangle at the biotin site changes permeability while the
+surrounding region retains one connected hull opening. Keep the
+local mouth boundary and the full receptor hull explicit in any
+subsequent comparison of channel detection.
+
 ## What was refuted
 
 A difference in terminology or a missing field in one adapter cannot establish

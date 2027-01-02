@@ -97,6 +97,55 @@ case evidence for separating connected parents from local findings.
 It does not establish a general performance ranking or qualify
 automatic subdivision of a parent into binding sites.
 
+## Matched 1STP audit under #188
+
+The [streptavidin study](../../docs/content/benchlab/molecular/1stp/matched_regions.md)
+uses chain A from the same 1STP PDB in both archives. Its digest is
+`39c5922d3c24c9b9110fde936915d1904e51d5d929d561035a28f94b626c97a3`.
+Keep PDB coordinate-row indices, including when mapping the 16 BTN
+positions to the 901-site protein. The TER record creates a difference
+between serial numbers and row counts. Keep the 84 water sites out
+of these controls. The original 1,001-site panel remains independent.
+
+The runner retains the OpenCASTp source and stock Rust binary pinned
+above. The production source is TopoMT `2efd0d21` with SciPy/Qhull.
+Each profile uses a separate exact reference built with the received
+radii. The study-specific budgets allow 901 centers, 102 triangular
+hull facets and 917,504 clipping steps. The largest local comparison
+checks an 82-tetrahedron union. No default detector or validator
+settings changed.
+
+| Profile | Entire audit (s) | Peak RSS (KiB) | Reverse queries | Disagreements |
+| --- | ---: | ---: | ---: | ---: |
+| CASTp-compatible ProtOr | 375.26 | 552,872 | 8,296 | 0 |
+| Elemental | 352.75 | 528,392 | 8,500 | 0 |
+| ProtOr | 313.07 | 559,196 | 8,295 | 0 |
+
+These are single runs on Ixtlilton under `MolI_dev@3.14` on one CPU
+with one worker, a 3 GiB address-space ceiling and 780 CPU seconds
+per run. They include proposal, independent checking, diagnostics,
+temporary proof export, both OpenCASTp policies, DFND and public
+registration. They cannot estimate detector throughput.
+
+For the local mouth diagnostic, retain the same three atom indices
+while changing the radius array. Check every original mouth triangle
+at the actual probe. The 2PK4 shortcut of covering a blocked face
+at 1.39 Å would leave the 1STP triangle (846, 854, 865) undecided.
+The [weighted triangle test](../../devtools/benchlab/molecular_aperture.py)
+starts from the corner atoms. If a candidate for passage collides
+with another site, add the blockers and repeat. A bounded search
+that exceeds the active-site budget raises an error. Each trial
+rebuilds the power planes for its own radius. The [regression tests](../../devtools/tests/test_streptavidin_topology.py)
+recheck positive and negative endpoints, exact contact, a blocker
+outside the face, local ownership and the biotin control.
+
+The local checkpoint covers 97 directed tests, Ruff, focused mypy,
+the offline comparison and report indexes, and a scoped Sphinx build
+of all 28 molecular pages. The download check compares the eight
+linked 1STP and 2PK4 topology records byte for byte with their
+versioned sources. The full test suite and full documentation build
+remain outside this comparison.
+
 ## Next admissions under #188
 
 The [twenty-system follow-up](molecular_provider_expansion_2027_01_01.md)

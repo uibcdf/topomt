@@ -1,4 +1,4 @@
-"""Explain pocket selection on the pinned 630-site OpenCASTp mesh of 2PK4."""
+"""Explain local pocket selection on the pinned OpenCASTp protein mesh."""
 
 from collections import Counter, defaultdict
 
@@ -107,7 +107,9 @@ def _ligand_positions(cut, model, mesh, roles, lookup, names, locator, parents):
     return records
 
 
-def protein_trace(result, topo, model, lookup, assignments, cut) -> dict:
+def protein_trace(
+    result, topo, model, lookup, assignments, cut, *, connector=False
+) -> dict:
     """Locate every strict free piece on the provider mesh in the reference."""
     data = topo.dfnd
     net = data.network
@@ -152,7 +154,7 @@ def protein_trace(result, topo, model, lookup, assignments, cut) -> dict:
         ),
         connector=(
             _connector(model, mesh, roles, lookup, names, locator, parents)
-            if net.radii_model == 'provided'
+            if connector
             else None
         ),
     )

@@ -81,9 +81,11 @@ left their continuous paths to the hull unresolved. A subsequent
 reported mouths in the three discrepant features to the same hull exit.
 The [matched 2PK4 comparison](2pk4/matched_regions.md) independently
 enumerates the regions and openings on five preparations, including
-three sets of radii for the same 630 protein atoms. Generalization to
-the other systems and equivalence of complete region boundaries and
-volumes remain open.
+three sets of radii for the same 630 protein atoms. The
+[1STP comparison](1stp/matched_regions.md) applies those three profiles
+to the same 901 protein atoms and identifies a second local opening at
+the biotin site that admits the probe only with elemental radii.
+Equivalence of complete region boundaries and volumes remains open.
 
 ## Evidence and replay
 

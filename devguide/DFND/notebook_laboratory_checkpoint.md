@@ -89,6 +89,13 @@ Use the limits of each observable when planning its next transfer.
   connection and the question of local subdivision separate when
   interpreting the ligand-position control.
 
+* The [1STP comparison](../../docs/content/benchlab/molecular/1stp/matched_regions.md)
+  checks the 901 protein atoms with the same three radius profiles.
+  At 1.4 Å the second local opening at biotin changes permeability.
+  The independent reference confirms one connected hull opening on
+  the parent in each run. Use the [case and replay](molecular_provider_panel_2027_01_01.md#matched-1stp-audit-under-188)
+  when testing local subdivision and radius sensitivity.
+
 * The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
   verifies two independent escape intervals and replays MOLE
   origin, point-pair and axis queries. The native result follows

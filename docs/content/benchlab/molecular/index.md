@@ -1,5 +1,11 @@
 # Molecular systems
 
+For an atom-by-atom comparison of DFND and OpenCASTp, follow a
+[probe between two local pockets in 2PK4](2pk4/matched_regions.md)
+or check the [second opening at the biotin site in 1STP](1stp/matched_regions.md).
+Each study tests the same protein with three radius profiles and
+uses an independent reference for connectivity.
+
 The [matched molecular panel](static_comparison.md) reproduces
 strict DFND and OpenCASTp on 1CRN, 2LYZ and 2PK4 with the same
 prepared arrays in each pair. It also checks the original
