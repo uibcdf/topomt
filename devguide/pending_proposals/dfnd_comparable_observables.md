@@ -57,6 +57,11 @@ The [anchored fit and escape study](dfnd_anchored_escape.md) needs antecedents
 against which its strongest claims can be tested. Existing two-probe approaches
 already address the difference between fitting inside and accessing from outside.
 
+The [five-system provider panel](../DFND/molecular_provider_panel_2027_01_01.md)
+checks source identity against the shared OpenCASTp corpus and tests sampled
+points on common carriers, at original mouth triangles and in fpocket pockets.
+Continue from a matched observable when admitting a new provider or preparation.
+
 ## What was refuted
 
 A difference in terminology or a missing field in one adapter cannot establish

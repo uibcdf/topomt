@@ -1,0 +1,87 @@
+# Molecular provider comparison protocol
+
+The [BenchLab panel](../../docs/content/benchlab/molecular/provider_comparison.md)
+extends the earlier matched 1CRN, 2LYZ and 2PK4 work under
+[#188](https://git.uibcdf.org/MolI/topomt/issues/188). It adds a comparison
+against both archived server routes, the OpenCASTp Python reference and
+original fpocket. Track follow-up by observable under #188.
+
+## Corpus and choice of first cases
+
+The [OpenCASTp inventory at `1025ac3`](https://git.uibcdf.org/MolI/opencastp/src/commit/1025ac33a9f2949edae720c3521b9b18028f0bef/devguide/artifacts/server_benchmark_inventory_2026_10_04.json)
+identifies the original server artifacts already held by TopoMT. All 95 ZIPs
+and their PDB payloads reproduce the inventory hashes. This is 89 PDB IDs and
+91 distinct PDB payloads. The two server archives for 1A4J and 1TCD use
+different PDB bytes. Matching a protein name or PDB ID alone is insufficient
+for admission. The minimal diagnostic runs and 1MRG probe controls belong
+to separate representation checks.
+
+## Execution identity
+
+The native capture used TopoMT source `a53d9ae7`, MolSysMT source
+`a76597dd3`, SciPy 1.18.1 and NumPy 2.5.5 in `MolI_dev@3.14`.
+The stock clipper binary SHA-256 was
+`dc1b57e0c4a2e306da4fe993569146166a03a50f06ec97cbeea313eb7e2124a8`.
+One worker and one numerical thread ran the five cases serially.
+Peak RSS per process was at most 530 MiB. No service submissions
+were needed to compare the original server results.
+
+| Cases | Purpose |
+| --- | --- |
+| 1CRN | Small control with a previously certified void and original Fold output. |
+| 1STP | New matched capture with two original server archives and an independent fpocket comparison. |
+| 3PTB | New matched capture with insertion codes in the common input to the two original server archives. |
+| 2PK4 and 2LYZ | Existing ligand and escape controls. The new panel uses the archived heavy-atom axis. The previous protein-only studies keep their original input and results. |
+
+## Comparison axes
+
+1. Freeze the PDB payload, frame, participants, selection, atom map and probe.
+   Record the ordered binary64 coordinate and radius digest. Preserve a
+   protein-only or ligand-removed analysis as a separate preparation with its
+   own identity.
+2. Compare DFND shared-face results with the OpenCASTp `literature` route on
+   identical arrays and probe radius. A common tetrahedral carrier gives a
+   candidate correspondence. Count one-to-many and many-to-one relations
+   without imposing a unique assignment. A pair without a common carrier
+   remains spatially unresolved.
+3. Read each original CASTp archive in offline files mode. Preserve original
+   reported mouth counts and atom labels. Only map original membership to
+   DFND candidates after the source-binding check passes. A lining atom and
+   a Delaunay support atom retain separate meanings. Compare area and volume
+   only when the reported quantities have a common domain and surface
+   definition.
+4. For fpocket, check the submitted atom axis and record the identity of the
+   executable and exported receptor. Retain original ranks and alpha-sphere
+   memberships. Register sampled alpha centers at the same coordinates in
+   the DFND probe model. Alpha-sphere cluster ranking, local steric fit and
+   whole-component escape answer separate questions.
+5. Verify selected correspondence points with exact tetrahedral containment
+   and clearance against every retained atom with its own radius. On a
+   different-mouth-count pair, look for a certified path to a supporting
+   hull face and an unobstructed outward ray. Sample the original mouth
+   triangles using at most the first three source triplets per mouth and the
+   first two available DFND face pieces per triplet. Independently check the
+   sampled positions too. These are local certificates and positive paths
+   for the received hard-sphere model. General whole-protein enumeration
+   and certified complete region volumes remain at the
+   [reference-validator checkpoint](reference_validator_checkpoint.md).
+
+## Next admissions under #188
+
+- Extend the corpus with 1ROP as a small holdout, 1HIV as a separate
+  original-server pair, and 5CNA as a larger case. For 1A4J and 1TCD, run
+  source preparations separately until a coordinate and atom-identity
+  comparison establishes whether the archive difference matters.
+- Compare AlphaSpace2 fragments and Pocketeer masks to registered locations
+  using their original implementations. The archived Pocketeer 2PK4 handoff
+  has its own frame and preparation. A matched replay needs that same frame
+  and source correspondence for the other engines.
+- Use the archived 2LYZ protein-only routes as controls for MOLE or CAVER.
+  For the geometry-only comparison, compare fixed anchors, complete paths,
+  opening positions and probe radius. For drug-design relevance, freeze
+  deposited ligand or fragment positions separately from the receptor input
+  and evaluate their assigned subpocket against the original rankings.
+- Treat differences in region count or clustering as observations first.
+  Record a defect or advantage only after isolating preparation, region
+  definition or implementation and following the
+  [comparative findings protocol](../comparative_findings.md).

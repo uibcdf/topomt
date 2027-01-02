@@ -66,6 +66,13 @@ records the first matched observables, the independently bounded
 lysozyme paths and the deposited 2PK4 ligand-position control.
 Use the limits of each observable when planning its next transfer.
 
+* The [molecular provider panel](molecular_provider_panel_2027_01_01.md)
+  verifies the OpenCASTp inventory of the 95 original server archives and
+  executes five systems with DFND, OpenCASTp, original fpocket and the
+  available CASTp3 and CASTpFold records. It includes exact point and hull
+  checks for different mouth counts and separates spatial correspondence
+  from equivalence of a complete region.
+
 * The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
   verifies two independent escape intervals and replays MOLE
   origin, point-pair and axis queries. The native result follows

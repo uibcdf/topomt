@@ -82,9 +82,12 @@ geometric question before the broader molecular comparisons.
 :maxdepth: 1
 
 static_comparison
+provider_comparison
 1crn/index
+1stp/index
 2lyz/index
 2pk4/index
+3ptb/index
 ```
 
 A full molecular study documents the following choices and evidence.

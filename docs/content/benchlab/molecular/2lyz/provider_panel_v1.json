@@ -1,0 +1,3357 @@
+{
+  "case": "2lyz",
+  "certificates": [
+    {
+      "common_carrier": [
+        590,
+        598,
+        744,
+        1094
+      ],
+      "comparison": "same_count",
+      "dfnd_openings": 2,
+      "feature_id": "CHA-1",
+      "position": {
+        "access": "open",
+        "component_id": 1,
+        "feature_id": "CHA-1",
+        "fit": "free",
+        "hull": "interior",
+        "limit_A": [
+          1.778795,
+          1.778796
+        ],
+        "limiting_candidates": [
+          744
+        ],
+        "opening_ids": [
+          1,
+          22
+        ],
+        "position_nm": [
+          "-825420798734676978004452694394245828196366757131444738210268857/1825873143076892157332184071166349000989325767450592224321994752",
+          "3279879499782117320599515869069772908994718611067982391830914349/2434497524102522876442912094888465334652434356600789632429326336",
+          "6595889700815048531206220335956730182975007928967616708334963839/2086712163516448179808210367047256001130658019943533970653708288"
+        ],
+        "segments": 0
+      },
+      "reported_mouths": 2,
+      "shared_carriers": 23,
+      "source_id": "opencastp:channel:1",
+      "status": "certified_point"
+    },
+    {
+      "common_carrier": [
+        361,
+        362,
+        379,
+        1078
+      ],
+      "comparison": "different_count",
+      "detour_exit": null,
+      "dfnd_openings": 2,
+      "feature_id": "CHA-1",
+      "hull_openings": [
+        {
+          "direct_exit": null,
+          "opening_id": 1,
+          "outward_ray": {
+            "clearance": {
+              "fit": "free",
+              "limit_A": [
+                2.406156,
+                2.406157
+              ],
+              "limiting_candidates": [
+                189
+              ],
+              "segments": 0
+            },
+            "outward_normal": [
+              "-1771293457125407192846746521181/10141204801825835211973625643008",
+              "821564556832011607959073904301/10141204801825835211973625643008",
+              "98510953560599115988989629115/10141204801825835211973625643008"
+            ],
+            "points_nm": [
+              [
+                "-24957707763948059077001909499815163288647311965/16165594251838932732835601707492464491598184448",
+                "94313657682717067110828792279005598549597989015/32331188503677865465671203414984928983196368896",
+                "44467076935767121785064362733952800698657372369/32331188503677865465671203414984928983196368896"
+              ]
+            ],
+            "source_triangle": [
+              144,
+              145,
+              931
+            ]
+          }
+        },
+        {
+          "direct_exit": null,
+          "opening_id": 22,
+          "outward_ray": {
+            "clearance": {
+              "fit": "free",
+              "limit_A": [
+                1.798464,
+                1.798465
+              ],
+              "limiting_candidates": [
+                908
+              ],
+              "segments": 0
+            },
+            "outward_normal": [
+              "671606561427415122799170027633/5070602400912917605986812821504",
+              "215683831704565613310627358755375/649037107316853453566312041152512",
+              "-21977232089024372030125813816737/162259276829213363391578010288128"
+            ],
+            "points_nm": [
+              [
+                "1612208107387560145239678527319593434918124458497/17425105668352486191563034517261194963170130657280",
+                "4128842059499925715326360329407578940475258295391/1089069104272030386972689657328824685198133166080",
+                "6034598657000240626971066182490570562942964154669/4356276417088121547890758629315298740792532664320"
+              ]
+            ],
+            "source_triangle": [
+              1016,
+              1037,
+              1047
+            ]
+          }
+        }
+      ],
+      "original_mouth_samples": [
+        {
+          "id": 1,
+          "sampled": [
+            {
+              "atlas_pieces": 1,
+              "atoms": [
+                831,
+                1078,
+                1081
+              ],
+              "points": [
+                {
+                  "access": "open",
+                  "component_id": 1,
+                  "feature_id": "CHA-1",
+                  "fit": "free",
+                  "hull": "interior",
+                  "limit_A": [
+                    1.519074,
+                    1.519075
+                  ],
+                  "limiting_candidates": [
+                    831
+                  ],
+                  "opening_ids": [
+                    1,
+                    22
+                  ],
+                  "position_nm": [
+                    "76711097537327334101975320802942071908305707495026478781423913998107895312097/106199183369580045485500077426057549860975849563939683511267290298560850952192",
+                    "9209943819897067145408730016885473433553135557591850743673368512908761846203/3123505393222942514279414041942869113558113222468814220919626185251789733888",
+                    "513125580321467996676296565762070876317955493232220513483190901968017937938471/212398366739160090971000154852115099721951699127879367022534580597121701904384"
+                  ],
+                  "segments": 0
+                }
+              ]
+            }
+          ],
+          "triangle_count": 1
+        },
+        {
+          "id": 2,
+          "sampled": [
+            {
+              "atlas_pieces": 0,
+              "atoms": [
+                361,
+                379,
+                389
+              ],
+              "points": []
+            },
+            {
+              "atlas_pieces": 0,
+              "atoms": [
+                361,
+                379,
+                1073
+              ],
+              "points": []
+            },
+            {
+              "atlas_pieces": 1,
+              "atoms": [
+                379,
+                1073,
+                1078
+              ],
+              "points": [
+                {
+                  "access": "open",
+                  "component_id": 1,
+                  "feature_id": "CHA-1",
+                  "fit": "free",
+                  "hull": "interior",
+                  "limit_A": [
+                    2.532388,
+                    2.532389
+                  ],
+                  "limiting_candidates": [
+                    379,
+                    1078
+                  ],
+                  "opening_ids": [
+                    1,
+                    22
+                  ],
+                  "position_nm": [
+                    "18831351481886993/18014398509481984",
+                    "5684781219639093/2251799813685248",
+                    "12724920747135337/4503599627370496"
+                  ],
+                  "segments": 0
+                }
+              ]
+            }
+          ],
+          "triangle_count": 14
+        },
+        {
+          "id": 3,
+          "sampled": [
+            {
+              "atlas_pieces": 1,
+              "atoms": [
+                489,
+                491,
+                1096
+              ],
+              "points": [
+                {
+                  "access": "open",
+                  "component_id": 1,
+                  "feature_id": "CHA-1",
+                  "fit": "free",
+                  "hull": "interior",
+                  "limit_A": [
+                    1.540355,
+                    1.540356
+                  ],
+                  "limiting_candidates": [
+                    489
+                  ],
+                  "opening_ids": [
+                    1,
+                    22
+                  ],
+                  "position_nm": [
+                    "13086208670644079019597269124671093483502760345915/59568151060520425404844993626877161296568185257984",
+                    "10376193829288983701211559640476179580371086230753/4653761801603158234753515127099778226294389473280",
+                    "16275967889280433318079672783698970645749594774669/4653761801603158234753515127099778226294389473280"
+                  ],
+                  "segments": 0
+                }
+              ]
+            },
+            {
+              "atlas_pieces": 1,
+              "atoms": [
+                489,
+                577,
+                1096
+              ],
+              "points": [
+                {
+                  "access": "open",
+                  "component_id": 1,
+                  "feature_id": "CHA-1",
+                  "fit": "free",
+                  "hull": "interior",
+                  "limit_A": [
+                    1.940552,
+                    1.940553
+                  ],
+                  "limiting_candidates": [
+                    577
+                  ],
+                  "opening_ids": [
+                    1,
+                    22
+                  ],
+                  "position_nm": [
+                    "8755540636327962358212467313392635348150128180999/40227164044206356040636202750130071284497181048832",
+                    "21888374516128812826123024117507420868837006087/9821084971730067392733447937043474434691694592",
+                    "4663056712979868998276052986361969326363939745397/1257098876381448626269881335941564727640536907776"
+                  ],
+                  "segments": 0
+                }
+              ]
+            },
+            {
+              "atlas_pieces": 1,
+              "atoms": [
+                491,
+                1092,
+                1096
+              ],
+              "points": [
+                {
+                  "access": "open",
+                  "component_id": 1,
+                  "feature_id": "CHA-1",
+                  "fit": "free",
+                  "hull": "interior",
+                  "limit_A": [
+                    2.278033,
+                    2.278034
+                  ],
+                  "limiting_candidates": [
+                    1092,
+                    1096
+                  ],
+                  "opening_ids": [
+                    1,
+                    22
+                  ],
+                  "position_nm": [
+                    "26488371568342307/144115188075855872",
+                    "177638857802095/70368744177664",
+                    "980855851343623/281474976710656"
+                  ],
+                  "segments": 0
+                }
+              ]
+            }
+          ],
+          "triangle_count": 9
+        }
+      ],
+      "position": {
+        "access": "open",
+        "component_id": 1,
+        "feature_id": "CHA-1",
+        "fit": "free",
+        "hull": "interior",
+        "limit_A": [
+          2.651215,
+          2.651216
+        ],
+        "limiting_candidates": [
+          361,
+          362
+        ],
+        "opening_ids": [
+          1,
+          22
+        ],
+        "position_nm": [
+          "2392374183028971901006505068128769130953147043810399485236103/2218543367732999011120053135449813822707991720752090712113152",
+          "176766136271613688781933281340637031132236903484940036127385237/70993387767455968355841700334394042326655735064066902787620864",
+          "24102422882226991038355825763658141531027989308275774936587875/8874173470931996044480212541799255290831966883008362848452608"
+        ],
+        "segments": 0
+      },
+      "reported_mouths": 3,
+      "shared_carriers": 51,
+      "source_id": "opencastp:branched_channel:1",
+      "status": "certified_point"
+    }
+  ],
+  "dfnd": [
+    {
+      "component_id": 1,
+      "family": "channel",
+      "feature_id": "CHA-1",
+      "mouth_ids": [
+        "MOU-22",
+        "MOU-23"
+      ],
+      "opening_ids": [
+        1,
+        22
+      ],
+      "support_atom_indices": [
+        5,
+        6,
+        7,
+        8,
+        24,
+        26,
+        28,
+        31,
+        35,
+        37,
+        47,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        73,
+        74,
+        79,
+        91,
+        94,
+        95,
+        96,
+        98,
+        100,
+        102,
+        103,
+        104,
+        106,
+        107,
+        109,
+        110,
+        111,
+        115,
+        121,
+        136,
+        137,
+        141,
+        144,
+        145,
+        152,
+        154,
+        157,
+        161,
+        167,
+        168,
+        170,
+        172,
+        181,
+        182,
+        184,
+        189,
+        197,
+        209,
+        210,
+        255,
+        256,
+        260,
+        264,
+        266,
+        267,
+        271,
+        289,
+        300,
+        309,
+        320,
+        322,
+        325,
+        335,
+        336,
+        337,
+        344,
+        345,
+        346,
+        349,
+        355,
+        361,
+        362,
+        364,
+        370,
+        371,
+        376,
+        377,
+        379,
+        396,
+        413,
+        459,
+        460,
+        461,
+        478,
+        483,
+        485,
+        486,
+        487,
+        488,
+        489,
+        491,
+        501,
+        504,
+        506,
+        516,
+        520,
+        522,
+        523,
+        524,
+        525,
+        530,
+        532,
+        540,
+        541,
+        542,
+        543,
+        554,
+        565,
+        569,
+        573,
+        575,
+        576,
+        577,
+        578,
+        590,
+        593,
+        594,
+        598,
+        599,
+        604,
+        605,
+        607,
+        608,
+        613,
+        614,
+        615,
+        616,
+        621,
+        622,
+        630,
+        633,
+        634,
+        635,
+        637,
+        639,
+        640,
+        648,
+        652,
+        653,
+        655,
+        661,
+        666,
+        667,
+        673,
+        676,
+        691,
+        695,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        722,
+        733,
+        735,
+        736,
+        737,
+        743,
+        744,
+        745,
+        746,
+        753,
+        758,
+        771,
+        777,
+        778,
+        779,
+        781,
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        803,
+        804,
+        805,
+        806,
+        807,
+        809,
+        811,
+        812,
+        831,
+        832,
+        833,
+        850,
+        856,
+        858,
+        859,
+        860,
+        861,
+        863,
+        867,
+        871,
+        874,
+        881,
+        882,
+        886,
+        892,
+        894,
+        896,
+        897,
+        898,
+        899,
+        907,
+        908,
+        912,
+        931,
+        936,
+        937,
+        946,
+        947,
+        949,
+        950,
+        959,
+        969,
+        970,
+        972,
+        974,
+        981,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        993,
+        995,
+        996,
+        998,
+        1000,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1078,
+        1080,
+        1081,
+        1082,
+        1083,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1094,
+        1095,
+        1096,
+        1097,
+        1098,
+        1100,
+        1101
+      ]
+    },
+    {
+      "component_id": 2,
+      "family": "pocket",
+      "feature_id": "POC-1",
+      "mouth_ids": [
+        "MOU-1"
+      ],
+      "opening_ids": [
+        14
+      ],
+      "support_atom_indices": [
+        471,
+        475,
+        478,
+        491,
+        492,
+        554,
+        555,
+        559,
+        561,
+        565,
+        574,
+        575,
+        576,
+        577,
+        578,
+        608,
+        1087,
+        1091,
+        1092,
+        1095
+      ]
+    },
+    {
+      "component_id": 3,
+      "family": "pocket",
+      "feature_id": "POC-2",
+      "mouth_ids": [
+        "MOU-2"
+      ],
+      "opening_ids": [
+        9
+      ],
+      "support_atom_indices": [
+        368,
+        371,
+        375,
+        379,
+        474,
+        477,
+        550,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        562,
+        578,
+        1084,
+        1085,
+        1095
+      ]
+    },
+    {
+      "component_id": 4,
+      "family": "channel",
+      "feature_id": "CHA-2",
+      "mouth_ids": [
+        "MOU-24",
+        "MOU-25"
+      ],
+      "opening_ids": [
+        21,
+        23
+      ],
+      "support_atom_indices": [
+        15,
+        286,
+        290,
+        306,
+        309,
+        991,
+        1006,
+        1010,
+        1011,
+        1019,
+        1020,
+        1023,
+        1035,
+        1039,
+        1065,
+        1066
+      ]
+    },
+    {
+      "component_id": 5,
+      "family": "void",
+      "feature_id": "VOI-1",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        63,
+        85,
+        86,
+        247,
+        426,
+        427,
+        435,
+        436,
+        681,
+        683,
+        684,
+        701,
+        709
+      ]
+    },
+    {
+      "component_id": 6,
+      "family": "pocket",
+      "feature_id": "POC-3",
+      "mouth_ids": [
+        "MOU-3"
+      ],
+      "opening_ids": [
+        11
+      ],
+      "support_atom_indices": [
+        510,
+        514,
+        517,
+        518,
+        519,
+        520,
+        532,
+        554,
+        565,
+        566,
+        567,
+        583,
+        607,
+        608
+      ]
+    },
+    {
+      "component_id": 7,
+      "family": "pocket",
+      "feature_id": "POC-4",
+      "mouth_ids": [
+        "MOU-4"
+      ],
+      "opening_ids": [
+        6
+      ],
+      "support_atom_indices": [
+        352,
+        353,
+        354,
+        355,
+        356,
+        381,
+        532,
+        537,
+        542,
+        1074,
+        1084,
+        1085
+      ]
+    },
+    {
+      "component_id": 8,
+      "family": "pocket",
+      "feature_id": "POC-5",
+      "mouth_ids": [
+        "MOU-5"
+      ],
+      "opening_ids": [
+        18
+      ],
+      "support_atom_indices": [
+        966,
+        972,
+        974,
+        978,
+        986,
+        988,
+        991,
+        995,
+        1008,
+        1009,
+        1010,
+        1011
+      ]
+    },
+    {
+      "component_id": 9,
+      "family": "pocket",
+      "feature_id": "POC-6",
+      "mouth_ids": [
+        "MOU-6"
+      ],
+      "opening_ids": [
+        3
+      ],
+      "support_atom_indices": [
+        168,
+        578,
+        746,
+        765,
+        771,
+        1086,
+        1088,
+        1089,
+        1099,
+        1100
+      ]
+    },
+    {
+      "component_id": 10,
+      "family": "void",
+      "feature_id": "VOI-2",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        505,
+        591,
+        592,
+        744,
+        1096,
+        1099,
+        1100
+      ]
+    },
+    {
+      "component_id": 11,
+      "family": "pocket",
+      "feature_id": "POC-9",
+      "mouth_ids": [
+        "MOU-9"
+      ],
+      "opening_ids": [
+        13
+      ],
+      "support_atom_indices": [
+        520,
+        532,
+        585,
+        607,
+        622,
+        623,
+        1067
+      ]
+    },
+    {
+      "component_id": 12,
+      "family": "pocket",
+      "feature_id": "POC-7",
+      "mouth_ids": [
+        "MOU-7"
+      ],
+      "opening_ids": [
+        12
+      ],
+      "support_atom_indices": [
+        520,
+        532,
+        607,
+        616,
+        622,
+        1056,
+        1067,
+        1094
+      ]
+    },
+    {
+      "component_id": 13,
+      "family": "pocket",
+      "feature_id": "POC-8",
+      "mouth_ids": [
+        "MOU-8"
+      ],
+      "opening_ids": [
+        17
+      ],
+      "support_atom_indices": [
+        915,
+        932,
+        966,
+        967,
+        1008,
+        1009,
+        1014,
+        1015
+      ]
+    },
+    {
+      "component_id": 14,
+      "family": "pocket",
+      "feature_id": "POC-10",
+      "mouth_ids": [
+        "MOU-10"
+      ],
+      "opening_ids": [
+        2
+      ],
+      "support_atom_indices": [
+        141,
+        144,
+        154,
+        168,
+        1064,
+        1076,
+        1088
+      ]
+    },
+    {
+      "component_id": 15,
+      "family": "void",
+      "feature_id": "VOI-3",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        221,
+        242,
+        435,
+        799,
+        818,
+        820,
+        822
+      ]
+    },
+    {
+      "component_id": 16,
+      "family": "pocket",
+      "feature_id": "POC-11",
+      "mouth_ids": [
+        "MOU-11"
+      ],
+      "opening_ids": [
+        5
+      ],
+      "support_atom_indices": [
+        325,
+        1021,
+        1036,
+        1040,
+        1054
+      ]
+    },
+    {
+      "component_id": 17,
+      "family": "pocket",
+      "feature_id": "POC-12",
+      "mouth_ids": [
+        "MOU-12"
+      ],
+      "opening_ids": [
+        4
+      ],
+      "support_atom_indices": [
+        168,
+        1086,
+        1088,
+        1089,
+        1100
+      ]
+    },
+    {
+      "component_id": 18,
+      "family": "void",
+      "feature_id": "VOI-4",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        84,
+        126,
+        198,
+        215,
+        217
+      ]
+    },
+    {
+      "component_id": 19,
+      "family": "void",
+      "feature_id": "VOI-5",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        907,
+        912,
+        918,
+        946,
+        1017
+      ]
+    },
+    {
+      "component_id": 20,
+      "family": "pocket",
+      "feature_id": "POC-13",
+      "mouth_ids": [
+        "MOU-13"
+      ],
+      "opening_ids": [
+        10
+      ],
+      "support_atom_indices": [
+        532,
+        552,
+        554,
+        555,
+        556
+      ]
+    },
+    {
+      "component_id": 21,
+      "family": "void",
+      "feature_id": "VOI-6",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        241,
+        242,
+        273,
+        435,
+        819
+      ]
+    },
+    {
+      "component_id": 22,
+      "family": "void",
+      "feature_id": "VOI-7",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        237,
+        907,
+        918,
+        922,
+        946
+      ]
+    },
+    {
+      "component_id": 23,
+      "family": "void",
+      "feature_id": "VOI-8",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        241,
+        242,
+        276,
+        839,
+        843
+      ]
+    },
+    {
+      "component_id": 24,
+      "family": "pocket",
+      "feature_id": "POC-14",
+      "mouth_ids": [
+        "MOU-14"
+      ],
+      "opening_ids": [
+        15
+      ],
+      "support_atom_indices": [
+        554,
+        565,
+        607,
+        608
+      ]
+    },
+    {
+      "component_id": 25,
+      "family": "pocket",
+      "feature_id": "POC-15",
+      "mouth_ids": [
+        "MOU-15"
+      ],
+      "opening_ids": [
+        8
+      ],
+      "support_atom_indices": [
+        368,
+        371,
+        1084,
+        1095
+      ]
+    },
+    {
+      "component_id": 26,
+      "family": "pocket",
+      "feature_id": "POC-16",
+      "mouth_ids": [
+        "MOU-16"
+      ],
+      "opening_ids": [
+        16
+      ],
+      "support_atom_indices": [
+        478,
+        578,
+        1087,
+        1095
+      ]
+    },
+    {
+      "component_id": 27,
+      "family": "pocket",
+      "feature_id": "POC-17",
+      "mouth_ids": [
+        "MOU-17"
+      ],
+      "opening_ids": [
+        19
+      ],
+      "support_atom_indices": [
+        991,
+        1010,
+        1011,
+        1019
+      ]
+    },
+    {
+      "component_id": 28,
+      "family": "pocket",
+      "feature_id": "POC-18",
+      "mouth_ids": [
+        "MOU-18"
+      ],
+      "opening_ids": [
+        7
+      ],
+      "support_atom_indices": [
+        355,
+        1023,
+        1039,
+        1065
+      ]
+    },
+    {
+      "component_id": 29,
+      "family": "pocket",
+      "feature_id": "POC-19",
+      "mouth_ids": [
+        "MOU-19"
+      ],
+      "opening_ids": [
+        20
+      ],
+      "support_atom_indices": [
+        991,
+        1010,
+        1011,
+        1019
+      ]
+    },
+    {
+      "component_id": 30,
+      "family": "pocket",
+      "feature_id": "POC-20",
+      "mouth_ids": [
+        "MOU-20"
+      ],
+      "opening_ids": [
+        24
+      ],
+      "support_atom_indices": [
+        1036,
+        1052,
+        1054,
+        1067
+      ]
+    },
+    {
+      "component_id": 31,
+      "family": "void",
+      "feature_id": "VOI-9",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        126,
+        192,
+        198,
+        217
+      ]
+    },
+    {
+      "component_id": 32,
+      "family": "pocket",
+      "feature_id": "POC-21",
+      "mouth_ids": [
+        "MOU-21"
+      ],
+      "opening_ids": [
+        25
+      ],
+      "support_atom_indices": [
+        349,
+        1065,
+        1066,
+        1074
+      ]
+    },
+    {
+      "component_id": 33,
+      "family": "void",
+      "feature_id": "VOI-10",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        447,
+        754,
+        821,
+        1077
+      ]
+    }
+  ],
+  "fpocket": {
+    "executable_sha256": "32e62baeab43b63fa7ef0fb05e9bbb09ac99712f713eba9c71304030b753d2a0",
+    "revision": "4bb0d8447f62fee77e2c3c29f54b5fcaf5e2c066",
+    "rows": [
+      {
+        "alpha_sphere_count": 44,
+        "atom_indices": [
+          121,
+          152,
+          154,
+          157,
+          598,
+          599,
+          613,
+          695,
+          712,
+          713,
+          714,
+          715,
+          716,
+          717,
+          718,
+          719,
+          722,
+          733,
+          735,
+          736,
+          737,
+          743,
+          744,
+          745,
+          1075,
+          1076,
+          1080,
+          1086,
+          1089,
+          1094
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [
+          {
+            "access": "open",
+            "component_id": 1,
+            "feature_id": "CHA-1",
+            "fit": "free",
+            "hull": "interior",
+            "limit_A": [
+              2.642981,
+              2.642982
+            ],
+            "limiting_candidates": [
+              714
+            ],
+            "opening_ids": [
+              1,
+              22
+            ],
+            "position_nm": [
+              "-2762057651466325/4503599627370496",
+              "2848751944293207/2251799813685248",
+              "3267586709638663/1125899906842624"
+            ],
+            "segments": 0
+          }
+        ],
+        "source_id": "fpocket:1",
+        "support_candidates": [
+          {
+            "common_atoms": 29,
+            "feature_id": "CHA-1",
+            "union_atoms": 331
+          },
+          {
+            "common_atoms": 2,
+            "feature_id": "POC-10",
+            "union_atoms": 35
+          },
+          {
+            "common_atoms": 2,
+            "feature_id": "POC-12",
+            "union_atoms": 33
+          }
+        ]
+      },
+      {
+        "alpha_sphere_count": 24,
+        "atom_indices": [
+          71,
+          73,
+          74,
+          90,
+          91,
+          94,
+          95,
+          96,
+          97,
+          98,
+          100,
+          102,
+          983,
+          984,
+          985,
+          992,
+          993,
+          994,
+          995,
+          999,
+          1000,
+          1058
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [
+          {
+            "access": "open",
+            "component_id": 1,
+            "feature_id": "CHA-1",
+            "fit": "free",
+            "hull": "interior",
+            "limit_A": [
+              2.884687,
+              2.884688
+            ],
+            "limiting_candidates": [
+              94
+            ],
+            "opening_ids": [
+              1,
+              22
+            ],
+            "position_nm": [
+              "-951272831291333/562949953421312",
+              "6986884461902587/4503599627370496",
+              "1161478343898851/1125899906842624"
+            ],
+            "segments": 0
+          }
+        ],
+        "source_id": "fpocket:2",
+        "support_candidates": [
+          {
+            "common_atoms": 15,
+            "feature_id": "CHA-1",
+            "union_atoms": 337
+          },
+          {
+            "common_atoms": 1,
+            "feature_id": "POC-5",
+            "union_atoms": 33
+          }
+        ]
+      },
+      {
+        "alpha_sphere_count": 31,
+        "atom_indices": [
+          184,
+          779,
+          781,
+          782,
+          783,
+          784,
+          785,
+          786,
+          788,
+          803,
+          804,
+          805,
+          806,
+          807,
+          859,
+          860,
+          863,
+          897,
+          1083,
+          1087
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [
+          {
+            "access": "outside",
+            "component_id": null,
+            "feature_id": null,
+            "fit": "free",
+            "hull": "outside",
+            "limit_A": [
+              2.844498,
+              2.844499
+            ],
+            "limiting_candidates": [
+              782
+            ],
+            "opening_ids": [],
+            "position_nm": [
+              "-343680946563711/562949953421312",
+              "7649814327051525/2251799813685248",
+              "6197178267243171/2251799813685248"
+            ],
+            "segments": 0
+          }
+        ],
+        "source_id": "fpocket:3",
+        "support_candidates": [
+          {
+            "common_atoms": 18,
+            "feature_id": "CHA-1",
+            "union_atoms": 332
+          },
+          {
+            "common_atoms": 1,
+            "feature_id": "POC-1",
+            "union_atoms": 39
+          },
+          {
+            "common_atoms": 1,
+            "feature_id": "POC-16",
+            "union_atoms": 23
+          }
+        ]
+      },
+      {
+        "alpha_sphere_count": 40,
+        "atom_indices": [
+          361,
+          362,
+          364,
+          370,
+          376,
+          377,
+          378,
+          379,
+          389,
+          459,
+          460,
+          461,
+          474,
+          485,
+          487,
+          831,
+          832,
+          833,
+          1048,
+          1061,
+          1069,
+          1071,
+          1072,
+          1073,
+          1078,
+          1081,
+          1090,
+          1091
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [],
+        "source_id": "fpocket:4",
+        "support_candidates": [
+          {
+            "common_atoms": 25,
+            "feature_id": "CHA-1",
+            "union_atoms": 333
+          },
+          {
+            "common_atoms": 2,
+            "feature_id": "POC-2",
+            "union_atoms": 44
+          },
+          {
+            "common_atoms": 1,
+            "feature_id": "POC-1",
+            "union_atoms": 47
+          }
+        ]
+      },
+      {
+        "alpha_sphere_count": 16,
+        "atom_indices": [
+          471,
+          475,
+          478,
+          491,
+          492,
+          561,
+          574,
+          575,
+          576,
+          577,
+          578
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [],
+        "source_id": "fpocket:5",
+        "support_candidates": [
+          {
+            "common_atoms": 11,
+            "feature_id": "POC-1",
+            "union_atoms": 20
+          },
+          {
+            "common_atoms": 6,
+            "feature_id": "CHA-1",
+            "union_atoms": 335
+          },
+          {
+            "common_atoms": 2,
+            "feature_id": "POC-16",
+            "union_atoms": 13
+          }
+        ]
+      },
+      {
+        "alpha_sphere_count": 34,
+        "atom_indices": [
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          491,
+          501,
+          504,
+          753,
+          787,
+          809,
+          811,
+          812,
+          1069,
+          1070,
+          1078,
+          1082,
+          1083,
+          1090,
+          1092,
+          1096,
+          1097,
+          1098
+        ],
+        "atom_role": "provider_lining_atoms",
+        "sampled_centers": [],
+        "source_id": "fpocket:6",
+        "support_candidates": [
+          {
+            "common_atoms": 23,
+            "feature_id": "CHA-1",
+            "union_atoms": 331
+          },
+          {
+            "common_atoms": 2,
+            "feature_id": "POC-1",
+            "union_atoms": 42
+          },
+          {
+            "common_atoms": 1,
+            "feature_id": "VOI-2",
+            "union_atoms": 30
+          }
+        ]
+      }
+    ],
+    "submitted_atom_records_sha256": "12f52f675c083c9179808c99087b338569b84024100ea65b9d704d2555710c1d",
+    "submitted_pdb_sha256": "671f4c7e52fdd3963a005eb60e5c4485eaa5a30d6848dbe39ed414860135d6f5"
+  },
+  "input_arrays_sha256": "a61d9f77f2cc3151c5216bec19f5576417e39ee3c68fae244ac1dff0dcf96724",
+  "opencastp": {
+    "package_tree_sha256": "06455729307847d11a07b91129262e77ff90920e9df8aea9a7af4e38c971ee29",
+    "revision": "a5422a58f834b75d61711a02c2b76d03c849e967",
+    "rows": [
+      {
+        "carrier_count": 113,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 51
+          }
+        ],
+        "reported_mouths": 3,
+        "source_id": "opencastp:branched_channel:1"
+      },
+      {
+        "carrier_count": 66,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 23
+          }
+        ],
+        "reported_mouths": 2,
+        "source_id": "opencastp:channel:1"
+      },
+      {
+        "carrier_count": 21,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-1",
+            "shared_carriers": 10
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:1"
+      },
+      {
+        "carrier_count": 14,
+        "matches": [
+          {
+            "dfnd_openings": 1,
+            "feature_id": "POC-2",
+            "shared_carriers": 6
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:1"
+      },
+      {
+        "carrier_count": 13,
+        "matches": [
+          {
+            "dfnd_openings": 1,
+            "feature_id": "POC-1",
+            "shared_carriers": 2
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:2"
+      },
+      {
+        "carrier_count": 12,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-2",
+            "shared_carriers": 6
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:3"
+      },
+      {
+        "carrier_count": 13,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-3",
+            "shared_carriers": 4
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:2"
+      },
+      {
+        "carrier_count": 7,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 6
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:3"
+      },
+      {
+        "carrier_count": 6,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 4
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:5"
+      },
+      {
+        "carrier_count": 7,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-2",
+            "shared_carriers": 3
+          }
+        ],
+        "reported_mouths": 2,
+        "source_id": "opencastp:channel:2"
+      },
+      {
+        "carrier_count": 8,
+        "matches": [],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:4"
+      },
+      {
+        "carrier_count": 6,
+        "matches": [
+          {
+            "dfnd_openings": 1,
+            "feature_id": "POC-3",
+            "shared_carriers": 2
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:4"
+      },
+      {
+        "carrier_count": 3,
+        "matches": [],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:8"
+      },
+      {
+        "carrier_count": 4,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-5",
+            "shared_carriers": 2
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:6"
+      },
+      {
+        "carrier_count": 3,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:6"
+      },
+      {
+        "carrier_count": 2,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-4",
+            "shared_carriers": 2
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:10"
+      },
+      {
+        "carrier_count": 5,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-9",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:5"
+      },
+      {
+        "carrier_count": 3,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-8",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:7"
+      },
+      {
+        "carrier_count": 3,
+        "matches": [],
+        "reported_mouths": 2,
+        "source_id": "opencastp:channel:3"
+      },
+      {
+        "carrier_count": 1,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:8"
+      },
+      {
+        "carrier_count": 2,
+        "matches": [
+          {
+            "dfnd_openings": 0,
+            "feature_id": "VOI-7",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 0,
+        "source_id": "opencastp:void:9"
+      },
+      {
+        "carrier_count": 1,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:9"
+      },
+      {
+        "carrier_count": 1,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:11"
+      },
+      {
+        "carrier_count": 2,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:7"
+      },
+      {
+        "carrier_count": 1,
+        "matches": [
+          {
+            "dfnd_openings": 1,
+            "feature_id": "POC-4",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:10"
+      },
+      {
+        "carrier_count": 1,
+        "matches": [
+          {
+            "dfnd_openings": 2,
+            "feature_id": "CHA-1",
+            "shared_carriers": 1
+          }
+        ],
+        "reported_mouths": 1,
+        "source_id": "opencastp:pocket:12"
+      }
+    ]
+  },
+  "original_castp": {
+    "castpfold": {
+      "archive_sha256": "8ce53d49eb2989d0df9cc95631663803185cac05850ca8464b7312270c1a105f",
+      "rows": [
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "823-CE2/TRP/A",
+            "405-OD2/ASP/A",
+            "825-CZ2/TRP/A",
+            "828-N/VAL/A",
+            "815-CA/TRP/A",
+            "754-CG2/ILE/A",
+            "276-OE1/GLU/A",
+            "753-CG1/ILE/A",
+            "755-CD1/ILE/A",
+            "812-O/ALA/A",
+            "500-CD1/TRP/A",
+            "822-NE1/TRP/A",
+            "820-CD1/TRP/A",
+            "502-NE1/TRP/A",
+            "455-N/ASN/A",
+            "833-CG1/VAL/A",
+            "448-CA/ILE/A",
+            "441-O/GLN/A",
+            "275-CD/GLU/A",
+            "277-OE2/GLU/A",
+            "459-CB/ASN/A",
+            "813-CB/ALA/A",
+            "442-CB/GLN/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 1",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "719-N/CYS/A",
+            "617-CD1/ILE/A",
+            "615-CG1/ILE/A",
+            "649-CD2/LEU/A",
+            "696-O/ALA/A",
+            "697-CB/ALA/A",
+            "599-O/CYS/A",
+            "723-CB/CYS/A",
+            "616-CG2/ILE/A",
+            "720-CA/CYS/A",
+            "600-CB/CYS/A",
+            "614-CB/ILE/A",
+            "694-CA/ALA/A",
+            "715-CB/ASN/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 2",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "751-O/ILE/A",
+            "776-OD2/ASP/A",
+            "505-CZ2/TRP/A",
+            "785-CB/ASN/A",
+            "754-CG2/ILE/A",
+            "788-ND2/ASN/A",
+            "773-CB/ASP/A",
+            "813-CB/ALA/A",
+            "781-N/ASN/A",
+            "789-N/GLY/A",
+            "792-O/GLY/A",
+            "777-N/GLY/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 3",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "489-CE2/TRP/A",
+            "485-CG/TRP/A",
+            "505-CZ2/TRP/A",
+            "484-CB/TRP/A",
+            "488-NE1/TRP/A",
+            "788-ND2/ASN/A",
+            "486-CD1/TRP/A",
+            "487-CD2/TRP/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 4",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "682-CB/ILE/A",
+            "710-CG2/VAL/A",
+            "437-CD2/LEU/A",
+            "427-CG1/ILE/A",
+            "86-CG/MET/A",
+            "685-CD1/ILE/A",
+            "87-SD/MET/A",
+            "88-CE/MET/A",
+            "436-CD1/LEU/A",
+            "65-CD2/LEU/A",
+            "64-CD1/LEU/A",
+            "428-CG2/ILE/A",
+            "248-CB/ALA/A",
+            "702-CB/SER/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 5",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "478-NH1/ARG/A",
+            "475-CD/ARG/A",
+            "558-CD/PRO/A",
+            "380-OD2/ASP/A",
+            "551-CG2/THR/A",
+            "560-CA/GLY/A",
+            "389-CB/SER/A",
+            "376-O/ASP/A",
+            "559-N/GLY/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 6",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "702-CB/SER/A",
+            "426-CB/ILE/A",
+            "643-CA/LEU/A",
+            "697-CB/ALA/A",
+            "661-O/SER/A",
+            "679-CA/ILE/A",
+            "703-OG/SER/A",
+            "684-CG2/ILE/A",
+            "317-CG2/THR/A",
+            "645-O/LEU/A",
+            "644-C/LEU/A",
+            "640-O/ALA/A",
+            "422-N/ILE/A",
+            "428-CG2/ILE/A",
+            "698-N/SER/A",
+            "673-O/ASP/A",
+            "315-CB/THR/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 7",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "434-CB/LEU/A",
+            "454-CD1/ILE/A",
+            "430-N/LEU/A",
+            "409-O/TYR/A",
+            "452-CG1/ILE/A",
+            "703-OG/SER/A",
+            "419-CA/GLY/A",
+            "702-CB/SER/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 8",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "823-CE2/TRP/A",
+            "222-CE3/TRP/A",
+            "243-CB/ALA/A",
+            "435-CG/LEU/A",
+            "825-CZ2/TRP/A",
+            "826-CZ3/TRP/A",
+            "800-CE/MET/A",
+            "436-CD1/LEU/A",
+            "224-CZ3/TRP/A",
+            "821-CD2/TRP/A",
+            "824-CE3/TRP/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 9",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "568-OG/SER/A",
+            "548-O/THR/A",
+            "530-N/GLY/A",
+            "545-N/THR/A",
+            "528-OD1/ASP/A",
+            "520-OD1/ASN/A",
+            "549-CB/THR/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 1,
+          "source_id": "Pocket 10",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "274-CG/GLU/A",
+            "436-CD1/LEU/A",
+            "243-CB/ALA/A",
+            "820-CD1/TRP/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 11",
+          "support_candidates": []
+        },
+        {
+          "atom_indices": null,
+          "atom_labels": [
+            "539-CG/ARG/A",
+            "529-OD2/ASP/A",
+            "384-O/GLY/A",
+            "396-OG1/THR/A"
+          ],
+          "atom_role": "provider_lining_atoms",
+          "record_kind": "pocket",
+          "reported_mouths": 0,
+          "source_id": "Pocket 12",
+          "support_candidates": []
+        }
+      ],
+      "status": "original_labels_only"
+    }
+  },
+  "pdb_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+  "probe_nm": "5044031582654955/36028797018963968",
+  "schema": "topomt.benchlab.molecular-providers/1",
+  "selected_atom_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699,
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101
+  ],
+  "source_atoms": 1102
+}
