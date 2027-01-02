@@ -78,6 +78,13 @@ Use the limits of each observable when planning its next transfer.
   Each receipt traces sampled centers to the original pocket, checked
   probe fit and the registered DFND feature when available.
 
+* The [2PK4 exit study](../../docs/content/benchlab/molecular/2pk4/exit_comparison.md)
+  follows the three discrepant OpenCASTp channel calls on the same frozen
+  input. The validator independently checks paths from all seven reported
+  mouths to a common hull exit and records positive connections among
+  DFND hull patch witnesses. Searches to other openings preserve their
+  unresolved status.
+
 * The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
   verifies two independent escape intervals and replays MOLE
   origin, point-pair and axis queries. The native result follows

@@ -68,6 +68,12 @@ against the same DFND captures. Counts and point correspondences are available
 for all admitted cases, while the complete spatial extent and the relation to
 ligand occupancy retain separate acceptance criteria.
 
+The [2PK4 exit comparison](../../docs/content/benchlab/molecular/2pk4/exit_comparison.md)
+uses identical atomic radii and exact certificates to explain why two
+OpenCASTp channels and one branched channel correspond to one DFND pocket.
+It distinguishes interior mouth triangles, shared solvent-center paths
+and the independently checked hull exit.
+
 ## What was refuted
 
 A difference in terminology or a missing field in one adapter cannot establish

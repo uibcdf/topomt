@@ -82,3 +82,16 @@ identify their separate prepared atom arrays.
 [Twenty-system comparison](../provider_comparison_20.md) ·
 {download}`Matched provider receipt <provider_panel_v2.json.gz>` ·
 {download}`Protein-only control <provider_protein_control_v2.json.gz>`
+
+## Exact check of the discrepant channel calls
+
+The [exit comparison](exit_comparison.md) checks all seven mouths
+reported by OpenCASTp in its three channel calls. Each tested mouth
+can reach the same hull exit along a continuous path inside the
+DFND pocket.
+
+```{toctree}
+:hidden:
+
+exit_comparison
+```

@@ -75,11 +75,12 @@ anchor to that opening are recorded separately.
   [separate protein-only study](2lyz/index.md) checks two internal
   mouths and one exterior opening with independently certified paths.
 
-The bounded search from the three selected disagreement anchors left
-their continuous paths to the hull unresolved. The certified rays and
-internal samples explain why the two counts can differ. General
-enumeration of free-space regions and equivalence of complete region
-boundaries and volumes remain open.
+The initial bounded search from the three selected disagreement anchors
+left their continuous paths to the hull unresolved. A subsequent
+[2PK4 study](2pk4/exit_comparison.md) certifies routes from all seven
+reported mouths in the three discrepant features to the same hull exit.
+General enumeration of free-space regions and equivalence of complete
+region boundaries and volumes remain open.
 
 ## Evidence and replay
 
