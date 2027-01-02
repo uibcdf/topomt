@@ -24,6 +24,11 @@ asks what DFND adds beyond subpocket volume and an existing detector score.
 
 ## How
 
+The [2PK4 fixed-coordinate pilot](../../docs/content/benchlab/molecular/2pk4/index.md#probe-fit-at-the-deposited-ligand)
+provides a control for reading known fragment-scale coordinates
+on a selected protein. The held-out test below uses independently
+chosen supports, receptor structures, pose assignments and baselines.
+
 1. Select a reusable panel with independently resolved fragment poses or density,
    receptor identity and alignable coordinates. Generate the parent, candidate
    subpockets, supports and anchors without access to the test poses. Prefer an

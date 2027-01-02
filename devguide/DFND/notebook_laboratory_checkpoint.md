@@ -61,8 +61,10 @@ atom roles and chemistry. Use the
 [static handoff](../topography_implementation_route.md#ten-milestones-for-the-static-handoff)
 to review which observables transfer to the matched 1CRN, 2LYZ and
 2PK4 molecular panel under [#188](../pending_proposals/dfnd_comparable_observables.md).
-The independent controls and limits of each scientific claim
-must accompany the comparison.
+The new [static molecular panel](static_molecular_panel_2027_01_01.md)
+records the first matched observables, the independently bounded
+lysozyme paths and the deposited 2PK4 ligand-position control.
+Use the limits of each observable when planning its next transfer.
 
 * The [source inventory](static_projection_gates.md#benchlab-and-catalogue-inventory)
   accounts for 73 PDBs and 72 distinct profiles. The historical

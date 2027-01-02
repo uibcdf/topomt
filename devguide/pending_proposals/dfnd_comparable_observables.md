@@ -40,6 +40,13 @@ interpretation of a DFND result.
 
 ## Why
 
+The [molecular starting panel](../DFND/static_molecular_panel_2027_01_01.md)
+supplies a matched atom model, three kinds of aperture evidence and
+known coordinates in an enclosed void, a channel and a ligand site.
+Use the verified 2LYZ paths as lower bounds when comparing an
+external route's limiting radius with the best radius from a
+specified exterior.
+
 The [anchored fit and escape study](dfnd_anchored_escape.md) needs antecedents
 against which its strongest claims can be tested. Existing two-probe approaches
 already address the difference between fitting inside and accessing from outside.

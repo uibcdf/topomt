@@ -2,6 +2,11 @@
 
 31 December 2026. Follow the [static route](../topography_implementation_route.md#complete-the-static-dfnd-to-topography-flow) and the [reserved transfer protocol](mouth_charts_transfer_protocol.md). The runs use `MolI_dev@3.14`, strict Python DFND and SciPy/Qhull with one worker and one numerical thread.
 
+**1 January 2027.** The [first matched molecular panel](static_molecular_panel_2027_01_01.md)
+supersedes the coverage snapshot below for current planning. It
+follows completion of the synthetic catalogue and retains these
+three earlier receipts as fixed controls.
+
 | Handoff | Evidence available | Acceptance that remains |
 | --- | --- | --- |
 | Irregular and folded mouth support | The [pentagonal roof](../../docs/content/benchlab/synthetic/tapered_oblique_trench/inferred_windows.md#transfer-to-a-pentagonal-mouth-face) recovers the clearance-checked course. The opening with three hull charts in `edge_cavity` has two witnessed fold crossings at 1.1 Å. At 1.4 Å it has one chart. The thin tube has two possible starting openings. | The [two crease sections](fold_section_protocol.md) qualify local width, depth bounds and short inward continuations. A whole course still needs continuous support. Keep distinct mouth choices visible. |
