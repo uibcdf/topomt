@@ -1,5 +1,11 @@
 # Molecular systems
 
+The [matched molecular panel](static_comparison.md) reproduces
+strict DFND and OpenCASTp on 1CRN, 2LYZ and 2PK4 with the same
+prepared arrays in each pair. It also checks the original
+2PK4 CASTp archive, hull-opening areas and probe fit at the
+deposited ligand positions.
+
 ## A first test on two proteins
 
 Can the strict probe-center network resolve a whole protein, and where do
@@ -75,6 +81,7 @@ geometric question before the broader molecular comparisons.
 ```{toctree}
 :maxdepth: 1
 
+static_comparison
 1crn/index
 2lyz/index
 2pk4/index

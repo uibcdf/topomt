@@ -28,3 +28,44 @@ about the interior of each pocket.
 out=$(mktemp -d)
 python -m devtools.benchlab.molecular_mouth_pilot 2pk4 "$out/2pk4.json"
 ```
+
+## Compare geometry on the captured frame
+
+On the 745 selected sites, all 19 OpenCASTp features share at
+least one tetrahedral carrier with strict DFND. The original
+CASTp archive has seven pocket rows in its own result model.
+Its original atom map binds back to the archive PDB. Five rows
+share at least one atom with a DFND tetrahedral support list.
+The other two have no such intersection. Tetrahedral support
+and provider-reported lining are different atom roles, so
+this comparison gives a spatial lead and preserves both lists.
+
+The 66-plane opening of `POC-1` has 80 free patches with a
+combined free area of about **1,129.89 Å²**, computed on the
+atomic-center hull. The planar opening of `POC-12` has one
+patch with about 0.00751 Å² of free area. The sum of the
+individual patch bounds agrees with the respective opening
+bound in each case. Each still has one `Mouth` in the registry.
+
+## Probe fit at the deposited ligand
+
+Select the 630 protein atoms on the deposited frame for the
+probe calculation. Use the nine original ACA heavy-atom centers
+as fixed positions in the same frame. For every position verify
+the minimum distance to the surface of the selected protein
+spheres with an exact all-atom check.
+
+| Probe (Å) | Points that fit and reach the exterior | Points blocked |
+| --- | ---: | ---: |
+| 1.0 | 8 of 9 | N6 |
+| 1.4 | 5 of 9 | O1, O2, C5 and N6 |
+
+The five positions available at both radii belong to one open
+region in each query. Follow them by their original source atom
+indices. Their owner is named `POC-1` at 1.0 Å and `POC-2`
+at 1.4 Å. Independently testing each position gives a first
+control for a larger ligand-occupancy study on molecular supports.
+Collective ligand fit and dynamics require distinct measurements.
+
+{download}`Matched comparison and deposited ligand measures <static_panel_v1.json>` ·
+[Three-structure comparison](../static_comparison.md)

@@ -1,0 +1,1251 @@
+{
+  "anchor_control": {
+    "direct_chord": {
+      "fit": "overlap",
+      "limit_A": [
+        1.316775,
+        1.316776
+      ],
+      "limiting_candidates": [
+        375
+      ],
+      "segments": 1
+    },
+    "interior_detour": {
+      "fit": "free",
+      "limit_A": [
+        1.407419,
+        1.40742
+      ],
+      "limiting_candidates": [
+        375
+      ],
+      "segments": 5
+    },
+    "points": [
+      {
+        "access": "open",
+        "component_id": 8,
+        "feature_id": "POC-8",
+        "fit": "free",
+        "hull": "interior",
+        "limit_A": [
+          1.974557,
+          1.974558
+        ],
+        "limiting_candidates": [
+          477,
+          558
+        ],
+        "opening_ids": [
+          15
+        ],
+        "position_nm": [
+          "747001768770967358644306046931605498990725131129580096480949387000363975583359/514354037602184479856214569803878576611347404772629154578707607643031714398208",
+          "122684460367808920022000826624243848859713613727482497756291194506190545756415/64294254700273059982026821225484822076418425596578644322338450955378964299776",
+          "427349219705075309021763385956257676373478827673322796661222312306518741691321/128588509400546119964053642450969644152836851193157288644676901910757928599552"
+        ],
+        "segments": 0
+      },
+      {
+        "access": "open",
+        "component_id": 8,
+        "feature_id": "POC-8",
+        "fit": "free",
+        "hull": "interior",
+        "limit_A": [
+          1.428154,
+          1.428155
+        ],
+        "limiting_candidates": [
+          381,
+          557
+        ],
+        "opening_ids": [
+          15
+        ],
+        "position_nm": [
+          "283526625633053553033732619847375894525219676913258221637873090167832014411/175800689710285426358901049173003333797829194727022605076178926215840661504",
+          "2498734173819858354878910211186429356007032577042332235902858130187653769797/1406405517682283410871208393384026670382633557816180840609431409726725292032",
+          "8795049710333907114760621942828298948619791597103567779847825698033792057221/2812811035364566821742416786768053340765267115632361681218862819453450584064"
+        ],
+        "segments": 0
+      }
+    ],
+    "provider_feature": "opencastp:channel:1",
+    "routes_to_hull": [
+      {
+        "fit": "free",
+        "limit_A": [
+          1.425614,
+          1.425615
+        ],
+        "limiting_candidates": [
+          557
+        ],
+        "segments": 3
+      },
+      {
+        "fit": "free",
+        "limit_A": [
+          1.428154,
+          1.428155
+        ],
+        "limiting_candidates": [
+          381,
+          557
+        ],
+        "segments": 2
+      }
+    ]
+  },
+  "archive_sha256": "8ce53d49eb2989d0df9cc95631663803185cac05850ca8464b7312270c1a105f",
+  "atom_roles": {
+    "contactable_atom_indices": [
+      356,
+      375,
+      379,
+      381,
+      382,
+      388,
+      469,
+      474,
+      477,
+      536,
+      550,
+      557,
+      558,
+      559,
+      562
+    ],
+    "feature_id": "POC-8",
+    "support_atom_indices": [
+      355,
+      356,
+      368,
+      375,
+      379,
+      381,
+      382,
+      474,
+      477,
+      478,
+      536,
+      550,
+      555,
+      556,
+      557,
+      558,
+      562
+    ],
+    "volume": {
+      "interval_nm3": [
+        0.005625869786620477,
+        0.0056258697866204774
+      ],
+      "method": "power_edge_flux",
+      "status": "bounded"
+    },
+    "wall_atom_indices": [
+      356,
+      375,
+      379,
+      381,
+      382,
+      388,
+      469,
+      474,
+      477,
+      536,
+      550,
+      557,
+      558,
+      559,
+      562
+    ]
+  },
+  "case": "2lyz",
+  "dry": {
+    "additional_pairs": 0,
+    "cells": 5781,
+    "components": 3,
+    "edges": 11165,
+    "graph_key": "dry-4fa93c2b0f0f0695691f68cdc8cd03887b371e53f391891ae025fe2b06307d67",
+    "policy": "face",
+    "support_key": "cells-9d2f13a8aad0aedaf8cfb9dc702fb07e7e3bd3d23d02a0022c68e746a59c2539"
+  },
+  "hydrogen_policy": "exclude",
+  "input_arrays_sha256": "91a512f5718814572d6ce83a66037a8d4f14df06119af6d91b2efb16c5e048d0",
+  "opencastp": {
+    "backend": "python",
+    "definition": "literature",
+    "features": [
+      {
+        "feature": "opencastp:pocket:1",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "1": 5
+        },
+        "tetrahedra": 38
+      },
+      {
+        "feature": "opencastp:void:1",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "13": 10
+        },
+        "tetrahedra": 21
+      },
+      {
+        "feature": "opencastp:channel:1",
+        "mouths": 2,
+        "shared_carriers_by_dfnd_component": {
+          "8": 6
+        },
+        "tetrahedra": 14
+      },
+      {
+        "feature": "opencastp:void:2",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "15": 3
+        },
+        "tetrahedra": 14
+      },
+      {
+        "feature": "opencastp:pocket:3",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "1": 7
+        },
+        "tetrahedra": 11
+      },
+      {
+        "feature": "opencastp:pocket:2",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "7": 2
+        },
+        "tetrahedra": 13
+      },
+      {
+        "feature": "opencastp:void:3",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "19": 4
+        },
+        "tetrahedra": 13
+      },
+      {
+        "feature": "opencastp:void:4",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "22": 2
+        },
+        "tetrahedra": 9
+      },
+      {
+        "feature": "opencastp:void:5",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {},
+        "tetrahedra": 8
+      },
+      {
+        "feature": "opencastp:pocket:4",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "6": 2
+        },
+        "tetrahedra": 6
+      },
+      {
+        "feature": "opencastp:void:7",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "28": 1
+        },
+        "tetrahedra": 4
+      },
+      {
+        "feature": "opencastp:void:10",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "24": 2
+        },
+        "tetrahedra": 2
+      },
+      {
+        "feature": "opencastp:void:6",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "32": 1
+        },
+        "tetrahedra": 5
+      },
+      {
+        "feature": "opencastp:void:8",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "27": 1
+        },
+        "tetrahedra": 3
+      },
+      {
+        "feature": "opencastp:pocket:6",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "6": 2
+        },
+        "tetrahedra": 2
+      },
+      {
+        "feature": "opencastp:void:9",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "26": 1
+        },
+        "tetrahedra": 2
+      },
+      {
+        "feature": "opencastp:pocket:5",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {},
+        "tetrahedra": 2
+      }
+    ],
+    "package_tree_sha256": "06455729307847d11a07b91129262e77ff90920e9df8aea9a7af4e38c971ee29",
+    "revision": "a5422a58f834b75d61711a02c2b76d03c849e967"
+  },
+  "parents": [
+    {
+      "component_id": 1,
+      "family": "pocket",
+      "feature_id": "POC-1",
+      "mouth_ids": [
+        "MOU-1"
+      ],
+      "opening_ids": [
+        8
+      ],
+      "support_atom_indices": [
+        106,
+        157,
+        168,
+        255,
+        256,
+        260,
+        264,
+        266,
+        271,
+        275,
+        276,
+        278,
+        280,
+        287,
+        288,
+        289,
+        290,
+        309,
+        324,
+        330,
+        334,
+        336,
+        342,
+        343,
+        344,
+        345,
+        349,
+        355,
+        364,
+        370,
+        371,
+        376,
+        379,
+        404,
+        440,
+        444,
+        447,
+        454,
+        458,
+        459,
+        461,
+        478,
+        483,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        501,
+        504,
+        505,
+        506,
+        554,
+        565,
+        573,
+        575,
+        576,
+        577,
+        578,
+        590,
+        591,
+        592,
+        593,
+        594,
+        598,
+        599,
+        604,
+        605,
+        606,
+        607,
+        608,
+        613,
+        614,
+        615,
+        616,
+        622,
+        648,
+        661,
+        662,
+        668,
+        673,
+        674,
+        675,
+        676,
+        691,
+        693,
+        695,
+        696,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        722,
+        737,
+        739,
+        743,
+        744,
+        745,
+        746,
+        750,
+        753,
+        754,
+        765,
+        766,
+        767,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        779,
+        780,
+        784,
+        785,
+        786,
+        787,
+        791,
+        803,
+        804,
+        809,
+        811,
+        812,
+        819,
+        821,
+        831,
+        832,
+        833,
+        859,
+        860,
+        861,
+        862,
+        863,
+        867,
+        870,
+        871,
+        878,
+        879,
+        881,
+        882
+      ]
+    },
+    {
+      "component_id": 2,
+      "family": "pocket",
+      "feature_id": "POC-2",
+      "mouth_ids": [
+        "MOU-2"
+      ],
+      "opening_ids": [
+        1
+      ],
+      "support_atom_indices": [
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        26,
+        28,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        73,
+        74,
+        79,
+        94,
+        96,
+        98,
+        100,
+        102,
+        103,
+        104,
+        106,
+        107,
+        116,
+        256,
+        290,
+        324,
+        607,
+        666,
+        667,
+        668,
+        676,
+        677,
+        682,
+        690,
+        691,
+        972,
+        974,
+        984,
+        985,
+        986,
+        987,
+        990,
+        991,
+        993,
+        1000
+      ]
+    },
+    {
+      "component_id": 3,
+      "family": "pocket",
+      "feature_id": "POC-3",
+      "mouth_ids": [
+        "MOU-3"
+      ],
+      "opening_ids": [
+        13
+      ],
+      "support_atom_indices": [
+        0,
+        290,
+        320,
+        322,
+        323,
+        324,
+        325,
+        335,
+        336,
+        337,
+        344,
+        346,
+        350,
+        352,
+        355,
+        396,
+        413,
+        516,
+        520,
+        522,
+        523,
+        524,
+        525,
+        530,
+        532,
+        540,
+        541,
+        542,
+        543,
+        621,
+        622,
+        630,
+        633,
+        634,
+        635,
+        652,
+        653,
+        655,
+        658,
+        661,
+        668
+      ]
+    },
+    {
+      "component_id": 4,
+      "family": "pocket",
+      "feature_id": "POC-4",
+      "mouth_ids": [
+        "MOU-4"
+      ],
+      "opening_ids": [
+        6
+      ],
+      "support_atom_indices": [
+        96,
+        136,
+        137,
+        144,
+        145,
+        161,
+        172,
+        181,
+        184,
+        189,
+        190,
+        197,
+        209,
+        210,
+        779,
+        850,
+        896,
+        897,
+        898,
+        899,
+        901,
+        905,
+        910,
+        913,
+        915,
+        922,
+        923,
+        927,
+        931,
+        932,
+        955,
+        959,
+        961,
+        964,
+        971,
+        978,
+        991,
+        995,
+        996,
+        998
+      ]
+    },
+    {
+      "component_id": 5,
+      "family": "pocket",
+      "feature_id": "POC-5",
+      "mouth_ids": [
+        "MOU-5"
+      ],
+      "opening_ids": [
+        11
+      ],
+      "support_atom_indices": [
+        38,
+        41,
+        256,
+        267,
+        875,
+        882,
+        901,
+        906,
+        907,
+        908,
+        912,
+        918,
+        936,
+        946,
+        947,
+        949,
+        950,
+        951,
+        969,
+        972
+      ]
+    },
+    {
+      "component_id": 6,
+      "family": "pocket",
+      "feature_id": "POC-6",
+      "mouth_ids": [
+        "MOU-6"
+      ],
+      "opening_ids": [
+        18
+      ],
+      "support_atom_indices": [
+        510,
+        514,
+        517,
+        518,
+        519,
+        520,
+        527,
+        531,
+        532,
+        544,
+        547,
+        552,
+        554,
+        555,
+        556,
+        565,
+        566,
+        567,
+        583,
+        607,
+        608
+      ]
+    },
+    {
+      "component_id": 7,
+      "family": "pocket",
+      "feature_id": "POC-7",
+      "mouth_ids": [
+        "MOU-7"
+      ],
+      "opening_ids": [
+        16
+      ],
+      "support_atom_indices": [
+        471,
+        475,
+        478,
+        491,
+        492,
+        554,
+        555,
+        559,
+        561,
+        565,
+        574,
+        575,
+        576,
+        577,
+        578,
+        608,
+        786
+      ]
+    },
+    {
+      "component_id": 8,
+      "family": "pocket",
+      "feature_id": "POC-8",
+      "mouth_ids": [
+        "MOU-8"
+      ],
+      "opening_ids": [
+        15
+      ],
+      "support_atom_indices": [
+        355,
+        356,
+        368,
+        375,
+        379,
+        381,
+        382,
+        474,
+        477,
+        478,
+        536,
+        550,
+        555,
+        556,
+        557,
+        558,
+        562
+      ]
+    },
+    {
+      "component_id": 9,
+      "family": "pocket",
+      "feature_id": "POC-11",
+      "mouth_ids": [
+        "MOU-11"
+      ],
+      "opening_ids": [
+        7
+      ],
+      "support_atom_indices": [
+        100,
+        106,
+        115,
+        154,
+        157,
+        168,
+        607,
+        608,
+        676,
+        691,
+        716,
+        717,
+        737,
+        746
+      ]
+    },
+    {
+      "component_id": 10,
+      "family": "pocket",
+      "feature_id": "POC-9",
+      "mouth_ids": [
+        "MOU-9"
+      ],
+      "opening_ids": [
+        9
+      ],
+      "support_atom_indices": [
+        161,
+        167,
+        168,
+        170,
+        172,
+        182,
+        184,
+        758,
+        771,
+        777,
+        778,
+        779,
+        788,
+        789,
+        896
+      ]
+    },
+    {
+      "component_id": 11,
+      "family": "pocket",
+      "feature_id": "POC-10",
+      "mouth_ids": [
+        "MOU-10"
+      ],
+      "opening_ids": [
+        2
+      ],
+      "support_atom_indices": [
+        14,
+        19,
+        28,
+        35,
+        37,
+        38,
+        41,
+        256,
+        290,
+        298,
+        300,
+        950,
+        951,
+        969,
+        972,
+        991
+      ]
+    },
+    {
+      "component_id": 12,
+      "family": "pocket",
+      "feature_id": "POC-12",
+      "mouth_ids": [
+        "MOU-12"
+      ],
+      "opening_ids": [
+        12
+      ],
+      "support_atom_indices": [
+        38,
+        256,
+        915,
+        931,
+        932,
+        964,
+        966,
+        971,
+        972,
+        974,
+        978,
+        991,
+        995
+      ]
+    },
+    {
+      "component_id": 13,
+      "family": "void",
+      "feature_id": "VOI-1",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        63,
+        85,
+        86,
+        247,
+        426,
+        427,
+        435,
+        436,
+        681,
+        683,
+        684,
+        701,
+        709
+      ]
+    },
+    {
+      "component_id": 14,
+      "family": "pocket",
+      "feature_id": "POC-13",
+      "mouth_ids": [
+        "MOU-13"
+      ],
+      "opening_ids": [
+        5
+      ],
+      "support_atom_indices": [
+        91,
+        95,
+        96,
+        100,
+        119,
+        133,
+        141,
+        142,
+        154,
+        168
+      ]
+    },
+    {
+      "component_id": 15,
+      "family": "void",
+      "feature_id": "VOI-2",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        314,
+        425,
+        644,
+        660,
+        672,
+        678,
+        683,
+        702
+      ]
+    },
+    {
+      "component_id": 16,
+      "family": "pocket",
+      "feature_id": "POC-14",
+      "mouth_ids": [
+        "MOU-14"
+      ],
+      "opening_ids": [
+        4
+      ],
+      "support_atom_indices": [
+        0,
+        1,
+        12,
+        15,
+        290,
+        308,
+        309,
+        324,
+        990
+      ]
+    },
+    {
+      "component_id": 17,
+      "family": "pocket",
+      "feature_id": "POC-15",
+      "mouth_ids": [
+        "MOU-15"
+      ],
+      "opening_ids": [
+        3
+      ],
+      "support_atom_indices": [
+        15,
+        290,
+        306,
+        309,
+        324,
+        344,
+        355
+      ]
+    },
+    {
+      "component_id": 18,
+      "family": "pocket",
+      "feature_id": "POC-16",
+      "mouth_ids": [
+        "MOU-16"
+      ],
+      "opening_ids": [
+        14
+      ],
+      "support_atom_indices": [
+        352,
+        354,
+        355,
+        356,
+        368,
+        371,
+        556
+      ]
+    },
+    {
+      "component_id": 19,
+      "family": "void",
+      "feature_id": "VOI-3",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        221,
+        242,
+        435,
+        799,
+        818,
+        820,
+        822
+      ]
+    },
+    {
+      "component_id": 20,
+      "family": "pocket",
+      "feature_id": "POC-17",
+      "mouth_ids": [
+        "MOU-17"
+      ],
+      "opening_ids": [
+        22
+      ],
+      "support_atom_indices": [
+        867,
+        870,
+        874,
+        882,
+        892,
+        901,
+        908
+      ]
+    },
+    {
+      "component_id": 21,
+      "family": "pocket",
+      "feature_id": "POC-19",
+      "mouth_ids": [
+        "MOU-19"
+      ],
+      "opening_ids": [
+        17
+      ],
+      "support_atom_indices": [
+        520,
+        585,
+        607,
+        622,
+        623
+      ]
+    },
+    {
+      "component_id": 22,
+      "family": "void",
+      "feature_id": "VOI-4",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        408,
+        421,
+        429,
+        433,
+        451,
+        702
+      ]
+    },
+    {
+      "component_id": 23,
+      "family": "pocket",
+      "feature_id": "POC-18",
+      "mouth_ids": [
+        "MOU-18"
+      ],
+      "opening_ids": [
+        10
+      ],
+      "support_atom_indices": [
+        161,
+        172,
+        184,
+        779,
+        896
+      ]
+    },
+    {
+      "component_id": 24,
+      "family": "void",
+      "feature_id": "VOI-5",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        84,
+        126,
+        198,
+        215,
+        217
+      ]
+    },
+    {
+      "component_id": 25,
+      "family": "void",
+      "feature_id": "VOI-6",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        241,
+        242,
+        273,
+        435,
+        819
+      ]
+    },
+    {
+      "component_id": 26,
+      "family": "void",
+      "feature_id": "VOI-7",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        237,
+        907,
+        918,
+        922,
+        946
+      ]
+    },
+    {
+      "component_id": 27,
+      "family": "void",
+      "feature_id": "VOI-8",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        241,
+        242,
+        276,
+        839,
+        843
+      ]
+    },
+    {
+      "component_id": 28,
+      "family": "void",
+      "feature_id": "VOI-9",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        639,
+        644,
+        672,
+        696,
+        702
+      ]
+    },
+    {
+      "component_id": 29,
+      "family": "pocket",
+      "feature_id": "POC-20",
+      "mouth_ids": [
+        "MOU-20"
+      ],
+      "opening_ids": [
+        19
+      ],
+      "support_atom_indices": [
+        530,
+        532,
+        622,
+        635
+      ]
+    },
+    {
+      "component_id": 30,
+      "family": "pocket",
+      "feature_id": "POC-21",
+      "mouth_ids": [
+        "MOU-21"
+      ],
+      "opening_ids": [
+        20
+      ],
+      "support_atom_indices": [
+        554,
+        565,
+        607,
+        608
+      ]
+    },
+    {
+      "component_id": 31,
+      "family": "pocket",
+      "feature_id": "POC-22",
+      "mouth_ids": [
+        "MOU-22"
+      ],
+      "opening_ids": [
+        21
+      ],
+      "support_atom_indices": [
+        779,
+        786,
+        807,
+        897
+      ]
+    },
+    {
+      "component_id": 32,
+      "family": "void",
+      "feature_id": "VOI-10",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        126,
+        192,
+        198,
+        217
+      ]
+    }
+  ],
+  "pdb_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+  "probe_nm": "5044031582654955/36028797018963968",
+  "radii_nm": [
+    "3242591731706757/18014398509481984",
+    "5476377146882523/36028797018963968",
+    "5584463537939415/36028797018963968",
+    "6124895493223875/36028797018963968"
+  ],
+  "schema": "topomt.benchlab.static-molecular-panel/1",
+  "selected_atoms": 1001,
+  "selection": "molecule_type == \"protein\"",
+  "structure_index": 0,
+  "wet_key": "wet-07ef02c9bf127a4936710a8bf5079beff56c4db159747d9f0633a64990a8ad83"
+}

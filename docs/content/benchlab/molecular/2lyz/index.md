@@ -48,3 +48,25 @@ PYTHONPATH="$out/src" python -m devtools.benchlab.molecular_mouth_pilot \
 
 {download}`Archived 2LYZ input <../../../../../topomt/data/CASTpFold_server/2lyz.zip>` ·
 {download}`Matched mouths and certified routes <mouth_pilot.json>`
+
+## Bounds along the verified routes
+
+For every atom, find the closest point on each complete segment,
+subtract its van der Waals radius and take the smallest clearance.
+This gives the probe-size limit of the specified route.
+
+| Route | Probe limit bracket (Å) |
+| --- | ---: |
+| Direct segment between the inner mouths | 1.316775–1.316776 |
+| Five-segment interior detour | 1.407419–1.407420 |
+| First inner mouth to the common hull exit | 1.425614–1.425615 |
+| Second inner mouth to the common hull exit | 1.428154–1.428155 |
+
+The interior detour establishes a lower bound on the best route
+between the anchors. Its clearance only limits that specific path.
+The public query assigns both anchors to `POC-8`, with 17 support
+atoms, 15 atoms with a physical wall patch and a center volume
+of about 5.626 Å³ at 1.4 Å.
+
+{download}`Route bounds, atom roles and matched replay <static_panel_v1.json>` ·
+[Three-structure comparison](../static_comparison.md)

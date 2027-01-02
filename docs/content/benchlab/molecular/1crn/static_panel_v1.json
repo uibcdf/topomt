@@ -1,0 +1,399 @@
+{
+  "anchor_control": {
+    "carrier": [
+      93,
+      192,
+      227,
+      232
+    ],
+    "points": [
+      {
+        "access": "enclosed",
+        "component_id": 10,
+        "feature_id": "VOI-1",
+        "fit": "free",
+        "hull": "interior",
+        "limit_A": [
+          1.565562,
+          1.565563
+        ],
+        "limiting_candidates": [
+          93,
+          192,
+          227
+        ],
+        "opening_ids": [],
+        "position_nm": [
+          "259453104649577980224887282119286576286578278360150661317543769/274770318724104976728848734557001794261650319671449770298179584",
+          "692632691673115220722300417080306997932382038680573038988172175/549540637448209953457697469114003588523300639342899540596359168",
+          "10405540094505172753548326630540666685560650863577575612924559/17173144920256561045553045909812612141353144979465610643636224"
+        ],
+        "segments": 0
+      }
+    ],
+    "provider_feature": "opencastp:void:1"
+  },
+  "archive_sha256": "f2e368d8d7630758f8d125b235fb00ae35289f864ae96da189f15f23bfbe96ed",
+  "atom_roles": {
+    "contactable_atom_indices": [
+      11,
+      13,
+      93,
+      192,
+      225,
+      227,
+      231,
+      232,
+      242
+    ],
+    "feature_id": "VOI-1",
+    "support_atom_indices": [
+      93,
+      192,
+      227,
+      232,
+      242
+    ],
+    "volume": {
+      "interval_nm3": [
+        0.00017183963257418714,
+        0.00017183963257418717
+      ],
+      "method": "power_edge_flux",
+      "status": "bounded"
+    },
+    "wall_atom_indices": [
+      11,
+      13,
+      93,
+      192,
+      225,
+      227,
+      231,
+      232,
+      242
+    ]
+  },
+  "case": "1crn",
+  "dry": {
+    "additional_pairs": 0,
+    "cells": 1839,
+    "components": 1,
+    "edges": 3571,
+    "graph_key": "dry-13047f591ee41581fa5eb2a4710067ccd7f7410d21e68a9bb50561dd96498717",
+    "policy": "face",
+    "support_key": "cells-84b40ef46c24cc594bfbf53ef6411029b45265c9c8a5376d2b26975156ddb0b9"
+  },
+  "hydrogen_policy": "exclude",
+  "input_arrays_sha256": "92794748423c7829efae56bf446122c81d63a66706e317f7eb75b8430a0faa44",
+  "opencastp": {
+    "backend": "python",
+    "definition": "literature",
+    "features": [
+      {
+        "feature": "opencastp:void:1",
+        "mouths": 0,
+        "shared_carriers_by_dfnd_component": {
+          "10": 1
+        },
+        "tetrahedra": 9
+      },
+      {
+        "feature": "opencastp:pocket:1",
+        "mouths": 1,
+        "shared_carriers_by_dfnd_component": {
+          "2": 2
+        },
+        "tetrahedra": 3
+      }
+    ],
+    "package_tree_sha256": "06455729307847d11a07b91129262e77ff90920e9df8aea9a7af4e38c971ee29",
+    "revision": "a5422a58f834b75d61711a02c2b76d03c849e967"
+  },
+  "parents": [
+    {
+      "component_id": 1,
+      "family": "pocket",
+      "feature_id": "POC-1",
+      "mouth_ids": [
+        "MOU-1"
+      ],
+      "opening_ids": [
+        5
+      ],
+      "support_atom_indices": [
+        0,
+        1,
+        5,
+        6,
+        12,
+        46,
+        67,
+        68,
+        69,
+        101,
+        102,
+        120,
+        123,
+        126,
+        130,
+        134,
+        145,
+        157,
+        158,
+        167,
+        168,
+        173,
+        181,
+        192,
+        196,
+        199,
+        220,
+        226,
+        235,
+        237,
+        240,
+        243,
+        244,
+        254,
+        256,
+        257,
+        258,
+        267,
+        268,
+        274,
+        275,
+        276,
+        279,
+        280,
+        281,
+        290,
+        300,
+        312,
+        314,
+        316,
+        317
+      ]
+    },
+    {
+      "component_id": 2,
+      "family": "pocket",
+      "feature_id": "POC-2",
+      "mouth_ids": [
+        "MOU-2"
+      ],
+      "opening_ids": [
+        6
+      ],
+      "support_atom_indices": [
+        38,
+        52,
+        53,
+        55,
+        79,
+        80,
+        81,
+        82,
+        83,
+        108,
+        110,
+        111,
+        115,
+        139,
+        140,
+        151,
+        152,
+        180,
+        181,
+        196,
+        198,
+        203,
+        206,
+        208,
+        209,
+        210,
+        211,
+        213,
+        215,
+        216,
+        218,
+        300,
+        312
+      ]
+    },
+    {
+      "component_id": 3,
+      "family": "pocket",
+      "feature_id": "POC-4",
+      "mouth_ids": [
+        "MOU-4"
+      ],
+      "opening_ids": [
+        8
+      ],
+      "support_atom_indices": [
+        199,
+        236,
+        251,
+        258,
+        259,
+        272,
+        273,
+        275,
+        286,
+        300,
+        312
+      ]
+    },
+    {
+      "component_id": 4,
+      "family": "pocket",
+      "feature_id": "POC-3",
+      "mouth_ids": [
+        "MOU-3"
+      ],
+      "opening_ids": [
+        4
+      ],
+      "support_atom_indices": [
+        44,
+        45,
+        46,
+        64,
+        75,
+        102,
+        133,
+        134,
+        267,
+        268,
+        316,
+        326
+      ]
+    },
+    {
+      "component_id": 5,
+      "family": "pocket",
+      "feature_id": "POC-5",
+      "mouth_ids": [
+        "MOU-5"
+      ],
+      "opening_ids": [
+        2
+      ],
+      "support_atom_indices": [
+        29,
+        37,
+        46,
+        53,
+        292,
+        297,
+        313,
+        317,
+        324
+      ]
+    },
+    {
+      "component_id": 6,
+      "family": "pocket",
+      "feature_id": "POC-6",
+      "mouth_ids": [
+        "MOU-6"
+      ],
+      "opening_ids": [
+        1
+      ],
+      "support_atom_indices": [
+        45,
+        46,
+        75,
+        102,
+        133,
+        134,
+        268
+      ]
+    },
+    {
+      "component_id": 7,
+      "family": "pocket",
+      "feature_id": "POC-7",
+      "mouth_ids": [
+        "MOU-7"
+      ],
+      "opening_ids": [
+        9
+      ],
+      "support_atom_indices": [
+        258,
+        261,
+        272,
+        273,
+        274,
+        275,
+        286
+      ]
+    },
+    {
+      "component_id": 8,
+      "family": "pocket",
+      "feature_id": "POC-8",
+      "mouth_ids": [
+        "MOU-8"
+      ],
+      "opening_ids": [
+        3
+      ],
+      "support_atom_indices": [
+        46,
+        75,
+        102,
+        133,
+        134
+      ]
+    },
+    {
+      "component_id": 9,
+      "family": "pocket",
+      "feature_id": "POC-9",
+      "mouth_ids": [
+        "MOU-9"
+      ],
+      "opening_ids": [
+        7
+      ],
+      "support_atom_indices": [
+        199,
+        240,
+        258,
+        300,
+        312
+      ]
+    },
+    {
+      "component_id": 10,
+      "family": "void",
+      "feature_id": "VOI-1",
+      "mouth_ids": [],
+      "opening_ids": [],
+      "support_atom_indices": [
+        93,
+        192,
+        227,
+        232,
+        242
+      ]
+    }
+  ],
+  "pdb_sha256": "123b2f8cfb5d60f0d176aac05ff7938a007cc49a14308a24062de898489b9d44",
+  "probe_nm": "5044031582654955/36028797018963968",
+  "radii_nm": [
+    "3242591731706757/18014398509481984",
+    "5476377146882523/36028797018963968",
+    "5584463537939415/36028797018963968",
+    "6124895493223875/36028797018963968"
+  ],
+  "schema": "topomt.benchlab.static-molecular-panel/1",
+  "selected_atoms": 327,
+  "selection": "all",
+  "structure_index": 0,
+  "wet_key": "wet-fc53060000b7cee299951d75d20ee16dce50dc1cea262f8633e3cfc6ae8984b5"
+}
