@@ -66,6 +66,37 @@ were needed to compare the original server results.
    and certified complete region volumes remain at the
    [reference-validator checkpoint](reference_validator_checkpoint.md).
 
+## Matched 2PK4 audit under #188
+
+The [follow-up](../../docs/content/benchlab/molecular/2pk4/matched_regions.md)
+uses the stock clipper identified above, SciPy/Qhull and the pinned
+OpenCASTp Python source at `a5422a58f834b75d61711a02c2b76d03c849e967`.
+Run the five preparations serially in separate processes. The
+`molecular_topology_audit` runner records the ordered radii, verifies
+received sites, checks the global weighted partition and compares
+the local opening groups after restricting the domain to the original
+OpenCASTp tetrahedra. Reuse the same obstacles in both tests.
+The extended limits apply only to this audit. The ordinary checker
+limits and the production detectors are unchanged.
+
+The complete `protein_castp3` replay on the `f1342257` production
+code reproduced the receipt byte for byte in `MolI_dev@3.14`.
+One CPU, one worker and a 3 GiB address-space limit gave 150.88 s
+elapsed and 461,996 KiB peak RSS. This includes both OpenCASTp
+policies and the independent checker. The local checks covered 88
+directed tests, static checks and a scoped Sphinx build of the
+27 molecular pages with the five new downloads. Full-suite and
+site-wide validation remain outside this case study.
+
+On the protein with CASTp-compatible ProtOr radii, the two modes of
+OpenCASTp each select three pockets in two of the ten open regions.
+All four voids match individually. The compatible export reproduces
+the seven regional records of each server archive. Only the local
+calculations expose the actual radius arrays. Treat this result as
+case evidence for separating connected parents from local findings.
+It does not establish a general performance ranking or qualify
+automatic subdivision of a parent into binding sites.
+
 ## Next admissions under #188
 
 The [twenty-system follow-up](molecular_provider_expansion_2027_01_01.md)

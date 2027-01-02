@@ -74,6 +74,13 @@ OpenCASTp channels and one branched channel correspond to one DFND pocket.
 It distinguishes interior mouth triangles, shared solvent-center paths
 and the independently checked hull exit.
 
+The [matched 2PK4 audit](../../docs/content/benchlab/molecular/2pk4/matched_regions.md)
+checks global components and hull openings independently and repeats
+the local test on each OpenCASTp boundary. For each protein-only
+radius profile it compares both OpenCASTp modes on identical input.
+Global connection, local pocket selection and ligand relevance remain
+separate observables.
+
 ## What was refuted
 
 A difference in terminology or a missing field in one adapter cannot establish

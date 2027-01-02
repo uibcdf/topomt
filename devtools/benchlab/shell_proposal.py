@@ -1,4 +1,4 @@
-"""Make untrusted equal-site proposals for the ordinary power-cell checker."""
+"""Make untrusted integer clipping proposals for the power-cell checker."""
 
 from collections.abc import Callable
 from fractions import Fraction as F
@@ -30,8 +30,8 @@ def _side(plane, p):
 
 
 def _cell(model, atom, planes, limits):
-    # Each distinct site in these full-dimensional hulls owns an interior
-    # wedge. Two different tight planes along a segment define its edge.
+    # Weighted cells may disappear. Reject cuts that leave no interior.
+    # Two different tight planes along a segment define its edge.
     box = set(bounding_planes(model))
     active = {
         _lift(v): {p for p in box if _side(p, _lift(v)) == 0}
@@ -107,11 +107,22 @@ def uniform_planes(model: Model) -> Callable[[Atom], tuple]:
     """Cache exact integer sites for the unweighted halfspace proposal."""
     if len({a.radius for a in model.atoms}) != 1:
         raise ValueError('Expected equal radii before cancelling power weights')
-    scale = lcm(*(x.denominator for a in model.atoms for x in a.center))
+    return _weighted_planes(model)
+
+
+def _weighted_planes(model: Model) -> Callable[[Atom], tuple]:
+    scale = lcm(
+        *(
+            x.denominator
+            for a in model.atoms
+            for x in (*a.center, a.radius + model.probe)
+        )
+    )
     sites = {}
     for atom in model.atoms:
         p = tuple(x.numerator * (scale // x.denominator) for x in atom.center)
-        sites[atom] = (*p, sum(x * x for x in p))
+        radius = (atom.radius + model.probe) * scale
+        sites[atom] = (*p, sum(x * x for x in p) - radius.numerator**2)
     external = set(domain_planes(model)) | set(bounding_planes(model))
 
     def planes(owner):
@@ -136,14 +147,23 @@ def uniform_planes(model: Model) -> Callable[[Atom], tuple]:
 
 def propose(model: Model, *, limits: PowerLimits = PowerLimits()) -> dict:
     """Propose complete shell cells for verification by CheckedTopology."""
-    if (
-        len(model.atoms) > limits.max_atoms
-        or len({a.radius for a in model.atoms}) != 1
-        or len({a.center for a in model.atoms}) != len(model.atoms)
-    ):
-        raise ValueError('Expected bounded uniform shell with distinct sites')
+    if len({a.radius for a in model.atoms}) != 1:
+        raise ValueError('Expected uniform shell radii')
+    return propose_weighted(model, limits=limits)
+
+
+def propose_weighted(model: Model, *, limits: PowerLimits = PowerLimits()) -> dict:
+    """Propose full-dimensional cells with distinct sites and expanded radii.
+
+    Empty or lower-dimensional cells are outside this proposal's scope.
+    The independent reader must verify every source inequality and edge.
+    """
+    if not 0 < len(model.atoms) <= limits.max_atoms or len(
+        {a.center for a in model.atoms}
+    ) != len(model.atoms):
+        raise ValueError('Expected bounded input with distinct sites')
     cells = []
-    constraints = uniform_planes(model)
+    constraints = _weighted_planes(model)
     steps = vertices = edges = 0
     for atom in sorted(model.atoms, key=lambda a: a.source_id):
         planes = constraints(atom)

@@ -1,5 +1,11 @@
 # Mouths across hull faces in 2PK4
 
+For the comparison using **the same 630 protein atoms, radii and probe**
+in DFND and OpenCASTp, start with the [matched region study](matched_regions.md).
+It follows a probe between two local pockets and checks every open and
+sealed region independently. The first experiment below includes the
+ligand and waters.
+
 A single physical opening can extend across several hull planes.
 How often does a one-plane course apply on a molecular input? We
 used the archived 2PK4 input with 745 retained sites, including the
@@ -94,4 +100,5 @@ DFND pocket.
 :hidden:
 
 exit_comparison
+matched_regions
 ```

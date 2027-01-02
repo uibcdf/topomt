@@ -82,8 +82,12 @@ Use the limits of each observable when planning its next transfer.
   follows the three discrepant OpenCASTp channel calls on the same frozen
   input. The validator independently checks paths from all seven reported
   mouths to a common hull exit and records positive connections among
-  DFND hull patch witnesses. Searches to other openings preserve their
-  unresolved status.
+  DFND hull patch witnesses. The subsequent [matched 2PK4 comparison](../../docs/content/benchlab/molecular/2pk4/matched_regions.md)
+  resolves the separation of the other 12 hull openings on that frame.
+  On the 630 protein atoms with either ProtOr profile, two local
+  OpenCASTp pockets share a verified DFND parent. Keep the parent
+  connection and the question of local subdivision separate when
+  interpreting the ligand-position control.
 
 * The [fixed-start 2LYZ comparison](lysozyme_escape_and_mole_2027_01_01.md)
   verifies two independent escape intervals and replays MOLE

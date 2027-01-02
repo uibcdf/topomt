@@ -79,8 +79,11 @@ The initial bounded search from the three selected disagreement anchors
 left their continuous paths to the hull unresolved. A subsequent
 [2PK4 study](2pk4/exit_comparison.md) certifies routes from all seven
 reported mouths in the three discrepant features to the same hull exit.
-General enumeration of free-space regions and equivalence of complete
-region boundaries and volumes remain open.
+The [matched 2PK4 comparison](2pk4/matched_regions.md) independently
+enumerates the regions and openings on five preparations, including
+three sets of radii for the same 630 protein atoms. Generalization to
+the other systems and equivalence of complete region boundaries and
+volumes remain open.
 
 ## Evidence and replay
 

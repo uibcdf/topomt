@@ -44,21 +44,23 @@ paths remains open.
 
 ## How to interpret the two results
 
-In the tested OpenCASTp definition a free face bordering a region can
-contribute to a mouth when its neighboring tetrahedron is outside the
-active pocket set. The DFND opening for `POC-1` refers to a connected
+In the tested OpenCASTp definition a triangle outside the alpha complex
+can contribute to a mouth when its neighboring tetrahedron is outside the
+active pocket set. The [subsequent check](matched_regions.md) found
+passage through 24 of the 28 triangles, with at least one traversable
+triangle per mouth. The DFND opening for `POC-1` refers to a connected
 patch of the atomic-center hull. The checked 2PK4 witnesses establish
 internal transitions in one connected free space with a verified route
 out. Both descriptions can be useful. One describes cuts between
 retained regions and the other describes physical communication with
 the exterior of the hull.
 
-The independent search also challenged one point at each of the other
-12 DFND openings from the earlier common carrier witness. These routes
-remain unresolved at the sampled resolutions. The available evidence
-supports the connection and shared exit reported for the seven points.
-An exhaustive global check of free regions, a proof of the absence of
-additional exits, and equivalent whole-region volumes remain open.
+The original lattice search left the routes to the other 12 DFND
+openings unresolved. The later [independent region check](matched_regions.md)
+on the same 745 atoms found 13 open regions, each with a single
+connected hull opening, and three sealed regions. Reaching another
+opening from `POC-1` requires leaving the hull. The comparison of
+whole-region volumes remains open.
 
 ## The hull patches form a connected opening
 
@@ -69,8 +71,8 @@ hull edges. Each link follows its two supporting faces and clears all
 atoms along every segment, including links that require a detour on a
 face. The check found no link between different recorded openings.
 This confirms the grouping of the 80 tested witnesses across the 66
-hull planes. It leaves open whether the capture omitted a separate
-patch or region.
+hull planes. The subsequent global check also accounts for all
+regions and openings on this input.
 
 ## Replay
 
