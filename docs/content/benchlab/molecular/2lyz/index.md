@@ -70,3 +70,12 @@ of about 5.626 Å³ at 1.4 Å.
 
 {download}`Route bounds, atom roles and matched replay <static_panel_v1.json>` ·
 [Three-structure comparison](../static_comparison.md)
+
+Continue with the [fixed-start escape and original MOLE comparison](escape_and_mole.md)
+to follow both interior sites as the probe grows.
+
+```{toctree}
+:hidden:
+
+escape_and_mole
+```

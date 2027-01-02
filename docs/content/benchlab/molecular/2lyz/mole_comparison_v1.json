@@ -1,0 +1,327 @@
+{
+  "core_sha256": "af23a057235e427c5cca22a1b069474031bc8d7fb5c87800c51c966e7cf0a6d9",
+  "executable_sha256": "fc496182be3a084ee25bbc2b3c8e4b20e0b3b6bbf8bcd15e5ddb386a841e6eef",
+  "input_arrays_sha256": "91a512f5718814572d6ce83a66037a8d4f14df06119af6d91b2efb16c5e048d0",
+  "mole_version": "2.5.26.10.26",
+  "queries": {
+    "a-default": {
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [
+        {
+          "X": 14.52,
+          "Y": 19.08,
+          "Z": 33.23
+        }
+      ],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "a-near": {
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [
+        {
+          "X": 14.52,
+          "Y": 19.08,
+          "Z": 33.23
+        }
+      ],
+      "origin_radius_A": 2.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "a-shallow": {
+      "endpoint_displacements_A": [],
+      "found_origin": true,
+      "input_origins": [
+        {
+          "X": 14.52,
+          "Y": 19.08,
+          "Z": 33.23
+        }
+      ],
+      "min_depth": 1,
+      "min_depth_length": 0.1,
+      "origin_radius_A": 5.0,
+      "profiles": [
+        {
+          "collection": "Tunnels",
+          "common_polyline": {
+            "fit": "overlap",
+            "limit_A": [
+              1.307671,
+              1.307672
+            ],
+            "limiting_candidates": [
+              469
+            ],
+            "segments": 26
+          },
+          "common_sample_limit_A": [
+            1.307671,
+            1.307672
+          ],
+          "connected_polyline": {
+            "fit": "overlap",
+            "limit_A": [
+              1.306611,
+              1.306612
+            ],
+            "limiting_candidates": [
+              474
+            ],
+            "segments": 28
+          },
+          "end_connector": {
+            "fit": "overlap",
+            "limit_A": [
+              1.344293,
+              1.344294
+            ],
+            "limiting_candidates": [
+              375
+            ],
+            "segments": 1
+          },
+          "first": {
+            "access": "excluded",
+            "component_id": null,
+            "feature_id": null,
+            "fit": "overlap",
+            "hull": "interior",
+            "limit_A": [
+              1.307671,
+              1.307672
+            ],
+            "limiting_candidates": [
+              469
+            ],
+            "opening_ids": [],
+            "position_nm": [
+              "11279/10000",
+              "18527/10000",
+              "33239/10000"
+            ],
+            "segments": 0
+          },
+          "first_to_requested_A": [
+            3.291193,
+            3.291194
+          ],
+          "last": {
+            "access": "open",
+            "component_id": 8,
+            "feature_id": "POC-8",
+            "fit": "free",
+            "hull": "interior",
+            "limit_A": [
+              1.830083,
+              1.830084
+            ],
+            "limiting_candidates": [
+              550
+            ],
+            "opening_ids": [
+              15
+            ],
+            "position_nm": [
+              "7123/5000",
+              "9519/5000",
+              "33037/10000"
+            ],
+            "segments": 0
+          },
+          "last_to_target_A": [
+            3.583731,
+            3.583732
+          ],
+          "original_sample_min_A": {
+            "BRadius": 1.794,
+            "FreeRadius": 1.398,
+            "Radius": 1.398
+          },
+          "profile_samples": 27,
+          "source_id": "1",
+          "start_connector": {
+            "fit": "overlap",
+            "limit_A": [
+              1.306611,
+              1.306612
+            ],
+            "limiting_candidates": [
+              474
+            ],
+            "segments": 1
+          }
+        }
+      ],
+      "user_origins": [
+        {
+          "CavityId": 5,
+          "Depth": 5,
+          "Id": "User561 A72 A",
+          "X": 9.96,
+          "Y": 19.37,
+          "Z": 33.04,
+          "displacement_A": [
+            4.57631,
+            4.576311
+          ]
+        }
+      ]
+    },
+    "a-wide": {
+      "endpoint_displacements_A": [],
+      "found_origin": true,
+      "input_origins": [
+        {
+          "X": 14.52,
+          "Y": 19.08,
+          "Z": 33.23
+        }
+      ],
+      "origin_radius_A": 16.0,
+      "profiles": [],
+      "user_origins": [
+        {
+          "CavityId": 2,
+          "Depth": 9,
+          "Id": "User258 A63 A64 A94 A",
+          "X": 2.18,
+          "Y": 16.2,
+          "Z": 26.99,
+          "displacement_A": [
+            14.129482,
+            14.129483
+          ]
+        }
+      ]
+    },
+    "b-default": {
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [
+        {
+          "X": 16.13,
+          "Y": 17.77,
+          "Z": 31.27
+        }
+      ],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "b-near": {
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [
+        {
+          "X": 16.13,
+          "Y": 17.77,
+          "Z": 31.27
+        }
+      ],
+      "origin_radius_A": 2.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "b-shallow": {
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [
+        {
+          "X": 16.13,
+          "Y": 17.77,
+          "Z": 31.27
+        }
+      ],
+      "min_depth": 1,
+      "min_depth_length": 0.1,
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "b-wide": {
+      "endpoint_displacements_A": [],
+      "found_origin": true,
+      "input_origins": [
+        {
+          "X": 16.13,
+          "Y": 17.77,
+          "Z": 31.27
+        }
+      ],
+      "origin_radius_A": 16.0,
+      "profiles": [],
+      "user_origins": [
+        {
+          "CavityId": 2,
+          "Depth": 9,
+          "Id": "User258 A63 A64 A94 A",
+          "X": 2.18,
+          "Y": 16.2,
+          "Z": 26.99,
+          "displacement_A": [
+            14.672897,
+            14.672898
+          ]
+        }
+      ]
+    },
+    "chord": {
+      "axis": true,
+      "bottleneck_A": 1.25,
+      "endpoint_displacements_A": [],
+      "found_origin": false,
+      "input_origins": [],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "network": {
+      "axis": false,
+      "bottleneck_A": 1.25,
+      "endpoint_displacements_A": [
+        0.81,
+        0.95
+      ],
+      "found_origin": false,
+      "input_origins": [],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "network-lower-bottleneck": {
+      "axis": false,
+      "bottleneck_A": 0.8,
+      "endpoint_displacements_A": [
+        0.81,
+        0.95
+      ],
+      "found_origin": false,
+      "input_origins": [],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    },
+    "to-hull": {
+      "axis": false,
+      "bottleneck_A": 1.25,
+      "endpoint_displacements_A": [
+        0.81,
+        2.47
+      ],
+      "found_origin": false,
+      "input_origins": [],
+      "origin_radius_A": 5.0,
+      "profiles": [],
+      "user_origins": []
+    }
+  },
+  "schema": "topomt.benchlab.lysozyme-mole/1",
+  "source_pdb_sha256": "4ed087248c4344e1fac9a6d1c94b6c4cfcdec654c9f2a7c1909e6c5ce6ab82d1",
+  "submitted_atom_count": 1001,
+  "submitted_pdb_sha256": "db0e4aec05df5ba461dc9e536c814b00f61fbea856de1b5c447292affde8700e"
+}
